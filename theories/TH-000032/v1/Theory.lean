@@ -1,65 +1,62 @@
 /-
-PhotoLean.Kasha.Basic — K1, the description layer of Kasha's rule.
+PhotoLean.Kasha.Criterion — K2, the law layer of Kasha's rule.
 
-Kasha's rule ("luminescence is emitted only from the lowest excited state of a given
-multiplicity, whatever the excitation") is formalized here in the finite excited-state cascade
-model of `theories/kasha/plan.md` §1.2: a ladder of excited levels `0, 1, …, N`, truncated at the
-excitation level `N`; level `0` is the lowest excited state of the multiplicity under
-consideration (`S₁` for fluorescence), level `n ≥ 1` is the n-th state above it. Each level
-carries a radiative rate `rad n` and a nonradiative rate `ic n` (internal conversion `n → n-1`
-for `n ≥ 1`, loss to the ground state for `n = 0`). Under the standing premise bundle `RateData`
-(positive total decay up to the excitation level, nonnegative rates — an explicit hypothesis of
-every physical theorem here, never hidden in a definition) the branching probabilities are
-`radBranch = rad / decay` and `icBranch = ic / decay`, the probability of arriving at level `i`
-from level `N` without emitting is the product `cascade i N`, and the observables are the
-level-resolved yield `emitYield i N`, the total fluorescence yield `fluoYield N`, the leak
-`upperYield N` (emission from levels above the lowest one), the normalized spectrum `specFrac`,
-the funnel margin `kashaMargin` and the two funnel ratios (`funnelRatio`, `ladderRatio`). On top
-of those sit the predicates `KashaRule` (exact rule), `KashaWithin` (its tolerance form),
-`VavilovAt` / `VavilovUpTo` (excitation-independence of the total yield) and `KashaDescriptor`
-(non-vacuity), plus the decidable regime classifier `kashaZone` with its three branch
-characterizations.
+The description layer `PhotoLean.Kasha.Basic` (K1) fixes the finite excited-state ladder, its
+branching probabilities and its observables. This module proves the **laws** of that cascade. The
+ladder is a Markov chain on the levels `0, 1, …, N`: from level `n` the molecule steps down to
+`n - 1` with probability `icBranch n` and emits from level `n` with probability `radBranch n`, and
+`radBranch n + icBranch n = 1` (K1). Everything below is a consequence of that chain structure, at
+the level of the time-integrated yields — no time-resolved kinetics is involved (plan §1.2, §13).
 
-This module is the description layer only. The laws of the cascade — the Markov recursion, the
-conservation identity, the exact criterion `KashaRule ↔ rad = 0` above the lowest level, the
-Kasha–Vavilov equivalence, the sharp funnel-ratio threshold, the effective two-level reduction
-and the Marcus bridge — are milestones K2–K4 in `PhotoLean/Kasha/{Criterion,Sharp,Compose}.lean`.
+Content, in the order of the statement authority (plan §5.1, §5.2):
 
-What is NOT derived here (plan §1.2, §12, §13): the ladder model itself, the identification of
-the branching probabilities with the outcome of competing exponential clocks, the reading of the
-time-integrated yields as the observables of Kasha/Vavilov spectroscopy, and the interpretation
-of `ic 0` as the lowest state's loss channel. They are modelling assumptions, registered as such
-in the plan's honesty table and scope limits; no theorem below depends on one of them silently.
+* §5.1 #1–#3 — the one-step recursions of the cascade probability and of the level-resolved yield
+  (the `Icc a (b+1)` top split of the ladder);
+* §5.1 #4–#5 — the two **Markov recursions**: appending level `N+1` to the ladder gives
+  `fluoYield (N+1) = radBranch (N+1) + icBranch (N+1) · fluoYield N`, and the leak obeys the same
+  recursion;
+* §5.1 #6–#7 — **probability conservation** `cascade 0 N + upperYield N = 1` and its yield
+  counterpart `fluoYield N = 1 - icBranch 0 · cascade 0 N`: the total yield is one minus the
+  ground-state loss;
+* §5.1 #8–#12 — the yield is at most one; it is monotone in the excitation level; the strict
+  increase happens exactly when the new level can emit (`0 < rad (N+1)`); and
+  `fluoYield N < 1` is exactly the presence of a loss current at the lowest level;
+* §5.2 #13–#15 — the leak vanishes iff no level above the lowest emits, hence **the exact rule**:
+  Kasha's rule holds iff every level above the lowest has `rad i = 0` (the idealization: real
+  excited states have `rad > 0`, which is why the tolerance form of K1 exists);
+* §5.2 #16–#18 — the **Kasha–Vavilov equivalence**: `VavilovAt` (excitation-independence of the
+  total yield at one step) holds iff the newly excited level is nonradiative, and with a loss
+  channel at the lowest level (`0 < ic 0`, an explicit premise) the spectral rule and Vavilov's
+  rule are the same condition;
+* §5.2 #19–#22 — the rule is **not** a theorem of the model (an admissible equal-rates ladder
+  violates it), the description is non-vacuous, the exact rule implies the tolerance form, and the
+  leak is bounded by the sum of the upper levels' radiative branches.
 
-Statement authority: every definition body and every theorem signature below is taken word for
-word from `theories/kasha/probes/kasha-statement-skeleton.lean` (its §K1 block of the **frozen**
-authority, sha256
-`b645cbfbf61ecf08a7c5dbe3a5e5f8f8874e50cbc806e994ea53823dbf63aa17`, 150 declarations), which in turn transcribes
-`theories/kasha/plan.md` §4.1 and §4.2 — including the single statement correction of that block,
-recorded in the plan's §3.1 statement-correction log: row §4.2 #24 carries the tolerance premise
-`0 < tol`, because without it the row is false (kernel counterexample
-`theories/kasha/probes/kasha-k1-counterexample.lean`, witness `rad ≡ 1`, `ic ≡ 1`, `N = 0`,
-`tol = -1`). The design rule of the engine applies throughout: a physical approximation is an
-explicit hypothesis (that is what `RateData` is for), never a definition. Note deliberately: the
-two keyword literals that `proofs/scripts/check.sh --strict` scans for are not spelled out
-anywhere in this file — that scan covers `PhotoLean/**/*.lean` including block comments, so
-writing them (even in prose) would be a false-positive FAIL.
+What the module does **not** do: it does not derive the branching probabilities from exponential
+clocks (modelling premise, plan §13), does not assume that the ladder is truncated anywhere else,
+and adds no premise that is not in the statement authority. Every positivity that a proof needs is
+either in `RateData` or an explicit hypothesis of the row (engine rule 3).
 
-Plan locus: `theories/kasha/plan.md` §4 (K1); board `theories/kasha/TASKS.md` §K1. This module
-imports `Mathlib` only — no `PhotoLean.Marcus`, no other `PhotoLean` module: the description
-layer is self-contained. Docstrings §4.2 #n refer to the plan's theorem table.
+Statement authority: every theorem signature below is taken word for word from
+`theories/kasha/probes/kasha-statement-skeleton.lean` (its §K2 block of the **frozen** authority,
+sha256
+`b645cbfbf61ecf08a7c5dbe3a5e5f8f8874e50cbc806e994ea53823dbf63aa17`, 150 declarations), which transcribes
+`theories/kasha/plan.md` §5. This module imports `PhotoLean.Kasha.Basic` and reuses its 25
+theorems; nothing of K1 is re-proved or re-defined here. Note deliberately: the two keyword
+literals that `proofs/scripts/check.sh --strict` scans for are not spelled out anywhere in this
+file — the scan covers `PhotoLean/**/*.lean` including block comments, so writing them (even in
+prose) would be a false-positive FAIL.
 
-Acceptance commands (run on a clean tree):
+Plan locus: `theories/kasha/plan.md` §5 (K2); board `theories/kasha/TASKS.md` §K2. Acceptance:
 
-    proofs/scripts/lake build PhotoLean.Kasha.Basic
-    proofs/scripts/check.sh --strict PhotoLean.Kasha.Basic
-    proofs/scripts/axioms.sh PhotoLean.Kasha.Basic PhotoLean.Kasha.<fully.qualified.theorem>
+    proofs/scripts/lake build PhotoLean.Kasha.Criterion
+    proofs/scripts/check.sh --strict PhotoLean.Kasha.Criterion
+    proofs/scripts/axioms.sh PhotoLean.Kasha.Criterion PhotoLean.Kasha.<fully.qualified.theorem>
 
-The delivered file contains no unfinished-proof placeholder and no custom axiomatic
-declaration; the `#print axioms` gate of every theorem below lists at most `propext`,
-`Classical.choice`, `Quot.sound`.
+The delivered file contains no unfinished-proof placeholder and no custom axiomatic declaration;
+`#print axioms` lists at most `propext`, `Classical.choice`, `Quot.sound`.
 -/
-import Mathlib
+import PhotoLean.Kasha.Basic
 
 open scoped BigOperators
 open Classical
@@ -69,318 +66,371 @@ set_option autoImplicit false
 namespace PhotoLean
 
 namespace Kasha
+/-! ## The cascade laws (plan §5.1) -/
 
-/-! ## Definitions (plan §4.1) -/
-
-/-- Total decay rate of level `n`: the sum of its radiative and its nonradiative channel. -/
-noncomputable def decay (rad ic : ℕ → ℝ) (n : ℕ) : ℝ := rad n + ic n
-
-/-- Probability that level `n` decays radiatively (emits a photon). -/
-noncomputable def radBranch (rad ic : ℕ → ℝ) (n : ℕ) : ℝ := rad n / decay rad ic n
-
-/-- Probability that level `n` decays nonradiatively: internal conversion `n → n-1` for `n ≥ 1`,
-loss to the ground state for `n = 0`. -/
-noncomputable def icBranch (rad ic : ℕ → ℝ) (n : ℕ) : ℝ := ic n / decay rad ic n
-
-/-- Probability that, starting at level `N`, the molecule reaches level `i` without having emitted
-(plan §1.2). -/
-noncomputable def cascade (rad ic : ℕ → ℝ) (i N : ℕ) : ℝ :=
-  ∏ j ∈ Finset.Icc (i + 1) N, icBranch rad ic j
-
-/-- Time-integrated emission yield of level `i` under excitation at level `N`. -/
-noncomputable def emitYield (rad ic : ℕ → ℝ) (i N : ℕ) : ℝ := radBranch rad ic i * cascade rad ic i N
-
-/-- Total fluorescence quantum yield under excitation at level `N` (plan §1.2). -/
-noncomputable def fluoYield (rad ic : ℕ → ℝ) (N : ℕ) : ℝ :=
-  ∑ i ∈ Finset.range (N + 1), emitYield rad ic i N
-
-/-- Emission from levels **above** the lowest one — the leak past the funnel of Kasha's rule. -/
-noncomputable def upperYield (rad ic : ℕ → ℝ) (N : ℕ) : ℝ :=
-  ∑ i ∈ Finset.Icc 1 N, emitYield rad ic i N
-
-/-- The normalized emission spectrum: the fraction of the emitted photons that comes from level
-`i` (plan §1.2). -/
-noncomputable def specFrac (rad ic : ℕ → ℝ) (i N : ℕ) : ℝ := emitYield rad ic i N / fluoYield rad ic N
-
-/-- Funnel margin of the N-level ladder: how much emission from the lowest level accompanies one
-unit of leak (plan §2, §6.1 #5). -/
-noncomputable def kashaMargin (rad ic : ℕ → ℝ) (N : ℕ) : ℝ :=
-  emitYield rad ic 0 N / upperYield rad ic N
-
-/-- The two-level funnel ratio: the `k_IC / k_rad`-shaped quantity whose threshold is the sharp
-criterion (plan §1.3, §6.1 #2). -/
-noncomputable def funnelRatio (rad ic : ℕ → ℝ) : ℝ := rad 0 * ic 1 / (rad 1 * decay rad ic 0)
-
-/-- The N-level funnel ratio: the quantity the general threshold tests (plan §6.1 #5, §7.2 #9). -/
-noncomputable def ladderRatio (rad ic : ℕ → ℝ) (N : ℕ) : ℝ :=
-  rad 0 * cascade rad ic 0 N / (upperYield rad ic N * decay rad ic 0)
-
-/-- The exact Kasha rule: no emission from above the lowest excited state (plan §4.1). -/
-def KashaRule (rad ic : ℕ → ℝ) (N : ℕ) : Prop := upperYield rad ic N = 0
-
-/-- The tolerance form of the rule: the fraction of emitted photons that does not come from the
-lowest state is at most `tol` (plan §4.1). -/
-def KashaWithin (rad ic : ℕ → ℝ) (tol : ℝ) (N : ℕ) : Prop :=
-  upperYield rad ic N ≤ tol * fluoYield rad ic N
-
-/-- Vavilov's rule at one step: raising the excitation level from `N` to `N+1` leaves the total
-fluorescence yield unchanged (plan §4.1). -/
-def VavilovAt (rad ic : ℕ → ℝ) (N : ℕ) : Prop := fluoYield rad ic (N + 1) = fluoYield rad ic N
-
-/-- Vavilov's rule up to level `N` (plan §4.1). -/
-def VavilovUpTo (rad ic : ℕ → ℝ) (N : ℕ) : Prop := ∀ i, i < N → VavilovAt rad ic i
-
-/-- The Kasha description is realized by this ladder data: some excitation level satisfies the exact
-rule (non-vacuity, plan §4.1). -/
-def KashaDescriptor (rad ic : ℕ → ℝ) : Prop := ∃ N, KashaRule rad ic N
-
-/-- The standing physical premise bundle: positive total decay rates up to the excitation level,
-nonnegative radiative and nonradiative rates (plan §2, §4.1). -/
-structure RateData (rad ic : ℕ → ℝ) (N : ℕ) : Prop where
-  decay_pos : ∀ n, n ≤ N → 0 < decay rad ic n
-  rad_nonneg : ∀ n, 0 ≤ rad n
-  ic_nonneg : ∀ n, 0 ≤ ic n
-
-/-- Decidable regime classifier of a ladder at tolerance `tol` and excitation level `N` (plan §4.1). -/
-inductive KashaZone where
-  | pure
-  | withinTol
-  | violating
-
-/-- The classifier: `pure` for the exact rule, `withinTol` inside the tolerance, `violating`
-outside it (plan §4.1). -/
-noncomputable def kashaZone (rad ic : ℕ → ℝ) (tol : ℝ) (N : ℕ) : KashaZone :=
-  if upperYield rad ic N = 0 then KashaZone.pure
-  else if upperYield rad ic N ≤ tol * fluoYield rad ic N then KashaZone.withinTol
-  else KashaZone.violating
-
-/-! ## Theorems (plan §4.2) -/
-
-/-- Plan §4.2 #1. The total decay rate is the sum of the two channels (definitional). -/
-theorem decay_eq_rad_add_ic (rad ic : ℕ → ℝ) (n : ℕ) : decay rad ic n = rad n + ic n := rfl
-
-/-- Plan §4.2 #2. The two branch probabilities of a level with nonzero total decay sum to `1`. -/
-theorem radBranch_add_icBranch {rad ic : ℕ → ℝ} {n : ℕ} (h : decay rad ic n ≠ 0) :
-    radBranch rad ic n + icBranch rad ic n = 1 := by
-  unfold radBranch icBranch
-  rw [← add_div]
-  exact div_self h
-
-/-- Plan §4.2 #3. The radiative branch is nonnegative under `RateData`. -/
-theorem radBranch_nonneg {rad ic : ℕ → ℝ} {N n : ℕ} (h : RateData rad ic N) (hn : n ≤ N) :
-    0 ≤ radBranch rad ic n := by
-  unfold radBranch
-  exact div_nonneg (h.rad_nonneg n) (le_of_lt (h.decay_pos n hn))
-
-/-- Plan §4.2 #4. The nonradiative branch is nonnegative under `RateData`. -/
-theorem icBranch_nonneg {rad ic : ℕ → ℝ} {N n : ℕ} (h : RateData rad ic N) (hn : n ≤ N) :
-    0 ≤ icBranch rad ic n := by
-  unfold icBranch
-  exact div_nonneg (h.ic_nonneg n) (le_of_lt (h.decay_pos n hn))
-
-/-- Plan §4.2 #5. The radiative branch is at most `1`: it is a probability. -/
-theorem radBranch_le_one {rad ic : ℕ → ℝ} {N n : ℕ} (h : RateData rad ic N) (hn : n ≤ N) :
-    radBranch rad ic n ≤ 1 := by
-  have hsum : radBranch rad ic n + icBranch rad ic n = 1 :=
-    radBranch_add_icBranch (ne_of_gt (h.decay_pos n hn))
-  have hic : 0 ≤ icBranch rad ic n := icBranch_nonneg h hn
-  linarith
-
-/-- Plan §4.2 #6. The nonradiative branch is at most `1`: it is a probability. -/
-theorem icBranch_le_one {rad ic : ℕ → ℝ} {N n : ℕ} (h : RateData rad ic N) (hn : n ≤ N) :
-    icBranch rad ic n ≤ 1 := by
-  have hsum : radBranch rad ic n + icBranch rad ic n = 1 :=
-    radBranch_add_icBranch (ne_of_gt (h.decay_pos n hn))
-  have hrad : 0 ≤ radBranch rad ic n := radBranch_nonneg h hn
-  linarith
-
-/-- Plan §4.2 #7. The cascade probability from a level to itself is `1` (the empty product). -/
-theorem cascade_self (rad ic : ℕ → ℝ) (i : ℕ) : cascade rad ic i i = 1 := by
+/-- Plan §5.1 #1. Adding a level on top of the ladder multiplies the cascade probability by the
+top level's nonradiative branch (the `Icc a (b+1)` top split). -/
+theorem cascade_succ {rad ic : ℕ → ℝ} {i N : ℕ} (h : i ≤ N) :
+    cascade rad ic i (N + 1) = icBranch rad ic (N + 1) * cascade rad ic i N := by
   unfold cascade
-  rw [Finset.Icc_eq_empty (by omega)]
-  simp
-
-set_option linter.unusedVariables false in
-
-/-- Plan §4.2 #8. The cascade probability is nonnegative under `RateData` (the premise `i ≤ N` is
-part of the signature; the product's own membership hypothesis supplies `j ≤ N`). -/
-theorem cascade_nonneg {rad ic : ℕ → ℝ} {N i : ℕ} (h : RateData rad ic N) (h1 : i ≤ N) :
-    0 ≤ cascade rad ic i N := by
-  unfold cascade
-  exact Finset.prod_nonneg fun j hj => icBranch_nonneg h (Finset.mem_Icc.mp hj).2
-
-set_option linter.unusedVariables false in
-
-/-- Plan §4.2 #9. The cascade probability is at most `1`: it is a probability (the premise `i ≤ N`
-is part of the signature; the product's own membership hypothesis supplies `j ≤ N`). -/
-theorem cascade_le_one {rad ic : ℕ → ℝ} {N i : ℕ} (h : RateData rad ic N) (h1 : i ≤ N) :
-    cascade rad ic i N ≤ 1 := by
-  unfold cascade
-  exact Finset.prod_le_one (fun j hj => icBranch_nonneg h (Finset.mem_Icc.mp hj).2)
-    (fun j hj => icBranch_le_one h (Finset.mem_Icc.mp hj).2)
-
-/-- Plan §4.2 #10. The excitation-at-`i` yield of level `i` is its radiative branch (nothing has
-been lost on the way). -/
-theorem emitYield_self (rad ic : ℕ → ℝ) (i : ℕ) : emitYield rad ic i i = radBranch rad ic i := by
+  rw [Finset.prod_Icc_succ_top (by omega : i + 1 ≤ N + 1), mul_comm]
+/-- Plan §5.1 #2. The level-resolved yield obeys the same one-step recursion. -/
+theorem emitYield_succ {rad ic : ℕ → ℝ} {i N : ℕ} (h : i ≤ N) :
+    emitYield rad ic i (N + 1) = icBranch rad ic (N + 1) * emitYield rad ic i N := by
   unfold emitYield
-  rw [cascade_self, mul_one]
-
-/-- Plan §4.2 #11. The level-resolved yield is nonnegative under `RateData`. -/
-theorem emitYield_nonneg {rad ic : ℕ → ℝ} {N i : ℕ} (h : RateData rad ic N) (h1 : i ≤ N) :
-    0 ≤ emitYield rad ic i N := by
-  unfold emitYield
-  exact mul_nonneg (radBranch_nonneg h h1) (cascade_nonneg h h1)
-
-/-- Plan §4.2 #12. The level-resolved yield is at most the level's radiative branch (the cascade
-factor is at most `1`). -/
-theorem emitYield_le_radBranch {rad ic : ℕ → ℝ} {N i : ℕ} (h : RateData rad ic N) (h1 : i ≤ N) :
-    emitYield rad ic i N ≤ radBranch rad ic i := by
-  unfold emitYield
-  exact mul_le_of_le_one_right (radBranch_nonneg h h1) (cascade_le_one h h1)
-
+  rw [cascade_succ h]
+  ring
+/-- Plan §5.1 #3. At its own excitation level a level emits with its radiative branch. -/
+theorem emitYield_succ_self (rad ic : ℕ → ℝ) (N : ℕ) :
+    emitYield rad ic (N + 1) (N + 1) = radBranch rad ic (N + 1) :=
+  emitYield_self rad ic (N + 1)
 set_option linter.unusedVariables false in
-
-/-- Plan §4.2 #13. The total yield splits into the lowest state's emission and the leak (the plan's
-`range (N+1) = {0} ∪ Icc 1 N` index identity; the `RateData` premise is part of the description
-layer's signature and is not consumed by this index identity). -/
-theorem fluoYield_eq_low_add_upper {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
-    fluoYield rad ic N = emitYield rad ic 0 N + upperYield rad ic N := by
-  have hrange : Finset.range (N + 1) = insert 0 (Finset.Icc 1 N) := by
-    ext i
-    simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
-    omega
-  unfold fluoYield upperYield
-  rw [hrange, Finset.sum_insert (by simp)]
-
-/-- Plan §4.2 #14. At excitation level `0` the total yield is the lowest state's branch. -/
-theorem fluoYield_zero (rad ic : ℕ → ℝ) : fluoYield rad ic 0 = radBranch rad ic 0 := by
-  unfold fluoYield
-  rw [Finset.sum_range_one, emitYield_self]
-
-/-- Plan §4.2 #15. There is no leak at excitation level `0`. -/
-theorem upperYield_zero (rad ic : ℕ → ℝ) : upperYield rad ic 0 = 0 := by
-  unfold upperYield
-  simp
-
-/-- Plan §4.2 #16. The total yield is nonnegative under `RateData`. -/
-theorem fluoYield_nonneg {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
-    0 ≤ fluoYield rad ic N := by
-  unfold fluoYield
-  exact Finset.sum_nonneg fun i hi =>
-    emitYield_nonneg h (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
-
-/-- Plan §4.2 #17. The leak is nonnegative under `RateData`. -/
-theorem upperYield_nonneg {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
-    0 ≤ upperYield rad ic N := by
-  unfold upperYield
-  exact Finset.sum_nonneg fun i hi => emitYield_nonneg h (Finset.mem_Icc.mp hi).2
-
-/-- Plan §4.2 #18. The leak is at most the total yield (the lowest state's emission is
-nonnegative). -/
-theorem upperYield_le_fluoYield {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
-    upperYield rad ic N ≤ fluoYield rad ic N := by
-  have hsplit := fluoYield_eq_low_add_upper h
-  have hlow : 0 ≤ emitYield rad ic 0 N := emitYield_nonneg h (Nat.zero_le N)
+/-- Plan §5.1 #4 — the Markov recursion of the total yield. The `RateData` premise belongs to the
+signature (authority fidelity); the recursion itself is index algebra and consumes no positivity. -/
+theorem fluoYield_succ {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic (N + 1)) :
+    fluoYield rad ic (N + 1) =
+      radBranch rad ic (N + 1) + icBranch rad ic (N + 1) * fluoYield rad ic N := by
+  calc fluoYield rad ic (N + 1)
+      = (∑ x ∈ Finset.range (N + 1), emitYield rad ic x (N + 1))
+          + emitYield rad ic (N + 1) (N + 1) := by
+        rw [fluoYield, Finset.sum_range_succ]
+    _ = (∑ x ∈ Finset.range (N + 1), icBranch rad ic (N + 1) * emitYield rad ic x N)
+          + emitYield rad ic (N + 1) (N + 1) := by
+        rw [Finset.sum_congr rfl
+          (fun x hx => emitYield_succ (Nat.le_of_lt_succ (Finset.mem_range.mp hx)))]
+    _ = icBranch rad ic (N + 1) * (∑ x ∈ Finset.range (N + 1), emitYield rad ic x N)
+          + emitYield rad ic (N + 1) (N + 1) := by
+        rw [Finset.mul_sum]
+    _ = icBranch rad ic (N + 1) * fluoYield rad ic N + radBranch rad ic (N + 1) := by
+        rw [fluoYield, emitYield_succ_self]
+    _ = radBranch rad ic (N + 1) + icBranch rad ic (N + 1) * fluoYield rad ic N := by
+        rw [add_comm]
+set_option linter.unusedVariables false in
+/-- Plan §5.1 #5 — the Markov recursion of the leak. As in #4, the `RateData` premise is part of
+the signature and the recursion itself needs no positivity. -/
+theorem upperYield_succ {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic (N + 1)) :
+    upperYield rad ic (N + 1) =
+      radBranch rad ic (N + 1) + icBranch rad ic (N + 1) * upperYield rad ic N := by
+  calc upperYield rad ic (N + 1)
+      = (∑ x ∈ Finset.Icc 1 N, emitYield rad ic x (N + 1))
+          + emitYield rad ic (N + 1) (N + 1) := by
+        rw [upperYield, Finset.sum_Icc_succ_top (by omega : 1 ≤ N + 1)]
+    _ = (∑ x ∈ Finset.Icc 1 N, icBranch rad ic (N + 1) * emitYield rad ic x N)
+          + emitYield rad ic (N + 1) (N + 1) := by
+        rw [Finset.sum_congr rfl (fun x hx => emitYield_succ (Finset.mem_Icc.mp hx).2)]
+    _ = icBranch rad ic (N + 1) * (∑ x ∈ Finset.Icc 1 N, emitYield rad ic x N)
+          + emitYield rad ic (N + 1) (N + 1) := by
+        rw [Finset.mul_sum]
+    _ = icBranch rad ic (N + 1) * upperYield rad ic N + radBranch rad ic (N + 1) := by
+        rw [upperYield, emitYield_succ_self]
+    _ = radBranch rad ic (N + 1) + icBranch rad ic (N + 1) * upperYield rad ic N := by
+        rw [add_comm]
+/-- Plan §5.1 #6 — probability conservation: the probability of reaching the lowest level without
+emitting, plus the probability of emitting somewhere above it, is one. Proved by induction on the
+excitation level from the two Markov recursions. -/
+theorem cascade_add_upperYield {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
+    cascade rad ic 0 N + upperYield rad ic N = 1 := by
+  have key : ∀ N, RateData rad ic N → cascade rad ic 0 N + upperYield rad ic N = 1 := by
+    intro N
+    induction N with
+    | zero =>
+        intro h
+        rw [cascade_self, upperYield_zero, add_zero]
+    | succ N ih =>
+        intro h
+        have hN : RateData rad ic N :=
+          ⟨fun n hn => h.decay_pos n (Nat.le_succ_of_le hn), h.rad_nonneg, h.ic_nonneg⟩
+        have hc : cascade rad ic 0 (Nat.succ N)
+            = icBranch rad ic (Nat.succ N) * cascade rad ic 0 N := by
+          rw [cascade_succ (i := 0) (N := N) (Nat.zero_le N), mul_comm]
+        have hu : upperYield rad ic (Nat.succ N)
+            = radBranch rad ic (Nat.succ N) + icBranch rad ic (Nat.succ N) * upperYield rad ic N :=
+          upperYield_succ h
+        have hstep : cascade rad ic 0 N + upperYield rad ic N = 1 := ih hN
+        have hsum : radBranch rad ic (Nat.succ N) + icBranch rad ic (Nat.succ N) = 1 :=
+          radBranch_add_icBranch (ne_of_gt (h.decay_pos (Nat.succ N) (le_refl _)))
+        rw [hc, hu]
+        calc icBranch rad ic (Nat.succ N) * cascade rad ic 0 N
+              + (radBranch rad ic (Nat.succ N)
+                + icBranch rad ic (Nat.succ N) * upperYield rad ic N)
+            = radBranch rad ic (Nat.succ N)
+              + icBranch rad ic (Nat.succ N) * (cascade rad ic 0 N + upperYield rad ic N) := by
+              ring
+          _ = radBranch rad ic (Nat.succ N) + icBranch rad ic (Nat.succ N) * 1 := by rw [hstep]
+          _ = 1 := by rw [mul_one, hsum]
+  exact key N h
+/-- Plan §5.1 #7 — the total yield is one minus the ground-state loss current. -/
+theorem fluoYield_eq_one_sub_loss {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
+    fluoYield rad ic N = 1 - icBranch rad ic 0 * cascade rad ic 0 N := by
+  have hsplit : fluoYield rad ic N = emitYield rad ic 0 N + upperYield rad ic N :=
+    fluoYield_eq_low_add_upper h
+  have hcons : cascade rad ic 0 N + upperYield rad ic N = 1 := cascade_add_upperYield h
+  have hsum : radBranch rad ic 0 + icBranch rad ic 0 = 1 :=
+    radBranch_add_icBranch (ne_of_gt (h.decay_pos 0 (Nat.zero_le N)))
+  have hic : icBranch rad ic 0 = 1 - radBranch rad ic 0 := by linarith
+  have hupper : upperYield rad ic N = 1 - cascade rad ic 0 N := by linarith
+  rw [hsplit, hupper]
+  unfold emitYield
+  rw [hic]
+  ring
+/-- Plan §5.1 #8. The total yield is at most one. -/
+theorem fluoYield_le_one {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
+    fluoYield rad ic N ≤ 1 := by
+  have h7 := fluoYield_eq_one_sub_loss h
+  have hnn : 0 ≤ icBranch rad ic 0 * cascade rad ic 0 N :=
+    mul_nonneg (icBranch_nonneg h (Nat.zero_le N)) (cascade_nonneg h (Nat.zero_le N))
   linarith
-
-/-- Plan §4.2 #19. The exact rule is, by definition, the vanishing of the leak. -/
-theorem kashaRule_iff_upperYield_zero (rad ic : ℕ → ℝ) (N : ℕ) :
-    KashaRule rad ic N ↔ upperYield rad ic N = 0 := Iff.rfl
-
-set_option linter.unusedVariables false in
-
-/-- Plan §4.2 #20. The normalized spectrum sums to `1` whenever the total yield does not vanish
-(the `RateData` premise is decorative here: the identity only needs the nonzero denominator). -/
-theorem specFrac_sum {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N)
-    (hF : fluoYield rad ic N ≠ 0) :
-    ∑ i ∈ Finset.range (N + 1), specFrac rad ic i N = 1 := by
-  unfold specFrac
-  rw [← Finset.sum_div, ← fluoYield, div_self hF]
-
-/-- Plan §4.2 #21. The tolerance form is the statement that the lowest state carries all but `tol`
-of the spectrum; dividing by the (positive, under `RateData`) total yield turns it into the
-normalized form. -/
-theorem kashaWithin_iff_specFrac {rad ic : ℕ → ℝ} {N : ℕ} {tol : ℝ} (h : RateData rad ic N)
-    (hF : fluoYield rad ic N ≠ 0) :
-    KashaWithin rad ic tol N ↔ 1 - specFrac rad ic 0 N ≤ tol := by
-  have hFpos : 0 < fluoYield rad ic N := lt_of_le_of_ne (fluoYield_nonneg h) (Ne.symm hF)
-  have hkey : 1 - specFrac rad ic 0 N = upperYield rad ic N / fluoYield rad ic N := by
-    have hu : upperYield rad ic N = fluoYield rad ic N - emitYield rad ic 0 N := by
-      linarith [fluoYield_eq_low_add_upper h]
-    rw [hu]
-    unfold specFrac
-    rw [← div_self hF, ← sub_div]
-  rw [hkey]
-  exact (div_le_iff₀ hFpos).symm
-
-set_option linter.unusedVariables false in
-
-/-- Plan §4.2 #22. Classifier characterization, `pure` branch: the first guard of the cascade is
-exactly the exact rule (the `RateData` premise is decorative here — the characterization needs no
-positivity). -/
-theorem kashaZone_eq_pure_iff {rad ic : ℕ → ℝ} {N : ℕ} {tol : ℝ} (h : RateData rad ic N) :
-    kashaZone rad ic tol N = KashaZone.pure ↔ KashaRule rad ic N := by
+/-- Plan §5.1 #9. The total yield is monotone in the excitation level. -/
+theorem fluoYield_mono_succ {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic (N + 1)) :
+    fluoYield rad ic N ≤ fluoYield rad ic (N + 1) := by
+  have hN : RateData rad ic N :=
+    ⟨fun n hn => h.decay_pos n (Nat.le_succ_of_le hn), h.rad_nonneg, h.ic_nonneg⟩
+  have hrec := fluoYield_succ h
+  have hsum : radBranch rad ic (N + 1) + icBranch rad ic (N + 1) = 1 :=
+    radBranch_add_icBranch (ne_of_gt (h.decay_pos (N + 1) (le_refl _)))
+  have hR : 0 ≤ radBranch rad ic (N + 1) := radBranch_nonneg h (le_refl _)
+  have hF : fluoYield rad ic N ≤ 1 := fluoYield_le_one hN
+  nlinarith [hrec, hsum, hR, hF]
+/-- Plan §5.1 #10. The increase is strict exactly when the newly excited level can emit
+radiatively. -/
+theorem fluoYield_lt_succ_of_rad_pos {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic (N + 1))
+    (hr : 0 < rad (N + 1)) (h1 : fluoYield rad ic N < 1) :
+    fluoYield rad ic N < fluoYield rad ic (N + 1) := by
+  have hrec := fluoYield_succ h
+  have hsum : radBranch rad ic (N + 1) + icBranch rad ic (N + 1) = 1 :=
+    radBranch_add_icBranch (ne_of_gt (h.decay_pos (N + 1) (le_refl _)))
+  have hR : 0 < radBranch rad ic (N + 1) := by
+    unfold radBranch
+    exact div_pos hr (h.decay_pos (N + 1) (le_refl _))
+  nlinarith [hrec, hsum, mul_pos hR (sub_pos.mpr h1)]
+/-- Plan §5.1 #11. The total yield is unchanged by exciting the next level iff that level cannot
+emit (given that the lower ladder already loses something). -/
+theorem fluoYield_eq_iff_rad_zero {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic (N + 1))
+    (h1 : fluoYield rad ic N < 1) :
+    fluoYield rad ic (N + 1) = fluoYield rad ic N ↔ rad (N + 1) = 0 := by
+  have hrec := fluoYield_succ h
+  have hsum : radBranch rad ic (N + 1) + icBranch rad ic (N + 1) = 1 :=
+    radBranch_add_icBranch (ne_of_gt (h.decay_pos (N + 1) (le_refl _)))
+  have hne : (1 : ℝ) - fluoYield rad ic N ≠ 0 := by linarith
   constructor
-  · intro hz
-    unfold kashaZone at hz
-    split_ifs at hz with h1 h2
-    exact h1
-  · intro hr
-    unfold kashaZone
-    exact if_pos hr
+  · intro heq
+    have hfac : radBranch rad ic (N + 1) * (1 - fluoYield rad ic N) = 0 := by
+      nlinarith [hrec, hsum, heq]
+    have hR0 : radBranch rad ic (N + 1) = 0 := (mul_eq_zero.mp hfac).resolve_right hne
+    unfold radBranch at hR0
+    exact (div_eq_zero_iff.mp hR0).resolve_right (ne_of_gt (h.decay_pos (N + 1) (le_refl _)))
+  · intro hr0
+    have hR0 : radBranch rad ic (N + 1) = 0 := by
+      unfold radBranch
+      rw [hr0]
+      simp
+    have hI : icBranch rad ic (N + 1) = 1 := by linarith
+    rw [hrec, hR0, hI, zero_add, one_mul]
+/-- Plan §5.1 #12. The total yield is strictly below one iff a loss current flows out of the
+lowest level (`icBranch 0 > 0` together with the arrival probability `cascade 0 N`). -/
+theorem fluoYield_lt_one_iff_loss {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
+    fluoYield rad ic N < 1 ↔ 0 < icBranch rad ic 0 * cascade rad ic 0 N := by
+  rw [fluoYield_eq_one_sub_loss h]
+  constructor <;> intro hh <;> linarith
+/-! ## The exact rule and Vavilov's rule (plan §5.2) -/
 
-set_option linter.unusedVariables false in
-
-/-- Plan §4.2 #23. Classifier characterization, `withinTol` branch: the leak is nonzero and inside
-the tolerance (the `RateData` premise is decorative here — the characterization needs no
-positivity). -/
-theorem kashaZone_eq_withinTol_iff {rad ic : ℕ → ℝ} {N : ℕ} {tol : ℝ} (h : RateData rad ic N) :
-    kashaZone rad ic tol N = KashaZone.withinTol ↔
-      ¬ KashaRule rad ic N ∧ KashaWithin rad ic tol N := by
-  unfold kashaZone
-  split_ifs with h1 h2 <;>
-    first
-      | exact iff_of_true rfl ⟨h1, h2⟩
-      | exact iff_of_false (by intro hh; cases hh) (by rintro ⟨hK, -⟩; exact hK h1)
-      | exact iff_of_false (by intro hh; cases hh) (by rintro ⟨-, hw⟩; exact h2 hw)
-
-/-- Plan §4.2 #24. Classifier characterization, `violating` branch: the leak is nonzero and lies
-outside the tolerance. **Corrected 2026-09-20** (plan §3.1): as first handed over the row carried
-no premise on `tol` and was FALSE — the classifier tests the vanishing leak first, so
-`upperYield = 0` parks it in `pure`, while `¬ KashaWithin` can still hold there whenever
-`tol < 0`; the kernel counterexample is
-`theories/kasha/probes/kasha-k1-counterexample.lean`. Under the physical range `0 < tol` the
-characterization holds: `upperYield = 0` then forces `KashaWithin` (because
-`0 ≤ tol * fluoYield` under `RateData`), so `¬ KashaWithin` makes the first guard fail. -/
-theorem kashaZone_eq_violating_iff {rad ic : ℕ → ℝ} {N : ℕ} {tol : ℝ} (h : RateData rad ic N)
-    (htol : 0 < tol) :
-    kashaZone rad ic tol N = KashaZone.violating ↔ ¬ KashaWithin rad ic tol N := by
+/-- Plan §5.2 #13. The leak vanishes iff no level above the lowest emits at all. -/
+theorem upperYield_eq_zero_iff {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
+    upperYield rad ic N = 0 ↔ ∀ i, 1 ≤ i → i ≤ N → emitYield rad ic i N = 0 := by
+  rw [upperYield, Finset.sum_eq_zero_iff_of_nonneg
+    (fun i hi => emitYield_nonneg h (Finset.mem_Icc.mp hi).2)]
   constructor
-  · intro hz
-    unfold kashaZone at hz
-    split_ifs at hz with h1 h2
-    exact h2
-  · intro hw
-    have hw' : ¬ (upperYield rad ic N ≤ tol * fluoYield rad ic N) := hw
-    have hne : upperYield rad ic N ≠ 0 := by
-      intro h0
-      exact hw' (by rw [h0]; exact mul_nonneg (le_of_lt htol) (fluoYield_nonneg h))
-    unfold kashaZone
-    rw [if_neg hne, if_neg hw']
+  · intro hh i hi1 hiN
+    exact hh i (Finset.mem_Icc.mpr ⟨hi1, hiN⟩)
+  · intro hh i hi
+    exact hh i (Finset.mem_Icc.mp hi).1 (Finset.mem_Icc.mp hi).2
+/-- Plan §5.2 #14 — **the exact rule**: Kasha's rule holds iff every level above the lowest one is
+nonradiative. Proved by induction on the excitation level: the new top level must be nonradiative,
+and it cannot be the level that stops the cascade (a level with `rad = 0` still has `decay > 0`,
+so it steps down with certainty), so the lower ladder must satisfy the rule by the induction
+hypothesis. -/
+theorem kashaRule_iff_rad_zero {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
+    KashaRule rad ic N ↔ ∀ i, 1 ≤ i → i ≤ N → rad i = 0 := by
+  have key : ∀ N, RateData rad ic N →
+      (KashaRule rad ic N ↔ ∀ i, 1 ≤ i → i ≤ N → rad i = 0) := by
+    intro N
+    induction N with
+    | zero =>
+        intro h
+        constructor
+        · intro _ i hi1 hiN
+          omega
+        · intro _
+          exact upperYield_zero rad ic
+    | succ N ih =>
+        intro h
+        have hN : RateData rad ic N :=
+          ⟨fun n hn => h.decay_pos n (Nat.le_succ_of_le hn), h.rad_nonneg, h.ic_nonneg⟩
+        constructor
+        · intro hK
+          have hu : upperYield rad ic (Nat.succ N) = 0 := hK
+          have hrec : upperYield rad ic (Nat.succ N) =
+              radBranch rad ic (Nat.succ N)
+                + icBranch rad ic (Nat.succ N) * upperYield rad ic N :=
+            upperYield_succ h
+          have hRnn : 0 ≤ radBranch rad ic (Nat.succ N) := radBranch_nonneg h (le_refl _)
+          have hInn : 0 ≤ icBranch rad ic (Nat.succ N) := icBranch_nonneg h (le_refl _)
+          have hUnn : 0 ≤ upperYield rad ic N := upperYield_nonneg hN
+          have hR0 : radBranch rad ic (Nat.succ N) = 0 := by nlinarith
+          have hI0 : icBranch rad ic (Nat.succ N) * upperYield rad ic N = 0 := by linarith
+          have hrad : rad (Nat.succ N) = 0 := by
+            unfold radBranch at hR0
+            exact (div_eq_zero_iff.mp hR0).resolve_right
+              (ne_of_gt (h.decay_pos (Nat.succ N) (le_refl _)))
+          have hU0 : upperYield rad ic N = 0 := by
+            by_contra hne
+            have hicb : icBranch rad ic (Nat.succ N) = 0 :=
+              (mul_eq_zero.mp hI0).resolve_right hne
+            have hic : ic (Nat.succ N) = 0 := by
+              unfold icBranch at hicb
+              exact (div_eq_zero_iff.mp hicb).resolve_right
+                (ne_of_gt (h.decay_pos (Nat.succ N) (le_refl _)))
+            have hzero : decay rad ic (Nat.succ N) = 0 := by
+              unfold decay
+              rw [hrad, hic]
+              ring
+            exact absurd hzero (ne_of_gt (h.decay_pos (Nat.succ N) (le_refl _)))
+          have ihN := (ih hN).mp hU0
+          intro i hi1 hiS
+          rcases Nat.lt_or_eq_of_le hiS with hlt | heq
+          · exact ihN i hi1 (Nat.le_of_lt_succ hlt)
+          · rw [heq]
+            exact hrad
+        · intro hrad0
+          have hR0 : radBranch rad ic (Nat.succ N) = 0 := by
+            unfold radBranch
+            rw [hrad0 (Nat.succ N) (Nat.succ_pos N) (le_refl _)]
+            simp
+          have hU0 : upperYield rad ic N = 0 :=
+            (ih hN).mpr (fun j hj1 hjN => hrad0 j hj1 (le_trans hjN (Nat.le_succ N)))
+          show upperYield rad ic (Nat.succ N) = 0
+          rw [upperYield_succ h, hR0, zero_add, hU0, mul_zero]
+  exact key N h
+/-- Plan §5.2 #15. A single radiatively emitting level above the lowest already violates the exact
+rule. -/
+theorem not_kashaRule_of_rad_pos {rad ic : ℕ → ℝ} {N i : ℕ} (h : RateData rad ic N)
+    (h1 : 1 ≤ i) (h2 : i ≤ N) (hr : 0 < rad i) : ¬ KashaRule rad ic N := by
+  intro hK
+  exact absurd ((kashaRule_iff_rad_zero h).mp hK i h1 h2) (ne_of_gt hr)
+/-- Plan §5.2 #16. Vavilov's rule at one step is the nonradiativity of the newly excited level
+(same content as §5.1 #11, read as the `VavilovAt` predicate). -/
+theorem vavilovAt_iff_rad_zero {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic (N + 1))
+    (h1 : fluoYield rad ic N < 1) : VavilovAt rad ic N ↔ rad (N + 1) = 0 :=
+  fluoYield_eq_iff_rad_zero h h1
+/-- Plan §5.2 #17. Vavilov's rule up to level `N` holds iff every level up to `N` other than the
+lowest is nonradiative, given that the lower ladders each lose something. -/
+theorem vavilovUpTo_iff_rad_zero {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N)
+    (h1 : ∀ i, i < N → fluoYield rad ic i < 1) :
+    VavilovUpTo rad ic N ↔ ∀ i, i < N → rad (i + 1) = 0 := by
+  constructor
+  · intro hV i hi
+    have hR : RateData rad ic (i + 1) :=
+      ⟨fun n hn => h.decay_pos n (le_trans hn (Nat.succ_le_of_lt hi)), h.rad_nonneg, h.ic_nonneg⟩
+    exact (vavilovAt_iff_rad_zero hR (h1 i hi)).mp (hV i hi)
+  · intro hr i hi
+    have hR : RateData rad ic (i + 1) :=
+      ⟨fun n hn => h.decay_pos n (le_trans hn (Nat.succ_le_of_lt hi)), h.rad_nonneg, h.ic_nonneg⟩
+    exact (vavilovAt_iff_rad_zero hR (h1 i hi)).mpr (hr i hi)
+/-- Plan §5.2 #18 — **the Kasha–Vavilov equivalence**: with a loss channel at the lowest level
+(`0 < ic 0`), the spectral rule and the excitation-independence of the total yield are the same
+condition. The loss premise is what makes every lower ladder lose something
+(`fluoYield i < 1`), i.e. it is exactly what rules out the degenerate lossless model in which
+Vavilov's rule holds vacuously. -/
+theorem kashaRule_iff_vavilovUpTo {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N)
+    (hloss : 0 < ic 0) : KashaRule rad ic N ↔ VavilovUpTo rad ic N := by
+  have h0lt : fluoYield rad ic 0 < 1 := by
+    rw [fluoYield_zero]
+    unfold radBranch
+    rw [div_lt_one (h.decay_pos 0 (Nat.zero_le N))]
+    unfold decay
+    linarith
+  constructor
+  · intro hK
+    have hrad : ∀ j, 1 ≤ j → j ≤ N → rad j = 0 := (kashaRule_iff_rad_zero h).mp hK
+    intro i hi
+    have hR : RateData rad ic (i + 1) :=
+      ⟨fun n hn => h.decay_pos n (le_trans hn (Nat.succ_le_of_lt hi)), h.rad_nonneg, h.ic_nonneg⟩
+    have hR0 : radBranch rad ic (i + 1) = 0 := by
+      unfold radBranch
+      rw [hrad (i + 1) (Nat.succ_pos i) (Nat.succ_le_of_lt hi), zero_div]
+    have hI : icBranch rad ic (i + 1) = 1 := by
+      have hsum := radBranch_add_icBranch (rad := rad) (ic := ic) (n := i + 1)
+        (ne_of_gt (hR.decay_pos (i + 1) (le_refl _)))
+      linarith
+    show fluoYield rad ic (i + 1) = fluoYield rad ic i
+    rw [fluoYield_succ hR, hR0, zero_add, hI, one_mul]
+  · intro hV
+    have hchain : ∀ i, i ≤ N → fluoYield rad ic i = fluoYield rad ic 0 := by
+      intro i
+      induction i with
+      | zero => intro _; rfl
+      | succ k ih =>
+          intro hk
+          exact (hV k (Nat.lt_of_succ_le hk)).trans (ih (Nat.le_of_succ_le hk))
+    have hrad : ∀ j, 1 ≤ j → j ≤ N → rad j = 0 := by
+      intro j hj1 hjN
+      obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : j ≠ 0)
+      have hk : k < N := by omega
+      have hR : RateData rad ic (k + 1) :=
+        ⟨fun n hn => h.decay_pos n (le_trans hn (Nat.succ_le_of_lt hk)), h.rad_nonneg, h.ic_nonneg⟩
+      have hlt : fluoYield rad ic k < 1 := by
+        rw [hchain k (le_of_lt hk)]
+        exact h0lt
+      exact (vavilovAt_iff_rad_zero hR hlt).mp (hV k hk)
+    exact (kashaRule_iff_rad_zero h).mpr hrad
+/-- Plan §5.2 #19 — **the rule is not a theorem of the model**: the equal-rates ladder
+`rad ≡ ic ≡ 1` at excitation level `1` is admissible and violates the exact rule (level `1` emits
+with probability `1/2`). -/
+theorem not_kasha_universal :
+    ∃ (rad ic : ℕ → ℝ) (N : ℕ), RateData rad ic N ∧ ¬ KashaRule rad ic N := by
+  have hR : RateData (fun _ : ℕ => (1 : ℝ)) (fun _ : ℕ => 1) 1 := by
+    refine ⟨fun n hn => ?_, fun n => by norm_num, fun n => by norm_num⟩
+    unfold decay
+    norm_num
+  refine ⟨fun _ => 1, fun _ => 1, 1, hR, ?_⟩
+  intro hK
+  have hrad := (kashaRule_iff_rad_zero hR).mp hK 1 (by norm_num) (by norm_num)
+  norm_num at hrad
+/-- Plan §5.2 #20 — non-vacuity of the description **at a positive excitation level**: the ladder
+with `rad 0 = 1`, `rad n = 0` for `n ≥ 1`, `ic ≡ 1` is admissible at `N = 1` and satisfies the
+exact rule there (K1's `kashaRule_of_rad_zero`), so the description `KashaDescriptor` is realized
+at a positive level (via `⟨1, ·⟩`).
 
-set_option linter.unusedVariables false in
-
-/-- Plan §4.2 #25. If every level above the lowest is nonradiative, the leak vanishes: the exact
-rule holds (the idealization behind Kasha's rule; the `RateData` premise is part of the
-description layer's signature — the proof consumes `hzero` only). -/
-theorem kashaRule_of_rad_zero {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N)
-    (hzero : ∀ i, 1 ≤ i → i ≤ N → rad i = 0) : KashaRule rad ic N := by
-  unfold KashaRule upperYield
-  refine Finset.sum_eq_zero fun i hi => ?_
-  obtain ⟨hi1, hiN⟩ := Finset.mem_Icc.mp hi
-  unfold emitYield radBranch
-  rw [hzero i hi1 hiN]
+Statement strengthened in the 2026-09-21 review-fix round (plan §3.1; review finding M1 of
+`review/FULL-REVIEW-2026-09-21.md`): the delivered form `∃ rad ic, KashaDescriptor rad ic` was
+**trivially true of every ladder** — `KashaRule · · 0` holds unconditionally (`upperYield_zero`:
+at excitation level `0` there is no upper level to leak), so `N = 0` witnessed the description
+for arbitrary rates and the row, as stated, could not fail. The strengthened conclusion pins
+admissibility and the exact rule at the positive excitation level `N = 1` that the witness below
+always delivered; the witness itself is unchanged. -/
+theorem kashaDescriptor_nonvacuous :
+    ∃ rad ic : ℕ → ℝ, RateData rad ic 1 ∧ KashaRule rad ic 1 := by
+  have hR : RateData (fun n : ℕ => if n = 0 then (1 : ℝ) else 0) (fun _ : ℕ => 1) 1 := by
+    refine ⟨fun n hn => ?_, fun n => ?_, fun n => by norm_num⟩
+    · interval_cases n <;> norm_num [decay]
+    · split_ifs <;> norm_num
+  refine ⟨fun n : ℕ => if n = 0 then (1 : ℝ) else 0, fun _ : ℕ => 1, hR, ?_⟩
+  refine kashaRule_of_rad_zero hR ?_
+  intro i hi1 hiN
+  have hi : i = 1 := by omega
+  subst hi
   simp
+/-- Plan §5.2 #21. The exact rule implies its tolerance form (for nonnegative tolerance). -/
+theorem kashaWithin_of_kashaRule {rad ic : ℕ → ℝ} {N : ℕ} {tol : ℝ} (h : RateData rad ic N)
+    (htol : 0 ≤ tol) (hK : KashaRule rad ic N) : KashaWithin rad ic tol N := by
+  have hu : upperYield rad ic N = 0 := hK
+  rw [KashaWithin, hu]
+  exact mul_nonneg htol (fluoYield_nonneg h)
+/-- Plan §5.2 #22. The leak is bounded by the sum of the upper levels' radiative branches. -/
+theorem upperYield_le_sum_radBranch {rad ic : ℕ → ℝ} {N : ℕ} (h : RateData rad ic N) :
+    upperYield rad ic N ≤ ∑ i ∈ Finset.Icc 1 N, radBranch rad ic i := by
+  unfold upperYield
+  exact Finset.sum_le_sum fun i hi => emitYield_le_radBranch h (Finset.mem_Icc.mp hi).2
 end Kasha
 
 end PhotoLean
