@@ -1,56 +1,61 @@
 /-
-PhotoLean.KashaVavilov.Basic — KV1, the description layer of the Kasha–Vavilov theory.
+PhotoLean.KashaVavilov.Criterion — KV2, the D2 core: Kasha versus Kasha–Vavilov independence.
 
-This theory is the home of adjudication target **D2** of the photophysics batch: the logical
-independence of **Kasha's rule** (emission only from the lowest excited state of a given
-multiplicity) from **Vavilov's rule** (the fluorescence quantum yield is independent of the
-excitation wavelength). The Kasha base is reused by import — `PhotoLean.Kasha.Basic` fixes the
-finite excited-state ladder, its branching probabilities, the observables `fluoYield`,
-`upperYield`, `specFrac` and the predicates `KashaRule`, `VavilovAt`, `VavilovUpTo`, and
-`PhotoLean.Kasha.Criterion` proves the laws of that cascade; nothing under `PhotoLean/Kasha/*` is
-modified here (plan §1.2, §11).
+This is the headline module of the theory and of adjudication target **D2** of the photophysics
+batch. Kasha's rule (emission only from the lowest excited state of a given multiplicity) and
+Vavilov's rule (the fluorescence quantum yield is independent of the excitation wavelength) are
+run together in the textbooks and are often treated as one statement; the delivered
+`PhotoLean.Kasha.Criterion` already contains the conditional equivalence
+`kashaRule_iff_vavilovUpTo` (with a loss channel at the lowest level the two closed rules
+coincide). D2 adjudicates the **pair** (plan §1.1):
 
-This module is the description layer of the theory (milestone KV1, plan §4 rows KV-B1–KV-B7). It
-adds exactly one new object — the spectral predicate `SpecSame`, the normalized spectra of two
-excitation levels agreeing on the levels the two ladders share — and proves the rules of the
-delivered observables that the D2 core consumes: the premise-bundle restriction `rateData_mono`,
-the pure index split of the total yield (KV-B2, the delivered sibling
-`Kasha.fluoYield_eq_low_add_upper` re-proved **without** its decorative `RateData` premise, per
-the plan's weakest-premise standard), the two spectral corollaries of the exact rule, the descent
-of the exact rule to lower excitation levels, and the exact rule's implication of the spectral
-form of Vavilov's rule.
+* pointwise, the two predicates are **logically independent** — each has an admissible witness
+  where it holds and the other fails (rows KV-C1, KV-C2), and both witnesses sit at the positive
+  excitation level `N = 1` **inside the lossy regime** `0 < ic 0`, so the independence is not a
+  degenerate corner (the M1 lesson applied prospectively);
+* they coincide **exactly** under the closed quantification plus the loss premise — the delivered
+  `Kasha.kashaRule_iff_vavilovUpTo`, re-stated as the third conjunct of the headline `d2_verdict`
+  (KV-C4);
+* at `ic 0 = 0` the closed forms **separate** (KV-C3): the yield is identically `1`
+  (`Kasha.fluoYield_eq_one_sub_loss`), Vavilov's rule holds vacuously and Kasha's rule fails, so
+  the `0 < ic 0` premise of the equivalence is load-bearing.
 
-Honesty note (plan §3.1 entry 0, literature note): the canonical Vavilov rule quantifies over the
-quantum **yield** only (LITERATURE S3, Birks p. 392). `SpecSame` is **this theory's own**
-spectral predicate and that reading must not be attributed to Vavilov; it is used here as the
-spectral form of the same independence claim, and every row that consumes it says so.
+The remaining rows sharpen the same picture: the cascade is positive exactly when every
+nonradiative rate above the level is (KV-C5), a level-resolved yield is positive exactly for a
+radiative level reached by a positive cascade (KV-C6), and — the anti-Kasha boundary — a
+**violation of Kasha's rule is always observable** in this model: the leak is positive precisely
+when the rule fails (KV-C7). KV-C7 is the only row whose proof is not index arithmetic: it needs
+the *maximal emitter* (KV-C7b), the largest radiative level of `[1, N]`, which has every level
+above it nonradiative, converts with certainty (`icBranch = 1`, by the positivity of the total
+decay rate in `RateData`) and therefore leaks a positive amount (KV-C7a).
 
-What is NOT derived here: the ladder model, the branching reading of the rates and the
-identification of the observables with spectroscopic data — modelling assumptions inherited from
-`PhotoLean.Kasha.Basic` (plan §9). Every positivity is an explicit hypothesis: `Kasha.RateData`
-on every physical row, and the row-specific premises `0 < fluoYield`, `1 ≤ i` that the totalized
-division genuinely needs (plan §8 — dropping them would be a false statement, not a stronger one).
+What is NOT derived here: the ladder model itself and the identification of `ic 0` with the lowest
+state's loss channel are inherited modelling assumptions (plan §9); every positivity stays an
+explicit hypothesis (`Kasha.RateData` on every row), and the numeric witness values are the ones
+pre-computed and proved in `theories/KashaVavilov/probes/KashaVavilov-api-probe.lean` — kernel
+computation on rational literals, no runtime evaluation enters any theorem.
 
-Statement authority: every definition body and every theorem signature below is taken word for
-word from `theories/KashaVavilov/probes/KashaVavilov-statement-skeleton.lean` (the frozen Phase-1
-authority, sha256
-`5a51614d80d8340d76b605657802152f6574ad40c31aa6eb9e8d373d65dfdb15`, 29 declarations), which
-transcribes `theories/KashaVavilov/plan.md` §4. The fidelity checker
-`python3 theories/BEP/probes/bep-fidelity.py --theory KashaVavilov` compares the two word for
-word. Note deliberately: the two keyword literals that `proofs/scripts/check.sh --strict` scans
-for are not spelled out anywhere in this file — the scan covers `PhotoLean/**/*.lean` including
-block comments, so writing them (even in prose) would be a false-positive FAIL.
+Statement authority: every theorem signature below is taken word for word from
+`theories/KashaVavilov/probes/KashaVavilov-statement-skeleton.lean` (the frozen Phase-1 authority,
+sha256 `5a51614d80d8340d76b605657802152f6574ad40c31aa6eb9e8d373d65dfdb15`, 29 declarations), which
+transcribes `theories/KashaVavilov/plan.md` §4. The helper lemmas `icBranch_eq_one_of_rad_zero`
+and `cascade_eq_one_of_rad_zero_above` are auxiliary declarations of this module (delivered rows
+only, no new statement of the authority). Note deliberately: the two keyword literals that
+`proofs/scripts/check.sh --strict` scans for are not spelled out anywhere in this file — the scan
+covers `PhotoLean/**/*.lean` including block comments, so writing them (even in prose) would be a
+false-positive FAIL.
 
-Plan locus: `theories/KashaVavilov/plan.md` §4 (KV-B rows), sprint KV1; board
+Plan locus: `theories/KashaVavilov/plan.md` §4 (KV-C rows), sprint KV2; board
 `theories/KashaVavilov/TASKS.md`. Acceptance commands:
 
-    proofs/scripts/lake build PhotoLean.KashaVavilov.Basic
-    proofs/scripts/check.sh --strict PhotoLean.KashaVavilov.Basic
-    proofs/scripts/axioms.sh PhotoLean.KashaVavilov.Basic PhotoLean.KashaVavilov.<theorem>
+    proofs/scripts/lake build PhotoLean.KashaVavilov.Criterion
+    proofs/scripts/check.sh --strict PhotoLean.KashaVavilov.Criterion
+    proofs/scripts/axioms.sh PhotoLean.KashaVavilov.Criterion PhotoLean.KashaVavilov.d2_verdict
 
 The delivered file contains no unfinished-proof placeholder and no custom axiomatic declaration;
 `#print axioms` of every theorem below lists at most `propext`, `Classical.choice`, `Quot.sound`.
 -/
+import PhotoLean.KashaVavilov.Basic
 import Mathlib
 import PhotoLean.Kasha.Basic
 import PhotoLean.Kasha.Criterion
@@ -64,89 +69,281 @@ namespace PhotoLean
 
 namespace KashaVavilov
 
-/-! ## KV1 — description layer (plan §4, rows KV-B1–KV-B7) -/
+/-! ## The independence witnesses (plan §4, rows KV-C1–KV-C4) -/
 
-/-- Plan section 4, row KV-B1 — the new predicate of this theory: the normalized spectra at two
-excitation levels agree on the common levels (pairwise spectral agreement). This is the theory's
-own spectral predicate, not Vavilov's rule (plan §3.1 entry 0). -/
-def SpecSame (rad ic : ℕ → ℝ) (M N : ℕ) : Prop :=
-  ∀ i, i ≤ M → i ≤ N → Kasha.specFrac rad ic i M = Kasha.specFrac rad ic i N
+/-- Plan section 4, row KV-C1 — first independence direction: Kasha's rule does not imply
+Vavilov's rule. Witness `rad = fun n => if n = 1 then 0 else 1`, `ic = fun _ => 1` with
+`fluoYield 1 = 1/2` and `fluoYield 2 = 3/4` (both pre-computed in the API probe); admissibility by
+`interval_cases` on the literal ladder. The witness sits at the positive excitation level `N = 1`
+inside the lossy regime (`ic 0 = 1 > 0`): the independence is not the degenerate corner (the M1
+lesson applied prospectively). -/
+theorem kashaRule_not_implies_vavilovAt :
+    ∃ rad ic : ℕ → ℝ, Kasha.RateData rad ic 2 ∧ Kasha.KashaRule rad ic 1 ∧
+      ¬ Kasha.VavilovAt rad ic 1 ∧ 0 < ic 0 := by
+  have hR : Kasha.RateData (fun n => if n = 1 then (0 : ℝ) else 1) (fun _ => 1) 2 := by
+    refine ⟨fun n hn => ?_, fun n => ?_, fun n => ?_⟩
+    · interval_cases n <;> norm_num [Kasha.decay]
+    · by_cases hn : n = 1
+      · subst hn
+        norm_num
+      · rw [if_neg hn]
+        norm_num
+    · norm_num
+  have hR1 : Kasha.RateData (fun n => if n = 1 then (0 : ℝ) else 1) (fun _ => 1) 1 :=
+    rateData_mono hR (by norm_num)
+  refine ⟨fun n => if n = 1 then (0 : ℝ) else 1, fun _ => 1, hR, ?_, ?_, ?_⟩
+  · exact Kasha.kashaRule_of_rad_zero hR1 fun i hi1 hi2 => by
+      have hi : i = 1 := by omega
+      subst hi
+      norm_num
+  · intro hV
+    have h1 : Kasha.fluoYield (fun n => if n = 1 then (0 : ℝ) else 1) (fun _ => 1) 1 = 1 / 2 := by
+      norm_num [Kasha.fluoYield, Kasha.emitYield, Kasha.cascade, Kasha.radBranch, Kasha.icBranch,
+        Kasha.decay, Finset.sum_range_succ, Finset.sum_range_one, Finset.sum_Icc_succ_top,
+        Finset.sum_singleton, Finset.prod_Icc_succ_top, Finset.Icc_self, Finset.prod_singleton]
+    have h2 : Kasha.fluoYield (fun n => if n = 1 then (0 : ℝ) else 1) (fun _ => 1) 2 = 3 / 4 := by
+      norm_num [Kasha.fluoYield, Kasha.emitYield, Kasha.cascade, Kasha.radBranch, Kasha.icBranch,
+        Kasha.decay, Finset.sum_range_succ, Finset.sum_range_one, Finset.sum_Icc_succ_top,
+        Finset.sum_singleton, Finset.prod_Icc_succ_top, Finset.Icc_self, Finset.prod_singleton]
+    have hV' : Kasha.fluoYield (fun n => if n = 1 then (0 : ℝ) else 1) (fun _ => 1) (1 + 1) =
+        Kasha.fluoYield (fun n => if n = 1 then (0 : ℝ) else 1) (fun _ => 1) 1 := hV
+    rw [h1, h2] at hV'
+    norm_num at hV'
+  · norm_num
 
-/-- Plan section 4, row KV-B2 — the total yield splits into the lowest level's emission and the
-leak; pure `Finset.range`/`Icc` split, no premises (totalized). The delivered sibling
-`Kasha.fluoYield_eq_low_add_upper` carries a `RateData` signature premise that this identity does
-not consume, so the row is proved here in its weakest-premise form (plan §3.1/§8 standard); the
-index identity itself is `range (N+1) = {0} ∪ Icc 1 N`. -/
-theorem fluoYield_eq_emitYield_zero_add_upperYield (rad ic : ℕ → ℝ) (N : ℕ) :
-    Kasha.fluoYield rad ic N = Kasha.emitYield rad ic 0 N + Kasha.upperYield rad ic N := by
-  have hrange : Finset.range (N + 1) = insert 0 (Finset.Icc 1 N) := by
-    ext i
-    simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
-    omega
-  unfold Kasha.fluoYield Kasha.upperYield
-  rw [hrange, Finset.sum_insert (by simp)]
+/-- Plan section 4, row KV-C2 — second independence direction: Vavilov's rule does not imply
+Kasha's rule. Witness `rad = fun n => if n = 2 then 0 else 1`, `ic = fun _ => 1` with
+`fluoYield 1 = fluoYield 2 = 3/4` (the API probe's pre-computed values) while `rad 1 = 1 > 0`
+refutes the exact rule by `Kasha.not_kashaRule_of_rad_pos`; `norm_num`, admissibility by
+`interval_cases`. -/
+theorem vavilovAt_not_implies_kashaRule :
+    ∃ rad ic : ℕ → ℝ, Kasha.RateData rad ic 2 ∧ Kasha.VavilovAt rad ic 1 ∧
+      ¬ Kasha.KashaRule rad ic 1 ∧ 0 < ic 0 := by
+  have hR : Kasha.RateData (fun n => if n = 2 then (0 : ℝ) else 1) (fun _ => 1) 2 := by
+    refine ⟨fun n hn => ?_, fun n => ?_, fun n => ?_⟩
+    · interval_cases n <;> norm_num [Kasha.decay]
+    · by_cases hn : n = 2
+      · subst hn
+        norm_num
+      · rw [if_neg hn]
+        norm_num
+    · norm_num
+  have hR1 : Kasha.RateData (fun n => if n = 2 then (0 : ℝ) else 1) (fun _ => 1) 1 :=
+    rateData_mono hR (by norm_num)
+  refine ⟨fun n => if n = 2 then (0 : ℝ) else 1, fun _ => 1, hR, ?_, ?_, ?_⟩
+  · have h1 : Kasha.fluoYield (fun n => if n = 2 then (0 : ℝ) else 1) (fun _ => 1) 1 = 3 / 4 := by
+      norm_num [Kasha.fluoYield, Kasha.emitYield, Kasha.cascade, Kasha.radBranch, Kasha.icBranch,
+        Kasha.decay, Finset.sum_range_succ, Finset.sum_range_one, Finset.sum_Icc_succ_top,
+        Finset.sum_singleton, Finset.prod_Icc_succ_top, Finset.Icc_self, Finset.prod_singleton]
+    have h2 : Kasha.fluoYield (fun n => if n = 2 then (0 : ℝ) else 1) (fun _ => 1) 2 = 3 / 4 := by
+      norm_num [Kasha.fluoYield, Kasha.emitYield, Kasha.cascade, Kasha.radBranch, Kasha.icBranch,
+        Kasha.decay, Finset.sum_range_succ, Finset.sum_range_one, Finset.sum_Icc_succ_top,
+        Finset.sum_singleton, Finset.prod_Icc_succ_top, Finset.Icc_self, Finset.prod_singleton]
+    show Kasha.fluoYield (fun n => if n = 2 then (0 : ℝ) else 1) (fun _ => 1) (1 + 1) =
+      Kasha.fluoYield (fun n => if n = 2 then (0 : ℝ) else 1) (fun _ => 1) 1
+    rw [h1, h2]
+  · have hpos1 : 0 < (fun n => if n = 2 then (0 : ℝ) else 1) 1 := by norm_num
+    exact Kasha.not_kashaRule_of_rad_pos (i := 1) hR1 (by norm_num) (by norm_num) hpos1
+  · norm_num
 
-/-- Plan section 4, row KV-B3 — premise-bundle restriction: the standing physical premises at
-level `N` restrict to any lower level `M ≤ N`. -/
-theorem rateData_mono {rad ic : ℕ → ℝ} {M N : ℕ} (h : Kasha.RateData rad ic N) (hMN : M ≤ N) :
-    Kasha.RateData rad ic M :=
-  ⟨fun n hn => h.decay_pos n (le_trans hn hMN), h.rad_nonneg, h.ic_nonneg⟩
+/-- Plan section 4, row KV-C3 — the `0 < ic 0` premise of the delivered equivalence is
+load-bearing: at `ic 0 = 0` the yield is identically `1` (`Kasha.fluoYield_eq_one_sub_loss`),
+Vavilov's rule holds vacuously, and Kasha's rule fails. Witness `rad = fun _ => 1`,
+`ic = fun n => if n = 0 then 0 else 1`, with `fluoYield 0 = fluoYield 1 = 1` (the API probe's
+pre-computed values) and `rad 1 = 1 > 0`. -/
+theorem lossless_separates_kasha_vavilov :
+    ∃ rad ic : ℕ → ℝ, Kasha.RateData rad ic 1 ∧ ic 0 = 0 ∧ Kasha.VavilovUpTo rad ic 1 ∧
+      ¬ Kasha.KashaRule rad ic 1 := by
+  have hR : Kasha.RateData (fun _ : ℕ => (1 : ℝ)) (fun n => if n = 0 then (0 : ℝ) else 1) 1 := by
+    refine ⟨fun n hn => ?_, fun n => ?_, fun n => ?_⟩
+    · interval_cases n <;> norm_num [Kasha.decay]
+    · norm_num
+    · by_cases hn : n = 0
+      · subst hn
+        norm_num
+      · rw [if_neg hn]
+        norm_num
+  refine ⟨fun _ : ℕ => (1 : ℝ), fun n => if n = 0 then (0 : ℝ) else 1, hR, by norm_num, ?_, ?_⟩
+  · intro i hi
+    interval_cases i
+    have h0 : Kasha.fluoYield (fun _ : ℕ => (1 : ℝ))
+        (fun n => if n = 0 then (0 : ℝ) else 1) 0 = 1 := by
+      norm_num [Kasha.fluoYield, Kasha.emitYield, Kasha.cascade, Kasha.radBranch, Kasha.icBranch,
+        Kasha.decay, Finset.sum_range_succ, Finset.sum_range_one, Finset.sum_Icc_succ_top,
+        Finset.sum_singleton, Finset.prod_Icc_succ_top, Finset.Icc_self, Finset.prod_singleton]
+    have h1 : Kasha.fluoYield (fun _ : ℕ => (1 : ℝ))
+        (fun n => if n = 0 then (0 : ℝ) else 1) 1 = 1 := by
+      norm_num [Kasha.fluoYield, Kasha.emitYield, Kasha.cascade, Kasha.radBranch, Kasha.icBranch,
+        Kasha.decay, Finset.sum_range_succ, Finset.sum_range_one, Finset.sum_Icc_succ_top,
+        Finset.sum_singleton, Finset.prod_Icc_succ_top, Finset.Icc_self, Finset.prod_singleton]
+    show Kasha.fluoYield (fun _ : ℕ => (1 : ℝ)) (fun n => if n = 0 then (0 : ℝ) else 1) (0 + 1) =
+      Kasha.fluoYield (fun _ : ℕ => (1 : ℝ)) (fun n => if n = 0 then (0 : ℝ) else 1) 0
+    rw [h0, h1]
+  · have hpos1 : 0 < (fun _ : ℕ => (1 : ℝ)) 1 := by norm_num
+    exact Kasha.not_kashaRule_of_rad_pos (i := 1) hR (by norm_num) (by norm_num) hpos1
 
-/-- Plan section 4, row KV-B4 — under the exact Kasha rule the lowest level carries the whole
-normalized spectrum. The premise `0 < fluoYield` is load-bearing: `specFrac` is totalized division
-(plan §8). Proof route: `Kasha.kashaRule_iff_rad_zero` + `radBranch = 0` + `div_self`. The
-`RateData` bundle was dropped in the Phase-3 premise audit (plan §3.1 entry 2, 2026-09-23): it
-was never consumed — the index split KV-B2 and the nonzero denominator suffice; the stripped form
-was re-proved before the edit. -/
-theorem specFrac_zero_of_kashaRule {rad ic : ℕ → ℝ} {N : ℕ}
-    (hK : Kasha.KashaRule rad ic N) (hpos : 0 < Kasha.fluoYield rad ic N) :
-    Kasha.specFrac rad ic 0 N = 1 := by
-  have hsplit := fluoYield_eq_emitYield_zero_add_upperYield rad ic N
-  have hu : Kasha.upperYield rad ic N = 0 := hK
-  have hlow : Kasha.emitYield rad ic 0 N = Kasha.fluoYield rad ic N := by linarith
-  have hF : Kasha.fluoYield rad ic N ≠ 0 := ne_of_gt hpos
-  unfold Kasha.specFrac
-  rw [hlow]
-  exact div_self hF
+-- Linter note: the suppression below covers ONLY lambda-binder noise — the third conjunct's
+-- `∀ rad ic N` binders are required by the shape of the re-stated `Kasha.kashaRule_iff_vavilovUpTo`
+-- and are not premises (verifier run 1, W7/L2). Renaming them to `_rad` would break signature
+-- fidelity with the authority. No premise is hidden here.
+set_option linter.unusedVariables false in
+/-- Plan section 4, row KV-C4 — **the D2 adjudication headline**: the two rules are pointwise
+independent in both directions (KV-C1, KV-C2), they coincide exactly under the closed
+quantification plus the loss premise (the delivered `Kasha.kashaRule_iff_vavilovUpTo` re-stated),
+and the lossless corner separates the closed forms (KV-C3). One conjunct per component row. -/
+theorem d2_verdict :
+    (∃ rad ic : ℕ → ℝ, Kasha.RateData rad ic 2 ∧ Kasha.KashaRule rad ic 1 ∧
+      ¬ Kasha.VavilovAt rad ic 1 ∧ 0 < ic 0) ∧
+    (∃ rad ic : ℕ → ℝ, Kasha.RateData rad ic 2 ∧ Kasha.VavilovAt rad ic 1 ∧
+      ¬ Kasha.KashaRule rad ic 1 ∧ 0 < ic 0) ∧
+    (∀ rad ic : ℕ → ℝ, ∀ N : ℕ, Kasha.RateData rad ic N → 0 < ic 0 →
+      (Kasha.KashaRule rad ic N ↔ Kasha.VavilovUpTo rad ic N)) ∧
+    (∃ rad ic : ℕ → ℝ, Kasha.RateData rad ic 1 ∧ ic 0 = 0 ∧ Kasha.VavilovUpTo rad ic 1 ∧
+      ¬ Kasha.KashaRule rad ic 1) :=
+  ⟨kashaRule_not_implies_vavilovAt, vavilovAt_not_implies_kashaRule,
+    fun rad ic N h h0 => Kasha.kashaRule_iff_vavilovUpTo h h0, lossless_separates_kasha_vavilov⟩
 
-/-- Plan section 4, row KV-B5 — under the exact Kasha rule every upper level carries none of the
-normalized spectrum. The premise `1 ≤ i` is load-bearing: the exact rule says nothing about the
-lowest level, which carries everything by KV-B4. Proof route: `Kasha.kashaRule_iff_rad_zero` +
-`radBranch = 0` + `zero_div`. -/
-theorem specFrac_succ_of_kashaRule {rad ic : ℕ → ℝ} {N i : ℕ} (h : Kasha.RateData rad ic N)
-    (hK : Kasha.KashaRule rad ic N) (hi1 : 1 ≤ i) (hiN : i ≤ N) :
-    Kasha.specFrac rad ic i N = 0 := by
-  have hrad : rad i = 0 := (Kasha.kashaRule_iff_rad_zero h).mp hK i hi1 hiN
-  have hemit : Kasha.emitYield rad ic i N = 0 := by
+/-! ## The observability rows (plan §4, rows KV-C5–KV-C7) -/
+
+/-- Plan section 4, row KV-C5 — positivity of the cascade is exactly the positivity of every
+nonradiative rate above level `i`. Both directions are product algebra: a positive product has
+positive factors (`Finset.mul_prod_erase` on an otherwise nonnegative product), and a product of
+positive factors is positive (`Finset.prod_pos`). The premise `hi : i ≤ N` was dropped in the
+Phase-3 premise audit (plan §3.1 entry 2, 2026-09-23): the product's own membership hypothesis
+supplies `j ≤ N`, and for `i > N` the row degenerates consistently (empty product `1 > 0`,
+vacuous right-hand side); the stripped form was re-proved before the edit. -/
+theorem cascade_pos_iff {rad ic : ℕ → ℝ} {N i : ℕ} (h : Kasha.RateData rad ic N) :
+    (0 < Kasha.cascade rad ic i N ↔ ∀ j, i + 1 ≤ j → j ≤ N → 0 < ic j) := by
+  unfold Kasha.cascade
+  constructor
+  · intro hpos j hj1 hjN
+    have hnonneg : ∀ k ∈ Finset.Icc (i + 1) N, 0 ≤ Kasha.icBranch rad ic k := fun k hk =>
+      Kasha.icBranch_nonneg h (Finset.mem_Icc.mp hk).2
+    have hpos' : 0 < ∏ k ∈ Finset.Icc (i + 1) N, Kasha.icBranch rad ic k := hpos
+    have hmem : j ∈ Finset.Icc (i + 1) N := Finset.mem_Icc.mpr ⟨hj1, hjN⟩
+    have hrest : 0 ≤ ∏ k ∈ (Finset.Icc (i + 1) N).erase j, Kasha.icBranch rad ic k :=
+      Finset.prod_nonneg fun k hk => hnonneg k (Finset.mem_of_mem_erase hk)
+    have hfac : 0 < Kasha.icBranch rad ic j := by
+      by_contra hc
+      have hle : Kasha.icBranch rad ic j * (∏ k ∈ (Finset.Icc (i + 1) N).erase j,
+          Kasha.icBranch rad ic k) ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hc) hrest
+      rw [Finset.mul_prod_erase _ _ hmem] at hle
+      linarith
+    have hdec : 0 < Kasha.decay rad ic j := h.decay_pos j hjN
+    unfold Kasha.icBranch at hfac
+    exact (div_pos_iff_of_pos_right hdec).mp hfac
+  · intro hic
+    exact Finset.prod_pos fun j hj => by
+      obtain ⟨hj1, hjN⟩ := Finset.mem_Icc.mp hj
+      unfold Kasha.icBranch
+      exact div_pos (hic j hj1 hjN) (h.decay_pos j hjN)
+
+/-- Plan section 4, row KV-C6 — positivity of a level-resolved emission yield is exactly a
+radiative level reached by a positive cascade. `emitYield i N = radBranch i · cascade i N` and
+`radBranch i > 0` is `rad i > 0` under the positive total decay rate of `RateData`; the `→`
+direction also reads the positivity of the cascade off the positive product. -/
+theorem emitYield_pos_iff {rad ic : ℕ → ℝ} {N i : ℕ} (h : Kasha.RateData rad ic N) (hi : i ≤ N) :
+    (0 < Kasha.emitYield rad ic i N ↔ 0 < rad i ∧ 0 < Kasha.cascade rad ic i N) := by
+  have hR : 0 < Kasha.radBranch rad ic i ↔ 0 < rad i := by
+    unfold Kasha.radBranch
+    exact div_pos_iff_of_pos_right (h.decay_pos i hi)
+  have hRnn : 0 ≤ Kasha.radBranch rad ic i := Kasha.radBranch_nonneg h hi
+  have hCnn : 0 ≤ Kasha.cascade rad ic i N := Kasha.cascade_nonneg h hi
+  have hem : Kasha.emitYield rad ic i N = Kasha.radBranch rad ic i * Kasha.cascade rad ic i N := rfl
+  rw [hem]
+  exact ⟨fun hp => ⟨hR.mp (pos_of_mul_pos_left hp hCnn), pos_of_mul_pos_right hp hRnn⟩,
+    fun hp => mul_pos (hR.mpr hp.1) hp.2⟩
+
+/-- Auxiliary row of this module (no statement of the authority): above its last radiative level
+the ladder converts with certainty, i.e. every nonradiative branch is `1`. This is the engine of
+KV-C7a: `rad j = 0` with `decay j > 0` forces `icBranch j = 1`. -/
+theorem icBranch_eq_one_of_rad_zero {rad ic : ℕ → ℝ} {N i j : ℕ} (h : Kasha.RateData rad ic N)
+    (habove : ∀ k, i < k → k ≤ N → rad k = 0) (hij : i < j) (hjN : j ≤ N) :
+    Kasha.icBranch rad ic j = 1 := by
+  have hrad : rad j = 0 := habove j hij hjN
+  have hdec : Kasha.decay rad ic j = ic j := by
+    rw [Kasha.decay_eq_rad_add_ic, hrad, zero_add]
+  have hdecpos : 0 < Kasha.decay rad ic j := h.decay_pos j hjN
+  unfold Kasha.icBranch
+  rw [hdec]
+  exact div_self (ne_of_gt (by rwa [hdec] at hdecpos))
+
+/-- Auxiliary row of this module (no statement of the authority): with every level above `i`
+nonradiative, the cascade from `i` to `N` is `1` — the product of unit factors, the base case
+being `Kasha.cascade_self`. -/
+theorem cascade_eq_one_of_rad_zero_above {rad ic : ℕ → ℝ} {N i : ℕ} (h : Kasha.RateData rad ic N)
+    (hiN : i ≤ N) (habove : ∀ j, i < j → j ≤ N → rad j = 0) :
+    Kasha.cascade rad ic i N = 1 := by
+  rcases eq_or_lt_of_le hiN with rfl | hlt
+  · exact Kasha.cascade_self rad ic i
+  · unfold Kasha.cascade
+    rw [Finset.prod_eq_one]
+    intro j hj
+    obtain ⟨hj1, hjN⟩ := Finset.mem_Icc.mp hj
+    exact icBranch_eq_one_of_rad_zero h habove (by omega) hjN
+
+/-- Plan section 4, row KV-C7a (sub-row of KV-C7) — a radiative level above the lowest one whose
+higher levels are all nonradiative makes the leak positive: its `icBranch` factors above are all
+`1` (by `RateData.decay_pos`), so its cascade is `1`, its `emitYield` is the positive
+`radBranch i` and a single positive summand inside a nonnegative sum bounds `Kasha.upperYield`
+away from `0`. -/
+theorem upperYield_pos_of_rad_pos {rad ic : ℕ → ℝ} {N i : ℕ} (h : Kasha.RateData rad ic N)
+    (hi1 : 1 ≤ i) (hiN : i ≤ N) (hrad : 0 < rad i) (habove : ∀ j, i < j → j ≤ N → rad j = 0) :
+    0 < Kasha.upperYield rad ic N := by
+  have hcasc : Kasha.cascade rad ic i N = 1 :=
+    cascade_eq_one_of_rad_zero_above h hiN habove
+  have hemit : 0 < Kasha.emitYield rad ic i N := by
     unfold Kasha.emitYield Kasha.radBranch
-    rw [hrad, zero_div, zero_mul]
-  unfold Kasha.specFrac
-  rw [hemit, zero_div]
+    rw [hcasc, mul_one]
+    exact div_pos hrad (h.decay_pos i hiN)
+  have hmem : i ∈ Finset.Icc 1 N := Finset.mem_Icc.mpr ⟨hi1, hiN⟩
+  have hsingle : Kasha.emitYield rad ic i N ≤ Kasha.upperYield rad ic N := by
+    unfold Kasha.upperYield
+    exact Finset.single_le_sum (fun j hj => Kasha.emitYield_nonneg h (Finset.mem_Icc.mp hj).2) hmem
+  linarith
 
-/-- Plan section 4, row KV-B6 — the exact Kasha rule at level `N` descends to every lower level
-`M ≤ N`: the levels above `M` are a subset of the levels above `0`. -/
-theorem kashaRule_mono {rad ic : ℕ → ℝ} {M N : ℕ} (h : Kasha.RateData rad ic N) (hMN : M ≤ N)
-    (hK : Kasha.KashaRule rad ic N) : Kasha.KashaRule rad ic M :=
-  (Kasha.kashaRule_iff_rad_zero (rateData_mono h hMN)).mpr fun i hi1 hiM =>
-    (Kasha.kashaRule_iff_rad_zero h).mp hK i hi1 (le_trans hiM hMN)
+/-- Plan section 4, row KV-C7b (sub-row of KV-C7) — the maximal emitter exists: among the
+radiative levels of `[1, N]` there is a largest one, and every level above it is nonradiative.
+Proof route (plan §5): a maximal-element API over `{j ∈ Finset.Icc 1 N | 0 < rad j}`
+(`Finset.exists_max_image`, classical). Weakest-premise standard: only `rad`-nonnegativity is
+consumed (to read maximality as `rad j = 0` above), so no `RateData` bundle is taken. -/
+theorem exists_maximal_emitter {rad : ℕ → ℝ} {N : ℕ} (hnn : ∀ n, 0 ≤ rad n)
+    (h : ∃ i, 1 ≤ i ∧ i ≤ N ∧ 0 < rad i) :
+    ∃ i, 1 ≤ i ∧ i ≤ N ∧ 0 < rad i ∧ ∀ j, i < j → j ≤ N → rad j = 0 := by
+  obtain ⟨i0, hi01, hi0N, hi0p⟩ := h
+  obtain ⟨x, hxmem, hxmax⟩ :=
+    Finset.exists_max_image (Finset.filter (fun a => 0 < rad a) (Finset.Icc 1 N)) (fun a => a)
+      ⟨i0, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨hi01, hi0N⟩, hi0p⟩⟩
+  obtain ⟨hxIcc, hxp⟩ := Finset.mem_filter.mp hxmem
+  obtain ⟨hx1, hxN⟩ := Finset.mem_Icc.mp hxIcc
+  refine ⟨x, hx1, hxN, hxp, fun j hxj hjN => ?_⟩
+  by_contra hne
+  have hp : 0 < rad j := lt_of_le_of_ne (hnn j) (Ne.symm hne)
+  have hjm : j ∈ Finset.filter (fun a => 0 < rad a) (Finset.Icc 1 N) :=
+    Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by omega, hjN⟩, hp⟩
+  have hle : j ≤ x := hxmax j hjm
+  omega
 
-/-- Plan section 4, row KV-B7 — the exact rule gives the spectral Vavilov rule: under Kasha the
-spectrum is the delta at level `0` (KV-B4/KV-B5, the latter descended to every `M ≤ N` by
-KV-B6), hence excitation-independent. The premise `0 < fluoYield · M` is the load-bearing
-denominator hypothesis of KV-B4 (plan §8). -/
-theorem specSame_of_kashaRule {rad ic : ℕ → ℝ} {N : ℕ} (h : Kasha.RateData rad ic N)
-    (hpos : ∀ M, M ≤ N → 0 < Kasha.fluoYield rad ic M) (hK : Kasha.KashaRule rad ic N) :
-    ∀ M, M ≤ N → SpecSame rad ic M N := by
-  intro M hM i hiM hiN
-  have hM' : Kasha.RateData rad ic M := rateData_mono h hM
-  have hKM : Kasha.KashaRule rad ic M := kashaRule_mono h hM hK
-  by_cases hi0 : i = 0
-  · subst hi0
-    exact (specFrac_zero_of_kashaRule hKM (hpos M hM)).trans
-      (specFrac_zero_of_kashaRule hK (hpos N le_rfl)).symm
-  · have hi1 : 1 ≤ i := Nat.one_le_iff_ne_zero.mpr hi0
-    exact (specFrac_succ_of_kashaRule hM' hKM hi1 hiM).trans
-      (specFrac_succ_of_kashaRule h hK hi1 hiN).symm
+/-- Plan section 4, row KV-C7 — **the anti-Kasha boundary**: a violation of the rule is always
+observable in this model — the leak `Kasha.upperYield` is positive **iff** the exact rule fails.
+`→` is the contrapositive of `Kasha.upperYield_eq_zero_iff` plus KV-C6; `←` uses the maximal
+emitter (KV-C7b) read through `Kasha.kashaRule_iff_rad_zero`, whose cascade is `1` above it
+(KV-C7a). -/
+theorem antiKasha_observable_iff {rad ic : ℕ → ℝ} {N : ℕ} (h : Kasha.RateData rad ic N) :
+    (0 < Kasha.upperYield rad ic N ↔ ¬ Kasha.KashaRule rad ic N) := by
+  constructor
+  · intro hpos hK
+    exact absurd hK (ne_of_gt hpos)
+  · intro hK
+    have hex : ∃ i, 1 ≤ i ∧ i ≤ N ∧ 0 < rad i := by
+      by_contra hc
+      apply hK
+      refine (Kasha.kashaRule_iff_rad_zero h).mpr fun i hi1 hiN => ?_
+      by_contra hne
+      exact hc ⟨i, hi1, hiN, lt_of_le_of_ne (h.rad_nonneg i) (Ne.symm hne)⟩
+    obtain ⟨i, hi1, hiN, hirad, habove⟩ := exists_maximal_emitter h.rad_nonneg hex
+    exact upperYield_pos_of_rad_pos h hi1 hiN hirad habove
 
 end KashaVavilov
 
