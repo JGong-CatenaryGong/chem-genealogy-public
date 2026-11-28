@@ -1,0 +1,81 @@
+{
+  "schema_version": "chem-formalization-report-v1",
+  "task_id": "job_dce112656d9e2ed538dee368",
+  "theory_no": "TH-000041",
+  "theory_name": "Rehm–Weller Equation",
+  "module": "Theory",
+  "status": "locally_verified",
+  "source": {
+    "kind": "literature_reported",
+    "external_id": "TH-000041",
+    "statement_hash": "e16649ed125cd991e5ccbf44f08661a03de3a38c6c20034623ea6ec3b862f27c",
+    "original_declaration": "RehmWeller.Statement"
+  },
+  "fidelity": {
+    "domain": "给体–受体对。形式化为结构 RehmWeller.Pair，含 7 个实值分量：Eox（给体氧化电位）、Ered（受体还原电位）、E00（零–零激发能）、e（元电荷）、eps0（真空介电常数）、epsS（溶剂相对介电常数）、a（给体–受体间距）。",
+    "quantifiers": "∀ p : RehmWeller.Pair。与 Theory Card 的「对于给体–受体对」一致：全称量化、无额外前置条件。Theory Card 的 assumptions 与 premises 均为空，形式化没有添加任何前提。",
+    "conclusion": "deltaG p = p.Eox - p.Ered - p.E00 - p.e^2 / (4 * Real.pi * p.eps0 * p.epsS * p.a)，即 ΔG_ET = E_ox − E_red − E_00 − e²/(4π ε₀ ε_s a)。",
+    "additional_physical_premises": [],
+    "scope_changes": []
+  },
+  "proof_path": {
+    "method": "Rehm–Weller 方程在化学上是定义性关系：它用电位、激发能与库仑功定义转移自由能。因此 deltaG 按 Card 的右端定义，主定理由定义展开（rfl）给出，未引入任何桥接前提。有证明内容的部分单列：(1) 库仑功项在 e ≠ 0、ε₀ > 0、ε_s > 0、a > 0 下严格为正，由 sq_pos_of_ne_zero 给出分子正性、再用 mul_pos 逐层构造分母正性、最后 div_pos；(2) 零点条件与放能判据是同一等式的代数改写，用 linarith 证明。非平凡性由具体参数上的 norm_num / ring 计算给出。",
+    "used": true
+  },
+  "nontriviality": {
+    "check": "十个检查，覆盖每条主定理：(1) Pair 非空（pair_nonempty、Inhabited 实例）；(2) 主定理在具体参数上两端同时取到非零值 −1（statement_witness）；(3) 库仑功项在该参数下等于 1/(4π) 且严格为正（coulombWork_pos_example），并非常函数 0（coulombWork_not_identically_zero）；(4) ΔG_ET 可取负值（exists_negative_deltaG）与正值（exists_positive_deltaG），故非恒零（deltaG_not_identically_zero）；(5) 打开库仑项会改变 ΔG_ET（coulomb_effect_nontrivial）；(6) 零点条件（zero_iff_witness）与放能判据（exergonic_witness）各有非平凡见证。",
+    "lean_check": "RehmWeller.statement_witness, RehmWeller.coulombWork_not_identically_zero, RehmWeller.coulomb_effect_nontrivial, RehmWeller.exists_negative_deltaG, RehmWeller.exists_positive_deltaG, RehmWeller.zero_iff_witness, RehmWeller.exergonic_witness"
+  },
+  "axiom_audit": {
+    "RehmWeller.statement_holds": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.rehmWeller_equation": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.coulombWork_pos": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.deltaG_eq_zero_iff": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.exergonic_iff": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.pair_nonempty": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.statement_witness": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.coulombWork_pos_example": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.coulombWork_not_identically_zero": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.exists_negative_deltaG": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.exists_positive_deltaG": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.deltaG_not_identically_zero": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.coulomb_effect_nontrivial": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.zero_iff_witness": ["propext", "Classical.choice", "Quot.sound"],
+    "RehmWeller.exergonic_witness": ["propext", "Classical.choice", "Quot.sound"],
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "forbidden_axioms": [],
+    "sorry_or_admit": false,
+    "native_decide": false,
+    "unsafe": false
+  },
+  "modeling_choices": [
+    "所有分量取为实数 ℝ，并处在同一套固定单位制下。Theory Card 说该式成立「在明确的氧化还原与静电约定下」，但未写出这些约定；本形式化把电位与能量视为同一数值尺度上的实数（能量以 eV 计时即通常的 1 V ↔ 1 eV 约定），因此可以直接相减。这是建模选择，不是额外的物理前提。",
+    "元电荷 e、真空介电常数 eps0、溶剂相对介电常数 epsS、间距 a 一律作为 Pair 的实值字段处理，不固定其数值，也不断言任何具体体系的取值。",
+    "库仑功项严格按 Card 字面写成 e^2 / (4 * Real.pi * eps0 * epsS * a)，分母的乘法次序与 Card 的 4π ε₀ ε_s a 一致。",
+    "ΔG_ET 定义为该式右端，因此主定理按定义成立；这与 Card 的 origin_type = literature_reported 相符——Rehm–Weller 方程是热力学模型的定义式，不是可从更基本原理导出的定理。",
+    "非平凡性检查中 e = 0 的取值只用于把库仑项关掉，是退化检验，不对应真实体系，也不承载物理主张。",
+    "库仑项正性所需的 e ≠ 0、ε₀ > 0、ε_s > 0、a > 0 作为该条定理的显式假设给出，而不是全局加在 Pair 上，以免改变主定理的量词结构。"
+  ],
+  "self_check": {
+    "toolchain": "leanprover/lean4:v4.17.0",
+    "mathlib_revision": "v4.17.0",
+    "note": "提交机无外网，mathlib v4.17.0 已在工作区外预编译，故直接用 `lean` 对 mathlib 的 olean 逐模块编译，而不是 `lake build`（Lake 会在新构建根下重编整个 mathlib）。标准 Lake 工程中的等价命令为 `lake build Theory` 与 `lake env lean Proofs/Audit.lean`。",
+    "commands": [
+      "lean --version",
+      "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/selfcheck.ps1",
+      "lean Proofs/Audit.lean"
+    ],
+    "log_file": "selfcheck.log",
+    "result": "passed"
+  },
+  "gaps": [
+    "Theory Card 说该式成立「在明确的氧化还原与静电约定下」，但卡片本身没有给出这些约定：没有指定电位的参比电极与溶剂/电解质条件、没有指定 E_00 取哪一个激发态（单重态/三重态）、没有说明 a 是质心距还是最近接触距、也没有给库仑项的正负号约定。形式化因此按字面取算术差，并把解释集中记录在 modeling_choices 中。",
+    "Card 把电位（V）与能量（eV）放在同一条减法式里，隐含了 1 V ↔ 1 eV 的单位换算；Card 未声明单位制，形式化以「同一套单位制下的实数」吸收这一换算，未另行形式化 Faraday 常数。",
+    "Card 的 assumptions 与 premises 均为空，但 Rehm–Weller 方程的通常适用条件（同一溶剂与电解质、形成溶剂分离的离子对、给体–受体间无强电子耦合、激发态为单重态等）都没有进入卡片，也没有被形式化。形式化因此只证明所列等式，不对适用性作断言。"
+  ],
+  "non_claims": [
+    "No additional claims beyond the submitted statement.",
+    "本形式化不主张 Rehm–Weller 方程在真实体系中成立，也不主张任何具体给体–受体对的 ΔG_ET 数值；只主张在所给定义下该等式成立，以及由它代数地推出的若干结论。",
+    "e、ε₀、ε_s、a 作为任意实参数处理，未断言其物理取值。"
+  ]
+}
