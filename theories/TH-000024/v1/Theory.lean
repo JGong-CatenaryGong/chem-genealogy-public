@@ -1,303 +1,562 @@
 /-
-PhotoLean.BEP.Basic — B1, the description layer of the Bell–Evans–Polanyi theory.
+PhotoLean.BEP.Sharp — B3, the sharp-conditions layer of the Bell–Evans–Polanyi theory.
 
-The same equal-curvature two-parabola (Marcus-type) model of an elementary reaction step as
-`PhotoLean.Hammond.Basic`: one scalar reaction coordinate, a harmonic reactant surface at `q = 0`,
-a harmonic product surface at `q = 1`, both of curvature `2 * lam`, and the classical crossing
-point as the transition state. The driving force is `x = -ΔG°` (exergonic: `x > 0`), so the
-forward activation barrier is `eact lam x = (lam - x) ^ 2 / (4 * lam)`.
+`PhotoLean.BEP.Basic` describes the empirical BEP linear free-energy relation (the tangent line at
+thermoneutrality, its exact violation, the transfer coefficient, the tolerance radius, the minimax
+line, the regime classifier). This module sharpens that description into *exact* conditions:
 
-What is added here is the *description* layer of BEP as an empirical linear free-energy relation:
-the tangent line at thermoneutrality (`bepLine`), the exact violation of that line (`bepDefect`),
-the BEP/Brønsted/Leffler coefficient in **linear-response form** (`transfer`,
-`1 / 2 - x / (2 * lam)` — deliberately *not* the equivalent form `(lam - x) / (2 * lam)`, so that
-the identification with the transition-state coordinate `Hammond.tsCoord` is a theorem about this
-definition rather than a definitional restatement), its reverse-direction partner
-(`reverseTransfer`), the observable finite-difference slope (`secSlope`), the tolerance radius
-(`bepRadius`), the minimax line on a symmetric window (`bepBestLine`), the bound / window /
-exactness / optimality predicates, and the decidable regime classifier `epZone` with its nine
-`..._iff` characterizations.
+* §6.1 — the exact window on which the transfer coefficient stays inside the Evans–Polanyi bounds
+  (`epBounds_iff_region`, `epRegime_iff_strict`) and the two rows outside it
+  (`not_epBounds_of_lt_neg`, `not_epBounds_of_gt`), exactness of the line law
+  (`epExact_iff_degenerate`, `not_epLinearOn_of_ne_zero`), and a window where conformance fails;
+* §6.2 — the tolerance/radius theorem `epConformsOnWindow_iff_radius` (`w ≤ 2√(lam·tol)`, sharp:
+  the radius is attained, `epConformsOnWindow_at_radius`), plus window monotonicity and symmetry;
+* §6.3 — monotonicity in the reorganization energy (`bepDefect_antitone_lam`, `bepRadius_mono`,
+  `epConformsOnWindow_mono_lam`): a larger `lam` never enlarges the violation;
+* §6.4 — the minimax block: the best line keeps the error within `w²/(8·lam)`
+  (`bepBestLine_error`), no affine law does better (`epBestOnWindow_holds`, three-point
+  equioscillation), and the best line halves the tangent line's worst case
+  (`bepLine_worst_case`, `bepBestLine_halves`);
+* §6.5 — four hypothesis-necessity witnesses, exactly the witness set of the statement authority:
+  `bepDefect_zero_lam_witness` (`lam ≠ 0` in the defect identity), `bepDefect_neg_lam_witness`
+  (`0 < lam` in nonnegativity), `bepDefect_sign_flips` (the `lam < 0` sign flip) and
+  `secSlope_needs_h_ne_zero` (`h ≠ 0` in the mean-value identity). The sharp statements carry three
+  further premises — `0 < tol`, `a < b` and `0 < w` — for which the authority has **no** witness row;
+  the independent verifier produced kernel counterexamples for them outside this file;
+* AUX — the same minimax block in literal sup-norm (`sSup`) form, which is also the form the
+  equioscillation constant is stated in.
 
-Model assumptions that are NOT derived here (see `theories/BEP/plan.md` section 13): one scalar
-coordinate stands for molecular structure; the two curvatures are equal; the reorganization energy
-`lam` is held fixed across the compared family; the transition state is the classical crossing
-point (no tunneling, no recoupling); and the empirical BEP plot is taken against `ΔG°` rather than
-`ΔH`. The model is exact only in the degenerate case `lam = 0` (proved in `Sharp.lean` (B3):
-`epExact_iff_degenerate`); the honest statement of the linear law is the tolerance/window form
-(`EPConformsOnWindow`) delivered in B1 and sharpened in B3.
-
-Every physical premise (`lam ≠ 0`, `0 < lam`) is an explicit hypothesis **of the statement**, kept
-for signature fidelity with the authority `theories/BEP/probes/bep-statement-skeleton.lean`; some of
-those hypotheses are decorative rather than load-bearing — the statement itself holds without them —
-and where that is so it is stated at the declaration. Nothing is hidden in a definition either: the
-*conformance predicates* (`EPConforms`, `EPConformsOnWindow`, `EPBestOnWindow`, `EPDescriptor`)
-carry their positivity conditions (`0 < lam`, `0 < tol`, `0 < w`) **as conjuncts of the predicate by
-design** (plan §4.1), so a reader sees them in the predicate's type, and every theorem here that
-needs positivity states it explicitly in its signature as well. This file imports `Mathlib` only and
-is independent of the `PhotoLean.Marcus` and `PhotoLean.Hammond` modules; there is no unproved
-placeholder and no custom axiom anywhere in this file.
+Model assumptions (unchanged from `Basic.lean`; `theories/BEP/plan.md` §13): equal-curvature
+two-parabola model, one scalar reaction coordinate, classical crossing point as the transition
+state, `lam` fixed across the compared family, driving force `x = -ΔG°`. Every physical premise
+(`0 < lam`, `lam ≠ 0`, `0 < tol`, `0 ≤ w`, `0 < w`, `x ≠ 0`, `h ≠ 0`) is an explicit hypothesis of
+the statement that needs it; nothing is hidden in a definition. Four premises of the statement
+authority are physical bookkeeping rather than statement inputs — `x ≠ 0` in
+`bepDefect_antitone_lam` (both sides vanish at `x = 0`), `0 ≤ lam₁` in `bepRadius_mono`
+(`Real.sqrt_le_sqrt` is unconditional), `0 ≤ w` in `bepBestLine_error` (the pointwise bound does not
+use it) and `0 ≤ w` in `epConformsOnWindow_iff_radius` (not needed by the **statement** either: for
+`w < 0` the window `Set.Icc (-w) w` is empty, so its conformance condition is vacuous, while
+`w ≤ bepRadius lam tol` still holds because `0 ≤ bepRadius lam tol`; the independent verifier proved
+that strengthened form in the kernel as `iff_radius_strengthened`. The proof *below* does consume
+`hw`, at the endpoint `x = w` of the forward direction) — and are kept for signature fidelity with
+the local linter disabled, exactly as in `Basic.lean`, rather than being dropped from the statement.
 
 Statement authority: every declaration below matches
-`theories/BEP/probes/bep-statement-skeleton.lean` word for word (plan §4.1, §4.2).
+`theories/BEP/probes/bep-statement-skeleton.lean` (plan §6.1–§6.5 plus its AUX section
+"literal sup-norm form of the minimax block") word for word; the mechanical check is
+`python3 theories/BEP/probes/bep-fidelity.py --verbose`. Declaration order follows **proof order**,
+not the authority's order, because Lean has no forward references: the AUX row `eact_second_difference`
+is delivered before the §6.1 rows #8/#7 that consume it, `not_epLinearOn_of_ne_zero` (#8) before
+`epExact_iff_degenerate` (#7), and the AUX row `bep_error_three_point` before §6.4 #19. The fidelity
+check is name-keyed and therefore order-insensitive; the deviation is recorded here as in
+`PhotoLean/Hammond/Sharp.lean`.
+
+This file imports `PhotoLean.BEP.Basic` only. The B2 identity `bepDefect lam x = x^2/(4*lam)` is
+re-derived locally where needed instead of importing `PhotoLean/BEP/Criterion.lean`, so that B3 does
+not depend on a file owned and edited by another prover. There is no unproved placeholder and no
+custom axiom anywhere in this file.
 -/
-import Mathlib
+import PhotoLean.BEP.Basic
 
 namespace PhotoLean.BEP
 
-/-! ## Definitions (plan §4.1) -/
+/-! ## Plan §6.1 — the sharp iff statements -/
 
-/-- Forward activation barrier in the equal-curvature two-parabola model; `x = -ΔG°`. -/
-noncomputable def eact (lam x : ℝ) : ℝ := (lam - x) ^ 2 / (4 * lam)
+/-- Plan §6.1 #1: the Evans–Polanyi bounds `0 ≤ α ≤ 1` hold exactly on the region `-lam ≤ x ≤ lam`.
+The proof moves the linear-response body of `transfer` to the transition-state form
+`(lam - x)/(2*lam)` and converts the two inequalities with `le_div_iff₀`, `div_le_one`. -/
+theorem epBounds_iff_region {lam x : ℝ} (hlam : 0 < lam) :
+    EPBounds lam x ↔ -lam ≤ x ∧ x ≤ lam := by
+  have h2 : (0 : ℝ) < 2 * lam := by linarith
+  have hts : transfer lam x = (lam - x) / (2 * lam) := by
+    unfold transfer
+    field_simp
+  have hlow : (0 : ℝ) ≤ (lam - x) / (2 * lam) ↔ 0 ≤ lam - x := by
+    rw [le_div_iff₀ h2, zero_mul]
+  have hhigh : (lam - x) / (2 * lam) ≤ 1 ↔ lam - x ≤ 2 * lam := div_le_one h2
+  unfold EPBounds
+  rw [hts, hlow, hhigh]
+  constructor <;> rintro ⟨h₁, h₂⟩ <;> exact ⟨by linarith, by linarith⟩
 
-/-- The Bell–Evans–Polanyi line: the linear free-energy law tangent at thermoneutrality. -/
-noncomputable def bepLine (lam x : ℝ) : ℝ := lam / 4 - x / 2
+/-- Plan §6.1 #2: the same computation with strict inequalities — the open region `EPRegime` is
+exactly where the transfer coefficient is strictly inside `(0,1)`. -/
+theorem epRegime_iff_strict {lam x : ℝ} (hlam : 0 < lam) :
+    EPRegime lam x ↔ 0 < transfer lam x ∧ transfer lam x < 1 := by
+  have h2 : (0 : ℝ) < 2 * lam := by linarith
+  have hts : transfer lam x = (lam - x) / (2 * lam) := by
+    unfold transfer
+    field_simp
+  have hlow : (0 : ℝ) < (lam - x) / (2 * lam) ↔ 0 < lam - x :=
+    div_pos_iff_of_pos_right h2
+  have hhigh : (lam - x) / (2 * lam) < 1 ↔ lam - x < 2 * lam := div_lt_one h2
+  unfold EPRegime
+  rw [hts, hlow, hhigh]
+  constructor <;> rintro ⟨h₁, h₂⟩ <;> exact ⟨by linarith, by linarith⟩
 
-/-- Exact violation of the BEP line law. -/
-noncomputable def bepDefect (lam x : ℝ) : ℝ := eact lam x - bepLine lam x
+/-- Plan §6.1 #3: at the forward barrierless limit `x = lam` the transfer coefficient vanishes. -/
+theorem transfer_at_lam {lam : ℝ} (hlam : 0 < lam) : transfer lam lam = 0 := by
+  unfold transfer
+  field_simp
 
-/-- BEP / Brønsted / Leffler coefficient of the forward direction, in linear-response form. -/
-noncomputable def transfer (lam x : ℝ) : ℝ := 1 / 2 - x / (2 * lam)
+/-- Plan §6.1 #4: at the reverse barrierless limit `x = -lam` the transfer coefficient is `1`. -/
+theorem transfer_at_neg_lam {lam : ℝ} (hlam : 0 < lam) : transfer lam (-lam) = 1 := by
+  unfold transfer
+  field_simp
+  ring
 
-/-- Coefficient of the reverse direction of the same step (driving force `-x`). -/
-noncomputable def reverseTransfer (lam x : ℝ) : ℝ := 1 / 2 + x / (2 * lam)
+/-- Plan §6.1 #5: α > 1 — the **reverse** direction is in the inverted region. -/
+theorem not_epBounds_of_lt_neg {lam x : ℝ} (hlam : 0 < lam) (hx : x < -lam) :
+    ¬ EPBounds lam x := by
+  intro h
+  have := (epBounds_iff_region hlam).mp h
+  linarith
 
-/-- Observable BEP slope: a finite difference of barrier data over the window `[x, x+h]`. -/
-noncomputable def secSlope (lam x h : ℝ) : ℝ := (eact lam x - eact lam (x + h)) / h
+/-- Plan §6.1 #6: α < 0 — the **forward** direction is in the inverted region. -/
+theorem not_epBounds_of_gt {lam x : ℝ} (hlam : 0 < lam) (hx : lam < x) : ¬ EPBounds lam x := by
+  intro h
+  have := (epBounds_iff_region hlam).mp h
+  linarith
 
-/-- Half-width of the driving-force window on which the line law holds within `tol`; that the law
-holds on `[-w, w]` exactly when `w` is at most this radius is `epConformsOnWindow_iff_radius`,
-proved in `Sharp.lean` (B3) — this file only defines the radius. -/
-noncomputable def bepRadius (lam tol : ℝ) : ℝ := 2 * Real.sqrt (lam * tol)
+/-! ## AUX — the second-difference engine
 
-/-- Minimax affine BEP law on a symmetric window of half-width `w`. -/
-noncomputable def bepBestLine (lam w x : ℝ) : ℝ := lam / 4 + w ^ 2 / (8 * lam) - x / 2
+Delivered here rather than at the end of the file: §6.1 rows #8/#7 below consume it, and Lean has no
+forward references (order recorded in the module header). -/
 
-/-- Evans–Polanyi bounds on the transfer coefficient. The bound is imposed on the **model**
-coefficient `transfer lam x = 1 / 2 - x / (2 * lam)`; the literature analogue of `0 ≤ α ≤ 1` is the
-electrochemical transfer-coefficient bound, and `theories/BEP/LITERATURE.md` §R1.7(iv) records that
-no source read states it as a law of chemical families (documented series with a Brønsted
-coefficient outside `(0,1)` exist). -/
-def EPBounds (lam x : ℝ) : Prop := 0 ≤ transfer lam x ∧ transfer lam x ≤ 1
-
-/-- `eact` agrees with some affine function of the driving force on the set `s`. -/
-def EPLinearOn (lam : ℝ) (s : Set ℝ) : Prop := ∃ c a : ℝ, ∀ x ∈ s, eact lam x = c + a * x
-
-/-- The BEP line law holds exactly on every driving force. -/
-def EPExact (lam : ℝ) : Prop := EPLinearOn lam Set.univ
-
-/-- The line law holds on the window `[a,b]` within tolerance `tol`. -/
-def EPConformsOnWindow (lam tol a b : ℝ) : Prop :=
-  0 < lam ∧ 0 < tol ∧ ∀ x ∈ Set.Icc a b, |bepDefect lam x| ≤ tol
-
-/-- Optimality form: no affine law does better than `w^2/(8λ)` on `[-w,w]`. -/
-def EPBestOnWindow (lam w : ℝ) : Prop :=
-  0 < lam ∧ 0 < w ∧ ∀ c a : ℝ, ∃ x ∈ Set.Icc (-w) w,
-    w ^ 2 / (8 * lam) ≤ |eact lam x - (c + a * x)|
-
-/-- Regimes of the transfer coefficient (decidable classifier). -/
-inductive EPZone where
-  | degenerate | unphysical | thermoneutral | exergonic | endergonic
-  | atForwardLimit | atReverseLimit | beyondForward | beyondReverse
-  deriving DecidableEq, Repr
-
-/-- Regime classifier, in the style of `Hammond.hammondZone` / `Marcus.zone`. -/
-noncomputable def epZone (lam x : ℝ) : EPZone :=
-  if lam = 0 then EPZone.degenerate
-  else if lam < 0 then EPZone.unphysical
-  else if x = 0 then EPZone.thermoneutral
-  else if x = lam then EPZone.atForwardLimit
-  else if x = -lam then EPZone.atReverseLimit
-  else if lam < x then EPZone.beyondForward
-  else if x < -lam then EPZone.beyondReverse
-  else if 0 < x then EPZone.exergonic
-  else EPZone.endergonic
-
-/-- Open regime in which the transfer coefficient is strictly inside `(0,1)`; the equivalence is
-`epRegime_iff_strict`, proved in `Sharp.lean` (B3). -/
-def EPRegime (lam x : ℝ) : Prop := -lam < x ∧ x < lam
-
-/-- Pointwise conformance to the BEP description. -/
-def EPConforms (lam x : ℝ) : Prop := 0 < lam ∧ EPBounds lam x
-
-/-- The exact defect law of the model (the descriptor of the BEP description). -/
-def EPDescriptor (lam : ℝ) : Prop := 0 < lam ∧ ∀ x : ℝ, bepDefect lam x = x ^ 2 / (4 * lam)
-
-/-! ## Theorems (plan §4.2)
-
-The six evaluation lemmas fix the values of the description at the three distinguished driving
-forces (`x = 0`, `x = lam`, `x = 0` with `lam = 0`); the nine zone characterizations turn the
-`if`-cascade of `epZone` into a usable case analysis. In the forward direction the cascade is
-split inside the hypothesis (`split_ifs at h`), which discharges every branch whose generated
-constructor equality is absurd, so exactly one branch survives; in the backward direction the
-cascade is reduced by explicit `if_neg` / `if_pos` rewrites, each guard discharged from the
-characterization's own arithmetic. -/
-/-- Thermoneutral barrier: at `x = 0` the model barrier is the intercept `lam / 4` of the BEP
-line (the proof uses `lam ≠ 0`; the statement itself holds for every `lam` — at `lam = 0` the
-totalised-division value is `0`, and so is `lam / 4`). -/
-theorem eact_at_zero {lam : ℝ} (hlam : lam ≠ 0) : eact lam 0 = lam / 4 := by
+/-- AUX: the general second-difference identity behind `not_epLinearOn_of_ne_zero` and the
+minimax lower bound. For **any** affine model `c + a * x` the second difference of the error at
+`x₁, x₂` and their midpoint is the curvature term `(x₁-x₂)²/(8*lam)`, independent of `c` and `a`. -/
+theorem eact_second_difference {lam c a x₁ x₂ : ℝ} (hlam : lam ≠ 0) :
+    (eact lam x₁ - (c + a * x₁)) + (eact lam x₂ - (c + a * x₂)) -
+        2 * (eact lam ((x₁ + x₂) / 2) - (c + a * ((x₁ + x₂) / 2))) =
+      (x₁ - x₂) ^ 2 / (8 * lam) := by
   unfold eact
   field_simp
   ring
-/- The premise `hlam : lam ≠ 0` is kept because it belongs to the description layer and keeps
-signature fidelity with the statement skeleton; this proof does not consume it — `field_simp`
-normalises `lam - lam` to `0` first, so the goal is closed by the division convention alone.
-The unused-variable linter is disabled locally rather than dropping the physical premise. -/
+
+/-- Plan §6.1 #8: no affine law reproduces the barrier on a non-degenerate interval. Corollary of
+`eact_second_difference`: the three points `a < (a+b)/2 < b` would force `(a-b)²/(8*lam) = 0`. -/
+theorem not_epLinearOn_of_ne_zero {lam a b : ℝ} (hlam : lam ≠ 0) (hab : a < b) :
+    ¬ EPLinearOn lam (Set.Icc a b) := by
+  rintro ⟨c, k, hlin⟩
+  have ha : a ∈ Set.Icc a b := ⟨le_rfl, le_of_lt hab⟩
+  have hb : b ∈ Set.Icc a b := ⟨le_of_lt hab, le_rfl⟩
+  have hm : (a + b) / 2 ∈ Set.Icc a b := ⟨by linarith, by linarith⟩
+  have key := eact_second_difference (c := c) (a := k) (x₁ := a) (x₂ := b) hlam
+  rw [hlin a ha, hlin b hb, hlin ((a + b) / 2) hm] at key
+  have hne : (a - b) ^ 2 / (8 * lam) ≠ 0 := by
+    refine div_ne_zero (pow_ne_zero 2 (sub_ne_zero.mpr (ne_of_lt hab))) ?_
+    exact mul_ne_zero (by norm_num) hlam
+  have hzero : (a - b) ^ 2 / (8 * lam) = 0 := by
+    rw [← key]
+    ring
+  exact hne hzero
+
+/-- Plan §6.1 #7: over the whole line the barrier is affine exactly at `lam = 0`, where
+`eact 0 x = x²/0 = 0` by the totalised-division convention; the affine witness is the constant
+`0` law. -/
+theorem epExact_iff_degenerate (lam : ℝ) : EPExact lam ↔ lam = 0 := by
+  constructor
+  · intro h
+    by_contra hlam
+    have h' : EPLinearOn lam (Set.Icc 0 1) :=
+      ⟨h.choose, h.choose_spec.choose, fun x _ => h.choose_spec.choose_spec x trivial⟩
+    exact not_epLinearOn_of_ne_zero hlam (by norm_num) h'
+  · intro h
+    subst h
+    refine ⟨0, 0, fun x _ => ?_⟩
+    unfold eact
+    norm_num
+
+/-- Plan §6.1 #9: conformance is not automatic — on the window `[-1, 1]` at `lam = 2` the BEP line
+misses the barrier by `1/8` at `x = 1`, which exceeds the tolerance `1/16`. -/
+theorem exists_conforms_fails : ∃ lam tol w : ℝ, 0 < lam ∧ 0 < tol ∧
+    ¬ EPConformsOnWindow lam tol (-w) w := by
+  refine ⟨2, 1 / 16, 1, by norm_num, by norm_num, ?_⟩
+  intro h
+  have hx : (1 : ℝ) ∈ Set.Icc (-(1 : ℝ)) 1 := by norm_num
+  have h1 : |bepDefect 2 1| ≤ 1 / 16 := h.2.2 1 hx
+  have hval : bepDefect 2 1 = 1 / 8 := by
+    unfold bepDefect bepLine eact
+    norm_num
+  rw [hval, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 8)] at h1
+  norm_num at h1
+
+/-! ## Plan §6.2 — the tolerance/radius theorem -/
+
+/-- Plan §6.2 #10: the absolute defect with the sign of `lam` kept explicit. -/
+theorem bepDefect_abs_eq {lam x : ℝ} (hlam : lam ≠ 0) :
+    |bepDefect lam x| = x ^ 2 / (4 * |lam|) := by
+  have hdef : bepDefect lam x = x ^ 2 / (4 * lam) := by
+    unfold bepDefect bepLine eact
+    field_simp
+    ring
+  rw [hdef, abs_div, abs_of_nonneg (sq_nonneg x), abs_mul,
+    abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 4)]
+
+/-- Plan §6.2 #11: **the tolerance/radius theorem** (the sharp validity condition of the BEP line).
+For `lam > 0`, `tol > 0` and `w ≥ 0` the line law holds within `tol` on the whole symmetric window
+`[-w, w]` **iff** the half-width is at most `bepRadius lam tol = 2√(lam·tol)`. The forward direction
+is tested at the endpoint `x = w`; the backward direction uses `x² ≤ w²` on the window. The
+`Real.sqrt` is eliminated through `Real.sqrt_mul` (`√(4·(lam·tol)) = 2√(lam·tol)`) and
+`Real.le_sqrt`. -/
+theorem epConformsOnWindow_iff_radius {lam tol w : ℝ} (hlam : 0 < lam) (htol : 0 < tol)
+    (hw : 0 ≤ w) : EPConformsOnWindow lam tol (-w) w ↔ w ≤ bepRadius lam tol := by
+  have h4 : (0 : ℝ) < 4 * lam := by linarith
+  have hdef : ∀ y : ℝ, |bepDefect lam y| = y ^ 2 / (4 * lam) := by
+    intro y
+    have h : bepDefect lam y = y ^ 2 / (4 * lam) := by
+      unfold bepDefect bepLine eact
+      field_simp
+      ring
+    rw [h, abs_of_nonneg (div_nonneg (sq_nonneg y) (le_of_lt h4))]
+  have h4nonneg : 0 ≤ 4 * (lam * tol) := by positivity
+  have hsqrt4 : Real.sqrt (4 * (lam * tol)) = 2 * Real.sqrt (lam * tol) := by
+    rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]
+    norm_num
+  have key : w ^ 2 / (4 * lam) ≤ tol ↔ w ≤ bepRadius lam tol := by
+    rw [bepRadius, ← hsqrt4, div_le_iff₀ h4, Real.le_sqrt hw h4nonneg]
+    ring_nf
+  unfold EPConformsOnWindow
+  constructor
+  · rintro ⟨-, -, h⟩
+    have hwmem : w ∈ Set.Icc (-w) w := Set.right_mem_Icc.mpr (by linarith)
+    have h1 : w ^ 2 / (4 * lam) ≤ tol := by
+      simpa [hdef w] using h w hwmem
+    exact key.mp h1
+  · intro h
+    refine ⟨hlam, htol, fun x hx => ?_⟩
+    have hxabs : |x| ≤ w := abs_le.mpr hx
+    have hxsq : x ^ 2 ≤ w ^ 2 := by
+      calc x ^ 2 = |x| ^ 2 := (sq_abs x).symm
+        _ ≤ w ^ 2 := pow_le_pow_left₀ (abs_nonneg x) hxabs 2
+    have h2 : x ^ 2 / (4 * lam) ≤ w ^ 2 / (4 * lam) :=
+      div_le_div_of_nonneg_right hxsq (le_of_lt h4)
+    rw [hdef x]
+    exact le_trans h2 (key.mpr h)
+
+/-- Plan §6.2 #12: the radius is attained, not an estimate — the window of half-width exactly
+`bepRadius lam tol` is still conforming. -/
+theorem epConformsOnWindow_at_radius {lam tol : ℝ} (hlam : 0 < lam) (htol : 0 < tol) :
+    EPConformsOnWindow lam tol (-(bepRadius lam tol)) (bepRadius lam tol) :=
+  (epConformsOnWindow_iff_radius hlam htol (by unfold bepRadius; positivity)).mpr le_rfl
+
+/-- Plan §6.2 #13: shrinking the window preserves conformance (with the same tolerance and `lam`). -/
+theorem epConformsOnWindow_mono {lam tol a b a' b' : ℝ} (ha : a ≤ a') (hb : b' ≤ b) :
+    EPConformsOnWindow lam tol a b → EPConformsOnWindow lam tol a' b' := by
+  rintro ⟨h1, h2, h⟩
+  exact ⟨h1, h2, fun x hx => h x ⟨le_trans ha hx.1, le_trans hx.2 hb⟩⟩
+
+/-- Plan §6.2 #14: mirroring the window does not change conformance — `bepDefect` is even in the
+driving force at `lam ≠ 0` (the evenness is `field_simp; ring` under that premise, which is why the
+premise is taken from the conformance hypothesis rather than from the statement). -/
+theorem epConformsOnWindow_symm {lam tol a b : ℝ} :
+    EPConformsOnWindow lam tol a b ↔ EPConformsOnWindow lam tol (-b) (-a) := by
+  unfold EPConformsOnWindow
+  constructor
+  · rintro ⟨h1, h2, h⟩
+    have heven : ∀ x : ℝ, bepDefect lam (-x) = bepDefect lam x := by
+      intro x
+      unfold bepDefect bepLine eact
+      field_simp
+      ring
+    refine ⟨h1, h2, fun x hx => ?_⟩
+    have hmem : -x ∈ Set.Icc a b := ⟨by linarith [hx.2], by linarith [hx.1]⟩
+    simpa [heven x] using h (-x) hmem
+  · rintro ⟨h1, h2, h⟩
+    have heven : ∀ x : ℝ, bepDefect lam (-x) = bepDefect lam x := by
+      intro x
+      unfold bepDefect bepLine eact
+      field_simp
+      ring
+    refine ⟨h1, h2, fun x hx => ?_⟩
+    have hmem : -x ∈ Set.Icc (-b) (-a) := ⟨by linarith [hx.2], by linarith [hx.1]⟩
+    simpa [heven x] using h (-x) hmem
+
+/-! ## Plan §6.3 — monotonicity in the reorganization energy -/
+
+/- The premise `hx : x ≠ 0` is the plan's strictness convention and is not consumed by the proof
+(both sides vanish at `x = 0`); it is kept for signature fidelity and the unused-variable linter is
+disabled locally, as in `Basic.lean`. -/
 set_option linter.unusedVariables false in
-/-- Barrierless forward limit: at `x = lam` the barrier vanishes. -/
-theorem eact_at_lam {lam : ℝ} (hlam : lam ≠ 0) : eact lam lam = 0 := by
+/-- Plan §6.3 #15: a larger reorganization energy `lam` never enlarges the violation — the defect
+`x²/(4*lam)` is antitone in `lam` at fixed `x ≠ 0`. -/
+theorem bepDefect_antitone_lam {lam₁ lam₂ x : ℝ} (h0 : 0 < lam₁) (hle : lam₁ ≤ lam₂)
+    (hx : x ≠ 0) : bepDefect lam₂ x ≤ bepDefect lam₁ x := by
+  have h₂ : 0 < lam₂ := lt_of_lt_of_le h0 hle
+  have e₁ : bepDefect lam₁ x = x ^ 2 / (4 * lam₁) := by
+    unfold bepDefect bepLine eact
+    field_simp
+    ring
+  have e₂ : bepDefect lam₂ x = x ^ 2 / (4 * lam₂) := by
+    unfold bepDefect bepLine eact
+    field_simp
+    ring
+  rw [e₂, e₁, div_le_div_iff₀ (by linarith : (0 : ℝ) < 4 * lam₂)
+    (by linarith : (0 : ℝ) < 4 * lam₁)]
+  exact mul_le_mul_of_nonneg_left (by linarith : 4 * lam₁ ≤ 4 * lam₂) (sq_nonneg x)
+
+/- The premise `h0 : 0 ≤ lam₁` is not consumed: `Real.sqrt_le_sqrt` is unconditional, so the
+essential premise is `0 ≤ tol` (with `tol < 0` the statement is false, e.g. `tol = -1`, `lam₁ = -2`,
+`lam₂ = -1`). Kept for signature fidelity with the linter disabled locally. -/
+set_option linter.unusedVariables false in
+/-- Plan §6.3 #16: the tolerance radius is monotone in the reorganization energy. -/
+theorem bepRadius_mono {lam₁ lam₂ tol : ℝ} (h0 : 0 ≤ lam₁) (hle : lam₁ ≤ lam₂) (htol : 0 ≤ tol) :
+    bepRadius lam₁ tol ≤ bepRadius lam₂ tol := by
+  unfold bepRadius
+  have hprod : lam₁ * tol ≤ lam₂ * tol := mul_le_mul_of_nonneg_right hle htol
+  linarith [Real.sqrt_le_sqrt hprod]
+
+/-- Plan §6.3 #17: conformance on a fixed window is preserved when the reorganization energy grows
+(the plan leaves the hypotheses as `(…)`; resolved by the statement authority as positivity of
+`lam₁` plus `lam₁ ≤ lam₂`, which is what the proof of #15/#16 consumes). -/
+theorem epConformsOnWindow_mono_lam {lam₁ lam₂ tol a b : ℝ} (h0 : 0 < lam₁) (hle : lam₁ ≤ lam₂) :
+    EPConformsOnWindow lam₁ tol a b → EPConformsOnWindow lam₂ tol a b := by
+  intro h
+  have h₂ : 0 < lam₂ := lt_of_lt_of_le h0 hle
+  have h4₂ : (0 : ℝ) < 4 * lam₂ := by linarith
+  have e₁ : ∀ y : ℝ, bepDefect lam₁ y = y ^ 2 / (4 * lam₁) := by
+    intro y
+    unfold bepDefect bepLine eact
+    field_simp
+    ring
+  have e₂ : ∀ y : ℝ, bepDefect lam₂ y = y ^ 2 / (4 * lam₂) := by
+    intro y
+    unfold bepDefect bepLine eact
+    field_simp
+    ring
+  refine ⟨h₂, h.2.1, fun x hx => ?_⟩
+  have hb : |bepDefect lam₁ x| ≤ tol := h.2.2 x hx
+  rcases eq_or_ne x 0 with hx0 | hxne
+  · subst hx0
+    rw [e₂ 0, zero_pow (by norm_num : (2 : ℕ) ≠ 0), zero_div, abs_zero]
+    exact le_of_lt h.2.1
+  · have hmono : x ^ 2 / (4 * lam₂) ≤ x ^ 2 / (4 * lam₁) := by
+      have h' : bepDefect lam₂ x ≤ bepDefect lam₁ x := bepDefect_antitone_lam h0 hle hxne
+      rwa [e₂ x, e₁ x] at h'
+    rw [e₂ x, abs_of_nonneg (div_nonneg (sq_nonneg x) (le_of_lt h4₂))]
+    rw [e₁ x, abs_of_nonneg (div_nonneg (sq_nonneg x) (by linarith : (0 : ℝ) ≤ 4 * lam₁))] at hb
+    linarith
+
+/-! ## AUX — the symmetric three-point identity
+
+Delivered here rather than in the AUX section at the end of the file: §6.4 #19 below consumes it. -/
+
+/-- AUX: the symmetric three-point identity quoted by plan §6.4 #19, with
+`f y = eact lam y - (c + a * y)`: `f(-w) + f(w) - 2·f(0) = w²/(2·lam)` — the affine part cancels. -/
+theorem bep_error_three_point {lam c a w : ℝ} (hlam : lam ≠ 0) :
+    (eact lam (-w) - (c + a * (-w))) + (eact lam w - (c + a * w)) -
+        2 * (eact lam 0 - (c + a * 0)) = w ^ 2 / (2 * lam) := by
   unfold eact
   field_simp
-/-- Degenerate curvature: with `lam = 0` the barrier collapses to `0` at every driving force
-(the totalised-division convention `y / 0 = 0`). -/
-theorem eact_zero_lam (x : ℝ) : eact 0 x = 0 := by
-  unfold eact
+  ring
+
+/-! ## Plan §6.4 — the best BEP line (minimax block) -/
+
+/- The premise `hw : 0 ≤ w` is not consumed by the pointwise bound (it is consumed by the
+attainment statements, which need `0 ∈ Set.Icc (-w) w`); kept for signature fidelity with the
+linter disabled locally. -/
+set_option linter.unusedVariables false in
+/-- Plan §6.4 #18: the minimax line `bepBestLine` reproduces the barrier within `w²/(8·lam)` at
+every point of the window `[-w, w]`. -/
+theorem bepBestLine_error {lam w : ℝ} (hlam : 0 < lam) (hw : 0 ≤ w) :
+    ∀ x ∈ Set.Icc (-w) w, |eact lam x - bepBestLine lam w x| ≤ w ^ 2 / (8 * lam) := by
+  intro x hx
+  have hxabs : |x| ≤ w := abs_le.mpr hx
+  have hxsq : x ^ 2 ≤ w ^ 2 := by
+    calc x ^ 2 = |x| ^ 2 := (sq_abs x).symm
+      _ ≤ w ^ 2 := pow_le_pow_left₀ (abs_nonneg x) hxabs 2
+  have hkey : eact lam x - bepBestLine lam w x = (x ^ 2 - w ^ 2 / 2) / (4 * lam) := by
+    unfold eact bepBestLine
+    field_simp
+    ring
+  have h4 : (0 : ℝ) < 4 * lam := by linarith
+  rw [hkey, abs_div, abs_of_pos h4, div_le_iff₀ h4]
+  have hmid : |x ^ 2 - w ^ 2 / 2| ≤ w ^ 2 / 2 := by
+    rw [abs_le]
+    constructor <;> linarith [sq_nonneg x, hxsq]
+  calc |x ^ 2 - w ^ 2 / 2| ≤ w ^ 2 / 2 := hmid
+    _ = w ^ 2 / (8 * lam) * (4 * lam) := by
+        field_simp
+        ring
+
+/-- Plan §6.4 #19: **the minimax optimality statement** (three-point equioscillation). For every
+affine law `c + a·x` some point of `[-w, w]` carries a residual of absolute value at least
+`w²/(8·lam)`: if all of `-w, 0, w` were strictly below that, the exact identity
+`bep_error_three_point` would give `w²/(2·lam) < 4·(w²/(8·lam)) = w²/(2·lam)`. -/
+theorem epBestOnWindow_holds {lam w : ℝ} (hlam : 0 < lam) (hw : 0 < w) :
+    EPBestOnWindow lam w := by
+  refine ⟨hlam, hw, fun c a => ?_⟩
+  by_contra h
+  push_neg at h
+  have hm : (-w) ∈ Set.Icc (-w) w := ⟨le_rfl, by linarith⟩
+  have h0 : (0 : ℝ) ∈ Set.Icc (-w) w := ⟨by linarith, le_of_lt hw⟩
+  have hp : w ∈ Set.Icc (-w) w := ⟨by linarith, le_rfl⟩
+  have key := bep_error_three_point (c := c) (a := a) (w := w) (ne_of_gt hlam)
+  have h1 := (abs_lt.mp (h (-w) hm)).1
+  have h2 := (abs_lt.mp (h (-w) hm)).2
+  have h3 := (abs_lt.mp (h w hp)).1
+  have h4 := (abs_lt.mp (h w hp)).2
+  have h5 := (abs_lt.mp (h 0 h0)).1
+  have h6 := (abs_lt.mp (h 0 h0)).2
+  have hsum : w ^ 2 / (2 * lam) = 4 * (w ^ 2 / (8 * lam)) := by
+    field_simp
+    ring
+  linarith
+
+/-- Plan §6.4 #20: the tangent line's worst case on the window — the witness is the endpoint
+`x = w`, where the absolute defect is exactly `w²/(4·lam)`. -/
+theorem bepLine_worst_case {lam w : ℝ} (hlam : 0 < lam) (hw : 0 ≤ w) :
+    ∃ x ∈ Set.Icc (-w) w, |bepDefect lam x| = w ^ 2 / (4 * lam) := by
+  have hdef : bepDefect lam w = w ^ 2 / (4 * lam) := by
+    unfold bepDefect bepLine eact
+    field_simp
+    ring
+  exact ⟨w, ⟨by linarith, le_rfl⟩, by rw [hdef, abs_of_nonneg (by positivity)]⟩
+
+/-- Plan §6.4 #21: the best line halves the tangent line's worst case, and is *strictly* better —
+it is not the tangent line. -/
+theorem bepBestLine_halves {lam w : ℝ} (hlam : 0 < lam) (hw : 0 < w) :
+    w ^ 2 / (8 * lam) = (w ^ 2 / (4 * lam)) / 2 ∧ w ^ 2 / (8 * lam) < w ^ 2 / (4 * lam) := by
+  constructor
+  · field_simp
+    ring
+  · have hw2 : 0 < w ^ 2 := sq_pos_of_ne_zero (ne_of_gt hw)
+    rw [div_lt_div_iff₀ (by linarith : (0 : ℝ) < 8 * lam) (by linarith : (0 : ℝ) < 4 * lam)]
+    nlinarith
+
+/-! ## Plan §6.5 — hypothesis necessity -/
+
+/-- Plan §6.5 #22: the defect identity `bepDefect lam x = x²/(4·lam)` needs `lam ≠ 0` — at `lam = 0`
+the actual defect at `x = 1` is `1/2` while the right-hand side `1²/(4·0)` is `0`. -/
+theorem bepDefect_zero_lam_witness : bepDefect 0 1 = 1 / 2 ∧ ((1 : ℝ) ^ 2 / (4 * 0)) = 0 := by
+  constructor
+  · unfold bepDefect bepLine eact
+    norm_num
+  · norm_num
+
+/-- Plan §6.5 #23: the nonnegativity statements need `0 < lam` — at `lam = -1` the defect at
+`x = 1` is `-1/4`. -/
+theorem bepDefect_neg_lam_witness : bepDefect (-1) 1 = -(1 / 4) := by
+  unfold bepDefect bepLine eact
   norm_num
-/-- Degenerate curvature: the linear-response coefficient degenerates to its thermoneutral value
-`1 / 2`, because `x / (2 * 0) = 0` by the totalised-division convention. (The value is `1 / 2`,
-not `0`: the discarded transition-state-coordinate body `(lam - x) / (2 * lam)` is what vanishes
-at `lam = 0`; plan §4.2 row 4, corrected 2026-09-20.) -/
-theorem transfer_zero_lam (x : ℝ) : transfer 0 x = 1 / 2 := by
+
+/-- Plan §6.5 #24: the sign of the violation *is* the sign of `lam` — on the unphysical branch
+`lam < 0` the defect is negative at every `x ≠ 0`. -/
+theorem bepDefect_sign_flips {lam x : ℝ} (hlam : lam < 0) (hx : x ≠ 0) : bepDefect lam x < 0 := by
+  have h4 : (4 : ℝ) * lam ≠ 0 := mul_ne_zero (by norm_num) (ne_of_lt hlam)
+  have hdef : bepDefect lam x = x ^ 2 / (4 * lam) := by
+    unfold bepDefect bepLine eact
+    field_simp
+    ring
+  rw [hdef]
+  exact div_neg_of_pos_of_neg (sq_pos_iff.mpr hx) (by linarith)
+
+/-- Plan §6.5 #25: the mean-value identity `secSlope lam x h = transfer lam (x + h/2)` (B2) needs
+`h ≠ 0` — at `h = 0` the secant is `0` while the transfer coefficient is `1/2`. -/
+theorem secSlope_needs_h_ne_zero : secSlope 1 0 0 = 0 ∧ transfer 1 0 ≠ 0 := by
+  refine ⟨secSlope_zero_h 1 0, ?_⟩
   unfold transfer
   norm_num
-/-- The BEP line at thermoneutrality: the tangent line passes through `lam / 4`. -/
-theorem bepLine_at_zero (lam : ℝ) : bepLine lam 0 = lam / 4 := by
-  unfold bepLine
-  ring
-/-- A zero-width observation window carries no slope information: the finite difference over
-`[x, x]` is `0` (the mean-value identity of B2 needs `h ≠ 0`). -/
-theorem secSlope_zero_h (lam x : ℝ) : secSlope lam x 0 = 0 := by
-  unfold secSlope
-  simp
-/-- Zone characterization, degenerate branch: `lam = 0` is exactly the degenerate regime (no
-premise: the first guard of the cascade fires). -/
-theorem epZone_eq_degenerate_iff (lam x : ℝ) :
-    epZone lam x = EPZone.degenerate ↔ lam = 0 := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact h1
-  · intro h
-    rw [h]
-    unfold epZone
-    rw [if_pos rfl]
-/-- Zone characterization, unphysical branch: a negative curvature (the hypothesis `lam ≠ 0`
-is what lets the backward direction skip the degenerate branch, which the cascade tests first). -/
-theorem epZone_eq_unphysical_iff {lam x : ℝ} (hlam : lam ≠ 0) :
-    epZone lam x = EPZone.unphysical ↔ lam < 0 := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact h2
-  · intro h
-    unfold epZone
-    rw [if_neg hlam, if_pos h]
-/-- Zone characterization, thermoneutral branch: zero driving force at a physical curvature. -/
-theorem epZone_eq_thermoneutral_iff {lam x : ℝ} (hlam : 0 < lam) :
-    epZone lam x = EPZone.thermoneutral ↔ x = 0 := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact h3
-  · intro h
-    rw [h]
-    unfold epZone
-    rw [if_neg (by linarith : ¬ (lam = 0)), if_neg (by linarith : ¬ lam < 0), if_pos rfl]
-/- The premise `hlam : 0 < lam` is kept for signature fidelity; neither direction consumes it:
-the second guard already supplies `¬ lam < 0` and the surviving branch supplies `0 < x`, the
-upper bound `x < lam` coming from `¬ (lam < x)` plus `x ≠ lam`. -/
+
+/-! ## AUX — literal sup-norm form of the minimax block
+
+The `sSup` twin of §6.4: it makes the minimax constant the **sup-norm** of the residual, and the
+boundedness side condition of `le_csSup` is supplied by `epSupError_bddAbove` (without it `sSup` of
+an unbounded set is `0` in `ℝ`, which would silently falsify the sharpness statement). -/
+
+/-- Uniform (sup-norm) error of the affine model `c + a * x` on the window `[-w, w]`. -/
+noncomputable def epSupError (lam w c a : ℝ) : ℝ :=
+  sSup ((fun x => |eact lam x - (c + a * x)|) '' Set.Icc (-w) w)
+
+/-- AUX: an upper bound plus an attained value pin down a supremum (the `sSup` recipe) —
+`csSup_le` for `≤`, `le_csSup` for `≥`. -/
+theorem sSup_eq_of_le_of_mem {s : Set ℝ} {b : ℝ} (hne : s.Nonempty) (hbdd : BddAbove s)
+    (hle : ∀ a ∈ s, a ≤ b) (hmem : b ∈ s) : sSup s = b :=
+  le_antisymm (csSup_le hne hle) (le_csSup hbdd hmem)
+
+/- The premise `hw : 0 ≤ w` is not consumed (the explicit upper-bound witness only uses the
+window membership `x ∈ Set.Icc (-w) w`); kept for signature fidelity with the linter disabled
+locally. -/
 set_option linter.unusedVariables false in
-/-- Zone characterization, exergonic branch: the strictly exergonic side inside the structural
-window `(-lam, lam)`. -/
-theorem epZone_eq_exergonic_iff {lam x : ℝ} (hlam : 0 < lam) :
-    epZone lam x = EPZone.exergonic ↔ 0 < x ∧ x < lam := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact ⟨h8, lt_of_le_of_ne (not_lt.mp h6) h4⟩
-  · intro ⟨h1, h2⟩
-    unfold epZone
-    rw [if_neg (by linarith : ¬ (lam = 0)), if_neg (by linarith : ¬ lam < 0),
-      if_neg (ne_of_gt h1), if_neg (ne_of_lt h2), if_neg (by linarith : ¬ (x = -lam)),
-      if_neg (not_lt.mpr (le_of_lt h2)), if_neg (by linarith : ¬ x < -lam), if_pos h1]
-/- The premise `hlam : 0 < lam` is kept for signature fidelity; the proof derives both bounds
-from the branch guards (`¬ (x < -lam)`, `x ≠ -lam`, `¬ (0 < x)`, `x ≠ 0`) instead. -/
-set_option linter.unusedVariables false in
-/-- Zone characterization, endergonic branch: the strictly endergonic side inside the structural
-window `(-lam, lam)`. -/
-theorem epZone_eq_endergonic_iff {lam x : ℝ} (hlam : 0 < lam) :
-    epZone lam x = EPZone.endergonic ↔ -lam < x ∧ x < 0 := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact ⟨lt_of_le_of_ne (not_lt.mp h7) (Ne.symm h5), lt_of_le_of_ne (not_lt.mp h8) h3⟩
-  · intro ⟨h1, h2⟩
-    unfold epZone
-    rw [if_neg (by linarith : ¬ (lam = 0)), if_neg (by linarith : ¬ lam < 0),
-      if_neg (ne_of_lt h2), if_neg (by linarith : ¬ (x = lam)),
-      if_neg (by linarith : ¬ (x = -lam)), if_neg (by linarith : ¬ lam < x),
-      if_neg (by linarith : ¬ x < -lam), if_neg (not_lt.mpr (le_of_lt h2))]
-/-- Zone characterization, forward barrierless limit: `x = lam` (the transition state sits in
-the reactant well). -/
-theorem epZone_eq_atForwardLimit_iff {lam x : ℝ} (hlam : 0 < lam) :
-    epZone lam x = EPZone.atForwardLimit ↔ x = lam := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact h4
-  · intro h
-    rw [h]
-    unfold epZone
-    rw [if_neg (by linarith : ¬ (lam = 0)), if_neg (by linarith : ¬ lam < 0),
-      if_neg (by linarith : ¬ (lam = 0)), if_pos rfl]
-/-- Zone characterization, reverse barrierless limit: `x = -lam` (the transition state sits in
-the product well). -/
-theorem epZone_eq_atReverseLimit_iff {lam x : ℝ} (hlam : 0 < lam) :
-    epZone lam x = EPZone.atReverseLimit ↔ x = -lam := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact h5
-  · intro h
-    rw [h]
-    unfold epZone
-    rw [if_neg (by linarith : ¬ (lam = 0)), if_neg (by linarith : ¬ lam < 0),
-      if_neg (by linarith : ¬ (-lam = 0)), if_neg (by linarith : ¬ (-lam = lam)), if_pos rfl]
-/-- Zone characterization, inverted forward region: `lam < x`, where the transfer coefficient
-turns negative (that transfer fact is proved in `Sharp.lean` (B3), `not_epBounds_of_gt`; the
-equivalence below only locates the zone in the cascade). -/
-theorem epZone_eq_beyondForward_iff {lam x : ℝ} (hlam : 0 < lam) :
-    epZone lam x = EPZone.beyondForward ↔ lam < x := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact h6
-  · intro h
-    unfold epZone
-    rw [if_neg (by linarith : ¬ (lam = 0)), if_neg (by linarith : ¬ lam < 0),
-      if_neg (by linarith : ¬ (x = 0)), if_neg (by linarith : ¬ (x = lam)),
-      if_neg (by linarith : ¬ (x = -lam)), if_pos h]
-/-- Zone characterization, inverted reverse region: `x < -lam`, where the transfer coefficient
-exceeds one (that transfer fact is proved in `Sharp.lean` (B3), `not_epBounds_of_lt_neg`; the
-equivalence below only locates the zone in the cascade). -/
-theorem epZone_eq_beyondReverse_iff {lam x : ℝ} (hlam : 0 < lam) :
-    epZone lam x = EPZone.beyondReverse ↔ x < -lam := by
-  constructor
-  · intro h
-    unfold epZone at h
-    split_ifs at h with h1 h2 h3 h4 h5 h6 h7 h8
-    exact h7
-  · intro h
-    unfold epZone
-    rw [if_neg (by linarith : ¬ (lam = 0)), if_neg (by linarith : ¬ lam < 0),
-      if_neg (by linarith : ¬ (x = 0)), if_neg (by linarith : ¬ (x = lam)),
-      if_neg (by linarith : ¬ (x = -lam)), if_neg (by linarith : ¬ lam < x), if_pos h]
+/-- AUX: the error set of the sup-norm is bounded above — the side condition `le_csSup` needs,
+discharged with an explicit upper-bound witness. -/
+theorem epSupError_bddAbove {lam w c a : ℝ} (hlam : 0 < lam) (hw : 0 ≤ w) :
+    BddAbove ((fun x => |eact lam x - (c + a * x)|) '' Set.Icc (-w) w) := by
+  refine ⟨lam / 4 + w / 2 + w ^ 2 / (4 * lam) + (|c| + |a| * w), ?_⟩
+  rintro y ⟨x, hx, rfl⟩
+  have hxabs : |x| ≤ w := abs_le.mpr hx
+  have hxsq : x ^ 2 ≤ w ^ 2 := by
+    calc x ^ 2 = |x| ^ 2 := (sq_abs x).symm
+      _ ≤ w ^ 2 := pow_le_pow_left₀ (abs_nonneg x) hxabs 2
+  have he : eact lam x = lam / 4 - x / 2 + x ^ 2 / (4 * lam) := by
+    unfold eact
+    field_simp
+    ring
+  have hx2 : x ^ 2 / (4 * lam) ≤ w ^ 2 / (4 * lam) :=
+    div_le_div_of_nonneg_right hxsq (by linarith : (0 : ℝ) ≤ 4 * lam)
+  have hx2' : (0 : ℝ) ≤ x ^ 2 / (4 * lam) := by positivity
+  have hlin : |c + a * x| ≤ |c| + |a| * w := by
+    have hax : |a * x| ≤ |a| * w := by
+      rw [abs_mul]
+      exact mul_le_mul_of_nonneg_left hxabs (abs_nonneg a)
+    rw [abs_le]
+    constructor <;>
+      linarith [le_abs_self c, neg_le_abs c, le_abs_self (a * x), neg_le_abs (a * x)]
+  have hlin' := abs_le.mp hlin
+  have hxlow : -w ≤ x := hx.1
+  have hxhigh : x ≤ w := hx.2
+  rw [abs_le]
+  constructor <;> rw [he] <;> linarith
+
+/-- AUX: the sup-norm error of `bepBestLine` (as the affine model `lam/4 + w²/(8·lam) - x/2`, i.e.
+`c = lam/4 + w²/(8·lam)`, `a = -1/2`) is exactly `w²/(8·lam)`: `sSup_eq_of_le_of_mem` with the
+pointwise bound `bepBestLine_error` and attainment at `x = 0`. -/
+theorem epSupError_bestLine {lam w : ℝ} (hlam : 0 < lam) (hw : 0 ≤ w) :
+    epSupError lam w (lam / 4 + w ^ 2 / (8 * lam)) (-(1 / 2)) = w ^ 2 / (8 * lam) := by
+  have herr : (0 : ℝ) ≤ w ^ 2 / (8 * lam) := by positivity
+  have hg : ∀ x ∈ Set.Icc (-w) w,
+      |eact lam x - (lam / 4 + w ^ 2 / (8 * lam) + -(1 / 2) * x)| ≤ w ^ 2 / (8 * lam) := by
+    intro x hx
+    have h := bepBestLine_error hlam hw x hx
+    convert h using 2
+    unfold bepBestLine
+    ring
+  have hval : |eact lam 0 - (lam / 4 + w ^ 2 / (8 * lam) + -(1 / 2) * 0)| = w ^ 2 / (8 * lam) := by
+    have h0 : eact lam 0 - (lam / 4 + w ^ 2 / (8 * lam) + -(1 / 2) * 0) = -(w ^ 2 / (8 * lam)) := by
+      unfold eact
+      field_simp
+      ring
+    rw [h0, abs_neg, abs_of_nonneg herr]
+  have hmem1 : w ^ 2 / (8 * lam)
+      ∈ (fun x => |eact lam x - (lam / 4 + w ^ 2 / (8 * lam) + -(1 / 2) * x)|) '' Set.Icc (-w) w :=
+    ⟨0, ⟨by linarith, hw⟩, hval⟩
+  unfold epSupError
+  refine sSup_eq_of_le_of_mem ⟨_, hmem1⟩ (epSupError_bddAbove hlam hw) ?_ hmem1
+  rintro y ⟨x, hx, rfl⟩
+  exact hg x hx
+
+/-- AUX: every affine model has sup-norm error at least `w²/(8·lam)` — the `sSup` form of
+`epBestOnWindow_holds`. The degenerate half-width `w = 0` is handled separately, because
+`EPBestOnWindow` carries the strict premise `0 < w`; there the statement reduces to the
+nonnegativity of an absolute value. -/
+theorem epSupError_sharp {lam w c a : ℝ} (hlam : 0 < lam) (hw : 0 ≤ w) :
+    w ^ 2 / (8 * lam) ≤ epSupError lam w c a := by
+  rcases eq_or_lt_of_le hw with hw0 | hwpos
+  · subst hw0
+    have hmem : |eact lam 0 - (c + a * 0)| ∈
+        (fun x => |eact lam x - (c + a * x)|) '' Set.Icc (-0) 0 :=
+      ⟨0, ⟨by norm_num, le_rfl⟩, rfl⟩
+    have hle := le_csSup (epSupError_bddAbove hlam hw) hmem
+    have hzero : (0 : ℝ) ^ 2 / (8 * lam) = 0 := by norm_num
+    rw [hzero]
+    unfold epSupError
+    linarith [abs_nonneg (eact lam 0 - (c + a * 0))]
+  · obtain ⟨x, hx, hxerr⟩ := (epBestOnWindow_holds hlam hwpos).2.2 c a
+    have hmem : |eact lam x - (c + a * x)| ∈
+        (fun x => |eact lam x - (c + a * x)|) '' Set.Icc (-w) w := ⟨x, hx, rfl⟩
+    have hle := le_csSup (epSupError_bddAbove hlam hw) hmem
+    unfold epSupError
+    linarith
+
 
 end PhotoLean.BEP
