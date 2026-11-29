@@ -66,7 +66,7 @@ scripts/
 
 每个 accepted submission 都包含 `solver.json`：
 
-- `visibility=public`：记录 ChemLean 显示名、用户名和机构；
+- `visibility=public`：记录 ChemLean 显示名、用户名和机构；若 ORCID 资料公开，还会记录 ORCID iD；
 - `visibility=anonymous`：只记录 `anonymous`，不包含平台用户 ID。
 
 参与者不需要拥有 GitHub 或 Gitee 账号。
@@ -90,7 +90,7 @@ sha256sum -c CREDITS.sha256
 - 生成 canonical JSON 和人类可读表格；
 - 生成 `CREDITS.sha256`。
 
-这提供了**可复现性和篡改可检测性**。Git 提交历史进一步固定每次发布快照。公开身份仍代表 ChemLean 平台账号，不等同于现实身份认证。
+这提供了**可复现性和篡改可检测性**。Git 提交历史进一步固定每次发布快照。公开身份仍代表 ChemLean 平台账号，不等同于现实身份认证；绑定 ORCID 后，公开的 ORCID iD 可作为额外的学术身份验证。
 
 ## 本地验证
 

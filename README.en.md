@@ -66,7 +66,7 @@ scripts/
 
 Every accepted submission includes `solver.json`:
 
-- `visibility=public`: records the contributor's ChemLean display name, username, and affiliation.
+- `visibility=public`: records the contributor's ChemLean display name, username, affiliation, and ORCID iD when the ORCID profile is public.
 - `visibility=anonymous`: records only `anonymous` and does not include a platform user ID.
 
 Contributors do not need a GitHub or Gitee account.
@@ -90,7 +90,7 @@ The generator:
 - Produces canonical JSON and a human-readable table;
 - Produces `CREDITS.sha256`.
 
-This provides reproducibility and tamper detection. Git history anchors each publication snapshot. Public identity represents the ChemLean account chosen by the contributor; it is not independent real-world identity verification.
+This provides reproducibility and tamper detection. Git history anchors each publication snapshot. Public identity represents the ChemLean account chosen by the contributor; it is not independent real-world identity verification. A public ORCID iD linked through OAuth provides an additional academic identity check.
 
 ## Local verification
 

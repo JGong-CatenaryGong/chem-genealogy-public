@@ -42,6 +42,8 @@ def solver_label(solver: dict) -> str:
         parts.append(f"@{username}")
     if affiliation:
         parts.append(affiliation)
+    if solver.get("orcid_id"):
+        parts.append(f"ORCID {solver['orcid_id']}")
     return " · ".join(parts)
 
 
