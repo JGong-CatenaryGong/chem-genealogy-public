@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `aa5d8e322998b3ebcaac76ede2dda118fcd4fc41`
-- Generated from commit date: `2026-11-30T00:28:32+08:00`
+- Source commit: `943ffb67f2eb949e74b2cd735acadfd7a4116135`
+- Generated from commit date: `2026-11-30T01:26:33+08:00`
 - Theories: 42
 - Accepted submissions: 2
 
