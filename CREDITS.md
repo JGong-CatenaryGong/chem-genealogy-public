@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `fae3ca053b6167ac6007160dad262f99341eccca`
-- Generated from commit date: `2026-11-29T17:54:40+08:00`
+- Source commit: `f3e3eeb679f8f6d62a0c1f3d0371444c2a6f8e45`
+- Generated from commit date: `2026-11-30T00:03:42+08:00`
 - Theories: 41
 - Accepted submissions: 1
 
@@ -306,4 +306,4 @@ No accepted Lean submission is recorded in this repository.
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_d2828e0fccd35ad019594645` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University | `anonymous` | `anonymous` | verified |
+| `sub_d2828e0fccd35ad019594645` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `anonymous` | `anonymous` | verified |
