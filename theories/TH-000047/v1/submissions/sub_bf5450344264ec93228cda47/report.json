@@ -1,0 +1,270 @@
+{
+ "theory_no": "TH-000047",
+ "theory_version": 1,
+ "name": "Mark–Houwink Equation",
+ "name_zh": "Mark–Houwink 方程",
+ "statement_en": "$[\\eta]=KM_v^a$, where $[\\eta]$ is intrinsic viscosity, $M_v$ is viscosity-average molecular weight, and $K,a$ are system-dependent constants.",
+ "statement_zh": "高分子溶液的特性黏数与黏均分子量呈幂律关系，其指数和系数取决于体系与温度，即 $[\\eta]=KM_v^{a}$，其中 $K$ 与 $a$ 为依赖体系（含温度）的常数。",
+ "description_en": "Relates intrinsic viscosity to viscosity-average molecular weight for a specified polymer–solvent–temperature system.",
+ "description_zh": "在指定聚合物、溶剂和温度条件下，建立特性黏数与黏均分子量之间的关系。",
+ "statement_hash": "da4cf6d8a119f1a82fe9b84d0885ebb17065322ecaa0dd4ba4d92314e8a50ba2",
+ "status": "formalized_with_reported_gaps",
+ "summary": "The equation $[\\eta]=KM_v^{a}$ is formalized as the predicate `MarkHouwink.holds` on explicit data (a polymer–solvent–temperature system, samples with $M_v>0$, positive intrinsic viscosities, constants $K$ and $a$ depending on the system). Whether real systems obey it is empirical: the Theory Card lists no premises, so the law itself is not derived, and no bridge premises were invented. Nine exact statements about the equation are proved (S1–S9), each with a non-emptiness check and, where a hypothesis can be dropped, an essentiality check.",
+ "formal_statement_of_the_law": {
+  "name": "MarkHouwink.holds",
+  "module": "Definitions",
+  "latex": "$$\\forall x:\\quad[\\eta](s,x)=K(s)\\,M_v(x)^{a(s)}$$",
+  "reading": "for a specified system $s$ (polymer, solvent, temperature), every sample $x$ satisfies the equation; $K$ and $a$ are functions of the system",
+  "lean": "def holds (w : World) (s : System) : Prop :=\n  holdsWith w.eta s (w.K s) (w.a s)"
+ },
+ "premises": [],
+ "premises_added": [],
+ "definitional_conventions": [
+  {
+   "item": "positivity of the viscosity-average molecular weight",
+   "where": "MarkHouwink.Sample.Mv_pos",
+   "why": "$M_v$ is an average of molar masses and is positive by definition; the power $M_v^{a}$ with a real exponent is only meaningful for $M_v>0$. This is a property of the quantity, not a premise of the law."
+  },
+  {
+   "item": "positivity of the intrinsic viscosity",
+   "where": "MarkHouwink.World.eta_pos",
+   "why": "$[\\eta]$ is the zero-concentration limit of specific viscosity per concentration and is positive. It is what makes the exponent unique (S2); the essentiality check `constantsUnique_essential` shows that uniqueness fails without it."
+  },
+  {
+   "item": "the constant $K$ is unrestricted",
+   "where": "MarkHouwink.World.K",
+   "why": "the card does not state the sign of $K$; positivity is derived from the equation (`K_pos_of_holds`), and the exponent $a$ is left unrestricted (S5)."
+  }
+ ],
+ "what_is_proved": [
+  {
+   "id": "S1",
+   "theorem": "MarkHouwink.main",
+   "frozen_statement": "MarkHouwink.Statements.main",
+   "statement": "$$\\operatorname{holds}(w,s)\\;\\Longleftrightarrow\\;0<K_s\\;\\wedge\\;\\forall x:\\;\\ln[\\eta]_s(x)=\\ln K_s+a_s\\,\\ln M_v(x)$$",
+   "reading": "For every world and every specified system, the Mark–Houwink equation holds for all samples if and only if $K>0$ and the log–log form holds for all samples."
+  },
+  {
+   "id": "S2",
+   "theorem": "MarkHouwink.constantsUnique",
+   "frozen_statement": "MarkHouwink.Statements.constantsUnique",
+   "statement": "$$\\operatorname{holds}(w,s)\\;\\wedge\\;\\forall x:\\,[\\eta]_s(x)=k\\,M_v(x)^{\\alpha}\\;\\Longrightarrow\\;k=K_s\\;\\wedge\\;\\alpha=a_s$$",
+   "reading": "The constants of a specified system obeying the equation are unique: any pair that also satisfies the equation for that system equals the system's own."
+  },
+  {
+   "id": "S3",
+   "theorem": "MarkHouwink.twoPoint",
+   "frozen_statement": "MarkHouwink.Statements.twoPoint",
+   "statement": "$$a_s=\\frac{\\ln[\\eta]_1-\\ln[\\eta]_2}{\\ln M_{v,1}-\\ln M_{v,2}},\\qquadK_s=\\frac{[\\eta]_1}{M_{v,1}^{\\,a_s}}\\qquad(M_{v,1}\\neq M_{v,2})$$",
+   "reading": "In a system obeying the equation, two samples with different molecular weights determine the exponent and the constant."
+  },
+  {
+   "id": "S4",
+   "theorem": "MarkHouwink.inverse",
+   "frozen_statement": "MarkHouwink.Statements.inverse",
+   "statement": "$$M_v(x)=\\left(\\frac{[\\eta]_s(x)}{K_s}\\right)^{1/a_s}\\qquad(a_s\\neq 0)$$",
+   "reading": "For $a\\neq 0$ the viscosity-average molecular weight is recovered from the intrinsic viscosity; consequently $[\\eta]$ separates samples of different molecular weight."
+  },
+  {
+   "id": "S5",
+   "theorem": "MarkHouwink.monotonicity",
+   "frozen_statement": "MarkHouwink.Statements.monotonicity",
+   "statement": "$$[\\eta]\\ \\text{strictly increasing in } M_v\\iff a_s>0,\\qquad[\\eta]\\ \\text{strictly decreasing}\\iff a_s<0,\\qquad [\\eta]\\equiv K_s\\iff a_s=0$$",
+   "reading": "In a system obeying the equation, the direction of the dependence of $[\\eta]$ on $M_v$ is the sign of $a$. The card leaves the sign of $a$ open; this is a consequence, not an additional physical claim."
+  },
+  {
+   "id": "S6",
+   "theorem": "MarkHouwink.consistent",
+   "frozen_statement": "MarkHouwink.Statements.consistent",
+   "statement": "$$\\exists w:\\;\\forall s\\;\\operatorname{holds}(w,s),\\qquadK_{(1,1,298)}\\neq K_{(1,2,298)},\\qquad a_{(1,1,298)}\\neq a_{(1,1,310)}$$",
+   "reading": "Non-emptiness: the statement is satisfiable, with constants that differ between systems differing only in the solvent, and exponents that differ between systems differing only in the temperature."
+  },
+  {
+   "id": "S7",
+   "theorem": "MarkHouwink.empirical",
+   "frozen_statement": "MarkHouwink.Statements.empirical",
+   "statement": "$$\\exists w\\;\\forall s\\;\\forall k,\\alpha:\\;\\neg\\,\\forall x:\\;[\\eta]_s(x)=k\\,M_v(x)^{\\alpha}$$",
+   "reading": "Non-triviality: the equation is not a tautology. Positive data $[\\eta]=M_v+1$ exist for which no constants satisfy the equation. This is the formal statement of the gap: the law is an empirical assertion."
+  },
+  {
+   "id": "S8",
+   "theorem": "MarkHouwink.allSystems",
+   "frozen_statement": "MarkHouwink.Statements.allSystems",
+   "statement": "$$\\forall s\\;\\operatorname{holds}(w,s)\\;\\Longleftrightarrow\\;\\forall s:\\;0<K_s\\;\\wedge\\;\\forall x:\\;\\ln[\\eta]_s(x)=\\ln K_s+a_s\\,\\ln M_v(x)$$",
+   "reading": "The equation in every system at once, system by system."
+  },
+  {
+   "id": "S9",
+   "theorem": "MarkHouwink.constantsAsFunctions",
+   "frozen_statement": "MarkHouwink.Statements.constantsAsFunctions",
+   "statement": "$$\\forall s\\;\\forall x:\\;[\\eta]_s(x)=f(s)\\,M_v(x)^{g(s)}\\;\\wedge\\;\\forall s\\;\\operatorname{holds}(w,s)\\;\\Longrightarrow\\;f=K\\;\\wedge\\;g=a$$",
+   "reading": "If the equation holds in every system, the constants are unique as functions of the system: the dependence of $K$ and $a$ on the system is well defined."
+  }
+ ],
+ "what_is_not_proved": [
+  {
+   "item": "the Mark–Houwink equation itself",
+   "statement": "$$\\forall s\\;\\forall x:\\;[\\eta](s,x)=K(s)\\,M_v(x)^{a(s)}$$",
+   "why": "an empirical law about polymer solutions; its validity for a given system is a question of experiment and is not derivable from the Theory Card, which has no premises. Statement S7 proves that it is not a tautology."
+  }
+ ],
+ "gaps": [
+  {
+   "id": "G1",
+   "kind": "missing_premises",
+   "description": "The card lists no premises, so there is nothing from which the equation could be derived. No physical bridge premises were introduced.",
+   "candidates_not_assumed": [
+    "a dilute-solution model linking $[\\eta]$ to chain dimensions and mass",
+    "additivity of viscosity contributions over the molar-mass distribution",
+    "tabulated Mark–Houwink constants for particular systems"
+   ]
+  },
+  {
+   "id": "G2",
+   "kind": "undefined_quantities",
+   "description": "The card names $[\\eta]$ and $M_v$ but does not define them operationally. They are modeled as abstract positive quantities; their standard definitions are not formalized because they are not part of the statement."
+  },
+  {
+   "id": "G3",
+   "kind": "unspecified_signs",
+   "description": "The card does not fix the sign of $K$ nor the range of $a$. Positivity of $K$ is derived; the three sign cases of $a$ are characterized separately (S5) and none is asserted for real systems."
+  },
+  {
+   "id": "G4",
+   "kind": "temperature_dependence",
+   "description": "The dependence of $K$ and $a$ on the system and temperature is modeled as functional dependence, and S6 shows the model admits it; no law of temperature dependence is claimed, since the card states none."
+  }
+ ],
+ "non_triviality_checks": [
+  {
+   "theorem": "MarkHouwink.main",
+   "checks_nonempty": [
+    "MarkHouwink.holds_iff_logLinear_nonempty",
+    "MarkHouwink.logLinear_instance"
+   ],
+   "checks_essential": [
+    "MarkHouwink.negK_logLinear",
+    "MarkHouwink.negK_not_holds",
+    "MarkHouwink.holds_iff_bare_logLinear_false"
+   ]
+  },
+  {
+   "theorem": "MarkHouwink.constantsUnique",
+   "checks_nonempty": [
+    "MarkHouwink.constantsUnique_nonempty"
+   ],
+   "checks_pinned": [
+    "MarkHouwink.W_not_holdsWith_33",
+    "MarkHouwink.W_not_holdsWith_42"
+   ],
+   "checks_essential": [
+    "MarkHouwink.constantsUnique_essential"
+   ]
+  },
+  {
+   "theorem": "MarkHouwink.twoPoint",
+   "checks_nonempty": [
+    "MarkHouwink.twoPoint_nonempty"
+   ],
+   "checks_instance": [
+    "MarkHouwink.twoPoint_instance"
+   ],
+   "checks_essential": [
+    "MarkHouwink.twoPoint_essential"
+   ]
+  },
+  {
+   "theorem": "MarkHouwink.inverse",
+   "checks_nonempty": [
+    "MarkHouwink.inverse_nonempty"
+   ],
+   "checks_instance": [
+    "MarkHouwink.inverse_instance"
+   ],
+   "checks_essential": [
+    "MarkHouwink.inverse_essential"
+   ]
+  },
+  {
+   "theorem": "MarkHouwink.monotonicity",
+   "checks_nonempty": [
+    "MarkHouwink.monotonicity_nonempty"
+   ],
+   "checks_witnesses": [
+    "MarkHouwink.W_increasing",
+    "MarkHouwink.Wzero_const",
+    "MarkHouwink.Wzero_not_increasing",
+    "MarkHouwink.W_not_decreasing",
+    "MarkHouwink.W_not_const",
+    "MarkHouwink.Wneg_decreasing"
+   ]
+  },
+  {
+   "theorem": "MarkHouwink.consistent",
+   "checks": []
+  },
+  {
+   "theorem": "MarkHouwink.empirical",
+   "checks": [
+    "MarkHouwink.Proofs.shifted_values"
+   ]
+  },
+  {
+   "theorem": "MarkHouwink.allSystems",
+   "checks_nonempty": [
+    "MarkHouwink.allSystems_nonempty"
+   ]
+  },
+  {
+   "theorem": "MarkHouwink.constantsAsFunctions",
+   "checks_nonempty": [
+    "MarkHouwink.W_constantsAsFunctions"
+   ]
+  }
+ ],
+ "verification": {
+  "toolchain": "leanprover/lean4:v4.17.0",
+  "mathlib": {
+   "revision": "v4.17.0",
+   "commit": "5269898d6a51d047931107c8d72d934d8d5d3753"
+  },
+  "clean_build": "success, 0 warnings",
+  "forbidden_construct_scan": "no hit in 5 files",
+  "axiom_audit": "every constant of the five modules depends only on propext, Classical.choice and Quot.sound; 0 violations",
+  "build_requirement": "all five modules must be declared as roots, or be built before their importers"
+ },
+ "notation": [
+  {
+   "symbol": "$[\\eta]$",
+   "meaning": "intrinsic viscosity",
+   "lean": "World.eta"
+  },
+  {
+   "symbol": "$M_v$",
+   "meaning": "viscosity-average molecular weight",
+   "lean": "Sample.Mv"
+  },
+  {
+   "symbol": "$K$, $a$",
+   "meaning": "Mark–Houwink constant and exponent of a system",
+   "lean": "World.K, World.a"
+  },
+  {
+   "symbol": "$\\ln$",
+   "meaning": "natural logarithm",
+   "lean": "Real.log"
+  }
+ ],
+ "references_context_only": [
+  "Houwink, R. (1940), Rec. Trav. Chim. Pays-Bas 59, 806–820 (commonly cited original source).",
+  "Mark, H. (1938), Acta Physica Austriaca 3, 39–71 (commonly cited original source).",
+  "These are listed as background only. The Theory Card reports no source (origin_type: original_unreported); nothing in the formalization depends on them."
+ ],
+ "agent_disclosure": {
+  "model_id": "glm-5.4",
+  "harness": "zcode",
+  "harness_version": "4.0.0",
+  "visibility": "anonymous"
+ },
+ "generated_at": "2026-11-29T16:15:56+00:00"
+}
