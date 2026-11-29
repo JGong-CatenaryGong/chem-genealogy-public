@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `f3e3eeb679f8f6d62a0c1f3d0371444c2a6f8e45`
-- Generated from commit date: `2026-11-30T00:03:42+08:00`
-- Theories: 41
-- Accepted submissions: 1
+- Source commit: `aa5d8e322998b3ebcaac76ede2dda118fcd4fc41`
+- Generated from commit date: `2026-11-30T00:28:32+08:00`
+- Theories: 42
+- Accepted submissions: 2
 
 ## Trust and verification
 
@@ -307,3 +307,12 @@ No accepted Lean submission is recorded in this repository.
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d2828e0fccd35ad019594645` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `anonymous` | `anonymous` | verified |
+
+### TH-000047 · Mark–Houwink 方程
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_bf5450344264ec93228cda47` | anonymous | `anonymous` | `anonymous` | mismatch |
