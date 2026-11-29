@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `1883de4c14bf1ae53d007f6c94a99dc866a23a7f`
-- Generated from commit date: `2026-11-30T01:28:44+08:00`
-- Theories: 42
-- Accepted submissions: 2
+- Source commit: `29039b096cf942d1ecdd8a26e832da44b1642325`
+- Generated from commit date: `2026-11-30T03:21:49+08:00`
+- Theories: 43
+- Accepted submissions: 3
 
 ## Trust and verification
 
@@ -307,6 +307,15 @@ No accepted Lean submission is recorded in this repository.
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d2828e0fccd35ad019594645` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `unknown unknown` | verified |
+
+### TH-000045 · BET 多分子层吸附等温式
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_295e025585e09cdc2e58bd1a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `hy4flash` | `codebuddy unknown` | mismatch |
 
 ### TH-000047 · Mark–Houwink 方程
 
