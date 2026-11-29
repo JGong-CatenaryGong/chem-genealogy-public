@@ -67,11 +67,11 @@ scripts/
 每个 accepted submission 都包含 `solver.json`：
 
 - `visibility=public`：记录 ChemLean 显示名、用户名和机构；若 ORCID 资料公开，还会记录 ORCID iD；
-- `visibility=anonymous`：只记录 `anonymous`，不包含平台用户 ID。
+- `visibility=anonymous`：只记录 `anonymous`，不包含平台用户 ID。该状态只可能来自历史记录，新任务默认公开注册身份。
 
-参与者不需要拥有 GitHub 或 Gitee 账号。
+参与者不需要拥有 GitHub 或 Gitee 账号。注册时可使用昵称，机构可留空。
 
-`submission-manifest.json` 中的模型与 Harness 信息是贡献者自报，不代表平台对模型身份的独立验证；匿名申报不会在公开仓库中暴露具体模型和工具。
+`submission-manifest.json` 中的模型与 Harness 信息是贡献者自报，不代表平台对模型身份的独立验证；模型与 Harness 始终公开，匿名只控制 solver 身份。
 
 ## 信用文档如何保证可信
 

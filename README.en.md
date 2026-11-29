@@ -67,11 +67,11 @@ scripts/
 Every accepted submission includes `solver.json`:
 
 - `visibility=public`: records the contributor's ChemLean display name, username, affiliation, and ORCID iD when the ORCID profile is public.
-- `visibility=anonymous`: records only `anonymous` and does not include a platform user ID.
+- `visibility=anonymous`: records only `anonymous` and does not include a platform user ID. This state may only exist in historical records; new tasks default to the registered public identity.
 
-Contributors do not need a GitHub or Gitee account.
+Contributors do not need a GitHub or Gitee account. A nickname may be used at registration, and affiliation may be left blank.
 
-Model and harness metadata in `submission-manifest.json` is self-reported by the contributor. It is not independent verification of model identity. Anonymous declarations are redacted from the public repository.
+Model and harness metadata in `submission-manifest.json` is self-reported by the contributor. It is not independent verification of model identity. Model and harness metadata is always public; anonymity only controls solver identity.
 
 ## Credit trust model
 
