@@ -60,8 +60,8 @@ def harness_label(disclosure: dict) -> str:
 
 
 def build(root: Path) -> dict:
-    source_commit = git(root, "log", "-1", "--format=%H")
-    source_date = git(root, "log", "-1", "--format=%cI")
+    source_commit = git(root, "log", "-1", "--format=%H", "--", "theories")
+    source_date = git(root, "log", "-1", "--format=%cI", "--", "theories")
     theories = []
     submission_count = 0
     for theory_dir in sorted((root / "theories").glob("TH-*")):
