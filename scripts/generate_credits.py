@@ -48,14 +48,10 @@ def solver_label(solver: dict) -> str:
 
 
 def model_label(disclosure: dict) -> str:
-    if disclosure.get("visibility") != "public":
-        return "anonymous"
     return str(disclosure.get("model_id") or "unknown")
 
 
 def harness_label(disclosure: dict) -> str:
-    if disclosure.get("visibility") != "public":
-        return "anonymous"
     harness = disclosure.get("harness") or "unknown"
     version = disclosure.get("harness_version") or "unknown"
     return f"{harness} {version}"

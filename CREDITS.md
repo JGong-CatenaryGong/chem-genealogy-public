@@ -306,7 +306,7 @@ No accepted Lean submission is recorded in this repository.
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_d2828e0fccd35ad019594645` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `anonymous` | `anonymous` | verified |
+| `sub_d2828e0fccd35ad019594645` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `unknown unknown` | verified |
 
 ### TH-000047 · Mark–Houwink 方程
 
@@ -315,4 +315,4 @@ No accepted Lean submission is recorded in this repository.
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_bf5450344264ec93228cda47` | anonymous | `anonymous` | `anonymous` | mismatch |
+| `sub_bf5450344264ec93228cda47` | anonymous | `glm-5.4` | `zcode 4.0.0` | mismatch |
