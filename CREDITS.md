@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `20c8ac18ed1f71206e7c3768df8ef8590e5dd2d1`
-- Generated from commit date: `2026-11-30T05:54:36+08:00`
+- Source commit: `10b95ddd5ed15adb802205da4e57c80d76e3af48`
+- Generated from commit date: `2026-11-30T05:56:08+08:00`
 - Theories: 48
-- Accepted submissions: 1
+- Accepted submissions: 0
 
 ## Trust and verification
 
@@ -304,9 +304,7 @@ No accepted Lean submission is recorded in this repository.
 - Version: 1
 - Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
 
-| Submission | Solver | Model | Harness | Artifacts |
-|---|---|---|---|---|
-| `sub_d2828e0fccd35ad019594645` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `unknown unknown` | verified |
+No accepted Lean submission is recorded in this repository.
 
 ### TH-000041 · Rehm–Weller 方程
 
