@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `e3d5afcda212c45c0f4f50e2b3ee7a6b7b8619bf`
-- Generated from commit date: `2026-11-30T03:40:59+08:00`
-- Theories: 44
-- Accepted submissions: 4
+- Source commit: `20c8ac18ed1f71206e7c3768df8ef8590e5dd2d1`
+- Generated from commit date: `2026-11-30T05:54:36+08:00`
+- Theories: 48
+- Accepted submissions: 1
 
 ## Trust and verification
 
@@ -313,24 +313,46 @@ No accepted Lean submission is recorded in this repository.
 - Version: 2
 - Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
 
-| Submission | Solver | Model | Harness | Artifacts |
-|---|---|---|---|---|
-| `sub_03f824b378ecd7363ff7499d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `qoder-cn unknown` | verified |
+No accepted Lean submission is recorded in this repository.
+
+### TH-000042 · Butler–Volmer 方程
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000043 · Nernst 方程
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000044 · Langmuir Adsorption Isotherm
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
 
 ### TH-000045 · BET 多分子层吸附等温式
 
 - Version: 1
 - Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
 
-| Submission | Solver | Model | Harness | Artifacts |
-|---|---|---|---|---|
-| `sub_295e025585e09cdc2e58bd1a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `hy4flash` | `codebuddy unknown` | mismatch |
+No accepted Lean submission is recorded in this repository.
+
+### TH-000046 · Avrami 相变动力学方程
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
 
 ### TH-000047 · Mark–Houwink 方程
 
 - Version: 1
 - Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
 
-| Submission | Solver | Model | Harness | Artifacts |
-|---|---|---|---|---|
-| `sub_bf5450344264ec93228cda47` | anonymous | `glm-5.4` | `zcode 4.0.0` | mismatch |
+No accepted Lean submission is recorded in this repository.
