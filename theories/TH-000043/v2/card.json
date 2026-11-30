@@ -1,0 +1,118 @@
+{
+  "abbreviation": "Nernst",
+  "credit": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "mode": "named",
+    "name": "Junyi Gong"
+  },
+  "description": "Relates the electrode potential to the standard potential and the reaction quotient at equilibrium.",
+  "description_zh": "在指定温度下，将电极电位、标准电极电位和反应商联系起来。",
+  "domains": [
+    "1603",
+    "1606"
+  ],
+  "name": "Nernst Equation",
+  "name_zh": "Nernst 方程",
+  "origin_type": "original_unreported",
+  "reported_status": "unreported",
+  "schema_version": "theory-card-v1",
+  "scope": {
+    "assumptions": [],
+    "model_class": "电化学平衡热力学",
+    "non_claims": [
+      "No additional claims beyond the submitted statement."
+    ],
+    "non_models": [],
+    "objects": [],
+    "premise_gaps": [
+      {
+        "affected_results": [
+          "Nernst.electrodePotential_eq",
+          "Nernst.electrodePotential_strictAntiOn",
+          "Nernst.electrodePotential_lt_of_lt",
+          "Nernst.reactionQuotient_eq_exp",
+          "Nernst.electrodePotential_eq_standard_iff"
+        ],
+        "category": "applicability",
+        "description": "理论卡未声明反应商 $Q$ 的定义域。物理上 $Q$ 由活度或分压构成，必须 $Q>0$ 才能取实对数 $\\ln Q$；而 Lean 的 `Real.log` 是全函数（$x\\le 0$ 时按约定取 $0$），因此主恒等式 `Nernst.electrodePotential_eq` 对一切实数 $Q$ 成立只是形式上的全函数约定，并不断言物理公式在 $Q\\le 0$ 时有意义。物理读法所需的 $Q>0$ 以显式假设保留在辅助结论中：`electrodePotential_strictAntiOn`（$Q\\in\\mathrm{Ioi}\\,0$）、`electrodePotential_lt_of_lt`、`electrodePotential_gt_standard_of_lt_one`、`reactionQuotient_eq_exp`、`electrodePotential_eq_standard_iff`。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_4c217255e2ebf465c30c79bc"
+      },
+      {
+        "affected_results": [
+          "Nernst.electrodePotential_eq",
+          "Nernst.reactionQuotient_eq_exp",
+          "Nernst.electrodePotential_eq_standard_iff"
+        ],
+        "category": "applicability",
+        "description": "公式含除法 $RT/(nF)$，物理上要求 $nF\\ne 0$（$n$ 为转移电子数，$F$ 为 Faraday 常数）。理论卡没有声明 $n\\ne 0$ 或 $F\\ne 0$；Lean 的除法在除数为 $0$ 时按约定返回 $0$，故定义与主恒等式在形式上全定义，但这不构成物理公式在 $nF=0$ 时成立的断言。反转关系所需的非零条件以显式假设`hnF : n * F ≠ 0`（以及 `hRT : R * T ≠ 0`）保留在 `reactionQuotient_eq_exp` 中；`electrodePotential_eq_standard_iff` 以 `(R * T) / (n * F) ≠ 0` 为显式假设。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_4c217255e2ebf465c30c79bc"
+      },
+      {
+        "affected_results": [
+          "Nernst.electrodePotential_strictAntiOn",
+          "Nernst.electrodePotential_lt_of_lt",
+          "Nernst.electrodePotential_lt_standard_of_one_lt",
+          "Nernst.electrodePotential_gt_standard_of_lt_one",
+          "Nernst.nontrivial_strict_decrease"
+        ],
+        "category": "model_assumption",
+        "description": "中文陈述“反应商越大，电位按对数关系降低”是方向性（单调性）断言，需要系数 $RT/(nF)>0$，即 $R>0$、$T>0$、$n>0$、$F>0$。理论卡只把 $R,T,n,F$ 作为符号出现，未给出任何符号条件。形式化把这些正性条件作为显式假设保留在 `electrodePotential_strictAntiOn`、`electrodePotential_lt_of_lt`、`electrodePotential_lt_standard_of_one_lt`、`electrodePotential_gt_standard_of_lt_one` 与具体实例 `nontrivial_strict_decrease` 中；主恒等式不带这些假设。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_4c217255e2ebf465c30c79bc"
+      },
+      {
+        "affected_results": [
+          "Nernst.electrodePotential",
+          "Nernst.electrodePotential_eq",
+          "Nernst.electrodePotential_strictAntiOn"
+        ],
+        "category": "definition",
+        "description": "理论卡称 $n$ 为“转移电子数”，化学上指正整数；形式化把 $n$ 作为实数参数 `n : ℝ`，未在定义或类型中强制整数性/正性，以避免把卡片未声明的限制藏进定义。这样主恒等式覆盖比物理情形更广的参数范围，整数性不属于代数恒等式成立的条件；物理读法中的“正整数 $n$”作为解释性前提记录于此，其正性在需要方向性结论时另行作为显式假设出现。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_4c217255e2ebf465c30c79bc"
+      },
+      {
+        "affected_results": [
+          "Nernst.electrodePotential",
+          "Nernst.electrodePotential_eq",
+          "Nernst.electrodePotential_strictAntiOn"
+        ],
+        "category": "convention",
+        "description": "理论卡未规定单位与量纲：电位 $E,E^O$ 通常以伏特计，温度 $T$ 以开尔文计，$R$ 与 $F$ 为有量纲常数，且卡片只说“在指定温度下”。形式化把全部量建模为实数 $\\mathbb{R}$，采用“在同一单位制下取数值”的约定；量纲分析与单位换算不属于本工件的内容。温度作为参数 $T$ 处理，不声称恒温过程或温度依赖性之外的内容。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_4c217255e2ebf465c30c79bc"
+      },
+      {
+        "affected_results": [
+          "Nernst.electrodePotential",
+          "Nernst.electrodePotential_strictAntiOn",
+          "Nernst.reactionQuotient_eq_exp"
+        ],
+        "category": "definition",
+        "description": "理论卡没有定义反应商 $Q$ 如何由物种构成（活度商、分压商或浓度商，以及标准态归一化方式）。形式化把 $Q$ 作为实参数处理；由物种活度计算 $Q$ 的步骤不在本工件范围内。这不影响所报道方程的代数内容，但属于物理诠释所需的补充信息。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_4c217255e2ebf465c30c79bc"
+      }
+    ],
+    "premises": []
+  },
+  "statement_en": "$E=E^O-\\frac{RT}{nF}\\ln Q$, where $Q$ is the reaction quotient and $n$ is the number of transferred electrons.",
+  "statement_zh": "电极电位相对标准电位的偏离由反应商决定，反应商越大，电位按对数关系降低。",
+  "theory_no": "TH-000043",
+  "topics": {
+    "primary": "t23",
+    "secondary": [],
+    "status": "assigned",
+    "taxonomy_version": "topic-v1"
+  },
+  "version": 2,
+  "visibility": "public"
+}
