@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `89b457634f2584ed884784a50f79630fcd0287ad`
-- Generated from commit date: `2026-12-01T01:45:23+08:00`
-- Theories: 49
-- Accepted submissions: 3
+- Source commit: `ba7455dacb24abd441b06fa501c7df670271a661`
+- Generated from commit date: `2026-12-01T02:14:34+08:00`
+- Theories: 50
+- Accepted submissions: 4
 
 ## Trust and verification
 
@@ -358,6 +358,15 @@ No accepted Lean submission is recorded in this repository.
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_081cc9d3bce60de4d51e9559` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.0.0` | mismatch |
+
+### TH-000055 · Hückel分子轨道理论
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_edd156dc6ca09223b279d2d7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.0.0` | mismatch |
 
 ### TH-000120 · 理想溶液、Raoult定律与混合热力学
 
