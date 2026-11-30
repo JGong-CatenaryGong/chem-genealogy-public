@@ -1,0 +1,137 @@
+{
+  "abbreviation": "KIRCH",
+  "credit": {
+    "affiliation": null,
+    "mode": "named",
+    "name": "Platform Admin"
+  },
+  "description": "Kirchhoff's laws express the temperature derivatives of reaction enthalpy and reaction entropy in terms of the reaction heat capacity. Their integrated forms permit consistent transfer of thermochemical data between temperatures without assuming constant enthalpy or entropy.",
+  "description_zh": "Kirchhoff定律用反应热容表示反应焓和反应熵的温度导数。其积分形式可在不假设焓或熵恒定的条件下,将热化学数据一致地换算到不同温度。",
+  "domains": [
+    "1606"
+  ],
+  "name": "Kirchhoff Temperature Laws for Reaction Enthalpy and Entropy",
+  "name_zh": "反应焓与反应熵的Kirchhoff温度定律",
+  "origin_type": "literature_reported",
+  "reported_status": "reported",
+  "schema_version": "theory-card-v1",
+  "scope": {
+    "assumptions": [],
+    "model_class": "temperature-dependent standard reaction-property model",
+    "non_claims": [
+      "No additional claims beyond the submitted statement."
+    ],
+    "non_models": [],
+    "objects": [],
+    "premise_gaps": [
+      {
+        "affected_results": [
+          "Kirchhoff.enthalpy_hasDerivAt",
+          "Kirchhoff.entropy_hasDerivAt",
+          "Kirchhoff.enthalpy_integral",
+          "Kirchhoff.entropy_integral",
+          "Kirchhoff.integrated_laws"
+        ],
+        "category": "model_assumption",
+        "description": "理论卡把 $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$ 与 $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$ 作为所报道的定律陈述，但未给出从更基本热力学量（化学势、量热学、统计力学配分函数等）推导它们的桥梁。形式化把它们保留为 `KirchhoffSystem` 的显式字段 `enthalpy_deriv` 与 `entropy_deriv`；因此所有积分形式的结论都以此两条本构假设为条件，而不是无条件定理。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_9820206eb976da140487a8d2"
+      },
+      {
+        "affected_results": [
+          "Kirchhoff.enthalpy_integral",
+          "Kirchhoff.entropy_integral",
+          "Kirchhoff.integrated_laws"
+        ],
+        "category": "applicability",
+        "description": "理论卡对积分形式只写 $\\int_{T_1}^{T_2}$，未显式声明端点范围；但熵的导数定律与积分 $\\int\\Delta_rC_p^\\circ(T)/T\\,dT$ 的物理读法要求温度为正。形式化把 $T_1>0$ 与 $T_2>0$ 作为 `enthalpy_integral`、`entropy_integral` 与 `integrated_laws` 的显式假设；未对 $T_1$ 与 $T_2$ 的大小关系作额外假设，积分方向由 Lean 的有向区间积分处理。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_9820206eb976da140487a8d2"
+      },
+      {
+        "affected_results": [
+          "Kirchhoff.enthalpy_integral",
+          "Kirchhoff.entropy_integral",
+          "Kirchhoff.integrated_laws",
+          "Kirchhoff.phaseTransition_enthalpy",
+          "Kirchhoff.phaseTransition_entropy"
+        ],
+        "category": "applicability",
+        "description": "理论卡没有声明 $\\Delta_rC_p^\\circ$ 的连续性。微积分基本定理的积分形式需要被积函数在区间上可积；形式化在光滑模型中显式假设 `deltaCp_continuous : Continuous (reactionHeatCapacity ν Cp)`，在相变模型中显式假设两支热容连续（`cpLow_continuous`、`cpHigh_continuous`）。这些是充分的正则性条件，不是由卡片推出的事实。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_9820206eb976da140487a8d2"
+      },
+      {
+        "affected_results": [
+          "Kirchhoff.phaseTransition_enthalpy",
+          "Kirchhoff.phaseTransition_entropy",
+          "Kirchhoff.phaseTransition_enthalpy_not_differentiable"
+        ],
+        "category": "model_assumption",
+        "description": "理论卡只说相变时须显式加入相变焓或相变熵，未给出分支正则性、相变温度处的单侧极限、或相变项与分支函数的关系。形式化把这些保留为 `PhaseTransitionSystem` 的显式字段：两支焓／熵在 `Tt` 的单侧极限 `Hlow_tendsto`、`Hhigh_tendsto`、`Slow_tendsto`、`Shigh_tendsto`，两支上的导数定律，以及把相变焓／熵定义为两支在 `Tt` 之值的差。跨相变积分公式因此以这些分支数据为条件。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_9820206eb976da140487a8d2"
+      },
+      {
+        "affected_results": [
+          "Kirchhoff.phaseTransition_enthalpy_not_differentiable"
+        ],
+        "category": "model_assumption",
+        "description": "“不能使用一个全局光滑热容函数”被形式化为：若相变焓跳变非零（`Hlow Tt ≠ Hhigh Tt`），则分段物理焓 `PhaseTransitionSystem.enthalpy` 在 `Tt` 不可微。理论卡没有明确声明跳变非零；若跳变为零，分段函数可能连续甚至可微，该不可微结论不成立。因此 `phaseTransition_enthalpy_not_differentiable` 以非零跳变为显式假设。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_9820206eb976da140487a8d2"
+      },
+      {
+        "affected_results": [
+          "Kirchhoff.KirchhoffSystem",
+          "Kirchhoff.enthalpy_hasDerivAt",
+          "Kirchhoff.enthalpy_integral",
+          "Kirchhoff.entropy_integral"
+        ],
+        "category": "convention",
+        "description": "理论卡说“恒压且标准态约定固定”，但未把压力或标准态作为形式对象给出。形式化为单一反应、温度为唯一自变量的实值函数 `H`、`S`、`Cp`，不引入压力变量或标准态活度；导数即固定压力与固定标准态约定下的温度导数。量纲与单位换算不属于本工件内容。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_9820206eb976da140487a8d2"
+      },
+      {
+        "affected_results": [
+          "Kirchhoff.phaseTransition_entropy"
+        ],
+        "category": "definition",
+        "description": "理论卡只说“相变焓或相变熵须显式加入”，未声明二者之间的平衡关系（例如 $\\Delta_{\\mathrm{tr}}S=\\Delta_{\\mathrm{tr}}H/T_{\\mathrm{tr}}$）。形式化把相变熵 `transitionEntropy` 保留为与相变焓独立的显式数据，不声称上述等式；这不削弱卡片陈述，但意味着相变熵的具体数值需要外部热化学数据。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_9820206eb976da140487a8d2"
+      },
+      {
+        "affected_results": [
+          "Kirchhoff.reactionHeatCapacity",
+          "Kirchhoff.KirchhoffSystem"
+        ],
+        "category": "definition",
+        "description": "理论卡的反应热容定义是有限和 $\\sum_i\\nu_iC_{p,i}^\\circ$，但未规定物种指标集的有限性、系数的符号约定或标准态归一化。形式化取有限指标类型 `Fintype ι`、实值系数 `ν : ι → ℝ`（反应物为负、产物为正的通常约定由使用者在数据中体现），所有热力学量建模为实数。这是形式化约定，不引入额外物理断言。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_9820206eb976da140487a8d2"
+      }
+    ],
+    "premises": []
+  },
+  "statement_en": "For a reaction at fixed pressure and fixed standard-state convention, define $\\Delta_rC_p^\\circ=\\sum_i\\nu_i C_{p,i}^\\circ$. Then $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$ and $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$ for T>0. Therefore $\\Delta_rH^\\circ(T_2)=\\Delta_rH^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)dT$ and $\\Delta_rS^\\circ(T_2)=\\Delta_rS^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)/T\\,dT$. If a reactant or product changes phase in the interval, its transition enthalpy or entropy must be included explicitly rather than using one globally smooth heat-capacity function.",
+  "statement_zh": "对恒压且标准态约定固定的反应,定义$\\Delta_rC_p^\\circ=\\sum_i\\nu_i C_{p,i}^\\circ$。则T>0时有$(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$与$(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$。因此$\\Delta_rH^\\circ(T_2)=\\Delta_rH^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)dT$,$\\Delta_rS^\\circ(T_2)=\\Delta_rS^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)/T\\,dT$。若区间内某反应物或产物发生相变,须显式加入相变焓或相变熵,不能使用一个全局光滑热容函数。",
+  "theory_no": "TH-000118",
+  "topics": {
+    "primary": "t17",
+    "secondary": [],
+    "status": "assigned",
+    "taxonomy_version": "topic-v1"
+  },
+  "version": 2,
+  "visibility": "public"
+}
