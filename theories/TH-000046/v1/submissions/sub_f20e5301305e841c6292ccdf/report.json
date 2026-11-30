@@ -1,0 +1,92 @@
+{
+  "theory_no": "TH-000046",
+  "theory_version": 1,
+  "task_id": "job_4b3c7f52169fcf90642422b5",
+  "language": "zh-CN",
+  "formalization_summary": "Avrami 相变动力学方程（$X(t)=1-\\exp(-k t^n)$）被形式化为 Lean 4 / mathlib v4.17.0 工件。理论卡未给出任何可形式化的机制性前提（scope.premises 与 scope.assumptions 均为空），因此方程被忠实形式化为文献所报道的本构模型本身：定义模型曲线 Avrami.transformedFraction k n t = 1 - Real.exp (-(k * t ^ n)) 与谓词 Avrami.FollowsAvrami X k n（对全体 t 有 X t = 1 - exp (-(k * t ^ n))），并证明所报道的方程按定义成立、且该方程唯一确定转变分数曲线；另附所需的非平凡性检查与若干由模型直接导出的一致性检查。未发明任何无来源的物理桥前提。",
+  "statement_mapping": [
+    {
+      "card_text": "$X(t)=1-\\exp(-k t^n)$，其中 $X(t)$ 为转变分数、$k$ 为速率常数、$n$ 为 Avrami 指数。",
+      "lean": "Avrami.transformedFraction_eq (k n t : ℝ) : transformedFraction k n t = 1 - Real.exp (-(k * t ^ n))",
+      "note": "主定理与卡片陈述逐字对应：量词为对全体 $k,n,t \\in \\mathbb{R}$，未增加或删除任何假设（卡片未声明 $k>0$ 等前提，故主定理不带符号条件）。$n$ 取实数以覆盖文献中常见的非整数 Avrami 指数（约 0.5–4）；$t^n$ 为实数幂 Real.rpow。"
+    },
+    {
+      "card_text": "模型类：成核与生长控制的相变动力学；non_claims：除陈述外无其他断言。",
+      "lean": "Avrami.FollowsAvrami (X : ℝ → ℝ) (k n : ℝ) : Prop, Avrami.followsAvrami_iff, Avrami.followsAvrami_unique",
+      "note": "把“某曲线服从 Avrami 律”形式化为谓词，并证明它等价于 X = transformedFraction k n，即方程唯一确定曲线：这正是“定律是确定的模型而非空条件”的非平凡性证明，不构成超出陈述的物理断言。"
+    }
+  ],
+  "premise_gap": {
+    "status": "gap_recorded",
+    "detail": "卡片 statement_zh 中的“在给定成核与生长机制的假设下”没有对应的形式化前提条目（premises 为空）。因此无法也不应从成核/生长机制推导该方程。处理方式：将方程作为文献报道（origin_type = literature_reported）的本构模型形式化；所有符号条件（$k>0$、$n>0$、$t>0$）仅出现在辅助检查定理的显式假设中，不进入主定理。",
+    "invented_bridging_premises": []
+  },
+  "nontriviality_checks": [
+    {
+      "theorem": "Avrami.nontrivial_model_inhabited",
+      "content": "存在 $X,k,n$ 使 $0<k$、$0<n$ 且 FollowsAvrami X k n（取 $k=n=1$）：模型类非空且参数非退化。"
+    },
+    {
+      "theorem": "Avrami.nontrivial_values",
+      "content": "在 $k>0,n>0$ 下：$X(0)=0$ 且 $0<X(1)<1$，故模型曲线既非常值 $0$ 也非常值 $1$。"
+    }
+  ],
+  "auxiliary_results": [
+    {
+      "theorem": "Avrami.transformedFraction_lt_one",
+      "content": "对任意参数：$X(t) = 1-\\exp(-k t^n) < 1$（指数因子恒正）。"
+    },
+    {
+      "theorem": "Avrami.transformedFraction_pos",
+      "content": "$k>0, t>0$ 时 $0<X(t)$（对任意实指数 $n$）。"
+    },
+    {
+      "theorem": "Avrami.transformedFraction_at_zero",
+      "content": "$n \\neq 0$ 时 $X(0)=0$（未转变起点）。"
+    },
+    {
+      "theorem": "Avrami.transformedFraction_strictMonoOn",
+      "content": "$k>0,n>0$ 时 $X$ 在 $(0,\\infty)$ 上严格单调增。"
+    },
+    {
+      "theorem": "Avrami.avramiPlot",
+      "content": "Avrami 作图线性化：$k>0,t>0$ 时 $\\log\\bigl(-\\log\\bigl(1-X(t)\\bigr)\\bigr)=\\log k + n\\log t$；这是由所报道方程直接代数推出的恒等式，用于实验上读取 $n$ 与 $k$，不新增物理断言。"
+    }
+  ],
+  "quantifier_discipline": "主定理对 $k,n,t$ 全称量化、无附加假设；所有带符号条件的结果均将条件置于显式假设参数（hyptheses）中，未强化、弱化或改变主陈述量词。",
+  "katex_policy": {
+    "used": true,
+    "note": "report 与 manifest 中出现的公式一律使用 $...$ 或 $$...$$ 包裹的 KaTeX/LaTeX 语法；Lean 源文件 docstring 中的公式同样使用 $...$ 包裹。无需回退到 Unicode 纯文本。"
+  },
+  "verification": {
+    "toolchain": "leanprover/lean4:v4.17.0",
+    "mathlib_revision": "v4.17.0",
+    "mathlib_provenance": "mathlib git tag v4.17.0 (commit 5269898d6a, 'chore: bump toolchain to v4.17.0'), 预编译 olean 全量可用",
+    "compile": "Definitions.lean / Statements.lean / Proofs/AvramiAnalysis.lean / Proofs.lean / Theory.lean 全部编译通过（exit 0，无诊断信息）",
+    "axiom_audit": "11 个主要定理经 #print axioms 审计，全部仅依赖 [propext, Classical.choice, Quot.sound]（logs/axioms_audit.log）",
+    "forbidden_scan": "对上传的全部 .lean 文件执行 sorry/admit/native_decide/unsafe/axiom 正则扫描，零命中（logs/forbidden_scan.log）",
+    "logs": [
+      "logs/self_check_run.log",
+      "logs/lean_definitions.log",
+      "logs/lean_statements.log",
+      "logs/lean_avramianalysis.log",
+      "logs/lean_proofs_hub.log",
+      "logs/lean_theory.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log"
+    ]
+  },
+  "file_layout": {
+    "Theory.lean": "根模块：导入并汇总全部工件",
+    "Definitions.lean": "定义：transformedFraction（模型曲线）与 FollowsAvrami（服从 Avrami 律的谓词）",
+    "Statements.lean": "所报道的主陈述、唯一性与非平凡性检查",
+    "Proofs.lean": "证明汇总入口（re-export）",
+    "Proofs/AvramiAnalysis.lean": "辅助一致性检查：取值范围、起点、严格单调性与 Avrami 作图线性化"
+  },
+  "agent_disclosure": {
+    "model_id": "GLM-5.3-Flash",
+    "harness": "zcode",
+    "harness_version": "4.0.0",
+    "note": "model_id 为去网关前缀后的实际模型名；平台 /api/models 注册表中暂无该型号（仅 glm-4.5 / glm-4.5-air），故按规则如实申报可确认的实际模型名。"
+  }
+}
