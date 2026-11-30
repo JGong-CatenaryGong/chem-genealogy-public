@@ -1,0 +1,148 @@
+{
+  "theory_no": "TH-000055",
+  "theory_version": 1,
+  "task_id": "job_9285f5247861cd68826899e9",
+  "language": "zh-CN",
+  "formalization_summary": "Hückel分子轨道理论（TH-000055）被形式化为 Lean 4 / mathlib v4.17.0 工件。定义有限共轭π体系的Hückel哈密顿矩阵 $H_{ii}=\\alpha$、成键对 $H_{ij}=\\beta$、其余为 $0$，零重叠 $S_{ij}=\\delta_{ij}$（重叠矩阵取单位阵）；给出久期行列式 $\\det(H-E\\mathbf{1})$ 与LCAO久期方程 $Hc=Ec$ 非零系数解之间的等价性。对三碳链，证明久期行列式分解为 $(\\alpha-E)^3-2\\beta^2(\\alpha-E)$，并完整刻画其根：$E=\\alpha+\\sqrt{2}\\beta$、$E=\\alpha$、$E=\\alpha-\\sqrt{2}\\beta$（对任意实数 $\\alpha,\\beta$ 无条件成立）。进一步定义总π能量为占据轨道能量之和，并对三电子三碳链（烯丙基）取标准填充 $[2,1,0]$ 证明 $E_\\pi=3\\alpha+2\\sqrt{2}\\beta$；定义相对于定域乙烯型π键参考的离域能，证明 $E_{\\mathrm{deloc}}=2(\\sqrt{2}-1)\\beta$。在标准约定 $\\beta<0$ 下证明轨道能级顺序 $\\alpha+\\sqrt{2}\\beta<\\alpha<\\alpha-\\sqrt{2}\\beta$、离域能为负；并给出显式LCAO系数向量 $(1,\\sqrt{2},1)$、$(1,0,-1)$、$(1,-\\sqrt{2},1)$ 验证久期方程有非平凡解。未发明任何无来源的物理桥前提。",
+  "statement_mapping": [
+    {
+      "card_text": "$H_{ii} = \\alpha$（库仑积分），$H_{ij} = \\beta$ 对成键原子对、其余为 $0$（共振积分），且 $S_{ij} = \\delta_{ij}$（零重叠）。",
+      "lean": "`Huckel.HMO.hamiltonian α β bonded` 定义为 `if i = j then α else if bonded i j then β else 0`；`Huckel.HMO.overlapMatrix n = 1`。配套引理：`Huckel.HMO.hamiltonian_diag`、`hamiltonian_of_bonded`、`hamiltonian_of_not_bonded`、`overlapMatrix_apply`。",
+      "note": "对有限原子集 `Fin n` 与可判定成键关系一般地定义；对角元优先取 $\\alpha$；零重叠取单位阵，即 $S_{ij}=\\delta_{ij}$。"
+    },
+    {
+      "card_text": "Hückel理论求解LCAO久期方程；π能量由 $\\det(H_{ij} - E\\delta_{ij}) = 0$ 求得。",
+      "lean": "`Huckel.HMO.secularEquation H E c := H.mulVec c = E • c`；`HasNontrivialSolution H E := ∃ c, c ≠ 0 ∧ secularEquation H E c`；`secDet_eq_zero_iff_exists_nontrivial_solution : secDet H E = 0 ↔ HasNontrivialSolution H E`。",
+      "note": "零重叠下 $(H - E\\mathbf{1})c = 0$ 等价于 $Hc = Ec$；该定理把卡片引用的行列式判据与久期方程的非平凡解存在性严格联系起来。"
+    },
+    {
+      "card_text": "π能量由 $\\det(H_{ij} - E\\delta_{ij}) = 0$ 求得。",
+      "lean": "`Huckel.HMO.secDet H E := (H - E • 1).det`；`Huckel.HMO.IsPiEnergy H E := secDet H E = 0`。",
+      "note": "行列式判据逐字形式化；$\\delta_{ij}$ 由单位阵实现。"
+    },
+    {
+      "card_text": "如三碳链（矩阵元 $\\alpha - E$ 与 $\\beta$）给出 $E = \\alpha + \\sqrt{2}\\beta,\\ \\alpha,\\ \\alpha - \\sqrt{2}\\beta$。",
+      "lean": "`Huckel.HMO.chain3Hamiltonian`；`chain3_secDet_eq : secDet (chain3Hamiltonian α β) E = (α - E)^3 - 2 * β^2 * (α - E)`；`chain3_pi_energies : IsPiEnergy (chain3Hamiltonian α β) E ↔ E = α + Real.sqrt 2 * β ∨ E = α ∨ E = α - Real.sqrt 2 * β`。",
+      "note": "主定理对全体 $\\alpha,\\beta,E\\in\\mathbb{R}$ 成立，无任何附加假设；给出三个根的完整刻画（充要条件），未涉及多重度或符号约定。"
+    },
+    {
+      "card_text": "π总能量为占据轨道能量之和。",
+      "lean": "`Huckel.HMO.totalPiEnergy ε occ := ∑ i, (occ i : ℝ) * ε i`；`chain3Occupation := ![2, 1, 0]`；`chain3_total_pi_energy : totalPiEnergy (chain3OrbitalEnergies α β) chain3Occupation = 3 * α + 2 * Real.sqrt 2 * β`。",
+      "note": "总能量按占据数求和逐字定义；三碳链取三π电子标准填充。$\\beta<0$ 时由 `chain3_orbital_ordering` 证明所列前两个轨道确为最低两个，故填充与 Aufbau 一致；主定理本身不依赖该假设。"
+    },
+    {
+      "card_text": "离域能相对于定域乙烯型π键计量。",
+      "lean": "`Huckel.HMO.delocalizationEnergy E_total E_localized := E_total - E_localized`；`chain3LocalizedEnergy α β := 2 * (α + β) + α`；`chain3_localized_energy : chain3LocalizedEnergy α β = 3 * α + 2 * β`；`chain3_delocalization_energy : delocalizationEnergy (...) (...) = 2 * (Real.sqrt 2 - 1) * β`。",
+      "note": "定域参考取一个乙烯π键（两个电子在 $\\alpha+\\beta$）加一个未配对p电子（$\\alpha$）。$\\beta<0$ 时 `chain3_delocalization_energy_neg` 证明该离域能为负；这是辅助检查，不改变主陈述。"
+    }
+  ],
+  "premise_gap": {
+    "status": "gap_recorded",
+    "detail": "理论卡的 scope.premises 与 scope.assumptions 均为空，卡片没有给出可形式化的物理前提。以下事项属于卡片未明确、但在形式化中需要固定约定之处，均已在 Lean 中以显式定义或显式假设处理，未改变主定理量词：(1) “平面共轭烃”的平面性与共轭性没有作为形式化结构前提引入；模型直接定义在有限原子集 Fin n 与成键关系上，并实例化到三碳链。(2) 卡片未声明共振积分的符号约定 $\\beta<0$。主定理 `chain3_pi_energies` 对任意实数 $\\alpha,\\beta,E$ 无条件成立；仅轨道顺序、填充合理性、定域参考符号与离域能负性等辅助结果带有显式假设 `hβ : β < 0`。(3) 卡片未明确三碳链的π电子数与填充规则。`totalPiEnergy` 定义为 $\\sum_i n_i\\varepsilon_i$，`chain3Occupation` 定义为标准三π电子填充 $[2,1,0]$；在 $\\beta<0$ 下由 `chain3_orbital_ordering` 证明该填充确实占据最低两个轨道。(4) 卡片未给出定域乙烯型参考的具体表达式。`chain3LocalizedEnergy` 定义为 $2(\\alpha+\\beta)+\\alpha$，即一个乙烯π键（两个电子在 $\\alpha+\\beta$）加一个未配对p电子（$\\alpha$）。",
+    "invented_bridging_premises": []
+  },
+  "nontriviality_checks": [
+    {
+      "theorem": "Huckel.HMO.chain3_spectrum_nontrivial",
+      "content": "当 $\\beta\\neq 0$ 时三个报告能级两两不同，因此三个能级定理非退化、非空。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_secular_not_trivial",
+      "content": "取 $\\alpha=0,\\ \\beta=1$，$E=1$ 时久期行列式为 $1\\neq 0$，故并非所有 $E$ 都是π能量，久期方程是真正的约束。"
+    },
+    {
+      "theorem": "Huckel.HMO.nontrivial_model_inhabited",
+      "content": "存在 $\\beta<0$ 的物理取向参数使某 $E$ 为π能量：见证 $\\alpha=0,\\ \\beta=-1,\\ E=-\\sqrt{2}$。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_delocalization_energy_ne_zero",
+      "content": "对 $\\beta\\neq 0$，离域能 $2(\\sqrt{2}-1)\\beta\\neq 0$，故与定域参考的比较非平凡。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3BondingCoeffs_ne_zero",
+      "content": "键合轨道系数向量 $(1,\\sqrt{2},1)$ 非零。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3NonbondingCoeffs_ne_zero",
+      "content": "非键轨道系数向量 $(1,0,-1)$ 非零。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3AntibondingCoeffs_ne_zero",
+      "content": "反键轨道系数向量 $(1,-\\sqrt{2},1)$ 非零。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_nontrivial_solutions",
+      "content": "三个报告能级各自都有非零系数向量解 $Hc=Ec$，且给出上述显式系数向量。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_concrete_values",
+      "content": "数值见证：$\\alpha=0,\\ \\beta=-1$ 时总π能量为 $-2\\sqrt{2}$，定域参考为 $-2$，离域能为 $-2(\\sqrt{2}-1)<0$。"
+    }
+  ],
+  "auxiliary_results": [
+    {
+      "theorem": "Huckel.HMO.chain3Hamiltonian_eq_explicit",
+      "content": "三碳链Hückel哈密顿矩阵显式等于 $[[\\alpha,\\beta,0],[\\beta,\\alpha,\\beta],[0,\\beta,\\alpha]]$。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_energies_satisfy_secular",
+      "content": "三个报告能级都满足久期行列式方程 $\\det(H_{ij}-E\\delta_{ij})=0$。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_secularEquation_bonding / nonbonding / antibonding",
+      "content": "显式LCAO系数向量分别求解三个报告能级处的久期方程 $Hc=Ec$。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_orbital_energy_sum",
+      "content": "三个报告能级之和等于 $3\\alpha$：$\\beta$ 贡献相消。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_trace",
+      "content": "三碳链哈密顿矩阵的迹为 $3\\alpha$，与能级和一致。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_orbital_energy_product",
+      "content": "三个报告能级之积等于 $E=0$ 处的久期行列式 $\\alpha^3-2\\alpha\\beta^2$。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_orbital_ordering",
+      "content": "在标准约定 $\\beta<0$ 下，$\\alpha+\\sqrt{2}\\beta<\\alpha<\\alpha-\\sqrt{2}\\beta$，为总能量填充提供依据。"
+    },
+    {
+      "theorem": "Huckel.HMO.chain3_delocalization_energy_neg",
+      "content": "在标准约定 $\\beta<0$ 下离域能 $2(\\sqrt{2}-1)\\beta<0$，即离域体系低于定域乙烯型参考。"
+    }
+  ],
+  "quantifier_discipline": "主谱定理 `chain3_pi_energies` 的量词为对全体 $\\alpha,\\beta,E\\in\\mathbb{R}$，无附加假设，且为充要条件；久期行列式分解 `chain3_secDet_eq` 与总能量 `chain3_total_pi_energy` 同样对全体 $\\alpha,\\beta$ 无条件成立。所有带 $\\beta<0$ 或填充假设的结果均为辅助/非平凡性检查，条件以显式参数出现，未用于强化或弱化主陈述。",
+  "katex_policy": {
+    "used": true,
+    "note": "report、manifest 与 Lean docstring 中出现的公式一律使用 $...$ 或 $$...$$ 包裹的 KaTeX/LaTeX 语法；无需回退到 Unicode 纯文本。"
+  },
+  "verification": {
+    "toolchain": "leanprover/lean4:v4.17.0",
+    "mathlib_revision": "v4.17.0",
+    "mathlib_provenance": "mathlib git tag v4.17.0，预编译 olean 全量可用",
+    "compile": "Definitions.lean / Statements.lean / Proofs/Chain3Analysis.lean / Proofs.lean / Theory.lean 自零开始全部编译通过（exit 0，无诊断、无警告）",
+    "axiom_audit": "29 个声明经 #print axioms 审计，全部仅依赖 [propext, Classical.choice, Quot.sound]（logs/axioms_audit.log）",
+    "forbidden_scan": "对上传的全部 .lean 文件执行 sorry/admit/native_decide/unsafe/axiom 正则扫描，零命中（logs/forbidden_scan.log）",
+    "logs": [
+      "logs/self_check_run.log",
+      "logs/self_check_stdout.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log"
+    ]
+  },
+  "file_layout": {
+    "Theory.lean": "根模块：导入并汇总全部工件",
+    "Definitions.lean": "定义：零重叠重叠矩阵、Hückel哈密顿矩阵、久期行列式、LCAO久期方程、三碳链模型与系数向量、总π能量、占据数、定域参考能",
+    "Statements.lean": "主陈述与证明：行列式判据与久期方程非平凡解的等价、三碳链久期行列式分解与三个π能级（无条件）、轨道顺序、总π能量与离域能、非平凡性检查",
+    "Proofs.lean": "证明汇总入口（re-export）",
+    "Proofs/Chain3Analysis.lean": "推导性一致性检查：显式矩阵、显式LCAO本征向量、能级满足久期方程、能级和/积与迹/行列式一致、数值见证、β<0 时离域能为负"
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "zcode",
+    "harness_version": "4.0.0",
+    "note": "model_id 为运行时系统标识 03f0466a-e96d-4ac6-b42f-479aad72ae5b/deepseek-flash 去掉提供方前缀后的实际模型名；平台 /api/models 注册表未列出该型号（custom_model_allowed=true），按实际可确认名称申报。harness 版本取自本地 ZCode 发行目录 releases/4.0.0-linux-x64。"
+  }
+}
