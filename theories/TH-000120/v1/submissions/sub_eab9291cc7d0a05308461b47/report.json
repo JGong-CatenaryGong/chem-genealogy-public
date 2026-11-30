@@ -1,0 +1,113 @@
+{
+  "schema_version": "chem-formalization-report-v1",
+  "task_id": "job_fe840cf0bd473b03656ad72f",
+  "theory_no": "TH-000120",
+  "theory_name": "Ideal Solutions, Raoult's Law, and Mixing Thermodynamics",
+  "module": "Theory",
+  "status": "locally_verified",
+  "source": {
+    "kind": "literature_reported",
+    "external_id": "TH-000120",
+    "statement_hash": "50d3989b84fcacd066c8489646350dc5d7fd5678c250cafb7a3f3cd159abae0a",
+    "statement_hash_note": "平台签发值：GET /tasks/job_fe840cf0bd473b03656ad72f 返回的 statement_hash 字段（见 manifest.json 的 statement_hash_scheme）。",
+    "original_declaration": "Raoult.Statement"
+  },
+  "fidelity": {
+    "domain": "恒温恒压理想溶液。组元数 $n$ 为任意自然数，组元索引用 `Fin n` 表示；物质的量向量 $a : \\texttt{Fin } n \\to \\mathbb{R}$ 非负且总量 $N=\\sum_i n_i>0$；摩尔分数 $x_i=n_i/N$。",
+    "quantifiers": "`Statement := ∀ (n : ℕ) (sys : Parameters) (a : Fin n → ℝ), (∀ i, 0 ≤ a i) → 0 < sys.R → 0 < sys.T → 0 < totalAmount a → ...`，即 Card「由纯组元形成溶液时」的全称量化。Card 的 `assumptions`、`premises`、`scope.assumptions` 均为空；形式化只增加了三类显式条件：(1) 各组元物质的量非负（摩尔分数定义所需）；(2) 总量为正（$x_i=n_i/N$ 有定义所需）；(3) $R>0$、$T>0$（两个符号结论 $\\Delta_{mix}S\\ge0$、$\\Delta_{mix}G\\le0$ 成立所需）。它们都是算术/良定性条件，不是物理桥前提。",
+    "conclusion": "$\\Delta_{mix}H=0$、$0\\le\\Delta_{mix}S$、$\\Delta_{mix}G\\le0$，其中 $\\Delta_{mix}S=-R\\sum_i n_i\\ln x_i$、$\\Delta_{mix}G=RT\\sum_i n_i\\ln x_i$，并约定 $0\\ln0=0$（mathlib 的 `Real.log 0 = 0` 使 $n_i=0$ 的加项自动为零）。严格版本「至少两种初始组元均有非零物质的量 ⇒ 混合熵严格为正、混合 Gibbs 自由能严格为负」陈述为带显式非退化假设的定理 `mixing_entropy_pos` / `mixing_gibbs_neg`。",
+    "additional_physical_premises": [],
+    "scope_changes": []
+  },
+  "proof_path": {
+    "method": "核心数学事实是 $\\sum_i x_i\\ln x_i\\le0$（$x_i\\in[0,1]$）及其严格版本（两个分量为正时它们都 $<1$，对应加项严格负，用 `Finset.sum_lt_sum`）。物质量形式经因子分解 $\\sum_i n_i\\ln(n_i/N)=N\\sum_i x_i\\ln x_i$（`mixLogSum_eq_mul_sum`）归约到摩尔分数形式，再乘上正因子 $R$、$RT$ 即得三个混合量结论；$\\Delta_{mix}H=\\Delta_{mix}G+T\\Delta_{mix}S=RT\\,S-T\\,R\\,S=0$ 是恒等式（`ring`）。Raoult 定律：平衡式 $\\mu_i^*+RT\\ln x_i=\\mu_i^{\\circ}+RT\\ln p_i$ 减参考式 $\\mu_i^*=\\mu_i^{\\circ}+RT\\ln p_i^*$ 得 $RT\\ln x_i=RT\\ln(p_i/p_i^*)$，约去 $RT>0$、取 `Real.log` 在正数集上的单射（`Real.log_injOn_pos` 的 exp 证法）得 $x_i=p_i/p_i^*$，整理即 $p_i=x_ip_i^*$。",
+    "used": true
+  },
+  "nontriviality": {
+    "check": "每条主要定理都有非空/非平凡性检查：(1) `MoleFractions (n+1)` 非空（`pureFractions`、`moleFractions_nonempty`），等摩尔向量 `equalFractions` 合法；(2) 参考体系 `referenceSystem`（$R=T=1$）与等摩尔见证 `witnessAmounts`（$n_1=n_2=1$）处，对数和 $S=2\\ln(1/2)=-2\\ln2<0$，故 `witness_entropy_pos`（$\\Delta_{mix}S=2\\ln2>0$）、`witness_gibbs_neg`（$\\Delta_{mix}G=-2\\ln2<0$）与 `witness_enthalpy_zero` 同时成立且不等式严格（`statement_witness`）；(3) 核心严格引理 `x_log_x_sum_neg` 在等摩尔组成处取严格负值（`core_strict_witness`、`core_strict_witness_neg`）；(4) Raoult 定律有完全具体的五元组见证（`raoult_witness`：$x_i=p_i=1/2$、$p_i^*=1$、$\\mu_i^*=\\mu_i^{\\circ}=0$，全部假设可验证且结论 $p_i=x_ip_i^*$ 成立）。",
+    "lean_check": "Raoult.moleFractions_nonempty, Raoult.equalFractions, Raoult.statement_witness, Raoult.witness_enthalpy_zero, Raoult.witness_entropy_pos, Raoult.witness_gibbs_neg, Raoult.core_strict_witness, Raoult.core_strict_witness_neg, Raoult.raoult_witness, Raoult.raoult_witness_value, Raoult.statement_nonvacuous"
+  },
+  "axiom_audit": {
+    "Raoult.statement_holds": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.mixing_enthalpy_zero": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.mixing_entropy_nonneg": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.mixing_gibbs_nonpos": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.mixing_entropy_pos": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.mixing_gibbs_neg": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.raoult_law": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.xlogx_nonpos": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.x_log_x_sum_nonpos": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.x_log_x_sum_neg": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.sum_div_totalAmount": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.mixLogSum_eq_mul_sum": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.mixLogSum_nonpos": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.mixLogSum_neg": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.raoult_statement": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.raoult_statement_pointwise": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.statement_nonvacuous": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.witness_enthalpy_zero": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.witness_entropy_pos": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.witness_gibbs_neg": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.statement_witness": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.witness_mixLogSum": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.moleFractions_nonempty": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.equalFractions": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.core_strict_witness": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.core_strict_witness_neg": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.raoult_witness": ["propext", "Classical.choice", "Quot.sound"],
+    "Raoult.raoult_witness_value": ["propext", "Classical.choice", "Quot.sound"],
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "forbidden_axioms": [],
+    "sorry_or_admit": false,
+    "native_decide": false,
+    "unsafe": false,
+    "evidence": "selfcheck.log 中 `lean Proofs/Audit.lean` 的输出：28 条 `#print axioms` 全部只依赖 propext、Classical.choice、Quot.sound；源码卫生检查（禁词 sorry/admit/axiom/native_decide/unsafe/implemented_by/extern/opaque、UTF-8 BOM、游离目标文件）无告警。"
+  },
+  "modeling_choices": [
+    "组元数 $n$ 作为被全称量化的自然数，组元索引用 `Fin n`；物质的量、摩尔分数、化学势等均取实数 $\\mathbb{R}$，处在同一套未声明的单位制下。",
+    "摩尔分数写成 `moleFraction a N i = a i / N`（$N$ 显式传入），混合量定义中 $N$ 取 `totalAmount a`；$N>0$ 作为定理假设，保证除法有定义。",
+    "$0\\ln0=0$ 的约定由 mathlib 的 `Real.log 0 = 0` 自动兑现：$n_i=0$ 时加项 $n_i\\ln(n_i/N)$ 为零，无需分段定义。",
+    "混合焓按恒等式 $H=G+TS$ 定义为 `deltaMixEnthalpy sys a = deltaMixGibbs sys a + sys.T * deltaMixEntropy sys a`；$\\Delta_{mix}H=0$ 于是是关于该定义的定理（`ring`），对任意 $R,T$（含非正取值的退化情形）都成立。",
+    "Raoult 定律陈述为带显式假设的定理：化学平衡 `heq`、纯组元参考态 `href`（即 Card「化学平衡」「与理想蒸气平衡」的字面形式化），正性条件 `0<sys.R`、`0<sys.T`、`0<x_i`、`0<p_i`、`0<p_i^*`。蒸气的「理想性」体现为使用 `chemPotentialVaporIdeal` 这个对数形化学势族，溶液的「理想分子间相互作用」体现为 `chemPotentialIdeal`。",
+    "符号结论所需的 $0<sys.R$、$0<sys.T$ 没有放进 `Parameters` 结构，而是作为相关定理的显式假设给出，与 Card 未声明符号约束的事实保持一致。",
+    "总压 `p` 是 `Parameters` 的字段（Card 说「恒温恒压」），但 Card 的任何等式都不含 $p$，故没有定理依赖它。",
+    "`referenceSystem`（$R=T=p=1$）与 `witnessAmounts`（$n_1=n_2=1$）只用于非平凡性见证，不对应任何真实体系。"
+  ],
+  "self_check": {
+    "toolchain": "leanprover/lean4:v4.17.0",
+    "mathlib_revision": "v4.17.0",
+    "mathlib_commit": "5269898d6a51d047931107c8d72d934d8d5d3753",
+    "note": "mathlib v4.17.0 已在工作区外预编译（git 树 HEAD 即 v4.17.0 标签 5269898d6a51d047931107c8d72d934d8d5d3753），故直接用 `lean` 对 mathlib 的 olean 逐模块编译，而不是 `lake build`（Lake 会在新构建根下重编整个 mathlib）。标准 Lake 工程中的等价命令为 `lake build Theory` 与 `lake env lean Proofs/Audit.lean`。",
+    "commands": [
+      "lean --version",
+      "lean -o .build/Definitions.olean Definitions.lean",
+      "lean -o .build/Statements.olean Statements.lean",
+      "lean -o .build/Proofs/Main.olean Proofs/Main.lean",
+      "lean -o .build/Proofs/Nontriviality.olean Proofs/Nontriviality.lean",
+      "lean -o .build/Proofs.olean Proofs.lean",
+      "lean -o .build/Theory.olean Theory.lean",
+      "lean Proofs/Audit.lean"
+    ],
+    "harness_note": "以上命令只用提交文件本身（外加 LEAN_PATH 中的 mathlib v4.17.0 olean 与本地 .build 目录），可从干净状态逐条复现，全部 exit=0。本地另有包装脚本 scripts/selfcheck.ps1（不属于上传文件集）额外执行源码卫生检查：占位符证明关键字、自定义公理声明、编译期求值捷径、不安全特性、UTF-8 BOM、.build/ 之外的游离目标文件。",
+    "log_file": "selfcheck.log",
+    "result": "passed",
+    "detail": "六个模块全部 elaborate 成功（Definitions、Statements、Proofs/Main、Proofs/Nontriviality、Proofs、Theory），审计文件输出 28 条 `#print axioms`，全部只依赖 propext、Classical.choice、Quot.sound；源码卫生检查无告警。"
+  },
+  "gaps": [
+    "Theory Card 的 `assumptions` 与 `premises` 均为空；符号结论 $\\Delta_{mix}S\\ge0$、$\\Delta_{mix}G\\le0$ 需要 $R>0$、$T>0$，形式化把它们作为 `Statement` 与相关定理的显式假设。这是算术事实（正数乘非正数保持非正）而非新物理前提，但严格来说比 Card 的字面多两个前置条件。",
+    "$x_i=n_i/N$ 要求 $N\\ne0$；形式化以总量为正（`0 < totalAmount a`）作为假设，排除了「全零物质的量」这一退化情形。",
+    "混合焓 $\\Delta_{mix}H=0$ 是按恒等式 $H=G+TS$ 从 $\\Delta_{mix}G$、$\\Delta_{mix}S$ 导出的；Card 没有给出 $\\Delta_{mix}H$ 的独立定义或导数表达式（如温度二阶导数形式），形式化采用恒等式定义并注明。",
+    "Card 未声明单位制；形式化把所有量视为同一单位制下的实数，未固定 $R$、$T$、$p$ 的数值。",
+    "Card 末句「Raoult 行为要求理想分子间相互作用，蒸气压形式还要求蒸气理想」是适用性说明而非数学命题；形式化把「理想」体现为两个对数形化学势定义（`chemPotentialIdeal`、`chemPotentialVaporIdeal`），未构造额外的可判定判据。"
+  ],
+  "blockers": [],
+  "non_claims": [
+    "No additional claims beyond the submitted statement.",
+    "本形式化不主张任何真实溶液体系的数值，不主张非理想溶液或真实蒸气的行为。",
+    "`referenceSystem`（$R=T=p=1$）与 `witnessAmounts`（$n_1=n_2=1$）的数值只用于非平凡性见证，不对应任何真实体系。",
+    "不引入分子间相互作用的动力学模型，不形式化「理想相互作用」的微观判据。",
+    "导出定理（如核心引理的严格版本）的显式非退化假设只用于该定理本身，不改变 `Statement` 的量词结构。"
+  ],
+  "agent_disclosure_note": "manifest.json 的 agent_disclosure：harness 为本次实际使用的 Kimi Code 交互式 agent 环境（受控枚举 kimi-code）；model_id 无法从运行环境确认具体模型版本，按规则填 unknown；harness_version 无法确认，填 unknown。同一提交重试将复用完全相同的申报值。",
+  "formula_rendering_note": "本文件与各 .lean 文件注释中的所有公式均用 $...$ 或 $$...$$ 包裹的 KaTeX/LaTeX 语法书写；未使用裸反斜杠文本。Lean 代码本身按 Lean 语法书写（例如 `-sys.R * mixLogSum a`），不属于公式渲染范围。"
+}
