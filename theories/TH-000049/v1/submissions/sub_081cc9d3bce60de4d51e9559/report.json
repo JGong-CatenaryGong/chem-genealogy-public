@@ -1,0 +1,115 @@
+{
+  "theory_no": "TH-000049",
+  "theory_version": 1,
+  "task_id": "job_232786b6f6af29b629f8fc4c",
+  "language": "zh-CN",
+  "formalization_summary": "变分定理（$E_{\\varphi}=\\langle\\varphi|\\hat{H}|\\varphi\\rangle\\ge E_0$，等号当且仅当 $\\varphi$ 为精确基态本征函数）被形式化为 Lean 4 / mathlib v4.17.0 工件。理论卡按其证明描述将 $\\hat{H}$ 的谱数据作为模型：完备正交归一本征基（mathlib 的 `HilbertBasis`）与实本征值序列 $\\varepsilon_n$，且 $\\varepsilon_0\\le\\varepsilon_n$ 对一切 $n$ 成立。变分积分形式化为谱和 $E_{\\varphi}=\\sum_n|c_n|^2\\varepsilon_n$，其中 $c_n=\\langle\\psi_n|\\varphi\\rangle$；“归一化”形式化为 $\\|\\varphi\\|=1$；“良态、满足边界条件”精确化为谱和收敛（有限变分积分，即型域条件）。在此基础上证明：对任意归一化良态试探态，$E_0\\le E_{\\varphi}$；且 $E_{\\varphi}=E_0$ 当且仅当 $\\varphi$ 不含激发态分量（即 $\\hat{H}$ 的基态本征函数）；在基态非简并时进一步等价于 $\\varphi=c\\,\\psi_0$ 且 $|c|=1$，即精确基态本征函数（相差一个物理上无关的相位）。未发明任何无来源的物理桥前提；卡片中“边界条件”未给出显式数据，已作为形式化决策在 premise_gap 中说明。",
+  "statement_mapping": [
+    {
+      "card_text": "对任意满足问题边界条件的归一化许可试探函数 $\\varphi$，变分积分 $E_{\\varphi}=\\langle\\varphi|\\hat{H}|\\varphi\\rangle=\\int\\varphi^{*}\\hat{H}\\varphi\\,d\\tau$ 满足 $E_{\\varphi}\\ge E_0$。",
+      "lean": "Variational.SpectralHamiltonian.variational_upper_bound (H : SpectralHamiltonian E) (φ : E) (hφ : ‖φ‖ = 1) (hwb : H.IsWellBehaved φ) : H.energy 0 ≤ H.energyExpectation φ",
+      "note": "量词保留：对任意试探态 $\\varphi$ 全称量化；归一化条件为显式假设 $\\|\\varphi\\|=1$；良态/边界条件为显式假设 `IsWellBehaved`（谱和收敛）。主定理不加强、不弱化、不改变陈述。"
+    },
+    {
+      "card_text": "等号成立当且仅当 $\\varphi$ 是精确基态本征函数。",
+      "lean": "Variational.SpectralHamiltonian.variational_eq_iff (H) (φ) (hφ : ‖φ‖ = 1) (hwb : H.IsWellBehaved φ) : H.energyExpectation φ = H.energy 0 ↔ H.IsGroundStateEigenfunction φ",
+      "note": "等号条件以无激发态分量刻画（谱表示下即 $\\hat{H}\\varphi=\\varepsilon_0\\varphi$），这是含简并时数学上正确的形式；`IsGroundStateEigenfunction` 定义即“一切 $\\varepsilon_n\\ne\\varepsilon_0$ 的分量 $c_n$ 为零”。"
+    },
+    {
+      "card_text": "（非简并情形）$\\varphi$ 是精确基态本征函数。",
+      "lean": "Variational.SpectralHamiltonian.variational_eq_iff_nondegenerate (H) (φ) (hnd : ∀ n, H.energy n = H.energy 0 → n = 0) (hφ) (hwb) : H.energyExpectation φ = H.energy 0 ↔ ∃ c : ℂ, ‖c‖ = 1 ∧ φ = c • H.basis 0",
+      "note": "当基态非简并时，等号当且仅当 $\\varphi=c\\,\\psi_0$、$|c|=1$：显式对应卡片中单数的“精确基态本征函数”（相位 $c$ 不影响物理态）。非简并性是该推论中的显式假设，不是新增物理桥前提。"
+    },
+    {
+      "card_text": "证明将 $\\varphi$ 按 $\\hat{H}$ 的本征函数完备集展开并利用一切 $n$ 均有 $E_n\\ge E_0$。",
+      "lean": "SpectralHamiltonian structure (basis : HilbertBasis ℕ ℂ E, energy : ℕ → ℝ, ground_le : ∀ n, energy 0 ≤ energy n), Proofs.Spectral.tsum_coeff_sq, Proofs.Spectral.energyExpectation_eq, Statements.variational_upper_bound",
+      "note": "完备正交本征基与 $E_n\\ge E_0$ 正是卡片证明中使用的展开装置；Parseval 恒等式 $\\sum_n|c_n|^2=\\|\\varphi\\|^2$ 由 mathlib 的 $\\ell^2$ 范数幂和引理 `lp.norm_rpow_eq_tsum` 给出，未额外假设。"
+    }
+  ],
+  "premise_gap": {
+    "status": "gap_recorded",
+    "detail": "Theory Card 的 scope.premises 与 scope.assumptions 均为空，卡片未给出显式的边界条件/定义域数据。形式化处理：(1) 将“良态、满足问题边界条件”精确化为谱和收敛（有限变分积分，即 $\\hat{H}$ 的二次型/型域条件）；(2) 将 $\\hat{H}$ 建模为其谱数据（完备正交归一本征基 + 实本征值 + 基态下界），这正是卡片证明中明确使用的展开方式。除此之外未发明任何物理桥前提；若需要显式边界条件（如箱归一化、无穷远衰减），卡片未提供，故不形式化。",
+    "invented_bridging_premises": []
+  },
+  "nontriviality_checks": [
+    {
+      "theorem": "Variational.Examples.nontrivial_model_inhabited",
+      "content": "在具体无穷维非简并模型（$\\ell^2(\\mathbb{N},\\mathbb{C})$，$\\varepsilon_n=n$）中，存在归一化良态试探态 $\\psi_0$，其变分积分有限且等于基态能量 $0$。"
+    },
+    {
+      "theorem": "Variational.Examples.nontrivial_upper_bound_attained",
+      "content": "主上界定理在基态处取等号：$E_0=0\\le E_{\\psi_0}=0$，说明上界可达到。"
+    },
+    {
+      "theorem": "Variational.Examples.nontrivial_upper_bound_strict",
+      "content": "对第一激发态 $\\psi_1$：$E_{\\psi_1}=1>0=E_0$，说明上界并非对所有试探态都取等号（非平凡）。"
+    },
+    {
+      "theorem": "Variational.Examples.nontrivial_equality_iff",
+      "content": "等号判据双向非空：对 $\\psi_0$ 两侧同时为真（$E_{\\psi_0}=E_0$ 且无激发分量）；对 $\\psi_1$ 两侧同时为假（$E_{\\psi_1}\\ne E_0$ 且非基态本征函数）。"
+    },
+    {
+      "theorem": "Variational.Examples.nontrivial_nondegenerate",
+      "content": "非简并推论非空：标准哈密顿量的基态非简并（$\\varepsilon_n=\\varepsilon_0\\Rightarrow n=0$），且对基态两侧均成立（$E_{\\psi_0}=E_0$ 且 $\\psi_0=1\\cdot\\psi_0$、$|1|=1$）。另 `standard_variational_eq_iff_nondegenerate` 直接实例化了非简并等号判据。"
+    }
+  ],
+  "auxiliary_results": [
+    {
+      "theorem": "Variational.SpectralHamiltonian.summable_coeff_sq",
+      "content": "$c_n=\\langle\\psi_n|\\varphi\\rangle$ 的模方族 $n\\mapsto|c_n|^2$ 可和（由 $\\ell^2$ 表示）。"
+    },
+    {
+      "theorem": "Variational.SpectralHamiltonian.tsum_coeff_sq",
+      "content": "Parseval 恒等式：$\\sum_n|c_n|^2=\\|\\varphi\\|^2$。"
+    },
+    {
+      "theorem": "Variational.SpectralHamiltonian.energyExpectation_eq",
+      "content": "变分积分围绕基态能量的分解：$E_{\\varphi}=\\|\\varphi\\|^2\\varepsilon_0+\\sum_n|c_n|^2(\\varepsilon_n-\\varepsilon_0)$，第二项逐项非负。"
+    },
+    {
+      "theorem": "Variational.SpectralHamiltonian.tsum_eq_zero_iff_forall_eq_zero",
+      "content": "可和非负实数列之和为零当且仅当每一项为零。"
+    },
+    {
+      "theorem": "Variational.Examples.stdExpectationGround / stdExpectationExcited",
+      "content": "具体模型中 $E_{\\psi_0}=0$、$E_{\\psi_1}=1$ 的精确计算。"
+    }
+  ],
+  "quantifier_discipline": "主定理对试探态 $\\varphi$ 全称量化（在固定谱哈密顿量 $H$ 与固定 Hilbert 空间上），假设仅为卡片陈述中的“归一化”（$\\|\\varphi\\|=1$）与“良态/满足边界条件”（`IsWellBehaved`，有限变分积分）；未增加、删除或改变任何量词。等号判据中，简并情形用无激发分量表述，非简并情形用 $\\varphi=c\\,\\psi_0$（$|c|=1$）表述，二者均有明确来源：前者是卡片证明的直接推论，后者对应卡片单数的“精确基态本征函数”。",
+  "katex_policy": {
+    "used": true,
+    "note": "report 与 manifest 中出现的公式一律使用 $...$ 或 $$...$$ 包裹的 KaTeX/LaTeX 语法；Lean 源文件 docstring 中的公式同样使用 $...$ 包裹，无需回退到 Unicode 纯文本。"
+  },
+  "verification": {
+    "toolchain": "leanprover/lean4:v4.17.0",
+    "mathlib_revision": "v4.17.0",
+    "mathlib_provenance": "mathlib git tag v4.17.0（预编译 olean 全量可用），位于 /home/jgong/study/mdlean/ccg-417-test/.lake/packages/mathlib",
+    "compile": "Definitions.lean / Proofs/Spectral.lean / Statements.lean / Proofs/Examples.lean / Proofs.lean / Theory.lean 全部编译通过（exit 0，无诊断信息）",
+    "axiom_audit": "25 个主要声明经 #print axioms 审计，全部仅依赖 [propext, Classical.choice, Quot.sound]（logs/axioms_audit.log）",
+    "forbidden_scan": "对上传的全部 .lean 文件执行 sorry/admit/native_decide/unsafe/axiom 正则扫描，零命中（logs/forbidden_scan.log）",
+    "logs": [
+      "logs/lean_Definitions.log",
+      "logs/lean_Proofs_Spectral.log",
+      "logs/lean_Statements.log",
+      "logs/lean_Proofs_Examples.log",
+      "logs/lean_Proofs.log",
+      "logs/lean_Theory.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log"
+    ]
+  },
+  "file_layout": {
+    "Theory.lean": "根模块：导入并汇总全部工件",
+    "Definitions.lean": "谱哈密顿量模型 SpectralHamiltonian；变分积分 energyExpectation；良态谓词 IsWellBehaved；基态本征函数谓词 IsGroundStateEigenfunction",
+    "Statements.lean": "主定理：变分上界 variational_upper_bound、等号判据 variational_eq_iff、非简并等号判据 variational_eq_iff_nondegenerate",
+    "Proofs.lean": "证明汇总入口（re-export）",
+    "Proofs/Spectral.lean": "谱展开辅助引理：系数模方可和、Parseval、围绕基态能量的分解、非负和为零判据",
+    "Proofs/Examples.lean": "具体无穷维非简并模型（$\\ell^2(\\mathbb{N},\\mathbb{C})$，$\\varepsilon_n=n$）及全部非平凡性检查"
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "zcode",
+    "harness_version": "4.0.0",
+    "note": "model_id 为去除网关哈希前缀后的实际模型名（系统标识为 03f0466a-e96d-4ac6-b42f-479aad72ae5b/deepseek-flash）；平台 /api/models 注册表中 deepseek 提供商仅登记 deepseek-chat / deepseek-reasoner / deepseek-r1，未登记该型号，故按规则如实申报实际模型名，不映射到其他已登记型号。harness 与版本取自已确认的 ZCode 运行时（releases/4.0.0-linux-x64）。"
+  }
+}
