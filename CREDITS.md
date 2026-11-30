@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `6a1753f965981e5acb1cf14aa36104715813cb5a`
-- Generated from commit date: `2026-11-30T23:07:27+08:00`
-- Theories: 47
-- Accepted submissions: 1
+- Source commit: `30e8d7247f7f27762d7765a4314b90eef163d7e7`
+- Generated from commit date: `2026-12-01T00:13:38+08:00`
+- Theories: 48
+- Accepted submissions: 2
 
 ## Trust and verification
 
@@ -349,3 +349,12 @@ No accepted Lean submission is recorded in this repository.
 - Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
 
 No accepted Lean submission is recorded in this repository.
+
+### TH-000120 · 理想溶液、Raoult定律与混合热力学
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_eab9291cc7d0a05308461b47` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
