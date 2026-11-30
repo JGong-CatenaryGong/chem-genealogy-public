@@ -1,0 +1,91 @@
+{
+  "abbreviation": "VAR",
+  "credit": {
+    "affiliation": null,
+    "mode": "named",
+    "name": "Platform Admin"
+  },
+  "description": "The variational theorem states that the expectation value of the Hamiltonian in any normalized trial state is an upper bound to the exact ground-state energy. It turns the search for the ground state into an optimization problem and is the foundation of the variational, linear-variation, and Hartree–Fock methods.",
+  "description_zh": "变分定理断言:任意归一化试探态的哈密顿期望值是精确基态能量的上界。它把基态求解转化为优化问题,是变分法、线性变分法与Hartree–Fock方法的基础。",
+  "domains": [
+    "1606",
+    "3107"
+  ],
+  "name": "Variational Theorem",
+  "name_zh": "变分定理",
+  "origin_type": "literature_reported",
+  "reported_status": "reported",
+  "schema_version": "theory-card-v1",
+  "scope": {
+    "assumptions": [],
+    "model_class": "variational principle",
+    "non_claims": [
+      "No additional claims beyond the submitted statement."
+    ],
+    "non_models": [],
+    "objects": [],
+    "premise_gaps": [
+      {
+        "affected_results": [
+          "Variational.SpectralHamiltonian.variational_upper_bound",
+          "Variational.SpectralHamiltonian.variational_eq_iff",
+          "Variational.SpectralHamiltonian.variational_eq_iff_nondegenerate"
+        ],
+        "category": "model_assumption",
+        "description": "理论卡的证明提到“将 $\\varphi$ 按 $\\hat{H}$ 的本征函数完备集展开”，但没有声明该展开的数学前提（$\\hat{H}$ 的自伴性、离散谱、本征函数的正交归一性与完备性、本征值为实数）；mathlib v4.17.0 也不提供无界自伴算符的一般谱定理。形式化因此把 $\\hat{H}$ 建模为谱数据 `SpectralHamiltonian`：完备正交归一本征基 `basis : HilbertBasis ℕ ℂ E`、实本征值序列 `energy : ℕ → ℝ`、基态下界 `ground_le : ∀ n, energy 0 ≤ energy n`。主定理因而对任意给定的谱哈密顿量 $H$ 成立，结论条件于这些显式结构字段（参数 `H : SpectralHamiltonian E`），并非对任意抽象哈密顿算符的无条件命题。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_8aa6a89597f4c80f822e0177"
+      },
+      {
+        "affected_results": [
+          "Variational.SpectralHamiltonian.energyExpectation",
+          "Variational.SpectralHamiltonian.variational_upper_bound",
+          "Variational.SpectralHamiltonian.variational_eq_iff"
+        ],
+        "category": "definition",
+        "description": "理论卡把变分积分写作 $E_{\\varphi}=\\langle\\varphi|\\hat{H}|\\varphi\\rangle=\\int\\varphi^{*}\\hat{H}\\varphi\\,d\\tau$，但没有定义算符 $\\hat{H}$ 的定义域、积分测度或 $\\hat{H}$ 对 $\\varphi$ 的作用。形式化在谱模型下把变分积分定义为谱和 $E_{\\varphi}=\\sum_n|c_n|^2\\varepsilon_n$，$c_n=\\langle\\psi_n|\\varphi\\rangle$；这是谱表示下 $\\langle\\varphi|\\hat{H}|\\varphi\\rangle$ 的等价形式，其与积分定义的等价性依赖第 1 条的谱模型假设，故作为显式定义决策记录于此。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_8aa6a89597f4c80f822e0177"
+      },
+      {
+        "affected_results": [
+          "Variational.SpectralHamiltonian.variational_upper_bound",
+          "Variational.SpectralHamiltonian.variational_eq_iff",
+          "Variational.SpectralHamiltonian.variational_eq_iff_nondegenerate"
+        ],
+        "category": "applicability",
+        "description": "理论卡只以自然语言要求试探函数“well-behaved”且“满足问题边界条件”，没有给出边界条件的具体数学形式（如箱归一化、无穷远衰减、Dirichlet/Neumann 条件等），因此无法从卡片推出任何具体的定义域约束。形式化把这一要求精确化为 `IsWellBehaved`：谱能量和 $\\sum_n|c_n|^2\\varepsilon_n$ 可和，即 $\\varphi$ 属于 $\\hat{H}$ 的型域；该条件作为主定理的显式假设 `hwb : H.IsWellBehaved φ` 保留。各种具体边界条件都蕴含型域成员资格，故该精确化覆盖卡片措辞，但卡片本身未给出可推导的边界条件数据。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_8aa6a89597f4c80f822e0177"
+      },
+      {
+        "affected_results": [
+          "Variational.SpectralHamiltonian.variational_eq_iff",
+          "Variational.SpectralHamiltonian.variational_eq_iff_nondegenerate"
+        ],
+        "category": "convention",
+        "description": "理论卡以单数定冠词说等号成立当且仅当 $\\varphi$ 是“the exact ground-state eigenfunction”。基态简并时基态本征函数不唯一。形式化将 `IsGroundStateEigenfunction` 定义为 $\\varphi$ 不含能量 $\\ne\\varepsilon_0$ 的分量（即属于基态本征子空间），这是含简并时数学上正确的精确读法；单数的“the exact ground-state eigenfunction”读法只在基态非简并时成立，该情形作为辅助定理 `variational_eq_iff_nondegenerate` 给出，并把非简并性作为显式假设 `hnd : ∀ n, H.energy n = H.energy 0 → n = 0` 保留。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_8aa6a89597f4c80f822e0177"
+      }
+    ],
+    "premises": []
+  },
+  "statement_en": "For any normalized, well-behaved trial function φ satisfying the boundary conditions of the problem, the variational integral $E_{\\phi} = \\langle\\phi|\\hat{H}|\\phi\\rangle = \\int\\phi^{*}\\hat{H}\\phi\\,d\\tau$ obeys $E_{\\phi} \\ge E_{0}$, where E_0 is the true ground-state energy; equality holds if and only if φ is the exact ground-state eigenfunction. The proof expands φ in the complete set of eigenfunctions of Ĥ and uses E_n ≥ E_0 for all n.",
+  "statement_zh": "对任意满足问题边界条件的归一化许可试探函数φ,变分积分$E_{\\phi}=\\langle\\phi|\\hat{H}|\\phi\\rangle=\\int\\phi^{*}\\hat{H}\\phi d\\tau$满足$E_{\\phi}\\ge E_{0}$,其中E_0为真实基态能量;等号成立当且仅当φ是精确基态本征函数。证明将φ按Ĥ的本征函数完备集展开并利用一切n均有E_n≥E_0。",
+  "theory_no": "TH-000049",
+  "topics": {
+    "primary": "t15",
+    "secondary": [
+      "t14"
+    ],
+    "status": "assigned",
+    "taxonomy_version": "topic-v1"
+  },
+  "version": 2,
+  "visibility": "public"
+}
