@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `5747b645886840d22e0cf744dd8f4daa468e45c3`
-- Generated from commit date: `2026-12-01T05:03:33+08:00`
-- Theories: 2
-- Accepted submissions: 2
+- Source commit: `77142a771fd33cf5e65ce2a2b88797fde79a376e`
+- Generated from commit date: `2026-12-01T05:18:58+08:00`
+- Theories: 3
+- Accepted submissions: 3
 
 ## Trust and verification
 
@@ -36,3 +36,12 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8aa6a89597f4c80f822e0177` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.0.0` | mismatch |
+
+### TH-000118 · 反应焓与反应熵的Kirchhoff温度定律
+
+- Version: 2
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_9820206eb976da140487a8d2` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.0.0` | mismatch |
