@@ -3,9 +3,9 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `10b95ddd5ed15adb802205da4e57c80d76e3af48`
-- Generated from commit date: `2026-11-30T05:56:08+08:00`
-- Theories: 48
+- Source commit: `6a09ae2dd13d05b0aecb94c6675ca749cf1d35e7`
+- Generated from commit date: `2026-11-30T16:54:01+08:00`
+- Theories: 47
 - Accepted submissions: 0
 
 ## Trust and verification
@@ -258,13 +258,6 @@ No accepted Lean submission is recorded in this repository.
 No accepted Lean submission is recorded in this repository.
 
 ### TH-000035 · 量子产率
-
-- Version: 1
-- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
-
-No accepted Lean submission is recorded in this repository.
-
-### TH-000036 · 锥形交叉受限访问理论
 
 - Version: 1
 - Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
