@@ -1,0 +1,241 @@
+{
+  "theory_no": "TH-000118",
+  "theory_version": 2,
+  "task_id": "job_9a0f12c4401a8aa176835a59",
+  "language": "zh-CN",
+  "formalization_summary": "Kirchhoff 温度定律被形式化为 Lean 4 / mathlib v4.17.0 工件。首先按卡片定义反应热容 $\\Delta_rC_p^\\circ(T)=\\sum_i\\nu_iC_{p,i}^\\circ(T)$，以有限物种指标类型 `ι`、化学计量系数 `ν` 与标准摩尔热容 `Cp` 构造有限和 `Kirchhoff.reactionHeatCapacity`。卡片所述两条温度导数定律被保留为光滑标准态模型 `KirchhoffSystem` 的显式结构字段：$(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$ 与 $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$（$T>0$），同时显式假设 $\\Delta_rC_p^\\circ$ 连续以保证区间可积。由此用微积分基本定理证明积分形式 $\\Delta_rH^\\circ(T_2)=\\Delta_rH^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ\\,dT$ 与 $\\Delta_rS^\\circ(T_2)=\\Delta_rS^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ/T\\,dT$，不假设焓、熵或热容为常数。对相变条款，单独定义 `PhaseTransitionSystem`：低／高温两支的焓、熵与热容函数，两支在相变温度 `Tt` 的单侧极限，以及显式相变焓 $\\Delta_{\\mathrm{tr}}H=H_{\\mathrm{high}}(T_{\\mathrm{tr}})-H_{\\mathrm{low}}(T_{\\mathrm{tr}})$ 与相变熵 $\\Delta_{\\mathrm{tr}}S=S_{\\mathrm{high}}(T_{\\mathrm{tr}})-S_{\\mathrm{low}}(T_{\\mathrm{tr}})$；证明跨相变的积分公式必须分别在两支上积分并显式加上相变项，并证明在相变焓跳变非零时分段焓函数在 `Tt` 处不可微，故不能用单一全局光滑热容函数跨越相变。所有额外前提（导数定律本身、连续性、单侧极限、非零跳变等）均在结构字段或定理假设中显式保留，并逐条写入 premise_gaps；未发明任何无来源的热力学桥前提。",
+  "statement_mapping": [
+    {
+      "card_text": "$\\Delta_rC_p^\\circ=\\sum_i\\nu_iC_{p,i}^\\circ$。",
+      "lean": "Kirchhoff.reactionHeatCapacity (ν : ι → ℝ) (Cp : ι → ℝ → ℝ) (T : ℝ) : ℝ := ∑ i, ν i * Cp i T",
+      "note": "按卡片逐字定义为有限化学计量和；`Fintype ι` 提供有限性。"
+    },
+    {
+      "card_text": "$(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$，$(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$（$T>0$）。",
+      "lean": "Kirchhoff.enthalpy_hasDerivAt, Kirchhoff.entropy_hasDerivAt；对应结构字段 Kirchhoff.KirchhoffSystem.enthalpy_deriv, .entropy_deriv",
+      "note": "两条导数定律是理论卡所报道的本构内容，作为 `KirchhoffSystem` 的显式字段保留；主定理 `enthalpy_hasDerivAt` 与 `entropy_hasDerivAt` 在 $T>0$ 时逐字复述。未从更深层的化学势或量热学模型推导它们（见 premise_gaps）。"
+    },
+    {
+      "card_text": "$\\Delta_rH^\\circ(T_2)=\\Delta_rH^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)\\,dT$，$\\Delta_rS^\\circ(T_2)=\\Delta_rS^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)/T\\,dT$。",
+      "lean": "Kirchhoff.enthalpy_integral, Kirchhoff.entropy_integral, Kirchhoff.integrated_laws",
+      "note": "由 `intervalIntegral.integral_eq_sub_of_hasDerivAt`（微积分基本定理）从导数字段证明；$T_1>0$、$T_2>0$ 为显式假设。`integrated_laws` 把两条积分公式合并为一个合取，与卡片的两条显示公式对应。未假设 $\\Delta_rC_p^\\circ$、$\\Delta_rH^\\circ$ 或 $\\Delta_rS^\\circ$ 恒定。"
+    },
+    {
+      "card_text": "若区间内某反应物或产物发生相变,须显式加入相变焓或相变熵,不能使用一个全局光滑热容函数。",
+      "lean": "Kirchhoff.PhaseTransitionSystem, Kirchhoff.phaseTransition_enthalpy, Kirchhoff.phaseTransition_entropy, Kirchhoff.phaseTransition_enthalpy_not_differentiable",
+      "note": "`PhaseTransitionSystem` 把低／高温两支函数、两支在 `Tt` 的单侧极限以及显式相变焓 `transitionEnthalpy`、相变熵 `transitionEntropy` 作为结构数据。跨相变公式分别在 $[T_1,T_{\\mathrm{tr}}]$ 与 $[T_{\\mathrm{tr}},T_2]$ 上积分并加上显式相变项；非零跳变时 piecewise 焓在 `Tt` 不可微，说明不能用一个全局光滑热容函数。"
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description": "理论卡把 $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$ 与 $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$ 作为所报道的定律陈述，但未给出从更基本热力学量（化学势、量热学、统计力学配分函数等）推导它们的桥梁。形式化把它们保留为 `KirchhoffSystem` 的显式字段 `enthalpy_deriv` 与 `entropy_deriv`；因此所有积分形式的结论都以此两条本构假设为条件，而不是无条件定理。",
+      "affected_results": [
+        "Kirchhoff.enthalpy_hasDerivAt",
+        "Kirchhoff.entropy_hasDerivAt",
+        "Kirchhoff.enthalpy_integral",
+        "Kirchhoff.entropy_integral",
+        "Kirchhoff.integrated_laws"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description": "理论卡对积分形式只写 $\\int_{T_1}^{T_2}$，未显式声明端点范围；但熵的导数定律与积分 $\\int\\Delta_rC_p^\\circ(T)/T\\,dT$ 的物理读法要求温度为正。形式化把 $T_1>0$ 与 $T_2>0$ 作为 `enthalpy_integral`、`entropy_integral` 与 `integrated_laws` 的显式假设；未对 $T_1$ 与 $T_2$ 的大小关系作额外假设，积分方向由 Lean 的有向区间积分处理。",
+      "affected_results": [
+        "Kirchhoff.enthalpy_integral",
+        "Kirchhoff.entropy_integral",
+        "Kirchhoff.integrated_laws"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description": "理论卡没有声明 $\\Delta_rC_p^\\circ$ 的连续性。微积分基本定理的积分形式需要被积函数在区间上可积；形式化在光滑模型中显式假设 `deltaCp_continuous : Continuous (reactionHeatCapacity ν Cp)`，在相变模型中显式假设两支热容连续（`cpLow_continuous`、`cpHigh_continuous`）。这些是充分的正则性条件，不是由卡片推出的事实。",
+      "affected_results": [
+        "Kirchhoff.enthalpy_integral",
+        "Kirchhoff.entropy_integral",
+        "Kirchhoff.integrated_laws",
+        "Kirchhoff.phaseTransition_enthalpy",
+        "Kirchhoff.phaseTransition_entropy"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description": "理论卡只说相变时须显式加入相变焓或相变熵，未给出分支正则性、相变温度处的单侧极限、或相变项与分支函数的关系。形式化把这些保留为 `PhaseTransitionSystem` 的显式字段：两支焓／熵在 `Tt` 的单侧极限 `Hlow_tendsto`、`Hhigh_tendsto`、`Slow_tendsto`、`Shigh_tendsto`，两支上的导数定律，以及把相变焓／熵定义为两支在 `Tt` 之值的差。跨相变积分公式因此以这些分支数据为条件。",
+      "affected_results": [
+        "Kirchhoff.phaseTransition_enthalpy",
+        "Kirchhoff.phaseTransition_entropy",
+        "Kirchhoff.phaseTransition_enthalpy_not_differentiable"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description": "“不能使用一个全局光滑热容函数”被形式化为：若相变焓跳变非零（`Hlow Tt ≠ Hhigh Tt`），则分段物理焓 `PhaseTransitionSystem.enthalpy` 在 `Tt` 不可微。理论卡没有明确声明跳变非零；若跳变为零，分段函数可能连续甚至可微，该不可微结论不成立。因此 `phaseTransition_enthalpy_not_differentiable` 以非零跳变为显式假设。",
+      "affected_results": [
+        "Kirchhoff.phaseTransition_enthalpy_not_differentiable"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description": "理论卡说“恒压且标准态约定固定”，但未把压力或标准态作为形式对象给出。形式化为单一反应、温度为唯一自变量的实值函数 `H`、`S`、`Cp`，不引入压力变量或标准态活度；导数即固定压力与固定标准态约定下的温度导数。量纲与单位换算不属于本工件内容。",
+      "affected_results": [
+        "Kirchhoff.KirchhoffSystem",
+        "Kirchhoff.enthalpy_hasDerivAt",
+        "Kirchhoff.enthalpy_integral",
+        "Kirchhoff.entropy_integral"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description": "理论卡只说“相变焓或相变熵须显式加入”，未声明二者之间的平衡关系（例如 $\\Delta_{\\mathrm{tr}}S=\\Delta_{\\mathrm{tr}}H/T_{\\mathrm{tr}}$）。形式化把相变熵 `transitionEntropy` 保留为与相变焓独立的显式数据，不声称上述等式；这不削弱卡片陈述，但意味着相变熵的具体数值需要外部热化学数据。",
+      "affected_results": [
+        "Kirchhoff.phaseTransition_entropy"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description": "理论卡的反应热容定义是有限和 $\\sum_i\\nu_iC_{p,i}^\\circ$，但未规定物种指标集的有限性、系数的符号约定或标准态归一化。形式化取有限指标类型 `Fintype ι`、实值系数 `ν : ι → ℝ`（反应物为负、产物为正的通常约定由使用者在数据中体现），所有热力学量建模为实数。这是形式化约定，不引入额外物理断言。",
+      "affected_results": [
+        "Kirchhoff.reactionHeatCapacity",
+        "Kirchhoff.KirchhoffSystem"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "nontriviality_checks": [
+    {
+      "theorem": "Kirchhoff.Examples.smooth_model_inhabited",
+      "content": "光滑模型类非空：存在 `KirchhoffSystem (Fin 2)` 的具体实例 `linearModel`。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.reactionHeatCapacity_two_nondegenerate",
+      "content": "两物种实例的 $\\Delta_rC_p^\\circ$ 在 $T=1$ 为 $4$、在 $T=0$ 为 $2$，确实温度依赖且非常数。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.linearModel_enthalpy_deriv_check",
+      "content": "导数形式非空验证：$\\Delta_rH^\\circ$ 在 $T=1$ 的导数为 $\\Delta_rC_p^\\circ(1)=4$。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.linearModel_entropy_deriv_check",
+      "content": "导数形式非空验证：$\\Delta_rS^\\circ$ 在 $T=1$ 的导数为 $\\Delta_rC_p^\\circ(1)/1=4$。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.integral_two_add_two_mul",
+      "content": "变热容积分 $\\int_1^2(2+2T)\\,dT=5$，用于焓积分公式的具体求值。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.linearModel_enthalpy_integral_check",
+      "content": "两物种实例在 $[1,2]$ 上：$\\Delta_rH^\\circ(2)=\\Delta_rH^\\circ(1)+5$，焓积分公式非空成立。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.integral_entropy_two",
+      "content": "$\\int_1^2(2+2T)/T\\,dT=2\\ln 2+2$，用于熵积分公式的具体求值。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.linearModel_entropy_integral_check",
+      "content": "两物种实例在 $[1,2]$ 上：$\\Delta_rS^\\circ(2)=\\Delta_rS^\\circ(1)+2\\ln 2+2$，熵积分公式非空成立。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.phase_model_inhabited",
+      "content": "相变模型类非空：存在 `PhaseTransitionSystem (Fin 1)` 的具体实例 `phaseModel`。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.phaseModel_transitionEnthalpy",
+      "content": "相变实例的显式相变焓为 $H_{\\mathrm{high}}(1)-H_{\\mathrm{low}}(1)=2-1=1$。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.phaseModel_transitionEntropy",
+      "content": "相变实例的显式相变熵为 $S_{\\mathrm{high}}(1)-S_{\\mathrm{low}}(1)=3-0=3$。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.phaseModel_enthalpy_integral_check",
+      "content": "跨相变焓公式在 $[1/2,2]$、$T_{\\mathrm{tr}}=1$ 上具体化为 $1/2+1+2=7/2$，非空成立。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.phaseModel_entropy_integral_check",
+      "content": "跨相变熵公式具体化为 $\\ln 2+3+2\\ln 2=3\\ln 2+3$，非空成立。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.phaseModel_entropy_change_ne_zero",
+      "content": "该实例的相变前后熵变为 $3\\ln 2+3\\ne 0$，说明显式相变熵项不是空陈述。"
+    },
+    {
+      "theorem": "Kirchhoff.Examples.phaseModel_enthalpy_not_differentiable",
+      "content": "该实例的分段焓在 `Tt=1` 处不可微，说明不能用一个全局光滑热容函数跨越相变。"
+    }
+  ],
+  "auxiliary_results": [
+    {
+      "theorem": "Kirchhoff.enthalpy_hasDerivAt",
+      "content": "在光滑模型与 $T>0$ 下，$(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ(T)$。"
+    },
+    {
+      "theorem": "Kirchhoff.entropy_hasDerivAt",
+      "content": "在光滑模型与 $T>0$ 下，$(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ(T)/T$。"
+    },
+    {
+      "theorem": "Kirchhoff.enthalpy_integral",
+      "content": "光滑模型的焓积分公式；由微积分基本定理证明。"
+    },
+    {
+      "theorem": "Kirchhoff.entropy_integral",
+      "content": "光滑模型的熵积分公式；由微积分基本定理证明。"
+    },
+    {
+      "theorem": "Kirchhoff.phaseTransition_enthalpy",
+      "content": "跨相变焓公式：两支积分之和加显式相变焓。"
+    },
+    {
+      "theorem": "Kirchhoff.phaseTransition_entropy",
+      "content": "跨相变熵公式：两支积分之和加显式相变熵。"
+    },
+    {
+      "theorem": "Kirchhoff.phaseTransition_enthalpy_not_differentiable",
+      "content": "非零相变焓跳变时，piecewise 焓在相变温度处不可微。"
+    }
+  ],
+  "quantifier_discipline": "`enthalpy_integral` 与 `entropy_integral` 对任意有限物种指标类型 `ι` [Fintype ι]、任意光滑模型 `M : KirchhoffSystem ι` 与任意 $T_1,T_2>0$ 全称量化，与卡片的积分陈述一致；`phaseTransition_enthalpy` 与 `phaseTransition_entropy` 对任意相变模型 `P` 与满足 $T_1<T_{\\mathrm{tr}}<T_2$ 的温度全称量化。所有结构字段与定理假设（导数定律、连续性、单侧极限、非零跳变）均显式出现，未把额外前提藏进定义或类型类；辅助结论的条件性没有被主结论的无条件外形掩盖。",
+  "katex_policy": {
+    "used": true,
+    "note": "report.json、manifest.json 与 Lean 源文件 docstring 中的公式均使用 $...$ 或 $$...$$ 包裹的 KaTeX/LaTeX 语法；未使用未包裹的反斜杠文本。"
+  },
+  "verification": {
+    "toolchain": "leanprover/lean4:v4.17.0",
+    "mathlib_revision": "v4.17.0",
+    "mathlib_provenance": "mathlib v4.17.0 预编译 oleans（/home/jgong/study/mdlean/ccg-417-test/.lake/packages）",
+    "compile": "Definitions.lean、Statements.lean、Proofs/Examples.lean、Proofs.lean、Theory.lean 全部编译通过（exit 0，无诊断信息）",
+    "axiom_audit": "27 个主定理与检查定理经 #print axioms 审计，全部仅依赖 [propext, Classical.choice, Quot.sound]（logs/axioms_audit.log）",
+    "forbidden_scan": "对上传的全部理论 .lean 文件执行 sorry/admit/native_decide/unsafe/自定义公理 正则扫描，零命中（logs/forbidden_scan.log）",
+    "report_contract": "report.json 为 JSON 对象；premise_gaps 为数组，元素均含 category/description/affected_results/resolution 且取值合法（logs/report_contract.log）",
+    "logs": [
+      "logs/self_check_run.log",
+      "logs/lean_definitions.log",
+      "logs/lean_statements.log",
+      "logs/lean_proofs_examples.log",
+      "logs/lean_proofs.log",
+      "logs/lean_theory.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log",
+      "logs/report_contract.log"
+    ]
+  },
+  "file_layout": {
+    "Theory.lean": "根模块：导入并汇总全部工件",
+    "Definitions.lean": "定义：reactionHeatCapacity、KirchhoffSystem、PhaseTransitionSystem 及相变项",
+    "Statements.lean": "主定理：导数形式、积分形式、跨相变公式与相变处不可微性",
+    "Proofs.lean": "证明汇总入口",
+    "Proofs/Examples.lean": "具体温度依赖模型与相变模型，及每条主定理的非空性/非平凡性检查"
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "zcode",
+    "harness_version": "4.0.0",
+    "note": "model_id 为去除网关/路由前缀后的实际模型名；harness 取受控枚举 zcode；版本取本机 ZCode 发行目录中的 4.0.0。"
+  }
+}
