@@ -58,58 +58,67 @@ def harness_label(disclosure: dict) -> str:
 
 
 def build(root: Path) -> dict:
-    source_commit = git(root, "log", "-1", "--format=%H", "--", "theories")
-    source_date = git(root, "log", "-1", "--format=%cI", "--", "theories")
+    source_commit = git(root, "log", "-1", "--format=%H", "--", "theories", "archive/theories")
+    source_date = git(root, "log", "-1", "--format=%cI", "--", "theories", "archive/theories")
     theories = []
     submission_count = 0
-    for theory_dir in sorted((root / "theories").glob("TH-*")):
-        versions = sorted(theory_dir.glob("v*"), key=lambda path: int(path.name[1:]))
-        for version_dir in versions:
-            card_path = version_dir / "card.json"
-            if not card_path.is_file():
-                continue
-            card = json.loads(card_path.read_text(encoding="utf-8"))
-            submissions = []
-            for submission_dir in sorted((version_dir / "submissions").glob("sub_*")):
-                manifest_path = submission_dir / "submission-manifest.json"
-                solver_path = submission_dir / "solver.json"
-                if not manifest_path.is_file():
+    groups = (
+        (root / "theories", False),
+        (root / "archive" / "theories", True),
+    )
+    for group_root, archived in groups:
+        if not group_root.is_dir():
+            continue
+        for theory_dir in sorted(group_root.glob("TH-*")):
+            versions = sorted(theory_dir.glob("v*"), key=lambda path: int(path.name[1:]))
+            for version_dir in versions:
+                card_path = version_dir / "card.json"
+                if not card_path.is_file():
                     continue
-                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-                solver = json.loads(solver_path.read_text(encoding="utf-8")) if solver_path.is_file() else {
-                    "visibility": "anonymous",
-                    "display_name": "anonymous",
-                    "username": None,
-                    "affiliation": None,
-                }
-                expected_hashes = manifest.get("artifact_sha256", {})
-                verified = bool(expected_hashes)
-                for relative, expected in expected_hashes.items():
-                    artifact = submission_dir / relative
-                    if not artifact.is_file() or sha256(artifact) != expected:
-                        verified = False
-                relative_path = submission_dir.relative_to(root).as_posix()
-                submissions.append({
-                    "submission_id": submission_dir.name,
-                    "path": relative_path,
-                    "git_commit": git(root, "log", "-1", "--format=%H", "--", relative_path),
-                    "solver": solver,
-                    "model": manifest.get("agent_disclosure", {}),
-                    "statement_hash": manifest.get("statement_hash"),
-                    "primary_declaration": manifest.get("primary_declaration"),
-                    "mathlib_revision": manifest.get("mathlib_revision"),
-                    "artifact_sha256": expected_hashes,
-                    "artifacts_verified": verified,
+                card = json.loads(card_path.read_text(encoding="utf-8"))
+                submissions = []
+                for submission_dir in sorted((version_dir / "submissions").glob("sub_*")):
+                    manifest_path = submission_dir / "submission-manifest.json"
+                    solver_path = submission_dir / "solver.json"
+                    if not manifest_path.is_file():
+                        continue
+                    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                    solver = json.loads(solver_path.read_text(encoding="utf-8")) if solver_path.is_file() else {
+                        "visibility": "anonymous",
+                        "display_name": "anonymous",
+                        "username": None,
+                        "affiliation": None,
+                    }
+                    expected_hashes = manifest.get("artifact_sha256", {})
+                    verified = bool(expected_hashes)
+                    for relative, expected in expected_hashes.items():
+                        artifact = submission_dir / relative
+                        if not artifact.is_file() or sha256(artifact) != expected:
+                            verified = False
+                    relative_path = submission_dir.relative_to(root).as_posix()
+                    submissions.append({
+                        "submission_id": submission_dir.name,
+                        "path": relative_path,
+                        "git_commit": git(root, "log", "-1", "--format=%H", "--", relative_path),
+                        "solver": solver,
+                        "model": manifest.get("agent_disclosure", {}),
+                        "statement_hash": manifest.get("statement_hash"),
+                        "primary_declaration": manifest.get("primary_declaration"),
+                        "mathlib_revision": manifest.get("mathlib_revision"),
+                        "artifact_sha256": expected_hashes,
+                        "artifacts_verified": verified,
+                    })
+                    submission_count += 1
+                theories.append({
+                    "theory_no": theory_dir.name,
+                    "version": int(version_dir.name[1:]),
+                    "path": version_dir.relative_to(root).as_posix(),
+                    "archived": archived,
+                    "name": card.get("name"),
+                    "name_zh": card.get("name_zh"),
+                    "credit": card.get("credit", {}),
+                    "submissions": submissions,
                 })
-                submission_count += 1
-            theories.append({
-                "theory_no": theory_dir.name,
-                "version": int(version_dir.name[1:]),
-                "name": card.get("name"),
-                "name_zh": card.get("name_zh"),
-                "credit": card.get("credit", {}),
-                "submissions": submissions,
-            })
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": source_date or datetime.now(timezone.utc).isoformat(),
@@ -151,6 +160,8 @@ def markdown(data: dict) -> str:
             "",
             f"- Version: {theory['version']}",
         ])
+        if theory.get("archived"):
+            lines.append("- Archived: yes")
         credit = theory.get("credit") or {}
         if credit:
             lines.append(f"- Theory card credit: {json.dumps(credit, ensure_ascii=False, sort_keys=True)}")

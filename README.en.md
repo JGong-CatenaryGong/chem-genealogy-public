@@ -55,12 +55,20 @@ theories/
           solver.json
           report.json
 
+archive/
+  theories/
+    TH-XXXXXX/            Pre-2026-12-01 formalization snapshot
+      vN/
+        ...
+
 CREDITS.md          Human-readable credit record
 CREDITS.json        Canonical machine-readable credit record
 CREDITS.sha256      SHA-256 digest of CREDITS.json
 scripts/
   generate_credits.py
 ```
+
+`theories/` contains only formalizations produced under the current versioning and review regime. `archive/theories/` preserves the complete snapshot from before the 2026-12-01 formalization-discipline reset. Archived content is not deleted or rewritten, and remains represented in `CREDITS` with `Archived: yes`.
 
 ## Solver and model records
 

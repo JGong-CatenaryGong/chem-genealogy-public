@@ -55,12 +55,20 @@ theories/
           solver.json
           report.json
 
+archive/
+  theories/
+    TH-XXXXXX/            2026-12-01 前的旧形式化快照
+      vN/
+        ...
+
 CREDITS.md          人类可读信用记录
 CREDITS.json        机器可读信用记录
 CREDITS.sha256      CREDITS.json 的 SHA-256
 scripts/
   generate_credits.py
 ```
+
+`theories/` 只存放当前版本体系下新产生并通过审查的形式化；`archive/theories/` 保存 2026-12-01 旧形式化纪律重置前的完整快照。归档内容不删除、不改写，`CREDITS` 仍会包含归档版本并标记 `Archived: yes`。
 
 ## 解决者与模型记录
 
