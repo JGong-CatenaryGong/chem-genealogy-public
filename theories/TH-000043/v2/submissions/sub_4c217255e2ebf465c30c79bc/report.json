@@ -1,0 +1,178 @@
+{
+  "theory_no": "TH-000043",
+  "theory_version": 2,
+  "task_id": "job_59d6ff7855b1077fbdb145d8",
+  "language": "zh-CN",
+  "formalization_summary": "Nernst 方程 $E=E^O-\\frac{RT}{nF}\\ln Q$ 被形式化为 Lean 4 / mathlib v4.17.0 工件。理论卡 v2 未给出任何形式化前提（scope.premises 与 scope.assumptions 均为空），因此方程被忠实形式化为本构模型本身：定义 `Nernst.electrodePotential E0 R T n F Q = E0 - (R*T)/(n*F) * Real.log Q` 与谓词 `Nernst.SatisfiesNernst`，主定理 `Nernst.electrodePotential_eq` 对全体实参数逐字陈述所报道的方程；`Nernst.satisfiesNernst_iff` 与 `Nernst.satisfiesNernst_unique` 表明方程唯一确定电位。中文陈述中的方向性内容“反应商越大，电位按对数关系降低”由 `Nernst.electrodePotential_strictAntiOn` 与 `Nernst.electrodePotential_lt_of_lt` 在显式符号假设 $R,T,n,F>0$、$Q>0$ 下给出；反转关系与标准态刻画作为辅助结论。未发明任何无来源的热力学桥前提（例如从 $\\Delta G=-nFE$ 出发的推导），也未把任何额外前提藏进定义或结构。",
+  "statement_mapping": [
+    {
+      "card_text": "$E=E^O-\\frac{RT}{nF}\\ln Q$，其中 $Q$ 为反应商、$n$ 为转移电子数。",
+      "lean": "Nernst.electrodePotential_eq (E0 R T n F Q : ℝ) : electrodePotential E0 R T n F Q = E0 - (R * T) / (n * F) * Real.log Q",
+      "note": "主定理与卡片 statement_en 逐字对应：对 $E^O,R,T,n,F,Q$ 全称量化，未增加或删除假设。所有量建模为实数；$E^O$ 记作 `E0`，$\\ln Q$ 使用 mathlib 的 `Real.log`，`Real.log` 是全函数，物理读法所需定义域见 premise_gaps。"
+    },
+    {
+      "card_text": "电极电位相对标准电位的偏离由反应商决定，反应商越大，电位按对数关系降低。",
+      "lean": "Nernst.electrodePotential_sub_standard, Nernst.electrodePotential_strictAntiOn, Nernst.electrodePotential_lt_of_lt",
+      "note": "`electrodePotential_sub_standard` 证明偏离的精确形式 $E-E^O=-\\frac{RT}{nF}\\ln Q$；`electrodePotential_strictAntiOn` 证明在 $R,T,n,F>0$ 且 $Q>0$ 时电位关于 $Q$ 严格反单调（$Q$ 越大电位越低），`electrodePotential_lt_of_lt` 给出逐点形式。符号与定义域条件均为显式假设，不进入主恒等式。"
+    },
+    {
+      "card_text": "模型类：电化学平衡热力学（scope.model_class）。",
+      "lean": "Nernst.electrodePotential, Nernst.SatisfiesNernst",
+      "note": "把“某电位服从 Nernst 方程”形式化为谓词 `SatisfiesNernst`，并证明它等价于 `E = electrodePotential ...`；不声称任何物种级电化学平衡模型，也不从热力学势推导该方程。"
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "applicability",
+      "description": "理论卡未声明反应商 $Q$ 的定义域。物理上 $Q$ 由活度或分压构成，必须 $Q>0$ 才能取实对数 $\\ln Q$；而 Lean 的 `Real.log` 是全函数（$x\\le 0$ 时按约定取 $0$），因此主恒等式 `Nernst.electrodePotential_eq` 对一切实数 $Q$ 成立只是形式上的全函数约定，并不断言物理公式在 $Q\\le 0$ 时有意义。物理读法所需的 $Q>0$ 以显式假设保留在辅助结论中：`electrodePotential_strictAntiOn`（$Q\\in\\mathrm{Ioi}\\,0$）、`electrodePotential_lt_of_lt`、`electrodePotential_gt_standard_of_lt_one`、`reactionQuotient_eq_exp`、`electrodePotential_eq_standard_iff`。",
+      "affected_results": [
+        "Nernst.electrodePotential_eq",
+        "Nernst.electrodePotential_strictAntiOn",
+        "Nernst.electrodePotential_lt_of_lt",
+        "Nernst.reactionQuotient_eq_exp",
+        "Nernst.electrodePotential_eq_standard_iff"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description": "公式含除法 $RT/(nF)$，物理上要求 $nF\\ne 0$（$n$ 为转移电子数，$F$ 为 Faraday 常数）。理论卡没有声明 $n\\ne 0$ 或 $F\\ne 0$；Lean 的除法在除数为 $0$ 时按约定返回 $0$，故定义与主恒等式在形式上全定义，但这不构成物理公式在 $nF=0$ 时成立的断言。反转关系所需的非零条件以显式假设`hnF : n * F ≠ 0`（以及 `hRT : R * T ≠ 0`）保留在 `reactionQuotient_eq_exp` 中；`electrodePotential_eq_standard_iff` 以 `(R * T) / (n * F) ≠ 0` 为显式假设。",
+      "affected_results": [
+        "Nernst.electrodePotential_eq",
+        "Nernst.reactionQuotient_eq_exp",
+        "Nernst.electrodePotential_eq_standard_iff"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description": "中文陈述“反应商越大，电位按对数关系降低”是方向性（单调性）断言，需要系数 $RT/(nF)>0$，即 $R>0$、$T>0$、$n>0$、$F>0$。理论卡只把 $R,T,n,F$ 作为符号出现，未给出任何符号条件。形式化把这些正性条件作为显式假设保留在 `electrodePotential_strictAntiOn`、`electrodePotential_lt_of_lt`、`electrodePotential_lt_standard_of_one_lt`、`electrodePotential_gt_standard_of_lt_one` 与具体实例 `nontrivial_strict_decrease` 中；主恒等式不带这些假设。",
+      "affected_results": [
+        "Nernst.electrodePotential_strictAntiOn",
+        "Nernst.electrodePotential_lt_of_lt",
+        "Nernst.electrodePotential_lt_standard_of_one_lt",
+        "Nernst.electrodePotential_gt_standard_of_lt_one",
+        "Nernst.nontrivial_strict_decrease"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description": "理论卡称 $n$ 为“转移电子数”，化学上指正整数；形式化把 $n$ 作为实数参数 `n : ℝ`，未在定义或类型中强制整数性/正性，以避免把卡片未声明的限制藏进定义。这样主恒等式覆盖比物理情形更广的参数范围，整数性不属于代数恒等式成立的条件；物理读法中的“正整数 $n$”作为解释性前提记录于此，其正性在需要方向性结论时另行作为显式假设出现。",
+      "affected_results": [
+        "Nernst.electrodePotential",
+        "Nernst.electrodePotential_eq",
+        "Nernst.electrodePotential_strictAntiOn"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description": "理论卡未规定单位与量纲：电位 $E,E^O$ 通常以伏特计，温度 $T$ 以开尔文计，$R$ 与 $F$ 为有量纲常数，且卡片只说“在指定温度下”。形式化把全部量建模为实数 $\\mathbb{R}$，采用“在同一单位制下取数值”的约定；量纲分析与单位换算不属于本工件的内容。温度作为参数 $T$ 处理，不声称恒温过程或温度依赖性之外的内容。",
+      "affected_results": [
+        "Nernst.electrodePotential",
+        "Nernst.electrodePotential_eq",
+        "Nernst.electrodePotential_strictAntiOn"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description": "理论卡没有定义反应商 $Q$ 如何由物种构成（活度商、分压商或浓度商，以及标准态归一化方式）。形式化把 $Q$ 作为实参数处理；由物种活度计算 $Q$ 的步骤不在本工件范围内。这不影响所报道方程的代数内容，但属于物理诠释所需的补充信息。",
+      "affected_results": [
+        "Nernst.electrodePotential",
+        "Nernst.electrodePotential_strictAntiOn",
+        "Nernst.reactionQuotient_eq_exp"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "nontriviality_checks": [
+    {
+      "theorem": "Nernst.nontrivial_model_inhabited",
+      "content": "存在物理上可允许的正参数 $R=T=n=F=Q=1$ 与 $E=E^O=0$ 满足 Nernst 方程，故模型类非空且参数非退化。"
+    },
+    {
+      "theorem": "Nernst.nontrivial_not_identically_standard",
+      "content": "取单位常数、$E^O=0$、$Q=e$，则 $E=-1$，说明 Nernst 方程不是恒等式 $E=E^O$。"
+    },
+    {
+      "theorem": "Nernst.nontrivial_deviation",
+      "content": "同一见证下 $E(e)=-1\\ne 0=E^O$，标准电位的偏离非零，反应商确实影响电位。"
+    },
+    {
+      "theorem": "Nernst.nontrivial_strict_decrease",
+      "content": "严格反单调性定理在具体非退化参数下的实例：$E(e)=-1<0=E(1)$，表明“反应商越大，电位越低”不是空陈述。"
+    }
+  ],
+  "auxiliary_results": [
+    {
+      "theorem": "Nernst.electrodePotential_sub_standard",
+      "content": "对一切参数，$E-E^O=-\\frac{RT}{nF}\\ln Q$（偏离的精确形式）。"
+    },
+    {
+      "theorem": "Nernst.electrodePotential_at_one",
+      "content": "在标准态 $Q=1$ 处 $E=E^O$（$\\ln 1=0$）。"
+    },
+    {
+      "theorem": "Nernst.electrodePotential_lt_standard_of_one_lt",
+      "content": "$0<R,T,n,F$ 且 $1<Q$ 时 $E<E^O$。"
+    },
+    {
+      "theorem": "Nernst.electrodePotential_gt_standard_of_lt_one",
+      "content": "$0<R,T,n,F$ 且 $0<Q<1$ 时 $E^O<E$。"
+    },
+    {
+      "theorem": "Nernst.electrodePotential_strictAntiOn",
+      "content": "$0<R,T,n,F$ 时 $E$ 关于 $Q$ 在 $Q>0$ 上严格反单调：$Q$ 越大电位越低。"
+    },
+    {
+      "theorem": "Nernst.electrodePotential_lt_of_lt",
+      "content": "$0<Q_1<Q_2$（且 $R,T,n,F>0$）时 $E(Q_2)<E(Q_1)$。"
+    },
+    {
+      "theorem": "Nernst.reactionQuotient_eq_exp",
+      "content": "$Q>0$、$RT\\ne0$、$nF\\ne0$ 时 $Q=\\exp\\bigl((E^O-E)/(RT/(nF))\\bigr)$：方程可反解出反应商。"
+    },
+    {
+      "theorem": "Nernst.electrodePotential_eq_standard_iff",
+      "content": "在物理定义域 $Q>0$、$RT/(nF)\\ne0$ 上，$E=E^O$ 当且仅当 $Q=1$。"
+    }
+  ],
+  "quantifier_discipline": "主定理 `Nernst.electrodePotential_eq` 对 $E^O,R,T,n,F,Q$ 全称量化且无附加假设，与卡片 statement_en 一致；辅助结论的全部额外条件（$Q>0$、$Q>1$、$0<Q<1$、$nF\\ne0$、$R,T,n,F>0$）都以显式假设参数出现，未改变主定理的量词或结论方向。",
+  "katex_policy": {
+    "used": true,
+    "note": "report、manifest 与 Lean 源文件 docstring 中的公式一律使用 $...$ 包裹的 KaTeX/LaTeX 语法；未使用未包裹的反斜杠文本，无需回退到 Unicode 纯文本。"
+  },
+  "verification": {
+    "toolchain": "leanprover/lean4:v4.17.0",
+    "mathlib_revision": "v4.17.0",
+    "mathlib_provenance": "mathlib git tag v4.17.0 (commit 5269898d6a51d047931107c8d72d934d8d5d3753)，预编译 olean 全量可用",
+    "compile": "Definitions.lean / Statements.lean / Proofs/Analysis.lean / Proofs.lean / Theory.lean 全部编译通过（exit 0，无诊断信息）",
+    "axiom_audit": "16 个定理经 #print axioms 审计，全部仅依赖 [propext, Classical.choice, Quot.sound]（logs/axioms_audit.log）",
+    "forbidden_scan": "对上传的全部 .lean 文件执行 sorry/admit/native_decide/unsafe/项目自定义公理 正则扫描，零命中（logs/forbidden_scan.log）",
+    "logs": [
+      "logs/self_check_run.log",
+      "logs/lean_definitions.log",
+      "logs/lean_statements.log",
+      "logs/lean_proofs_analysis.log",
+      "logs/lean_proofs.log",
+      "logs/lean_theory.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log"
+    ]
+  },
+  "file_layout": {
+    "Theory.lean": "根模块：导入并汇总全部工件",
+    "Definitions.lean": "定义：electrodePotential（Nernst 模型电位）与 SatisfiesNernst（服从 Nernst 方程的谓词）",
+    "Statements.lean": "所报道的主陈述、唯一性与非平凡性检查",
+    "Proofs.lean": "证明汇总入口（re-export）",
+    "Proofs/Analysis.lean": "辅助一致性检查：偏离形式、偏离符号、关于反应商的严格反单调性、反应商反解与标准态刻画"
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "zcode",
+    "harness_version": "4.0.0",
+    "note": "model_id 为去除网关/路由前缀后的实际模型名；该型号不在平台 /api/models 注册表中（custom_model_allowed），故按规则如实申报可确认的实际模型名。"
+  }
+}
