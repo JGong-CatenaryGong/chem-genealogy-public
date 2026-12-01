@@ -1,0 +1,37 @@
+import Theory
+
+/-!
+# Kernel audit for Standard Addition (标准加入法)
+
+`#print axioms` reports the axioms each main result depends on.  The only
+permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+-/
+
+#print axioms ChemLean.Theories.StandardAddition.standardAdditionStatement
+#print axioms ChemLean.Theories.StandardAddition.standardAdditionInterceptFormStatement
+#print axioms ChemLean.Theories.StandardAddition.standardAdditionBlankReadingStatement
+#print axioms ChemLean.Theories.StandardAddition.standardAdditionUniquenessStatement
+#print axioms ChemLean.Theories.StandardAddition.standardAdditionConcentrationStatement
+#print axioms ChemLean.Theories.StandardAddition.standardAdditionZeroResponseStatement
+#print axioms ChemLean.Theories.StandardAddition.twoPointSlope_eq_sensitivity
+#print axioms ChemLean.Theories.StandardAddition.twoPointIntercept_eq_response_zero
+#print axioms ChemLean.Theories.StandardAddition.twoPointDecoder_unique
+#print axioms ChemLean.Theories.StandardAddition.recoveredConcentration_eq_unknownConcentration
+#print axioms ChemLean.Theories.StandardAddition.response_zeroResponseAddition
+#print axioms ChemLean.Theories.StandardAddition.unknownConcentration_eq_neg_zeroResponseAddition_sub_blank
+#print axioms ChemLean.Theories.StandardAddition.fittedIntercept_eq_blank_of_zero_concentration
+#print axioms ChemLean.Theories.StandardAddition.standardAdditionModel_nonempty
+#print axioms ChemLean.Theories.StandardAddition.standardAdditionModel_nontrivial
+#print axioms ChemLean.Theories.StandardAddition.standardAddition_hypotheses_satisfiable
+#print axioms ChemLean.Theories.StandardAddition.twoPointSlope_nontrivial
+#print axioms ChemLean.Theories.StandardAddition.standardAddition_example
+#print axioms ChemLean.Theories.StandardAddition.recoveredConcentration_nontrivial
+#print axioms ChemLean.Theories.StandardAddition.zeroResponseAddition_nontrivial
+
+#check ChemLean.Theories.StandardAddition.StandardAdditionStatement
+#check ChemLean.Theories.StandardAddition.StandardAdditionInterceptFormStatement
+#check ChemLean.Theories.StandardAddition.StandardAdditionBlankReadingStatement
+#check ChemLean.Theories.StandardAddition.StandardAdditionUniquenessStatement
+#check ChemLean.Theories.StandardAddition.StandardAdditionConcentrationStatement
+#check ChemLean.Theories.StandardAddition.StandardAdditionZeroResponseStatement
+#check ChemLean.Theories.StandardAddition.standardAdditionStatement

@@ -1,0 +1,202 @@
+{
+  "schema_version": "chem-formalization-report-v1",
+  "task_id": "job_43958f9b5d77f2af3a1b6c41",
+  "theory_no": "TH-000021",
+  "theory_version": 2,
+  "theory_name": "Standard Addition",
+  "theory_name_zh": "标准加入法",
+  "module": "ChemLean.Theories.StandardAddition",
+  "status": "locally_verified",
+  "source": {
+    "kind": "imported formal theory",
+    "theory_card_statement_en": "For the standard-addition model $S(x) = m(c + x) + b$, with unknown concentration $c$, sensitivity $m$, blank $b$, and two distinct added amounts $x_1 \\neq x_2$, the two-point decoder recovers $m = \\frac{y_2 - y_1}{x_2 - x_1}$ and $b = y_1 - m x_1$ from observations $y_i = S(x_i)$. Thus the unknown concentration is recovered by extrapolating to zero response under the assumed linear model.",
+    "statement_hash": "4c002abd22ce1356b944d33b7fecf695abca4967e7cf9aa2978ca4a9bff34631",
+    "original_declaration": null,
+    "upstream_reference": "vendor/ChemGenealogy/ChemGenealogy/Domains/Analytical/StandardAddition.lean (not distributed with this artifact; see premise gap 'reference')"
+  },
+  "formalized_statement": "For the standard-addition model $S(x) = m(c + x) + b$ and two distinct added amounts $x_1 \\neq x_2$ with observations $y_i = S(x_i)$, the two-point decoder satisfies $m = \\frac{y_2 - y_1}{x_2 - x_1}$ and $b_{\\mathrm{fit}} = y_1 - m x_1 = S(0) = mc + b$; the affine line through the two observations is unique; and, if $m \\neq 0$, the unknown concentration is recovered as $c = \\frac{S(0) - b}{m}$, equivalently by the zero-response crossing $c = -x_{0} - \\frac{b}{m}$ where $S(x_{0}) = 0$.",
+  "fidelity": {
+    "encoding": "Definitional real-valued algebra. The response model of the card is encoded as a structure `StandardAdditionModel` with three real fields; the calibration line is affine by construction, which is exactly the card's premise of constant sensitivity and constant blank across the additions.",
+    "domain": "All concentrations, sensitivities, blanks, added amounts and responses are real numbers. No positivity, ordering or unit restrictions are imposed, because the card states none.",
+    "quantifiers": "The core theorems quantify over all models, all added amounts with $x_1 \\neq x_2$ and all observations satisfying $y_i = S(x_i)$; the quantifiers of the card are neither strengthened nor weakened. The extra hypothesis $m \\neq 0$ appears only in the theorems that divide by the sensitivity and is recorded as a premise gap.",
+    "quantity_mapping": {
+      "c": "StandardAdditionModel.unknownConcentration",
+      "m": "StandardAdditionModel.sensitivity",
+      "b": "StandardAdditionModel.blank",
+      "S(x)": "StandardAdditionModel.response",
+      "m = (y_2 - y_1)/(x_2 - x_1)": "twoPointSlope",
+      "b = y_1 - m x_1": "twoPointIntercept",
+      "extrapolation to zero added amount": "extrapolatedZeroAdditionResponse",
+      "extrapolation to zero response": "zeroResponseAddition",
+      "recovered concentration": "recoveredConcentration"
+    },
+    "naming_note": "The card writes the symbol $b$ both for the blank of $S(x) = m(c + x) + b$ and for the decoded intercept $y_1 - m x_1$. These differ by $mc$, so they are kept as two separate quantities in Lean (`StandardAdditionModel.blank` and `twoPointIntercept`); see premise gap 'definition'.",
+    "additional_physical_premises": [],
+    "scope_changes": [
+      "No physical premise is added to the unconditional core (slope and intercept recovery).",
+      "The concentration and zero-response theorems carry the explicit extra hypothesis $m \\neq 0$, which the card leaves implicit; it is recorded as a premise gap and never hidden inside a definition.",
+      "The card's reading of $b$ as the model blank is proved only under the explicit hypothesis $c = 0$; the reading of $b$ as the fitted intercept is unconditional."
+    ],
+    "zero_denominator_convention": "Lean real division is total: division by zero evaluates to zero. The Theory Card supplies no nonzero-denominator premise for the sensitivity, so it is kept as an explicit hypothesis in the affected theorems instead of being assumed away."
+  },
+  "proof_path": {
+    "method": "Direct algebra on the definitions. The response difference `S(x_2) - S(x_1) = m (x_2 - x_1)` yields the slope by division by the nonzero `x_2 - x_1`; the intercept follows by substitution; uniqueness of the calibration line is proved with `linear_combination` and `mul_eq_zero`; the concentration and the zero-response crossing are proved by rewriting the fitted line back to the model.",
+    "used": true,
+    "physical_bridge_used": false
+  },
+  "nonemptiness": {
+    "check": "ChemLean.Theories.StandardAddition.standardAdditionModel_nonempty",
+    "witness": "The model with unknown concentration 3, sensitivity 2 and blank 1 (`exampleModel`), whose observations at added amounts 0 and 1 are 7 and 9.",
+    "lean_check": "ChemLean.Theories.StandardAddition.standardAddition_hypotheses_satisfiable"
+  },
+  "nontriviality": {
+    "checks": [
+      "ChemLean.Theories.StandardAddition.standardAdditionModel_nontrivial",
+      "ChemLean.Theories.StandardAddition.twoPointSlope_nontrivial",
+      "ChemLean.Theories.StandardAddition.standardAddition_example",
+      "ChemLean.Theories.StandardAddition.recoveredConcentration_nontrivial",
+      "ChemLean.Theories.StandardAddition.zeroResponseAddition_nontrivial"
+    ],
+    "domain_witness": "Two models differing only in the unknown concentration (3 and 5) with the same sensitivity 2 and blank 1.",
+    "output_witness": "On the concrete experiment `standardAddition_example`, the decoder returns slope 2, intercept 7 and recovered concentration 3; `recoveredConcentration_nontrivial` shows that two samples with different unknown concentrations give different recovered concentrations (3 and 5), so the recovered quantity is informative rather than constant."
+  },
+  "axiom_audit": {
+    "ChemLean.Theories.StandardAddition.standardAdditionStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChemLean.Theories.StandardAddition.standardAdditionInterceptFormStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChemLean.Theories.StandardAddition.standardAdditionBlankReadingStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChemLean.Theories.StandardAddition.standardAdditionUniquenessStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChemLean.Theories.StandardAddition.standardAdditionConcentrationStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ChemLean.Theories.StandardAddition.standardAdditionZeroResponseStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_axioms": [],
+    "sorry_or_admit": false,
+    "native_decide": false,
+    "unsafe": false,
+    "custom_axiom": false
+  },
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description": "The card uses the symbol $b$ for two different quantities. In the model $S(x) = m(c + x) + b$ the symbol $b$ is the blank, while in the decoding formula $b = y_1 - m x_1$ it is the quantity returned by the decoder. Under the stated model, $y_1 - m x_1 = m c + b$, so the two readings differ by $m c$ and coincide only when $c = 0$ (or $m = 0$). The card does not say which reading is intended, and both cannot hold in general; no source in the card decides between them.",
+      "affected_results": [
+        "ChemLean.Theories.StandardAddition.StandardAdditionStatement",
+        "ChemLean.Theories.StandardAddition.StandardAdditionInterceptFormStatement",
+        "ChemLean.Theories.StandardAddition.StandardAdditionBlankReadingStatement",
+        "ChemLean.Theories.StandardAddition.twoPointIntercept_eq_response_zero",
+        "ChemLean.Theories.StandardAddition.twoPointIntercept_trueSlope_eq_response_zero",
+        "ChemLean.Theories.StandardAddition.fittedIntercept_eq_blank_of_zero_concentration"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description": "Recovering the unknown concentration requires division by the sensitivity $m$ (the card's $m = (y_2 - y_1)/(x_2 - x_1)$ is reused for the extrapolation), but the card never states that the sensitivity is nonzero. If $m = 0$ the card's divisions are undefined and no concentration can be extracted; in Lean, real division is total and equals zero, so an unconditional version of the conclusion would be vacuous rather than true.",
+      "affected_results": [
+        "ChemLean.Theories.StandardAddition.StandardAdditionConcentrationStatement",
+        "ChemLean.Theories.StandardAddition.StandardAdditionZeroResponseStatement",
+        "ChemLean.Theories.StandardAddition.recoveredConcentration_eq_unknownConcentration",
+        "ChemLean.Theories.StandardAddition.response_zeroResponseAddition",
+        "ChemLean.Theories.StandardAddition.unknownConcentration_eq_neg_zeroResponseAddition_sub_blank"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description": "The phrase \"extrapolating to zero response\" is ambiguous in the card. It may denote extrapolating the fitted calibration line to zero added amount (reading the response of the unknown and subtracting the blank), or the added amount at which the fitted response vanishes. The card does not disambiguate, and the two readings give different formulas ($c = (S(0) - b)/m$ versus $c = -x_0 - b/m$ with $S(x_0) = 0$).",
+      "affected_results": [
+        "ChemLean.Theories.StandardAddition.StandardAdditionConcentrationStatement",
+        "ChemLean.Theories.StandardAddition.StandardAdditionZeroResponseStatement",
+        "ChemLean.Theories.StandardAddition.recoveredConcentration",
+        "ChemLean.Theories.StandardAddition.zeroResponseAddition",
+        "ChemLean.Theories.StandardAddition.recoveredConcentration_eq_neg_zeroResponseAddition_sub_blank"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description": "The card states that the result assumes constant sensitivity and blank across the additions and does not correct for nonlinear response or matrix changes, and it supplies no physical bridge from measured signals to the model parameters (no premise about detector linearity, dilution, sample preparation or instrument response). The development therefore encodes only the affine response; nonlinear response, matrix change and measurement noise have no representation at all, so no statement is made outside the affine model.",
+      "affected_results": [
+        "ChemLean.Theories.StandardAddition.StandardAdditionModel",
+        "ChemLean.Theories.StandardAddition.StandardAdditionModel.response",
+        "ChemLean.Theories.StandardAddition.StandardAdditionStatement"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description": "The card names the two added amounts $x_1 \\neq x_2$ without ordering, while the decoder $(y_2 - y_1)/(x_2 - x_1)$ is orientation-sensitive, and it states neither non-negativity of the added amounts nor units for any quantity. The development therefore requires only $x_1 \\neq x_2$ (which already implies $x_2 - x_1 \\neq 0$ and is used to cancel the denominator), and treats every quantity as a plain real number.",
+      "affected_results": [
+        "ChemLean.Theories.StandardAddition.StandardAdditionStatement",
+        "ChemLean.Theories.StandardAddition.twoPointSlope_eq_sensitivity",
+        "ChemLean.Theories.StandardAddition.twoPointDecoder_unique"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "reference",
+      "description": "The card cites `vendor/ChemGenealogy/ChemGenealogy/Domains/Analytical/StandardAddition.lean` as the source of the statement. That file is not part of this artifact and was not consulted; the formalization was derived from the card text alone. Because the card leaves the notational clash of premise gap 'definition' unresolved, the ambiguity is reported rather than silently settled by the upstream file.",
+      "affected_results": [
+        "ChemLean.Theories.StandardAddition.StandardAdditionStatement",
+        "ChemLean.Theories.StandardAddition.StandardAdditionConcentrationStatement",
+        "ChemLean.Theories.StandardAddition.StandardAdditionZeroResponseStatement"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "gap_handling": {
+    "definition_gap_handling": "The model blank and the fitted intercept are two separate Lean quantities. The card's formula $b = y_1 - m x_1$ is proved unconditionally with $b$ read as the fitted intercept (`twoPointIntercept_trueSlope_eq_response_zero`, `twoPointIntercept_eq_response_zero`), and the reading with $b$ as the model blank is proved under the explicit hypothesis $c = 0$ (`fittedIntercept_eq_blank_of_zero_concentration`, statement `StandardAdditionBlankReadingStatement`).",
+    "model_assumption_gap_handling": "The hypothesis $m \\neq 0$ is an explicit argument of `recoveredConcentration_eq_unknownConcentration`, `response_zeroResponseAddition` and `unknownConcentration_eq_neg_zeroResponseAddition_sub_blank`, and therefore of the two card statements that inherit them. The unconditional core (slope recovery, intercept recovery, uniqueness of the two-point fit) carries no such hypothesis and is proved without it.",
+    "extrapolation_gap_handling": "Both readings of \"extrapolating to zero response\" are formalized (`extrapolatedZeroAdditionResponse` with `recoveredConcentration` for zero added amount, `zeroResponseAddition` for vanishing response) and the identity `recoveredConcentration_eq_neg_zeroResponseAddition_sub_blank` relates them, so the card's phrase is covered by either reading without asserting anything beyond it."
+  },
+  "self_check": {
+    "toolchain": "leanprover/lean4:v4.17.0",
+    "mathlib_revision": "v4.17.0",
+    "commands": [
+      "lake build Theory",
+      "lake env lean Proofs/Audit.lean",
+      "forbidden-construct lexical audit",
+      "SHA-256 artifact hash audit"
+    ],
+    "log_file": "selfcheck.log",
+    "result": "passed"
+  },
+  "gaps": [
+    "The notational clash on $b$ (blank versus decoded intercept) is a genuine ambiguity of the card, not a defect of this formalization; it is listed in premise_gaps.",
+    "The nonzero-sensitivity premise needed for the concentration and zero-response statements is absent from the card; it is listed in premise_gaps and kept explicit in the affected theorems.",
+    "No physical bridge from measured signals to the model parameters is provided by the card; the artifact verifies the stated algebraic relations only."
+  ],
+  "non_claims": [
+    "No new chemistry is claimed by this imported formalization.",
+    "No claim is made for nonlinear response, matrix change, detector effects or measurement noise; these are outside the card and outside the model encoded here.",
+    "No claim is made that real-number encoding proves dimensional consistency or physical validity outside the submitted conventions.",
+    "No claim is made that the recovered blank equals the model blank in general; that equality is proved only for zero unknown concentration."
+  ]
+}
