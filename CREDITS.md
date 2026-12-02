@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `90a845b50754376d4b72d2112bdae80f078d5852`
-- Generated from commit date: `2026-12-03T00:18:43+08:00`
-- Theories: 9
-- Accepted submissions: 9
+- Source commit: `4dc00fe368d143779bc255c815f6ded8f2a041e5`
+- Generated from commit date: `2026-12-03T01:08:47+08:00`
+- Theories: 10
+- Accepted submissions: 10
 
 ## Trust and verification
 
@@ -36,6 +36,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_74f1ce7fdc544f693e53995d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000016 · 外标法
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_fc52ffc8e40e14482cce4316` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000020 · 准稳态近似
 
