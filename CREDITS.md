@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `2a8608af3a944c649bf56b6adf9b7eaa2f2660bd`
-- Generated from commit date: `2026-12-02T19:30:47+08:00`
-- Theories: 6
-- Accepted submissions: 6
+- Source commit: `417669c331224eda49776ba499b16013c3968d47`
+- Generated from commit date: `2026-12-02T20:17:09+08:00`
+- Theories: 7
+- Accepted submissions: 7
 
 ## Trust and verification
 
@@ -63,6 +63,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d2e369141c46dba5fd34e9ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000085 · 分子力学力场
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_cea5dcb05dbac750aabb537b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.3-Flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000124 · 正则系综配分函数与热力学响应
 
