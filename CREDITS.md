@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `f4cbae3f1cf003a1988096ec2992542f009c3c95`
-- Generated from commit date: `2026-12-03T03:32:29+08:00`
-- Theories: 15
-- Accepted submissions: 15
+- Source commit: `4a90e878806d062d2d74742ad1416d7391e39470`
+- Generated from commit date: `2026-12-03T03:45:31+08:00`
+- Theories: 16
+- Accepted submissions: 16
 
 ## Trust and verification
 
@@ -18,6 +18,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 - Anonymous contributors are not linked to a platform user ID in this repository.
 
 ## Theory credits
+
+### TH-000002 · 锥形交叉
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c0fddfebb75a0cfd6ee10afa` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000007 · Kramers 速率理论
 
