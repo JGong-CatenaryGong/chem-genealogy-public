@@ -1,0 +1,246 @@
+{
+  "theory_no": "TH-000108",
+  "theory_version": 3,
+  "statement_hash": "298efa45ac9a11c8767aa007e2b950ab3ecff250d3e707b936d3453d82823a1b",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片以状态函数与微分的形式陈述恒等式；本工件把状态取为一条可微的单参数过程 $t\\mapsto(S(t),V(t),n(t);T(t),p(t),\\mu(t),U(t))$，并把第一定律作为该过程上的显式假设。这是微分形式的通常拉回：恒等式对每条满足第一定律的过程成立，因此对状态的任意可微变化成立；固定变量的偏导数则用相应导数为零的过程来表述。该建模选择不增加卡片之外的物理内容。",
+      "description_en": "The card states the identities in terms of state functions and differentials; the artifact models the state as a differentiable one-parameter process $t\\mapsto(S(t),V(t),n(t);T(t),p(t),\\mu(t),U(t))$ and takes the first law as an explicit hypothesis along that process. This is the usual pullback of a differential form: the identities hold for every process satisfying the first law, hence for arbitrary differentiable state changes; fixed-variable partial derivatives are expressed by processes whose corresponding derivatives vanish. The modelling choice adds no physical content beyond the card.",
+      "affected_results": [
+        "Legendre.Process.hasDerivAt_F",
+        "Legendre.Process.hasDerivAt_H",
+        "Legendre.Process.hasDerivAt_G",
+        "Legendre.three_differentials"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片写 $S=-(\\partial F/\\partial T)_{V,n}$、$V=(\\partial G/\\partial p)_{T,n}$ 等自然变量偏导数，但没有显式构造 $F$ 作为 $(T,V,n)$ 的函数、$G$ 作为 $(T,p,n)$ 的函数。本工件把这类偏导数实现为“其余变量导数全为零的过程”上的方向导数：例如 `hasDerivAt_F_fixed_volume` 在 `V'=0`、`n'=0` 时给出 $F'=-S\\,T'$，即 $(\\partial F/\\partial T)_{V,n}=-S$。这与偏导数的微分含义一致，且不需要全局反演。",
+      "description_en": "The card writes the natural-variable partial derivatives $S=-(\\partial F/\\partial T)_{V,n}$, $V=(\\partial G/\\partial p)_{T,n}$, etc., but does not explicitly construct $F$ as a function of $(T,V,n)$ or $G$ as a function of $(T,p,n)$. The artifact realizes these partial derivatives as directional derivatives along processes on which the derivatives of the other variables vanish: for example `hasDerivAt_F_fixed_volume` gives $F'=-S\\,T'$ when `V'=0` and `n'=0`, i.e. $(\\partial F/\\partial T)_{V,n}=-S$. This matches the differential meaning of the partial derivative and requires no global inversion.",
+      "affected_results": [
+        "Legendre.Process.hasDerivAt_F_fixed_volume",
+        "Legendre.Process.hasDerivAt_G_fixed_pressure_temperature",
+        "Legendre.Process.hasDerivAt_G_fixed_temperature",
+        "Legendre.Process.hasDerivAt_H_fixed_pressure"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片指出 Legendre 变换的整体可逆性还需要适当的凸性或凹性定义域。本工件的三个过程级微分恒等式不依赖任何凸性；一维包络定理 `HelmholtzConjugate.hasDerivAt_transform` 与 `EnthalpyConjugate.hasDerivAt_transform` 把局部共轭条件 `U'(S T)=T`（或 `U'(V p)=-p`）作为显式假设，但不证明该共轭映射的整体存在性或唯一性，也不假设全局凸性。因此本工件只证明卡片的局部微分内容，不对全局 Legendre 变换的可逆性作断言。",
+      "description_en": "The card notes that global invertibility of a Legendre transform additionally requires an appropriate convexity or concavity domain. The three process-level differential identities do not depend on any convexity; the one-dimensional envelope theorems `HelmholtzConjugate.hasDerivAt_transform` and `EnthalpyConjugate.hasDerivAt_transform` take the local conjugacy condition `U'(S T)=T` (or `U'(V p)=-p`) as an explicit hypothesis, but do not prove global existence or uniqueness of the conjugate map and do not assume global convexity. The artifact therefore proves only the local differential content of the card and makes no assertion about global invertibility of the Legendre transform.",
+      "affected_results": [
+        "Legendre.HelmholtzConjugate.hasDerivAt_transform",
+        "Legendre.EnthalpyConjugate.hasDerivAt_transform"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "kernel 的 `ThermoState` 结构要求 $T>0$、$P>0$、$V>0$。本工件在桥接定理 `toThermoState`、`toThermoState_potentials` 与 `kernel_gibbs_eq_helmholtz_add_pV` 中把这些正性作为显式参数；三个主微分恒等式本身不需要正性。因此正性只影响 kernel 桥的适用域，不影响卡片微分恒等式的证明。",
+      "description_en": "The kernel `ThermoState` structure requires $T>0$, $P>0$, $V>0$. The artifact passes these positivity conditions as explicit arguments to the bridge theorems `toThermoState`, `toThermoState_potentials`, and `kernel_gibbs_eq_helmholtz_add_pV`; the three main differential identities themselves do not require positivity. Positivity therefore affects only the applicability domain of the kernel bridge, not the proof of the card's differential identities.",
+      "affected_results": [
+        "Legendre.Process.toThermoState_potentials",
+        "Legendre.Process.toThermoState_gibbs_eq_helmholtz_add_pV",
+        "Legendre.kernel_gibbs_eq_helmholtz_add_pV"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片使用微分与偏导数，但未显式列出 $T,p,S,V,n_i$ 的可微性。本工件把可微性作为 `Process` 的显式字段 `hasDeriv_*`，并在每个定理中只假设实际用到的导数存在。化学势 $\\mu_i$ 不需要可微。没有把可微性藏进类型类或不可见结构。",
+      "description_en": "The card uses differentials and partial derivatives but does not explicitly list differentiability of $T,p,S,V,n_i$. The artifact makes differentiability an explicit `Process` field `hasDeriv_*` and assumes in each theorem only the derivatives actually used. The chemical potentials $\\mu_i$ need not be differentiable. No differentiability is hidden in a typeclass or an invisible structure.",
+      "affected_results": [
+        "Legendre.Process.hasDerivAt_F",
+        "Legendre.Process.hasDerivAt_H",
+        "Legendre.Process.hasDerivAt_G"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "符号约定：压力 $p$ 的做功项取 $-p\\,dV$，因此 $H=U+pV$ 的自然共轭关系是 $p=-\\partial U/\\partial V$，一维焓包络定理使用 `U'(V p)=-p`。所有广延量（$S,V,n_i$）与强度量（$T,p,\\mu_i$）的配对按此约定。若采用相反的 $+p\\,dV$ 约定，$H$ 与 $G$ 的定义和微分形式会相应改变；本工件严格采用卡片给出的 $dU=TdS-pdV+\\sum_i\\mu_i dn_i$。",
+      "description_en": "Sign convention: the pressure work term is $-p\\,dV$, so the natural enthalpy conjugacy for $H=U+pV$ is $p=-\\partial U/\\partial V$, and the one-dimensional enthalpy envelope theorem uses `U'(V p)=-p`. All extensive ($S,V,n_i$) and intensive ($T,p,\\mu_i$) pairings follow this convention. With the opposite $+p\\,dV$ convention the definitions and differentials of $H$ and $G$ would change accordingly; the artifact strictly follows the card's $dU=TdS-pdV+\\sum_i\\mu_i dn_i$.",
+      "affected_results": [
+        "Legendre.Process.hasDerivAt_H",
+        "Legendre.Process.hasDerivAt_G",
+        "Legendre.EnthalpyConjugate.hasDerivAt_transform"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "Legendre.Process.hasDerivAt_G",
+    "kind": "theorem (differentiable-process differential identity; closed proof)",
+    "assumptions_zh": [
+      "A1（卡片起点）：过程上的第一定律 $U'=T S'-p V'+\\sum_i\\mu_i n_i'$（`Process.first_law`）。",
+      "A2：$T,p,S,V,n_i$ 的可微性及给定导数（`hasDeriv_*`）。",
+      "定义 $G=U-TS+pV$（`Process.G`）。",
+      "无其他物理或数学假设；不使用正性、凸性或全局反演。"
+    ],
+    "assumptions_en": [
+      "A1 (card starting point): the first law along the process $U'=T S'-p V'+\\sum_i\\mu_i n_i'$ (`Process.first_law`).",
+      "A2: differentiability of $T,p,S,V,n_i$ with the given derivatives (`hasDeriv_*`).",
+      "The definition $G=U-TS+pV$ (`Process.G`).",
+      "No further physical or mathematical assumption; no positivity, convexity, or global inversion is used."
+    ],
+    "summary_zh": "主结果：对满足第一定律的可微过程，Gibbs 能满足 $G'(t)=-S(t)T'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$，即 $dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i$。结合同工件中的 `hasDerivAt_F` 与 `hasDerivAt_H`，得到卡片的三条微分恒等式；固定变量推论给出 $S=-(\\partial F/\\partial T)_{V,n}=-(\\partial G/\\partial T)_{p,n}$ 与 $V=(\\partial G/\\partial p)_{T,n}$。证明是乘积法则与环运算的实质性组合，不是定义展开。",
+    "summary_en": "Main result: for a differentiable process satisfying the first law, the Gibbs energy satisfies $G'(t)=-S(t)T'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$, i.e. $dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i$. Together with `hasDerivAt_F` and `hasDerivAt_H` in the same artifact, this yields the card's three differential identities; the fixed-variable corollaries give $S=-(\\partial F/\\partial T)_{V,n}=-(\\partial G/\\partial T)_{p,n}$ and $V=(\\partial G/\\partial p)_{T,n}$. The proof is a substantive combination of the product rule and ring algebra, not a definitional unfolding."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "定义 $F=U-TS$、$H=U+pV$ 与 $G=U-TS+pV$。",
+      "card_statement_en": "Define $F=U-TS$, $H=U+pV$, and $G=U-TS+pV$.",
+      "lean_declaration": "Legendre.Process.G",
+      "mapping_zh": "三个定义分别对应 `Process.F`、`Process.H`、`Process.G`：`F t = U t - T t * S t`、`H t = U t + p t * V t`、`G t = U t - T t * S t + p t * V t`。`G` 作为代表声明列在此处；三个势都是 `Process` 上的定义。",
+      "mapping_en": "The three definitions correspond to `Process.F`, `Process.H`, and `Process.G`: `F t = U t - T t * S t`, `H t = U t + p t * V t`, `G t = U t - T t * S t + p t * V t`. `G` is listed as the representative declaration; all three potentials are definitions on `Process`."
+    },
+    {
+      "card_statement_zh": "$dF=-SdT-pdV+\\sum_i\\mu_i dn_i$。",
+      "card_statement_en": "$dF=-SdT-pdV+\\sum_i\\mu_i dn_i$.",
+      "lean_declaration": "Legendre.Process.hasDerivAt_F",
+      "mapping_zh": "映射为 `hasDerivAt_F`：$F'(t)=-S(t)T'(t)-p(t)V'(t)+\\sum_i\\mu_i(t)n_i'(t)$。这正是 $dF=-S\\,dT-p\\,dV+\\sum_i\\mu_i\\,dn_i$ 沿过程参数 $t$ 的拉回。",
+      "mapping_en": "Maps to `hasDerivAt_F`: $F'(t)=-S(t)T'(t)-p(t)V'(t)+\\sum_i\\mu_i(t)n_i'(t)$. This is exactly the pullback of $dF=-S\\,dT-p\\,dV+\\sum_i\\mu_i\\,dn_i$ along the process parameter $t$."
+    },
+    {
+      "card_statement_zh": "$dH=TdS+Vdp+\\sum_i\\mu_i dn_i$。",
+      "card_statement_en": "$dH=TdS+Vdp+\\sum_i\\mu_i dn_i$.",
+      "lean_declaration": "Legendre.Process.hasDerivAt_H",
+      "mapping_zh": "映射为 `hasDerivAt_H`：$H'(t)=T(t)S'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$。这正是 $dH=T\\,dS+V\\,dp+\\sum_i\\mu_i\\,dn_i$ 沿过程参数 $t$ 的拉回。",
+      "mapping_en": "Maps to `hasDerivAt_H`: $H'(t)=T(t)S'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$. This is exactly the pullback of $dH=T\\,dS+V\\,dp+\\sum_i\\mu_i\\,dn_i$ along the process parameter $t$."
+    },
+    {
+      "card_statement_zh": "$dG=-SdT+Vdp+\\sum_i\\mu_i dn_i$。",
+      "card_statement_en": "$dG=-SdT+Vdp+\\sum_i\\mu_i dn_i$.",
+      "lean_declaration": "Legendre.Process.hasDerivAt_G",
+      "mapping_zh": "映射为 `hasDerivAt_G`：$G'(t)=-S(t)T'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$。这正是 $dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i$ 沿过程参数 $t$ 的拉回，也是主声明。",
+      "mapping_en": "Maps to `hasDerivAt_G`: $G'(t)=-S(t)T'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$. This is exactly the pullback of $dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i$ along the process parameter $t$, and is the primary declaration."
+    },
+    {
+      "card_statement_zh": "$S=-(\\partial F/\\partial T)_{V,n}$。",
+      "card_statement_en": "$S=-(\\partial F/\\partial T)_{V,n}$.",
+      "lean_declaration": "Legendre.Process.hasDerivAt_F_fixed_volume",
+      "mapping_zh": "映射为 `hasDerivAt_F_fixed_volume`：在 `V' t = 0` 与 `∀ i, n' i t = 0` 时，$F'(t)=-S(t)T'(t)$，即 $(\\partial F/\\partial T)_{V,n}=-S$。下标“$V,n$ 固定”显式化为相应的导数为零。",
+      "mapping_en": "Maps to `hasDerivAt_F_fixed_volume`: when `V' t = 0` and `∀ i, n' i t = 0`, $F'(t)=-S(t)T'(t)$, i.e. $(\\partial F/\\partial T)_{V,n}=-S$. The subscripts \"$V,n$ fixed\" are made explicit as the vanishing of the corresponding derivatives."
+    },
+    {
+      "card_statement_zh": "$S=-(\\partial G/\\partial T)_{p,n}$。",
+      "card_statement_en": "$S=-(\\partial G/\\partial T)_{p,n}$.",
+      "lean_declaration": "Legendre.Process.hasDerivAt_G_fixed_pressure_temperature",
+      "mapping_zh": "映射为 `hasDerivAt_G_fixed_pressure_temperature`：在 `p' t = 0` 与 `∀ i, n' i t = 0` 时，$G'(t)=-S(t)T'(t)$，即 $(\\partial G/\\partial T)_{p,n}=-S$。",
+      "mapping_en": "Maps to `hasDerivAt_G_fixed_pressure_temperature`: when `p' t = 0` and `∀ i, n' i t = 0`, $G'(t)=-S(t)T'(t)$, i.e. $(\\partial G/\\partial T)_{p,n}=-S$."
+    },
+    {
+      "card_statement_zh": "$V=(\\partial G/\\partial p)_{T,n}$。",
+      "card_statement_en": "$V=(\\partial G/\\partial p)_{T,n}$.",
+      "lean_declaration": "Legendre.Process.hasDerivAt_G_fixed_temperature",
+      "mapping_zh": "映射为 `hasDerivAt_G_fixed_temperature`：在 `T' t = 0` 与 `∀ i, n' i t = 0` 时，$G'(t)=V(t)p'(t)$，即 $(\\partial G/\\partial p)_{T,n}=V$。",
+      "mapping_en": "Maps to `hasDerivAt_G_fixed_temperature`: when `T' t = 0` and `∀ i, n' i t = 0`, $G'(t)=V(t)p'(t)$, i.e. $(\\partial G/\\partial p)_{T,n}=V$."
+    },
+    {
+      "card_statement_zh": "其余自然变量导数也相应成立（例如 $(\\partial H/\\partial S)_{p,n}=T$）。",
+      "card_statement_en": "and analogous natural-variable derivatives follow (for example $(\\partial H/\\partial S)_{p,n}=T$).",
+      "lean_declaration": "Legendre.Process.hasDerivAt_H_fixed_pressure",
+      "mapping_zh": "映射为 `hasDerivAt_H_fixed_pressure`：在 `p' t = 0` 与 `∀ i, n' i t = 0` 时，$H'(t)=T(t)S'(t)$，即 $(\\partial H/\\partial S)_{p,n}=T$。同工件还有 `hasDerivAt_F_fixed_temperature`（$(\\partial F/\\partial V)_{T,n}=-p$）与 `hasDerivAt_H_fixed_entropy`（$(\\partial H/\\partial p)_{S,n}=V$）。",
+      "mapping_en": "Maps to `hasDerivAt_H_fixed_pressure`: when `p' t = 0` and `∀ i, n' i t = 0`, $H'(t)=T(t)S'(t)$, i.e. $(\\partial H/\\partial S)_{p,n}=T$. The same artifact also has `hasDerivAt_F_fixed_temperature` ($(\\partial F/\\partial V)_{T,n}=-p$) and `hasDerivAt_H_fixed_entropy` ($(\\partial H/\\partial p)_{S,n}=V$)."
+    },
+    {
+      "card_statement_zh": "Legendre 变换的整体可逆性还要求适当的凸性或凹性定义域。",
+      "card_statement_en": "Global invertibility of a Legendre transform additionally requires the appropriate convexity or concavity domain.",
+      "lean_declaration": "Legendre.HelmholtzConjugate.hasDerivAt_transform",
+      "mapping_zh": "映射为一维包络定理 `HelmholtzConjugate.hasDerivAt_transform` 与 `EnthalpyConjugate.hasDerivAt_transform`：在局部共轭条件 `U'(S T)=T`（或 `U'(V p)=-p`）下，$\\frac{d}{dT}(U(S(T))-T S(T))=-S(T)$（或 $\\frac{d}{dp}(U(V(p))+p V(p))=V(p)$）。工件把局部共轭作为显式假设，不假设全局凸性，也不断言全局逆映射存在；这正对应卡片所说的“整体可逆性还需要凸性/凹性定义域”。",
+      "mapping_en": "Maps to the one-dimensional envelope theorems `HelmholtzConjugate.hasDerivAt_transform` and `EnthalpyConjugate.hasDerivAt_transform`: under the local conjugacy condition `U'(S T)=T` (or `U'(V p)=-p`), $\\frac{d}{dT}(U(S(T))-T S(T))=-S(T)$ (or $\\frac{d}{dp}(U(V(p))+p V(p))=V(p)$). The artifact takes local conjugacy as an explicit hypothesis, assumes no global convexity, and does not assert the existence of a global inverse map; this is exactly the card's remark that global invertibility additionally needs a convexity/concavity domain."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Legendre.exampleProcess_nonempty",
+      "kind": "nonvacuous_instance",
+      "detail_zh": "非空洞性：`exampleProcess` 是 `Process 1` 的具体实例，$T(t)=2+t$、$p(t)=5+t$、$S(t)=t$、$V(t)=2$、$n_0(t)=t$、$\\mu_0(t)=3$、$U(t)=5t+t^2/2$，满足第一定律 $U'=5+t=T S'-p V'+\\mu_0 n_0'$。因此主定理的假设集非空。",
+      "detail_en": "Non-vacuity: `exampleProcess` is a concrete instance of `Process 1` with $T(t)=2+t$, $p(t)=5+t$, $S(t)=t$, $V(t)=2$, $n_0(t)=t$, $\\mu_0(t)=3$, $U(t)=5t+t^2/2$, satisfying the first law $U'=5+t=T S'-p V'+\\mu_0 n_0'$. Hence the hypothesis set of the main theorem is nonempty."
+    },
+    {
+      "check": "Legendre.exampleProcess_F_deriv_three ∧ Legendre.exampleProcess_H_deriv_three ∧ Legendre.exampleProcess_G_deriv_three",
+      "kind": "nonvacuous_instance",
+      "detail_zh": "具体数值检查：在 $t=3$ 处，$S=3$、$T'=1$、$p=8$、$V'=0$、$V=2$、$p'=1$、$\\mu_0=3$、$n_0'=1$。主定理与辅助恒等式给出 $F'(3)=0$、$H'(3)=10$、$G'(3)=2$；这些导数由 `exampleProcess_F_deriv_three` 等直接验证。对应的势值为 $F(3)=9/2$、$H(3)=71/2$、$G(3)=41/2$（`exampleProcess_*_three`），并满足 $G=F+pV$（`exampleProcess_G_eq_F_add_pV_three`）。这表明三条微分恒等式在非退化点上给出不同的、可计算的值，而不是 `0=0` 型的重言式。",
+      "detail_en": "Concrete numerical check: at $t=3$, $S=3$, $T'=1$, $p=8$, $V'=0$, $V=2$, $p'=1$, $\\mu_0=3$, $n_0'=1$. The main and auxiliary identities give $F'(3)=0$, $H'(3)=10$, $G'(3)=2$; these derivatives are verified directly by `exampleProcess_F_deriv_three` etc. The corresponding potential values are $F(3)=9/2$, $H(3)=71/2$, $G(3)=41/2$ (`exampleProcess_*_three`), and satisfy $G=F+pV$ (`exampleProcess_G_eq_F_add_pV_three`). This shows that the three differential identities give distinct computable values at a nondegenerate point rather than a `0=0` tautology."
+    },
+    {
+      "check": "Legendre.helmholtz_identity_fails_without_first_law",
+      "kind": "necessity_check",
+      "detail_zh": "第一定律的必要性：取 `U t = 2t`、`T t = 1`、`S t = t`、`p = 0`、`V = 0`，则 $F=U-TS=t$，故 $F'(3)=1$；而 Helmholtz 恒等式右端在 $t=3$ 为 $-S(3)T'(3)-p(3)V'(3)=0$。`helmholtz_identity_fails_without_first_law` 证明 `¬ HasDerivAt (fun t => 2*t - 1*t) 0 3`，即没有第一定律时恒等式不成立。这说明该恒等式不是 $F=U-TS$ 的纯定义展开，第一定律是实质假设。",
+      "detail_en": "Necessity of the first law: take `U t = 2t`, `T t = 1`, `S t = t`, `p = 0`, `V = 0`; then $F=U-TS=t$, so $F'(3)=1$, while the right-hand side of the Helmholtz identity at $t=3$ is $-S(3)T'(3)-p(3)V'(3)=0$. `helmholtz_identity_fails_without_first_law` proves `¬ HasDerivAt (fun t => 2*t - 1*t) 0 3`, i.e. the identity fails without the first law. This shows the identity is not a pure definitional unfolding of $F=U-TS$; the first law is a substantive hypothesis."
+    },
+    {
+      "check": "Legendre.HelmholtzConjugate.quadratic_deriv_at_two ∧ Legendre.EnthalpyConjugate.quadratic_deriv_at_two",
+      "kind": "proof_nondefinitional",
+      "detail_zh": "一维包络定理的数值检查：二次 Helmholtz 共轭对 $U(s)=s^2/2$、$S(T)=T$ 满足 $U'(S(T))=T$，其变换为 $F(T)=-T^2/2$，在 $T=2$ 处 $F'(2)=-2=-S(2)$；二次焓共轭对 $U(v)=v^2/2$、$V(p)=-p$ 满足 $U'(V(p))=-p$，其变换为 $H(p)=-p^2/2$，在 $p=2$ 处 $H'(2)=-2=V(2)$。这些是具体的链式法则计算，不是定义展开。",
+      "detail_en": "Numerical checks of the one-dimensional envelope theorems: the quadratic Helmholtz conjugate pair $U(s)=s^2/2$, $S(T)=T$ satisfies $U'(S(T))=T$, and its transform is $F(T)=-T^2/2$, with $F'(2)=-2=-S(2)$; the quadratic enthalpy conjugate pair $U(v)=v^2/2$, $V(p)=-p$ satisfies $U'(V(p))=-p$, and its transform is $H(p)=-p^2/2$, with $H'(2)=-2=V(2)$. These are concrete chain-rule computations, not definitional unfoldings."
+    },
+    {
+      "check": "Legendre.Process.hasDerivAt_G",
+      "kind": "proof_nondefinitional",
+      "detail_zh": "证明非定义展开：`hasDerivAt_G` 由 `hasDerivAt_U`（第一定律）、`hasDerivAt_T_mul_S` 与 `hasDerivAt_p_mul_V`（乘积法则）组合而成，随后用 `ring` 化简。它没有使用 `rfl` 或定义展开，且第一定律的必要性由 `helmholtz_identity_fails_without_first_law` 独立见证。",
+      "detail_en": "The proof is not a definitional unfolding: `hasDerivAt_G` combines `hasDerivAt_U` (the first law), `hasDerivAt_T_mul_S`, and `hasDerivAt_p_mul_V` (product rule), then simplifies with `ring`. It does not use `rfl` or definitional unfolding, and the necessity of the first law is independently witnessed by `helmholtz_identity_fails_without_first_law`."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "用一条可微过程及其第一定律假设来承载卡片的状态微分恒等式，而不是构造全局状态流形或全局势函数。",
+      "decision_en": "Carry the card's state differential identities by a differentiable process plus its first-law hypothesis, rather than constructing a global state manifold or global potential functions.",
+      "rationale_zh": "卡片的恒等式是微分形式的代数推论；过程的拉回使“对任意状态变化成立”这一内容可以被机器检查，同时避免引入全局凸性/可逆性。",
+      "rationale_en": "The card's identities are algebraic consequences of differential forms; the process pullback makes the content \"for arbitrary state changes\" machine-checkable while avoiding global convexity/invertibility assumptions."
+    },
+    {
+      "decision_zh": "Helmholtz 能沿用卡片记号 `F`；在 kernel 桥中它对应 `ThermoState.A`。",
+      "decision_en": "The Helmholtz energy keeps the card's notation `F`; in the kernel bridge it corresponds to `ThermoState.A`.",
+      "rationale_zh": "kernel 的 `ThermodynamicPotentials` 以 `A` 命名 Helmholtz 能；桥接定理显式给出 `A = F`，避免符号混淆。",
+      "rationale_en": "The kernel `ThermodynamicPotentials` names the Helmholtz energy `A`; the bridge theorem explicitly gives `A = F`, avoiding notation confusion."
+    },
+    {
+      "decision_zh": "压力 $p$ 采用卡片与 kernel 的 $dU=TdS-pdV$ 约定；一维焓共轭条件写成 `U'(V p) = -p`。",
+      "decision_en": "Pressure $p$ follows the card and kernel convention $dU=TdS-pdV$; the one-dimensional enthalpy conjugacy is written `U'(V p) = -p`.",
+      "rationale_zh": "这使 $H=U+pV$ 与 $dH=TdS+Vdp$ 的符号完全一致，并防止把 $-p\\,dV$ 的共轭误写成 $+p$。",
+      "rationale_en": "This keeps the signs of $H=U+pV$ and $dH=TdS+Vdp$ consistent and prevents mistaking the conjugate of $-p\\,dV$ for $+p$."
+    }
+  ],
+  "units_conventions": "The card fixes no units. The artifact uses real numbers in a coherent SI-like system: $T$ in K, $p$ in Pa, $V$ in m³, $S$ in J/K, $U,F,H,G$ in J, $n_i$ in mol, $\\mu_i$ in J/mol; the process parameter $t$ is dimensionless. The identities are homogeneous algebraic identities invariant under consistent unit rescalings; no standard state or reference state is involved.",
+  "units_conventions_zh": "卡片未固定单位。工件在相干 SI 型单位制中使用实数：$T$ 以 K 计，$p$ 以 Pa 计，$V$ 以 m³ 计，$S$ 以 J/K 计，$U,F,H,G$ 以 J 计，$n_i$ 以 mol 计，$\\mu_i$ 以 J/mol 计；过程参数 $t$ 无量纲。这些恒等式是齐次代数恒等式，对单位制的一致缩放不变；不涉及标准态或参考态。",
+  "units_conventions_en": "The card fixes no units. The artifact uses real numbers in a coherent SI-like system: $T$ in K, $p$ in Pa, $V$ in m³, $S$ in J/K, $U,F,H,G$ in J, $n_i$ in mol, $\\mu_i$ in J/mol; the process parameter $t$ is dimensionless. The identities are homogeneous algebraic identities invariant under consistent unit rescaling; no standard state or reference state is involved.",
+  "bridge_targets": [
+    {
+      "target": "ChemLean.Kernel.Thermo.ThermodynamicPotentials",
+      "lean_declaration": "Legendre.Process.toThermoState_potentials",
+      "relation_zh": "过程势在正温度、正压力、正体积点实例化 kernel 的 `ThermodynamicPotentials`；`F` 对应 `A`，`H`、`G` 同名对应。",
+      "relation_en": "The process potentials instantiate the kernel `ThermodynamicPotentials` at positive-temperature, positive-pressure, positive-volume points; `F` corresponds to `A`, while `H` and `G` correspond by the same names."
+    },
+    {
+      "target": "ChemLean.Kernel.Thermo.ThermodynamicPotentials.gibbs_eq_helmholtz_add_PV",
+      "lean_declaration": "Legendre.Process.toThermoState_gibbs_eq_helmholtz_add_pV",
+      "relation_zh": "直接复用 kernel 定理得到过程状态的 $G=A+pV$。",
+      "relation_en": "Reuses the kernel theorem directly to obtain $G=A+pV$ for the process state."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "不证明 Legendre 变换的全局存在性或全局可逆性；一维包络定理把局部共轭作为显式假设，凸性/凹性定义域未构造。",
+      "limitation_en": "Does not prove global existence or global invertibility of the Legendre transform; the one-dimensional envelope theorems take local conjugacy as an explicit hypothesis, and no convexity/concavity domain is constructed."
+    },
+    {
+      "limitation_zh": "过程模型要求状态函数（除化学势外）可微；不处理相变、非光滑势或冲击。",
+      "limitation_en": "The process model requires the state functions (other than the chemical potentials) to be differentiable; phase transitions, non-smooth potentials, and shocks are not treated."
+    },
+    {
+      "limitation_zh": "不构造或证明平衡态的存在性；过程被视为给定的可微轨道。",
+      "limitation_en": "Does not construct or prove the existence of equilibrium states; the process is treated as a given differentiable trajectory."
+    },
+    {
+      "limitation_zh": "kernel 桥要求正温度、正压力、正体积；这些正性不进入微分恒等式的证明。",
+      "limitation_en": "The kernel bridge requires positive temperature, pressure, and volume; these positivity conditions do not enter the proof of the differential identities."
+    }
+  ]
+}

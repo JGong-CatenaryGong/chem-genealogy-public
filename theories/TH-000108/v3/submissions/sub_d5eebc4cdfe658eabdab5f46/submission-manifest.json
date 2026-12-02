@@ -1,0 +1,642 @@
+{
+  "abbreviation": "LEGEN",
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "4.1.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result": "All 40 audited declarations depend only on [propext, Classical.choice, Quot.sound]; see logs/axioms_audit.log.",
+    "audit_result_en": "All 40 audited declarations depend only on [propext, Classical.choice, Quot.sound]; see logs/axioms_audit.log.",
+    "audit_result_zh": "全部被审计声明（40 个）仅依赖 [propext, Classical.choice, Quot.sound]；见 logs/axioms_audit.log。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "Legendre.Process.hasDerivAt_U",
+      "Legendre.Process.hasDerivAt_T_mul_S",
+      "Legendre.Process.hasDerivAt_p_mul_V",
+      "Legendre.Process.hasDerivAt_F_fixed_temperature",
+      "Legendre.Process.hasDerivAt_H_fixed_entropy",
+      "Legendre.Process.F_eq_H_sub_TS_sub_pV",
+      "Legendre.Process.H_eq_F_add_TS_add_pV",
+      "Legendre.Process.G_eq_F_add_pV",
+      "Legendre.Process.G_eq_H_sub_TS",
+      "Legendre.Process.toThermoState_potentials",
+      "Legendre.kernel_potentials",
+      "Legendre.kernel_gibbs_eq_helmholtz_add_pV",
+      "Legendre.helmholtz_differential",
+      "Legendre.enthalpy_differential",
+      "Legendre.gibbs_differential",
+      "Legendre.helmholtz_T_derivative_fixed_volume",
+      "Legendre.gibbs_T_derivative_fixed_pressure",
+      "Legendre.gibbs_p_derivative_fixed_temperature",
+      "Legendre.enthalpy_S_derivative_fixed_pressure"
+    ],
+    "definitions": [
+      "Legendre.Process",
+      "Legendre.Process.F",
+      "Legendre.Process.H",
+      "Legendre.Process.G",
+      "Legendre.Process.toThermoState",
+      "Legendre.HelmholtzConjugate",
+      "Legendre.HelmholtzConjugate.transform",
+      "Legendre.HelmholtzConjugate.quadratic",
+      "Legendre.EnthalpyConjugate",
+      "Legendre.EnthalpyConjugate.transform",
+      "Legendre.EnthalpyConjugate.quadratic",
+      "Legendre.exampleProcess"
+    ],
+    "main_theorems": [
+      "Legendre.Process.hasDerivAt_G",
+      "Legendre.Process.hasDerivAt_F",
+      "Legendre.Process.hasDerivAt_H",
+      "Legendre.Process.hasDerivAt_F_fixed_volume",
+      "Legendre.Process.hasDerivAt_G_fixed_pressure_temperature",
+      "Legendre.Process.hasDerivAt_G_fixed_temperature",
+      "Legendre.Process.hasDerivAt_H_fixed_pressure",
+      "Legendre.HelmholtzConjugate.hasDerivAt_transform",
+      "Legendre.EnthalpyConjugate.hasDerivAt_transform",
+      "Legendre.Process.toThermoState_gibbs_eq_helmholtz_add_pV",
+      "Legendre.three_differentials"
+    ],
+    "nontriviality_checks": [
+      "Legendre.exampleProcess_nonempty",
+      "Legendre.exampleProcess_F_three",
+      "Legendre.exampleProcess_H_three",
+      "Legendre.exampleProcess_G_three",
+      "Legendre.exampleProcess_F_deriv_three",
+      "Legendre.exampleProcess_H_deriv_three",
+      "Legendre.exampleProcess_G_deriv_three",
+      "Legendre.exampleProcess_G_eq_F_add_pV_three",
+      "Legendre.HelmholtzConjugate.quadratic_transform",
+      "Legendre.HelmholtzConjugate.quadratic_deriv_at_two",
+      "Legendre.EnthalpyConjugate.quadratic_transform",
+      "Legendre.EnthalpyConjugate.quadratic_deriv_at_two",
+      "Legendre.helmholtz_identity_fails_without_first_law"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Basic.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "First law: along the process $U'(t)=T(t)S'(t)-p(t)V'(t)+\\sum_i\\mu_i(t)n_i'(t)$, i.e. the card's starting point $dU=TdS-pdV+\\sum_i\\mu_i\\,dn_i$ pulled back to the process parameter. It is the explicit field `Process.first_law`.",
+        "statement_zh": "第一定律：沿过程 $U'(t)=T(t)S'(t)-p(t)V'(t)+\\sum_i\\mu_i(t)n_i'(t)$，即卡片起点 $dU=TdS-pdV+\\sum_i\\mu_i\\,dn_i$ 拉回到过程参数。它是 `Process.first_law` 显式字段。"
+      },
+      {
+        "id": "A2",
+        "source": "gap",
+        "statement_en": "Differentiability: $T,p,S,V$ and each $n_i$ are differentiable in the process parameter, and `T'`, `p'`, `S'`, `V'`, `n'` are their derivatives (the `hasDeriv_*` fields). The card uses differentials and partial derivatives but does not explicitly list differentiability; the artifact makes it an explicit structure field rather than a hidden premise. The chemical potentials $\\mu_i$ need not be differentiable.",
+        "statement_zh": "可微性：$T,p,S,V$ 与每个 $n_i$ 在过程参数上可微，且 `T'`、`p'`、`S'`、`V'`、`n'` 是它们的导数（`hasDeriv_*` 字段）。卡片使用微分与偏导数，但未显式列出可微性；本工件把它作为显式结构字段，而不是隐藏前提。化学势 $\\mu_i$ 不需要可微性。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "Positivity for the kernel bridge: sending the process state into `ChemLean.Kernel.ThermoState` requires $T(t)>0$, $p(t)>0$, $V(t)>0$. These positivity conditions appear only as explicit arguments in the bridge theorems `toThermoState`, `toThermoState_potentials`, and `kernel_gibbs_eq_helmholtz_add_pV`; the three differential identities themselves do not require them.",
+        "statement_zh": "kernel 桥的正性：在把过程状态送入 `ChemLean.Kernel.ThermoState` 时要求 $T(t)>0$、$p(t)>0$、$V(t)>0$。这些正性只在桥接定理 `toThermoState`、`toThermoState_potentials` 与 `kernel_gibbs_eq_helmholtz_add_pV` 中作为显式参数出现；三个微分恒等式本身不要求它们。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "Local conjugacy/stationarity conditions: the one-dimensional envelope theorems assume `U'(S T)=T` (Helmholtz type) or `U'(V p)=-p` (enthalpy type), respectively. This is the local invertibility condition for the Legendre transform; global invertibility additionally requires a convexity or concavity domain, as the card explicitly notes, and the artifact does not assume global convexity.",
+        "statement_zh": "局部共轭/驻点条件：在一维包络定理中，分别假设 `U'(S T)=T`（Helmholtz 型）或 `U'(V p)=-p`（焓型）。这是 Legendre 变换的局部可逆性条件；全局可逆性还需要凸性或凹性定义域，卡片明确提到这一点，本工件不假设全局凸性。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "Fixed-variable conditions: the differential forms of the natural-variable partial derivatives require the derivatives of the fixed variables to vanish along the process: `V'=0` and `n'=0` for $(\\partial F/\\partial T)_{V,n}$, `p'=0` and `n'=0` for $(\\partial G/\\partial T)_{p,n}$, `T'=0` and `n'=0` for $(\\partial G/\\partial p)_{T,n}$, and `p'=0` and `n'=0` for $(\\partial H/\\partial S)_{p,n}$. These conditions make the card's subscripts \"at fixed remaining variables\" explicit and appear as explicit theorem arguments.",
+        "statement_zh": "固定变量条件：自然变量偏导数的微分形式在过程上要求被固定的变量导数为零：$(\\partial F/\\partial T)_{V,n}$ 用 `V'=0` 与 `n'=0`，$(\\partial G/\\partial T)_{p,n}$ 用 `p'=0` 与 `n'=0`，$(\\partial G/\\partial p)_{T,n}$ 用 `T'=0` 与 `n'=0`，$(\\partial H/\\partial S)_{p,n}$ 用 `p'=0` 与 `n'=0`。这些条件是卡片偏导数下标“固定其余变量”的显式化，作为定理的显式参数出现。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "Sign convention: $p$ is the thermodynamic pressure with work term $-p\\,dV$; hence the natural enthalpy conjugacy is $p=-\\partial U/\\partial V$, and the one-dimensional enthalpy envelope theorem uses `U'(V p)=-p`. Volume $V$ and component amounts $n_i$ are extensive, while $T,p,\\mu_i$ are intensive.",
+        "statement_zh": "符号约定：压力 $p$ 是热力学压力，做功项为 $-p\\,dV$；因此焓的自然共轭关系是 $p=-\\partial U/\\partial V$，一维焓包络定理使用 `U'(V p)=-p`。体积 $V$ 与各组分物质的量 $n_i$ 取广延量，$T,p,\\mu_i$ 取强度量。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_id": "A1, A2",
+        "name": "Legendre.Process",
+        "role_en": "Differentiable thermodynamic process in the energy representation: at process parameter `t` it gives entropy `S`, volume `V`, component amounts `n i`, internal energy `U`, temperature `T`, pressure `p`, and chemical potentials `μ i`; `T'`, `p'`, `S'`, `V'`, `n'` are the corresponding derivatives, recorded by the `hasDeriv_*` fields. `first_law` is the card's starting point $dU=TdS-pdV+\\sum_i\\mu_i\\,dn_i$ as an explicit process hypothesis: $U'(t)=T(t)S'(t)-p(t)V'(t)+\\sum_i\\mu_i(t)n_i'(t)$. The structure hides no further physical premise; the chemical potentials themselves are not differentiated, in agreement with the first-order differential form.",
+        "role_zh": "可微热力学过程（能量表象）：参数 `t` 处给出熵 `S`、体积 `V`、各组分物质的量 `n i`、内能 `U`、温度 `T`、压力 `p` 与化学势 `μ i`；`T'`、`p'`、`S'`、`V'`、`n'` 是对应导数，`hasDeriv_*` 显式记录导数事实。`first_law` 把卡片起点 $dU=TdS-pdV+\\sum_i\\mu_i\\,dn_i$ 作为显式过程假设：$U'(t)=T(t)S'(t)-p(t)V'(t)+\\sum_i\\mu_i(t)n_i'(t)$。结构不隐藏其他物理前提；化学势本身不求导，与一阶微分形式一致。",
+        "signature": "structure Process (m : ℕ) where\n  T T' p p' S S' V V' U : ℝ → ℝ\n  n n' μ : Fin m → ℝ → ℝ\n  hasDeriv_T : ∀ t, HasDerivAt T (T' t) t\n  hasDeriv_p : ∀ t, HasDerivAt p (p' t) t\n  hasDeriv_S : ∀ t, HasDerivAt S (S' t) t\n  hasDeriv_V : ∀ t, HasDerivAt V (V' t) t\n  hasDeriv_n : ∀ i t, HasDerivAt (n i) (n' i t) t\n  first_law : ∀ t,\n    HasDerivAt U (T t * S' t - p t * V' t + ∑ i, μ i t * n' i t) t",
+        "units_en": "`T`: K; `p`: Pa; `V`: m³; `S`: J/K; `U`: J; `n i`: mol; `μ i`: J/mol; `t` dimensionless (coherent SI units).",
+        "units_zh": "`T`: K；`p`: Pa；`V`: m³；`S`: J/K；`U`: J；`n i`: mol；`μ i`: J/mol；`t` 无量纲（相干 SI 单位）。"
+      },
+      {
+        "assumption_id": "A1",
+        "name": "Legendre.Process.F",
+        "role_en": "Helmholtz free energy $F=U-TS$ along the process.",
+        "role_zh": "Helmholtz 自由能 $F=U-TS$（沿过程）。",
+        "signature": "def F {m : ℕ} (M : Process m) (t : ℝ) : ℝ := M.U t - M.T t * M.S t",
+        "units_en": "J (energy).",
+        "units_zh": "J（能量）。"
+      },
+      {
+        "assumption_id": "A1",
+        "name": "Legendre.Process.H",
+        "role_en": "Enthalpy $H=U+pV$ along the process.",
+        "role_zh": "焓 $H=U+pV$（沿过程）。",
+        "signature": "def H {m : ℕ} (M : Process m) (t : ℝ) : ℝ := M.U t + M.p t * M.V t",
+        "units_en": "J (energy).",
+        "units_zh": "J（能量）。"
+      },
+      {
+        "assumption_id": "A1",
+        "name": "Legendre.Process.G",
+        "role_en": "Gibbs free energy $G=U-TS+pV$ along the process.",
+        "role_zh": "Gibbs 自由能 $G=U-TS+pV$（沿过程）。",
+        "signature": "def G {m : ℕ} (M : Process m) (t : ℝ) : ℝ := M.U t - M.T t * M.S t + M.p t * M.V t",
+        "units_en": "J (energy).",
+        "units_zh": "J（能量）。"
+      },
+      {
+        "assumption_id": "A3",
+        "name": "Legendre.Process.toThermoState",
+        "role_en": "Kernel bridge: sends the process state at parameter `t` into `ChemLean.Kernel.ThermoState` (the kernel calls the Helmholtz energy `A`, the enthalpy `H`, and the Gibbs energy `G`). The kernel structure requires $T>0$, $p>0$, $V>0$; these are explicit positivity arguments, used only in this bridge and not in the differential identities.",
+        "role_zh": "kernel 桥：把过程在参数 `t` 处的状态送入 `ChemLean.Kernel.ThermoState`（kernel 以 `A` 表示 Helmholtz 能，`H` 表示焓，`G` 表示 Gibbs 能）。kernel 结构要求 $T>0$、$p>0$、$V>0$，这些是显式正性参数，仅用于此桥接，不用于微分恒等式。",
+        "signature": "def toThermoState {m : ℕ} (M : Process m) (t : ℝ) (hT : 0 < M.T t) (hp : 0 < M.p t) (hV : 0 < M.V t) : ChemLean.Kernel.ThermoState",
+        "units_en": "The `ThermoState` fields use the same coherent SI units as `Process`.",
+        "units_zh": "`ThermoState` 的字段使用与 `Process` 相同的相干 SI 单位。"
+      },
+      {
+        "assumption_id": "A4",
+        "name": "Legendre.HelmholtzConjugate",
+        "role_en": "One-dimensional Helmholtz conjugate pair: `U` is a potential on a control coordinate, `S T` is the coordinate at which the conjugate variable equals `T`, and `conjugate : U'(S T)=T` is the local conjugacy/stationarity condition. The structure assumes neither global convexity nor a global inverse map.",
+        "role_zh": "一维 Helmholtz 共轭对：`U` 是控制坐标上的势，`S T` 是共轭变量取 `T` 时的坐标，`conjugate : U'(S T)=T` 是局部共轭/驻点条件。该结构不假设全局凸性或全局逆映射。",
+        "signature": "structure HelmholtzConjugate where\n  U S S' : ℝ → ℝ\n  hasDeriv_S : ∀ T, HasDerivAt S (S' T) T\n  conjugate : ∀ T, HasDerivAt U T (S T)",
+        "units_en": "`U`: J; `S`: the extensive variable conjugate to `U` (e.g. J/K); `T`: the conjugate intensive variable (e.g. K).",
+        "units_zh": "`U`: J；`S`: 与 `U` 共轭的广延量（如 J/K）；`T`: 共轭强度量（如 K）。"
+      },
+      {
+        "assumption_id": "A4",
+        "name": "Legendre.HelmholtzConjugate.transform",
+        "role_en": "One-dimensional Helmholtz-type Legendre transform $F(T)=U(S(T))-T\\,S(T)$.",
+        "role_zh": "一维 Helmholtz 型 Legendre 变换 $F(T)=U(S(T))-T\\,S(T)$。",
+        "signature": "def transform (C : HelmholtzConjugate) (T : ℝ) : ℝ := C.U (C.S T) - T * C.S T",
+        "units_en": "J (energy).",
+        "units_zh": "J（能量）。"
+      },
+      {
+        "assumption_id": "A4",
+        "name": "Legendre.EnthalpyConjugate",
+        "role_en": "One-dimensional enthalpy conjugate pair: `U` is a potential on a control coordinate, `V p` is the coordinate at which the conjugate variable equals `-p`, and `conjugate : U'(V p)=-p` is the local conjugacy/stationarity condition under the pressure-work sign convention. The structure assumes neither global convexity nor a global inverse map.",
+        "role_zh": "一维焓共轭对：`U` 是控制坐标上的势，`V p` 是共轭变量取 `-p` 时的坐标，`conjugate : U'(V p)=-p` 是压力功符号约定下的局部共轭/驻点条件。该结构不假设全局凸性或全局逆映射。",
+        "signature": "structure EnthalpyConjugate where\n  U V V' : ℝ → ℝ\n  hasDeriv_V : ∀ p, HasDerivAt V (V' p) p\n  conjugate : ∀ p, HasDerivAt U (-p) (V p)",
+        "units_en": "`U`: J; `V`: the extensive variable conjugate to `U` (e.g. m³); `p`: the conjugate intensive variable (e.g. Pa).",
+        "units_zh": "`U`: J；`V`: 与 `U` 共轭的广延量（如 m³）；`p`: 共轭强度量（如 Pa）。"
+      },
+      {
+        "assumption_id": "A4",
+        "name": "Legendre.EnthalpyConjugate.transform",
+        "role_en": "One-dimensional enthalpy-type Legendre transform $H(p)=U(V(p))+p\\,V(p)$.",
+        "role_zh": "一维焓型 Legendre 变换 $H(p)=U(V(p))+p\\,V(p)$。",
+        "signature": "def transform (C : EnthalpyConjugate) (p : ℝ) : ℝ := C.U (C.V p) + p * C.V p",
+        "units_en": "J (energy).",
+        "units_zh": "J（能量）。"
+      },
+      {
+        "assumption_id": "A1, A2",
+        "name": "Legendre.exampleProcess",
+        "role_en": "Concrete one-component process: $T(t)=2+t$, $p(t)=5+t$, $S(t)=t$, $V(t)=2$, $n_0(t)=t$, $\\mu_0(t)=3$, $U(t)=5t+t^2/2$. It satisfies $U'=5+t=T S'-p V'+\\mu_0 n_0'$, hence is a nonempty instance of `Process`; it is used for the non-triviality checks.",
+        "role_zh": "具体单组分过程：$T(t)=2+t$、$p(t)=5+t$、$S(t)=t$、$V(t)=2$、$n_0(t)=t$、$\\mu_0(t)=3$、$U(t)=5t+t^2/2$。它满足 $U'=5+t=T S'-p V'+\\mu_0 n_0'$，因此是 `Process` 的非空实例；用于非平凡性检查。",
+        "signature": "def exampleProcess : Legendre.Process 1",
+        "units_en": "Uses the coherent SI units of `Process`.",
+        "units_zh": "使用 `Process` 的相干 SI 单位。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "A1 (card starting point): the first law along the process $U'=T S'-p V'+\\sum_i\\mu_i n_i'$ (`Process.first_law`).",
+          "A2: differentiability of $T,p,S,V,n_i$ with the given derivative functions (the `hasDeriv_*` fields).",
+          "The definition $G=U-TS+pV$ (`Process.G`).",
+          "No further physical or mathematical assumption."
+        ],
+        "explicit_assumptions_zh": [
+          "A1（卡片起点）：沿过程的第一定律 $U'=T S'-p V'+\\sum_i\\mu_i n_i'$（`Process.first_law`）。",
+          "A2：$T,p,S,V,n_i$ 的可微性及其导数函数（`hasDeriv_*` 字段）。",
+          "定义 $G=U-TS+pV$（`Process.G`）。",
+          "无其他物理或数学假设。"
+        ],
+        "name": "Legendre.Process.hasDerivAt_G",
+        "proof_type_en": "theorem (closed proof; uses the product rule, the derivative of a finite sum, and ring algebra; not a definitional unfolding)",
+        "proof_type_zh": "定理（完整证明；使用乘积法则、和的一阶导数与环运算，不是定义展开）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_G {m : ℕ} (M : Process m) (t : ℝ) : HasDerivAt M.G (-(M.S t) * M.T' t + M.V t * M.p' t + ∑ i, M.μ i t * M.n' i t) t",
+        "summary_en": "Primary theorem (Gibbs differential identity): for a differentiable process satisfying the first law, $G'(t)=-S(t)T'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$, i.e. the card's $dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i$. The proof writes `G` as `U - TS + pV`, differentiates `TS` and `pV` by the product rule, and combines the result with the first law by ring algebra.",
+        "summary_zh": "主定理（Gibbs 微分恒等式）：对满足第一定律的可微过程，$G'(t)=-S(t)T'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$，即卡片中的 $dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i$。证明把 `G` 写成 `U - TS + pV`，用乘积法则分别求 `TS` 与 `pV` 的导数，再与第一定律代数合并得到。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1: the first law (`first_law`).",
+          "A2: differentiability of $T,S,V,n_i$ (`hasDeriv_*`)."
+        ],
+        "explicit_assumptions_zh": [
+          "A1：第一定律（`first_law`）。",
+          "A2：$T,S,V,n_i$ 的可微性（`hasDeriv_*`）。"
+        ],
+        "name": "Legendre.Process.hasDerivAt_F",
+        "proof_type_en": "theorem (closed proof; product rule and ring algebra)",
+        "proof_type_zh": "定理（完整证明；乘积法则与环运算）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_F {m : ℕ} (M : Process m) (t : ℝ) : HasDerivAt M.F (-(M.S t) * M.T' t - M.p t * M.V' t + ∑ i, M.μ i t * M.n' i t) t",
+        "summary_en": "Helmholtz differential identity: $F'(t)=-S(t)T'(t)-p(t)V'(t)+\\sum_i\\mu_i(t)n_i'(t)$, i.e. $dF=-S\\,dT-p\\,dV+\\sum_i\\mu_i\\,dn_i$.",
+        "summary_zh": "Helmholtz 微分恒等式：$F'(t)=-S(t)T'(t)-p(t)V'(t)+\\sum_i\\mu_i(t)n_i'(t)$，即 $dF=-S\\,dT-p\\,dV+\\sum_i\\mu_i\\,dn_i$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1: the first law (`first_law`).",
+          "A2: differentiability of $T,p,S,V,n_i$ (`hasDeriv_*`)."
+        ],
+        "explicit_assumptions_zh": [
+          "A1：第一定律（`first_law`）。",
+          "A2：$T,p,S,V,n_i$ 的可微性（`hasDeriv_*`）。"
+        ],
+        "name": "Legendre.Process.hasDerivAt_H",
+        "proof_type_en": "theorem (closed proof; product rule and ring algebra)",
+        "proof_type_zh": "定理（完整证明；乘积法则与环运算）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_H {m : ℕ} (M : Process m) (t : ℝ) : HasDerivAt M.H (M.T t * M.S' t + M.V t * M.p' t + ∑ i, M.μ i t * M.n' i t) t",
+        "summary_en": "Enthalpy differential identity: $H'(t)=T(t)S'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$, i.e. $dH=T\\,dS+V\\,dp+\\sum_i\\mu_i\\,dn_i$.",
+        "summary_zh": "焓微分恒等式：$H'(t)=T(t)S'(t)+V(t)p'(t)+\\sum_i\\mu_i(t)n_i'(t)$，即 $dH=T\\,dS+V\\,dp+\\sum_i\\mu_i\\,dn_i$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1, A2; plus the fixed-variable conditions A5 `V' t = 0` and `∀ i, n' i t = 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "A1、A2；外加 A5 的固定变量条件 `V' t = 0` 与 `∀ i, n' i t = 0`。"
+        ],
+        "name": "Legendre.Process.hasDerivAt_F_fixed_volume",
+        "proof_type_en": "theorem (specialization of `hasDerivAt_F` with $V'=0$ and $n'=0$)",
+        "proof_type_zh": "定理（由 `hasDerivAt_F` 在 $V'=0$、$n'=0$ 时化简）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_F_fixed_volume {m : ℕ} (M : Process m) (t : ℝ) (hV : M.V' t = 0) (hn : ∀ i, M.n' i t = 0) : HasDerivAt M.F (-(M.S t) * M.T' t) t",
+        "summary_en": "Differential form of $(\\partial F/\\partial T)_{V,n}=-S$: with volume and all amounts fixed, $F'=-S\\,T'$.",
+        "summary_zh": "$(\\partial F/\\partial T)_{V,n}=-S$ 的微分形式：在体积与各组分物质的量固定时，$F'=-S\\,T'$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1, A2; plus the fixed-variable conditions A5 `p' t = 0` and `∀ i, n' i t = 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "A1、A2；外加 A5 的固定变量条件 `p' t = 0` 与 `∀ i, n' i t = 0`。"
+        ],
+        "name": "Legendre.Process.hasDerivAt_G_fixed_pressure_temperature",
+        "proof_type_en": "theorem (specialization of `hasDerivAt_G` with $p'=0$ and $n'=0$)",
+        "proof_type_zh": "定理（由 `hasDerivAt_G` 在 $p'=0$、$n'=0$ 时化简）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_G_fixed_pressure_temperature {m : ℕ} (M : Process m) (t : ℝ) (hp : M.p' t = 0) (hn : ∀ i, M.n' i t = 0) : HasDerivAt M.G (-(M.S t) * M.T' t) t",
+        "summary_en": "Differential form of $(\\partial G/\\partial T)_{p,n}=-S$: with pressure and all amounts fixed, $G'=-S\\,T'$.",
+        "summary_zh": "$(\\partial G/\\partial T)_{p,n}=-S$ 的微分形式：在压力与各组分物质的量固定时，$G'=-S\\,T'$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1, A2; plus the fixed-variable conditions A5 `T' t = 0` and `∀ i, n' i t = 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "A1、A2；外加 A5 的固定变量条件 `T' t = 0` 与 `∀ i, n' i t = 0`。"
+        ],
+        "name": "Legendre.Process.hasDerivAt_G_fixed_temperature",
+        "proof_type_en": "theorem (specialization of `hasDerivAt_G` with $T'=0$ and $n'=0$)",
+        "proof_type_zh": "定理（由 `hasDerivAt_G` 在 $T'=0$、$n'=0$ 时化简）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_G_fixed_temperature {m : ℕ} (M : Process m) (t : ℝ) (hT : M.T' t = 0) (hn : ∀ i, M.n' i t = 0) : HasDerivAt M.G (M.V t * M.p' t) t",
+        "summary_en": "Differential form of $(\\partial G/\\partial p)_{T,n}=V$: with temperature and all amounts fixed, $G'=V\\,p'$.",
+        "summary_zh": "$(\\partial G/\\partial p)_{T,n}=V$ 的微分形式：在温度与各组分物质的量固定时，$G'=V\\,p'$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1, A2; plus the fixed-variable conditions A5 `p' t = 0` and `∀ i, n' i t = 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "A1、A2；外加 A5 的固定变量条件 `p' t = 0` 与 `∀ i, n' i t = 0`。"
+        ],
+        "name": "Legendre.Process.hasDerivAt_H_fixed_pressure",
+        "proof_type_en": "theorem (specialization of `hasDerivAt_H` with $p'=0$ and $n'=0$)",
+        "proof_type_zh": "定理（由 `hasDerivAt_H` 在 $p'=0$、$n'=0$ 时化简）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_H_fixed_pressure {m : ℕ} (M : Process m) (t : ℝ) (hp : M.p' t = 0) (hn : ∀ i, M.n' i t = 0) : HasDerivAt M.H (M.T t * M.S' t) t",
+        "summary_en": "Differential form of $(\\partial H/\\partial S)_{p,n}=T$: with pressure and all amounts fixed, $H'=T\\,S'$.",
+        "summary_zh": "$(\\partial H/\\partial S)_{p,n}=T$ 的微分形式：在压力与各组分物质的量固定时，$H'=T\\,S'$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A4: `C.conjugate : U'(S T) = T` (local conjugacy/stationarity) and `C.hasDeriv_S : S'`.",
+          "No global convexity, global inverse map, or global invertibility of `S` is assumed."
+        ],
+        "explicit_assumptions_zh": [
+          "A4：`C.conjugate : U'(S T) = T`（局部共轭/驻点条件）与 `C.hasDeriv_S : S'`。",
+          "不假设全局凸性、全局逆映射或 $S$ 的整体可逆性。"
+        ],
+        "name": "Legendre.HelmholtzConjugate.hasDerivAt_transform",
+        "proof_type_en": "theorem (chain rule and product rule; envelope theorem)",
+        "proof_type_zh": "定理（链式法则与乘积法则；包络定理）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_transform (C : HelmholtzConjugate) (T : ℝ) : HasDerivAt C.transform (-(C.S T)) T",
+        "summary_en": "One-dimensional Helmholtz envelope theorem: if $U'(S(T))=T$, then $\\frac{d}{dT}\\big(U(S(T))-T S(T)\\big)=-S(T)$, i.e. $S=-(\\partial F/\\partial T)$.",
+        "summary_zh": "一维 Helmholtz 包络定理：若 $U'(S(T))=T$，则 $\\frac{d}{dT}\\big(U(S(T))-T S(T)\\big)=-S(T)$，即 $S=-(\\partial F/\\partial T)$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A4: `C.conjugate : U'(V p) = -p` (local conjugacy/stationarity under the pressure-work sign convention) and `C.hasDeriv_V : V'`.",
+          "No global convexity, global inverse map, or global invertibility of `V` is assumed."
+        ],
+        "explicit_assumptions_zh": [
+          "A4：`C.conjugate : U'(V p) = -p`（压力功符号约定下的局部共轭/驻点条件）与 `C.hasDeriv_V : V'`。",
+          "不假设全局凸性、全局逆映射或 $V$ 的整体可逆性。"
+        ],
+        "name": "Legendre.EnthalpyConjugate.hasDerivAt_transform",
+        "proof_type_en": "theorem (chain rule and product rule; envelope theorem)",
+        "proof_type_zh": "定理（链式法则与乘积法则；包络定理）",
+        "relation_relevant": true,
+        "signature": "theorem hasDerivAt_transform (C : EnthalpyConjugate) (p : ℝ) : HasDerivAt C.transform (C.V p) p",
+        "summary_en": "One-dimensional enthalpy envelope theorem: if $U'(V(p))=-p$, then $\\frac{d}{dp}\\big(U(V(p))+p V(p)\\big)=V(p)$, i.e. $V=(\\partial H/\\partial p)$.",
+        "summary_zh": "一维焓包络定理：若 $U'(V(p))=-p$，则 $\\frac{d}{dp}\\big(U(V(p))+p V(p)\\big)=V(p)$，即 $V=(\\partial H/\\partial p)$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1: the process definitions and the algebraic relations among `F/H/G`.",
+          "A3: $T(t)>0$, $p(t)>0$, $V(t)>0$ (required by the kernel `ThermoState` interface)."
+        ],
+        "explicit_assumptions_zh": [
+          "A1：过程定义与 `F/H/G` 的代数关系。",
+          "A3：$T(t)>0$、$p(t)>0$、$V(t)>0$（kernel `ThermoState` 的接口要求）。"
+        ],
+        "name": "Legendre.Process.toThermoState_gibbs_eq_helmholtz_add_pV",
+        "proof_type_en": "theorem (kernel bridge; reuses `ThermodynamicPotentials.gibbs_eq_helmholtz_add_PV`)",
+        "proof_type_zh": "定理（kernel 桥；复用 `ThermodynamicPotentials.gibbs_eq_helmholtz_add_PV`）",
+        "relation_relevant": true,
+        "signature": "theorem toThermoState_gibbs_eq_helmholtz_add_pV {m : ℕ} (M : Process m) (t : ℝ) (hT : 0 < M.T t) (hp : 0 < M.p t) (hV : 0 < M.V t) : (M.toThermoState t hT hp hV).G = (M.toThermoState t hT hp hV).A + M.p t * M.V t",
+        "summary_en": "Kernel bridge: at a positive-temperature, positive-pressure, positive-volume point the process potentials satisfy the kernel `ThermodynamicPotentials`, yielding $G=A+pV$ ($A$ is $F$). This connects the artifact to the kernel Thermo module for relation analysis.",
+        "summary_zh": "kernel 桥：在正温度、正压力、正体积的点，过程势满足 kernel 的 `ThermodynamicPotentials`，并由此得到 $G=A+pV$（$A$ 即 $F$）。这使本工件可与 kernel Thermo 模块的关系分析对接。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "number of chemical components, an arbitrary natural number; components are indexed by `Fin m`.",
+        "constraint_zh": "化学组分数目，任意自然数；组分索引为 `Fin m`。",
+        "name": "m",
+        "type": "ℕ",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "constraint_en": "a thermodynamic process satisfying the first law and differentiability fields A1–A2.",
+        "constraint_zh": "满足第一定律与可微性字段的热力学过程 A1–A2。",
+        "name": "M",
+        "type": "Legendre.Process m",
+        "units_en": "see the state functions",
+        "units_zh": "见各状态函数"
+      },
+      {
+        "constraint_en": "temperature $T(t)$; the kernel bridge additionally requires $T(t)>0$ (A3).",
+        "constraint_zh": "温度 $T(t)$；在 kernel 桥中另需 $T(t)>0$（A3）。",
+        "name": "M.T",
+        "type": "ℝ → ℝ",
+        "units_en": "K",
+        "units_zh": "K"
+      },
+      {
+        "constraint_en": "pressure $p(t)$ with work term $-p\\,dV$; the kernel bridge additionally requires $p(t)>0$ (A3).",
+        "constraint_zh": "压力 $p(t)$，做功项为 $-p\\,dV$；kernel 桥中另需 $p(t)>0$（A3）。",
+        "name": "M.p",
+        "type": "ℝ → ℝ",
+        "units_en": "Pa",
+        "units_zh": "Pa"
+      },
+      {
+        "constraint_en": "volume $V(t)$; the kernel bridge additionally requires $V(t)>0$ (A3).",
+        "constraint_zh": "体积 $V(t)$；kernel 桥中另需 $V(t)>0$（A3）。",
+        "name": "M.V",
+        "type": "ℝ → ℝ",
+        "units_en": "m³",
+        "units_zh": "m³"
+      },
+      {
+        "constraint_en": "entropy $S(t)$.",
+        "constraint_zh": "熵 $S(t)$。",
+        "name": "M.S",
+        "type": "ℝ → ℝ",
+        "units_en": "J/K",
+        "units_zh": "J/K"
+      },
+      {
+        "constraint_en": "internal energy $U(t)$ satisfying the first law.",
+        "constraint_zh": "内能 $U(t)$，满足第一定律。",
+        "name": "M.U",
+        "type": "ℝ → ℝ",
+        "units_en": "J",
+        "units_zh": "J"
+      },
+      {
+        "constraint_en": "component amounts $n_i(t)$.",
+        "constraint_zh": "各组分物质的量 $n_i(t)$。",
+        "name": "M.n",
+        "type": "Fin m → ℝ → ℝ",
+        "units_en": "mol",
+        "units_zh": "mol"
+      },
+      {
+        "constraint_en": "chemical potentials $\\mu_i(t)$; no differentiability is required.",
+        "constraint_zh": "各组分化学势 $\\mu_i(t)$；不需要可微性。",
+        "name": "M.μ",
+        "type": "Fin m → ℝ → ℝ",
+        "units_en": "J/mol",
+        "units_zh": "J/mol"
+      },
+      {
+        "constraint_en": "derivative $T'(t)$ of the temperature (`hasDeriv_T`).",
+        "constraint_zh": "温度的导数 $T'(t)$（`hasDeriv_T`）。",
+        "name": "M.T'",
+        "type": "ℝ → ℝ",
+        "units_en": "K per process parameter",
+        "units_zh": "K per process parameter"
+      },
+      {
+        "constraint_en": "derivative $p'(t)$ of the pressure (`hasDeriv_p`).",
+        "constraint_zh": "压力的导数 $p'(t)$（`hasDeriv_p`）。",
+        "name": "M.p'",
+        "type": "ℝ → ℝ",
+        "units_en": "Pa per process parameter",
+        "units_zh": "Pa per process parameter"
+      },
+      {
+        "constraint_en": "derivative $S'(t)$ of the entropy (`hasDeriv_S`).",
+        "constraint_zh": "熵的导数 $S'(t)$（`hasDeriv_S`）。",
+        "name": "M.S'",
+        "type": "ℝ → ℝ",
+        "units_en": "J/K per process parameter",
+        "units_zh": "J/K per process parameter"
+      },
+      {
+        "constraint_en": "derivative $V'(t)$ of the volume (`hasDeriv_V`).",
+        "constraint_zh": "体积的导数 $V'(t)$（`hasDeriv_V`）。",
+        "name": "M.V'",
+        "type": "ℝ → ℝ",
+        "units_en": "m³ per process parameter",
+        "units_zh": "m³ per process parameter"
+      },
+      {
+        "constraint_en": "derivatives $n_i'(t)$ of the component amounts (`hasDeriv_n`).",
+        "constraint_zh": "各组分物质的量的导数 $n_i'(t)$（`hasDeriv_n`）。",
+        "name": "M.n'",
+        "type": "Fin m → ℝ → ℝ",
+        "units_en": "mol per process parameter",
+        "units_zh": "mol per process parameter"
+      },
+      {
+        "constraint_en": "one-dimensional Helmholtz conjugate pair satisfying `U'(S T)=T` (A4); no global convexity is required.",
+        "constraint_zh": "一维 Helmholtz 共轭对；满足 `U'(S T)=T`（A4），不要求全局凸性。",
+        "name": "C",
+        "type": "Legendre.HelmholtzConjugate",
+        "units_en": "see the structure fields",
+        "units_zh": "见结构字段"
+      },
+      {
+        "constraint_en": "one-dimensional enthalpy conjugate pair satisfying `U'(V p)=-p` (A4); no global convexity is required.",
+        "constraint_zh": "一维焓共轭对；满足 `U'(V p)=-p`（A4），不要求全局凸性。",
+        "name": "C",
+        "type": "Legendre.EnthalpyConjugate",
+        "units_en": "see the structure fields",
+        "units_zh": "见结构字段"
+      },
+      {
+        "constraint_en": "concrete one-component process used for the non-triviality checks; it satisfies the first law A1–A2.",
+        "constraint_zh": "具体单组分过程，用于非平凡性检查；满足第一定律 A1–A2。",
+        "name": "exampleProcess",
+        "type": "Legendre.Process 1",
+        "units_en": "uses coherent SI units",
+        "units_zh": "使用相干 SI 单位"
+      }
+    ],
+    "units_conventions": "The card fixes no units. The artifact uses real numbers in a coherent SI-like system: $T$ in K, $p$ in Pa, $V$ in m³, $S$ in J/K, $U,F,H,G$ in J, $n_i$ in mol, $\\mu_i$ in J/mol; the process parameter $t$ is dimensionless. The differential identities are homogeneous algebraic identities and are invariant under any consistent rescaling of the unit system. No standard state or reference state is involved.",
+    "units_conventions_en": "The card fixes no units. The artifact uses real numbers in a coherent SI-like system: $T$ in K, $p$ in Pa, $V$ in m³, $S$ in J/K, $U,F,H,G$ in J, $n_i$ in mol, $\\mu_i$ in J/mol; the process parameter $t$ is dimensionless. The differential identities are homogeneous algebraic identities and are invariant under any consistent rescaling of the unit system. No standard state or reference state is involved.",
+    "units_conventions_zh": "卡片未固定单位。工件在相干 SI 型单位制中使用实数：$T$ 以 K 计，$p$ 以 Pa 计，$V$ 以 m³ 计，$S$ 以 J/K 计，$U,F,H,G$ 以 J 计，$n_i$ 以 mol 计，$\\mu_i$ 以 J/mol 计；过程参数 $t$ 无量纲。这些微分恒等式是齐次代数恒等式，对单位制的任何一致缩放下不变；不涉及标准态或参考态。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Thermo"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Legendre Transformation of Thermodynamic Potentials",
+  "name_en": "Legendre Transformation of Thermodynamic Potentials",
+  "name_zh": "热力学势的Legendre变换",
+  "primary_declaration": "Legendre.Process.hasDerivAt_G",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "Legendre.Process",
+    "Legendre.Process.F",
+    "Legendre.Process.H",
+    "Legendre.Process.G",
+    "Legendre.Process.toThermoState",
+    "Legendre.HelmholtzConjugate",
+    "Legendre.HelmholtzConjugate.transform",
+    "Legendre.HelmholtzConjugate.quadratic",
+    "Legendre.EnthalpyConjugate",
+    "Legendre.EnthalpyConjugate.transform",
+    "Legendre.EnthalpyConjugate.quadratic",
+    "Legendre.exampleProcess"
+  ],
+  "relation_relevant_results": [
+    "Legendre.Process.hasDerivAt_G",
+    "Legendre.Process.hasDerivAt_F",
+    "Legendre.Process.hasDerivAt_H",
+    "Legendre.Process.hasDerivAt_F_fixed_volume",
+    "Legendre.Process.hasDerivAt_G_fixed_pressure_temperature",
+    "Legendre.Process.hasDerivAt_G_fixed_temperature",
+    "Legendre.Process.hasDerivAt_H_fixed_pressure",
+    "Legendre.HelmholtzConjugate.hasDerivAt_transform",
+    "Legendre.EnthalpyConjugate.hasDerivAt_transform",
+    "Legendre.Process.toThermoState_gibbs_eq_helmholtz_add_pV",
+    "Legendre.Process.G_eq_F_add_pV",
+    "Legendre.three_differentials"
+  ],
+  "self_check": {
+    "commands": [
+      "./build.sh",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs/Basic.olean Proofs/Basic.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean CheckAxioms.lean",
+      "grep -nE '(^|[^[:alnum:]_])(sorry|admit|native_decide|unsafe)([^[:alnum:]_]|$)|\\baxiom\\b' Definitions.lean Proofs.lean Proofs/Basic.lean Statements.lean Theory.lean",
+      "grep -nE '^[[:space:]]*import[[:space:]]+(Mathlib|ChemLean\\.Kernel)[[:space:]]*$' Definitions.lean Proofs.lean Proofs/Basic.lean Statements.lean Theory.lean"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages",
+      "note_en": "LEAN_PATH exposes the kernel-1.0.0 oleans and the build directories of mathlib v4.36.0 and its dependencies (batteries, aesop, Qq, proofwidgets, importGraph, LeanSearchClient, plausible, Cli). The only kernel module imported by the artifact is `ChemLean.Kernel.Thermo`.",
+      "note_zh": "LEAN_PATH 指向 kernel-1.0.0 的 oleans 以及 mathlib v4.36.0 及其依赖（batteries、aesop、Qq、proofwidgets、importGraph、LeanSearchClient、plausible、Cli）的构建目录。工件 import 的 kernel 模块仅为 `ChemLean.Kernel.Thermo`。",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "expected": {
+      "axiom_audit_en": "each audited declaration prints only [propext, Classical.choice, Quot.sound]",
+      "axiom_audit_zh": "每个被审计声明只输出 [propext, Classical.choice, Quot.sound]",
+      "compile_en": "all modules compile with exit code 0 and no diagnostic warnings",
+      "compile_zh": "所有模块以退出码 0 编译，无诊断警告",
+      "forbidden_scan_en": "no matches (grep exit code 1)",
+      "forbidden_scan_zh": "无匹配（grep 退出码 1）"
+    },
+    "logs": [
+      "logs/self_check_run.log",
+      "logs/definitions.log",
+      "logs/proofs_basic.log",
+      "logs/proofs.log",
+      "logs/statements.log",
+      "logs/theory.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log",
+      "logs/import_scan.log"
+    ],
+    "result": "PASS: all five Lean modules compile with exit code 0 (Definitions 2.14 s, Proofs/Basic 2.86 s, Proofs 1.49 s, Statements 2.21 s, Theory 1.65 s) with 0 bytes of diagnostics (no warnings); the axiom audit shows all 40 audited declarations depend only on [propext, Classical.choice, Quot.sound]; the forbidden-construct scan is clean; there is no umbrella `import Mathlib` and no bare kernel import; every declaration referenced by the manifest resolves in the compiled environment.",
+    "result_en": "PASS: all five Lean modules compile with exit code 0 (Definitions 2.14 s, Proofs/Basic 2.86 s, Proofs 1.49 s, Statements 2.21 s, Theory 1.65 s) with 0 bytes of diagnostics (no warnings); the axiom audit shows all 40 audited declarations depend only on [propext, Classical.choice, Quot.sound]; the forbidden-construct scan is clean; there is no umbrella `import Mathlib` and no bare kernel import; every declaration referenced by the manifest resolves in the compiled environment.",
+    "result_zh": "通过：五个 Lean 模块均以退出码 0 编译（Definitions 2.14 s，Proofs/Basic 2.86 s，Proofs 1.49 s，Statements 2.21 s，Theory 1.65 s），诊断输出 0 字节（无警告）；公理审计显示全部 40 个被审计声明仅依赖 [propext, Classical.choice, Quot.sound]；禁止构造扫描干净；无 `import Mathlib` 全量导入，也无裸 `ChemLean.Kernel` 导入；manifest 引用的每个声明均可在编译环境中解析。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "298efa45ac9a11c8767aa007e2b950ab3ecff250d3e707b936d3453d82823a1b",
+  "task_id": "job_cc49f0d7642840d08c6fb75b",
+  "theory_no": "TH-000108",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
