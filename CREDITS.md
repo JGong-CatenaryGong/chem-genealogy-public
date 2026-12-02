@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `4a90e878806d062d2d74742ad1416d7391e39470`
-- Generated from commit date: `2026-12-03T03:45:31+08:00`
-- Theories: 16
-- Accepted submissions: 16
+- Source commit: `cdc8f7d10e262e79562891c353d1e20941684019`
+- Generated from commit date: `2026-12-03T04:14:42+08:00`
+- Theories: 17
+- Accepted submissions: 17
 
 ## Trust and verification
 
@@ -135,6 +135,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e1aa5cc317e3da144baede88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000108 · 热力学势的Legendre变换
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_d5eebc4cdfe658eabdab5f46` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000114 · Gibbs相律
 
