@@ -1,0 +1,206 @@
+{
+  "theory_no": "TH-000038",
+  "theory_version": 3,
+  "statement_hash": "5bb1195fe2eddd15d8aa14334a89f70b4fda9838060948a43054f688180f1386",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡把 I0/I 等同于总衰变率之比 (k0+kq q)/k0。Lean 中 sternVolmerRatio 按此比值定义；把该模型比值解释为稳态荧光强度测量值或单指数寿命读数，是纯动态猝灭模型的建模假设，而非从第一原理推导的桥接结论。",
+      "description_en": "The card identifies I0/I with the ratio of total decay rates (k0+kq q)/k0. In Lean, sternVolmerRatio is defined as this ratio; interpreting this model ratio as a measured steady-state fluorescence intensity ratio or a single-exponential lifetime reading is a modelling assumption of purely dynamic quenching, not a first-principles bridge result.",
+      "affected_results": [
+        "SternVolmer.sternVolmer_ratio_eq",
+        "SternVolmer.sternVolmer_ratio_eq_response",
+        "SternVolmer.sternVolmer_intercept",
+        "SternVolmer.sternVolmer_two_point_slope",
+        "SternVolmer.sternVolmer_lifetime_ratio_eq"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "模型只覆盖单一荧光团群体的纯动态猝灭。静态猝灭以及可及/不可及荧光团混合体系不在陈述范围内，未被形式化，也不能由本工件的定理推出。",
+      "description_en": "The model covers only purely dynamic quenching of a single fluorophore population. Static quenching and mixtures of accessible and inaccessible fluorophores are outside the statement, are not formalized, and cannot be derived from this artifact.",
+      "affected_results": [
+        "all main_results"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "荧光强度下降的方向性与单调性推论使用 k0>0、kq>0、q>0；理论卡只声明 k0≠0，未声明速率常数与浓度的正性。这些条件作为显式假设出现在 sternVolmer_ratio_gt_one 与 sternVolmer_ratio_strictMono 中，不隐藏于定义。",
+      "description_en": "The direction and monotonicity corollaries use k0 > 0, kq > 0 and q > 0; the card states only k0 ≠ 0 and does not state positivity of the rate constants or concentration. These hypotheses are explicit in sternVolmer_ratio_gt_one and sternVolmer_ratio_strictMono, never hidden in definitions.",
+      "affected_results": [
+        "SternVolmer.sternVolmer_ratio_gt_one",
+        "SternVolmer.sternVolmer_ratio_strictMono",
+        "SternVolmer.ratio_gt_one_of_pos",
+        "SternVolmer.ratio_strictMono_of_pos"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "寿命读数 τ0/τ(q) 的恒等式除 k0≠0 外还需要总衰变率 k0+kq q≠0；理论卡只声明 k0≠0。该条件作为显式假设 hq 出现在 sternVolmer_lifetime_ratio_eq 中。",
+      "description_en": "The lifetime-reading identity τ0/τ(q) requires the total decay rate k0 + kq q ≠ 0 in addition to k0 ≠ 0; the card states only k0 ≠ 0. This condition is the explicit hypothesis hq of sternVolmer_lifetime_ratio_eq.",
+      "affected_results": [
+        "SternVolmer.sternVolmer_lifetime_ratio_eq",
+        "SternVolmer.lifetimeRatio_eq_ratio",
+        "SternVolmer.lifetimeRatio_eq_one_add"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "浓度取摩尔标度 mol/L，k0 取 s⁻¹，kq 取 M⁻¹·s⁻¹，K_SV 取 M⁻¹；比值无量纲。Lean 实数为该相干摩尔单位制下的数值，不含单位换算、活度系数修正或标准态修正。",
+      "description_en": "Concentrations are on the molar scale mol/L, k0 in s^-1, kq in M^-1 s^-1, and K_SV in M^-1; the ratios are dimensionless. Lean reals are numerical values in this coherent molar unit system, with no unit conversion, activity-coefficient correction, or standard-state correction.",
+      "affected_results": [
+        "all main_results"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片所说的『图像是直线』被形式化为精确仿射恒等式 I0/I = K_SV q + 1 以及任意两点的差商等于 K_SV；不包含统计回归、测量误差模型或实验拟合程序。",
+      "description_en": "The card's statement that the plot is a straight line is formalized as the exact affine identity I0/I = K_SV q + 1 together with the two-point difference quotient equal to K_SV; no statistical regression, measurement-error model, or experimental fitting procedure is included.",
+      "affected_results": [
+        "SternVolmer.sternVolmer_ratio_eq_response",
+        "SternVolmer.sternVolmer_intercept",
+        "SternVolmer.sternVolmer_two_point_slope"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "SternVolmer.sternVolmer_ratio_eq",
+    "kind": "theorem",
+    "assumptions": [
+      "A1: hk0 : k0 ≠ 0 (the only Lean hypothesis; exactly the card's k0 ≠ 0)",
+      "A2: model reading, sternVolmerRatio is the card's dynamic-quenching ratio (k0 + kq q)/k0 (see PG-1)"
+    ],
+    "assumptions_zh": [
+      "A1：hk0 : k0≠0（唯一的 Lean 假设，正是卡片的 k0≠0）",
+      "A2：模型读法，sternVolmerRatio 即卡片动态猝灭比值 (k0+kq q)/k0（见 PG-1）"
+    ],
+    "assumptions_en": [
+      "A1: hk0 : k0 ≠ 0 (the only Lean hypothesis; exactly the card's k0 ≠ 0)",
+      "A2: model reading, sternVolmerRatio is the card's dynamic-quenching ratio (k0 + kq q)/k0 (see PG-1)"
+    ],
+    "summary_zh": "对 k0≠0，Stern–Volmer 比值满足 I0/I = (k0+kq q)/k0 = 1 + (kq/k0) q；即图像为截距 1、斜率 K_SV=kq/k0 的直线。",
+    "summary_en": "For k0 ≠ 0 the Stern-Volmer ratio satisfies I0/I = (k0+kq q)/k0 = 1 + (kq/k0) q; the plot is the straight line with intercept 1 and slope K_SV = kq/k0."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "在猝灭剂浓度 q 下总衰变率为 k0+kq q。",
+      "card_statement_en": "The total decay rate at quencher concentration q is k0 + kq q.",
+      "lean_declaration": "SternVolmer.totalDecayRate",
+      "mapping_zh": "totalDecayRate k0 kq q 直接定义为 k0 + kq*q，对应卡片的模型方程。",
+      "mapping_en": "totalDecayRate k0 kq q is defined directly as k0 + kq*q, matching the card's model equation."
+    },
+    {
+      "card_statement_zh": "I0/I=(k0+kq q)/k0=1+K_SV q，其中 K_SV=kq/k0。",
+      "card_statement_en": "I0/I = (k0+kq q)/k0 = 1 + K_SV q with K_SV = kq/k0.",
+      "lean_declaration": "SternVolmer.sternVolmer_ratio_eq",
+      "mapping_zh": "主定理 sternVolmer_ratio_eq 在 hk0 : k0≠0 下证明 sternVolmerRatio k0 kq q = 1 + sternVolmerConstant k0 kq * q，其中 sternVolmerRatio 定义为 (k0+kq q)/k0，sternVolmerConstant 定义为 kq/k0。",
+      "mapping_en": "The primary theorem sternVolmer_ratio_eq proves sternVolmerRatio k0 kq q = 1 + sternVolmerConstant k0 kq * q under hk0 : k0 ≠ 0, where sternVolmerRatio is defined as (k0+kq q)/k0 and sternVolmerConstant as kq/k0."
+    },
+    {
+      "card_statement_zh": "图像是截距为 1、斜率为 K_SV 的直线。",
+      "card_statement_en": "The plot is a straight line with intercept 1 and slope K_SV.",
+      "lean_declaration": "SternVolmer.sternVolmer_ratio_eq_response, SternVolmer.sternVolmer_intercept, SternVolmer.sternVolmer_two_point_slope",
+      "mapping_zh": "sternVolmer_ratio_eq_response 把比值等同于共享核 AffineResponse（斜率 K_SV、截距 1）的响应；sternVolmer_intercept 证明 q=0 处比值为 1；sternVolmer_two_point_slope 证明任意两点的差商等于 K_SV。",
+      "mapping_en": "sternVolmer_ratio_eq_response identifies the ratio with the shared kernel AffineResponse (slope K_SV, intercept 1); sternVolmer_intercept proves the value 1 at q = 0; sternVolmer_two_point_slope proves every two-point difference quotient equals K_SV."
+    },
+    {
+      "card_statement_zh": "荧光强度或寿命随猝灭剂浓度的下降可用同一比值描述。",
+      "card_statement_en": "The decrease in fluorescence intensity or lifetime with quencher concentration is described by the same ratio.",
+      "lean_declaration": "SternVolmer.sternVolmer_lifetime_ratio_eq",
+      "mapping_zh": "sternVolmer_lifetime_ratio_eq 在 k0≠0 与总衰变率非零的显式假设下证明寿命比 τ0/τ(q) 等于 1+K_SV q，与强度比读数一致。",
+      "mapping_en": "sternVolmer_lifetime_ratio_eq proves, under the explicit hypotheses k0 ≠ 0 and nonzero total decay rate, that the lifetime ratio τ0/τ(q) equals 1 + K_SV q, agreeing with the intensity-ratio reading."
+    },
+    {
+      "card_statement_zh": "动态猝灭使荧光强度下降（比值随浓度增大而增大）。",
+      "card_statement_en": "Dynamic quenching decreases the fluorescence intensity (the ratio grows with concentration).",
+      "lean_declaration": "SternVolmer.sternVolmer_ratio_gt_one, SternVolmer.sternVolmer_ratio_strictMono",
+      "mapping_zh": "在显式的 k0>0、kq>0、q>0 条件下，sternVolmer_ratio_gt_one 证明 I0/I>1；在 k0>0、kq>0 下，sternVolmer_ratio_strictMono 证明 I0/I 关于 q 严格递增。",
+      "mapping_en": "Under the explicit conditions k0 > 0, kq > 0 and q > 0, sternVolmer_ratio_gt_one proves I0/I > 1; under k0 > 0 and kq > 0, sternVolmer_ratio_strictMono proves I0/I is strictly increasing in q."
+    },
+    {
+      "card_statement_zh": "该陈述假设纯动态猝灭和单一荧光团群体，不描述静态猝灭或可及/不可及荧光团混合体系。",
+      "card_statement_en": "The statement assumes purely dynamic quenching and a single fluorophore population; it does not describe static quenching or mixtures of accessible and inaccessible fluorophores.",
+      "lean_declaration": "scope note (premise_gaps PG-1, PG-2)",
+      "mapping_zh": "这些是适用范围边界，不是 Lean 定理。工件只形式化纯动态、单群体模型；静态猝灭与双群体模型未被定义或证明，并记录于 premise_gaps PG-1、PG-2。",
+      "mapping_en": "These are applicability boundaries, not Lean theorems. The artifact formalizes only the purely dynamic single-population model; static quenching and two-population models are neither defined nor proved, and are recorded in premise_gaps PG-1 and PG-2."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "SternVolmer.Examples.exampleRatio_four",
+      "kind": "concrete_evaluation",
+      "detail_zh": "取 k0=2、kq=3、q=4，Stern–Volmer 比值精确等于 7（有理数计算），而非定义展开的恒等结果。",
+      "detail_en": "For k0 = 2, kq = 3, q = 4 the Stern-Volmer ratio is exactly 7 (a rational computation), not a definitional identity."
+    },
+    {
+      "check": "SternVolmer.Examples.exampleSlope",
+      "kind": "slope_evaluation",
+      "detail_zh": "由 q=0 与 q=4 两点算得的差商为 3/2，等于 K_SV=kq/k0，验证斜率识别非空。",
+      "detail_en": "The difference quotient from q = 0 and q = 4 is 3/2, equal to K_SV = kq/k0, witnessing a non-vacuous slope identification."
+    },
+    {
+      "check": "SternVolmer.Examples.exampleLifetime",
+      "kind": "lifetime_evaluation",
+      "detail_zh": "同一参数下寿命比 τ0/τ(4) 精确等于 7，与强度比一致。",
+      "detail_en": "For the same parameters the lifetime ratio τ0/τ(4) is exactly 7, matching the intensity ratio."
+    },
+    {
+      "check": "SternVolmer.Examples.examplePrimaryInstance",
+      "kind": "instance_of_primary_theorem",
+      "detail_zh": "k0=2≠0、kq=3、q=4 时主定理给出 7 = 1+(3/2)·4，说明前提可满足且结论非空。",
+      "detail_en": "For k0 = 2 ≠ 0, kq = 3, q = 4 the primary theorem gives 7 = 1+(3/2)·4, so the hypotheses are satisfiable and the conclusion is non-vacuous."
+    },
+    {
+      "check": "SternVolmer.Examples.exampleK0ZeroFails",
+      "kind": "hypothesis_not_automatic",
+      "detail_zh": "当 k0=0 时恒等式不成立（Lean 除零约定下两边分别为 0 与 1），故 k0≠0 是实质前提。",
+      "detail_en": "At k0 = 0 the identity fails (under Lean's division-by-zero convention the two sides are 0 and 1), so k0 ≠ 0 is a substantive premise."
+    },
+    {
+      "check": "SternVolmer.Examples.exampleStrict",
+      "kind": "shape_check",
+      "detail_zh": "I0/I(1)=5/2 < 7=I0/I(4)，确认单调性结论在该参数下非空。",
+      "detail_en": "I0/I(1) = 5/2 < 7 = I0/I(4), confirming the monotonicity result is non-vacuous at these parameters."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "I0/I 不作为独立强度变量，而直接定义为总衰变率之比 (k0+kq q)/k0；因此主定理证明的是该模型比值的仿射结构。与实测强度的等同记录为建模假设 PG-1。",
+      "decision_en": "I0/I is not an independent intensity variable but is defined directly as the total-decay-rate ratio (k0+kq q)/k0; the main theorem therefore proves the affine structure of this model ratio. Identification with a measured intensity is recorded as modelling assumption PG-1."
+    },
+    {
+      "decision_zh": "直线性用精确仿射恒等式和两点差商表达，未引入导数、回归或误差模型；这与卡片『图像是直线』的代数陈述一致。",
+      "decision_en": "Linearity is expressed by the exact affine identity and the two-point difference quotient, without derivatives, regression, or error models; this matches the card's algebraic straight-line statement."
+    },
+    {
+      "decision_zh": "复用 ChemLean.Kernel.Response 的 AffineResponse 与 QuantityConvention，不本地重写仿射响应接口。",
+      "decision_en": "The kernel's ChemLean.Kernel.Response.AffineResponse and QuantityConvention are reused rather than redefined locally."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "q：mol/L (M)；k0：s⁻¹；kq：M⁻¹·s⁻¹；K_SV=kq/k0：M⁻¹；I0/I 与 τ0/τ：无量纲。采用相干摩尔单位制，不含单位换算、活度系数或标准态修正。",
+    "units_conventions_en": "q: mol/L (M); k0: s^-1; kq: M^-1 s^-1; K_SV = kq/k0: M^-1; I0/I and τ0/τ: dimensionless. A coherent molar unit system is used, with no unit conversion, activity coefficients, or standard-state correction."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "不形式化静态猝灭、可及/不可及荧光团混合体系或非单指数衰减。",
+      "limitation_en": "Static quenching, mixtures of accessible and inaccessible fluorophores, and non-single-exponential decays are not formalized."
+    },
+    {
+      "limitation_zh": "不形式化从激发/辐射速率到稳态强度的微观动力学推导；强度-衰变率比值的等同是模型假设。",
+      "limitation_en": "The microscopic derivation from excitation/radiative rates to steady-state intensity is not formalized; the identification of the intensity ratio with the decay-rate ratio is a model assumption."
+    },
+    {
+      "limitation_zh": "不包含实验数据的统计回归、置信区间或误差传播。",
+      "limitation_en": "Statistical regression, confidence intervals, or error propagation for experimental data are not included."
+    }
+  ]
+}
