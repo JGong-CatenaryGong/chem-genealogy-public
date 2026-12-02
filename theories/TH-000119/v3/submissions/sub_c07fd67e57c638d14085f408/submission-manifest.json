@@ -1,0 +1,390 @@
+{
+  "agent_disclosure": {
+    "harness": "kimi-code",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom_axiom",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "Clapeyron.clapeyron_slope_unpacked",
+      "Clapeyron.hasDerivAt_log_pressure_of_slope",
+      "Clapeyron.hasDerivAt_vaporPressurePrimitive",
+      "Clapeyron.clausius_clapeyron_phase_coexistence"
+    ],
+    "definitions": [
+      "Clapeyron.PhaseAlongCurve",
+      "Clapeyron.Coexistence",
+      "Clapeyron.entropyChange",
+      "Clapeyron.volumeChange",
+      "Clapeyron.vaporPressurePrimitive",
+      "Clapeyron.IntegratedVaporPressureRelation"
+    ],
+    "main_theorems": [
+      "Clapeyron.clapeyron_slope",
+      "Clapeyron.clapeyron_slope_enthalpy",
+      "Clapeyron.vapor_pressure_log_derivative",
+      "Clapeyron.constant_enthalpy_vapor_pressure"
+    ],
+    "nontriviality_checks": [
+      "Clapeyron.witness_clapeyron_slope",
+      "Clapeyron.witness_phase_nonempty",
+      "Clapeyron.witness_vapor_pressure_log_derivative",
+      "Clapeyron.integratedWitness_log_derivative",
+      "Clapeyron.witness_integrated_vapor_pressure"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Main.lean",
+    "Proofs/Nontriviality.lean",
+    "Proofs/Audit.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Amounts and composition are fixed; the pressure curve is differentiable and the two chemical potentials agree pointwise along the complete coexistence curve.",
+        "statement_zh": "固定组元、物质的量与组成；压力曲线可微，且两相化学势沿整条共存曲线逐点相等。"
+      },
+      {
+        "id": "A2",
+        "source": "gap",
+        "statement_en": "Each phase's composed chemical-potential derivative along the curve is -S+V·dp/dT, explicitly including the chain rule and the Gibbs–Duhem relations ∂μ/∂T=-S and ∂μ/∂p=V.",
+        "statement_zh": "每相沿曲线的化学势复合导数为 -S+V·dp/dT，显式包含链式法则以及 ∂μ/∂T=-S、∂μ/∂p=V 的 Gibbs–Duhem 关系。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "The volume change ΔV is nonzero at the point where the general slope formula is used.",
+        "statement_zh": "一般斜率公式所论点处的体积变化 ΔV 非零。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "Entropy and enthalpy changes use the same transition direction and satisfy ΔS=H/T.",
+        "statement_zh": "熵变与焓变按同一相变方向满足 ΔS=H/T。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "Within the ideal-vapor, negligible-liquid-volume approximation model, the card's ΔV≈RT/p is represented by the exact model equality ΔV=RT/p; no zero error outside that model is claimed.",
+        "statement_zh": "理想蒸气并忽略液体体积的近似模型内，将卡片的 ΔV≈RT/p 表示为该模型的精确等式 ΔV=RT/p；不主张模型外误差为零。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "The gas constant, absolute temperature, and vapor pressure at the point are positive, ensuring nonzero denominators and applicability of the real logarithmic chain rule.",
+        "statement_zh": "气体常数、绝对温度与所论蒸气压均为正，保证分母非零且实对数链式法则适用。"
+      },
+      {
+        "id": "A7",
+        "source": "card",
+        "statement_en": "The enthalpy of vaporization H is a fixed constant throughout the integration interval.",
+        "statement_zh": "汽化焓 H 在积分区间内是固定常数。"
+      },
+      {
+        "id": "A8",
+        "source": "gap",
+        "statement_en": "There is a connected open domain of positive temperatures containing T₁ and T₂; the logarithmic pressure law holds differentiably throughout that domain, and both endpoint pressures are positive.",
+        "statement_zh": "存在一个包含 T₁、T₂ 的正温度连通开域，对数压力定律在该开域上逐点成立且可微，两个端点压力均为正。"
+      },
+      {
+        "id": "A9",
+        "source": "gap",
+        "statement_en": "All differences use one transition direction and consistent molar or mass units; Lean represents quantities by real numbers in a coherent unit system and performs no automatic unit conversion.",
+        "statement_zh": "所有差值采用相同相变方向及一致的摩尔或质量单位；Lean 中以协调单位制下的实数表示，不自动换算单位。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_id": "A2",
+        "name": "Clapeyron.PhaseAlongCurve",
+        "reference_state_en": "Both phases use the same fixed amounts and composition; no numerical standard state is imposed.",
+        "reference_state_zh": "两相使用同一固定组元与组成；不指定数值标准态。",
+        "role_en": "Carries one phase's chemical potential, entropy, volume, and composed derivative along the coexistence pressure curve. The derivative field explicitly encodes the smooth chain rule and Gibbs–Duhem relations; the main theorem projects it and an unpacked theorem is provided.",
+        "role_zh": "承载一相的化学势、熵、体积以及沿共存压力曲线的复合导数。导数字段显式编码光滑链式法则与 Gibbs–Duhem 关系，主定理通过投影使用，另有解包定理。",
+        "signature": "structure PhaseAlongCurve (pressure : ℝ → ℝ) where chemicalPotential : ℝ → ℝ → ℝ; entropy volume : ℝ → ℝ; hasDerivAt_chemicalPotential : ∀ {T slope}, HasDerivAt pressure slope T → HasDerivAt (fun t => chemicalPotential t (pressure t)) (-entropy T + volume T * slope) T",
+        "units_en": "Chemical potential and enthalpy use a consistent molar or mass basis; entropy and volume use that same basis, with coherent pressure and temperature units.",
+        "units_zh": "化学势与焓使用一致的摩尔或质量基准；熵、体积采用同一基准，压力与温度使用一致单位。"
+      },
+      {
+        "assumption_id": "A1",
+        "name": "Clapeyron.Coexistence",
+        "reference_state_en": "The two phase chemical potentials share one reference state.",
+        "reference_state_zh": "两相化学势参考态一致。",
+        "role_en": "Formalizes chemical-potential continuity across the boundary as pointwise equality along the entire parametrized coexistence curve.",
+        "role_zh": "把卡片中的相界化学势连续性形式化为整条参数化共存曲线上的逐点相等。",
+        "signature": "(μα μβ : ℝ → ℝ → ℝ) (pressure : ℝ → ℝ) : Prop := ∀ t, μα t (pressure t) = μβ t (pressure t)",
+        "units_en": "Both chemical potentials must use the same units and reference state.",
+        "units_zh": "两侧化学势必须使用相同单位与参考态。"
+      },
+      {
+        "assumption_id": "A9",
+        "name": "Clapeyron.entropyChange",
+        "reference_state_en": "Uses the same transition direction as the volume and enthalpy changes.",
+        "reference_state_zh": "与体积变化和焓变采用相同相变方向。",
+        "role_en": "Defines the entropy change ΔS in the direction β→α.",
+        "role_zh": "定义 β→α 方向的熵变 ΔS。",
+        "signature": "{pressure : ℝ → ℝ} (α β : PhaseAlongCurve pressure) (T : ℝ) : ℝ := α.entropy T - β.entropy T",
+        "units_en": "J·mol⁻¹·K⁻¹, or the corresponding consistent mass-basis entropy unit.",
+        "units_zh": "J·mol⁻¹·K⁻¹，或一致的质量基准熵单位。"
+      },
+      {
+        "assumption_id": "A3, A9",
+        "name": "Clapeyron.volumeChange",
+        "reference_state_en": "The general equation requires ΔV to be nonzero at the point under consideration.",
+        "reference_state_zh": "一般方程要求所论点处 ΔV 非零。",
+        "role_en": "Defines the volume change ΔV in the same β→α direction as the entropy change.",
+        "role_zh": "定义与熵变同为 β→α 方向的体积变化 ΔV。",
+        "signature": "{pressure : ℝ → ℝ} (α β : PhaseAlongCurve pressure) (T : ℝ) : ℝ := α.volume T - β.volume T",
+        "units_en": "m³·mol⁻¹, or the corresponding consistent mass-basis volume unit.",
+        "units_zh": "m³·mol⁻¹，或一致的质量基准体积单位。"
+      },
+      {
+        "assumption_id": "A6, A7, A8",
+        "name": "Clapeyron.vaporPressurePrimitive",
+        "reference_state_en": "Logarithmic pressure uses one pressure reference unit, identical at both endpoints.",
+        "reference_state_zh": "对数压力采用一致压力参考单位，两端点使用同一单位。",
+        "role_en": "A primitive for the constant-enthalpy logarithmic equation; integration proceeds by proving that its derivative is zero.",
+        "role_zh": "恒定焓变对数方程的原函数；证明其导数为零后进行区间积分。",
+        "signature": "(R H : ℝ) (pressure : ℝ → ℝ) (T : ℝ) : ℝ := Real.log (pressure T) + H / (R * T)",
+        "units_en": "The logarithm is dimensionless; units of R and H must make H/(R·T) dimensionless.",
+        "units_zh": "对数为无量纲；R 与 H 的单位须使 H/(R·T) 无量纲。"
+      },
+      {
+        "assumption_id": "A7, A8, A9",
+        "name": "Clapeyron.IntegratedVaporPressureRelation",
+        "reference_state_en": "Both pressures must use the same pressure unit and reference convention.",
+        "reference_state_zh": "两个压力值必须使用相同压力单位与参考基准。",
+        "role_en": "Proposition interface for the card's constant-enthalpy two-point integrated formula.",
+        "role_zh": "理论卡恒定焓变两点积分式的命题接口。",
+        "signature": "(C : PhysicalConstants) (pressure : ℝ → ℝ) (H T₁ T₂ : ℝ) : Prop := Real.log (pressure T₂ / pressure T₁) = -H / C.R * (1 / T₂ - 1 / T₁)",
+        "units_en": "The pressure ratio is dimensionless; H/R has temperature units and T₁, T₂ are absolute temperatures.",
+        "units_zh": "压力比无量纲；H/R 使用温度单位，T₁、T₂ 使用绝对温度。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A9"
+        ],
+        "name": "Clapeyron.clapeyron_slope",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{pressure : ℝ → ℝ} (α β : PhaseAlongCurve pressure) {T slope : ℝ} → HasDerivAt pressure slope T → Coexistence α.chemicalPotential β.chemicalPotential pressure → volumeChange α β T ≠ 0 → slope = entropyChange α β T / volumeChange α β T",
+        "summary_en": "Proves dp/dT=ΔS/ΔV from equality of chemical potentials along coexistence, uniqueness of composed derivatives, and nonzero ΔV.",
+        "summary_zh": "由两相化学势沿共存曲线相等、复合导数唯一性及 ΔV 非零，证明 dp/dT=ΔS/ΔV。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A9"
+        ],
+        "name": "Clapeyron.clapeyron_slope_enthalpy",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{pressure : ℝ → ℝ} (α β : PhaseAlongCurve pressure) {T slope H : ℝ} → HasDerivAt pressure slope T → Coexistence α.chemicalPotential β.chemicalPotential pressure → volumeChange α β T ≠ 0 → entropyChange α β T = H / T → slope = H / (T * volumeChange α β T)",
+        "summary_en": "Substitutes ΔS=H/T with the same transition direction to obtain dp/dT=H/(TΔV).",
+        "summary_zh": "在同一相变方向下代入 ΔS=H/T，得到 dp/dT=H/(TΔV)。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A4",
+          "A5",
+          "A6",
+          "A9"
+        ],
+        "name": "Clapeyron.vapor_pressure_log_derivative",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "(C : PhysicalConstants) {pressure : ℝ → ℝ} (vapor liquid : PhaseAlongCurve pressure) {T slope H : ℝ} → HasDerivAt pressure slope T → Coexistence vapor.chemicalPotential liquid.chemicalPotential pressure → entropyChange vapor liquid T = H / T → volumeChange vapor liquid T = C.R * T / pressure T → 0 < T → 0 < pressure T → HasDerivAt (fun t => Real.log (pressure t)) (H / (C.R * T ^ 2)) T",
+        "summary_en": "Within the ideal-vapor approximation model with ΔV=RT/p, uses the logarithmic chain rule to prove d ln p/dT=H/(RT²).",
+        "summary_zh": "在理想蒸气且 ΔV=RT/p 的近似模型内，利用对数链式法则证明 d ln p/dT=H/(RT²)。"
+      },
+      {
+        "explicit_assumptions": [
+          "A6",
+          "A7",
+          "A8",
+          "A9"
+        ],
+        "name": "Clapeyron.constant_enthalpy_vapor_pressure",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "(C : PhysicalConstants) (pressure : ℝ → ℝ) (H T₁ T₂ : ℝ) (domain : Set ℝ) → IsOpen domain → IsPreconnected domain → (∀ t ∈ domain, 0 < t) → T₁ ∈ domain → T₂ ∈ domain → 0 < pressure T₁ → 0 < pressure T₂ → (∀ t ∈ domain, HasDerivAt (fun x => Real.log (pressure x)) (H / (C.R * t ^ 2)) t) → Real.log (pressure T₂ / pressure T₁) = -H / C.R * (1 / T₂ - 1 / T₁)",
+        "summary_en": "Integrates the constant-H logarithmic equation on a connected positive-temperature interval using the zero-derivative primitive theorem, yielding the card's two-point formula.",
+        "summary_zh": "在正温度连通区间上，以零导数原函数定理积分恒定 H 的对数方程，得到卡片的两点公式。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Coexistence-curve pressure; has the supplied derivative at differentiation points and is positive where logarithms are taken.",
+        "constraint_zh": "共存曲线压力；在微分结论处具有给定导数，在对数结论处为正。",
+        "name": "pressure",
+        "type": "ℝ → ℝ"
+      },
+      {
+        "constraint_en": "Absolute temperature; strictly positive in vapor-pressure and integration results.",
+        "constraint_zh": "绝对温度；蒸气压与积分结论中严格为正。",
+        "name": "T",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Identified with dp/dT by `HasDerivAt pressure slope T`.",
+        "constraint_zh": "由 `HasDerivAt pressure slope T` 识别为 dp/dT。",
+        "name": "slope",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Transition enthalpy in the same direction as ΔS and ΔV; fixed in the integrated form.",
+        "constraint_zh": "与 ΔS、ΔV 同方向的相变焓；积分形式中固定不变。",
+        "name": "H",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "From `ChemLean.Kernel.PhysicalConstants`, with 0<C.R and C.R≠0.",
+        "constraint_zh": "来自 `ChemLean.Kernel.PhysicalConstants`，满足 0<C.R 与 C.R≠0。",
+        "name": "C.R",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Two phases at the same fixed composition; every difference uses the direction β→α.",
+        "constraint_zh": "同一固定组成的两相；所有差值均按 β→α 方向。",
+        "name": "α, β",
+        "type": "PhaseAlongCurve pressure"
+      },
+      {
+        "constraint_en": "Two strictly positive temperature endpoints; no ordering is imposed and the formula holds in either order.",
+        "constraint_zh": "两个严格正温度端点；区间顺序不加限制，公式对两种顺序均成立。",
+        "name": "T₁, T₂",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "A connected open domain containing T₁ and T₂ with every temperature strictly positive; the logarithmic differential law is assumed only on this domain.",
+        "constraint_zh": "包含 T₁、T₂ 的连通开域，且开域中每个温度严格为正；对数微分定律只假设在该开域成立。",
+        "name": "domain",
+        "type": "Set ℝ"
+      }
+    ],
+    "units_conventions_en": "The default is a coherent molar system: temperature in K, pressure in Pa, molar volume in m³·mol⁻¹, molar entropy in J·mol⁻¹·K⁻¹, H in J·mol⁻¹, and R in J·mol⁻¹·K⁻¹. A consistent mass basis may be used throughout instead. ΔS=S^α−S^β, ΔV=V^α−V^β, and H all use the direction β→α; in the liquid–vapor theorem α is vapor and β is liquid. Logarithmic pressure uses a fixed pressure reference unit, so the two-point pressure ratio is dimensionless. Lean values are real numbers; units and reference states are interface conventions rather than type-checked dimensions.",
+    "units_conventions_zh": "默认采用协调的摩尔单位：温度为 K，压力为 Pa，摩尔体积为 m³·mol⁻¹，摩尔熵为 J·mol⁻¹·K⁻¹，H 为 J·mol⁻¹，R 为 J·mol⁻¹·K⁻¹。也可整体改用一致的质量单位。ΔS=S^α−S^β、ΔV=V^α−V^β、H 均按 β→α 方向；液–气定理中 α 为蒸气、β 为液体。对数压力使用固定压力参考单位，故两点压力比无量纲。Lean 数值为实数，单位与参考态由本接口约束而不由类型检查。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Thermo"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "Clapeyron.clapeyron_slope",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "Clapeyron.PhaseAlongCurve",
+    "Clapeyron.Coexistence",
+    "Clapeyron.entropyChange",
+    "Clapeyron.volumeChange",
+    "Clapeyron.vaporPressurePrimitive",
+    "Clapeyron.IntegratedVaporPressureRelation"
+  ],
+  "relation_relevant_results": [
+    "Clapeyron.clapeyron_slope",
+    "Clapeyron.clapeyron_slope_enthalpy",
+    "Clapeyron.vapor_pressure_log_derivative",
+    "Clapeyron.constant_enthalpy_vapor_pressure"
+  ],
+  "self_check": {
+    "commands": [
+      {
+        "command": "lean -o .build/Definitions.olean Definitions.lean",
+        "expected_exit_code": 0,
+        "name": "definitions"
+      },
+      {
+        "command": "lean -o .build/Statements.olean Statements.lean",
+        "expected_exit_code": 0,
+        "name": "statements"
+      },
+      {
+        "command": "lean -o .build/Proofs/Main.olean Proofs/Main.lean",
+        "expected_exit_code": 0,
+        "name": "main_proofs"
+      },
+      {
+        "command": "lean -o .build/Proofs/Nontriviality.olean Proofs/Nontriviality.lean",
+        "expected_exit_code": 0,
+        "name": "nontriviality"
+      },
+      {
+        "command": "lean -o .build/Proofs.olean Proofs.lean",
+        "expected_exit_code": 0,
+        "name": "proofs_aggregate"
+      },
+      {
+        "command": "lean -o .build/Theory.olean Theory.lean",
+        "expected_exit_code": 0,
+        "name": "theory_entry"
+      },
+      {
+        "command": "lean Proofs/Audit.lean",
+        "expected_exit_code": 0,
+        "name": "axiom_audit"
+      }
+    ],
+    "log_file": "selfcheck.log",
+    "notes_en": "Modules are compiled in dependency order under the pinned toolchain. `LEAN_PATH` must contain mathlib v4.36.0, its locked dependencies, kernel-1.0.0, and the local `.build`. The local wrapper `scripts/selfcheck.ps1` sets this path and retains `selfcheck.log`.",
+    "notes_zh": "在固定工具链下按依赖顺序逐模块编译；`LEAN_PATH` 必须包含 mathlib v4.36.0、其锁定依赖、kernel-1.0.0 与本地 `.build`。本地包装脚本 `scripts/selfcheck.ps1` 设置该路径并保留 `selfcheck.log`。",
+    "result": "passed",
+    "working_directory": "."
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "235138a273d71a2d5cb87c2c94d2132dea110e591e9e59bdaf4aab4d36c6d870",
+  "theory_no": "TH-000119",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

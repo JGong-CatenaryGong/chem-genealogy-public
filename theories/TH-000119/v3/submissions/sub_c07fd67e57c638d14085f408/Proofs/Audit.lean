@@ -1,0 +1,15 @@
+import Theory
+
+#print axioms Clapeyron.clapeyron_slope_unpacked
+#print axioms Clapeyron.clapeyron_slope
+#print axioms Clapeyron.clapeyron_slope_enthalpy
+#print axioms Clapeyron.hasDerivAt_log_pressure_of_slope
+#print axioms Clapeyron.vapor_pressure_log_derivative
+#print axioms Clapeyron.hasDerivAt_vaporPressurePrimitive
+#print axioms Clapeyron.constant_enthalpy_vapor_pressure
+#print axioms Clapeyron.clausius_clapeyron_phase_coexistence
+#print axioms Clapeyron.witness_clapeyron_slope
+#print axioms Clapeyron.witness_phase_nonempty
+#print axioms Clapeyron.witness_vapor_pressure_log_derivative
+#print axioms Clapeyron.integratedWitness_log_derivative
+#print axioms Clapeyron.witness_integrated_vapor_pressure

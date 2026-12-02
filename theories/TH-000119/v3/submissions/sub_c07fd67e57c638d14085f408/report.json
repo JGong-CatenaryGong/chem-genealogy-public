@@ -1,0 +1,195 @@
+{
+  "theory_no": "TH-000119",
+  "theory_version": 3,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "model_assumption",
+      "description_zh": "理论卡说明化学势连续并给出斜率公式，但没有显式列出可微性、链式法则以及 ∂μ/∂T=-S、∂μ/∂p=V。`PhaseAlongCurve.hasDerivAt_chemicalPotential` 将这些内容保留为显式字段，`clapeyron_slope_unpacked` 进一步以两个独立导数假设导出结论。",
+      "description_en": "The card states chemical-potential continuity and the slope formula but does not explicitly list differentiability, the chain rule, or ∂μ/∂T=-S and ∂μ/∂p=V. `PhaseAlongCurve.hasDerivAt_chemicalPotential` retains these as an explicit field, while `clapeyron_slope_unpacked` exposes two separate derivative hypotheses.",
+      "affected_results": [
+        "Clapeyron.clapeyron_slope",
+        "Clapeyron.clapeyron_slope_enthalpy",
+        "Clapeyron.vapor_pressure_log_derivative"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "description_zh": "从熵形式转为焓形式需要同一相变方向下的 ΔS=H/T。卡片给出最终等式，但未形式化该热力学桥的推导，因此 `clapeyron_slope_enthalpy` 将其作为显式假设 `hΔS`，没有假装仅由化学势相等推出。",
+      "description_en": "Passing from the entropy form to the enthalpy form requires ΔS=H/T with one transition direction. The card states the resulting equality but does not formalize a derivation of this thermodynamic bridge, so `clapeyron_slope_enthalpy` keeps it as the explicit hypothesis `hΔS` rather than pretending that chemical-potential equality alone implies it.",
+      "affected_results": [
+        "Clapeyron.clapeyron_slope_enthalpy",
+        "Clapeyron.vapor_pressure_log_derivative"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "description_zh": "卡片的 ΔV≈V_v≈RT/p 是近似，而 Lean 等式必须精确。工件在明确声明的理想蒸气、忽略液体体积模型内采用精确桥等式 ΔV=RT/p；没有给出近似误差界，也不将该等式推广到非理想蒸气。",
+      "description_en": "The card's ΔV≈V_v≈RT/p is approximate, whereas a Lean equality is exact. The artifact adopts the exact bridge equality ΔV=RT/p only inside the declared ideal-vapor, negligible-liquid-volume model; it supplies no approximation error bound and does not extend this equality to nonideal vapor.",
+      "affected_results": [
+        "Clapeyron.vapor_pressure_log_derivative",
+        "Clapeyron.constant_enthalpy_vapor_pressure"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G4",
+      "category": "applicability",
+      "description_zh": "除法和实对数要求额外非退化条件：一般公式中 ΔV≠0；蒸气压形式中 R>0、T>0、p>0。它们均作为显式假设或由 `PhysicalConstants` 字段投影得到，尤其排除了临界点处分母趋于零时直接套用有限斜率公式的情况。",
+      "description_en": "Division and the real logarithm require additional nondegeneracy: ΔV≠0 in the general formula and R>0, T>0, p>0 in the vapor-pressure form. These are explicit hypotheses or projections of `PhysicalConstants`; in particular, they preclude directly applying the finite-slope formula when the denominator tends to zero at a critical point.",
+      "affected_results": [
+        "Clapeyron.clapeyron_slope",
+        "Clapeyron.clapeyron_slope_enthalpy",
+        "Clapeyron.vapor_pressure_log_derivative",
+        "Clapeyron.constant_enthalpy_vapor_pressure"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G5",
+      "category": "model_assumption",
+      "description_zh": "两点积分式需要一个包含 T₁、T₂ 的正温度连通开域，使恒定 H 的对数微分定律在该开域逐点成立，并且两端点压力为正。卡片只作简要陈述，未显式列出区域正则性；`constant_enthalpy_vapor_pressure` 的 `domain`、`hopen`、`hconn`、`hpos`、`hlog`、`hp₁`、`hp₂` 保留了这些条件，且未把定律加强为所有正温度均成立。",
+      "description_en": "The two-point integrated formula requires a connected open domain of positive temperatures containing T₁ and T₂ on which the constant-H logarithmic differential law holds pointwise, with positive pressures at both endpoints. The card's concise statement does not explicitly list this domain regularity; `domain`, `hopen`, `hconn`, `hpos`, `hlog`, `hp₁`, and `hp₂` in `constant_enthalpy_vapor_pressure` retain these conditions without strengthening the law to all positive temperatures.",
+      "affected_results": [
+        "Clapeyron.constant_enthalpy_vapor_pressure"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G6",
+      "category": "convention",
+      "description_zh": "卡片要求一致的摩尔或质量单位但不固定具体单位制。工件默认使用协调摩尔单位，也允许整体使用一致质量单位；Lean 中所有量为实数，单位、参考压力基准和 β→α 的差值方向由接口约定，不进行自动单位换算。",
+      "description_en": "The card requires consistent molar or mass units without fixing a particular system. The artifact defaults to coherent molar units and also permits a consistent mass basis throughout; all Lean quantities are real numbers, while units, pressure reference, and the β→α difference direction are interface conventions with no automatic unit conversion.",
+      "affected_results": [
+        "Clapeyron.clapeyron_slope",
+        "Clapeyron.clapeyron_slope_enthalpy",
+        "Clapeyron.vapor_pressure_log_derivative",
+        "Clapeyron.constant_enthalpy_vapor_pressure"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "Clapeyron.clapeyron_slope",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "压力函数在 T 处有导数 `slope`，两相化学势沿整条共存曲线逐点相等。",
+      "两相的化学势复合导数分别由 `PhaseAlongCurve.hasDerivAt_chemicalPotential` 给出为 -S+V·slope。",
+      "所论点处 `volumeChange α β T ≠ 0`。",
+      "熵变与体积变化均按 β→α 方向并使用一致单位。"
+    ],
+    "assumptions_en": [
+      "The pressure function has derivative `slope` at T and the two chemical potentials agree pointwise along the complete coexistence curve.",
+      "The composed chemical-potential derivatives are supplied as -S+V·slope by `PhaseAlongCurve.hasDerivAt_chemicalPotential`.",
+      "`volumeChange α β T ≠ 0` at the point under consideration.",
+      "Entropy and volume changes both use the direction β→α and consistent units."
+    ],
+    "summary_zh": "主定理把共存等式化为两个复合函数的相等，利用导数唯一性得到 -S^α+V^α·slope=-S^β+V^β·slope，再以 ΔV≠0 解出 slope=ΔS/ΔV。证明不是定义展开，且非零斜率见证实例化了全部前提。",
+    "summary_en": "The main theorem turns coexistence into equality of two composed functions, uses uniqueness of derivatives to obtain -S^α+V^α·slope=-S^β+V^β·slope, and solves for slope=ΔS/ΔV using ΔV≠0. The proof is not definition unfolding, and a nonzero-slope witness instantiates every premise."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "由 μ^α[T,p(T)]=μ^β[T,p(T)] 得 dp/dT=(S^α−S^β)/(V^α−V^β)=ΔS/ΔV。",
+      "card_statement_en": "Equality μ^α[T,p(T)]=μ^β[T,p(T)] implies dp/dT=(S^α−S^β)/(V^α−V^β)=ΔS/ΔV.",
+      "lean_declaration": "Clapeyron.clapeyron_slope",
+      "mapping_zh": "`Coexistence` 给出整条曲线上的 μ 等式，`entropyChange` 与 `volumeChange` 按相同方向定义 ΔS、ΔV；导数唯一性和非零体积差给出主等式。",
+      "mapping_en": "`Coexistence` supplies equality of μ along the entire curve; `entropyChange` and `volumeChange` define ΔS and ΔV in one direction. Derivative uniqueness and the nonzero volume difference yield the main equality."
+    },
+    {
+      "card_statement_zh": "一般斜率还等于 ΔH/(TΔV)，各差值使用相同相变方向。",
+      "card_statement_en": "The general slope also equals ΔH/(TΔV), with all differences using the same transition direction.",
+      "lean_declaration": "Clapeyron.clapeyron_slope_enthalpy",
+      "mapping_zh": "以显式 `hΔS : entropyChange α β T = H / T` 代入一般斜率，再由 `div_div` 得到 H/(TΔV)。",
+      "mapping_en": "Substitutes the explicit `hΔS : entropyChange α β T = H / T` into the general slope and uses `div_div` to obtain H/(TΔV)."
+    },
+    {
+      "card_statement_zh": "液–气平衡中若蒸气理想且 ΔV≈V_v≈RT/p，则 d ln p/dT=ΔH_vap/(RT²)。",
+      "card_statement_en": "For liquid–vapor equilibrium with ideal vapor and ΔV≈V_v≈RT/p, d ln p/dT=ΔH_vap/(RT²).",
+      "lean_declaration": "Clapeyron.vapor_pressure_log_derivative",
+      "mapping_zh": "`hVapprox` 将近似模型写成精确等式 ΔV=RT/p；一般焓形式与 `Real.hasDerivAt_log` 的链式法则共同给出对数导数。",
+      "mapping_en": "`hVapprox` expresses the approximation model by the exact equality ΔV=RT/p; the general enthalpy form and the chain rule with `Real.hasDerivAt_log` yield the logarithmic derivative."
+    },
+    {
+      "card_statement_zh": "若 ΔH_vap 恒定，有 ln(p₂/p₁)=−ΔH_vap/R(1/T₂−1/T₁)。",
+      "card_statement_en": "If ΔH_vap is constant, ln(p₂/p₁)=−ΔH_vap/R(1/T₂−1/T₁).",
+      "lean_declaration": "Clapeyron.constant_enthalpy_vapor_pressure",
+      "mapping_zh": "固定实数 H 表示恒定汽化焓，原函数 `vaporPressurePrimitive` 在包含两端点的正温度连通开域导数为零，因此两端点相等，整理即得两点公式。",
+      "mapping_en": "A fixed real H represents constant enthalpy of vaporization. The primitive `vaporPressurePrimitive` has zero derivative on a positive connected open domain containing both endpoints, so its endpoint values agree and algebra gives the two-point formula."
+    },
+    {
+      "card_statement_zh": "接近临界点或蒸气强烈非理想时，必须回到一般方程，不能直接使用近似式。",
+      "card_statement_en": "Near critical points or with strongly nonideal vapor, the approximate form must be replaced by the general equation.",
+      "lean_declaration": "Clapeyron.clapeyron_slope",
+      "mapping_zh": "一般方程始终保留且不依赖 `hVapprox`；近似定理额外要求理想模型等式和正性条件，不声称适用于临界或非理想区域。",
+      "mapping_en": "The general equation remains available independently of `hVapprox`; the approximation theorem additionally requires the ideal-model equality and positivity hypotheses and makes no claim for critical or nonideal regimes."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Clapeyron.witness_clapeyron_slope",
+      "kind": "concrete_nonzero_slope",
+      "detail_zh": "构造压力 p(t)=2t、S^α=1、S^β=0、V^α=1/2、V^β=0 及满足全部导数与共存前提的化学势；主定理实例给出 slope=2，而非零或恒等退化情形。",
+      "detail_en": "Constructs p(t)=2t, S^α=1, S^β=0, V^α=1/2, V^β=0, and chemical potentials satisfying every derivative and coexistence premise. The instantiated main theorem gives slope=2, so the check is not a zero or identity-only degenerate case."
+    },
+    {
+      "check": "Clapeyron.witness_vapor_pressure_log_derivative",
+      "kind": "nonzero_logarithmic_derivative",
+      "detail_zh": "同一具体模型满足 ΔV=RT/p、ΔS=H/T、R=T=H=1 及 p(1)=2，对数压力导数定理在 T=1 给出导数 1。",
+      "detail_en": "The same concrete model satisfies ΔV=RT/p, ΔS=H/T, R=T=H=1, and p(1)=2; the logarithmic pressure theorem gives derivative 1 at T=1."
+    },
+    {
+      "check": "Clapeyron.witness_integrated_vapor_pressure",
+      "kind": "nonzero_two_point_value",
+      "detail_zh": "取 p(t)=exp(−t⁻¹)、R=H=1、T₁=1、T₂=2，逐点验证对数微分方程后，积分定理给出 ln(p₂/p₁)=1/2。",
+      "detail_en": "With p(t)=exp(−t⁻¹), R=H=1, T₁=1, and T₂=2, the logarithmic differential equation is verified pointwise and the integration theorem yields ln(p₂/p₁)=1/2."
+    },
+    {
+      "check": "Clapeyron.witness_phase_nonempty",
+      "kind": "nonempty_model_interface",
+      "detail_zh": "`PhaseAlongCurve witnessPressure` 由具体 `witnessVapor` 证明非空，确认结构字段可实例化。",
+      "detail_en": "`PhaseAlongCurve witnessPressure` is inhabited by the concrete `witnessVapor`, confirming that the structure fields are instantiable."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "name": "Clapeyron.PhaseAlongCurve",
+      "decision_zh": "kernel 的 `ThermoState` 与 `PhaseTransition` 不直接表达沿共存曲线的化学势复合导数，因此局部定义该理论专用接口；复用 kernel 的 `PhysicalConstants` 提供 R 及其正性。此专用结构未登记为跨理论 `kernel_gaps`。",
+      "decision_en": "The kernel's `ThermoState` and `PhaseTransition` do not directly express a composed chemical-potential derivative along coexistence, so this theory-specific interface is defined locally. The kernel's `PhysicalConstants` is reused for R and its positivity. This specialized structure is not registered as a cross-theory `kernel_gaps` entry."
+    },
+    {
+      "name": "Clapeyron.vaporPressurePrimitive",
+      "decision_zh": "选择 ln p+H/(RT) 作为原函数，避免把积分式另作未经证明的假设；其导数由 `HasDerivAt` 规则机械计算为零。",
+      "decision_en": "Chooses ln p+H/(RT) as a primitive so that the integrated formula is not assumed separately; derivative rules mechanically show that its derivative vanishes."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "使用一致摩尔或质量单位；默认协调摩尔 SI。所有 Δ 均按 β→α 方向，液–气实例按液体→蒸气方向。R、H、T、p 的单位使 RT/p 与 ΔV 一致且 H/(RT²) 与 d ln p/dT 一致。Lean 中不执行单位换算。",
+    "units_conventions_en": "Uses consistent molar or mass units, defaulting to coherent molar SI. Every Δ uses the direction β→α, instantiated as liquid→vapor in the liquid–vapor result. Units of R, H, T, and p make RT/p agree with ΔV and H/(RT²) agree with d ln p/dT. Lean performs no unit conversion."
+  },
+  "limitations": [
+    {
+      "description_zh": "未形式化接近临界点时 ΔV→0 的渐近误差分析，也未给出非理想蒸气的状态方程；这些情形下只能使用带非零分母的一般方程。",
+      "description_en": "No asymptotic error analysis for ΔV→0 near a critical point and no nonideal-vapor equation of state are formalized; in those regimes only the general equation with a nonzero denominator applies."
+    },
+    {
+      "description_zh": "近似模型中的 ΔV=RT/p 是精确的形式化模型等式，不表示实际近似误差为零，也不提供误差界。",
+      "description_en": "The exact formal model equality ΔV=RT/p does not assert zero physical approximation error and comes with no error bound."
+    },
+    {
+      "description_zh": "见证中的数值仅用于非空性和非平凡性验证，不是物理常数测定值或具体物质数据。",
+      "description_en": "Numerical witness values serve only nonemptiness and nontriviality checks; they are neither measured physical constants nor data for a particular substance."
+    }
+  ],
+  "self_check": {
+    "log_file": "selfcheck.log",
+    "result": "passed",
+    "detail_zh": "Lean 4.36.0（提交 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9）下，kernel 的 Dimensions、Units、Stoichiometry、Thermo 以及本工件六个模块全部编译成功；`Proofs/Audit.lean` 的 13 条 `#print axioms` 均仅列出 propext、Classical.choice、Quot.sound；契约、双语字段、声明接口、禁用构造和 statement hash 自检全部通过。",
+    "detail_en": "Under Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), the kernel modules Dimensions, Units, Stoichiometry, and Thermo and all six artifact modules compiled successfully. All 13 `#print axioms` results in `Proofs/Audit.lean` list only propext, Classical.choice, and Quot.sound. Contract, bilingual-field, declaration-interface, forbidden-construct, and statement-hash checks all passed."
+  }
+}
