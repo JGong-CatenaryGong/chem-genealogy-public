@@ -1,0 +1,303 @@
+{
+  "theory_no": "TH-000124",
+  "theory_version": 3,
+  "task_id": "job_6654807a4a581ed8ee1a03a5",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary": "The artifact formalizes the finite non-degenerate canonical ensemble and all identities on the card. For a finite nonempty microstate set with fixed energies E_i and β > 0, it defines Z(β) = ∑_i exp(-β E_i), p_i = exp(-β E_i)/Z, the mean energy U, second moment, variance, Gibbs entropy, thermodynamic entropy k_B(ln Z + β U), free energy, temperature T = 1/(k_B β), and heat capacity Var(E)/(k_B T²). It proves: F = -k_B T ln Z; U = -∂_β ln Z; S = k_B(ln Z + β U) = -k_B ∑ p_i ln p_i; (∂U/∂T) = C_V = Var(E)/(k_B T²); C_V ≥ 0; and that the canonical p uniquely maximizes the Gibbs entropy subject to normalization and the mean-energy constraint. The maximum-entropy proof goes through the termwise Gibbs inequality and the identity KL(q‖p) = G(p) - G(q), with a strict equality case. The artifact reuses ChemLean.Kernel.StatMech.DiscreteEnsemble through a unit-degeneracy bridge. Concrete two- and three-level examples witness non-triviality, including a non-canonical admissible q with strictly lower entropy.",
+  "main_result": {
+    "declaration": "CANON.Ensemble.canonical_maximizes_gibbsEntropy",
+    "kind": "theorem",
+    "assumptions": [
+      "C : CANON.Ensemble ι with β > 0 and finite nonempty index type (A1)",
+      "hq0 : ∀ i, 0 ≤ q i (nonnegative probability vector)",
+      "hq1 : ∑ i, q i = 1 (normalization)",
+      "hm : ∑ i, q i * C.energy i = C.meanEnergyAt C.beta (fixed mean energy U)"
+    ],
+    "summary": "gibbsEntropyOf q ≤ C.gibbsEntropy C.beta, with equality if and only if q = C.probAt C.beta: the canonical probabilities uniquely maximize the Gibbs entropy subject to normalization and the mean-energy constraint."
+  },
+  "statement_mapping": [
+    {
+      "card_statement": "For equilibrium states with energies E_i and β = (k_B T)^{-1}, define Z(β) = ∑_i e^{-β E_i} and p_i = e^{-β E_i}/Z wherever Z and the required moments converge.",
+      "lean_declaration": "CANON.Ensemble.partitionAt, CANON.Ensemble.probAt, CANON.Ensemble.partitionAt_beta_eq_kernel, CANON.Ensemble.probAt_beta_eq_kernel",
+      "mapping": "partitionAt C b = ∑ i, exp(-(b * C.energy i)) and probAt C b i = exp(-(b * E_i))/Z(b). The kernel bridge with unit degeneracy proves these are exactly ChemLean.Kernel.DiscreteEnsemble.partitionFunction and .prob at C.beta. The convergence qualifier is discharged by the finite index type."
+    },
+    {
+      "card_statement": "F = -k_B T ln Z.",
+      "lean_declaration": "CANON.freeEnergy_eq",
+      "mapping": "freeEnergyAt C beta = -(ln Z)/β is proved equal to -k_B T ln Z with T = 1/(k_B β), under 0 < k_B and β > 0."
+    },
+    {
+      "card_statement": "U = ⟨E⟩ = -∂_β ln Z.",
+      "lean_declaration": "CANON.meanEnergy_eq_neg_deriv_logPartition, CANON.Ensemble.hasDerivAt_logPartitionAt",
+      "mapping": "The β-derivative of ln Z(β) is computed from the finite sum and proved to equal -U. The energy levels are held fixed, matching the card's differentiation condition."
+    },
+    {
+      "card_statement": "S = k_B(ln Z + β U).",
+      "lean_declaration": "CANON.entropy_eq_thermo, CANON.entropy_identities",
+      "mapping": "thermoEntropyAt C kB b = kB * (log Z + b * U); entropy_identities bundles this form with the Gibbs form."
+    },
+    {
+      "card_statement": "S = -k_B ∑_i p_i ln p_i.",
+      "lean_declaration": "CANON.entropy_eq_gibbs, CANON.entropy_identities, CANON.Ensemble.gibbsEntropy_eq_log_add",
+      "mapping": "Using ln p_i = -β E_i - ln Z and normalization, -∑ p_i ln p_i is proved equal to ln Z + β U; multiplying by k_B and combining with the thermodynamic form gives S = -k_B ∑ p_i ln p_i."
+    },
+    {
+      "card_statement": "C_V = (∂U/∂T)_{V,N}.",
+      "lean_declaration": "CANON.heatCapacity_deriv, CANON.Ensemble.hasDerivAt_meanEnergyOfTemperature, CANON.Ensemble.hasDerivAt_meanEnergy_temperature",
+      "mapping": "The function T ↦ U(1/(k_B T)) has derivative C_V = Var/(k_B T²) at T = 1/(k_B β), by the chain rule from dU/dβ = -Var. The energy levels and index set are held fixed, modeling the (V,N)-fixed partial derivative."
+    },
+    {
+      "card_statement": "C_V = Var(E)/(k_B T²).",
+      "lean_declaration": "CANON.heatCapacity_eq_variance, CANON.heatCapacity_eq_beta_form",
+      "mapping": "heatCapacityAt is defined as Var/(k_B T²); the β-form k_B β² Var is proved equal to it. The variance is defined as ⟨E²⟩ - ⟨E⟩² and proved equal to the squared-deviation form ∑ p_i (E_i - U)²."
+    },
+    {
+      "card_statement": "C_V ≥ 0.",
+      "lean_declaration": "CANON.heatCapacity_nonneg, CANON.Ensemble.varianceAt_nonneg",
+      "mapping": "The variance is a weighted sum of squares, hence nonnegative; dividing by k_B T² > 0 gives C_V ≥ 0."
+    },
+    {
+      "card_statement": "The canonical probabilities uniquely maximize Gibbs entropy subject to normalization and ∑_i p_i E_i = U.",
+      "lean_declaration": "CANON.Ensemble.canonical_maximizes_gibbsEntropy, CANON.canonical_maxEntropy, CANON.canonical_admissible, CANON.Ensemble.klDiv_nonneg, CANON.Ensemble.klDiv_eq_zero_iff",
+      "mapping": "For every q with q_i ≥ 0, ∑ q_i = 1 and ∑ q_i E_i = U, the theorem proves G(q) ≤ G(p), with equality iff q = p. The proof uses the termwise Gibbs inequality q_i log(q_i/p_i) ≥ q_i - p_i and the identity KL(q‖p) = G(p) - G(q). canonical_admissible proves the canonical p satisfies the constraints, so the theorem is not vacuous."
+    },
+    {
+      "card_statement": "These identities assume fixed energy levels when differentiating.",
+      "lean_declaration": "CANON.Ensemble.hasDerivAt_partitionAt, CANON.Ensemble.hasDerivAt_meanEnergyAt, CANON.heatCapacity_deriv",
+      "mapping": "All derivatives are taken with the energy function C.energy and the index type unchanged; the β- and T-parametrized definitions vary only the temperature variable. This is the formal content of 'fixed energy levels'."
+    },
+    {
+      "card_statement": "These identities assume a stable equilibrium ensemble.",
+      "lean_declaration": "scope note (premise_gaps PG-4)",
+      "mapping": "The artifact proves the algebraic identities for the finite canonical distribution at any β > 0. Dynamical stability, relaxation, and equilibration are not modeled; the stability assumption is recorded as an applicability boundary, not re-derived."
+    },
+    {
+      "card_statement": "No singular phase boundary unless derivatives are interpreted piecewise.",
+      "lean_declaration": "CANON.Ensemble.hasDerivAt_logPartitionAt (global differentiability), scope note (premise_gaps PG-5)",
+      "mapping": "For finite ι, Z is a finite sum of positive exponentials, smooth and positive for every β; all derivatives exist globally. There is no phase boundary in the model, so no piecewise interpretation is needed."
+    },
+    {
+      "card_statement": "The definitions are valid wherever Z and the required moments converge.",
+      "lean_declaration": "CANON.Ensemble.partitionAt_pos (all β), CANON.Ensemble.probAt_pos, CANON.Ensemble.sum_probAt",
+      "mapping": "The finite sums are always convergent; partitionAt is positive for every real β and the probabilities sum to one. The card's qualifier is discharged rather than assumed."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description": "The card writes Z = ∑_i exp(-β E_i) with no degeneracy factor, while the shared kernel interface ChemLean.Kernel.DiscreteEnsemble carries positive degeneracies g_i. The artifact formalizes the card's non-degenerate case by mapping to the kernel ensemble with constant degeneracy 1 (toKernel). The degenerate generalization is not claimed.",
+      "affected_results": [
+        "CANON.Ensemble.partitionAt",
+        "CANON.Ensemble.probAt",
+        "CANON.freeEnergy_eq",
+        "CANON.meanEnergy_eq_neg_deriv_logPartition",
+        "CANON.entropy_eq_gibbs",
+        "CANON.heatCapacity_eq_beta_form",
+        "CANON.Ensemble.canonical_maximizes_gibbsEntropy"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description": "The Boltzmann constant is taken to be positive, 0 < k_B, so that T = 1/(k_B β) is positive and C_V = Var/(k_B T²) is well defined and nonnegative. The card treats k_B as the physical Boltzmann constant but does not state positivity explicitly; it is an explicit hypothesis hk in every result involving T, F, S, or C_V.",
+      "affected_results": [
+        "CANON.freeEnergy_eq",
+        "CANON.heatCapacity_deriv",
+        "CANON.heatCapacity_eq_variance",
+        "CANON.heatCapacity_eq_beta_form",
+        "CANON.heatCapacity_nonneg",
+        "CANON.canonical_response_identities"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description": "The formalization covers finite nonempty microstate sets. The card's phrase 'wherever Z and the required moments converge' suggests that infinite discrete spectra are also intended. Infinite-state convergence conditions, dominated convergence for the moments, and the corresponding differentiability of ln Z are not formalized.",
+      "affected_results": [
+        "all main_results",
+        "CANON.Ensemble.canonical_maximizes_gibbsEntropy"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "applicability",
+      "description": "The card assumes a stable equilibrium ensemble. The artifact formalizes the canonical distribution and its algebraic identities at any β > 0 but does not model relaxation, dynamical stability, ergodicity, or the approach to equilibrium. Stability is a scope assumption for the physical interpretation, not a hypothesis used in the algebraic proofs.",
+      "affected_results": [
+        "all main_results"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description": "The card's caveat about singular phase boundaries (derivatives interpreted piecewise) is vacuous in the finite model: Z is a finite sum of positive exponentials, smooth and positive for every β, so ln Z and all moments are differentiable globally. This is recorded as a resolved boundary rather than an additional assumption.",
+      "affected_results": [
+        "CANON.meanEnergy_eq_neg_deriv_logPartition",
+        "CANON.heatCapacity_deriv"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description": "The partial derivative (∂U/∂T)_{V,N} is represented by differentiating U(1/(k_B T)) with the energy spectrum E_i and the index set held fixed. The variables V and N do not appear explicitly in the finite ensemble; fixed levels are the formal stand-in for fixed volume and particle number, matching the card's 'fixed energy levels when differentiating'.",
+      "affected_results": [
+        "CANON.heatCapacity_deriv",
+        "CANON.heatCapacity_eq_variance",
+        "CANON.canonical_response_identities"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description": "The card defines Z and p_i at a fixed β, while the formalization introduces β-parametrized functions partitionAt, probAt, meanEnergyAt, etc. so that β- and T-derivatives can be stated. These are definitional extensions of the card's objects, not extra physical premises; the bridge lemmas show that at the ensemble's own β they coincide with the kernel partition function, probabilities, and ensemble average.",
+      "affected_results": [
+        "CANON.meanEnergy_eq_neg_deriv_logPartition",
+        "CANON.heatCapacity_deriv",
+        "CANON.Ensemble.partitionAt_beta_eq_kernel",
+        "CANON.Ensemble.probAt_beta_eq_kernel",
+        "CANON.Ensemble.meanEnergyAt_beta_eq_kernel"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description": "The Gibbs entropy of an arbitrary probability vector uses the standard convention 0 * ln 0 = 0; Lean's Real.log 0 = 0 realizes it. The canonical probabilities are strictly positive, so this convention does not affect the canonical entropy value; it only makes the comparison theorem total on the boundary of the probability simplex.",
+      "affected_results": [
+        "CANON.gibbsEntropyOf",
+        "CANON.Ensemble.canonical_maximizes_gibbsEntropy",
+        "CANON.Ensemble.klDiv_eq_zero_iff"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "reference",
+      "description": "No thermodynamic standard state or reference state is fixed. The energy levels E_i are taken relative to an arbitrary common zero; F and U shift under a constant energy shift, while entropy, probabilities, variance, and heat capacity are invariant. The card contains no reference-state convention, and the identities are valid for any fixed choice of levels.",
+      "affected_results": [
+        "CANON.freeEnergy_eq",
+        "CANON.meanEnergy_eq_neg_deriv_logPartition",
+        "CANON.heatCapacity_eq_variance"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "CANON.Examples.twoLevel_partition",
+      "kind": "concrete_evaluation",
+      "detail": "For energies (0, 1) at β = log 2, Z = 1 + 1/2 = 3/2. This is a genuine numerical value obtained from the exponential, not a definitional identity."
+    },
+    {
+      "check": "CANON.Examples.twoLevel_mean",
+      "kind": "concrete_evaluation",
+      "detail": "The same system has U = 1/3, computed from p = (2/3, 1/3)."
+    },
+    {
+      "check": "CANON.Examples.twoLevel_second",
+      "kind": "concrete_evaluation",
+      "detail": "The second moment is ⟨E²⟩ = 1/3."
+    },
+    {
+      "check": "CANON.Examples.twoLevel_variance",
+      "kind": "concrete_evaluation",
+      "detail": "Var(E) = 1/3 - 1/9 = 2/9, a strictly positive nonzero fluctuation."
+    },
+    {
+      "check": "CANON.Examples.twoLevel_heatCapacity_pos",
+      "kind": "positivity_witness",
+      "detail": "For every k_B > 0, C_V = (2/9)/(k_B (log 2)²) > 0, so the nonnegativity theorem is not vacuous."
+    },
+    {
+      "check": "CANON.Examples.twoLevel_heatCapacity_deriv",
+      "kind": "instance_of_primary_response",
+      "detail": "The temperature-derivative theorem instantiates at the two-level system: the derivative of U(T) at T = 1/(k_B log 2) equals the positive heat capacity."
+    },
+    {
+      "check": "CANON.Examples.twoLevel_entropy_instance",
+      "kind": "instance_of_entropy_identity",
+      "detail": "The Gibbs-entropy identity instantiates at the two-level system and a general k_B."
+    },
+    {
+      "check": "CANON.Examples.threeLevel_partition",
+      "kind": "concrete_evaluation",
+      "detail": "For energies (0, 1, 2) at β = log 2, Z = 1 + 1/2 + 1/4 = 7/4."
+    },
+    {
+      "check": "CANON.Examples.threeLevel_mean",
+      "kind": "concrete_evaluation",
+      "detail": "The canonical probabilities are p = (4/7, 2/7, 1/7) and U = 4/7."
+    },
+    {
+      "check": "CANON.Examples.q3_ne_probAt",
+      "kind": "non_canonical_admissible_vector",
+      "detail": "The vector q = (5/7, 0, 2/7) has q_1 = 0 while the canonical p_1 = 2/7 > 0, so q ≠ p despite having the same normalization and mean energy."
+    },
+    {
+      "check": "CANON.Examples.threeLevel_strictMax",
+      "kind": "strict_inequality_witness",
+      "detail": "The maximum-entropy theorem applied to q = (5/7, 0, 2/7) gives G(q) ≤ G(p); the equality case would force q = p, which is false, so G(q) < G(p). This witnesses uniqueness and rules out a vacuous maximum."
+    },
+    {
+      "check": "CANON.canonical_admissible",
+      "kind": "constraint_satisfiability",
+      "detail": "The canonical probabilities are proved nonnegative, normalized, and of mean energy U, so the maximum-entropy hypotheses are satisfiable and the theorem is not vacuous."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision": "The canonical ensemble is formalized in the card's non-degenerate case, with the shared kernel DiscreteEnsemble used through a unit-degeneracy bridge toKernel. This avoids locally re-implementing the kernel's Boltzmann weight and partition function while matching the card's Z = ∑ exp(-β E_i) exactly."
+    },
+    {
+      "decision": "Z, p_i, U, and the moments are β-parametrized functions, because the card's response identities require β- and T-derivatives. At the ensemble's own β they coincide definitionally with the kernel objects (bridge lemmas)."
+    },
+    {
+      "decision": "The mean energy is defined as ∑ p_i E_i, the variance as ⟨E²⟩ - ⟨E⟩², and the squared-deviation form ∑ p_i (E_i - U)² is proved equal to it rather than taken as the definition. This makes the fluctuation identity transparent."
+    },
+    {
+      "decision": "Temperature is defined by T = 1/(k_B β); the free energy is written as -β⁻¹ ln Z and then proved equal to -k_B T ln Z. This keeps the β-derivative proofs elementary and makes the k_B positivity requirement explicit."
+    },
+    {
+      "decision": "The heat capacity is defined as Var(E)/(k_B T²) and the derivative identity (∂U/∂T) is proved separately by the chain rule. The β-form k_B β² Var is an equivalent corollary."
+    },
+    {
+      "decision": "The maximum-entropy comparison is proved through the Kullback-Leibler form ∑ q_i ln(q_i/p_i), the termwise inequality q_i ln(q_i/p_i) ≥ q_i - p_i, and the identity KL(q‖p) = G(p) - G(q). This yields both the inequality and the strict equality case without convex-analysis machinery."
+    },
+    {
+      "decision": "The Lean convention Real.log 0 = 0 is used for the boundary q_i = 0 of the probability simplex; the canonical p_i are strictly positive, so the entropy value is unaffected."
+    }
+  ],
+  "units_conventions": {
+    "energy": "E_i, U, F and k_B T in a coherent energy unit (J in SI)",
+    "inverse_temperature": "β = 1/(k_B T) in inverse energy",
+    "temperature": "T in K; k_B in J/K",
+    "entropy_heat_capacity": "S and C_V in J/K when k_B is the Boltzmann constant in J/K",
+    "dimensionless": "Z, p_i, Gibbs entropy in units of k_B, and KL divergence are dimensionless",
+    "reference_state": "no standard state is fixed; energy levels are relative to an arbitrary common zero, and the identities hold for any fixed choice",
+    "numerics": "Lean works with real numbers and performs no unit conversion; all identities are algebraic consequences of the declared unit system"
+  },
+  "limitations": [
+    "The state space is finite and nonempty. Infinite discrete spectra and their convergence/differentiation conditions are outside the artifact.",
+    "Dynamical stability, relaxation, ergodicity, and equilibration are not modeled; the canonical distribution is taken as the equilibrium ensemble.",
+    "No phase transitions or singular boundaries occur in the finite model, so the card's piecewise-derivative caveat is vacuous here.",
+    "Only the non-degenerate case g_i = 1 is formalized; kernel degeneracies are set to one.",
+    "The variables V and N are represented implicitly by holding the energy spectrum and index set fixed; no explicit volume or particle-number dependence is modeled.",
+    "The maximum-entropy theorem is conditional on the normalization and mean-energy constraints, which are explicit hypotheses; canonical_admissible proves they are satisfiable by the canonical distribution."
+  ],
+  "quantifier_discipline": "Every main result is universally quantified over a finite nonempty index type, an ensemble with β > 0, and (where used) k_B with 0 < k_B. The maximum-entropy theorems additionally quantify an arbitrary probability vector q and state the nonnegativity, normalization, and mean-energy constraints explicitly. No assumption is hidden in a typeclass or structure: the ensemble fields beta_pos and nonempty are the only structural assumptions, and every other condition appears as an explicit hypothesis. The unit-degeneracy specialization is recorded in PG-1. The canonical distribution itself is proved admissible, so the maximum-entropy statement is not vacuous.",
+  "katex_policy": "The report uses plain Unicode and ASCII for formulas (∑, β, ∂, ≥, ℝ). Lean notation is rendered in the signatures with ASCII arrows and sums. No KaTeX rendering is required.",
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result": "All declarations audited with #print axioms depend only on [propext, Classical.choice, Quot.sound]; see logs/axioms_audit.log.",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  }
+}
