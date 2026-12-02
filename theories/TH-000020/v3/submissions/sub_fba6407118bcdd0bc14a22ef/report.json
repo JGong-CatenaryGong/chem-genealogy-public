@@ -1,0 +1,237 @@
+{
+  "theory_no": "TH-000020",
+  "theory_version": 3,
+  "task_id": "job_4df232e7428c8c92601c82a6",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary": "The artifact formalizes the single-substrate Michaelis–Menten mechanism and the quasi-steady-state consequence of d[ES]/dt ≈ 0. The exact balance (k1 S + k−1 + k2)[ES] = k1 E_T S is solved algebraically, giving [ES] = E_T S/(K_m + S) and v = k2[ES] = V_max S/(K_m + S), with K_m = (k−1 + k2)/k1 > 0 and V_max = k2 E_T > 0. Uniqueness of the QSSA state, existence/consistency, mass balance, monotonicity, saturation, the trajectory-level formulation via the kernel ConcentrationTrajectory interface, and the failure of the QSSA balance at the initial state [ES] = 0 are also proved. All results are conditional on the exact balance and enzyme conservation; the card's timescale-separation accuracy statement is recorded as a scope boundary, not re-derived.",
+  "main_result": {
+    "declaration": "QSSA.Mechanism.qssa_rate_of_steadyState",
+    "kind": "theorem",
+    "assumptions": [
+      "M : QSSA.Mechanism with 0 < k1, 0 ≤ km1, 0 < k2, 0 < ET (explicit structure fields; A1, A2)",
+      "hS : 0 ≤ S (A5)",
+      "hmass : E + ES = M.ET (A3)",
+      "hsteady : M.esSteadyStateResidual E S ES = 0 (exact QSSA balance; A4)"
+    ],
+    "summary": "M.k2 * ES = M.Vmax * S / (M.Km + S), i.e. v = V_max S/(K_m + S) under the exact QSSA balance and enzyme conservation."
+  },
+  "statement_mapping": [
+    {
+      "card_statement": "Imposing d[ES]/dt ≈ 0 in the single-substrate Michaelis–Menten mechanism gives the quasi-steady-state rate v = V_max S/(K_m + S).",
+      "lean_declaration": "QSSA.Mechanism.qssa_rate_of_steadyState",
+      "mapping": "The approximate condition is formalized as the exact balance esSteadyStateResidual E S ES = 0; hsteady and hmass are explicit hypotheses and the conclusion is k2*ES = Vmax*S/(Km+S)."
+    },
+    {
+      "card_statement": "V_max and K_m are positive constants.",
+      "lean_declaration": "QSSA.Mechanism.Km_pos, QSSA.Mechanism.Vmax_pos",
+      "mapping": "Km = (km1+k2)/k1 and Vmax = k2*ET are proved strictly positive from the explicit sign fields A2; they are derived constants of the declared mechanism."
+    },
+    {
+      "card_statement": "The approximation is not an exact identity for arbitrary initial conditions.",
+      "lean_declaration": "QSSA.Mechanism.not_steady_at_initialState, QSSA.Mechanism.esResidual_initialState",
+      "mapping": "At [ES] = 0 the ES balance equals k1*ET*S, which is nonzero for S > 0, so the QSSA hypothesis is a genuine restriction."
+    },
+    {
+      "card_statement": "The QSSA rate is the Michaelis–Menten rate; uniqueness and mass balance of the QSSA state.",
+      "lean_declaration": "QSSA.Mechanism.qssaES_eq_of_steadyState, QSSA.Mechanism.qssa_residual_eq_zero, QSSA.Mechanism.qssa_rate_eq_mmRate",
+      "mapping": "Uniqueness of ES, existence of a QSSA state, and equality of qssaRate with mmRate = Vmax*S/(Km+S)."
+    },
+    {
+      "card_statement": "Accuracy depends on the separation of fast intermediate and slow substrate timescales.",
+      "lean_declaration": "scope note (premise_gaps PG-5, PG-6)",
+      "mapping": "Not formalized as a dynamical error estimate; the artifact proves only the algebraic consequence under the exact QSSA hypothesis and records the timescale-separation condition as an open applicability boundary."
+    },
+    {
+      "card_statement": "The approximation does not cover cooperativity or time-dependent inhibition.",
+      "lean_declaration": "scope note (premise_gaps PG-7)",
+      "mapping": "The mechanism is single-substrate with constant rate constants; no cooperativity or time-dependent inhibition is modelled or claimed."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description": "The card names the single-substrate Michaelis–Menten mechanism but does not spell out the elementary steps or the mass-action rate law. The formalization takes E + S ⇌ ES → E + P with d[ES]/dt = k1[E][S] − (k−1 + k2)[ES] as the declared mechanism.",
+      "affected_results": [
+        "all main_results",
+        "QSSA.Mechanism.qssa_rate_of_steadyState"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description": "Kinetic sign conditions 0 < k1, 0 ≤ k−1, 0 < k2, 0 < E_T are required for K_m > 0, V_max > 0 and nonzero denominators. The card states only that V_max and K_m are positive constants.",
+      "affected_results": [
+        "QSSA.Mechanism.Km_pos",
+        "QSSA.Mechanism.Vmax_pos",
+        "QSSA.Mechanism.qssa_rate_of_steadyState",
+        "QSSA.Mechanism.qssaRate_strictMonoOn"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description": "Enzyme conservation [E] + [ES] = E_T (no other enzyme forms) is needed to eliminate the free-enzyme concentration; it is not stated explicitly in the card. It is carried as the hypothesis hmass and as the second component of IsQSSAState/IsQSSATrajectory.",
+      "affected_results": [
+        "QSSA.Mechanism.qssa_rate_of_steadyState",
+        "QSSA.Mechanism.qssaES_eq_of_steadyState",
+        "QSSA.Mechanism.qssaFreeEnzyme_eq"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description": "The card's d[ES]/dt ≈ 0 is formalized as the exact algebraic condition esSteadyStateResidual E S ES = 0. The approximate sign is treated as an idealized QSSA hypothesis, not as an identity; not_steady_at_initialState shows it fails for arbitrary initial data.",
+      "affected_results": [
+        "QSSA.Mechanism.qssa_rate_of_steadyState",
+        "QSSA.Mechanism.qssa_residual_eq_zero",
+        "QSSA.Mechanism.not_steady_at_initialState"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description": "Nonnegative substrate concentration S ≥ 0 is needed for K_m + S ≠ 0 and for the monotonicity domain; the card does not state it. It is the explicit hypothesis hS in the main results.",
+      "affected_results": [
+        "QSSA.Mechanism.qssa_rate_of_steadyState",
+        "QSSA.Mechanism.qssa_rate_eq",
+        "QSSA.Mechanism.qssaRate_strictMonoOn"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description": "The card's accuracy condition — the intermediate ES relaxes on a faster timescale than substrate depletion — is not formalized as a dynamical error estimate or singular-perturbation bound. The artifact proves only the algebraic consequence under the exact QSSA hypothesis.",
+      "affected_results": [
+        "QSSA.Mechanism.qssa_rate_of_steadyState",
+        "QSSA.Mechanism.qssa_rate_eq"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "applicability",
+      "description": "The mechanism is single-substrate with constant rate constants; cooperativity (e.g. Hill kinetics, multiple subunits) and time-dependent inhibition are outside the model and are not claimed.",
+      "affected_results": [
+        "all main_results"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description": "Ideal, well-mixed, constant-volume, constant-temperature solution without activity coefficients is assumed so that concentrations obey the mass-action rate law; the card does not state these reactor conditions.",
+      "affected_results": [
+        "all main_results"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description": "Concentrations and rates use a coherent molar unit system (mol/L, mol/(L·s), k1 in L/(mol·s), k−1 and k2 in 1/s); Lean works with real numbers and performs no unit conversion. The rate v is identified with the product-formation rate k2[ES].",
+      "affected_results": [
+        "all main_results"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "QSSA.Examples.exampleMechanism_rate_three",
+      "kind": "concrete_evaluation",
+      "detail": "For k1 = 1, km1 = 1, k2 = 2, ET = 1 (so Km = 3, Vmax = 2), qssaRate 3 = 1: the QSSA formula evaluates to a non-trivial nonzero rational, not a definitional identity."
+    },
+    {
+      "check": "QSSA.Examples.exampleMechanism_rate_six",
+      "kind": "concrete_evaluation",
+      "detail": "The same mechanism gives qssaRate 6 = 4/3, distinct from qssaRate 3 = 1, witnessing genuine substrate dependence."
+    },
+    {
+      "check": "QSSA.Examples.exampleMechanism_main_instance",
+      "kind": "instance_of_primary_theorem",
+      "detail": "At S = 3 with E = ES = 1/2, both the exact balance and conservation hold and the primary theorem yields 1 = 2·3/(3+3), so the hypotheses are satisfiable and the conclusion is non-vacuous."
+    },
+    {
+      "check": "QSSA.Examples.exampleMechanism_initial_not_steady",
+      "kind": "hypothesis_not_automatic",
+      "detail": "At [ES] = 0 and S = 3 the ES balance equals 3 ≠ 0, so the QSSA hypothesis is a real restriction rather than a tautology."
+    },
+    {
+      "check": "QSSA.Examples.exampleMechanism_qssa_state_nontrivial",
+      "kind": "physical_non_degeneracy",
+      "detail": "The QSSA state at S = 3 has 0 < [ES] and 0 < [E], so the construction is not the degenerate zero-complex state."
+    },
+    {
+      "check": "QSSA.Examples.exampleMechanism_rate_strictMono",
+      "kind": "shape_check",
+      "detail": "qssaRate 3 < qssaRate 6 for the example mechanism, confirming the monotonicity result is non-vacuous."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "KG-1",
+      "concept": "Michaelis–Menten mechanism and its mass-action ES balance",
+      "signature": "QSSA.Mechanism, QSSA.Mechanism.esSteadyStateResidual",
+      "status": "local_provisional"
+    },
+    {
+      "id": "KG-2",
+      "concept": "Michaelis constant and maximal rate as derived constants",
+      "signature": "QSSA.Mechanism.Km, QSSA.Mechanism.Vmax",
+      "status": "local_provisional"
+    },
+    {
+      "id": "KG-3",
+      "concept": "QSSA state and trajectory predicates and the algebraic QSSA concentrations",
+      "signature": "QSSA.Mechanism.IsQSSAState, QSSA.Mechanism.IsQSSATrajectory, QSSA.Mechanism.qssaES, QSSA.Mechanism.qssaFreeEnzyme, QSSA.Mechanism.qssaRate, QSSA.Mechanism.mmRate",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision": "K_m and V_max are defined from the mechanism parameters as (k−1 + k2)/k1 and k2 E_T, rather than taken as independent positive parameters. This identifies the card's positive constants and makes the algebraic content explicit."
+    },
+    {
+      "decision": "d[ES]/dt is defined as the mass-action expression k1[E][S] − (k−1 + k2)[ES]; the QSSA condition is its vanishing. This is the standard single-substrate mechanism and matches the card's declared mechanism."
+    },
+    {
+      "decision": "The rate v is identified with the product-formation rate k2[ES]. This is the usual steady-state velocity in enzyme kinetics; the card writes v without naming the rate."
+    },
+    {
+      "decision": "Concentrations are real numbers in a coherent molar unit system, following the kernel's Real-valued conventions; no unit checking is performed inside Lean."
+    },
+    {
+      "decision": "The kernel markers SteadyStateApprox and RateLaw are reused through the adapters steadyStateApproxOf and qssaRateLaw; the Michaelis–Menten-specific algebraic objects are local provisional definitions recorded in kernel_gaps."
+    }
+  ],
+  "units_conventions": {
+    "concentration": "mol/L for [E], [S], [ES], E_T, K_m",
+    "time": "s",
+    "rate": "mol/(L·s) for v, V_max and the ES balance",
+    "rate_constants": "k1: L/(mol·s); k−1 and k2: 1/s",
+    "reactor": "ideal, well-mixed, constant-volume, constant-temperature solution without activity coefficients",
+    "rate_interpretation": "v = k2[ES] is the extent-based product-formation rate; no thermodynamic standard state is needed"
+  },
+  "limitations": [
+    "The timescale-separation accuracy of the QSSA is not derived; only the algebraic consequence under the exact balance is proved.",
+    "No dynamical error bound, singular-perturbation expansion or transient analysis is provided.",
+    "Cooperativity, allosteric regulation and time-dependent inhibition are outside the model.",
+    "The artifact is a deterministic mass-action model; stochastic or spatial effects are not covered.",
+    "The primary theorem is conditional on enzyme conservation and nonnegative substrate, which are recorded as premise gaps."
+  ],
+  "quantifier_discipline": "Every main result is universally quantified over a QSSA.Mechanism and over real concentrations, with the exact QSSA balance, enzyme conservation and S ≥ 0 as explicit hypotheses. No theorem silently strengthens the card: the exact balance is a hypothesis, not an identity; not_steady_at_initialState records the failure for arbitrary initial data. The only derived identifications are K_m = (k−1 + k2)/k1 and V_max = k2 E_T, which make the card's positive constants explicit.",
+  "katex_policy": "The artifact uses Lean 4 Unicode notation (ℝ, ≤, ≠, →, ∀). Mathematical formulas in report strings are written in plain Unicode/ASCII with subscripts spelled out; no KaTeX rendering is required.",
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result": "All declarations audited with #print axioms depend only on [propext, Classical.choice, Quot.sound]; see logs/axioms_audit.log.",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  }
+}
