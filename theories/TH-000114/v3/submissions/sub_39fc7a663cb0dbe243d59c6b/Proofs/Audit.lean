@@ -1,0 +1,12 @@
+import Theory
+
+#print axioms GibbsPhaseRule.gibbs_phase_rule_unpacked
+#print axioms GibbsPhaseRule.gibbs_phase_rule
+#print axioms GibbsPhaseRule.fixed_temperature_pressure
+#print axioms GibbsPhaseRule.reacting_phase_rule_unpacked
+#print axioms GibbsPhaseRule.reacting_phase_rule
+#print axioms GibbsPhaseRule.reacting_component_count
+#print axioms GibbsPhaseRule.additional_independent_constraints
+#print axioms GibbsPhaseRule.nonReacting_binary_two_phase
+#print axioms GibbsPhaseRule.reacting_single_reaction
+#print axioms GibbsPhaseRule.additional_constraint_witness
