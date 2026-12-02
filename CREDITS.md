@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `4dc00fe368d143779bc255c815f6ded8f2a041e5`
-- Generated from commit date: `2026-12-03T01:08:47+08:00`
-- Theories: 10
-- Accepted submissions: 10
+- Source commit: `34088ebb7703ce54cef133bd92466195182b4c9a`
+- Generated from commit date: `2026-12-03T01:34:19+08:00`
+- Theories: 11
+- Accepted submissions: 11
 
 ## Trust and verification
 
@@ -54,6 +54,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_fba6407118bcdd0bc14a22ef` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000021 · 标准加入法
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1e0d208cf23cac58c043e375` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000029 · Goldschmidt 规则
 
