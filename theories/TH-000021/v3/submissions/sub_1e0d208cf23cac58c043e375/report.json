@@ -1,0 +1,140 @@
+{
+  "theory_no": "TH-000021",
+  "statement_hash": "4c002abd22ce1356b944d33b7fecf695abca4967e7cf9aa2978ca4a9bff34631",
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "StandardAddition.two_point_recovery",
+    "kind": "substantive",
+    "assumptions": ["A1", "A2", "A3", "A4", "A5", "A6"],
+    "assumptions_zh": [
+      "A1：线性响应 $S(x)=m(c+x)+b$，复用 kernel `AffineResponse`，灵敏度与空白在各加入量间不变",
+      "A2：两个不同加入量 $x₁\\ne x₂$，观测 $y_i=S(x_i)$",
+      "A3：$c$、$x$ 为任意实数，不施加符号约束",
+      "A4：零响应外推与浓度恢复显式假设 $m\\ne0$",
+      "A5：恢复 $c$ 需单独已知空白；卡片解码输出是 $m c+b$ 而非空白本身",
+      "A6：仅限线性响应，不修正非线性或基体变化"
+    ],
+    "assumptions_en": [
+      "A1: linear response $S(x)=m(c+x)+b$ reusing kernel `AffineResponse`, with sensitivity and blank constant across additions",
+      "A2: two distinct added amounts $x₁\\ne x₂$ with observations $y_i=S(x_i)$",
+      "A3: $c$ and $x$ are arbitrary reals with no sign constraint",
+      "A4: zero-response extrapolation and concentration recovery explicitly assume $m\\ne0$",
+      "A5: recovering $c$ requires a separately known blank; the card's decoder output is $m c+b$, not the blank itself",
+      "A6: restricted to the linear response; no nonlinear or matrix-effect correction"
+    ],
+    "summary_zh": "主定理打包六项结果：两点斜率恢复 $m=(y₂-y₁)/(x₂-x₁)$；卡片第二解码输出等于 $m c+b$；两点确定的校准线处处等于模型响应；非零灵敏度下外推点给出零响应；已知空白时 $c=-x₀-b/m$；以及 $m=2,b=1,c=3,x₁=0,x₂=2$ 的非空性证据。证明复用共享 kernel 定理 `AffineResponse.two_point_slope`，并结合平移消去、环运算与域化简，非定义展开。",
+    "summary_en": "The primary theorem packages six results: two-point slope recovery $m=(y₂-y₁)/(x₂-x₁)$; the card's second decoder output equals $m c+b$; the two-point calibration line agrees with the model everywhere; the extrapolated addition gives zero response when sensitivity is nonzero; $c=-x₀-b/m$ when the blank is known; and a non-vacuity witness at $m=2,b=1,c=3,x₁=0,x₂=2$. The proof reuses the shared-kernel theorem `AffineResponse.two_point_slope` and adds translation cancellation, ring algebra and field simplification, so it is not definitional unfolding."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "标准加入模型为 $S(x)=m(c+x)+b$，其中 $c$ 未知，$m$ 为灵敏度，$b$ 为空白。",
+      "card_statement_en": "The standard-addition model is $S(x)=m(c+x)+b$, with unknown $c$, sensitivity $m$, and blank $b$.",
+      "lean_declaration": "StandardAddition.responseUnderAddition",
+      "mapping_zh": "用共享 kernel `AffineResponse` 在总浓度 `c+x` 处求值定义；`slope`=$m$、`intercept`=$b$，未本地重写 kernel 概念。",
+      "mapping_en": "Defined by evaluating the shared-kernel `AffineResponse` at total concentration `c+x`; `slope`=$m$ and `intercept`=$b$, with no local redefinition of the kernel concept."
+    },
+    {
+      "card_statement_zh": "取两个不同加入量 $x₁\\ne x₂$，由观测 $y_i=S(x_i)$ 恢复 $m=(y₂-y₁)/(x₂-x₁)$。",
+      "card_statement_en": "For two distinct added amounts $x₁\\ne x₂$, recover $m=(y₂-y₁)/(x₂-x₁)$ from observations $y_i=S(x_i)$.",
+      "lean_declaration": "StandardAddition.slope_recovery",
+      "mapping_zh": "把 kernel 定理 `AffineResponse.two_point_slope` 应用于 $c+x₁$、$c+x₂$，再化简分母平移；包装为 `slopeRecoveryStatement`。",
+      "mapping_en": "Apply the kernel theorem `AffineResponse.two_point_slope` at $c+x₁$ and $c+x₂$, then simplify the translated denominator; packaged as `slopeRecoveryStatement`."
+    },
+    {
+      "card_statement_zh": "由同两点恢复 $b=y₁-mx₁$。",
+      "card_statement_en": "From the same two points recover $b=y₁-mx₁$.",
+      "lean_declaration": "StandardAddition.card_intercept_recovery",
+      "mapping_zh": "忠实编码卡片解码式 `decodeIntercept`，并证明其等于零加入响应 $m c+b$；与空白的区分见 premise_gaps。",
+      "mapping_en": "Encode the card's decoder faithfully as `decodeIntercept` and prove it equals the zero-addition response $m c+b$; its distinction from the blank is recorded in premise_gaps."
+    },
+    {
+      "card_statement_zh": "在假定线性模型下外推到零响应以确定未知浓度。",
+      "card_statement_en": "Under the assumed linear model, extrapolate to zero response to determine the unknown concentration.",
+      "lean_declaration": "StandardAddition.zero_response_of_extrapolated_addition",
+      "mapping_zh": "证明 $S(-(mc+b)/m)=0$（显式假设 $m\\ne0$）；配套 `concentration_eq_of_zero_response` 给出 $c=-x₀-b/m$。",
+      "mapping_en": "Prove $S(-(mc+b)/m)=0$ under the explicit hypothesis $m\\ne0$; the companion `concentration_eq_of_zero_response` gives $c=-x₀-b/m$."
+    },
+    {
+      "card_statement_zh": "同一基体与灵敏度下，两个不同加入量足以恢复线性响应的斜率与截距。",
+      "card_statement_en": "Under the same matrix and sensitivity, two distinct additions suffice to recover the slope and intercept of the linear response.",
+      "lean_declaration": "StandardAddition.calibration_line_agrees",
+      "mapping_zh": "证明两点构造的直线 `y₁ + m(x-x₁)` 在整个实数域上等于模型响应，给出可复用的关系接口。",
+      "mapping_en": "Prove that the two-point line `y₁ + m(x-x₁)` equals the model response over all reals, providing a reusable relation interface."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "StandardAddition.nontrivial_witness",
+      "kind": "explicit_witness",
+      "detail_zh": "显式取 $m=2$、$b=1$、$c=3$、$x₁=0$、$x₂=2$，得 $y₁=7$、$y₂=11$、解码斜率 $2\\ne0$、解码截距 $7=2\\cdot3+1$，证明主结论非空。",
+      "detail_en": "Explicitly take $m=2$, $b=1$, $c=3$, $x₁=0$, $x₂=2$, giving $y₁=7$, $y₂=11$, decoded slope $2\\ne0$, and decoded intercept $7=2\\cdot3+1$, so the main conclusions are non-vacuous."
+    },
+    {
+      "check": "StandardAddition.card_intercept_eq_blank_iff",
+      "kind": "substantive_equivalence",
+      "detail_zh": "证明卡片解码输出等于空白当且仅当 $m=0$ 或 $c=0$；该 iff 不是定义展开，直接暴露卡片记号中 $b$ 的双重含义。",
+      "detail_en": "Prove that the card's decoder output equals the blank iff $m=0$ or $c=0$; this iff is not definitional unfolding and exposes the two meanings of $b$ in the card."
+    },
+    {
+      "check": "StandardAddition.blank_zero_zero_response_addition",
+      "kind": "conditional_corollary",
+      "detail_zh": "在 $b=0$ 且 $m\\ne0$ 时证明外推加入量为 $-c$，即教科书零截距结论；需域化简而非定义展开。",
+      "detail_en": "Under $b=0$ and $m\\ne0$, prove the extrapolated addition is $-c$, the textbook zero-intercept result; this needs field simplification, not definitional unfolding."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "affected_results": [
+        "StandardAddition.two_point_recovery",
+        "StandardAddition.cardInterceptRecoveryStatement",
+        "StandardAddition.card_intercept_recovery",
+        "StandardAddition.card_intercept_eq_blank_iff",
+        "StandardAddition.concentrationRecoveryStatement"
+      ],
+      "resolution": "conditional",
+      "description_zh": "卡片同时把 $b$ 用作模型 $S(x)=m(c+x)+b$ 中的空白，又断言解码器给出 $b=y₁-mx₁$；但代入 $y₁=m(c+x₁)+b$ 得 $y₁-mx₁=mc+b$，即零加入响应，而非空白本身。工件忠实保留卡片解码式并证明其真正值 $mc+b$；定理 `card_intercept_eq_blank_iff` 给出两者一致的条件 $m=0\\lor c=0$。这是符号/定义层面的缺口，不是缺文献。",
+      "description_en": "The card uses $b$ both as the blank in $S(x)=m(c+x)+b$ and as the decoder output $b=y₁-mx₁$; substituting $y₁=m(c+x₁)+b$ gives $y₁-mx₁=mc+b$, the zero-addition response rather than the blank. The artifact keeps the card's decoder faithfully and proves its actual value $mc+b$; `card_intercept_eq_blank_iff` gives the equality condition $m=0\\lor c=0$. This is a notational/definitional gap, not a missing citation."
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "StandardAddition.zeroResponseExtrapolationStatement",
+        "StandardAddition.concentrationRecoveryStatement",
+        "StandardAddition.zero_response_of_extrapolated_addition",
+        "StandardAddition.blank_zero_zero_response_addition",
+        "StandardAddition.concentration_eq_of_zero_response"
+      ],
+      "resolution": "conditional",
+      "description_zh": "卡片说灵敏度在各加入量下不变，但未声明 $m\\ne0$。零响应外推和浓度恢复都要除以 $m$，工件把这些结论显式置于假设 `hm : M.slope ≠ 0` 之下；两点斜率恢复本身不需要该假设。",
+      "description_en": "The card states that sensitivity is constant across additions but does not assert $m\\ne0$. Both zero-response extrapolation and concentration recovery divide by $m$, so the artifact places these conclusions under the explicit hypothesis `hm : M.slope ≠ 0`; two-point slope recovery itself needs no such assumption."
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "StandardAddition.concentrationRecoveryStatement",
+        "StandardAddition.concentration_eq_of_zero_response"
+      ],
+      "resolution": "conditional",
+      "description_zh": "两次加入只确定斜率 $m$ 与组合量 $mc+b$，不能把 $c$ 与空白 $b$ 分离。卡片称由外推零响应即可确定未知浓度，实际上还需要单独已知空白（或假定 $b=0$）；工件把空白 `M.intercept` 作为已知量，并在 $b=0$ 时给出 $x₀=-c$ 的特例。",
+      "description_en": "Two additions determine only the slope $m$ and the combined quantity $mc+b$; they cannot separate $c$ from the blank $b$. Although the card says extrapolation to zero response determines the unknown concentration, this additionally requires a separately known blank (or $b=0$); the artifact treats `M.intercept` as known and gives the special case $x₀=-c$ when $b=0$."
+    },
+    {
+      "category": "convention",
+      "affected_results": ["StandardAddition.two_point_recovery"],
+      "resolution": "resolved",
+      "description_zh": "卡片未规定 $c$、$x$、$m$、$b$ 的单位、符号或定义域；工件按纯实数处理，不引入单位换算、非负性或标准态/参考态。结论是代数恒等式，任何一致的单位缩放同时作用于等式两边。",
+      "description_en": "The card fixes no units, signs, or domains for $c$, $x$, $m$, $b$; the artifact treats them as bare reals with no unit conversion, nonnegativity, standard state, or reference state. The conclusions are algebraic identities, so any consistent rescaling acts on both sides."
+    },
+    {
+      "category": "applicability",
+      "affected_results": ["StandardAddition.two_point_recovery"],
+      "resolution": "conditional",
+      "description_zh": "卡片明确声明假设各加入量下灵敏度与空白不变，且不修正非线性响应或基体变化。工件只形式化共享 kernel 的仿射响应类；非线性校准曲线、漂移、基体效应、统计估计与不确定度均不建模也不断言。",
+      "description_en": "The card explicitly conditions the claim on constant sensitivity and blank across additions and states that nonlinear response and matrix changes are not corrected. The artifact formalizes only the shared-kernel affine response class; nonlinear calibration curves, drift, matrix effects, statistical estimation and uncertainty are neither modelled nor asserted."
+    }
+  ],
+  "kernel_gaps": [],
+  "limitations_zh": "本工件只提供代数可识别性与外推公式，不提供测量误差、统计拟合或检出限；卡片中的基体变化与非响应线性均未处理。",
+  "limitations_en": "This artifact provides algebraic identifiability and extrapolation formulas only; it provides no measurement error model, statistical fit, or detection limit, and does not treat matrix changes or response nonlinearity named in the card."
+}
