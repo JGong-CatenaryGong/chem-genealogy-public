@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `c2102381ac2ae85037f4e43b23de696060cce41e`
-- Generated from commit date: `2026-12-03T02:36:36+08:00`
-- Theories: 13
-- Accepted submissions: 13
+- Source commit: `b97df467d7ea5ea49233a5698422ab716dd26fe3`
+- Generated from commit date: `2026-12-03T03:19:00+08:00`
+- Theories: 14
+- Accepted submissions: 14
 
 ## Trust and verification
 
@@ -99,6 +99,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d2e369141c46dba5fd34e9ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000043 · Nernst 方程
+
+- Version: 3
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_b17d1c5697bfb7b7ed0c7759` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 
 ### TH-000085 · 分子力学力场
 
