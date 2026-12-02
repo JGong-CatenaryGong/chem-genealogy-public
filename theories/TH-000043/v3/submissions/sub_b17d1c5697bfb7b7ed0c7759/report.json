@@ -1,0 +1,248 @@
+{
+  "theory_no": "TH-000043",
+  "theory_version": 3,
+  "statement_hash": "786483ee0ea31843482eafc145ba22e477c6553f5a0b64ab2073e1d714e88b75",
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description": "The card writes down the standard reaction Gibbs energy $\\Delta_r G^\\circ$ and the standard potential $E^\\circ$ and \"yields\" a conclusion involving $E^\\circ$ from two equations, without stating how the two are related. Strictly, from $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ and $\\Delta_r G = -nFE$ alone one only gets $E = -\\Delta_r G^\\circ/(nF) - \\frac{RT}{nF}\\ln Q$; the card's form requires $\\Delta_r G^\\circ = -nFE^\\circ$ (i.e. $E^\\circ = -\\Delta_r G^\\circ/(nF)$). This is exactly the card's own bridge evaluated at the standard state ($Q = 1$), not a new physical premise. The artifact keeps it as the explicit hypothesis `h_standard : ΔGStd = cell.deltaG cell.E_std` of the primary theorem `nernst_equation`, not hidden in a structure or definition; `standard_bridge_of_unit_quotient` and `nernst_potential_of_reversible` show that under the functional reading — both card equations hold at every $Q > 0$ and $E^\\circ$ is the potential at $Q = 1$ — it follows from the card's own premises at $Q = 1$. `Examples.nernst_fails_without_standard_bridge` shows that without it the conclusion fails under the remaining premises — so it is a genuine premise of the derivation, not a dispensable notational convention.",
+      "description_zh": "卡片写出了标准反应 Gibbs 能 $\\Delta_r G^\\circ$ 与标准电极电位 $E^\\circ$，并由两条方程“推出”含 $E^\\circ$ 的结论，但没有说明二者的关系。严格地说，仅由 $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ 与 $\\Delta_r G = -nFE$ 只能得到 $E = -\\Delta_r G^\\circ/(nF) - \\frac{RT}{nF}\\ln Q$；要得到卡片的形式，必须用 $\\Delta_r G^\\circ = -nFE^\\circ$（即 $E^\\circ = -\\Delta_r G^\\circ/(nF)$）。这正是卡片的桥在标准态（$Q = 1$）处的取值，而不是新的物理前提。工件在主定理 `nernst_equation` 中把它保留为显式假设 `h_standard : ΔGStd = cell.deltaG cell.E_std`，没有藏进结构或定义；`standard_bridge_of_unit_quotient` 与 `nernst_potential_of_reversible` 证明：在“两条卡片方程对一切 $Q > 0$ 成立、$E^\\circ$ 是 $Q = 1$ 处的电位”的函数读法下，它可由卡片自身前提在 $Q = 1$ 处导出。`Examples.nernst_fails_without_standard_bridge` 说明：若去掉它，其余前提下结论不成立——因此它是推导的真实前提，而不是可省略的记号约定。",
+      "description_en": "The card writes down the standard reaction Gibbs energy $\\Delta_r G^\\circ$ and the standard potential $E^\\circ$ and \"yields\" a conclusion involving $E^\\circ$ from two equations, without stating how the two are related. Strictly, from $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ and $\\Delta_r G = -nFE$ alone one only gets $E = -\\Delta_r G^\\circ/(nF) - \\frac{RT}{nF}\\ln Q$; the card's form requires $\\Delta_r G^\\circ = -nFE^\\circ$ (i.e. $E^\\circ = -\\Delta_r G^\\circ/(nF)$). This is exactly the card's own bridge evaluated at the standard state ($Q = 1$), not a new physical premise. The artifact keeps it as the explicit hypothesis `h_standard : ΔGStd = cell.deltaG cell.E_std` of the primary theorem `nernst_equation`, not hidden in a structure or definition; `standard_bridge_of_unit_quotient` and `nernst_potential_of_reversible` show that under the functional reading — both card equations hold at every $Q > 0$ and $E^\\circ$ is the potential at $Q = 1$ — it follows from the card's own premises at $Q = 1$. `Examples.nernst_fails_without_standard_bridge` shows that without it the conclusion fails under the remaining premises — so it is a genuine premise of the derivation, not a dispensable notational convention.",
+      "affected_results": [
+        "Nernst.nernst_equation",
+        "Nernst.nernst_equation_potential",
+        "Nernst.standard_potential_of_unit_quotient",
+        "Nernst.quotient_eq_quotientOf",
+        "Nernst.quotient_unique"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "Nernst.nernst_equation",
+    "kind": "theorem (equation; closed proof, not a definitional unfolding)",
+    "assumptions_zh": [
+      "A1（卡片前提）：温度 $T$（`cell.T`）为正，$T > 0$（kernel 字段 `cell.T_pos`）。",
+      "A2（卡片前提）：气体常数 $R$（`cell.constants.R`）为正（kernel 字段 `cell.constants.R_pos`）。",
+      "A3（卡片前提）：法拉第常数 $F$（`cell.constants.F`）为正（kernel 字段 `cell.constants.F_pos`）。",
+      "A4（卡片前提）：转移电子数 $n$（`cell.n`）为正，$n > 0$（显式假设 `hn : 0 < cell.n`；kernel 结构只要求 `n_ne_zero`）。",
+      "A5（卡片前提）：反应商 $Q$（`cell.quotient.Q`）为正（kernel 字段 `cell.quotient.Q_pos`）。",
+      "A6（卡片前提）：反应等温式 `h_isotherm`：$\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$。",
+      "A7（卡片前提）：桥 `h_bridge`：$\\Delta_r G = -nFE$，即 kernel 的 `ElectrochemicalCell.deltaG`；“可逆电池”由该桥成立体现。",
+      "A8（premise gap，卡片未明说）：标准态桥 `h_standard`：$\\Delta_r G^\\circ = -nFE^\\circ$，即 $E^\\circ = -\\Delta_r G^\\circ/(nF)$。它记入 `premise_gaps`，是卡片自己的桥在标准态 $Q = 1$ 处的取值（`standard_bridge_of_unit_quotient`），不是新的物理前提；`Examples.nernst_fails_without_standard_bridge` 表明去掉它后结论不成立。",
+      "无其他数学或物理假设：无结构核心 `nernst_formula_of_isotherm_and_bridge` 表明证明只用到 $nF \\ne 0$ 与三条方程。"
+    ],
+    "assumptions_en": [
+      "A1 (card premise): the temperature $T$ (`cell.T`) is positive, $T > 0$ (kernel field `cell.T_pos`).",
+      "A2 (card premise): the gas constant $R$ (`cell.constants.R`) is positive (kernel field `cell.constants.R_pos`).",
+      "A3 (card premise): the Faraday constant $F$ (`cell.constants.F`) is positive (kernel field `cell.constants.F_pos`).",
+      "A4 (card premise): the electron transfer number $n$ (`cell.n`) is positive, $n > 0$ (explicit hypothesis `hn : 0 < cell.n`; the kernel structure only requires `n_ne_zero`).",
+      "A5 (card premise): the reaction quotient $Q$ (`cell.quotient.Q`) is positive (kernel field `cell.quotient.Q_pos`).",
+      "A6 (card premise): the reaction isotherm `h_isotherm`: $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$.",
+      "A7 (card premise): the bridge `h_bridge`: $\\Delta_r G = -nFE$, i.e. the kernel's `ElectrochemicalCell.deltaG`; \"reversible cell\" is encoded by this bridge.",
+      "A8 (premise gap, implicit in the card): the standard-state link `h_standard`: $\\Delta_r G^\\circ = -nFE^\\circ$, i.e. $E^\\circ = -\\Delta_r G^\\circ/(nF)$. It is recorded in `premise_gaps`; it is the card's own bridge evaluated at the standard state $Q = 1$ (`standard_bridge_of_unit_quotient`), not a new physical premise; `Examples.nernst_fails_without_standard_bridge` shows that without it the conclusion fails.",
+      "No further mathematical or physical assumption: the structure-free core `nernst_formula_of_isotherm_and_bridge` shows that the proof uses only $nF \\ne 0$ and the three equations."
+    ],
+    "assumptions": [
+      "A1 (card premise): the temperature $T$ (`cell.T`) is positive, $T > 0$ (kernel field `cell.T_pos`).",
+      "A2 (card premise): the gas constant $R$ (`cell.constants.R`) is positive (kernel field `cell.constants.R_pos`).",
+      "A3 (card premise): the Faraday constant $F$ (`cell.constants.F`) is positive (kernel field `cell.constants.F_pos`).",
+      "A4 (card premise): the electron transfer number $n$ (`cell.n`) is positive, $n > 0$ (explicit hypothesis `hn : 0 < cell.n`; the kernel structure only requires `n_ne_zero`).",
+      "A5 (card premise): the reaction quotient $Q$ (`cell.quotient.Q`) is positive (kernel field `cell.quotient.Q_pos`).",
+      "A6 (card premise): the reaction isotherm `h_isotherm`: $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$.",
+      "A7 (card premise): the bridge `h_bridge`: $\\Delta_r G = -nFE$, i.e. the kernel's `ElectrochemicalCell.deltaG`; \"reversible cell\" is encoded by this bridge.",
+      "A8 (premise gap, implicit in the card): the standard-state link `h_standard`: $\\Delta_r G^\\circ = -nFE^\\circ$, i.e. $E^\\circ = -\\Delta_r G^\\circ/(nF)$. It is recorded in `premise_gaps`; it is the card's own bridge evaluated at the standard state $Q = 1$ (`standard_bridge_of_unit_quotient`), not a new physical premise; `Examples.nernst_fails_without_standard_bridge` shows that without it the conclusion fails.",
+      "No further mathematical or physical assumption: the structure-free core `nernst_formula_of_isotherm_and_bridge` shows that the proof uses only $nF \\ne 0$ and the three equations."
+    ],
+    "summary": "Primary result (Nernst equation): for a reversible cell satisfying the card's positivity hypotheses ($T > 0$, $R > 0$, $F > 0$, $n > 0$, $Q > 0$), combining the reaction isotherm $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ with the bridge $\\Delta_r G = -nFE$, and using the standard-state link $\\Delta_r G^\\circ = -nFE^\\circ$, gives $E = E^\\circ - \\frac{RT}{nF}\\ln Q$. Immediately: at $Q = 1$, $E = E^\\circ$; $E$ is strictly decreasing in $Q > 0$ (slope $RT/(nF) > 0$, $\\ln$ strictly increasing); and $E$ uniquely determines $Q = \\exp\\left(\\frac{nF(E^\\circ - E)}{RT}\\right)$. The proof is not a definitional unfolding: the two equations are combined and $nF$ is cancelled using $nF \\ne 0$.",
+    "summary_zh": "主结果（Nernst 方程）：对满足卡片正性假设的可逆电池（$T > 0$、$R > 0$、$F > 0$、$n > 0$、$Q > 0$），把反应等温式 $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ 与桥 $\\Delta_r G = -nFE$ 合并，并用标准态桥$\\Delta_r G^\\circ = -nFE^\\circ$，得到 $E = E^\\circ - \\frac{RT}{nF}\\ln Q$。由此立即得到：当 $Q = 1$ 时 $E = E^\\circ$；$E$ 关于 $Q > 0$ 严格递减（斜率 $RT/(nF) > 0$，$\\ln$ 严格递增）；且 $E$ 唯一确定 $Q = \\exp\\left(\\frac{nF(E^\\circ - E)}{RT}\\right)$。证明不是定义展开：两条方程合并后用 $nF \\ne 0$ 消去 $nF$。",
+    "summary_en": "Primary result (Nernst equation): for a reversible cell satisfying the card's positivity hypotheses ($T > 0$, $R > 0$, $F > 0$, $n > 0$, $Q > 0$), combining the reaction isotherm $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ with the bridge $\\Delta_r G = -nFE$, and using the standard-state link $\\Delta_r G^\\circ = -nFE^\\circ$, gives $E = E^\\circ - \\frac{RT}{nF}\\ln Q$. Immediately: at $Q = 1$, $E = E^\\circ$; $E$ is strictly decreasing in $Q > 0$ (slope $RT/(nF) > 0$, $\\ln$ strictly increasing); and $E$ uniquely determines $Q = \\exp\\left(\\frac{nF(E^\\circ - E)}{RT}\\right)$. The proof is not a definitional unfolding: the two equations are combined and $nF$ is cancelled using $nF \\ne 0$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对温度 $T>0$ 下的可逆电化学电池，设 $R>0$、$F>0$、转移电子数 $n>0$、反应商 $Q>0$，",
+      "card_statement_en": "For a reversible electrochemical cell at temperature $T>0$ with $R>0$, $F>0$, electron transfer number $n>0$, and positive reaction quotient $Q>0$,",
+      "lean_declaration": "Nernst.nernst_equation",
+      "card_statement": "For a reversible electrochemical cell at temperature $T>0$ with $R>0$, $F>0$, electron transfer number $n>0$, and positive reaction quotient $Q>0$,",
+      "mapping": "\"Reversible electrochemical cell\" maps to the kernel structure `ChemLean.Kernel.ElectrochemicalCell` (no local cell type): $T > 0$ is the field `cell.T_pos`, $R > 0$ and $F > 0$ are `cell.constants.R_pos` and `cell.constants.F_pos`, $Q > 0$ is `cell.quotient.Q_pos`; $n > 0$ is the explicit hypothesis `hn : 0 < cell.n` (the kernel only requires `n ≠ 0`). These are the parameter hypotheses of the primary theorem `nernst_equation`.",
+      "mapping_zh": "“可逆电化学电池”映射为 kernel 结构 `ChemLean.Kernel.ElectrochemicalCell`（不另立本地电池类型）：$T > 0$ 是字段 `cell.T_pos`，$R > 0$ 与 $F > 0$ 是 `cell.constants.R_pos`、`cell.constants.F_pos`，$Q > 0$ 是 `cell.quotient.Q_pos`；$n > 0$ 是显式假设 `hn : 0 < cell.n`（kernel 只要求 `n ≠ 0`）。这些是主定理 `nernst_equation` 的全部参数假设。",
+      "mapping_en": "\"Reversible electrochemical cell\" maps to the kernel structure `ChemLean.Kernel.ElectrochemicalCell` (no local cell type): $T > 0$ is the field `cell.T_pos`, $R > 0$ and $F > 0$ are `cell.constants.R_pos` and `cell.constants.F_pos`, $Q > 0$ is `cell.quotient.Q_pos`; $n > 0$ is the explicit hypothesis `hn : 0 < cell.n` (the kernel only requires `n ≠ 0`). These are the parameter hypotheses of the primary theorem `nernst_equation`."
+    },
+    {
+      "card_statement_zh": "由 $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ 与 $\\Delta_r G = -nFE$ 推出 $E = E^\\circ - \\frac{RT}{nF}\\ln Q$。",
+      "card_statement_en": "combining $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ with $\\Delta_r G = -nFE$ yields $E = E^\\circ - \\frac{RT}{nF}\\ln Q$.",
+      "lean_declaration": "Nernst.nernst_equation",
+      "card_statement": "combining $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ with $\\Delta_r G = -nFE$ yields $E = E^\\circ - \\frac{RT}{nF}\\ln Q$.",
+      "mapping": "Maps to the primary theorem `nernst_equation`: hypotheses `h_isotherm` (reaction isotherm) and `h_bridge` (bridge, taken as the kernel's `ElectrochemicalCell.deltaG`), plus the standard-state link `h_standard` that the card leaves implicit ($\\Delta_r G^\\circ = -nFE^\\circ$, see premise_gaps), with conclusion `E = cell.E_std - cell.constants.R * cell.T / (cell.n * cell.constants.F) * Real.log cell.quotient.Q`, i.e. $E = E^\\circ - \\frac{RT}{nF}\\ln Q$. The equivalent functional form is `nernst_equation_potential` ($E = $ `potential cell Q`). The proof goes through the structure-free core `nernst_formula_of_isotherm_and_bridge`: the two equations are combined and $nF$ is cancelled using $nF ≠ 0$.",
+      "mapping_zh": "映射为主定理 `nernst_equation`：假设 `h_isotherm`（反应等温式）与 `h_bridge`（桥，取 kernel 的 `ElectrochemicalCell.deltaG`），并加上卡片未明说的标准态桥 `h_standard`（$\\Delta_r G^\\circ = -nFE^\\circ$，见 premise_gaps），结论为 `E = cell.E_std - cell.constants.R * cell.T / (cell.n * cell.constants.F) * Real.log cell.quotient.Q`，即 $E = E^\\circ - \\frac{RT}{nF}\\ln Q$。等价的函数形式是 `nernst_equation_potential`（$E = $ `potential cell Q`）。证明经无结构核心 `nernst_formula_of_isotherm_and_bridge`：合并两条方程后用 $nF ≠ 0$ 消去 $nF$。",
+      "mapping_en": "Maps to the primary theorem `nernst_equation`: hypotheses `h_isotherm` (reaction isotherm) and `h_bridge` (bridge, taken as the kernel's `ElectrochemicalCell.deltaG`), plus the standard-state link `h_standard` that the card leaves implicit ($\\Delta_r G^\\circ = -nFE^\\circ$, see premise_gaps), with conclusion `E = cell.E_std - cell.constants.R * cell.T / (cell.n * cell.constants.F) * Real.log cell.quotient.Q`, i.e. $E = E^\\circ - \\frac{RT}{nF}\\ln Q$. The equivalent functional form is `nernst_equation_potential` ($E = $ `potential cell Q`). The proof goes through the structure-free core `nernst_formula_of_isotherm_and_bridge`: the two equations are combined and $nF$ is cancelled using $nF ≠ 0$."
+    },
+    {
+      "card_statement_zh": "当 $Q=1$ 时 $E=E^\\circ$；",
+      "card_statement_en": "At $Q=1$, $E=E^\\circ$;",
+      "lean_declaration": "Nernst.standard_potential_of_unit_quotient",
+      "card_statement": "At $Q=1$, $E=E^\\circ$;",
+      "mapping": "Maps to `standard_potential_of_unit_quotient`: under the hypotheses of the primary theorem, if `cell.quotient.Q = 1` then $E = $ `cell.E_std` (as $\\ln 1 = 0$). Its functional if-and-only-if form `potential_eq_standard_iff` ($E(Q) = E^\\circ$ iff $Q = 1$) is a consequence of strict decrease and is given as an auxiliary result.",
+      "mapping_zh": "映射为 `standard_potential_of_unit_quotient`：在主定理的假设下若 `cell.quotient.Q = 1`，则 $E = $ `cell.E_std`（$\\ln 1 = 0$）。其函数形式的“当且仅当”版本 `potential_eq_standard_iff`（$E(Q) = E^\\circ$ 当且仅当 $Q = 1$）是严格递减的推论，作为辅助结果给出。",
+      "mapping_en": "Maps to `standard_potential_of_unit_quotient`: under the hypotheses of the primary theorem, if `cell.quotient.Q = 1` then $E = $ `cell.E_std` (as $\\ln 1 = 0$). Its functional if-and-only-if form `potential_eq_standard_iff` ($E(Q) = E^\\circ$ iff $Q = 1$) is a consequence of strict decrease and is given as an auxiliary result."
+    },
+    {
+      "card_statement_zh": "$E$ 关于 $Q>0$ 严格递减，",
+      "card_statement_en": "$E$ is strictly decreasing in $Q>0$",
+      "lean_declaration": "Nernst.potential_strictAntiOn",
+      "card_statement": "$E$ is strictly decreasing in $Q>0$",
+      "mapping": "Maps to `potential_strictAntiOn`: for $0 < n$ the Nernst potential function `potential cell` is strictly antitone on `Set.Ioi 0` (`StrictAntiOn`), i.e. $E(Q_2) < E(Q_1)$ for $0 < Q_1 < Q_2$. The card's $E$ is identified with this function by `nernst_equation_potential`. Pointwise form: `potential_lt_potential_iff`.",
+      "mapping_zh": "映射为 `potential_strictAntiOn`：当 $0 < n$ 时，Nernst 电位函数 `potential cell` 在 `Set.Ioi 0` 上严格反单调（`StrictAntiOn`），即对 $0 < Q_1 < Q_2$ 有 $E(Q_2) < E(Q_1)$。卡片中的 $E$ 由 `nernst_equation_potential` 等同于该函数。逐点形式见 `potential_lt_potential_iff`。",
+      "mapping_en": "Maps to `potential_strictAntiOn`: for $0 < n$ the Nernst potential function `potential cell` is strictly antitone on `Set.Ioi 0` (`StrictAntiOn`), i.e. $E(Q_2) < E(Q_1)$ for $0 < Q_1 < Q_2$. The card's $E$ is identified with this function by `nernst_equation_potential`. Pointwise form: `potential_lt_potential_iff`."
+    },
+    {
+      "card_statement_zh": "且可唯一反解 $Q = \\exp\\left(\\frac{nF(E^\\circ - E)}{RT}\\right)$。",
+      "card_statement_en": "and uniquely determines $Q = \\exp\\left(\\frac{nF(E^\\circ - E)}{RT}\\right)$.",
+      "lean_declaration": "Nernst.quotient_eq_quotientOf",
+      "card_statement": "and uniquely determines $Q = \\exp\\left(\\frac{nF(E^\\circ - E)}{RT}\\right)$.",
+      "mapping": "\"Inversion\" maps to `quotient_eq_quotientOf`: under the hypotheses of the primary theorem `cell.quotient.Q = quotientOf cell E`, where `quotientOf cell E = exp(nF(E° − E)/(RT))`. \"Uniquely\" maps to `quotient_unique`: every $Q' > 0$ with $E = $ `potential cell Q'` equals `cell.quotient.Q`. Both come from `potential` and `quotientOf` being mutually inverse on $Q > 0$ (`potential_quotientOf`, `quotientOf_potential`).",
+      "mapping_zh": "“反解”映射为 `quotient_eq_quotientOf`：在主定理的假设下 `cell.quotient.Q = quotientOf cell E`，其中 `quotientOf cell E = exp(nF(E° − E)/(RT))`。“唯一”映射为 `quotient_unique`：任何满足 $E = $ `potential cell Q'` 的 $Q' > 0$ 都等于 `cell.quotient.Q`。二者来自 `potential` 与 `quotientOf` 在 $Q > 0$ 上的互逆（`potential_quotientOf`、`quotientOf_potential`）。",
+      "mapping_en": "\"Inversion\" maps to `quotient_eq_quotientOf`: under the hypotheses of the primary theorem `cell.quotient.Q = quotientOf cell E`, where `quotientOf cell E = exp(nF(E° − E)/(RT))`. \"Uniquely\" maps to `quotient_unique`: every $Q' > 0$ with $E = $ `potential cell Q'` equals `cell.quotient.Q`. Both come from `potential` and `quotientOf` being mutually inverse on $Q > 0$ (`potential_quotientOf`, `quotientOf_potential`)."
+    },
+    {
+      "card_statement_zh": "不声称非平衡极化体系。",
+      "card_statement_en": "Non-equilibrium polarized cells are not claimed.",
+      "lean_declaration": "Nernst.nernst_equation",
+      "card_statement": "Non-equilibrium polarized cells are not claimed.",
+      "mapping": "This is a non-claim (a scope boundary) and has no Lean theorem of its own: every theorem of the artifact assumes the bridge `h_bridge` (reversible cell) and is stated for a reversible cell at a reaction quotient $Q > 0$; the kernel's `OverpotentialInterface` is not used, no kinetics is modelled, and nothing is asserted about polarized cells. This scope boundary is recorded in `limitations` (it is not a missing premise, so it is not listed in `premise_gaps`).",
+      "mapping_zh": "这是非声称（范围边界），没有对应的 Lean 定理：工件的所有定理都以桥 `h_bridge`（可逆电池）为假设，只对反应商 $Q > 0$ 处的可逆电池陈述；不使用 kernel 的 `OverpotentialInterface`，不含动力学，不对极化电池作任何断言。该范围边界记录在 `limitations`（它不是缺失的前提，故不记入 `premise_gaps`）。",
+      "mapping_en": "This is a non-claim (a scope boundary) and has no Lean theorem of its own: every theorem of the artifact assumes the bridge `h_bridge` (reversible cell) and is stated for a reversible cell at a reaction quotient $Q > 0$; the kernel's `OverpotentialInterface` is not used, no kinetics is modelled, and nothing is asserted about polarized cells. This scope boundary is recorded in `limitations` (it is not a missing premise, so it is not listed in `premise_gaps`)."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Nernst.Examples.testCell_potential ∧ Nernst.Examples.testCell_potential_ne_standard",
+      "kind": "nonvacuous_instance",
+      "detail": "Non-vacuity: `testCell` ($R = F = 1$, $T = 1$, $n = 2$, $E^\\circ = 3$, $Q = e$) satisfies every hypothesis of the primary theorem (`testCell_n_pos`, `testCell_isotherm`, `testCell_bridge`, `testCell_standard`); the primary theorem computes its Nernst potential as $5/2$, and $5/2 \\ne 3 = E^\\circ$: the Nernst correction is nonzero and the conclusion is not a tautology of the form $E^\\circ = E^\\circ$.",
+      "detail_zh": "非空洞性：`testCell`（$R = F = 1$，$T = 1$，$n = 2$，$E^\\circ = 3$，$Q = e$）满足主定理的全部假设（`testCell_n_pos`、`testCell_isotherm`、`testCell_bridge`、`testCell_standard`），由主定理算得其 Nernst 电位为 $5/2$，而 $5/2 \\ne 3 = E^\\circ$：Nernst 修正项不为零，主定理的结论不是 $E^\\circ = E^\\circ$ 型的重言式。",
+      "detail_en": "Non-vacuity: `testCell` ($R = F = 1$, $T = 1$, $n = 2$, $E^\\circ = 3$, $Q = e$) satisfies every hypothesis of the primary theorem (`testCell_n_pos`, `testCell_isotherm`, `testCell_bridge`, `testCell_standard`); the primary theorem computes its Nernst potential as $5/2$, and $5/2 \\ne 3 = E^\\circ$: the Nernst correction is nonzero and the conclusion is not a tautology of the form $E^\\circ = E^\\circ$."
+    },
+    {
+      "check": "Nernst.Examples.testCell_n_pos ∧ Nernst.Examples.testCell_isotherm ∧ Nernst.Examples.testCell_bridge ∧ Nernst.Examples.testCell_standard",
+      "kind": "nonempty_instance",
+      "detail": "Instantiation theorem: `testCell` is an instance of the kernel structure `ElectrochemicalCell` satisfying the card's $n > 0$, and the three equations (reaction isotherm, bridge, standard-state link) hold in it simultaneously. Hence the kernel structure fields together with all card hypotheses (including A8) are consistent and the hypotheses of the primary theorem are satisfiable.",
+      "detail_zh": "实例化定理：`testCell` 是 kernel 结构 `ElectrochemicalCell` 的实例且满足卡片的 $n > 0$，三条方程（反应等温式、桥、标准态桥）在其中同时成立。这说明 kernel 结构字段与卡片全部假设（含 A8）是相容的，主定理的假设不是空的。",
+      "detail_en": "Instantiation theorem: `testCell` is an instance of the kernel structure `ElectrochemicalCell` satisfying the card's $n > 0$, and the three equations (reaction isotherm, bridge, standard-state link) hold in it simultaneously. Hence the kernel structure fields together with all card hypotheses (including A8) are consistent and the hypotheses of the primary theorem are satisfiable."
+    },
+    {
+      "check": "Nernst.Examples.nernst_fails_without_standard_bridge",
+      "kind": "hypothesis_necessity",
+      "detail": "The hypothesis `h_standard` is necessary: `detachedCell` equals the test cell except that $E^\\circ = 4$, so $\\Delta_r G^\\circ = -6$ and $E^\\circ$ violate $\\Delta_r G^\\circ = -nFE^\\circ$. It satisfies $0 < n$, the reaction isotherm and the bridge (`detachedCell_isotherm`, `detachedCell_bridge`), yet $E = 5/2 \\ne 7/2 = $ `potential detachedCell Q`. Hence without the standard-state link the primary theorem fails: the card's implicit $\\Delta_r G^\\circ = -nFE^\\circ$ is a genuine premise (the premise gap), not a consequence of the other premises. This also shows the primary theorem is no identity valid for arbitrary parameters.",
+      "detail_zh": "假设 `h_standard` 是必需的：`detachedCell` 与测试电池相同，只是 $E^\\circ = 4$，于是 $\\Delta_r G^\\circ = -6$ 与 $E^\\circ$ 不满足 $\\Delta_r G^\\circ = -nFE^\\circ$。它满足 $0 < n$、反应等温式与桥（`detachedCell_isotherm`、`detachedCell_bridge`），但 $E = 5/2 \\ne 7/2 = $ `potential detachedCell Q`。因此去掉标准态桥后主定理不成立：卡片未明说的 $\\Delta_r G^\\circ = -nFE^\\circ$ 是真实前提（premise gap），而不是可由其余前提推出的结论。这也说明主定理的证明不是对任意参数都成立的恒等式。",
+      "detail_en": "The hypothesis `h_standard` is necessary: `detachedCell` equals the test cell except that $E^\\circ = 4$, so $\\Delta_r G^\\circ = -6$ and $E^\\circ$ violate $\\Delta_r G^\\circ = -nFE^\\circ$. It satisfies $0 < n$, the reaction isotherm and the bridge (`detachedCell_isotherm`, `detachedCell_bridge`), yet $E = 5/2 \\ne 7/2 = $ `potential detachedCell Q`. Hence without the standard-state link the primary theorem fails: the card's implicit $\\Delta_r G^\\circ = -nFE^\\circ$ is a genuine premise (the premise gap), not a consequence of the other premises. This also shows the primary theorem is no identity valid for arbitrary parameters."
+    },
+    {
+      "check": "Nernst.Examples.strictDecrease_needs_positive_n",
+      "kind": "hypothesis_necessity",
+      "detail": "The card's $n > 0$ is necessary for \"strictly decreasing\": `negativeCell` ($n = -2$, still satisfying the kernel's `n_ne_zero`) has potential $3$ at $Q = 1$ and $7/2$ at $Q = e > 1$, so its potential function is not strictly decreasing on $Q > 0$ (in general `potential_strictMonoOn_of_neg` shows it is strictly increasing for $n < 0$). Hence the monotonicity theorem does not extend to the case $n < 0$ allowed by the kernel structure.",
+      "detail_zh": "卡片的 $n > 0$ 对“严格递减”是必需的：`negativeCell`（$n = -2$，仍满足 kernel 的 `n_ne_zero`）在 $Q = 1$ 处电位为 $3$，在 $Q = e > 1$ 处电位为 $7/2$，故其电位函数在 $Q > 0$ 上不是严格递减的（一般地 `potential_strictMonoOn_of_neg` 证明 $n < 0$ 时严格递增）。因此单调性定理不能推广到 kernel 结构允许的 $n < 0$ 情形。",
+      "detail_en": "The card's $n > 0$ is necessary for \"strictly decreasing\": `negativeCell` ($n = -2$, still satisfying the kernel's `n_ne_zero`) has potential $3$ at $Q = 1$ and $7/2$ at $Q = e > 1$, so its potential function is not strictly decreasing on $Q > 0$ (in general `potential_strictMonoOn_of_neg` shows it is strictly increasing for $n < 0$). Hence the monotonicity theorem does not extend to the case $n < 0$ allowed by the kernel structure."
+    },
+    {
+      "check": "Nernst.Examples.testCell_quotientOf",
+      "kind": "nonvacuous_instance",
+      "detail": "Concrete check of the inversion formula: for the test cell, inverting the potential $5/2$ gives `quotientOf testCell (5/2) = e`, its reaction quotient; i.e. $Q = \\exp(nF(E^\\circ - E)/(RT)) = \\exp(2 \\cdot (3 - 5/2)/1) = e$.",
+      "detail_zh": "反解公式的具体检验：对测试电池由电位 $5/2$ 反解得 `quotientOf testCell (5/2) = e`，正是其反应商；即 $Q = \\exp(nF(E^\\circ - E)/(RT)) = \\exp(2 \\cdot (3 - 5/2)/1) = e$。",
+      "detail_en": "Concrete check of the inversion formula: for the test cell, inverting the potential $5/2$ gives `quotientOf testCell (5/2) = e`, its reaction quotient; i.e. $Q = \\exp(nF(E^\\circ - E)/(RT)) = \\exp(2 \\cdot (3 - 5/2)/1) = e$."
+    },
+    {
+      "check": "Nernst.nernst_equation",
+      "kind": "proof_nondefinitional",
+      "detail": "Proof not definitional: the primary theorem is not `rfl` or a definitional unfolding. Its proof goes through the structure-free core `nernst_formula_of_isotherm_and_bridge`: the reaction isotherm and the two bridges are combined into $nF\\,E = nF\\,E^\\circ - RT\\ln Q$, and $nF$ is cancelled using $nF \\ne 0$ (the kernel's `n_ne_zero` and `F_ne_zero`). Mechanical check: `by rfl` fails on the primary theorem and on the statements of `potential_strictAntiOn` and `potential_quotientOf` (probe `NonDefl.lean`, kept outside the artifact). The axiom audit shows every audited declaration depends only on `propext`, `Classical.choice`, `Quot.sound`.",
+      "detail_zh": "证明非定义展开：主定理不是 `rfl` 或定义展开。证明经无结构核心 `nernst_formula_of_isotherm_and_bridge`：把反应等温式与两条桥合并，得到 $nF\\,E = nF\\,E^\\circ - RT\\ln Q$，再用 $nF \\ne 0$（kernel 的 `n_ne_zero` 与 `F_ne_zero`）消去 $nF$。机械检验：对主定理陈述以及 `potential_strictAntiOn`、`potential_quotientOf` 的陈述，`by rfl` 均失败（探针 `NonDefl.lean`，不在工件内）。公理审计显示全部被审计声明仅依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+      "detail_en": "Proof not definitional: the primary theorem is not `rfl` or a definitional unfolding. Its proof goes through the structure-free core `nernst_formula_of_isotherm_and_bridge`: the reaction isotherm and the two bridges are combined into $nF\\,E = nF\\,E^\\circ - RT\\ln Q$, and $nF$ is cancelled using $nF \\ne 0$ (the kernel's `n_ne_zero` and `F_ne_zero`). Mechanical check: `by rfl` fails on the primary theorem and on the statements of `potential_strictAntiOn` and `potential_quotientOf` (probe `NonDefl.lean`, kept outside the artifact). The axiom audit shows every audited declaration depends only on `propext`, `Classical.choice`, `Quot.sound`."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision": "Reuse of the kernel cell structure with a single kernel import",
+      "decision_zh": "复用 kernel 的电池结构，只 import 一个 kernel 模块",
+      "decision_en": "Reuse of the kernel cell structure with a single kernel import",
+      "detail": "No local cell type: `ChemLean.Kernel.ElectrochemicalCell` already provides `T`/`T_pos`, `n`/`n_ne_zero`, `E_std`, `quotient` (kernel `ReactionQuotient` with `Q_pos`) and positive `R`, `F` (`PhysicalConstants`), and the bridge $\\Delta_r G = -nFE$ is exactly the kernel definition `ElectrochemicalCell.deltaG`. Hence `kernel_imports` is `[\"ChemLean.Kernel.Electrochem\"]`; it transitively provides `Thermo`, `Stoichiometry`, `Units`, `Dimensions` and the basic Mathlib log/exp lemmas, and the artifact only additionally imports the tactic modules it uses — no umbrella `import Mathlib`.",
+      "detail_zh": "电池不另立本地类型：`ChemLean.Kernel.ElectrochemicalCell` 已提供 `T`/`T_pos`、`n`/`n_ne_zero`、`E_std`、`quotient`（kernel `ReactionQuotient`，含 `Q_pos`）与正的 `R`、`F`（`PhysicalConstants`），桥 $\\Delta_r G = -nFE$ 正是 kernel 定义 `ElectrochemicalCell.deltaG`。因此 `kernel_imports` 为 `[\"ChemLean.Kernel.Electrochem\"]`；它传递提供 `Thermo`、`Stoichiometry`、`Units`、`Dimensions` 与 Mathlib 的 log/exp 基本引理，工件只额外按需 import 所用 tactic 模块，无 `import Mathlib` 全量导入。",
+      "detail_en": "No local cell type: `ChemLean.Kernel.ElectrochemicalCell` already provides `T`/`T_pos`, `n`/`n_ne_zero`, `E_std`, `quotient` (kernel `ReactionQuotient` with `Q_pos`) and positive `R`, `F` (`PhysicalConstants`), and the bridge $\\Delta_r G = -nFE$ is exactly the kernel definition `ElectrochemicalCell.deltaG`. Hence `kernel_imports` is `[\"ChemLean.Kernel.Electrochem\"]`; it transitively provides `Thermo`, `Stoichiometry`, `Units`, `Dimensions` and the basic Mathlib log/exp lemmas, and the artifact only additionally imports the tactic modules it uses — no umbrella `import Mathlib`."
+    },
+    {
+      "decision": "`n > 0` as an explicit hypothesis, with an unwrapping theorem",
+      "decision_zh": "$n > 0$ 作为显式假设，并给出解包定理",
+      "decision_en": "`n > 0` as an explicit hypothesis, with an unwrapping theorem",
+      "detail": "The kernel structure only requires $n \\ne 0$; the card's $n > 0$ is not hidden in a structure but is the explicit hypothesis `hn : 0 < cell.n` of the primary theorem. The unwrapping theorem `nernst_formula_of_isotherm_and_bridge` states the core of \"combining the two equations\" for bare reals under the sole assumption $nF \\ne 0$, showing that the Nernst equation itself needs no $n > 0$; the essential role of $n > 0$ is in \"strictly decreasing\" (`slope_pos`, `potential_strictAntiOn`), where it cannot be dropped (`Examples.strictDecrease_needs_positive_n`).",
+      "detail_zh": "kernel 结构只要求 $n \\ne 0$，卡片的 $n > 0$ 不藏进结构，而是主定理的显式假设 `hn : 0 < cell.n`。解包定理 `nernst_formula_of_isotherm_and_bridge` 对裸实数陈述“合并两条方程”的核心，只假设 $nF \\ne 0$，说明 Nernst 方程本身不需要 $n > 0$；$n > 0$ 的实质作用在“严格递减”（`slope_pos`、`potential_strictAntiOn`），且不能去掉（`Examples.strictDecrease_needs_positive_n`）。",
+      "detail_en": "The kernel structure only requires $n \\ne 0$; the card's $n > 0$ is not hidden in a structure but is the explicit hypothesis `hn : 0 < cell.n` of the primary theorem. The unwrapping theorem `nernst_formula_of_isotherm_and_bridge` states the core of \"combining the two equations\" for bare reals under the sole assumption $nF \\ne 0$, showing that the Nernst equation itself needs no $n > 0$; the essential role of $n > 0$ is in \"strictly decreasing\" (`slope_pos`, `potential_strictAntiOn`), where it cannot be dropped (`Examples.strictDecrease_needs_positive_n`)."
+    },
+    {
+      "decision": "The standard-state link kept as an explicit hypothesis, plus the functional reading",
+      "decision_zh": "标准态桥保留为显式假设，并补充函数读法",
+      "decision_en": "The standard-state link kept as an explicit hypothesis, plus the functional reading",
+      "detail": "From the two card equations one only gets $E = -\\Delta_r G^\\circ/(nF) - \\frac{RT}{nF}\\ln Q$; the form involving $E^\\circ$ needs $\\Delta_r G^\\circ = -nFE^\\circ$. The artifact does not hide this relation in a definition but keeps it as the explicit hypothesis `h_standard` of the primary theorem and records it in premise_gaps (resolution: conditional). Two complements are given: `standard_bridge_of_unit_quotient` and `nernst_potential_of_reversible` show that under the functional reading it follows from the card's own premises; `Examples.nernst_fails_without_standard_bridge` shows it cannot be dropped.",
+      "detail_zh": "由两条卡片方程只能得到 $E = -\\Delta_r G^\\circ/(nF) - \\frac{RT}{nF}\\ln Q$；含 $E^\\circ$ 的形式需要 $\\Delta_r G^\\circ = -nFE^\\circ$。工件不把该关系藏进定义，而是作为主定理的显式假设 `h_standard`，并记入 premise_gaps（resolution: conditional）。同时给出两点说明：`standard_bridge_of_unit_quotient` 与 `nernst_potential_of_reversible` 证明在函数读法下它由卡片自身前提导出；`Examples.nernst_fails_without_standard_bridge` 证明它不可省略。",
+      "detail_en": "From the two card equations one only gets $E = -\\Delta_r G^\\circ/(nF) - \\frac{RT}{nF}\\ln Q$; the form involving $E^\\circ$ needs $\\Delta_r G^\\circ = -nFE^\\circ$. The artifact does not hide this relation in a definition but keeps it as the explicit hypothesis `h_standard` of the primary theorem and records it in premise_gaps (resolution: conditional). Two complements are given: `standard_bridge_of_unit_quotient` and `nernst_potential_of_reversible` show that under the functional reading it follows from the card's own premises; `Examples.nernst_fails_without_standard_bridge` shows it cannot be dropped."
+    },
+    {
+      "decision": "Sign, unit and reference-state conventions",
+      "decision_zh": "符号、单位与参考态约定",
+      "decision_en": "Sign, unit and reference-state conventions",
+      "detail": "The card's bridge $\\Delta_r G = -nFE$ fixes the IUPAC reduction-potential convention, matching the kernel definition `ElectrochemicalCell.deltaG` and its convention string; the Nernst slope is $RT/(nF)$. The kernel structure `ElectrochemicalCell` only requires $n \\ne 0$, whereas the card requires $n > 0$; the artifact adds it as the explicit hypothesis `hn : 0 < cell.n` (the structure-free core `nernst_formula_of_isotherm_and_bridge` shows that the equation itself needs only $nF \\ne 0$). The reaction quotient $Q$ is a dimensionless positive real (kernel `ReactionQuotient`), with $Q = 1$ the standard state; all quantities are real numbers in coherent SI units. These conventions are not missing physical premises but only fix the reading, so they are not listed in `premise_gaps`.",
+      "detail_zh": "卡片的桥 $\\Delta_r G = -nFE$ 固定 IUPAC 还原电位约定，与 kernel 定义 `ElectrochemicalCell.deltaG` 及其约定串一致；Nernst 斜率为 $RT/(nF)$。kernel 结构 `ElectrochemicalCell` 只要求 $n \\ne 0$，卡片要求 $n > 0$，工件把它作为显式假设 `hn : 0 < cell.n` 加入（无结构核心 `nernst_formula_of_isotherm_and_bridge` 表明方程本身只需 $nF \\ne 0$）。反应商 $Q$ 取无量纲的正实数（kernel `ReactionQuotient`），$Q = 1$ 对应标准态；所有量均为相干 SI 单位下的实数。这些约定不是缺失的物理前提，只固定读法，故不记入 `premise_gaps`。",
+      "detail_en": "The card's bridge $\\Delta_r G = -nFE$ fixes the IUPAC reduction-potential convention, matching the kernel definition `ElectrochemicalCell.deltaG` and its convention string; the Nernst slope is $RT/(nF)$. The kernel structure `ElectrochemicalCell` only requires $n \\ne 0$, whereas the card requires $n > 0$; the artifact adds it as the explicit hypothesis `hn : 0 < cell.n` (the structure-free core `nernst_formula_of_isotherm_and_bridge` shows that the equation itself needs only $nF \\ne 0$). The reaction quotient $Q$ is a dimensionless positive real (kernel `ReactionQuotient`), with $Q = 1$ the standard state; all quantities are real numbers in coherent SI units. These conventions are not missing physical premises but only fix the reading, so they are not listed in `premise_gaps`."
+    },
+    {
+      "decision": "Two local provisional definitions; kernel_gaps left empty",
+      "decision_zh": "两个本地 provisional 定义，kernel_gaps 留空",
+      "decision_en": "Two local provisional definitions; kernel_gaps left empty",
+      "detail": "kernel-1.0.0 has no Nernst potential function or its inverse, so `Nernst.potential` and `Nernst.quotientOf` are given as local provisional definitions and listed in `provisional_definitions`. They are specific to this theory and cannot confidently be expected to be reused across several theories, so no kernel gap is registered (left empty by default as the discipline prescribes); the existing open gaps at `/api/kernel` contain no synonymous entry either.",
+      "detail_zh": "kernel-1.0.0 没有 Nernst 电位函数及其反解，故 `Nernst.potential` 与 `Nernst.quotientOf` 作为本地 provisional 定义给出，并登记在 `provisional_definitions`。它们是本理论专用的量，目前不能确信会跨多条理论复用，因此不登记 kernel gap（按纪律默认留空）；`/api/kernel` 现有 open gap 中也没有同义条目。",
+      "detail_en": "kernel-1.0.0 has no Nernst potential function or its inverse, so `Nernst.potential` and `Nernst.quotientOf` are given as local provisional definitions and listed in `provisional_definitions`. They are specific to this theory and cannot confidently be expected to be reused across several theories, so no kernel gap is registered (left empty by default as the discipline prescribes); the existing open gaps at `/api/kernel` contain no synonymous entry either."
+    }
+  ],
+  "units_conventions": "All Lean quantities are real numbers in the coherent SI system: $R$ in J·mol⁻¹·K⁻¹, $T$ in K, $F$ in C·mol⁻¹, $n$ dimensionless (electrons transferred per mole of reaction; the card requires $n>0$, modelled as a positive real), $E$ and $E^\\circ$ in V, $\\Delta_r G$ and $\\Delta_r G^\\circ$ in J·mol⁻¹, and the reaction quotient $Q$ dimensionless (activity quotient relative to the standard state, as in the kernel `ReactionQuotient` convention). The Nernst slope $RT/(nF)$ therefore has units J·C⁻¹ = V, consistent with the potential. The sign convention is the IUPAC reduction-potential convention $\\Delta_r G = -nFE$, matching the kernel definition `ElectrochemicalCell.deltaG` and its convention string. Reference state: the standard state is $Q = 1$; $E^\\circ$ is the potential and $\\Delta_r G^\\circ$ the reaction Gibbs energy in the standard state; the artifact does not fix numerical values of the standard-state pressure or temperature.",
+  "units_conventions_zh": "全部 Lean 量均为相干 SI 单位制下的实数：$R$ 取 J·mol⁻¹·K⁻¹，$T$ 取 K，$F$ 取 C·mol⁻¹，$n$ 无量纲（每摩尔反应转移的电子数；卡片要求 $n>0$，建模为正实数），$E$ 与 $E^\\circ$ 取 V，$\\Delta_r G$ 与 $\\Delta_r G^\\circ$ 取 J·mol⁻¹，反应商 $Q$ 无量纲（相对标准态的活度商，与 kernel `ReactionQuotient` 的约定一致）。Nernst 斜率 $RT/(nF)$ 的单位为 J·C⁻¹ = V，与电位一致。符号约定取 IUPAC 还原电位约定 $\\Delta_r G = -nFE$，与 kernel 定义 `ElectrochemicalCell.deltaG` 及其约定串一致。参考态：标准态对应 $Q = 1$，$E^\\circ$ 是标准态下的电位、$\\Delta_r G^\\circ$ 是标准态下的反应 Gibbs 能；工件不固定标准态的压力或温度数值。",
+  "units_conventions_en": "All Lean quantities are real numbers in the coherent SI system: $R$ in J·mol⁻¹·K⁻¹, $T$ in K, $F$ in C·mol⁻¹, $n$ dimensionless (electrons transferred per mole of reaction; the card requires $n>0$, modelled as a positive real), $E$ and $E^\\circ$ in V, $\\Delta_r G$ and $\\Delta_r G^\\circ$ in J·mol⁻¹, and the reaction quotient $Q$ dimensionless (activity quotient relative to the standard state, as in the kernel `ReactionQuotient` convention). The Nernst slope $RT/(nF)$ therefore has units J·C⁻¹ = V, consistent with the potential. The sign convention is the IUPAC reduction-potential convention $\\Delta_r G = -nFE$, matching the kernel definition `ElectrochemicalCell.deltaG` and its convention string. Reference state: the standard state is $Q = 1$; $E^\\circ$ is the potential and $\\Delta_r G^\\circ$ the reaction Gibbs energy in the standard state; the artifact does not fix numerical values of the standard-state pressure or temperature.",
+  "bridge_targets": [
+    {
+      "target": "ChemLean.Kernel.EquilibriumInterface.deltaGStd",
+      "note": "Combining A8 with the kernel's `EquilibriumInterface.deltaGStd` ($\\Delta_r G^\\circ = -RT\\ln K$) gives $E = \\frac{RT}{nF}\\ln\\frac{K}{Q}$, hence $E = 0$ at equilibrium $Q = K$, consistent with the kernel's `ElectrochemicalCell.deltaG_eq_zero_iff`. The card does not claim this corollary and the artifact does not prove it; it is registered only as a target for later relation analysis.",
+      "note_zh": "把 A8 与 kernel 的 `EquilibriumInterface.deltaGStd`（$\\Delta_r G^\\circ = -RT\\ln K$）结合，可得 $E = \\frac{RT}{nF}\\ln\\frac{K}{Q}$，从而在平衡 $Q = K$ 处 $E = 0$，与 kernel 的 `ElectrochemicalCell.deltaG_eq_zero_iff` 一致。卡片未声称该推论，工件未证明它；这里只登记为后续关系分析的目标。",
+      "note_en": "Combining A8 with the kernel's `EquilibriumInterface.deltaGStd` ($\\Delta_r G^\\circ = -RT\\ln K$) gives $E = \\frac{RT}{nF}\\ln\\frac{K}{Q}$, hence $E = 0$ at equilibrium $Q = K$, consistent with the kernel's `ElectrochemicalCell.deltaG_eq_zero_iff`. The card does not claim this corollary and the artifact does not prove it; it is registered only as a target for later relation analysis."
+    },
+    {
+      "target": "ChemLean.Kernel.OverpotentialInterface",
+      "note": "The Nernst potential is the equilibrium potential `E_eq` (of the kernel `OverpotentialInterface`) of electrode-kinetics theories such as Butler–Volmer and Tafel. The card explicitly makes no claim about non-equilibrium polarized cells and the artifact does not use `OverpotentialInterface`; this connection is registered only as a relation-analysis target and requires additional bridge premises.",
+      "note_zh": "Nernst 电位是 Butler–Volmer、Tafel 等电极动力学理论中的平衡电位 `E_eq`（kernel `OverpotentialInterface` 的 `E_eq`）。卡片明确不声称非平衡极化体系，工件未使用 `OverpotentialInterface`；该连接只登记为关系分析目标，需要额外的桥前提。",
+      "note_en": "The Nernst potential is the equilibrium potential `E_eq` (of the kernel `OverpotentialInterface`) of electrode-kinetics theories such as Butler–Volmer and Tafel. The card explicitly makes no claim about non-equilibrium polarized cells and the artifact does not use `OverpotentialInterface`; this connection is registered only as a relation-analysis target and requires additional bridge premises."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation": "Reversible (zero-current) cells only",
+      "limitation_zh": "仅限可逆（零电流）电池",
+      "limitation_en": "Reversible (zero-current) cells only",
+      "detail": "The artifact covers only the reversible cell stated by the card: the bridge `h_bridge` holds and the potential equals the reversible EMF. Current, overpotential, electrode kinetics and polarization are out of scope and nothing is asserted about them (the card's \"Non-equilibrium polarized cells are not claimed\"; `potential_strictMonoOn_of_neg` and `Examples.strictDecrease_needs_positive_n` further show that \"strictly decreasing\" does not extend to $n < 0$). This is a scope boundary rather than a missing premise, so it is not listed in `premise_gaps`.",
+      "detail_zh": "工件只覆盖卡片所述的可逆电池：桥 `h_bridge` 成立、电位等于可逆电动势。电流、过电位、电极动力学与极化都不在范围内，工件对它们不作任何断言（卡片的“不声称非平衡极化体系”；`potential_strictMonoOn_of_neg` 与 `Examples.strictDecrease_needs_positive_n` 另说明“严格递减”不能推广到 $n < 0$）。这是范围边界而非缺失的前提，故不记入 `premise_gaps`。",
+      "detail_en": "The artifact covers only the reversible cell stated by the card: the bridge `h_bridge` holds and the potential equals the reversible EMF. Current, overpotential, electrode kinetics and polarization are out of scope and nothing is asserted about them (the card's \"Non-equilibrium polarized cells are not claimed\"; `potential_strictMonoOn_of_neg` and `Examples.strictDecrease_needs_positive_n` further show that \"strictly decreasing\" does not extend to $n < 0$). This is a scope boundary rather than a missing premise, so it is not listed in `premise_gaps`."
+    },
+    {
+      "limitation": "The standard-state link is a conditional explicit hypothesis",
+      "limitation_zh": "标准态桥是有条件的显式假设",
+      "limitation_en": "The standard-state link is a conditional explicit hypothesis",
+      "detail": "The primary theorem and its consequences carry `h_standard` ($\\Delta_r G^\\circ = -nFE^\\circ$) as an explicit hypothesis (premise gap, resolution: conditional). Only under the functional reading — both card equations hold at every $Q > 0$ and $E^\\circ$ is the potential at $Q = 1$ — does it follow from the card's own premises (`standard_bridge_of_unit_quotient`).",
+      "detail_zh": "主定理及由它导出的定理都以 `h_standard`（$\\Delta_r G^\\circ = -nFE^\\circ$）为显式假设（premise gap，resolution: conditional）。只有在“两条卡片方程对一切 $Q > 0$ 成立、$E^\\circ$ 是 $Q = 1$ 处的电位”的函数读法下，它才由卡片自身前提导出（`standard_bridge_of_unit_quotient`）。",
+      "detail_en": "The primary theorem and its consequences carry `h_standard` ($\\Delta_r G^\\circ = -nFE^\\circ$) as an explicit hypothesis (premise gap, resolution: conditional). Only under the functional reading — both card equations hold at every $Q > 0$ and $E^\\circ$ is the potential at $Q = 1$ — does it follow from the card's own premises (`standard_bridge_of_unit_quotient`)."
+    },
+    {
+      "limitation": "Abstract reaction quotient",
+      "limitation_zh": "抽象的反应商",
+      "limitation_en": "Abstract reaction quotient",
+      "detail": "The reaction isotherm $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ is taken directly as a card premise; the reaction quotient `Q` is an abstract positive real of the kernel `ReactionQuotient`, and the artifact does not construct $Q$ from activities, partial pressures or concentrations, nor discuss non-ideality.",
+      "detail_zh": "反应等温式 $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ 作为卡片前提直接取为假设；反应商 `Q` 是 kernel `ReactionQuotient` 的抽象正实数，工件不由活度、分压或浓度构造 $Q$，也不讨论其非理想性。",
+      "detail_en": "The reaction isotherm $\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q$ is taken directly as a card premise; the reaction quotient `Q` is an abstract positive real of the kernel `ReactionQuotient`, and the artifact does not construct $Q$ from activities, partial pressures or concentrations, nor discuss non-ideality."
+    }
+  ]
+}
