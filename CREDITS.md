@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `fc28e729e3987e605a7688225f55fc0768e18b69`
-- Generated from commit date: `2026-12-02T20:25:06+08:00`
-- Theories: 8
-- Accepted submissions: 8
+- Source commit: `ac67fb93c313ab0619135589941853298606376f`
+- Generated from commit date: `2026-12-02T21:56:30+08:00`
+- Theories: 9
+- Accepted submissions: 9
 
 ## Trust and verification
 
@@ -81,6 +81,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e1aa5cc317e3da144baede88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000119 · Clausius–Clapeyron相共存方程
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c07fd67e57c638d14085f408` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
 
 ### TH-000124 · 正则系综配分函数与热力学响应
 
