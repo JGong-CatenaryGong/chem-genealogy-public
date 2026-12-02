@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `725db265acec5bdf0cafd67a4b55ca19281d2647`
-- Generated from commit date: `2026-12-02T17:32:10+08:00`
-- Theories: 3
-- Accepted submissions: 3
+- Source commit: `48565eb90f7823a467c30ec36b94e6867dcac0c1`
+- Generated from commit date: `2026-12-02T18:53:34+08:00`
+- Theories: 4
+- Accepted submissions: 4
 
 ## Trust and verification
 
@@ -36,6 +36,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_fba6407118bcdd0bc14a22ef` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000029 · Goldschmidt 规则
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_21ef4b762c0998c666ec1a74` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000124 · 正则系综配分函数与热力学响应
 
