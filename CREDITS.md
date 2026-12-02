@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `b97df467d7ea5ea49233a5698422ab716dd26fe3`
-- Generated from commit date: `2026-12-03T03:19:00+08:00`
-- Theories: 14
-- Accepted submissions: 14
+- Source commit: `f4cbae3f1cf003a1988096ec2992542f009c3c95`
+- Generated from commit date: `2026-12-03T03:32:29+08:00`
+- Theories: 15
+- Accepted submissions: 15
 
 ## Trust and verification
 
@@ -126,6 +126,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e1aa5cc317e3da144baede88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000114 · Gibbs相律
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_39fc7a663cb0dbe243d59c6b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
 
 ### TH-000119 · Clausius–Clapeyron相共存方程
 
