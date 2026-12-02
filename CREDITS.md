@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `b0814f931657a3c816c6c96945ad142f5462547a`
-- Generated from commit date: `2026-12-03T04:55:50+08:00`
-- Theories: 17
-- Accepted submissions: 18
+- Source commit: `1d01ffe27a8cb39f9b6698fd6bfb8d159b4d6cb3`
+- Generated from commit date: `2026-12-03T05:15:23+08:00`
+- Theories: 18
+- Accepted submissions: 19
 
 ## Trust and verification
 
@@ -54,6 +54,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_fc52ffc8e40e14482cce4316` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000019 · 非竞争性抑制
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_9c6b0f99802e378381b1fff7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `glm-5.3` | `opencode 1.14.19` | mismatch |
 
 ### TH-000020 · 准稳态近似
 
