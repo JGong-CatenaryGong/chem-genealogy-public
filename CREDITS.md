@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `95a4d347ce2b3ab87db6cfaa41441d620646dee2`
-- Generated from commit date: `2026-12-03T01:58:48+08:00`
-- Theories: 12
-- Accepted submissions: 12
+- Source commit: `c2102381ac2ae85037f4e43b23de696060cce41e`
+- Generated from commit date: `2026-12-03T02:36:36+08:00`
+- Theories: 13
+- Accepted submissions: 13
 
 ## Trust and verification
 
@@ -72,6 +72,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_21ef4b762c0998c666ec1a74` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000032 · Kasha 规则
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2ea1981f55bf59d5148861d8` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 
 ### TH-000033 · Kasha–Vavilov 规则
 
