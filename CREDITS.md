@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `34088ebb7703ce54cef133bd92466195182b4c9a`
-- Generated from commit date: `2026-12-03T01:34:19+08:00`
-- Theories: 11
-- Accepted submissions: 11
+- Source commit: `95a4d347ce2b3ab87db6cfaa41441d620646dee2`
+- Generated from commit date: `2026-12-03T01:58:48+08:00`
+- Theories: 12
+- Accepted submissions: 12
 
 ## Trust and verification
 
@@ -72,6 +72,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_21ef4b762c0998c666ec1a74` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000033 · Kasha–Vavilov 规则
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_898aeef261bd6266d3eab5ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000038 · Stern–Volmer 猝灭理论
 
