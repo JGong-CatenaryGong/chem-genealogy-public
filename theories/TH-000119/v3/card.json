@@ -1,0 +1,124 @@
+{
+  "abbreviation": "CLAPEYRON",
+  "credit": {
+    "affiliation": null,
+    "mode": "named",
+    "name": "Platform Admin"
+  },
+  "description": "The Clausius–Clapeyron equation determines the slope of a two-phase coexistence curve from entropy and volume changes. It follows from continuity of chemical potential across the boundary and reduces to a logarithmic vapor-pressure relation under ideal-vapor and negligible-liquid-volume approximations.",
+  "description_zh": "Clausius–Clapeyron方程由熵变和体积变化确定两相共存曲线的斜率。它来自相界两侧化学势的连续性;在理想蒸气且液体体积可忽略的近似下,可化为蒸气压的对数关系。",
+  "domains": [
+    "1606"
+  ],
+  "name": "Clausius–Clapeyron Phase-Coexistence Equation",
+  "name_zh": "Clausius–Clapeyron相共存方程",
+  "origin_type": "literature_reported",
+  "references": [
+    {
+      "citation": "Clausius-Clapeyron relation - Wikipedia (lead section and 'Ideal gas approximation at low temperatures')",
+      "doi_or_url": "https://en.wikipedia.org/wiki/Clausius%E2%80%93Clapeyron_relation",
+      "type": "wiki"
+    }
+  ],
+  "reported_status": "reported",
+  "schema_version": "theory-card-v1",
+  "scope": {
+    "assumptions": [],
+    "model_class": "smooth two-phase chemical-potential coexistence model",
+    "non_claims": [
+      "No additional claims beyond the submitted statement."
+    ],
+    "non_models": [],
+    "objects": [],
+    "premise_gaps": [
+      {
+        "affected_results": [
+          "Clapeyron.clapeyron_slope",
+          "Clapeyron.clapeyron_slope_enthalpy",
+          "Clapeyron.vapor_pressure_log_derivative"
+        ],
+        "category": "model_assumption",
+        "description_en": "The card states chemical-potential continuity and the slope formula but does not explicitly list differentiability, the chain rule, or ∂μ/∂T=-S and ∂μ/∂p=V. `PhaseAlongCurve.hasDerivAt_chemicalPotential` retains these as an explicit field, while `clapeyron_slope_unpacked` exposes two separate derivative hypotheses.",
+        "description_zh": "理论卡说明化学势连续并给出斜率公式，但没有显式列出可微性、链式法则以及 ∂μ/∂T=-S、∂μ/∂p=V。`PhaseAlongCurve.hasDerivAt_chemicalPotential` 将这些内容保留为显式字段，`clapeyron_slope_unpacked` 进一步以两个独立导数假设导出结论。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_c07fd67e57c638d14085f408"
+      },
+      {
+        "affected_results": [
+          "Clapeyron.clapeyron_slope_enthalpy",
+          "Clapeyron.vapor_pressure_log_derivative"
+        ],
+        "category": "model_assumption",
+        "description_en": "Passing from the entropy form to the enthalpy form requires ΔS=H/T with one transition direction. The card states the resulting equality but does not formalize a derivation of this thermodynamic bridge, so `clapeyron_slope_enthalpy` keeps it as the explicit hypothesis `hΔS` rather than pretending that chemical-potential equality alone implies it.",
+        "description_zh": "从熵形式转为焓形式需要同一相变方向下的 ΔS=H/T。卡片给出最终等式，但未形式化该热力学桥的推导，因此 `clapeyron_slope_enthalpy` 将其作为显式假设 `hΔS`，没有假装仅由化学势相等推出。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_c07fd67e57c638d14085f408"
+      },
+      {
+        "affected_results": [
+          "Clapeyron.vapor_pressure_log_derivative",
+          "Clapeyron.constant_enthalpy_vapor_pressure"
+        ],
+        "category": "model_assumption",
+        "description_en": "The card's ΔV≈V_v≈RT/p is approximate, whereas a Lean equality is exact. The artifact adopts the exact bridge equality ΔV=RT/p only inside the declared ideal-vapor, negligible-liquid-volume model; it supplies no approximation error bound and does not extend this equality to nonideal vapor.",
+        "description_zh": "卡片的 ΔV≈V_v≈RT/p 是近似，而 Lean 等式必须精确。工件在明确声明的理想蒸气、忽略液体体积模型内采用精确桥等式 ΔV=RT/p；没有给出近似误差界，也不将该等式推广到非理想蒸气。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_c07fd67e57c638d14085f408"
+      },
+      {
+        "affected_results": [
+          "Clapeyron.clapeyron_slope",
+          "Clapeyron.clapeyron_slope_enthalpy",
+          "Clapeyron.vapor_pressure_log_derivative",
+          "Clapeyron.constant_enthalpy_vapor_pressure"
+        ],
+        "category": "applicability",
+        "description_en": "Division and the real logarithm require additional nondegeneracy: ΔV≠0 in the general formula and R>0, T>0, p>0 in the vapor-pressure form. These are explicit hypotheses or projections of `PhysicalConstants`; in particular, they preclude directly applying the finite-slope formula when the denominator tends to zero at a critical point.",
+        "description_zh": "除法和实对数要求额外非退化条件：一般公式中 ΔV≠0；蒸气压形式中 R>0、T>0、p>0。它们均作为显式假设或由 `PhysicalConstants` 字段投影得到，尤其排除了临界点处分母趋于零时直接套用有限斜率公式的情况。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_c07fd67e57c638d14085f408"
+      },
+      {
+        "affected_results": [
+          "Clapeyron.constant_enthalpy_vapor_pressure"
+        ],
+        "category": "model_assumption",
+        "description_en": "The two-point integrated formula requires a connected open domain of positive temperatures containing T₁ and T₂ on which the constant-H logarithmic differential law holds pointwise, with positive pressures at both endpoints. The card's concise statement does not explicitly list this domain regularity; `domain`, `hopen`, `hconn`, `hpos`, `hlog`, `hp₁`, and `hp₂` in `constant_enthalpy_vapor_pressure` retain these conditions without strengthening the law to all positive temperatures.",
+        "description_zh": "两点积分式需要一个包含 T₁、T₂ 的正温度连通开域，使恒定 H 的对数微分定律在该开域逐点成立，并且两端点压力为正。卡片只作简要陈述，未显式列出区域正则性；`constant_enthalpy_vapor_pressure` 的 `domain`、`hopen`、`hconn`、`hpos`、`hlog`、`hp₁`、`hp₂` 保留了这些条件，且未把定律加强为所有正温度均成立。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_c07fd67e57c638d14085f408"
+      },
+      {
+        "affected_results": [
+          "Clapeyron.clapeyron_slope",
+          "Clapeyron.clapeyron_slope_enthalpy",
+          "Clapeyron.vapor_pressure_log_derivative",
+          "Clapeyron.constant_enthalpy_vapor_pressure"
+        ],
+        "category": "convention",
+        "description_en": "The card requires consistent molar or mass units without fixing a particular system. The artifact defaults to coherent molar units and also permits a consistent mass basis throughout; all Lean quantities are real numbers, while units, pressure reference, and the β→α difference direction are interface conventions with no automatic unit conversion.",
+        "description_zh": "卡片要求一致的摩尔或质量单位但不固定具体单位制。工件默认使用协调摩尔单位，也允许整体使用一致质量单位；Lean 中所有量为实数，单位、参考压力基准和 β→α 的差值方向由接口约定，不进行自动单位换算。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_c07fd67e57c638d14085f408"
+      }
+    ],
+    "premises": []
+  },
+  "statement_en": "Along coexistence of phases α and β at fixed amounts and composition, $\\mu^\\alpha[T,p(T)]=\\mu^\\beta[T,p(T)]$ implies $dp/dT=(S^\\alpha-S^\\beta)/(V^\\alpha-V^\\beta)=\\Delta S/\\Delta V=\\Delta H/(T\\Delta V)$, where all differences use the same transition direction and consistent molar or mass units. For liquid–vapor equilibrium with an ideal vapor, $\\Delta V\\approx V_v\\approx RT/p$, giving $d\\ln p/dT=\\Delta H_{vap}/(RT^2)$. If $\\Delta H_{vap}$ is constant, $\\ln(p_2/p_1)=-\\Delta H_{vap}/R(1/T_2-1/T_1)$. Near critical points, with large volume changes in the denominator approaching zero or with strongly nonideal vapor, the approximate form must be replaced by the general equation.",
+  "statement_zh": "对固定组元与组成的α、β两相共存,由$\\mu^\\alpha[T,p(T)]=\\mu^\\beta[T,p(T)]$得$dp/dT=(S^\\alpha-S^\\beta)/(V^\\alpha-V^\\beta)=\\Delta S/\\Delta V=\\Delta H/(T\\Delta V)$,各差值须采用相同相变方向及一致的摩尔或质量单位。液-气平衡中若蒸气理想且$\\Delta V\\approx V_v\\approx RT/p$,则$d\\ln p/dT=\\Delta H_{vap}/(RT^2)$。若$\\Delta H_{vap}$恒定,有$\\ln(p_2/p_1)=-\\Delta H_{vap}/R(1/T_2-1/T_1)$。接近临界点或蒸气强烈非理想时,必须回到一般方程,不能直接使用近似式。",
+  "theory_no": "TH-000119",
+  "topics": {
+    "primary": "t17",
+    "secondary": [],
+    "status": "assigned",
+    "taxonomy_version": "topic-v1"
+  },
+  "version": 3,
+  "visibility": "public"
+}
