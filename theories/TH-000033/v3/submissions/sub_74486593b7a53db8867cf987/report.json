@@ -1,0 +1,330 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Result_unpacked",
+        "ChemRelation.Result_kasha_only",
+        "ChemRelation.Result_zero_set_only",
+        "ChemRelation.Result_general_lowest_emitting",
+        "ChemRelation.small_ladder_exact_yield_agreement"
+      ],
+      "resolution": "conditional",
+      "description_zh": "桥前提 BP1（`ChemRelation.RateTableAlignment`）：左卡使用自然数索引 `0..N`（最低激发态为 `0`），右卡使用 $1 \\le n \\le M$ 并以 `Fin M` 编码。跨理论比较要求 $M = N + 1$、逐能级速率表一致 （`L.rad n = rad n.1` 与 `L.ic n = ic n.1`）以及一致的一级速率单位（$\\mathrm{s}^{-1}$）。该对齐作为显式假设保留在所有关系定理中，并由 `toLevelSystem_aligned` 与 `extend_aligned` 双向实例化。",
+      "description_en": "Bridge premise BP1 (`ChemRelation.RateTableAlignment`): Left indexes levels by `0..N` (lowest excited state `0`), whereas Right states $1 \\le n \\le M$ encoded as `Fin M`. Relating the two requires $M = N + 1$, identical per-level rate tables (`L.rad n = rad n.1`, `L.ic n = ic n.1`), and a coherent first-order rate unit ($\\mathrm{s}^{-1}$). Retained as an explicit hypothesis in every relation theorem and instantiated bidirectionally by `toLevelSystem_aligned` and `extend_aligned`."
+    },
+    {
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Result_unpacked",
+        "ChemRelation.Result_kasha_only"
+      ],
+      "resolution": "conditional",
+      "description_zh": "桥前提 BP2（`ChemRelation.LowestLevelEmits`，$0 < \\mathrm{rad}_0$）：左侧硬编码索引 `0` 为最低激发态，右侧卡片级主定理要求参考能级 `s` 满足 `Kasha.LevelSystem.IsLowestEmitting L s`。若不假设 $0 < \\mathrm{rad}_0$，则两类反例破坏等价：当更高能级发光时（`Kasha.Examples.shiftedSystem`，$s = 1$），右侧 `KashaBehavior 1` 成立而左侧 `KashaRule` 与 `VavilovUpTo` 均失败（`ChemRelation.exclusion_dark_lowest_state`）；当全部能级不发光时，左侧两者平凡成立而右侧不存在最低发射能级（`ChemRelation.exclusion_all_dark_no_lowest_emitting`）。定理 `ChemRelation.Result_general_lowest_emitting` 给出了不假定 $s = 0$ 时的精确刻画 `s = 0 ∧ L.KashaBehavior s`。",
+      "description_en": "Bridge premise BP2 (`ChemRelation.LowestLevelEmits`, $0 < \\mathrm{rad}_0$): Left hardcodes level `0` as the lowest excited state, whereas Right's card-level theorems require `s` to satisfy `Kasha.LevelSystem.IsLowestEmitting L s`. Without $0 < \\mathrm{rad}_0$, equivalence fails in two ways: when a higher level is lowest-emitting (`Kasha.Examples.shiftedSystem`, $s = 1$), Right's `KashaBehavior 1` holds while Left's `KashaRule` and `VavilovUpTo` fail (`ChemRelation.exclusion_dark_lowest_state`); when no level emits (`darkRad`), Left holds vacuously while Right has no lowest emitting level (`ChemRelation.exclusion_all_dark_no_lowest_emitting`). `ChemRelation.Result_general_lowest_emitting` gives the exact characterization `s = 0 ∧ L.KashaBehavior s` for arbitrary `s`."
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Result_unpacked",
+        "ChemRelation.Result_general_lowest_emitting"
+      ],
+      "resolution": "conditional",
+      "description_zh": "桥前提 BP3（`ChemRelation.LowestLevelLossy`，$0 < \\mathrm{ic}_0$，源自左卡 A2）：右侧 `Kasha.LevelSystem` 允许 $\\mathrm{ic}_0 = 0$。在无损耗边界 $\\mathrm{ic}_0 = 0$ 处，`KashaRule ↔ KashaBehavior 0` 及正向 `KashaBehavior 0 → VavilovUpTo` 仍然成立（`ChemRelation.Result_kasha_only`），但反向 `VavilovUpTo → KashaBehavior 0` 破裂（`ChemRelation.exclusion_lossless_boundary`）。因此 $0 < \\mathrm{ic}_0$ 是完整四方等价的必要显式前提。",
+      "description_en": "Bridge premise BP3 (`ChemRelation.LowestLevelLossy`, $0 < \\mathrm{ic}_0$, inherited from Left A2): Right's `Kasha.LevelSystem` permits $\\mathrm{ic}_0 = 0$. At the lossless boundary $\\mathrm{ic}_0 = 0$, `KashaRule ↔ KashaBehavior 0` and `KashaBehavior 0 → VavilovUpTo` still hold (`ChemRelation.Result_kasha_only`), but the converse `VavilovUpTo → KashaBehavior 0` fails (`ChemRelation.exclusion_lossless_boundary`). Hence $0 < \\mathrm{ic}_0$ is an essential explicit premise for the full 4-way equivalence."
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Result_unpacked",
+        "ChemRelation.Result_kasha_only",
+        "ChemRelation.Result_zero_set_only",
+        "ChemRelation.witness_quantitative_strict_gap"
+      ],
+      "resolution": "conditional",
+      "description_zh": "继承自双方的模型假设分歧：左侧采用承袭自 PhotoLean 的有限级联分支概率模型（`KashaVavilov.upperYield` 含级联布居因子且恒 $\\le 1$），右侧采用无布居权重的本征能级发射贡献简单和（`Kasha.LevelSystem.upperYield` 可随 $N$ 无界增长）；两者均未从含时速率方程推导。本工件仅证明两模型在零漏失边界（`upperYield = 0`）上的逻辑等价以及普遍不等式 $\\Phi_{\\mathrm{upper}}^{\\mathrm{KV}}(N) \\le U_{\\mathrm{upper}}^{\\mathrm{K}}(L, 0)$，并显式证明在 `Kasha.Examples.uniformSystem 3` 上两者数值严格分离（$3/4 < 1$）。",
+      "description_en": "Inherited divergence of kinetic model assumptions from both endpoints: Left uses the finite cascade branching model inherited from PhotoLean (`KashaVavilov.upperYield` carries cascade weights and is bounded by $1$), whereas Right uses the unweighted sum of intrinsic emission contributions (`Kasha.LevelSystem.upperYield`, unbounded in $N$); neither is derived from time-dependent ODEs. This artifact proves only their logical equivalence at the zero-leak boundary (`upperYield = 0`) and the universal inequality $\\Phi_{\\mathrm{upper}}^{\\mathrm{KV}}(N) \\le U_{\\mathrm{upper}}^{\\mathrm{K}}(L, 0)$, while explicitly proving strict numerical separation ($3/4 < 1$) on `Kasha.Examples.uniformSystem 3`."
+    },
+    {
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.witness_anti_kasha_and_vavilovAt",
+        "ChemRelation.exclusion_kashaBehavior_not_implies_vavilovAt"
+      ],
+      "resolution": "resolved",
+      "description_zh": "继承自左侧的前提缺口 #2：等价关系仅对闭式谓词 `KashaVavilov.VavilovUpTo rad ic N` 成立，不能推广至单步谓词 `KashaVavilov.VavilovAt rad ic N`。本工件在显式满足 `bridgePremise` 的实例上证明单步 `VavilovAt` 与右侧 `KashaBehavior 0` 双向独立（反例分别为 `kashaNotVavilovRad` 与右侧 `Kasha.Examples.antiKashaSystem`）。",
+      "description_en": "Inherited from Left premise gap #2: the equivalence holds strictly for the closed predicate `KashaVavilov.VavilovUpTo rad ic N`, not for one-step `KashaVavilov.VavilovAt rad ic N`. This artifact proves two-way independence between one-step `VavilovAt` and Right `KashaBehavior 0` even inside `bridgePremise` (witnessed by `kashaNotVavilovRad` and Right's `Kasha.Examples.antiKashaSystem`)."
+    }
+  ],
+  "candidate_space": {
+    "description": "Finite (N+1)-level excited-state kinetics systems carrying nonnegative first-order radiative rates and internal-conversion rates with strictly positive total decay on levels 0..N, aligned across TH-000033 (`KashaVavilov.RateData rad ic N`) and TH-000032 (`Kasha.LevelSystem (N + 1)`), with radiative and lossy lowest excited state (`0 < rad 0` and `0 < ic 0`).",
+    "description_zh": "满足非负一级辐射率与内转换率且能级 $0 \\le n \\le N$ 总衰变率严格为正的有限 $(N+1)$ 能级激发态动力学体系的交集空间：左侧 `TH-000033` 的有限梯形速率数据 `KashaVavilov.RateData rad ic N` 与右侧 `TH-000032` 的能级体系 `Kasha.LevelSystem (N + 1)` 通过速率表对齐桥前提 `RateTableAlignment`（BP1）建立对应，并在主等价定理中叠加最低激发态辐射条件 $0 < \\mathrm{rad}_0$（BP2，`LowestLevelEmits`）与最低能级非辐射损耗条件 $0 < \\mathrm{ic}_0$（BP3，`LowestLevelLossy`）。",
+    "description_en": "The compatible intersection of finite $(N+1)$-level excited-state kinetics models carrying nonnegative first-order radiative and internal-conversion rates with strictly positive total decay on levels $0 \\le n \\le N$: Left `TH-000033` ladder rate data `KashaVavilov.RateData rad ic N` and Right `TH-000032` level systems `Kasha.LevelSystem (N + 1)` aligned via `RateTableAlignment` (BP1), restricted in the primary equivalence theorem to systems with a radiative lowest excited state $0 < \\mathrm{rad}_0$ (BP2, `LowestLevelEmits`) and a lowest-level nonradiative loss channel $0 < \\mathrm{ic}_0$ (BP3, `LowestLevelLossy`).",
+    "assumptions_zh": [
+      "左侧速率数据条件 `KashaVavilov.RateData rad ic N`：对所有 $n \\in \\mathbb{N}$ 有 $\\mathrm{rad}_n \\ge 0$、$\\mathrm{ic}_n \\ge 0$，且对所有 $0 \\le n \\le N$ 有 $\\mathrm{rad}_n + \\mathrm{ic}_n > 0$（与右侧 `Kasha.LevelSystem (N + 1)` 的三个结构字段在 $0 \\le n \\le N$ 上完全一致）。",
+      "BP1 指标与速率表对齐 `ChemRelation.RateTableAlignment`：右侧 `Fin (N + 1)` 的第 $k$ 项（对应卡片能级 $k+1$）与左侧能级 $k$ 具有相同的 $\\mathrm{rad}_k$ 与 $\\mathrm{ic}_k$（一致一级速率单位 $\\mathrm{s}^{-1}$）。",
+      "BP2 最低激发态辐射 `ChemRelation.LowestLevelEmits`（$0 < \\mathrm{rad}_0$）：将左侧固定的最低激发态能级 `0` 识别为右侧唯一的最低发射能级 `Kasha.LevelSystem.IsLowestEmitting L 0`。",
+      "BP3 最低能级非辐射损耗 `ChemRelation.LowestLevelLossy`（$0 < \\mathrm{ic}_0$，源自左卡假设 A2）：保证最低能级荧光量子产额严格小于 $1$，从而支撑闭式 Vavilov 规则蕴含 Kasha 规则（纯 Kasha–Kasha 等价定理 `ChemRelation.Result_kasha_only` 与零点集等价定理 `ChemRelation.Result_zero_set_only` 不需要此前提）。"
+    ],
+    "assumptions_en": [
+      "Left rate-data condition `KashaVavilov.RateData rad ic N`: $\\mathrm{rad}_n \\ge 0$ and $\\mathrm{ic}_n \\ge 0$ for all $n \\in \\mathbb{N}$, and $\\mathrm{rad}_n + \\mathrm{ic}_n > 0$ for all $0 \\le n \\le N$ (bijectively matching the three structure fields of Right `Kasha.LevelSystem (N + 1)` on $0 \\le n \\le N$).",
+      "BP1 index and rate-table alignment `ChemRelation.RateTableAlignment`: entry $k$ of Right `Fin (N + 1)` (Right card level $k+1$) carries the same $\\mathrm{rad}_k$ and $\\mathrm{ic}_k$ as Left level $k$ in a coherent first-order rate unit ($\\mathrm{s}^{-1}$).",
+      "BP2 radiative lowest excited state `ChemRelation.LowestLevelEmits` ($0 < \\mathrm{rad}_0$): identifies Left's hardcoded lowest excited state `0` as Right's unique lowest emitting level `Kasha.LevelSystem.IsLowestEmitting L 0`.",
+      "BP3 lowest-level nonradiative loss `ChemRelation.LowestLevelLossy` ($0 < \\mathrm{ic}_0$, from Left card assumption A2): ensures lowest-level fluorescence yield is strictly below $1$ so closed Vavilov implies Kasha (not needed for the Kasha-only equivalence `ChemRelation.Result_kasha_only` or the zero-set equivalence `ChemRelation.Result_zero_set_only`)."
+    ],
+    "exclusions_zh": [
+      "无损耗边界 $\\mathrm{ic}_0 = 0$：违反 BP3，导致 `KashaVavilov.VavilovUpTo` 成立但右侧 `Kasha.LevelSystem.KashaBehavior 0` 与 `upperYield 0 = 0` 均失败（由 `ChemRelation.exclusion_lossless_boundary` 见证，右侧产额为 $1/2$）。",
+      "最低激发态不发光 $\\mathrm{rad}_0 = 0$：违反 BP2；若存在更高最低发射能级 $s > 0$（如右侧 `Kasha.Examples.shiftedSystem`），右侧 `KashaBehavior 1` 成立而左侧 `KashaRule` 与 `VavilovUpTo` 均失败（`ChemRelation.exclusion_dark_lowest_state`）；若全部能级不发光（`darkRad`），左侧两者平凡成立而右侧不存在最低发射能级（`ChemRelation.exclusion_all_dark_no_lowest_emitting`）。",
+      "空能级体系 $M = 0$（`Fin 0`）：左侧能级索引至少包含最低激发态 `0`，对齐限于 $M = N + 1 \\ge 1$。",
+      "以单步 `KashaVavilov.VavilovAt` 替代闭式 `KashaVavilov.VavilovUpTo`：即使同时满足 $0 < \\mathrm{rad}_0$ 与 $0 < \\mathrm{ic}_0$，单步 `VavilovAt` 与右侧 `KashaBehavior 0` 仍双向独立（由 `ChemRelation.exclusion_kashaBehavior_not_implies_vavilovAt` 与 `ChemRelation.witness_anti_kasha_and_vavilovAt` 见证）。",
+      "非零漏失区（反 Kasha 区）两个 `upperYield` 的数值相等：左侧 `KashaVavilov.upperYield` 含级联布居权重且恒 $\\le 1$，右侧 `Kasha.LevelSystem.upperYield` 为无加权本征产额之和且可随 $N$ 无界增长；当至少两个高能级发光时严格不等（如 `Kasha.Examples.uniformSystem 3` 处 $3/4 < 1$，由 `ChemRelation.witness_quantitative_strict_gap` 见证）。",
+      "含时布居速率方程（Perrin–Jablonski ODE）、内转换微观物理起源、能量梯、系间窜越或对所有真实分子的普遍经验断言（双方卡片均明确将其列为非声称范围）。"
+    ],
+    "exclusions_en": [
+      "Lossless lowest-level boundary $\\mathrm{ic}_0 = 0$: violates BP3; `KashaVavilov.VavilovUpTo` holds while Right `Kasha.LevelSystem.KashaBehavior 0` and `upperYield 0 = 0` fail (witnessed by `ChemRelation.exclusion_lossless_boundary`, with Right yield $1/2$).",
+      "Dark lowest excited state $\\mathrm{rad}_0 = 0$: violates BP2; when a higher level $s > 0$ is lowest-emitting (e.g., Right `Kasha.Examples.shiftedSystem`), Right `KashaBehavior 1` holds while Left `KashaRule` and `VavilovUpTo` fail (`ChemRelation.exclusion_dark_lowest_state`); when no level emits (`darkRad`), Left holds vacuously while Right has no lowest emitting level (`ChemRelation.exclusion_all_dark_no_lowest_emitting`).",
+      "Empty level system $M = 0$ (`Fin 0`): Left always contains at least level `0`, so alignment covers $M = N + 1 \\ge 1$.",
+      "Replacing closed `KashaVavilov.VavilovUpTo` by one-step `KashaVavilov.VavilovAt`: even under $0 < \\mathrm{rad}_0$ and $0 < \\mathrm{ic}_0$, one-step `VavilovAt` and Right `KashaBehavior 0` remain independent in both directions (`ChemRelation.exclusion_kashaBehavior_not_implies_vavilovAt` and `ChemRelation.witness_anti_kasha_and_vavilovAt`).",
+      "Numerical equality of the two `upperYield` functions away from zero (anti-Kasha regime): Left `KashaVavilov.upperYield` carries cascade weights and satisfies $\\le 1$, whereas Right `Kasha.LevelSystem.upperYield` is an unweighted sum that grows unboundedly with $N$; whenever at least two upper levels radiate, strict inequality holds (e.g., $3/4 < 1$ on `Kasha.Examples.uniformSystem 3`, witnessed by `ChemRelation.witness_quantitative_strict_gap`).",
+      "Time-dependent population ODEs (Perrin–Jablonski equations), microscopic origins of internal conversion, energy ladders, intersystem crossing, or universal empirical claims over real molecules (explicitly disclaimed by both Theory Cards)."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "KashaVavilov.RateData rad ic N",
+      "right": "Kasha.LevelSystem (N + 1)",
+      "mapping_zh": "双向有限速率表映射：给定满足 `KashaVavilov.RateData rad ic N` 的 `(rad, ic)`，`ChemRelation.toLevelSystem` 将其在 `0..N` 上限制为 `Kasha.LevelSystem (N + 1)`；反之给定任意非空 `L : Kasha.LevelSystem (N + 1)`，`ChemRelation.extendRad` 与 `ChemRelation.extendIc` 将其延拓为满足 `KashaVavilov.RateData` 的自然数序列（`ChemRelation.extendRateData`），并在 `0..N` 上精确保持速率（`ChemRelation.extend_aligned`）。",
+      "mapping_en": "Bidirectional finite rate-table correspondence: given `(rad, ic)` satisfying `KashaVavilov.RateData rad ic N`, `ChemRelation.toLevelSystem` restricts it on `0..N` to `Kasha.LevelSystem (N + 1)`; conversely, `ChemRelation.extendRad` and `ChemRelation.extendIc` extend any `L : Kasha.LevelSystem (N + 1)` to a `ℕ → ℝ` ladder satisfying `KashaVavilov.RateData` (`ChemRelation.extendRateData`) while preserving all rates on `0..N` (`ChemRelation.extend_aligned`)."
+    },
+    {
+      "left": "KashaVavilov.decay rad ic n",
+      "right": "Kasha.LevelSystem.totalDecay L ⟨n, _⟩",
+      "mapping_zh": "逐能级总衰变率 $\\mathrm{rad}_n + \\mathrm{ic}_n$；在 BP1（`RateTableAlignment`）下完全相等（`ChemRelation.totalDecay_eq_decay`）。",
+      "mapping_en": "Per-level total decay rate $\\mathrm{rad}_n + \\mathrm{ic}_n$; identical under BP1 (`RateTableAlignment`) by `ChemRelation.totalDecay_eq_decay`."
+    },
+    {
+      "left": "KashaVavilov.radBranch rad ic n",
+      "right": "Kasha.LevelSystem.emissionContribution L ⟨n, _⟩",
+      "mapping_zh": "逐能级本征辐射分支概率 / 发射贡献 $\\mathrm{rad}_n / (\\mathrm{rad}_n + \\mathrm{ic}_n)$；在 BP1 下逐能级完全相等（`ChemRelation.emissionContribution_eq_radBranch`）。",
+      "mapping_en": "Per-level intrinsic radiative branching ratio / emission contribution $\\mathrm{rad}_n / (\\mathrm{rad}_n + \\mathrm{ic}_n)$; identical level-by-level under BP1 by `ChemRelation.emissionContribution_eq_radBranch`."
+    },
+    {
+      "left": "KashaVavilov.upperYield rad ic N",
+      "right": "Kasha.LevelSystem.upperYield L 0",
+      "mapping_zh": "两者均为无量纲高能级发射产额指标但定义不同：左侧为含级联布居权重之和 $\\sum_{i=1}^N \\mathrm{radBranch}_i \\prod_{j=i+1}^N \\mathrm{icBranch}_j \\in [0, 1]$，右侧为无加权本征发射贡献之和 $\\sum_{i=1}^N \\mathrm{radBranch}_i$（可随 $N$ 超过 $1$）。在 BP1 下恒有 $0 \\le \\Phi_{\\mathrm{upper}}^{\\mathrm{KV}}(N) \\le U_{\\mathrm{upper}}^{\\mathrm{K}}(L, 0)$（`ChemRelation.kv_upperYield_le_kasha_upperYield`），$N \\le 1$ 时恒等（`ChemRelation.small_ladder_exact_yield_agreement`），多高能级发光时严格不等（`ChemRelation.witness_quantitative_strict_gap`：$3/4 < 1$），但其零点集合完全等价（`ChemRelation.kashaRule_iff_right_upperYield_eq_zero`）。",
+      "mapping_en": "Both are dimensionless upper-level emission yield quantities with distinct formulas: Left is the cascade-weighted sum $\\sum_{i=1}^N \\mathrm{radBranch}_i \\prod_{j=i+1}^N \\mathrm{icBranch}_j \\in [0, 1]$, whereas Right is the unweighted sum $\\sum_{i=1}^N \\mathrm{radBranch}_i$ (which can exceed $1$). Under BP1 they satisfy $0 \\le \\Phi_{\\mathrm{upper}}^{\\mathrm{KV}}(N) \\le U_{\\mathrm{upper}}^{\\mathrm{K}}(L, 0)$ (`ChemRelation.kv_upperYield_le_kasha_upperYield`), agree identically for $N \\le 1$ (`ChemRelation.small_ladder_exact_yield_agreement`), strictly separate when multiple upper levels emit (`ChemRelation.witness_quantitative_strict_gap`: $3/4 < 1$), yet share the exact same zero set (`ChemRelation.kashaRule_iff_right_upperYield_eq_zero`)."
+    },
+    {
+      "left": "KashaVavilov.KashaRule rad ic N",
+      "right": "Kasha.LevelSystem.KashaBehavior L 0 / L.upperYield 0 = 0",
+      "mapping_zh": "在 BP1 下左侧 `KashaRule` 与右侧 `L.upperYield 0 = 0` 精确等价；在 BP1 + BP2（`KashaBridge`，无需 $0 < \\mathrm{ic}_0$）下与右侧 `L.KashaBehavior 0` 精确等价（`ChemRelation.kashaRule_iff_kashaBehavior_zero`）；对任意最低发射能级 `s`，满足 `KashaRule rad ic N ↔ (s = 0 ∧ L.KashaBehavior s)`（`ChemRelation.kashaRule_iff_zero_and_kashaBehavior`）。",
+      "mapping_en": "Under BP1 alone, Left `KashaRule` is equivalent to Right `L.upperYield 0 = 0`; under BP1 + BP2 (`KashaBridge`, without requiring $0 < \\mathrm{ic}_0$), it is equivalent to Right `L.KashaBehavior 0` (`ChemRelation.kashaRule_iff_kashaBehavior_zero`); for arbitrary lowest emitting level `s`, `KashaRule rad ic N ↔ (s = 0 ∧ L.KashaBehavior s)` (`ChemRelation.kashaRule_iff_zero_and_kashaBehavior`)."
+    },
+    {
+      "left": "KashaVavilov.VavilovUpTo rad ic N",
+      "right": "Kasha.LevelSystem.KashaBehavior L 0 / L.upperYield 0 = 0",
+      "mapping_zh": "在完整桥前提 `ChemRelation.bridgePremise`（BP1 + BP2 + BP3，即 $0 < \\mathrm{rad}_0$ 且 $0 < \\mathrm{ic}_0$）下，左侧闭式 Vavilov 规则 `VavilovUpTo` 与右侧 `L.KashaBehavior 0` 及 `L.upperYield 0 = 0` 精确等价（`ChemRelation.Result`、`ChemRelation.vavilovUpTo_iff_kashaBehavior_zero`）；其中右到左的蕴含 `L.KashaBehavior 0 → VavilovUpTo` 即使在无损耗边界 $\\mathrm{ic}_0 = 0$ 处也恒成立（`ChemRelation.kashaBehavior_zero_implies_vavilovUpTo`），但左到右在 $\\mathrm{ic}_0 = 0$ 处破裂。",
+      "mapping_en": "Under full `ChemRelation.bridgePremise` (BP1 + BP2 + BP3, i.e., $0 < \\mathrm{rad}_0$ and $0 < \\mathrm{ic}_0$), Left's closed Vavilov rule `VavilovUpTo` is equivalent to Right's `L.KashaBehavior 0` and `L.upperYield 0 = 0` (`ChemRelation.Result`, `ChemRelation.vavilovUpTo_iff_kashaBehavior_zero`). The implication `L.KashaBehavior 0 → VavilovUpTo` holds even at the lossless boundary $\\mathrm{ic}_0 = 0$ (`ChemRelation.kashaBehavior_zero_implies_vavilovUpTo`), whereas the converse fails at $\\mathrm{ic}_0 = 0$."
+    },
+    {
+      "left": "Fixed lowest excited state index 0",
+      "right": "Kasha.LevelSystem.IsLowestEmitting L s",
+      "mapping_zh": "左侧把最低激发态固定在索引 `0`，右侧用 `IsLowestEmitting L s` 动态定义唯一最低发射能级 `s`；两者在 BP1 下重合当且仅当 $\\mathrm{rad}_0 \\ne 0$（对非负速率即 BP2：$0 < \\mathrm{rad}_0$，`ChemRelation.isLowestEmitting_zero_iff`），否则在 `shiftedSystem`（$s = 1$）与全暗体系处分离。",
+      "mapping_en": "Left fixes the reference state at index `0`, whereas Right characterizes the unique lowest emitting level `s` via `IsLowestEmitting L s`; under BP1 they coincide iff $\\mathrm{rad}_0 \\ne 0$ (for nonnegative rates, BP2 $0 < \\mathrm{rad}_0$, `ChemRelation.isLowestEmitting_zero_iff`), and separate on `shiftedSystem` ($s = 1$) and completely dark ladders."
+    },
+    {
+      "left": "KashaVavilov.icBranch, cascade, emitYield, fluoYield, VavilovAt",
+      "right": "(no counterpart in TH-000032)",
+      "mapping_zh": "左侧专有的级联动力学与总荧光量子产额构造，用于定义时间积分发射产额与单步/闭式 Vavilov 规则；右侧 `TH-000032` 仅建模无布居权重的本征能级发射贡献，不含级联乘积或激发能级依赖的总荧光产额。",
+      "mapping_en": "Cascade-kinetics and total-fluorescence-yield constructions exclusive to Left, used to define time-integrated emission yields and one-step/closed Vavilov rules; Right `TH-000032` models only unweighted intrinsic emission contributions and has no cascade product or excitation-level yield."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement": "Index and rate-table alignment `ChemRelation.RateTableAlignment`: Left's finite ladder levels `0..N` correspond to Right's `Fin (N + 1)` with identical per-level radiative and internal-conversion rates `L.rad n = rad n.1` and `L.ic n = ic n.1` in a coherent rate unit.",
+      "statement_zh": "指标与速率表对齐 `ChemRelation.RateTableAlignment`：左侧有限能级梯 `0..N` 与右侧 `Kasha.LevelSystem (N + 1)` （指标 `Fin (N + 1)`，对应右卡能级 $1 \\le k+1 \\le N+1$）在一致一级速率单位下具有相同的逐能级辐射率与内转换率，即对所有 $n : \\mathrm{Fin}\\,(N + 1)$ 有 `L.rad n = rad n.1` 与 `L.ic n = ic n.1`。",
+      "statement_en": "Index and rate-table alignment `ChemRelation.RateTableAlignment`: Left's finite ladder levels `0..N` and Right's `Kasha.LevelSystem (N + 1)` (indexed by `Fin (N + 1)`, Right card levels $1 \\le k+1 \\le N+1$) share identical per-level radiative and internal-conversion rates in a coherent first-order rate unit: `L.rad n = rad n.1` and `L.ic n = ic n.1` for all $n : \\mathrm{Fin}\\,(N + 1)$.",
+      "source": "agent (interface alignment between `0..N` and `Fin (N + 1)`; neither card asserts cross-indexing)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "`ChemRelation.RateTableAlignment` (field `aligned` of `ChemRelation.bridgePremise` and `ChemRelation.KashaBridge`; explicit argument `hA` of `ChemRelation.Result_unpacked` and `ChemRelation.Result_zero_set_only`); canonically realized bidirectionally by `ChemRelation.toLevelSystem_aligned` and `ChemRelation.extend_aligned`."
+    },
+    {
+      "id": "BP2",
+      "statement": "Radiative lowest excited state `ChemRelation.LowestLevelEmits` (`0 < rad 0`): identifies Left's fixed lowest excited state `0` as Right's unique lowest emitting level `Kasha.LevelSystem.IsLowestEmitting L 0`.",
+      "statement_zh": "最低激发态具辐射通道 `ChemRelation.LowestLevelEmits`（$0 < \\mathrm{rad}_0$）：左侧硬编码能级 `0` 为最低激发态而不要求其发光，右侧卡片级主定理要求存在最低发射能级 `IsLowestEmitting s`；条件 $0 < \\mathrm{rad}_0$ 恰好将能级 `0` 识别为右侧唯一的最低发射能级 `L.IsLowestEmitting 0`。",
+      "statement_en": "Radiative lowest excited state `ChemRelation.LowestLevelEmits` ($0 < \\mathrm{rad}_0$): Left hardcodes level `0` as the lowest excited state without requiring it to emit, whereas Right's card-level theorems quantify over a lowest emitting level `IsLowestEmitting s`; $0 < \\mathrm{rad}_0$ identifies level `0` as Right's unique lowest emitting level `L.IsLowestEmitting 0`.",
+      "source": "agent (bridge between Left's hardcoded level `0` and Right's `IsLowestEmitting s`; necessity proved by `shiftedSystem` and `darkRad`)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "`ChemRelation.LowestLevelEmits` (field `lowest_emits` of `ChemRelation.bridgePremise` and `ChemRelation.KashaBridge`; explicit argument `hE` of `ChemRelation.Result_unpacked`); linked to Right via `ChemRelation.isLowestEmitting_zero_of_lowestLevelEmits` and generalized by `ChemRelation.Result_general_lowest_emitting`; necessity witnessed by `ChemRelation.exclusion_dark_lowest_state` and `ChemRelation.exclusion_all_dark_no_lowest_emitting`."
+    },
+    {
+      "id": "BP3",
+      "statement": "Lowest-level nonradiative loss `ChemRelation.LowestLevelLossy` (`0 < ic 0`, Left card assumption A2): required for the backward implication `VavilovUpTo → KashaBehavior 0`.",
+      "statement_zh": "最低能级存在非辐射损耗通道 `ChemRelation.LowestLevelLossy`（$0 < \\mathrm{ic}_0$，源自左卡 `TH-000033` 假设 A2）：右侧 `Kasha.LevelSystem` 仅要求 $\\mathrm{ic}_0 \\ge 0$；加入 $0 < \\mathrm{ic}_0$ 才能把右侧 Kasha 判据提升为与左侧闭式 `KashaVavilov.VavilovUpTo` 的双向等价（反向 `VavilovUpTo → KashaBehavior 0` 实质依赖该前提）。",
+      "statement_en": "Lowest-level nonradiative loss channel `ChemRelation.LowestLevelLossy` ($0 < \\mathrm{ic}_0$, from Left card `TH-000033` assumption A2): Right's `Kasha.LevelSystem` only requires $\\mathrm{ic}_0 \\ge 0$; adding $0 < \\mathrm{ic}_0$ lifts Right's Kasha criterion to a two-way equivalence with Left's closed `KashaVavilov.VavilovUpTo` (essential for `VavilovUpTo → KashaBehavior 0`).",
+      "source": "left_card (`TH-000033` assumption A2; not present in `TH-000032`)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "`ChemRelation.LowestLevelLossy` (field `lowest_lossy` of `ChemRelation.bridgePremise`; explicit argument `hL` of `ChemRelation.Result_unpacked`); necessity witnessed by `ChemRelation.exclusion_lossless_boundary`; dispensed with in `ChemRelation.Result_kasha_only` and `ChemRelation.Result_zero_set_only`."
+    }
+  ],
+  "assumption_compatibility": {
+    "kernel_compatibility": "same",
+    "matrix": [
+      {
+        "left": "A1: `KashaVavilov.RateData rad ic N` ($\\mathrm{rad}_n, \\mathrm{ic}_n \\ge 0$ everywhere; $\\mathrm{rad}_n + \\mathrm{ic}_n > 0$ for $n \\le N$)",
+        "right": "A1–A3: `Kasha.LevelSystem (N + 1)` fields `rad_nonneg`, `ic_nonneg`, `total_pos` on `Fin (N + 1)`",
+        "status": "compatible",
+        "note_zh": "在 BP1（`RateTableAlignment`）下在能级 $0 \\le n \\le N$ 上完全一致且双向可构造（`ChemRelation.toLevelSystem` 与 `ChemRelation.extendRateData`）；右侧额外允许空体系 $N = 0$ 个能级（`Fin 0`），但所有涉及 `0..N` 的对齐都在 $M = N + 1 \\ge 1$ 上成立。",
+        "note_en": "Fully aligned and bidirectionally constructible on levels $0 \\le n \\le N$ under BP1 (`ChemRelation.toLevelSystem` and `ChemRelation.extendRateData`); Right also admits empty `Fin 0`, while ladder alignment applies to all $M = N + 1 \\ge 1$."
+      },
+      {
+        "left": "Fixed lowest excited state at index `0` (no requirement on $\\mathrm{rad}_0$)",
+        "right": "A4: `Kasha.LevelSystem.IsLowestEmitting L s` ($\\mathrm{rad}_s \\ne 0$ and $\\forall n < s, \\mathrm{rad}_n = 0$)",
+        "status": "conditional",
+        "note_zh": "仅在 BP2（$0 < \\mathrm{rad}_0$）下相容并使 `0` 成为右侧唯一最低发射能级（`isLowestEmitting_zero_iff`）；若 $\\mathrm{rad}_0 = 0$，则出现 `shiftedSystem`（右真左假）与 `darkRad`（左真而右无最低发射能级）两类分离。",
+        "note_en": "Compatible iff BP2 ($0 < \\mathrm{rad}_0$) holds, making `0` Right's unique lowest emitting level (`isLowestEmitting_zero_iff`); when $\\mathrm{rad}_0 = 0$, the two separate via `shiftedSystem` (Right true, Left false) and `darkRad` (Left true, Right has no lowest emitting level)."
+      },
+      {
+        "left": "A2: Lowest-level nonradiative loss $0 < \\mathrm{ic}_0$",
+        "right": "A2: Nonnegative internal conversion $0 \\le \\mathrm{ic}_n$ (no strict positivity at level `0`)",
+        "status": "restricted",
+        "note_zh": "左卡 A2（BP3）严格限制了右侧允许的 $\\mathrm{ic}_0 \\ge 0$ 空间，排除无损耗边界 $\\mathrm{ic}_0 = 0$；该限制仅用于 `VavilovUpTo → KashaBehavior 0`，而纯 Kasha 等价（`Result_kasha_only`）不需要此限制。",
+        "note_en": "Left A2 (BP3) strictly restricts Right's $\\mathrm{ic}_0 \\ge 0$ domain by excluding $\\mathrm{ic}_0 = 0$; this restriction is required only for `VavilovUpTo → KashaBehavior 0` and is unnecessary for the Kasha-only equivalence (`Result_kasha_only`)."
+      },
+      {
+        "left": "A3: Lossless boundary $\\mathrm{ic}_0 = 0$",
+        "right": "A2 & A3: $0 \\le \\mathrm{ic}_0$ and $0 < \\mathrm{rad}_0 + \\mathrm{ic}_0$",
+        "status": "conditional",
+        "note_zh": "双方模型均允许 $\\mathrm{ic}_0 = 0$（只要 $\\mathrm{rad}_0 > 0$）；在此边界上 `KashaRule ↔ KashaBehavior 0` 及 `KashaBehavior 0 → VavilovUpTo` 仍成立，但 `VavilovUpTo → KashaBehavior 0` 失败（`ChemRelation.exclusion_lossless_boundary`）。",
+        "note_en": "Admissible in both models whenever $\\mathrm{rad}_0 > 0$; on this boundary `KashaRule ↔ KashaBehavior 0` and `KashaBehavior 0 → VavilovUpTo` remain valid, whereas `VavilovUpTo → KashaBehavior 0` fails (`ChemRelation.exclusion_lossless_boundary`)."
+      },
+      {
+        "left": "A4 (gap): Cascade-weighted ladder model (`KashaVavilov.upperYield` $\\le 1$, inherited from PhotoLean without ODE derivation)",
+        "right": "A5 & A7 (gaps): Unweighted intrinsic-yield sum (`Kasha.LevelSystem.upperYield`, no cascade feeding or population weighting)",
+        "status": "conditional",
+        "note_zh": "两个模型假设在数值层面上并不等价（多高能级发光时级联屏蔽导致 $\\Phi_{\\mathrm{upper}}^{\\mathrm{KV}} < U_{\\mathrm{upper}}^{\\mathrm{K}}$，如 `uniformSystem 3` 上 $3/4 < 1$），但在零漏失阈值（`upperYield = 0`）处因最高发光能级的级联因子恒为 $1$ 而严格等价（`Result_zero_set_only`）。两者均未从含时布居微分方程推导。",
+        "note_en": "The two model assumptions are quantitatively inequivalent when multiple upper levels emit (cascade screening yields $\\Phi_{\\mathrm{upper}}^{\\mathrm{KV}} < U_{\\mathrm{upper}}^{\\mathrm{K}}$, e.g., $3/4 < 1$ on `uniformSystem 3`), yet strictly equivalent at the zero-leak threshold (`upperYield = 0`) because the highest radiating level always has cascade factor $1$ (`Result_zero_set_only`). Neither is derived from time-dependent population ODEs."
+      },
+      {
+        "left": "Premise gap #2: Distinction between closed `VavilovUpTo` and one-step `VavilovAt`",
+        "right": "A6 (gap): Reading of Kasha behavior (`Kasha.LevelSystem.KashaBehavior s`, IUPAC Gold Book K03370)",
+        "status": "compatible",
+        "note_zh": "闭式 `VavilovUpTo` 在 `bridgePremise` 下与 `KashaBehavior 0` 精确等价；而单步 `VavilovAt` 与 `KashaBehavior 0` 双向独立（`exclusion_kashaBehavior_not_implies_vavilovAt` 与 `witness_anti_kasha_and_vavilovAt`，后者将右侧 `antiKashaSystem` 与左侧第 2 行见证精确同一）。",
+        "note_en": "Closed `VavilovUpTo` is strictly equivalent to `KashaBehavior 0` under `bridgePremise`, whereas one-step `VavilovAt` is independent of `KashaBehavior 0` in both directions (`exclusion_kashaBehavior_not_implies_vavilovAt` and `witness_anti_kasha_and_vavilovAt`, which identifies Right's `antiKashaSystem` directly with Left's row-2 witness)."
+      },
+      {
+        "left": "Card scope boundary: finite level-kinetics adjudication, not a universal photophysical law",
+        "right": "A8: Level-kinetics characterization with empirical exceptions; no microscopic IC origin",
+        "status": "compatible",
+        "note_zh": "双方均明确限定为有限能级动力学模型内的条件刻画，不解释快速内转换的微观起源，也不宣称对所有真实分子普遍成立。",
+        "note_en": "Both cards explicitly restrict their scope to finite level-kinetics characterizations, disclaiming microscopic origins of fast internal conversion and universal empirical validity."
+      },
+      {
+        "left": "Units/indexing: `ℕ` indices `0..N`, bare real rates ($\\mathrm{s}^{-1}$), dimensionless yields, no reference state",
+        "right": "Units/indexing (gap #6): `Fin (N + 1)` encoding $1 \\le n \\le N+1$, first-order rate constants ($\\mathrm{s}^{-1}$), dimensionless yields, no energy ladder or reference state",
+        "status": "compatible",
+        "note_zh": "单位量纲与无参考态约定完全相容，且所有判据与分支比在速率单位一致缩放下不变；索引偏移由 BP1（$k \\leftrightarrow \\langle k, \\_ \\rangle$）显式消除。",
+        "note_en": "Unit dimensions and absence of reference states are fully compatible, with all branching ratios and criteria invariant under consistent rate-unit rescaling; the 0-based vs 1-based card index offset is explicitly resolved by BP1 ($k \\leftrightarrow \\langle k, \\_ \\rangle$)."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_zh": "左右双方已接受形式化均基于 `kernel-1.0.0` 与工具链 `lean-4.36.0-mathlib-v4.36.0`（`leanprover/lean4:v4.36.0`），且均不使用任何冲突的 kernel 扩展模块，因此 kernel 兼容性为 `same`。",
+  "kernel_compatibility_detail_en": "Both accepted endpoint formalizations target `kernel-1.0.0` on toolchain `lean-4.36.0-mathlib-v4.36.0` (`leanprover/lean4:v4.36.0`) with no incompatible kernel extensions, so `kernel_compatibility` is `same`.",
+  "result": {
+    "status": "proved",
+    "relation_kind": "equivalence",
+    "declaration": "ChemRelation.Result",
+    "module": "ChemRelation",
+    "secondary_declaration": "ChemRelation.Result_kasha_only",
+    "assumptions_used": [
+      "Left A1 / Right A1–A3: `KashaVavilov.RateData rad ic N` (nonnegative `rad`, `ic`; positive total decay on `0..N`)",
+      "BP1: `ChemRelation.RateTableAlignment rad ic N L` (identical per-level rates across `0..N` and `Fin (N + 1)`)",
+      "BP2: `ChemRelation.LowestLevelEmits rad` ($0 < \\mathrm{rad}_0$, identifying level `0` as Right's unique lowest emitting level)",
+      "BP3 / Left A2: `ChemRelation.LowestLevelLossy ic` ($0 < \\mathrm{ic}_0$, nonradiative loss at level `0`)"
+    ],
+    "assumptions_used_zh": [
+      "左卡 A1 / 右卡 A1–A3：`KashaVavilov.RateData rad ic N`（所有能级 $\\mathrm{rad}_n, \\mathrm{ic}_n \\ge 0$，且 $0 \\le n \\le N$ 时总衰变率 $\\mathrm{rad}_n + \\mathrm{ic}_n > 0$）。",
+      "桥前提 BP1：`ChemRelation.RateTableAlignment rad ic N L`（左右速率表在 `0..N` 与 `Fin (N + 1)` 上逐能级一致）。",
+      "桥前提 BP2：`ChemRelation.LowestLevelEmits rad`（$0 < \\mathrm{rad}_0$，使能级 `0` 成为右侧唯一最低发射能级 `L.IsLowestEmitting 0`）。",
+      "桥前提 BP3（左卡 A2）：`ChemRelation.LowestLevelLossy ic`（$0 < \\mathrm{ic}_0$，最低能级存在非辐射损耗通道）。"
+    ],
+    "assumptions_used_en": [
+      "Left A1 / Right A1–A3: `KashaVavilov.RateData rad ic N` (nonnegative $\\mathrm{rad}_n, \\mathrm{ic}_n$ and positive total decay $\\mathrm{rad}_n + \\mathrm{ic}_n > 0$ for $0 \\le n \\le N$).",
+      "Bridge premise BP1: `ChemRelation.RateTableAlignment rad ic N L` (identical per-level rates across `0..N` and `Fin (N + 1)`).",
+      "Bridge premise BP2: `ChemRelation.LowestLevelEmits rad` ($0 < \\mathrm{rad}_0$, identifying level `0` as Right's unique lowest emitting level `L.IsLowestEmitting 0`).",
+      "Bridge premise BP3 (Left A2): `ChemRelation.LowestLevelLossy ic` ($0 < \\mathrm{ic}_0$, nonradiative loss channel at the lowest excited state)."
+    ],
+    "summary_zh": "在对齐的有限 $(N+1)$ 能级激发态动力学体系上（BP1 `RateTableAlignment`），当最低激发态具辐射通道（BP2，$0 < \\mathrm{rad}_0$，等价于右侧 `IsLowestEmitting 0`）且具非辐射损耗通道（BP3，$0 < \\mathrm{ic}_0$，左卡 A2）时，主定理 `ChemRelation.Result` 严格证明了四方条件等价：左侧闭式 Vavilov 规则 `KashaVavilov.VavilovUpTo`、左侧级联 Kasha 规则 `KashaVavilov.KashaRule`、右侧 Kasha 行为 `Kasha.LevelSystem.KashaBehavior 0` 以及右侧本征高能级发射产额为零 `Kasha.LevelSystem.upperYield 0 = 0` 四者两两等价；同时恒有级联屏蔽上界 `KashaVavilov.upperYield rad ic N ≤ L.upperYield 0`。进一步，去除了 BP3 的纯 Kasha 等价（`ChemRelation.Result_kasha_only`）、仅需 BP1 的零点集等价（`ChemRelation.Result_zero_set_only`）以及任意最低发射能级刻画（`ChemRelation.Result_general_lowest_emitting`）均已形式化；同时通过具体反例严格证实：（1）在多高能级发光的反 Kasha 体系（`Kasha.Examples.uniformSystem 3`）中两个 `upperYield` 数值严格分离（$3/4 < 1$）；（2）去掉 $0 < \\mathrm{ic}_0$、去掉 $0 < \\mathrm{rad}_0$（`Kasha.Examples.shiftedSystem` 与全暗梯形）、或将闭式 `VavilovUpTo` 弱化为单步 `VavilovAt`（包括将右侧 `Kasha.Examples.antiKashaSystem` 与左侧第 2 行见证精确对应）均导致等价破裂。",
+    "summary_en": "On aligned finite $(N+1)$-level excited-state kinetics systems (BP1 `RateTableAlignment`), assuming a radiative lowest excited state (BP2, $0 < \\mathrm{rad}_0$, equivalent to Right `IsLowestEmitting 0`) and a lowest-level nonradiative loss channel (BP3, $0 < \\mathrm{ic}_0$, Left A2), the primary theorem `ChemRelation.Result` proves an exact 4-way conditional equivalence among Left's closed Vavilov rule `KashaVavilov.VavilovUpTo`, Left's cascade Kasha rule `KashaVavilov.KashaRule`, Right's Kasha behavior `Kasha.LevelSystem.KashaBehavior 0`, and the vanishing of Right's unweighted intrinsic upper yield `Kasha.LevelSystem.upperYield 0 = 0`, together with the universal cascade-screening inequality `KashaVavilov.upperYield rad ic N ≤ L.upperYield 0`. Stronger/weakened layers without BP3 (`ChemRelation.Result_kasha_only`), under BP1 alone (`ChemRelation.Result_zero_set_only`), and for arbitrary lowest emitting level `s` (`ChemRelation.Result_general_lowest_emitting`) are also proved. Concrete witnesses establish both non-vacuity (`Kasha.Examples.kashaSystem` and `Kasha.Examples.antiKashaSystem`) and sharp boundaries: (1) away from zero leak, the two `upperYield` observables strictly diverge ($3/4 < 1$ on `Kasha.Examples.uniformSystem 3`); (2) dropping $0 < \\mathrm{ic}_0$, dropping $0 < \\mathrm{rad}_0$ (`Kasha.Examples.shiftedSystem` and an all-dark ladder), or weakening closed `VavilovUpTo` to one-step `VavilovAt` (identifying Right's `Kasha.Examples.antiKashaSystem` directly with Left's row-2 witness) each breaks the equivalence.",
+    "conditions_zh": [
+      "完整四方等价 `ChemRelation.Result` 需要 `bridgePremise`（`RateData` + BP1 + BP2 + BP3）。",
+      "纯 Kasha 等价 `ChemRelation.Result_kasha_only` 仅需 `KashaBridge`（`RateData` + BP1 + BP2，无需 $0 < \\mathrm{ic}_0$），且同时蕴含 `L.KashaBehavior 0 → KashaVavilov.VavilovUpTo rad ic N`。",
+      "零点集等价与普遍上界 `ChemRelation.Result_zero_set_only` 仅需 `RateData` + BP1（无需 $0 < \\mathrm{rad}_0$ 或 $0 < \\mathrm{ic}_0$）。",
+      "任意最低发射能级刻画 `ChemRelation.Result_general_lowest_emitting` 表明不限制 $s = 0$ 时精确等价于 `s = 0 ∧ L.KashaBehavior s`。"
+    ],
+    "conditions_en": [
+      "The full 4-way equivalence `ChemRelation.Result` requires `bridgePremise` (`RateData` + BP1 + BP2 + BP3).",
+      "The Kasha-only equivalence `ChemRelation.Result_kasha_only` requires only `KashaBridge` (`RateData` + BP1 + BP2, without $0 < \\mathrm{ic}_0$) and still yields `L.KashaBehavior 0 → KashaVavilov.VavilovUpTo rad ic N`.",
+      "The zero-set equivalence and universal upper bounds `ChemRelation.Result_zero_set_only` require only `RateData` + BP1 (neither $0 < \\mathrm{rad}_0$ nor $0 < \\mathrm{ic}_0$).",
+      "The arbitrary lowest-emitting-level theorem `ChemRelation.Result_general_lowest_emitting` proves exact equivalence with `s = 0 ∧ L.KashaBehavior s` without assuming $s = 0$."
+    ],
+    "witness": [
+      "ChemRelation.witness_bridgePremise_nonempty (non-vacuity of `bridgePremise`, instantiated by `Kasha.Examples.kashaSystem` at `N = 2`)",
+      "ChemRelation.witness_kasha_compliant (`Kasha.Examples.kashaSystem`: all four equivalent predicates hold with constant `fluoYield = 1/2`)",
+      "ChemRelation.witness_anti_kasha_and_vavilovAt (`Kasha.Examples.antiKashaSystem`: all four equivalent predicates fail with `upperYield = 1/2`, while one-step `VavilovAt ... 1` holds)",
+      "ChemRelation.witness_quantitative_strict_gap (`Kasha.Examples.uniformSystem 3`: `bridgePremise` holds while `KashaVavilov.upperYield = 3/4 < 1 = L.upperYield 0`)"
+    ],
+    "exclusion": "ChemRelation.exclusion_lossless_boundary (BP3 `0 < ic 0` dropped); ChemRelation.exclusion_dark_lowest_state & ChemRelation.exclusion_all_dark_no_lowest_emitting (BP2 `0 < rad 0` dropped); ChemRelation.exclusion_kashaBehavior_not_implies_vavilovAt & ChemRelation.witness_anti_kasha_and_vavilovAt (one-step `VavilovAt` vs closed `VavilovUpTo`).",
+    "evidence": {
+      "declaration": "ChemRelation.Result",
+      "main_conjuncts": [
+        "KashaVavilov.VavilovUpTo rad ic N ↔ KashaVavilov.KashaRule rad ic N",
+        "KashaVavilov.KashaRule rad ic N ↔ L.KashaBehavior 0",
+        "L.KashaBehavior 0 ↔ L.upperYield 0 = 0",
+        "KashaVavilov.upperYield rad ic N ≤ L.upperYield 0"
+      ],
+      "secondary_conjuncts": [
+        "ChemRelation.Result_kasha_only (BP1 + BP2 without `0 < ic 0`)",
+        "ChemRelation.Result_zero_set_only (BP1 alone: zero-set iff and `≤ min(1, L.upperYield 0)`)",
+        "ChemRelation.Result_general_lowest_emitting (arbitrary `IsLowestEmitting s`)",
+        "ChemRelation.small_ladder_exact_yield_agreement (exact yield identity for `N = 0, 1`)"
+      ],
+      "supporting_declarations": [
+        "ChemRelation.Result_unpacked",
+        "ChemRelation.toLevelSystem_aligned",
+        "ChemRelation.extendRateData",
+        "ChemRelation.extend_aligned",
+        "ChemRelation.kv_upperYield_le_kasha_upperYield",
+        "ChemRelation.kv_upperYield_le_one",
+        "ChemRelation.kashaBehavior_zero_implies_vavilovUpTo",
+        "ChemRelation.witness_bridgePremise_nonempty",
+        "ChemRelation.witness_kasha_compliant",
+        "ChemRelation.witness_anti_kasha_and_vavilovAt",
+        "ChemRelation.witness_quantitative_strict_gap",
+        "ChemRelation.exclusion_lossless_boundary",
+        "ChemRelation.exclusion_dark_lowest_state",
+        "ChemRelation.exclusion_all_dark_no_lowest_emitting",
+        "ChemRelation.exclusion_kashaBehavior_not_implies_vavilovAt"
+      ]
+    }
+  },
+  "limitations_zh": [
+    "所证明的等价是有限能级动力学模型交集上的条件逻辑等价，严格依赖于显式桥前提 BP1（速率表对齐）、BP2（$0 < \\mathrm{rad}_0$）与 BP3（$0 < \\mathrm{ic}_0$），并非对无约束能级体系的无条件等价。",
+    "在反 Kasha 区（存在多个发光高能级时），左右两方的 `upperYield` 并非同一数值函数：左侧含级联屏蔽且恒 $\\le 1$，右侧无加权且可超过 $1$（`uniformSystem 3` 上 $3/4 < 1$）。",
+    "两侧工件均不建模含时布居速率方程、分子能级能量差、系间窜越或内转换速率的微观起源，因此本关系不构成对真实分子普遍满足 Kasha/Vavilov 规则的经验断言。"
+  ],
+  "limitations_en": [
+    "The proved equivalence is a conditional logical equivalence on the compatible intersection of the two finite level-kinetics models, depending explicitly on BP1 (rate-table alignment), BP2 ($0 < \\mathrm{rad}_0$), and BP3 ($0 < \\mathrm{ic}_0$); it is not an unconditional equivalence across arbitrary systems.",
+    "In the anti-Kasha regime (when two or more upper levels radiate), the two `upperYield` observables are quantitatively distinct: Left carries cascade screening and satisfies $\\le 1$, whereas Right is unweighted and can exceed $1$ ($3/4 < 1$ on `uniformSystem 3`).",
+    "Neither endpoint formalizes time-dependent population ODEs, electronic energy gaps, intersystem crossing, or microscopic origins of internal conversion; this relation makes no universal empirical claim about real molecules."
+  ],
+  "review_notes_zh": "核心数学洞察：尽管左侧 `KashaVavilov.upperYield` 与右侧 `Kasha.LevelSystem.upperYield` 采用了本质不同的动力学汇总方式（级联乘积加权 vs. 本征产额简单和）并在反 Kasha 区严格分离（$3/4 < 1$），两者在零漏失边界（`upperYield = 0`）上仍无条件等价（仅需 BP1），其深层原因是任一非零辐射高能级集合中的最高发光能级总能以级联概率 $1$ 到达。此外，右侧自带的反 Kasha 见证 `Kasha.Examples.antiKashaSystem` 与左侧第 2 行单步独立性见证在 `0..2` 上完全同构，直接用同一具体三能级体系同时见证了反 Kasha 行为与 `VavilovAt 1` 成立而 `VavilovUpTo 2` 失败。",
+  "review_notes_en": "Key mathematical insight: even though Left's `KashaVavilov.upperYield` and Right's `Kasha.LevelSystem.upperYield` aggregate upper-state emission differently (cascade-weighted product vs. unweighted sum of intrinsic yields) and strictly diverge in the anti-Kasha regime ($3/4 < 1$), their zero-leak sets coincide unconditionally under BP1 alone because the highest radiating upper level always has cascade reachability probability $1$. Furthermore, Right's existing `Kasha.Examples.antiKashaSystem` is isomorphic on `0..2` to Left's row-2 witness, providing a single shared 3-level system that simultaneously witnesses anti-Kasha behavior, failure of closed `VavilovUpTo 2`, and satisfaction of one-step `VavilovAt 1`."
+}
