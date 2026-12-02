@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `643ef29fed4588c17f8c88eb899151d77efee465`
-- Generated from commit date: `2026-12-02T18:53:58+08:00`
-- Theories: 5
-- Accepted submissions: 5
+- Source commit: `2a8608af3a944c649bf56b6adf9b7eaa2f2660bd`
+- Generated from commit date: `2026-12-02T19:30:47+08:00`
+- Theories: 6
+- Accepted submissions: 6
 
 ## Trust and verification
 
@@ -18,6 +18,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 - Anonymous contributors are not linked to a platform user ID in this repository.
 
 ## Theory credits
+
+### TH-000007 · Kramers 速率理论
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_86cf7004538de7bba057951e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.3-Flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000009 · Marcus 反应理论
 
