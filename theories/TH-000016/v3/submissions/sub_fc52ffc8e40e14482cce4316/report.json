@@ -1,0 +1,139 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片以浓度与加入量表述 $c$、$x$，但没有限定它们的定义域、单位或符号，也未给出灵敏度与空白信号的量纲。工件忠实于卡片的代数读法：将 $c$、$x$、两个灵敏度与两个空白信号都建模为任意实数，不做单位换算，也不施加 $c\\ge 0$、$x\\ge 0$ 或灵敏度非零等限制。主定理在全体实数上成立；若读者把 $x$ 限制为非负加入量，正向证明所用的两个点 $x=0$ 与 $x=1$ 仍然可用，因此该约定不影响卡片结论，只是使纯代数恒等式不必携带物理定义域。",
+      "description_en": "The card writes the unknown concentration $c$ and the added amount $x$ but fixes neither their domain, their units, nor a sign convention, and it assigns no dimensions to the sensitivities or blank signals. The artifact follows the card's algebraic reading: $c$, $x$, both sensitivities, and both blank signals are modelled as arbitrary real numbers, with no unit conversion and no restrictions such as $c\\ge 0$, $x\\ge 0$, or nonzero sensitivity. The primary theorem holds over all of $\\mathbb{R}$; if one restricts $x$ to nonnegative additions, the two points $x=0$ and $x=1$ used in the forward proof remain available, so this convention does not alter the card's conclusion — it merely frees the algebraic identity from carrying a physical domain.",
+      "affected_results": [
+        "ExternalCalibration.response_agreement_iff_sensitivity_blank",
+        "ExternalCalibration.parameters_eq_of_response_agreement",
+        "ExternalCalibration.response_agreement_of_parameters_eq",
+        "ExternalCalibration.response_agreement_all_concentrations_iff",
+        "ExternalCalibration.exists_response_ne_of_slope_ne",
+        "ExternalCalibration.exists_response_ne_of_intercept_ne"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确说明该结论以相同的线性响应形式为前提，并且不处理非线性、仪器漂移或基体效应。工件只形式化共享 kernel `AffineResponse` 的仿射（线性）模型类：响应严格为 $m(c+x)+b$ 与 $m_{\\mathrm{ext}}(c+x)+b_{\\mathrm{ext}}$。非线性校准曲线、随时间的漂移、基体效应以及统计回归/不确定度均超出卡片声称范围，工件不建模也不声称。",
+      "description_en": "The card explicitly conditions the result on the same linear response form and states that it does not account for nonlinearity, instrument drift, or matrix effects. The artifact formalizes only the affine (linear) model class of the shared kernel `AffineResponse`: the responses are exactly $m(c+x)+b$ and $m_{\\mathrm{ext}}(c+x)+b_{\\mathrm{ext}}$. Nonlinear calibration curves, time-dependent drift, matrix effects, and statistical regression or uncertainty lie outside the card's claim and are neither modelled nor asserted.",
+      "affected_results": [
+        "ExternalCalibration.response_agreement_iff_sensitivity_blank",
+        "ExternalCalibration.response_agreement_all_concentrations_iff",
+        "ExternalCalibration.recover_total_concentration"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ExternalCalibration.response_agreement_iff_sensitivity_blank",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "A1（卡片前提）：标准模型 `M` 与外标模型 `N` 都取相同的线性（仿射）响应形式，由共享 kernel 结构 `AffineResponse` 承载，即响应为 $\\mathrm{slope}\\cdot t+\\mathrm{intercept}$；`M.slope`、`N.slope` 是卡片中的灵敏度 $m$、$m_{\\mathrm{ext}}$，`M.intercept`、`N.intercept` 是空白信号 $b$、$b_{\\mathrm{ext}}$。",
+      "A2：`c` 是任意固定的未知浓度，`x` 是任意加入量；两者均为实数，不施加正性、非零或非负性限制（卡片未声明这些限制）。",
+      "无额外数学或物理假设：证明只使用 $x=0$ 与 $x=1$ 两点处的响应等式以及实数域上的消去运算。"
+    ],
+    "assumptions_en": [
+      "A1 (card premise): the standard model `M` and the external model `N` share the same linear (affine) response form, carried by the shared kernel structure `AffineResponse`, i.e. the response is $\\mathrm{slope}\\cdot t+\\mathrm{intercept}$; `M.slope` and `N.slope` are the card's sensitivities $m$ and $m_{\\mathrm{ext}}$, and `M.intercept` and `N.intercept` are the blank signals $b$ and $b_{\\mathrm{ext}}$.",
+      "A2: `c` is an arbitrary fixed unknown concentration and `x` is an arbitrary added amount; both are real numbers with no positivity, nonzero, or nonnegativity restrictions (the card states none).",
+      "No additional mathematical or physical assumption: the proof uses only the response equalities at $x=0$ and $x=1$ and cancellation over the reals."
+    ],
+    "summary_zh": "主结果：对固定的未知浓度 `c`，两个仿射校准模型 `M`、`N` 对所有加入量 `x` 给出相同响应，当且仅当灵敏度相等（`M.slope = N.slope`）且空白信号相等（`M.intercept = N.intercept`）。正向证明取 `x=0` 与 `x=1` 两点作差，先消去公共浓度项得到灵敏度相等，再回代得到空白信号相等；反向方向由仿射响应表达式逐点重写。该双向命题正是外标法线性校准设计的代数可识别性条件，未引入正性、非零灵敏度或单位约定等额外前提。",
+    "summary_en": "Primary result: for a fixed unknown concentration `c`, two affine calibration models `M` and `N` give the same response for every added amount `x` if and only if their sensitivities agree (`M.slope = N.slope`) and their blank signals agree (`M.intercept = N.intercept`). The forward proof subtracts the equations at `x=0` and `x=1`, first cancelling the common concentration term to obtain equal sensitivities and then substituting back to obtain equal blank signals; the backward direction is a pointwise rewriting of the affine response expression. This biconditional is exactly the algebraic identifiability condition of the external-calibration linear design, with no additional premise of positivity, nonzero sensitivity, or units.",
+    "assumptions": [
+      "A1 (card premise): the standard model `M` and the external model `N` share the same linear (affine) response form, carried by the shared kernel structure `AffineResponse`, i.e. the response is $\\mathrm{slope}\\cdot t+\\mathrm{intercept}$; `M.slope` and `N.slope` are the card's sensitivities $m$ and $m_{\\mathrm{ext}}$, and `M.intercept` and `N.intercept` are the blank signals $b$ and $b_{\\mathrm{ext}}$.",
+      "A2: `c` is an arbitrary fixed unknown concentration and `x` is an arbitrary added amount; both are real numbers with no positivity, nonzero, or nonnegativity restrictions (the card states none).",
+      "No additional mathematical or physical assumption: the proof uses only the response equalities at $x=0$ and $x=1$ and cancellation over the reals."
+    ]
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "设标准模型响应为 $m(c+x)+b$，外标模型响应为 $m_{\\mathrm{ext}}(c+x)+b_{\\mathrm{ext}}$，其中 $c$ 为未知浓度、$x$ 为加入量、$m$ 与 $m_{\\mathrm{ext}}$ 为灵敏度、$b$ 与 $b_{\\mathrm{ext}}$ 为空白信号。",
+      "card_statement_en": "Let a standard model have response $m(c+x)+b$ and an external calibration model have response $m_{\\mathrm{ext}}(c+x)+b_{\\mathrm{ext}}$, where $c$ is the unknown concentration, $x$ is the added amount, $m$ and $m_{\\mathrm{ext}}$ are sensitivities, and $b$ and $b_{\\mathrm{ext}}$ are blank signals.",
+      "lean_declaration": "ExternalCalibration.responseUnderAddition_eq_affine",
+      "mapping_zh": "两个响应公式映射到共享 kernel 结构 `ChemLean.Kernel.AffineResponse` 与定义 `ExternalCalibration.responseUnderAddition`：`responseUnderAddition M c x = M.response (c + x)`，而 `AffineResponse.response t = M.slope * t + M.intercept`；辅助定理 `responseUnderAddition_eq_affine` 显式证明其展开为 $\\mathrm{slope}\\cdot(c+x)+\\mathrm{intercept}$。灵敏度即 `slope` 字段，空白信号即 `intercept` 字段；两个模型分别是同一结构类型的两个值 `M`、`N`，因此“相同线性响应形式”由共享类型承载，不隐藏任何额外假设。",
+      "mapping_en": "The two response formulas map to the shared kernel structure `ChemLean.Kernel.AffineResponse` and the definition `ExternalCalibration.responseUnderAddition`: `responseUnderAddition M c x = M.response (c + x)`, while `AffineResponse.response t = M.slope * t + M.intercept`; the auxiliary theorem `responseUnderAddition_eq_affine` explicitly proves the unfolding to $\\mathrm{slope}\\cdot(c+x)+\\mathrm{intercept}$. The sensitivity is the `slope` field and the blank signal is the `intercept` field; the two models are two values `M` and `N` of the same structure type, so the shared linear response form is carried by the shared type and hides no additional assumption."
+    },
+    {
+      "card_statement_zh": "两者对所有 $x$ 都相等当且仅当 $m=m_{\\mathrm{ext}}$ 且 $b=b_{\\mathrm{ext}}$。该结论是线性校准的代数可识别性陈述。",
+      "card_statement_en": "The two responses agree for every $x$ if and only if $m=m_{\\mathrm{ext}}$ and $b=b_{\\mathrm{ext}}$. This is an algebraic identifiability statement for linear calibration.",
+      "lean_declaration": "ExternalCalibration.response_agreement_iff_sensitivity_blank",
+      "mapping_zh": "主定理逐字映射卡片的核心双向命题：对任意固定的 `c` 与任意两个 `AffineResponse` 值 `M`、`N`，`(∀ x, responseUnderAddition M c x = responseUnderAddition N c x) ↔ M.slope = N.slope ∧ M.intercept = N.intercept`。正向（仅当）由 `parameters_eq_of_response_agreement` 给出，取 `x=0`、`x=1` 并作差；反向（当）由 `response_agreement_of_parameters_eq` 给出。没有对 `x` 的取值集合、参数符号或数值作卡片未声明的限制。",
+      "mapping_en": "The primary theorem maps the card's central biconditional verbatim: for an arbitrary fixed `c` and arbitrary `AffineResponse` values `M` and `N`, `(∀ x, responseUnderAddition M c x = responseUnderAddition N c x) ↔ M.slope = N.slope ∧ M.intercept = N.intercept`. The forward (only-if) direction is `parameters_eq_of_response_agreement`, using `x=0` and `x=1` and subtracting; the backward (if) direction is `response_agreement_of_parameters_eq`. No restriction on the set of `x` values, the signs of parameters, or their numerical values is imposed beyond what the card states."
+    },
+    {
+      "card_statement_zh": "该结论是线性校准的代数可识别性陈述，以相同线性响应形式为前提。",
+      "card_statement_en": "This is an algebraic identifiability statement for linear calibration; it assumes the same linear response form.",
+      "lean_declaration": "ExternalCalibration.parameters_eq_of_response_agreement",
+      "mapping_zh": "可识别性方向单独映射为正向定理：只要两模型对所有加入量的响应一致，其灵敏度与空白信号就被唯一确定（等于对方的相应参数）。证明使用 `x=0` 与 `x=1` 两个不同加入量，因此“对所有 $x$”中至少两个不同取值是可识别性的实质内容；这两个点来自卡片的 $\\forall x$ 量词，不是额外前提。",
+      "mapping_en": "The identifiability direction is mapped separately to the forward theorem: whenever the two models agree at every added amount, their sensitivities and blank signals are uniquely determined (equal to the other model's corresponding parameters). The proof uses the two distinct additions `x=0` and `x=1`, so at least two distinct values in \"for every $x$\" are the substantive content of identifiability; those two points come from the card's $\\forall x$ quantifier rather than from an extra premise."
+    },
+    {
+      "card_statement_zh": "该结论以相同线性响应形式为前提，不处理非线性、漂移或基体效应。",
+      "card_statement_en": "The statement assumes the same linear response form and does not account for nonlinearity, drift, or matrix effects.",
+      "lean_declaration": "ExternalCalibration.response_agreement_iff_sensitivity_blank",
+      "mapping_zh": "范围边界映射：工件只对共享 kernel `AffineResponse` 的仿射模型类陈述并证明该 iff；没有定义非线性校准、漂移或基体效应模型，也没有对其作任何断言。相应地，报告在 `premise_gaps` 的 applicability 项与 `limitations` 中记录这一范围边界，并在 `report.json` 的 `formalization_kind` 中标记为 substantive（主定理的证明非定义展开）。",
+      "mapping_en": "Scope-boundary mapping: the artifact states and proves the biconditional only for the affine model class of the shared kernel `AffineResponse`; it defines no model of nonlinear calibration, drift, or matrix effects and asserts nothing about them. Correspondingly, the report records this scope boundary in the applicability entry of `premise_gaps` and in `limitations`, and marks `formalization_kind` as substantive in `report.json` (the primary proof is not a definitional unfolding)."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ExternalCalibration.Examples.standard_external_agree ∧ ExternalCalibration.Examples.standardModel_ne_externalModel",
+      "kind": "nonvacuous_instance",
+      "detail_zh": "非空洞性检查：`standardModel` 与 `externalModel` 是结构上不同的两个 `AffineResponse` 值（约定记录符号分别为 `S` 与 `S_ext`，由 `standardModel_ne_externalModel` 证明），但灵敏度同为 `2`、空白信号同为 `1`；由主定理的反向方向，它们在未知浓度 `5` 处对所有加入量给出相同响应（`standard_external_agree`）。这说明“参数相等 ⇒ 响应一致”的方向非空洞，同时表明识别条件针对的是灵敏度与空白，而非整个结构值。",
+      "detail_en": "Non-vacuity check: `standardModel` and `externalModel` are two structurally distinct `AffineResponse` values (their convention records have symbols `S` and `S_ext`, proved by `standardModel_ne_externalModel`), yet both have sensitivity `2` and blank signal `1`; by the backward direction of the primary theorem they give the same response for every added amount at unknown concentration `5` (`standard_external_agree`). This shows the \"equal parameters imply agreement\" direction is non-vacuous and that the identification condition concerns sensitivity and blank, not the whole structure value."
+    },
+    {
+      "check": "ExternalCalibration.Examples.slope_difference_detected",
+      "kind": "detectability_witness",
+      "detail_zh": "灵敏度差异可检测：`highSensitivity` 的灵敏度为 `3`，与 `standardModel` 的 `2` 不同（`standard_highSensitivity_slope_ne`）。由逆否形式 `exists_response_ne_of_slope_ne`，存在某个加入量使两模型在未知浓度 `0` 处的响应不同。这证明主定理正向方向的结论有实质内容：参数不同确实会在响应上暴露。",
+      "detail_en": "Sensitivity differences are detectable: `highSensitivity` has sensitivity `3`, different from `standardModel`'s `2` (`standard_highSensitivity_slope_ne`). By the contrapositive form `exists_response_ne_of_slope_ne`, some added amount makes the two models' responses differ at unknown concentration `0`. This shows the forward direction of the primary theorem has substantive content: different parameters are indeed exposed in the response."
+    },
+    {
+      "check": "ExternalCalibration.Examples.blank_difference_detected ∧ ExternalCalibration.Examples.blank_difference_at_zero",
+      "kind": "detectability_witness",
+      "detail_zh": "空白信号差异可检测：`shiftedBlank` 与 `standardModel` 灵敏度同为 `2`，但空白信号分别为 `4` 与 `1`。由 `exists_response_ne_of_intercept_ne`，存在加入量使响应不同；并且 `blank_difference_at_zero` 给出显式数值见证：在 `c=0, x=0` 处两响应分别为 `1` 与 `4`，确实不相等。这说明主定理的空白信号分量不是空洞条件。",
+      "detail_en": "Blank-signal differences are detectable: `shiftedBlank` and `standardModel` share sensitivity `2`, but their blank signals are `4` and `1`. By `exists_response_ne_of_intercept_ne`, some added amount makes the responses differ; moreover, `blank_difference_at_zero` gives an explicit numerical witness: at `c=0, x=0` the two responses are `1` and `4`, which are indeed unequal. This shows the blank-signal component of the primary theorem is not vacuous."
+    },
+    {
+      "check": "ExternalCalibration.response_agreement_iff_sensitivity_blank (proof-theoretic)",
+      "kind": "proof_nondefinitional",
+      "detail_zh": "证明非定义展开检查：主定理不是 `rfl` 或定义展开。正向证明从 `x=0` 与 `x=1` 的响应等式出发，先展开仿射表达式，再用 `nlinarith` 消去公共浓度项得到 `M.slope = N.slope`，随后用 `linarith` 回代得到 `M.intercept = N.intercept`；反向方向逐点重写。公理审计显示审计到的全部声明仅依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+      "detail_en": "Proof-not-definitional check: the primary theorem is not `rfl` or a definitional unfolding. The forward proof starts from the response equalities at `x=0` and `x=1`, unfolds the affine expressions, uses `nlinarith` to cancel the common concentration term and obtain `M.slope = N.slope`, then uses `linarith` after substitution to obtain `M.intercept = N.intercept`; the backward direction is a pointwise rewriting. The axiom audit shows every audited declaration depends only on `propext`, `Classical.choice`, and `Quot.sound`."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision": "Reuse the shared kernel affine response interface",
+      "decision_zh": "卡片所说的线性响应 $m(c+x)+b$ 与 kernel-1.0.0 的 `ChemLean.Kernel.AffineResponse` 完全同构（`response t = slope * t + intercept`），因此工件不本地重写模型结构，而是直接 import `ChemLean.Kernel.Response` 并复用 `AffineResponse`。灵敏度取 `slope` 字段、空白信号取 `intercept` 字段；这也是为什么 `kernel_imports` 非空而 `kernel_gaps` 为空。",
+      "decision_en": "The card's linear response $m(c+x)+b$ is exactly the kernel-1.0.0 `ChemLean.Kernel.AffineResponse` (`response t = slope * t + intercept`), so the artifact does not rewrite a local model structure; it imports `ChemLean.Kernel.Response` and reuses `AffineResponse` directly. Sensitivity is the `slope` field and blank signal the `intercept` field; this is why `kernel_imports` is nonempty while `kernel_gaps` is empty."
+    },
+    {
+      "decision": "Local naming wrappers only",
+      "decision_zh": "仅新增两个透明命名包装定义：`totalConcentration c x = c + x` 与 `responseUnderAddition M c x = M.response (c + x)`，用于让 Lean 语句直接读出“总浓度”和“加入量下的响应”。它们不引入任何化学假设，均登记在 `provisional_definitions`；实质的响应模型由 kernel 的 `AffineResponse` 承载。",
+      "decision_en": "Only two transparent naming wrappers are added: `totalConcentration c x = c + x` and `responseUnderAddition M c x = M.response (c + x)`, so that the Lean statements read directly as the total concentration and the response under an addition. They introduce no chemical assumption and are registered in `provisional_definitions`; the substantive response model is the kernel's `AffineResponse`."
+    },
+    {
+      "decision": "No positivity or nonzero-sensitivity assumption",
+      "decision_zh": "卡片没有声明灵敏度为正或非零，也没有声明浓度非负；该命题是纯等式可识别性（不做除法），因此工件不添加这些限制。正因如此，主定理对零灵敏度与任意符号参数也成立；额外结构字段（如正性证明）没有被塞进模型。",
+      "decision_en": "The card states neither a positive nor a nonzero sensitivity, nor a nonnegative concentration; the proposition is pure equality-based identifiability (no division), so the artifact adds no such restrictions. Consequently the primary theorem also holds for zero sensitivity and for parameters of any sign; no extra structure fields (such as positivity proofs) are smuggled into the model."
+    }
+  ],
+  "units_conventions_zh": "卡片未固定单位或参考态。工件把未知浓度 `c`、加入量 `x`、灵敏度与空白信号都当作纯实数：`c` 与 `x` 共享同一浓度单位，灵敏度具有“响应单位每浓度单位”的量纲，空白信号与响应共享响应单位。因为该结果是纯代数恒等式，任何一致的单位缩放都会同时作用于等式两边，故不引入单位换算、标准态（如 298.15 K / 1 bar）或参考态。Lean 中所有公式均为裸实数运算。",
+  "units_conventions_en": "The card fixes no units or reference state. The artifact treats the unknown concentration `c`, the added amount `x`, the sensitivities, and the blank signals as bare real numbers: `c` and `x` share one concentration unit, a sensitivity carries response units per concentration unit, and a blank signal shares the response unit. Since the result is a purely algebraic identity, any consistent rescaling of units acts on both sides of the equation, so no unit conversion and no standard state (such as 298.15 K / 1 bar) or reference state is introduced. All formulas in Lean are bare-real arithmetic.",
+  "limitations": [
+    {
+      "limitation": "Affine model class only",
+      "limitation_zh": "工件只覆盖卡片声明的线性（仿射）校准模型类。非线性响应、仪器漂移、基体效应、以及真实测量中的噪声与统计回归均未建模；主定理不声称在这些情形下仍成立或仍可识别。",
+      "limitation_en": "The artifact covers only the linear (affine) calibration model class stated by the card. Nonlinear responses, instrument drift, matrix effects, and the noise and statistical regression of real measurements are not modelled; the primary theorem does not claim that identifiability still holds in those settings."
+    },
+    {
+      "limitation": "Algebraic identifiability, not estimation",
+      "limitation_zh": "本形式化是代数可识别性陈述：它比较两条模型给出的响应函数，而不给出从有限个标准点估计灵敏度/空白信号的算法，也不涉及测量不确定度或检出限。`recover_total_concentration` 仅在灵敏度非零时把模型自身生成的响应反解为总浓度，属于操作接口，不是统计估计理论。",
+      "limitation_en": "This formalization is an algebraic identifiability statement: it compares the response functions produced by two models and does not provide an algorithm for estimating sensitivity or blank from finitely many standard points, nor does it address measurement uncertainty or limits of detection. `recover_total_concentration` only decodes a model-generated response back to the total concentration when the sensitivity is nonzero; it is an operational interface, not a statistical estimation theory."
+    }
+  ]
+}
