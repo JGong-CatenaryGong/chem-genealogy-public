@@ -3,7 +3,7 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `2239a08f6477009baf7c301a2a1f4aa8410da1d2`
+- Source commit: `063518a4133e452fa409e361b17243571a237a7e`
 - Generated from commit date: `2026-12-04T00:13:43+08:00`
 - Theories: 30
 - Accepted submissions: 40
@@ -132,7 +132,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_1e0d208cf23cac58c043e375` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+| `sub_1e0d208cf23cac58c043e375` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000022 · 反竞争性抑制
 
