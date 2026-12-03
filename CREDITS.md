@@ -3,7 +3,7 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `7edb45c3edb9e1af6880ced6ee8e2a5328c33072`
+- Source commit: `18a2eb72ca9cffed87d5531d4692515f1854b526`
 - Generated from commit date: `2026-12-04T00:13:46+08:00`
 - Theories: 30
 - Accepted submissions: 40
@@ -197,7 +197,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_b17d1c5697bfb7b7ed0c7759` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.4` | `zcode 4.1.2` | mismatch |
+| `sub_b17d1c5697bfb7b7ed0c7759` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 
 ### TH-000044 · Langmuir 吸附等温式
 
