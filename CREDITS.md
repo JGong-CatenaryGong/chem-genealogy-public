@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `1d01ffe27a8cb39f9b6698fd6bfb8d159b4d6cb3`
-- Generated from commit date: `2026-12-03T05:15:23+08:00`
-- Theories: 18
-- Accepted submissions: 19
+- Source commit: `c0c224e01905aa077c54ee1560bc0117b6df350d`
+- Generated from commit date: `2026-12-03T17:00:16+08:00`
+- Theories: 19
+- Accepted submissions: 20
 
 ## Trust and verification
 
@@ -127,6 +127,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_b17d1c5697bfb7b7ed0c7759` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.4` | `zcode 4.1.2` | mismatch |
+
+### TH-000081 · 交替烃轨道配对定理
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ee9a99fb4b2682073880545d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000085 · 分子力学力场
 
