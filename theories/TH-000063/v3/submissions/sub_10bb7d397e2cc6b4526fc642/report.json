@@ -1,0 +1,146 @@
+{
+  "theory_no": "TH-000063",
+  "theory_version": 3,
+  "task_id": "job_55bd2ba2c42ecf98e6dfdfd5",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "本工件把「对称性匹配基的分块对角化」形式化为三层：(1) 群论层用 Mathlib 的表示论与 Schur 引理证明点群不变算子在不等价不可约表示之间的块分量恒为零（`selection_rule_no_cross_matrix_elements`）；(2) 矩阵层证明对称性匹配基下哈密顿矩阵分块对角（`hamiltonian_block_diagonal`），并证明分块对角束 `(H,S)` 的广义本征值问题可分解为独立对称块（`secular_block_decoupling`），本征向量的块分量具有确定对称标记（`block_component_definite_symmetry`）；(3) 基变换层证明可逆基变换下广义谱不变（`basis_change_spectrum_invariant`）。重叠矩阵的块对角性（不等价表示基函数正交）作为显式物理前提保留并记录于 `premise_gaps`。",
+  "formalization_summary_en": "The artifact formalizes symmetry-adapted basis block diagonalization in three layers: (1) a group-theoretic layer using Mathlib's representation theory and Schur's lemma to prove that the block component of a point-group invariant operator between inequivalent irreducible representations vanishes identically (`selection_rule_no_cross_matrix_elements`); (2) a matrix layer proving that the Hamiltonian matrix is block diagonal in a symmetry-adapted basis (`hamiltonian_block_diagonal`) and that the generalized eigenvalue problem of a block-diagonal pencil `(H, S)` decomposes into independent symmetry blocks (`secular_block_decoupling`), with block components of eigenvectors carrying definite symmetry labels (`block_component_definite_symmetry`); (3) a basis-change layer proving that the generalized spectrum is invariant under an invertible change of basis (`basis_change_spectrum_invariant`). The block diagonality of the overlap matrix (orthogonality of basis functions of inequivalent representations) is kept as an explicit physical premise and recorded in `premise_gaps`.",
+  "main_result": {
+    "declaration": "SYMBLK.secular_block_decoupling",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`b : ι → σ`：对称性匹配基函数的不可约表示标号（A1）",
+      "`hH : IsBlockDiagonal b H`：哈密顿矩阵分块对角；由点群不变性与 Schur 引理在 `SYMBLK.hamiltonian_block_diagonal` 中推导（A2、A3）",
+      "`hS : IsBlockDiagonal b S`：重叠矩阵分块对角，即不同不可约表示基函数正交；显式物理前提（A4，见 `premise_gaps`）",
+      "`μ : ℝ`：待求广义本征值（能量），无附加限制"
+    ],
+    "assumptions_en": [
+      "`b : ι → σ`: the irreducible-representation label of each symmetry-adapted basis function (A1)",
+      "`hH : IsBlockDiagonal b H`: the Hamiltonian matrix is block diagonal; derived from point-group invariance and Schur's lemma in `SYMBLK.hamiltonian_block_diagonal` (A2, A3)",
+      "`hS : IsBlockDiagonal b S`: the overlap matrix is block diagonal, i.e. basis functions of different irreducible representations are orthogonal; an explicit physical premise (A4, see `premise_gaps`)",
+      "`μ : ℝ`: the generalized eigenvalue (energy) sought; no further restriction"
+    ],
+    "summary_zh": "在对称性匹配基下，若哈密顿矩阵 `H` 与重叠矩阵 `S` 关于不可约表示标号分块对角，则广义本征值问题 `H C = S C E` 在能量 μ 处有解当且仅当某个不可约表示块在 μ 处有解；久期方程因此分解为相互独立的对称块，可分别求解。",
+    "summary_en": "In a symmetry-adapted basis, if the Hamiltonian matrix `H` and overlap matrix `S` are block diagonal with respect to the irreducible-representation label, then the generalized eigenvalue problem `H C = S C E` has a solution at energy μ iff some irreducible-representation block does; the secular equations therefore decompose into independent symmetry blocks that can be solved separately."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "设 $\\hat H$ 在有限点群的每个操作下不变，对称性匹配函数 $\\chi_{\\mu}^{\\Gamma}$ 按不可约表示 Γ 变换。对 $\\Gamma \\ne \\Gamma'$，$\\langle\\chi_{\\mu}^{\\Gamma}|\\hat H|\\chi_{\\nu}^{\\Gamma'}\\rangle=0$。",
+      "card_statement_en": "Let $\\hat H$ be invariant under every operation of a finite point group, and let symmetry-adapted functions $\\chi_{\\mu}^{\\Gamma}$ transform as irreducible representation Γ. For $\\Gamma \\ne \\Gamma'$, $\\langle\\chi_{\\mu}^{\\Gamma}|\\hat H|\\chi_{\\nu}^{\\Gamma'}\\rangle=0$.",
+      "lean_declaration": "SYMBLK.selection_rule_no_cross_matrix_elements",
+      "mapping_zh": "以有限点群 `G` 在各对称块上的不可约表示族 `ρ` 表示对称性匹配函数；`hA : IsPointGroupInvariant ρ A` 表示 $\\hat H=A$ 在点群下不变；`hineq` 表示 Γ ≠ Γ'。结论 `A x t = 0` 即支撑在块 `s`（Γ）的函数的像在块 `t`（Γ'）上的分量为零。矩阵形式由 `SYMBLK.hamiltonian_block_diagonal` 给出：`IsBlockDiagonal (fun q => q.1) (matrixOfOperator A)`。",
+      "mapping_en": "The symmetry-adapted functions are represented by the family `ρ` of irreducible representations of the finite point group `G` on the symmetry blocks; `hA : IsPointGroupInvariant ρ A` states that $\\hat H=A$ is invariant under the point group; `hineq` states Γ ≠ Γ'. The conclusion `A x t = 0` says that the image of a function supported on block `s` (Γ) has zero component in block `t` (Γ'). The matrix form is `SYMBLK.hamiltonian_block_diagonal`: `IsBlockDiagonal (fun q => q.1) (matrixOfOperator A)`."
+    },
+    {
+      "card_statement_zh": "对 $\\Gamma \\ne \\Gamma'$，$\\langle\\chi_{\\mu}^{\\Gamma}|\\chi_{\\nu}^{\\Gamma'}\\rangle=0$（不同不可约表示的基函数正交，重叠矩阵分块对角）。",
+      "card_statement_en": "For $\\Gamma \\ne \\Gamma'$, $\\langle\\chi_{\\mu}^{\\Gamma}|\\chi_{\\nu}^{\\Gamma'}\\rangle=0$: basis functions of different irreducible representations are orthogonal and the overlap matrix is block diagonal.",
+      "lean_declaration": "SYMBLK.secular_block_decoupling",
+      "mapping_zh": "重叠正交性以显式假设 `hS : IsBlockDiagonal b S` 出现在主定理中，并在接口（A4）与 `premise_gaps` 中记录其物理来源：点群在 L² 内积下为酉作用。正交归一基（`S = 1`）时该假设自动成立，见 `SYMBLK.Witness.twoBlockS_blockDiagonal`。本工件未从内积空间与 Maschke 平均推导该断言，这已在 `premise_gaps` 中如实标注。",
+      "mapping_en": "Overlap orthogonality enters the main theorem as the explicit hypothesis `hS : IsBlockDiagonal b S`, with its physical origin recorded in the interface (A4) and in `premise_gaps`: the point group acts unitarily on the L² inner product. For an orthonormal basis (`S = 1`) the hypothesis is automatic, see `SYMBLK.Witness.twoBlockS_blockDiagonal`. The artifact does not derive this assertion from an inner-product space and Maschke averaging; this is stated honestly in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "因此广义本征值问题 $HC=SCE$ 在不同不可约表示之间没有矩阵元，可在各对称块内分别求解。",
+      "card_statement_en": "Consequently the generalized eigenvalue problem $HC=SCE$ has no matrix elements between different irreducible representations and can be solved separately within each block.",
+      "lean_declaration": "SYMBLK.secular_block_decoupling",
+      "mapping_zh": "本征值问题用非零系数向量与实本征值表示为 `IsGenEigenpair H S c μ`（`H c = μ S c`，`c ≠ 0`）。定理断言 `(∃ c, IsGenEigenpair H S c μ) ↔ ∃ s, ∃ cs, IsGenEigenpair (blockSub b H s) (blockSub b S s) cs μ`：整体问题有解当且仅当某个对称块有解，且每个整体解都由某个块解零延拓得到（`blockEmbed`）。「不同不可约表示之间没有矩阵元」即 `hH`、`hS`。",
+      "mapping_en": "The eigenvalue problem is represented by a nonzero coefficient vector and a real eigenvalue as `IsGenEigenpair H S c μ` (`H c = μ S c`, `c ≠ 0`). The theorem asserts `(∃ c, IsGenEigenpair H S c μ) ↔ ∃ s, ∃ cs, IsGenEigenpair (blockSub b H s) (blockSub b S s) cs μ`: the full problem is solvable iff some symmetry block is, and every full solution is the zero extension (`blockEmbed`) of a block solution. \"No matrix elements between different irreducible representations\" is exactly `hH` and `hS`."
+    },
+    {
+      "card_statement_zh": "对称性匹配只改变问题的表示；不作进一步截断时，完整本征值集合与能量不变。",
+      "card_statement_en": "A symmetry-adapted basis changes only the representation of the problem: with no further truncation, the complete set of eigenvalues and energies is unchanged.",
+      "lean_declaration": "SYMBLK.basis_change_spectrum_invariant",
+      "mapping_zh": "以互逆矩阵 `T`、`T'`（`T * T' = 1`、`T' * T = 1`，即无截断的可逆基变换）表示基变换；结论 `IsGenEigenpair (Tᵀ * H * T) (Tᵀ * S * T) c μ ↔ IsGenEigenpair H S (T *ᵥ c) μ` 给出两套广义本征对之间的一一对应，从而完整广义谱（本征值集合及能量）不变。",
+      "mapping_en": "The basis change is represented by mutually inverse matrices `T`, `T'` (`T * T' = 1`, `T' * T = 1`, i.e. an invertible basis change without truncation); the conclusion `IsGenEigenpair (Tᵀ * H * T) (Tᵀ * S * T) c μ ↔ IsGenEigenpair H S (T *ᵥ c) μ` gives a bijection between the two sets of generalized eigenpairs, so the complete generalized spectrum (set of eigenvalues and energies) is unchanged."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "重叠矩阵的块对角性：卡片断言不同不可约表示的对称性匹配函数满足 $\\langle\\chi_{\\mu}^{\\Gamma}|\\chi_{\\nu}^{\\Gamma'}\\rangle=0$。本工件把该断言作为显式假设 `IsBlockDiagonal b S` 保留在主定理中，而未从第一性原理推导。严格推导需要点群在 L² 内积下是酉（保测度）作用，并对有限群作平均（Maschke 或正交投影）证明不等价不可约子空间互相正交；Lean 中既未构造 L² 内积空间，也未构造正交投影。正交归一基（`S = 1`）时假设自动满足，见 `SYMBLK.Witness.twoBlockS_blockDiagonal`。",
+      "description_en": "Block diagonality of the overlap matrix: the card asserts that symmetry-adapted functions of different irreducible representations satisfy $\\langle\\chi_{\\mu}^{\\Gamma}|\\chi_{\\nu}^{\\Gamma'}\\rangle=0$. The artifact keeps this assertion as the explicit hypothesis `IsBlockDiagonal b S` in the main theorems instead of deriving it from first principles. A rigorous derivation would need the point group to act unitarily (measure-preservingly) on the L² inner product and a finite-group averaging argument (Maschke or orthogonal projection) showing that inequivalent irreducible subspaces are mutually orthogonal; neither an L² inner-product space nor an orthogonal projection is constructed in Lean. For an orthonormal basis (`S = 1`) the hypothesis is automatic, see `SYMBLK.Witness.twoBlockS_blockDiagonal`.",
+      "affected_results": [
+        "SYMBLK.secular_block_decoupling",
+        "SYMBLK.block_component_definite_symmetry",
+        "SYMBLK.basis_change_spectrum_invariant"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "SYMBLK.Witness.twoBlock_genEigen",
+      "kind": "concrete_witness",
+      "detail_zh": "显式构造满足全部假设的两块实例：`H = diag(1,2)`、`S = 1`、`c = (1,0)`、`μ = 1`，并证明 `IsGenEigenpair H S c 1`。该检查不是定义展开：需要实际计算矩阵-向量积并验证 `c ≠ 0`。",
+      "detail_en": "Explicitly constructs a two-block instance satisfying all hypotheses: `H = diag(1,2)`, `S = 1`, `c = (1,0)`, `μ = 1`, and proves `IsGenEigenpair H S c 1`. The check is not a definitional unfolding: it requires actually computing the matrix-vector product and verifying `c ≠ 0`."
+    },
+    {
+      "check": "SYMBLK.Witness.twoBlock_block_decoupling",
+      "kind": "concrete_application",
+      "detail_zh": "把主定理 `SYMBLK.secular_block_decoupling` 应用于上述两块实例，得到某个对称块上的非平凡广义本征对：证明主定理的前提可同时满足且结论非空。",
+      "detail_en": "Applies the primary theorem `SYMBLK.secular_block_decoupling` to the two-block instance and obtains a nontrivial generalized eigenpair on some symmetry block: this proves the hypotheses of the primary theorem are simultaneously satisfiable and its conclusion is non-vacuous."
+    },
+    {
+      "check": "SYMBLK.Witness.onesH_not_blockDiagonal",
+      "kind": "necessity_counterexample",
+      "detail_zh": "全 1 矩阵 `onesH` 的 `(0,1)` 元为 1，故不满足 `IsBlockDiagonal`；这证明分块对角性假设不是空的、也不是自动成立的。",
+      "detail_en": "The all-ones matrix `onesH` has entry `(0,1)` equal to 1, so it is not block diagonal; this shows the block-diagonality hypothesis is not vacuous or automatic."
+    },
+    {
+      "check": "SYMBLK.Witness.onesH_genEigen_mixed",
+      "kind": "necessity_counterexample",
+      "detail_zh": "对非分块对角的全 1 矩阵，`c = (1,1)` 是 `μ = 2` 的广义本征向量，且两个块分量均非零。因此若去掉分块对角假设，本征向量不必局限在单一对称块，主定理的结论确实依赖该假设。",
+      "detail_en": "For the non-block-diagonal all-ones matrix, `c = (1,1)` is a generalized eigenvector with `μ = 2` whose two block components are both nonzero. Hence without the block-diagonality hypothesis an eigenvector need not be localized in a single symmetry block, so the conclusion genuinely depends on that hypothesis."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "广义本征值问题用本征对 `IsGenEigenpair H S c μ`（即 `H c = μ S c` 且 `c ≠ 0`）表示，而不是行列式方程 $\\det(H-\\mu S)=0$。当 `S` 可逆时两者等价；本征对表述无需 `S` 可逆，也避免了行列式展开，直接对应卡片中「各块分别求解」的语义。",
+      "decision_en": "The generalized eigenvalue problem is represented by eigenpairs `IsGenEigenpair H S c μ` (i.e. `H c = μ S c` with `c ≠ 0`) rather than by the determinant equation $\\det(H-\\mu S)=0$. The two are equivalent when `S` is invertible; the eigenpair formulation needs no invertibility of `S`, avoids determinant expansions, and directly matches the card's \"solve separately within each block\"."
+    },
+    {
+      "decision_zh": "分块结构用标号映射 `b : ι → σ` 加跨块零条件 `IsBlockDiagonal b M` 表示，块子矩阵以 `{i // b i = s}` 为指标；这等价于把指标集划分为若干块，并可直接陈述约化久期矩阵 `blockSub b M s`。",
+      "decision_en": "The block structure is expressed by a label map `b : ι → σ` together with the cross-block vanishing condition `IsBlockDiagonal b M`, and the block submatrix is indexed by `{i // b i = s}`; this is equivalent to partitioning the index set into blocks and gives a direct reduced secular matrix `blockSub b M s`."
+    },
+    {
+      "decision_zh": "点群作用以各对称块上的表示族 `ρ : ∀ s, Representation k G (V s)` 与分块直和作用 `pointGroupAction` 表示；矩阵层取 `k = ℝ`、块空间 `κ s → ℝ`。Schur 引理部分对任意域 `k` 成立，公开定理按卡片假设有限点群（`[Fintype G]`）。",
+      "decision_en": "The point-group action is represented by a family of representations `ρ : ∀ s, Representation k G (V s)` on the symmetry blocks together with the blockwise direct-sum action `pointGroupAction`; at matrix level `k = ℝ` and the block spaces are `κ s → ℝ`. The Schur-lemma engine holds over an arbitrary field `k`, while the public theorems assume a finite point group (`[Fintype G]`) as in the card."
+    },
+    {
+      "decision_zh": "卡片中的 bra-ket 矩阵元 $\\langle\\chi|\\hat H|\\chi'\\rangle$ 被形式化为有限对称性匹配基下的算子矩阵元（像向量在基函数上的坐标），这正是 $HC=SCE$ 中 `H` 的矩阵元含义；本工件不构造 L² 积分。",
+      "decision_en": "The bra-ket matrix elements $\\langle\\chi|\\hat H|\\chi'\\rangle$ of the card are formalized as operator matrix elements in the finite symmetry-adapted basis (coordinates of the image vector), which is exactly the meaning of the entries of `H` in $HC=SCE$; no L² integral is constructed."
+    },
+    {
+      "decision_zh": "kernel 复用：`ChemLean.Kernel.SelectionRuleInterface` 由 `selectionRuleInterfaceOf` 实例化，`ChemLean.Kernel.SymmetryAction` 由 `pointGroupSymmetryAction` 实例化；`IsBlockDiagonal`、`IsGenEigenpair`、`matrixOfOperator` 等为本理论专用概念，作为本地 provisional 定义，不登记为 kernel gap。",
+      "decision_en": "Kernel reuse: `ChemLean.Kernel.SelectionRuleInterface` is instantiated by `selectionRuleInterfaceOf` and `ChemLean.Kernel.SymmetryAction` by `pointGroupSymmetryAction`; `IsBlockDiagonal`, `IsGenEigenpair`, `matrixOfOperator` and similar are theory-specific concepts kept as local provisional definitions and are not registered as kernel gaps."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "哈密顿矩阵元 `H i j` 与广义本征值 `μ` 为实能量，使用同一相干能量单位（例如 hartree 或相干 SI 焦耳）；重叠矩阵元 `S i j` 与系数向量 `c` 无量纲。本形式化不固定具体数值单位、不做单位换算，也不引入任何数值常数。参考态：纯代数问题，无需热力学标准态或 298.15 K / 1 bar 约定。符号约定：广义本征值方程写作 `H c = μ S c`（`c ≠ 0`），块标号 `Γ` 即不可约表示标号；对称性匹配基不作截断（`T` 可逆）。kernel 约定复用：`ChemLean.Kernel.SymmetryAction`（点群作用接口）与 `ChemLean.Kernel.SelectionRuleInterface`（选择定则接口）。",
+    "units_conventions_en": "Hamiltonian entries `H i j` and generalized eigenvalues `μ` are real energies in one coherent energy unit (e.g. hartree or coherent SI joule); overlap entries `S i j` and coefficient vectors `c` are dimensionless. The formalization fixes no numerical unit, performs no unit conversion and introduces no numerical constants. Reference state: the problem is purely algebraic, so no thermodynamic standard state, 298.15 K or 1 bar convention is needed. Sign convention: the generalized eigenvalue equation is written `H c = μ S c` (`c ≠ 0`); the block label `Γ` is the irreducible-representation label; the symmetry-adapted basis is not truncated (`T` is invertible). Kernel conventions reused: `ChemLean.Kernel.SymmetryAction` (point-group action interface) and `ChemLean.Kernel.SelectionRuleInterface` (selection-rule interface)."
+  },
+  "units_conventions_zh": "哈密顿矩阵元 `H i j` 与广义本征值 `μ` 为实能量，使用同一相干能量单位（例如 hartree 或相干 SI 焦耳）；重叠矩阵元 `S i j` 与系数向量 `c` 无量纲。本形式化不固定具体数值单位、不做单位换算，也不引入任何数值常数。参考态：纯代数问题，无需热力学标准态或 298.15 K / 1 bar 约定。符号约定：广义本征值方程写作 `H c = μ S c`（`c ≠ 0`），块标号 `Γ` 即不可约表示标号；对称性匹配基不作截断（`T` 可逆）。kernel 约定复用：`ChemLean.Kernel.SymmetryAction`（点群作用接口）与 `ChemLean.Kernel.SelectionRuleInterface`（选择定则接口）。",
+  "units_conventions_en": "Hamiltonian entries `H i j` and generalized eigenvalues `μ` are real energies in one coherent energy unit (e.g. hartree or coherent SI joule); overlap entries `S i j` and coefficient vectors `c` are dimensionless. The formalization fixes no numerical unit, performs no unit conversion and introduces no numerical constants. Reference state: the problem is purely algebraic, so no thermodynamic standard state, 298.15 K or 1 bar convention is needed. Sign convention: the generalized eigenvalue equation is written `H c = μ S c` (`c ≠ 0`); the block label `Γ` is the irreducible-representation label; the symmetry-adapted basis is not truncated (`T` is invertible). Kernel conventions reused: `ChemLean.Kernel.SymmetryAction` (point-group action interface) and `ChemLean.Kernel.SelectionRuleInterface` (selection-rule interface).",
+  "limitations": [
+    {
+      "text_zh": "未从内积空间与 Maschke 平均推导不等价不可约表示之间的重叠正交性；该物理前提以 `IsBlockDiagonal b S` 显式保留。",
+      "text_en": "The overlap orthogonality between inequivalent irreducible representations is not derived from an inner-product space and Maschke averaging; it is kept explicitly as `IsBlockDiagonal b S`."
+    },
+    {
+      "text_zh": "未构造 L² 希尔伯特空间、空间基函数或具体分子的点群与特征标表；对象是抽象有限维对称块与实矩阵。",
+      "text_en": "No L² Hilbert space, spatial basis functions, or concrete molecular point group and character table is constructed; the objects are abstract finite-dimensional symmetry blocks and real matrices."
+    },
+    {
+      "text_zh": "未分析块内简并（如 Jahn–Teller 效应）或跨块偶然简并的物理后果；仅证明本征值集合分解为各块本征值集合之并。",
+      "text_en": "No analysis of degeneracies within a block (e.g. the Jahn–Teller effect) or of accidental cross-block degeneracies is provided; only the decomposition of the eigenvalue set into the union of block eigenvalue sets is proved."
+    },
+    {
+      "text_zh": "未量化「降低久期方程规模」的计算复杂度收益；分块分解本身是精确陈述，未给出数值对角化或浮点运算量估计。",
+      "text_en": "The computational-complexity benefit of \"reducing the size of the secular equations\" is not quantified; the block decomposition itself is exact, but no numerical diagonalization or floating-point operation count is given."
+    },
+    {
+      "text_zh": "矩阵层限制在实数域；复厄米情形未形式化（Schur 引理引擎本身对任意域成立，但矩阵层为 `Matrix ι ι ℝ`）。",
+      "text_en": "The matrix layer is restricted to the real field; the complex Hermitian case is not formalized (the Schur-lemma engine itself is field-generic, but the matrix layer uses `Matrix ι ι ℝ`)."
+    }
+  ]
+}
