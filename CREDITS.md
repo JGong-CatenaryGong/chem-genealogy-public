@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `158d978f1051c0f70a0ab0997b501532da2baf0d`
-- Generated from commit date: `2026-12-03T21:24:23+08:00`
-- Theories: 24
-- Accepted submissions: 29
+- Source commit: `4de0f6cbce89bc09a3e3331961c1b9b48a725952`
+- Generated from commit date: `2026-12-03T21:28:09+08:00`
+- Theories: 25
+- Accepted submissions: 30
 
 ## Trust and verification
 
@@ -63,6 +63,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_fe3e2e5e862a35a02febb5c9` | Platform Admin · @admin | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000014 · 结合平衡
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_3c1e58e87f44abad20e9e9b2` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `qoder-cn unknown` | mismatch |
 
 ### TH-000016 · 外标法
 
