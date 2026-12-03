@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `015514859b97a384d7e3651d7beb4b7833cb49ae`
-- Generated from commit date: `2026-12-03T19:19:39+08:00`
-- Theories: 22
-- Accepted submissions: 25
+- Source commit: `013869c7a3d756870c9c29d79f68f63c1a45885c`
+- Generated from commit date: `2026-12-03T20:30:47+08:00`
+- Theories: 23
+- Accepted submissions: 26
 
 ## Trust and verification
 
@@ -54,6 +54,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_a72a8db5e8bc191f7c7340c1` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000013 · 加权直方图分析方法
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_fe3e2e5e862a35a02febb5c9` | Platform Admin · @admin | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000016 · 外标法
 
