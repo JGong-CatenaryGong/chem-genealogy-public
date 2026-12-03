@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `e1d65ef195026c01f94cd255eff16db76299b258`
-- Generated from commit date: `2026-12-03T23:59:43+08:00`
+- Source commit: `709a31a83323d94521af74d0f4f1dcd7444db8e9`
+- Generated from commit date: `2026-12-04T00:13:38+08:00`
 - Theories: 30
 - Accepted submissions: 40
 
@@ -26,7 +26,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_c0fddfebb75a0cfd6ee10afa` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_c0fddfebb75a0cfd6ee10afa` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000007 · Kramers 速率理论
 
