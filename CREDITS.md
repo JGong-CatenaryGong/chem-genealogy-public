@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `9a7c96c6d629babac9bb16b2edbcfeecc662ab7f`
-- Generated from commit date: `2026-12-03T17:00:44+08:00`
-- Theories: 20
-- Accepted submissions: 21
+- Source commit: `68ab7286a80e79f85f64b2a75ba5ac790463005a`
+- Generated from commit date: `2026-12-03T17:52:26+08:00`
+- Theories: 21
+- Accepted submissions: 22
 
 ## Trust and verification
 
@@ -127,6 +127,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_b17d1c5697bfb7b7ed0c7759` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.4` | `zcode 4.1.2` | mismatch |
+
+### TH-000063 · 对称性匹配基的分块对角化
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_10bb7d397e2cc6b4526fc642` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000081 · 交替烃轨道配对定理
 
