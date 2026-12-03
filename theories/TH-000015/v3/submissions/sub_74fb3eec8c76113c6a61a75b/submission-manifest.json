@@ -1,0 +1,351 @@
+{
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "4.1.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`CheckAxioms.lean` runs `#print axioms` on the primary declaration, the distinguishability criterion, the two-point criterion, the apparent-parameter scaling, the family rewrites and every concrete witness; the output contains only `propext`, `Classical.choice` and `Quot.sound`.",
+    "audit_zh": "`CheckAxioms.lean` 对主声明、可区分性判据、两点判据、表观参数缩放、族重写与全部具体见证执行 `#print axioms`；输出仅含 `propext`、`Classical.choice`、`Quot.sound`。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom axiom declaration",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "`ChemRelation.RateLawBridge` fields `V_pos`, `K_pos`, `αL_pos`, `αR_pos`; explicit hypothesis `B` of `ChemRelation.Result`, `ChemRelation.agreement_iff`, `ChemRelation.two_point_iff`, `ChemRelation.half_point_eq_iff`, `ChemRelation.matched_agreement_iff`, `ChemRelation.distinguishable_of_not_uninhibited`",
+      "id": "B1",
+      "source": "agent (matched rate-observable and parameter identification; not asserted by either Theory Card)",
+      "statement": "Matched-parameter bridge RateLawBridge: shared positive maximum-velocity parameter V and Michaelis constant K, the same substrate variable S >= 0 and one molar unit system; the inhibition factors alphaL, alphaR are independent positive dimensionless parameters (equality is not assumed). The bridge is an explicit theorem hypothesis, not an axiom.",
+      "statement_en": "Matched-parameter bridge `ChemRelation.RateLawBridge`: shared positive maximum-velocity parameter `V` in mol/(L·s) and Michaelis constant `K` in mol/L, comparing the two rates on the same substrate variable `S ≥ 0` in one molar unit system. The inhibition factors `αL`, `αR` are the two cards' independent positive dimensionless parameters; equality is not assumed. The bridge is the explicit theorem hypothesis `B`, not an axiom.",
+      "statement_zh": "匹配参数桥 `ChemRelation.RateLawBridge`：共享正的最大速率参数 `V`（mol/(L·s)）与 Michaelis 常数 `K`（mol/L），在同一底物变量 `S ≥ 0` 与同一摩尔单位制下比较两侧速率；两侧抑制因子 `αL`、`αR` 是各自卡片的独立正无量纲参数，不假定相等。该桥是定理的显式假设 `B`，不是公理。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`ChemRelation.competitive_slice`, `ChemRelation.noncompetitive_slice`, `ChemRelation.mixedRate_agreement`",
+      "id": "B2",
+      "source": "both accepted artifacts (`COMP.competitiveRate_eq_mixedRate`, `NCOMP.mixedRate_diag_eq_noncompetitiveRate`)",
+      "statement": "Shared mixed-inhibition parent law: both card laws are one-parameter slices of V*S/(alpha*K+beta*S); the left takes beta=1 and the right takes the diagonal alpha=beta. This is a definitional-level relation and does not by itself support an equivalence certificate.",
+      "statement_en": "Shared mixed-inhibition parent law: both card laws are one-parameter slices of `V·S/(α·K+β·S)`; the left takes `β=1` and the right takes the diagonal `α=β`. The relation is proved from the two accepted artifacts; it is a definitional-level structural relation and does not by itself support an equivalence certificate.",
+      "statement_zh": "共享混合抑制母律：两侧速率律都是 `V·S/(α·K+β·S)` 的一参数切片；左端取 `β=1`，右端取对角线 `α=β`。该关系由两端已接受声明证明，属于定义层面的结构关系，不足以单独支撑等价认证。",
+      "status": "discharged"
+    },
+    {
+      "discharged_by": "`ChemRelation.noncompetitive_eq_competitive_one`, `ChemRelation.competitive_eq_noncompetitive_one`",
+      "id": "B3",
+      "source": "agent (algebraic reparametrization of the shared mixed law)",
+      "statement": "Family-level reparametrization: noncompetitive(V,K,S,alpha) = competitive(V/alpha,K,S,1) and competitive(V,K,S,alpha) = noncompetitive(V,alpha*K,S,1). This is a parameter-space rewrite (the other side's inhibition factor is fixed to 1 and V or K changes), not same-parameter equivalence.",
+      "statement_en": "Family-level reparametrization: `NCOMP.noncompetitiveRate V K S α = COMP.competitiveRate (V/α) K S 1` and `COMP.competitiveRate V K S α = NCOMP.noncompetitiveRate V (α·K) S 1`. This is a parameter-space rewrite (it fixes the other side's inhibition factor to `1` and changes `V` or `K`), not same-parameter equivalence; it is therefore not used as a basis for model or observational equivalence.",
+      "statement_zh": "族层面重参数化：`NCOMP.noncompetitiveRate V K S α = COMP.competitiveRate (V/α) K S 1` 且 `COMP.competitiveRate V K S α = NCOMP.noncompetitiveRate V (α·K) S 1`。这是参数空间重写（把另一侧的抑制因子固定为 `1` 并改变 `V` 或 `K`），不是同参数等价；因此不作为模型等价或观察等价的依据。",
+      "status": "discharged"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Shared observation interface: the steady-state rate `v(S)` is compared on the same substrate variable `S ≥ 0` in mol/(L·s); `V` is in mol/(L·s), `K` and `S` in mol/L, `αL` and `αR` are dimensionless; one coherent molar unit system, no unit conversion.",
+      "Bridge B1 `ChemRelation.RateLawBridge`: shared positive `V`, `K` and two positive, independently variable inhibition factors `αL`, `αR`; the bridge is an explicit hypothesis `B`, not an axiom.",
+      "The left side uses the accepted declarations `COMP.competitiveRate`, `COMP.mixedRate`, `COMP.mmRate` and the rate-law content of the card primary `COMP.competitive_inhibition_law`.",
+      "The right side uses the accepted NCOMP-side declarations `NCOMP.noncompetitiveRate`, `NCOMP.mixedRate`, `NCOMP.apparentVmax`, `NCOMP.apparentKm` and the rate-law content of `NCOMP.noncompetitive_rate_of_mixed_diagonal`.",
+      "The agreement criterion is function identity on the physical domain `S ≥ 0`; positivity `K>0` supplies the points `S=K` and `S=2K`."
+    ],
+    "assumptions_zh": [
+      "共享观测接口：在同一底物浓度变量 `S ≥ 0` 上比较稳态速率 `v(S)`，单位 mol/(L·s)；`V` 取 mol/(L·s)，`K`、`S` 取 mol/L，`αL`、`αR` 无量纲；同一相干摩尔单位制，不做单位换算。",
+      "桥 B1 `ChemRelation.RateLawBridge`：共享正参数 `V`、`K`，两侧抑制因子 `αL`、`αR` 各自为正且可独立变化；该桥是显式假设 `B`，不是公理。",
+      "左端使用已接受声明 `COMP.competitiveRate`、`COMP.mixedRate`、`COMP.mmRate` 与卡片主定理 `COMP.competitive_inhibition_law` 的速率律内容。",
+      "右端使用已接受 NCOMP 侧声明 `NCOMP.noncompetitiveRate`、`NCOMP.mixedRate`、`NCOMP.apparentVmax`、`NCOMP.apparentKm` 与 `NCOMP.noncompetitive_rate_of_mixed_diagonal` 的速率律内容。",
+      "判定标准为物理定义域 `S ≥ 0` 上的函数恒等；在需要正性的点（`S=K`、`S=2K`）使用 `K>0`。"
+    ],
+    "description": "The candidate space is the Cartesian product of the two card-level rate laws on the shared steady-state rate observable, together with an explicit matched-parameter bridge. Left: every positive (V,K,alphaL) with the competitive rate V*S/(alphaL*K+S). Right: every positive (V,K,alphaR) with the pure noncompetitive rate (V/alphaR)*S/(K+S). The substrate variable S >= 0 and the units mol/(L*s) and mol/L are shared. Bridge B1 RateLawBridge shares positive V, K and treats alphaL, alphaR as the two cards' independent positive dimensionless inhibition factors (equality is not assumed). The search covers same-parameter and independent-factor comparisons, the two slices of the mixed parent law V*S/(alpha*K+beta*S), the uninhibited boundary alpha=1, the two-point measurements at S=K and S=2K, apparent-parameter scaling, and the parameter-space rewriting of the two rate-law families.",
+    "description_en": "The candidate space is the Cartesian product of the two card-level rate laws on the shared steady-state rate observable, together with an explicit matched-parameter bridge. Left: every positive `(V,K,αL)` with the competitive rate `COMP.competitiveRate V K S αL = V·S/(αL·K+S)`. Right: every positive `(V,K,αR)` with the pure noncompetitive rate `NCOMP.noncompetitiveRate V K S αR = (V/αR)·S/(K+S)`. The substrate variable `S ≥ 0` and the units mol/(L·s) and mol/L are shared. Bridge B1 `ChemRelation.RateLawBridge` shares positive `V`, `K` and treats `αL`, `αR` as the two cards' independent positive dimensionless inhibition factors (equality is not assumed). The search covers same-parameter and independent-factor comparisons, the two slices of the mixed parent law `V·S/(α·K+β·S)`, the uninhibited boundary `α=1`, the two-point measurements at `S=K` and `S=2K`, apparent-parameter scaling, and the parameter-space rewriting of the two rate-law families.",
+    "description_zh": "候选空间为两张卡片级速率律在共享稳态速率观测接口上的笛卡尔积，外加显式匹配参数桥。左端取任意正参数 `(V,K,αL)` 的竞争性速率 `COMP.competitiveRate V K S αL = V·S/(αL·K+S)`；右端取任意正参数 `(V,K,αR)` 的纯非竞争性速率 `NCOMP.noncompetitiveRate V K S αR = (V/αR)·S/(K+S)`；底物变量 `S ≥ 0` 与速率单位 mol/(L·s)、浓度单位 mol/L 统一。桥 B1 `ChemRelation.RateLawBridge` 共享正的 `V`、`K`，把 `αL`、`αR` 作为各自卡片的独立正无量纲抑制因子（不假定相等）。搜索覆盖：同参数比较、独立因子比较、同一混合抑制母律 `V·S/(α·K+β·S)` 的切片关系、`α=1` 未抑制边界、`S=K` 与 `S=2K` 两点测量、表观参数缩放，以及两族速率律在参数空间的重写。",
+    "exclusions_en": [
+      "No mechanism-level comparison: elementary binding steps, `I`, `K_i`, `E_T`, enzyme conservation and ternary `ESI` assumptions are not compared, and no cross-theory identification of the left mechanism-level `α=1+I/K_i` with the right card-level `α` is made.",
+      "No trajectory-level or time-dependent comparison: `d[ES]/dt`, the QSSA internal complex `[ES]`, free-enzyme concentration and time-dependent inhibition are outside the space.",
+      "No cooperativity (Hill kinetics, multiple subunits), allostery or multi-substrate mechanisms; the two cards' applicability boundary is inherited.",
+      "No partial inhibition or mixed mechanisms with `α≠β`: only the pure competitive branch `β=1` and the pure noncompetitive branch `α=β` are compared.",
+      "No experimental error, noise or measurement-resolution model; the two-point criterion is an algebraic statement about exact rate readings.",
+      "No claim that 'competitive' and 'noncompetitive' name the same physical mechanism; the family-level rewrite is recorded only as a parameter-space relation, not as model equivalence."
+    ],
+    "exclusions_zh": [
+      "不做机制级比较：不比较两端的基元结合步骤、`I`、`K_i`、`E_T`、酶守恒或三元 `ESI` 复合物假设，也不建立左端机制级 `α=1+I/K_i` 与右端卡片级 `α` 的跨理论识别。",
+      "不做轨迹层面或时间依赖比较：不涉及 `d[ES]/dt`、QSSA 内部复合物 `[ES]`、游离酶浓度或时变抑制。",
+      "不覆盖协同（Hill、多亚基）、别构、多底物机制；两端卡片的这一适用域边界被继承。",
+      "不覆盖部分抑制或 `α≠β` 的混合机制：只比较纯竞争分支 `β=1` 与纯非竞争分支 `α=β`。",
+      "不建立实验误差、噪声或测量分辨极限模型；两点测量判据是精确速率读数下的代数结论。",
+      "不声称“竞争性”与“非竞争性”指同一物理机制；族层面重写只作为参数空间关系记录，不作为模型等价。"
+    ]
+  },
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "COMP.competitiveRate",
+        "COMP.mixedRate",
+        "COMP.mmRate",
+        "COMP.apparentVmax",
+        "COMP.apparentKm",
+        "COMP.competitiveRate_eq_mixedRate",
+        "COMP.competitiveRate_one_eq_mmRate",
+        "COMP.competitive_inhibition_law",
+        "COMP.competitive_apparent_parameters"
+      ],
+      "interface_copy": "Proofs.LeftInterface",
+      "name": "Competitive Inhibition",
+      "name_zh": "竞争性抑制",
+      "namespace": "COMP",
+      "primary_declaration": "COMP.competitive_inhibition_law",
+      "repo_commit": "6790fd429f748674e7746df2a19fcccd780a3ae8",
+      "repo_path": "theories/TH-000015/v3/submissions/sub_c605f2a376e390287a20cb26",
+      "submission_id": "sub_c605f2a376e390287a20cb26",
+      "theory_no": "TH-000015",
+      "version": 3
+    },
+    "right": {
+      "accepted_module": "ChemRelation",
+      "declarations_used": [
+        "NCOMP.noncompetitiveRate",
+        "NCOMP.mixedRate",
+        "NCOMP.apparentVmax",
+        "NCOMP.apparentKm",
+        "NCOMP.mixedRate_diag_eq_noncompetitiveRate",
+        "NCOMP.noncompetitive_rate_of_mixed_diagonal",
+        "NCOMP.noncompetitive_apparent_parameters",
+        "NCOMP.apparentKm_diag"
+      ],
+      "interface_copy": "Proofs.RightInterface",
+      "name": "Noncompetitive Inhibition",
+      "name_zh": "非竞争性抑制",
+      "namespace": "NCOMP",
+      "ncomp_card_primary_declaration": "NCOMP.noncompetitive_rate_of_mixed_diagonal",
+      "note_en": "The accepted right module is itself an NCOMP-vs-QSSA relation artifact; this relation uses only its embedded NCOMP-side interface declarations, not the QSSA side, and does not rely on that artifact's `ChemRelation.Result` observational-equivalence conclusion.",
+      "note_zh": "右端已接受模块本身是 NCOMP 与 QSSA 的关系工件；本关系只使用其内嵌的 NCOMP 侧接口声明，不使用 QSSA 侧声明，也不依赖该工件的 `ChemRelation.Result` 观察等价结论。",
+      "primary_declaration": "ChemRelation.Result",
+      "repo_commit": "bbbc58fa316d70a380be3c5e3e889df99e85409d",
+      "repo_path": "theories/TH-000019/v3/submissions/sub_b1a2dde3f8ab58d4f6e018f6",
+      "submission_id": "sub_b1a2dde3f8ab58d4f6e018f6",
+      "theory_no": "TH-000019",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.LeftInterface",
+      "mode": "interface_copy",
+      "namespace": "COMP",
+      "reason_en": "The accepted root module is named `Theory` and cannot be imported simultaneously with the other accepted root module; following relation discipline v2 section 3, a source-annotated interface copy with declaration names and signatures preserved verbatim is provided.",
+      "reason_zh": "已接受根模块名为 `Theory`，不能与另一已接受根模块同时 import；按关系纪律 v2 §3 提供带来源注释、声明名与签名逐字保留的接口副本。",
+      "repo_commit": "6790fd429f748674e7746df2a19fcccd780a3ae8",
+      "side": "left",
+      "source_path": "theories/TH-000015/v3/submissions/sub_c605f2a376e390287a20cb26",
+      "theory_no": "TH-000015"
+    },
+    {
+      "accepted_module": "ChemRelation",
+      "copy_module": "Proofs.RightInterface",
+      "mode": "interface_copy",
+      "namespace": "NCOMP",
+      "reason_en": "The accepted right module is an NCOMP-vs-QSSA relation artifact; its embedded NCOMP interface copy is reproduced verbatim as `Proofs/RightInterface.lean`, using only the NCOMP-side declarations and avoiding the other relation's namespace and conclusions.",
+      "reason_zh": "右端已接受模块为 NCOMP 与 QSSA 的关系工件；其内嵌的 NCOMP 接口副本以 `Proofs/RightInterface.lean` 形式逐字复制，只使用 NCOMP 侧声明，避免引入另一关系的命名空间与结论。",
+      "repo_commit": "bbbc58fa316d70a380be3c5e3e889df99e85409d",
+      "side": "right",
+      "source_path": "theories/TH-000019/v3/submissions/sub_b1a2dde3f8ab58d4f6e018f6",
+      "theory_no": "TH-000019"
+    }
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_en": "Both accepted artifacts use kernel-1.0.0 (`ChemLean.Kernel.Kinetics`) and leanprover/lean4:v4.36.0 (mathlib v4.36.0); there is no cross-version import, and both interfaces enter the module tree as source-annotated copies.",
+  "kernel_compatibility_detail_zh": "两端已接受工件都使用 kernel-1.0.0（`ChemLean.Kernel.Kinetics`）与 leanprover/lean4:v4.36.0（mathlib v4.36.0），无跨版本导入；双方接口以带来源注释的副本形式进入同一模块树。",
+  "kernel_imports": [
+    "ChemLean.Kernel.Kinetics"
+  ],
+  "kernel_release": {
+    "id": "kernel-1.0.0",
+    "module_root": "ChemLean.Kernel",
+    "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+    "version": "1.0.0"
+  },
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "ChemRelation",
+  "premise_gaps": [
+    {
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.agreement_iff",
+        "ChemRelation.two_point_iff",
+        "ChemRelation.matched_agreement_iff",
+        "ChemRelation.apparent_parameters_scale"
+      ],
+      "category": "model_assumption",
+      "description_en": "Cross-theory matched-parameter bridge: the relation identifies the left `V`, `K`, substrate variable `S` with the right `V`, `K`, `S` as the same maximum-velocity parameter, Michaelis constant and substrate concentration (one coherent molar unit system), and records the two inhibition factors as independent `αL`, `αR`. Neither Theory Card asserts this cross-theory identification; in Lean it is the explicit fields of `ChemRelation.RateLawBridge` and the theorem hypothesis `B`, never an axiom. `ChemRelation.agreement_iff` proves that under this bridge the rate functions are identical iff `αL=1 ∧ αR=1`; when the bridge fails (e.g. different `V` or `K` on the two sides) the criterion does not apply.",
+      "description_zh": "跨理论匹配参数桥：本关系把左端的 `V`、`K`、底物变量 `S` 与右端的 `V`、`K`、`S` 识别为同一个最大速率参数、Michaelis 常数与底物浓度（同一摩尔单位制），并把两侧抑制因子记为独立的 `αL`、`αR`。两端 Theory Card 都没有声明这一跨理论识别；它在 Lean 中是 `ChemRelation.RateLawBridge` 的显式字段与定理假设 `B`，不是公理。`ChemRelation.agreement_iff` 证明在该桥下速率函数恒等当且仅当 `αL=1 ∧ αR=1`；桥失效（例如两侧 `V` 或 `K` 不同）时本判据不适用。",
+      "id": "B1-MATCHED-PARAMETERS",
+      "resolution": "conditional",
+      "source": "agent (rate-observable identification; explicit Lean structure, not an axiom)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.apparent_parameters_scale",
+        "ChemRelation.matched_agreement_iff"
+      ],
+      "category": "model_assumption",
+      "description_en": "The two inhibition factors play different chemical roles: at card level the left `α` raises the apparent Michaelis constant (`αK`) while keeping the apparent maximum velocity `V`; the right `α` lowers the apparent maximum velocity (`V/α`) while keeping `K`. The relation compares them only as independent positive parameters on the same dimensionless scale; it does not claim they come from the same inhibitor concentration or dissociation constant, and it does not identify the left mechanism-level `α=1+I/K_i` with the right card-level `α`.",
+      "description_zh": "两侧抑制因子的化学角色不同：左端 `α` 在卡片级增大表观 Michaelis 常数（`αK`）而保持表观最大速率 `V`；右端 `α` 在纯非竞争分支降低表观最大速率（`V/α`）而保持 `K`。本关系只把二者作为同一无量纲尺度上的独立正参数比较，不声称它们来自同一抑制剂浓度或同一解离常数，也不建立左端机制级 `α=1+I/K_i` 与右端卡片级 `α` 的跨理论识别。",
+      "id": "ALPHA-ROLES",
+      "resolution": "conditional",
+      "source": "agent (comparison of the two cards' primitive inhibition factors)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.competitive_slice",
+        "ChemRelation.noncompetitive_slice",
+        "ChemRelation.mixedRate_agreement"
+      ],
+      "category": "model_assumption",
+      "description_en": "Both card primary results are card-level rate laws: the left takes the mixed-inhibition law as its starting point (A1) and sets `β=1`; the right obtains the pure noncompetitive law as the diagonal `α=β` specialization. The elementary binding steps, rapid-equilibrium timescale, enzyme conservation and absence of a ternary complex occur only as mechanism-level structures inside each artifact; this relation neither re-derives nor compares them.",
+      "description_zh": "两张卡片的主结果都是卡片级速率律：左端把混合抑制律作为起点（A1）并取 `β=1`，右端把纯非竞争律作为混合律对角线 `α=β` 的特化；两端的基元结合步骤、快速平衡时间尺度、酶守恒与无三元复合物假设只在各自工件内部以机制级结构出现，本关系不重新推导、也不比较这些机制。",
+      "id": "CARD-LEVEL-ONLY",
+      "resolution": "conditional",
+      "source": "agent (inherited from both accepted artifacts' premise gaps)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "category": "definition",
+      "description_en": "The accepted TH-000019 v3 formalization is itself a relation artifact (observational equivalence between NCOMP and QSSA): its manifest module is `ChemRelation` and its primary declaration is `ChemRelation.Result`. This relation uses only the embedded NCOMP-side interface declarations (`NCOMP.*`), not the QSSA-side declarations, and does not rely on the observational-equivalence result `ChemRelation.Result`; the endpoint `declarations_used` lists the NCOMP-side declarations actually used.",
+      "description_zh": "右端 TH-000019 的已接受形式化本身是一个关系工件（NCOMP 与 QSSA 的观察等价）：其 manifest 模块名为`ChemRelation`、主声明为 `ChemRelation.Result`。本关系只使用该工件内嵌的 NCOMP 侧接口声明（`NCOMP.*`），不使用 QSSA 侧声明，也不依赖 `ChemRelation.Result` 的观察等价结论；端点 `declarations_used` 明确列出所用`NCOMP.*` 声明。",
+      "id": "RIGHT-ENDPOINT-RELATION-ARTIFACT",
+      "resolution": "resolved",
+      "source": "agent (explicit endpoint-interface selection)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.distinguishable_of_not_uninhibited",
+        "ChemRelation.two_point_iff"
+      ],
+      "category": "applicability",
+      "description_en": "The comparison covers only the steady-state rate interface `v(S)`. It does not compare trajectories, time-dependent inhibition, free-enzyme concentration or internal observables such as `[ES]`; the 'distinguishability' conclusion is therefore a statement about the rate observable and does not exclude further differences at other interfaces.",
+      "description_zh": "比较只覆盖稳态速率接口 `v(S)`。不比较轨迹层面、时间依赖抑制、游离酶浓度或 `[ES]` 等内部观测量；因此本关系的“可区分性”是速率可观测层面的结论，不排除两个模型在其他接口上的进一步差异。",
+      "id": "RATE-INTERFACE-ONLY",
+      "resolution": "open",
+      "source": "agent (explicit observational interface restriction)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.noncompetitive_eq_competitive_one",
+        "ChemRelation.competitive_eq_noncompetitive_one"
+      ],
+      "category": "definition",
+      "description_en": "The family-level rewrites `NCOMP.noncompetitiveRate V K S α = COMP.competitiveRate (V/α) K S 1` and `COMP.competitiveRate V K S α = NCOMP.noncompetitiveRate V (αK) S 1` show that the two rate-law families are mutually contained in parameter space (both contain the `α=1` Michaelis–Menten member). This is a parameter rewrite, not same-parameter equivalence: the latter is excluded by `agreement_iff` (coincidence only at `αL=αR=1`), and the rewrite fixes the other side's inhibition factor to `1` and changes `V` or `K`, so it is not model equivalence in the same inhibition scenario.",
+      "description_zh": "族层面重写 `NCOMP.noncompetitiveRate V K S α = COMP.competitiveRate (V/α) K S 1` 与`COMP.competitiveRate V K S α = NCOMP.noncompetitiveRate V (αK) S 1` 说明两族速率律在参数空间互相包含（都含 `α=1` 的 Michaelis–Menten 成员）。这是参数重写，不是同参数等价：后者由 `agreement_iff` 排除（仅 `αL=αR=1` 重合），且重写把另一侧的抑制因子固定为 `1`、改变 `V` 或 `K`，因此不构成同一抑制场景下的模型等价。",
+      "id": "FAMILY-REPARAMETRIZATION",
+      "resolution": "resolved",
+      "source": "agent (algebraic parameter-space correspondence)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.half_point_eq_iff",
+        "ChemRelation.one_point_not_sufficient",
+        "ChemRelation.two_point_iff",
+        "ChemRelation.distinguishable_of_not_uninhibited"
+      ],
+      "category": "definition",
+      "description_en": "In the candidate space with independent factors, a single measurement at `S=K` is not sufficient: `half_point_eq_iff` shows that equality there only gives the parameter line `αL+1=2αR`; `one_point_not_sufficient` supplies the concrete counterexample `(V,K,αL,αR)=(1,1,3,2)`; `two_point_iff` proves that simultaneous equality at `S=K` and `S=2K` holds iff `αL=αR=1`. Measurement error, noise and experimental resolution limits are outside the formalization.",
+      "description_zh": "在两侧因子独立的候选空间中，单个 `S=K` 测量不足以区分：`half_point_eq_iff` 表明该点相等只给出`αL+1=2αR` 一条参数线；`one_point_not_sufficient` 给出 `(V,K,αL,αR)=(1,1,3,2)` 的具体反例；`two_point_iff` 证明 `S=K` 与 `S=2K` 两点同时相等当且仅当 `αL=αR=1`。测量误差、噪声与实验分辨极限不在形式化范围内。",
+      "id": "ONE-POINT-VS-TWO-POINT",
+      "resolution": "open",
+      "source": "agent (proof-level distinction between one-point and two-point observations)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.leftRate_at_K",
+        "ChemRelation.rightRate_at_K"
+      ],
+      "category": "convention",
+      "description_en": "The left card's positivity regime is `S>0`, while the right main results require `S≥0`; the relation states the comparison on `S≥0` and uses `K>0` for the positive evaluation points `S=K` and `S=2K`. Lean's total division gives the rate equalities an algebraic meaning for all real `S`, but only the restriction to `S≥0` has the physical reading. One coherent molar unit system is used; no unit conversion is performed.",
+      "description_zh": "左端卡片的正性区域为 `S>0`，右端主结果要求 `S≥0`；本关系在 `S≥0` 上陈述比较，并在需要正性的公式（`S=K`、`S=2K`）处使用 `K>0`。Lean 的全定义除法使速率等式对实数 `S` 也有代数意义，但只有 `S≥0` 具有物理读法；同一相干摩尔单位制，不做单位换算。",
+      "id": "DOMAIN-UNITS",
+      "resolution": "resolved",
+      "source": "agent (unit and domain conventions of both accepted artifacts)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "category": "applicability",
+      "description_en": "Both cards declare that cooperativity (Hill kinetics, multiple subunits), allostery, multi-substrate mechanisms and time-dependent inhibition are not covered; the relation inherits this intersection and compares only single-substrate, single-site, ideal, constant-volume/constant-temperature rate laws.",
+      "description_zh": "两端都声明不覆盖协同（Hill、多亚基）、别构、多底物与时变抑制；本关系继承该适用域交集，只比较单底物、单位点、理想、恒容恒温速率律。",
+      "id": "APPLICABILITY-INTERSECTION",
+      "resolution": "resolved",
+      "source": "agent (inherited applicability boundary)"
+    },
+    {
+      "affected_results": [
+        "ChemRelation.apparent_parameters_scale",
+        "ChemRelation.Result"
+      ],
+      "category": "definition",
+      "description_en": "Both cards use 'apparent Michaelis constant' and 'apparent maximum velocity' without defining 'apparent' in the card text. The relation adopts the operational definition accepted by both artifacts: the parameters `(V',K')` of the Michaelis–Menten form `mmRate V' K' S = V'·S/(K'+S)`. Hence the left apparent pair is `(V,αK)` and the right apparent pair is `(V/α,K)`; at a matched factor they differ componentwise by `α`.",
+      "description_zh": "两端卡片都使用“表观 Michaelis 常数/表观最大速率”而未在卡片正文定义“表观”。本关系采用两端工件已接受的操作定义：把速率律改写为 `mmRate V' K' S = V'·S/(K'+S)` 的参数 `(V',K')`；由此左端表观对为 `(V,αK)`、右端为 `(V/α,K)`，匹配因子下逐分量相差 `α`。",
+      "id": "APPARENT-DEFINITION",
+      "resolution": "resolved",
+      "source": "agent (operational apparent-parameter semantics of both accepted artifacts)"
+    }
+  ],
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "relation_kind": "distinguishability",
+  "self_check": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile_output": "== Proofs.LeftInterface ==\n\n== Proofs.RightInterface ==\n\n== Definitions ==\n\n== Proofs ==\n\n== Statements ==\n\n== Theory ==\n'ChemRelation.Result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "compiled": true,
+    "errors": [],
+    "forbidden_constructs": []
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "72f4e233f047e46c7dc593bf28dd78689ab5e33309fe2a99139a49db0fcee4d5",
+  "toolchain": "leanprover/lean4:v4.36.0"
+}
