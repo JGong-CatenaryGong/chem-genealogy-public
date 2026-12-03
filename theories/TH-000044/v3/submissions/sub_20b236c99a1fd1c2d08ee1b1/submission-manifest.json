@@ -1,0 +1,406 @@
+{
+  "abbreviation": "Langmuir",
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "4.1.2",
+    "model_id": "glm-5.4",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "`#print axioms` was run on all 24 declarations of the package; every one depends only on `[propext, Classical.choice, Quot.sound]`; no `.lean` file of the package contains `sorry`, `admit`, a custom `axiom`, `native_decide` or `unsafe`.",
+    "audit_result_zh": "对包内全部 24 个声明执行 `#print axioms`，结果均只依赖 `[propext, Classical.choice, Quot.sound]`；包内所有 `.lean` 文件均不含 `sorry`、`admit`、自定义 `axiom`、`native_decide`、`unsafe`。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "Langmuir.theta_zero",
+      "Langmuir.kd_ne_zero_of_K_pos",
+      "Langmuir.ka_eq_mul_K_of_K_pos",
+      "Langmuir.one_add_mul_pos_of_nonneg",
+      "Langmuir.theta_satisfies_balance",
+      "Langmuir.balance_unique",
+      "Langmuir.theta_eq_one_sub"
+    ],
+    "definitions": [
+      "Langmuir.theta"
+    ],
+    "main_theorems": [
+      "Langmuir.langmuir_isotherm",
+      "Langmuir.langmuir_consequences",
+      "Langmuir.langmuir_isotherm_of_preEquilibrium",
+      "Langmuir.theta_eq_of_balance",
+      "Langmuir.theta_nonneg",
+      "Langmuir.theta_lt_one",
+      "Langmuir.theta_strictMonoOn",
+      "Langmuir.tendsto_theta_div_P_nhdsWithin",
+      "Langmuir.tendsto_theta_atTop",
+      "Langmuir.theta_linearization"
+    ],
+    "nontriviality_checks": [
+      "Langmuir.theta_satisfies_balance",
+      "Langmuir.balance_unique",
+      "Langmuir.theta_two_three",
+      "Langmuir.linearization_two_three",
+      "Langmuir.balance_instance_two_four",
+      "Langmuir.theta_not_constant",
+      "Langmuir.hypothesis_K_pos_essential",
+      "Langmuir.langmuir_isotherm_unit_constants"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Derivation.lean",
+    "Proofs/Properties.lean",
+    "Proofs/Limits.lean",
+    "Proofs/Checks.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Kinetic balance: the adsorption rate equals the desorption rate, $k_a P(1-\\theta)=k_d\\theta$ (Lean hypothesis `hbal : ka * P * (1 - θ) = kd * θ`). This rate form comes from the monolayer model on equivalent independent sites without lateral interactions; the formalization takes it as an explicit hypothesis and does not re-derive the rate expressions.",
+        "statement_zh": "动态平衡：吸附速率与脱附速率相等 $k_a P(1-\\theta)=k_d\\theta$（Lean 假设 `hbal : ka * P * (1 - θ) = kd * θ`）。该速率形式来自“等价独立位点、无横向相互作用的单分子层吸附”模型；形式化把它作为显式假设，而不重新推导速率表达式。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Adsorption equilibrium constant: $K=k_a/k_d$ with $K>0$ (Lean hypotheses `hKdef : K = ka / kd`, `hK : 0 < K`). Under Lean's convention for real division, `0 < ka / kd` already forces `kd ≠ 0` (`Langmuir.kd_ne_zero_of_K_pos`), so no separate positivity of the two rate constants is assumed.",
+        "statement_zh": "吸附平衡常数：$K=k_a/k_d$ 且 $K>0$（Lean 假设 `hKdef : K = ka / kd`、`hK : 0 < K`）。在 Lean 的实数除法约定下 `0 < ka / kd` 已经蕴含 `kd ≠ 0`（`Langmuir.kd_ne_zero_of_K_pos`），因此不需要单独假设两个速率常数为正。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "Nonnegative pressure: $P\\ge 0$ (Lean hypothesis `hP : 0 ≤ P`); the linearized relation additionally requires $P>0$, and the low-pressure limit is taken along $P\\to 0^+$.",
+        "statement_zh": "压力非负：$P\\ge 0$（Lean 假设 `hP : 0 ≤ P`）；线性化关系额外要求 $P>0$，低压极限沿 $P\\to 0^+$ 取。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "Langmuir.theta",
+        "reference_state_en": "No thermodynamic reference state; `K` is a fixed model parameter (isotherm), characterized by $K>0$.",
+        "reference_state_zh": "无热力学参考态；`K` 是模型的固定参数（等温），由 $K>0$ 刻画。",
+        "role_en": "Monolayer fractional surface coverage $\\theta(P)=\\frac{KP}{1+KP}$; `K` is the adsorption equilibrium constant $K=k_a/k_d$ and `P` the gas pressure, both real numbers. The remaining card quantities (`k_a`, `k_d`, `K`, `P`, `θ`) occur directly as real variables; no local definition is introduced for them.",
+        "role_zh": "单分子层表面覆盖度 $\\theta(P)=\\frac{KP}{1+KP}$；`K` 为吸附平衡常数 $K=k_a/k_d$，`P` 为气相压力，均为实数。卡片中的其余量（`k_a`、`k_d`、`K`、`P`、`θ`）直接以实数变量出现，不另设本地定义。",
+        "signature": "theta (K P : ℝ) : ℝ := K * P / (1 + K * P)",
+        "units_en": "`theta` is dimensionless; `P` is a pressure (e.g. `ChemLean.Kernel.SIUnit.pascal`) and `K` carries the reciprocal pressure unit.",
+        "units_zh": "`theta` 无量纲；`P` 为压力（如 `ChemLean.Kernel.SIUnit.pascal`），`K` 的单位为压力单位的倒数。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "`ka kd K : ℝ`: adsorption rate constant, desorption rate constant and equilibrium constant (A2).",
+          "`hK : 0 < K`: the equilibrium constant is positive (A2).",
+          "`hKdef : K = ka / kd`: the equilibrium constant is the ratio of the rate constants (A2).",
+          "The first component assumes, pointwise in `P θ`, `0 ≤ P` (A3) and `ka * P * (1 - θ) = kd * θ` (A1); the other five components depend only on `0 < K`."
+        ],
+        "explicit_assumptions_zh": [
+          "`ka kd K : ℝ`：吸附速率常数、脱附速率常数与平衡常数（A2）。",
+          "`hK : 0 < K`：平衡常数为正（A2）。",
+          "`hKdef : K = ka / kd`：平衡常数等于速率常数之比（A2）。",
+          "第一分量对每个 `P θ` 逐点假设 `0 ≤ P`（A3）与 `ka * P * (1 - θ) = kd * θ`（A1）；后五个分量只依赖 `0 < K`。"
+        ],
+        "name": "Langmuir.langmuir_isotherm",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`); a conjunction of the six card-level components, each proved by its own theorem and assembled here.",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）；六个卡片级分量的合取，每个分量由独立定理证明后组装。",
+        "relation_relevant": true,
+        "signature": "(ka kd K : ℝ) → 0 < K → K = ka / kd → (∀ (P θ : ℝ), 0 ≤ P → ka * P * (1 - θ) = kd * θ → θ = theta K P) ∧ (∀ (P : ℝ), 0 ≤ P → 0 ≤ theta K P ∧ theta K P < 1) ∧ StrictMonoOn (theta K) (Set.Ici 0) ∧ Tendsto (fun P => theta K P / P) (nhdsWithin 0 (Set.Ioi 0)) (nhds K) ∧ Tendsto (theta K) atTop (nhds 1) ∧ ∀ (P : ℝ), 0 < P → P / theta K P = 1 / K + P",
+        "summary_en": "Primary theorem: under the card hypotheses the adsorption/desorption balance determines $\\theta(P)=\\frac{KP}{1+KP}$ uniquely; consequently $0\\le\\theta(P)<1$, $\\theta$ is strictly increasing on $P\\ge 0$, $\\theta(P)/P\\to K$ as $P\\to 0^+$, $\\lim_{P\\to\\infty}\\theta(P)=1$, and $P/\\theta=1/K+P$ for $P>0$.",
+        "summary_zh": "主定理：在卡片假设下，吸附/脱附动态平衡唯一确定 $\\theta(P)=\\frac{KP}{1+KP}$；由此 $0\\le\\theta(P)<1$、$\\theta$ 在 $P\\ge 0$ 上严格递增、$\\theta(P)/P\\to K$（$P\\to 0^+$）、$\\lim_{P\\to\\infty}\\theta(P)=1$，且 $P>0$ 时 $P/\\theta=1/K+P$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` (A2); the bounds additionally assume `0 ≤ P` pointwise (A3)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`（A2）；界与覆盖度的界还逐点假设 `0 ≤ P`（A3）。"
+        ],
+        "name": "Langmuir.langmuir_consequences",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`)",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）",
+        "relation_relevant": true,
+        "signature": "{K : ℝ} → 0 < K → (∀ (P : ℝ), 0 ≤ P → 0 ≤ theta K P ∧ theta K P < 1) ∧ StrictMonoOn (theta K) (Set.Ici 0) ∧ Tendsto (fun P => theta K P / P) (nhdsWithin 0 (Set.Ioi 0)) (nhds K) ∧ Tendsto (theta K) atTop (nhds 1) ∧ ∀ (P : ℝ), 0 < P → P / theta K P = 1 / K + P",
+        "summary_en": "The “Then …” part of the card: for every $K>0$, $0\\le\\theta(P)<1$, $\\theta$ is strictly increasing on $[0,\\infty)$, $\\theta(P)/P\\to K$ as $P\\to 0^+$, $\\lim_{P\\to\\infty}\\theta(P)=1$, and $P/\\theta=1/K+P$ for $P>0$.",
+        "summary_zh": "卡片“由此有……”部分：对每个 $K>0$，$0\\le\\theta(P)<1$、$\\theta$ 在 $[0,\\infty)$ 上严格递增、$\\theta(P)/P\\to K$（$P\\to 0^+$）、$\\lim_{P\\to\\infty}\\theta(P)=1$ 以及 $P>0$ 时的 $P/\\theta=1/K+P$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`M : ChemLean.Kernel.PreEquilibriumApprox`: structure fields `0 < M.kForward`, `0 < M.kReverse` ($k_a>0$, $k_d>0$), which give the card's $K>0$ through `M.K_eq_pos`, while `M.K_eq = M.kForward / M.kReverse` is by definition the card's $K=k_a/k_d$.",
+          "The first component assumes pointwise `0 ≤ P` and the balance `M.kForward * P * (1 - θ) = M.kReverse * θ`."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : ChemLean.Kernel.PreEquilibriumApprox`：结构字段 `0 < M.kForward`、`0 < M.kReverse`（对应 $k_a>0$、$k_d>0$），通过 `M.K_eq_pos` 给出卡片的 $K>0$，且 `M.K_eq = M.kForward / M.kReverse` 定义上就是卡片的 $K=k_a/k_d$。",
+          "第一分量逐点假设 `0 ≤ P` 与平衡方程 `M.kForward * P * (1 - θ) = M.kReverse * θ`。"
+        ],
+        "name": "Langmuir.langmuir_isotherm_of_preEquilibrium",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`); instantiation of the primary theorem on the kernel structure (`M.K_eq_pos` and `rfl`).",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）；主定理在 kernel 结构上的实例化（`M.K_eq_pos` 与 `rfl`）。",
+        "relation_relevant": true,
+        "signature": "(M : ChemLean.Kernel.PreEquilibriumApprox) → (∀ (P θ : ℝ), 0 ≤ P → M.kForward * P * (1 - θ) = M.kReverse * θ → θ = theta M.K_eq P) ∧ (∀ (P : ℝ), 0 ≤ P → 0 ≤ theta M.K_eq P ∧ theta M.K_eq P < 1) ∧ StrictMonoOn (theta M.K_eq) (Set.Ici 0) ∧ Tendsto (fun P => theta M.K_eq P / P) (nhdsWithin 0 (Set.Ioi 0)) (nhds M.K_eq) ∧ Tendsto (theta M.K_eq) atTop (nhds 1) ∧ ∀ (P : ℝ), 0 < P → P / theta M.K_eq P = 1 / M.K_eq + P",
+        "summary_en": "Kernel reuse: `kForward`/`kReverse`/`K_eq` of `ChemLean.Kernel.PreEquilibriumApprox` stand for $k_a$, $k_d$, $K$, giving the same six conclusions as the primary theorem.",
+        "summary_zh": "kernel 复用：以 `ChemLean.Kernel.PreEquilibriumApprox` 的 `kForward`/`kReverse`/`K_eq` 表示 $k_a$、$k_d$、$K$，得到与主定理相同的六条结论。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` (A2)",
+          "`hKdef : K = ka / kd` (A2)",
+          "`hP : 0 ≤ P` (A3)",
+          "`hbal : ka * P * (1 - θ) = kd * θ` (A1)"
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`（A2）",
+          "`hKdef : K = ka / kd`（A2）",
+          "`hP : 0 ≤ P`（A3）",
+          "`hbal : ka * P * (1 - θ) = kd * θ`（A1）"
+        ],
+        "name": "Langmuir.theta_eq_of_balance",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`); cancels `kd`, then concludes with `eq_div_iff` and `nlinarith`.",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）；约去 `kd` 后由 `eq_div_iff` 与 `nlinarith` 得出。",
+        "relation_relevant": true,
+        "signature": "{ka kd K P θ : ℝ} → 0 < K → K = ka / kd → 0 ≤ P → ka * P * (1 - θ) = kd * θ → θ = theta K P",
+        "summary_en": "The card derivation: every solution of the balance equals $\\theta(P)=KP/(1+KP)$.",
+        "summary_zh": "卡片推导：平衡方程的任何解都等于 $\\theta(P)=KP/(1+KP)$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` (A2)",
+          "`hP : 0 ≤ P` (A3)"
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`（A2）",
+          "`hP : 0 ≤ P`（A3）"
+        ],
+        "name": "Langmuir.theta_nonneg",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`) (`div_nonneg`).",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）（`div_nonneg`）。",
+        "relation_relevant": true,
+        "signature": "{K P : ℝ} → 0 < K → 0 ≤ P → 0 ≤ theta K P",
+        "summary_en": "Nonnegative coverage: $0\\le\\theta(P)$.",
+        "summary_zh": "覆盖度非负：$0\\le\\theta(P)$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` (A2)",
+          "`hP : 0 ≤ P` (A3)"
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`（A2）",
+          "`hP : 0 ≤ P`（A3）"
+        ],
+        "name": "Langmuir.theta_lt_one",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`) (`div_lt_one₀` and `linarith`).",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）（`div_lt_one₀` 与 `linarith`）。",
+        "relation_relevant": true,
+        "signature": "{K P : ℝ} → 0 < K → 0 ≤ P → theta K P < 1",
+        "summary_en": "The coverage stays below the monolayer saturation value: $\\theta(P)<1$.",
+        "summary_zh": "覆盖度小于单分子层饱和值：$\\theta(P)<1$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` (A2); the domain `Set.Ici 0` is $P\\ge 0$."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`（A2）；定义域 `Set.Ici 0` 即 $P\\ge 0$。"
+        ],
+        "name": "Langmuir.theta_strictMonoOn",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`) (`div_lt_div_iff₀` and `mul_lt_mul_of_pos_left`).",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）（`div_lt_div_iff₀` 与 `mul_lt_mul_of_pos_left`）。",
+        "relation_relevant": true,
+        "signature": "{K : ℝ} → 0 < K → StrictMonoOn (theta K) (Set.Ici 0)",
+        "summary_en": "$\\theta$ is strictly increasing on $[0,\\infty)$.",
+        "summary_zh": "$\\theta$ 在 $[0,\\infty)$ 上严格递增。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` (A2); the limit is along `nhdsWithin 0 (Set.Ioi 0)`, i.e. $P\\to 0^+$."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`（A2）；极限沿 `nhdsWithin 0 (Set.Ioi 0)`，即 $P\\to 0^+$。"
+        ],
+        "name": "Langmuir.tendsto_theta_div_P_nhdsWithin",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`) (`tendsto_congr'`, `ContinuousAt.tendsto`).",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）（`tendsto_congr'`、`ContinuousAt.tendsto`）。",
+        "relation_relevant": true,
+        "signature": "{K : ℝ} → 0 < K → Tendsto (fun P => theta K P / P) (nhdsWithin 0 (Set.Ioi 0)) (nhds K)",
+        "summary_en": "Low-pressure limit: $\\theta(P)/P\\to K$ as $P\\to 0^+$.",
+        "summary_zh": "低压极限：$\\theta(P)/P\\to K$（$P\\to 0^+$）。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` (A2)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`（A2）。"
+        ],
+        "name": "Langmuir.tendsto_theta_atTop",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`) (identity $\\theta=1-(1+KP)^{-1}$, `Tendsto.const_mul_atTop`, `tendsto_inv_atTop_zero`).",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）（恒等式 $\\theta=1-(1+KP)^{-1}$、`Tendsto.const_mul_atTop`、`tendsto_inv_atTop_zero`）。",
+        "relation_relevant": true,
+        "signature": "{K : ℝ} → 0 < K → Tendsto (theta K) atTop (nhds 1)",
+        "summary_en": "High-pressure saturation limit: $\\lim_{P\\to\\infty}\\theta(P)=1$.",
+        "summary_zh": "高压饱和极限：$\\lim_{P\\to\\infty}\\theta(P)=1$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` (A2)",
+          "`hP : 0 < P` (card: $P>0$)"
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`（A2）",
+          "`hP : 0 < P`（卡片：$P>0$）"
+        ],
+        "name": "Langmuir.theta_linearization",
+        "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses Mathlib ordered-field and topology lemmas pulled in through `ChemLean.Kernel.Kinetics`) (`div_eq_iff`, `mul_div_cancel_left₀`, `mul_div_cancel₀`).",
+        "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；依赖 `ChemLean.Kernel.Kinetics` 导入的 Mathlib 有序域与拓扑引理）（`div_eq_iff`、`mul_div_cancel_left₀`、`mul_div_cancel₀`）。",
+        "relation_relevant": true,
+        "signature": "{K P : ℝ} → 0 < K → 0 < P → P / theta K P = 1 / K + P",
+        "summary_en": "Linearized relation: $P/\\theta=1/K+P$ for $P>0$.",
+        "summary_zh": "线性化关系：$P>0$ 时 $P/\\theta=1/K+P$。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Real number; only required to be nonzero with the same sign as $k_d$ so that $K=k_a/k_d>0$ (physically $k_a>0$; not assumed separately by the primary theorem).",
+        "constraint_zh": "实数；仅要求与 $k_d$ 同号且非零，使 $K=k_a/k_d>0$（物理上 $k_a>0$；主定理不单独假设）。",
+        "name": "ka",
+        "role_en": "adsorption rate constant $k_a$",
+        "role_zh": "吸附速率常数 $k_a$",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Real number; $k_d\\ne 0$ follows from $K=k_a/k_d>0$ (physically $k_d>0$; not assumed separately by the primary theorem).",
+        "constraint_zh": "实数；$k_d\\ne 0$ 由 $K=k_a/k_d>0$ 推出（物理上 $k_d>0$；主定理不单独假设）。",
+        "name": "kd",
+        "role_en": "desorption rate constant $k_d$",
+        "role_zh": "脱附速率常数 $k_d$",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "$K>0$ (card hypothesis A2) together with $K=ka/kd$.",
+        "constraint_zh": "$K>0$（卡片假设 A2），且 $K=ka/kd$。",
+        "name": "K",
+        "role_en": "adsorption equilibrium constant $K=k_a/k_d$",
+        "role_zh": "吸附平衡常数 $K=k_a/k_d$",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "$P\\ge 0$ (card hypothesis A3); the linearized relation requires $P>0$; the low-pressure limit is taken as $P\\to 0^+$ and the saturation limit as $P\\to\\infty$.",
+        "constraint_zh": "$P\\ge 0$（卡片假设 A3）；线性化关系要求 $P>0$；低压极限沿 $P\\to 0^+$；饱和极限沿 $P\\to\\infty$。",
+        "name": "P",
+        "role_en": "gas pressure $P$",
+        "role_zh": "气相压力 $P$",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "In the first component of the primary theorem it is any real solution of the balance at a given $P$; it is uniquely determined as $\\theta(P)=KP/(1+KP)$.",
+        "constraint_zh": "在主定理第一分量中是平衡方程在给定 $P$ 处的任意实数解，被唯一确定为 $\\theta(P)=KP/(1+KP)$。",
+        "name": "θ",
+        "role_en": "surface coverage $\\theta$",
+        "role_zh": "表面覆盖度 $\\theta$",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions_en": "The pressure $P$ is measured in a pressure unit (kernel `ChemLean.Kernel.SIUnit.pascal`, `ChemLean.Kernel.SIUnit.bar` or `ChemLean.Kernel.SIUnit.atm`); the adsorption equilibrium constant $K=k_a/k_d$ carries the reciprocal pressure unit ($\\mathrm{Pa^{-1}}$ in SI); the adsorption rate constant $k_a$ has units $\\mathrm{Pa^{-1}\\,s^{-1}}$ and the desorption rate constant $k_d$ has units $\\mathrm{s^{-1}}$ (for rates of the site-occupation fraction; if rates are per unit area, both carry the same site-density factor and the ratio $K$ is unchanged); the coverage $\\theta$ is dimensionless; every term of the linearized relation $P/\\theta=1/K+P$ carries the pressure unit. All quantities are real numbers in one coherent unit system; no unit conversion, activity correction or standard-state correction is applied, and this purely kinetic/algebraic relation needs no thermodynamic standard state. “Isotherm” means that $K$ is a fixed parameter (temperature implicitly fixed); the theorems hold for every $K>0$.",
+    "units_conventions_zh": "压力 $P$ 以压力单位计量（kernel `ChemLean.Kernel.SIUnit.pascal`、`ChemLean.Kernel.SIUnit.bar` 或 `ChemLean.Kernel.SIUnit.atm`）；吸附平衡常数 $K=k_a/k_d$ 的单位为该压力单位的倒数（SI 下为 $\\mathrm{Pa^{-1}}$）；吸附速率常数 $k_a$ 的单位为 $\\mathrm{Pa^{-1}\\,s^{-1}}$，脱附速率常数 $k_d$ 的单位为 $\\mathrm{s^{-1}}$（以位点占据分数的速率计；若速率以单位面积物质的量计，二者同乘位点面密度因子，比值 $K$ 不变）；覆盖度 $\\theta$ 无量纲；线性化关系 $P/\\theta=1/K+P$ 中各项均具压力单位。所有量都是统一单位制中的实数，不作单位换算、活度修正或标准态修正；该关系是纯动力学/代数关系，不需要热力学标准态。“等温”意味着 $K$ 是固定参数（温度隐含固定），定理对每个 $K>0$ 成立。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Kinetics"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Langmuir Adsorption Isotherm",
+  "name_zh": "Langmuir 吸附等温式",
+  "primary_declaration": "Langmuir.langmuir_isotherm",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "Langmuir.theta"
+  ],
+  "relation_relevant_results": [
+    "Langmuir.langmuir_isotherm",
+    "Langmuir.langmuir_consequences",
+    "Langmuir.langmuir_isotherm_of_preEquilibrium",
+    "Langmuir.theta_eq_of_balance",
+    "Langmuir.theta_nonneg",
+    "Langmuir.theta_lt_one",
+    "Langmuir.theta_strictMonoOn",
+    "Langmuir.tendsto_theta_div_P_nhdsWithin",
+    "Langmuir.tendsto_theta_atTop",
+    "Langmuir.theta_linearization"
+  ],
+  "self_check": {
+    "commands": [
+      "tools/build.sh",
+      "lean -o Definitions.olean Definitions.lean",
+      "lean -o Proofs/Derivation.olean Proofs/Derivation.lean",
+      "lean -o Proofs/Properties.olean Proofs/Properties.lean",
+      "lean -o Proofs/Limits.olean Proofs/Limits.lean",
+      "lean -o Proofs/Checks.olean Proofs/Checks.lean",
+      "lean -o Proofs.olean Proofs.lean",
+      "lean -o Statements.olean Statements.lean",
+      "lean -o Theory.olean Theory.lean",
+      "lean Audit.lean",
+      "python3 tools/selfcheck.py work --task-json ref/task.json"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_path_note_en": "`LEAN_PATH` is: local build output directory, then the kernel olean directory, then the dependency package olean directories (the same search path the platform validator uses).",
+      "lean_path_note_zh": "`LEAN_PATH` 依次为：本地编译输出目录、kernel olean 目录、各依赖包的 olean 目录（与平台校验器使用的搜索路径一致）。",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages/*/.lake/build/lib/lean",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "logs": [
+      "logs/build.log",
+      "logs/axioms_audit.log",
+      "logs/selfcheck.log"
+    ],
+    "notes_en": "`tools/build.sh` copies the package to `build/pkg` and runs the 8 listed `lean -o` commands in dependency order; `Audit.lean` is `import Theory` followed by `#print axioms` for all 24 declarations of the package; `tools/selfcheck.py` replicates the platform validation pipeline (file set, forbidden-construct scan, manifest/report contracts, statement hash, compilation in import-topological order, axiom audit of the primary declaration `Langmuir.langmuir_isotherm`).",
+    "notes_zh": "`tools/build.sh` 把提交包复制到 `build/pkg` 后按依赖顺序依次运行其后列出的 8 条 `lean -o` 命令；`Audit.lean` 为 `import Theory` 加上对包内全部 24 个声明的 `#print axioms`；`tools/selfcheck.py` 复现平台校验流程（文件集合、禁止构造扫描、manifest/report 契约、statement hash、按 import 拓扑序编译、对主声明 `Langmuir.langmuir_isotherm` 的公理审计）。",
+    "result_en": "PASS: all 8 Lean modules compile with exit 0 (about 1.5–2.2 s each) and no warnings; the axiom audit of all 24 declarations shows only `[propext, Classical.choice, Quot.sound]`; the forbidden-construct scan is empty; the manifest/report contract check passes; every declaration referenced by the manifest resolves in the package sources.",
+    "result_zh": "PASS：8 个 Lean 模块全部以 exit 0 编译（每个约 1.5–2.2 s）且无警告；24 个声明的公理审计只含 `[propext, Classical.choice, Quot.sound]`；禁止构造扫描为空；manifest/report 契约检查通过；manifest 引用的全部声明均能在包内源码中找到。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "636b9e20563032a14135b4bdf9d9e886e76a5c17010f0faf69bd5eb2c6c8d55f",
+  "task_id": "job_d67d907a3a0000229b52bacb",
+  "theory_no": "TH-000044",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
