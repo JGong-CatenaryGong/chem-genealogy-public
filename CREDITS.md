@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `c0c224e01905aa077c54ee1560bc0117b6df350d`
-- Generated from commit date: `2026-12-03T17:00:16+08:00`
-- Theories: 19
-- Accepted submissions: 20
+- Source commit: `9a7c96c6d629babac9bb16b2edbcfeecc662ab7f`
+- Generated from commit date: `2026-12-03T17:00:44+08:00`
+- Theories: 20
+- Accepted submissions: 21
 
 ## Trust and verification
 
@@ -145,6 +145,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_cea5dcb05dbac750aabb537b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.3-Flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000101 · Kramers–Kronig因果光学响应关系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_750224b48ef20fea4fc9a82f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `pi unknown` | mismatch |
 
 ### TH-000103 · 二次谐波产生的相位匹配
 
