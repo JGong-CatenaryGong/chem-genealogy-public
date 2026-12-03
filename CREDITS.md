@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `eef4dd9b6113534361db0ca0fd3ec836c78cc5bb`
-- Generated from commit date: `2026-12-04T01:02:35+08:00`
-- Theories: 32
-- Accepted submissions: 44
+- Source commit: `b5e2d700606429cd2a1016780f9670ddb12a7d84`
+- Generated from commit date: `2026-12-04T01:19:51+08:00`
+- Theories: 33
+- Accepted submissions: 45
 
 ## Trust and verification
 
@@ -162,6 +162,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_28e1219ada77665f873c74b3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000026 · 能隙定律（经典强耦合/Marcus 极限）
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_96e809fc3779ffd9750d852b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000029 · Goldschmidt 规则
 
