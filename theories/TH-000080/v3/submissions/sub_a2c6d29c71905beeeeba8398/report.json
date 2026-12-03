@@ -1,0 +1,155 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "总 π 能量采用零微分重叠 Hückel 模型：哈密顿量对角元为 `α`、每个成键对为 `β`、其余为零，`HMOPOP.orbitalEnergy` 据此定义。形式化没有从更基本的分子哈密顿量或重叠积分推导这些矩阵元。",
+      "description_en": "The total π energy uses the zero-differential-overlap Hückel model: the Hamiltonian has diagonal elements `α`, off-diagonal element `β` on each bonded pair, and zero elsewhere, and `HMOPOP.orbitalEnergy` is defined from that. The formalization does not derive these matrix elements from a more basic molecular Hamiltonian or from overlap integrals.",
+      "affected_results": [
+        "HMOPOP.piEnergy_identity",
+        "HMOPOP.ethylene_energy_value"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "有限键索引 `σ` 被假定按每个成键原子对恰好一次列出；`HMOPOP.bondOrderSum` 与 `HMOPOP.incidentBondSum` 都按该索引求和。若索引重复，公式会按重复次数计数；形式化没有另行证明键列表无重复。",
+      "description_en": "The finite bond index `σ` is assumed to list each bonded atomic pair exactly once; both `HMOPOP.bondOrderSum` and `HMOPOP.incidentBondSum` sum over this index. If the index repeated a pair, the formula would count it repeatedly; the formalization does not separately prove the bond list is duplicate-free.",
+      "affected_results": [
+        "HMOPOP.piEnergy_identity",
+        "HMOPOP.freeValence_formula",
+        "HMOPOP.ethylene_freeValence_value"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "HMOPOP.piEnergy_identity",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "系数满足 `HMOPOP.orthonormal`；",
+      "有限键索引 `σ` 按每个成键对恰好一次列出；",
+      "轨道能量采用零微分重叠的 `α`/`β` 矩阵元，见 `HMOPOP.orbitalEnergy`。"
+    ],
+    "assumptions_en": [
+      "The coefficients satisfy `HMOPOP.orthonormal`;",
+      "the finite bond index `σ` lists each bonded pair exactly once;",
+      "orbital energies use the zero-differential-overlap `α`/`β` matrix elements specified by `HMOPOP.orbitalEnergy`."
+    ],
+    "summary_zh": "在显式声明的 Hückel 零微分重叠模型中，π 总能量恒等于 $\\alpha\\sum_r q_r+2\\beta\\sum_{r\\sim s}p_{rs}$；布居总和与实系数键级特化分别由 `HMOPOP.population_sum` 和 `HMOPOP.bondOrder_real` 给出。",
+    "summary_en": "In the explicitly declared zero-differential-overlap Hückel model, the total π energy is identically $\\alpha\\sum_r q_r+2\\beta\\sum_{r\\sim s}p_{rs}$; the population sum and real-coefficient bond-order specialization are supplied by `HMOPOP.population_sum` and `HMOPOP.bondOrder_real`, respectively.",
+    "relation_relevant": true
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "定义 $q_r=\\sum_i n_i|c_{ri}|^2$。",
+      "card_statement_en": "Define $q_r=\\sum_i n_i|c_{ri}|^2$.",
+      "lean_declaration": "HMOPOP.population",
+      "mapping_zh": "`HMOPOP.population c n r` 逐字实现该有限和定义。",
+      "mapping_en": "`HMOPOP.population c n r` implements this finite-sum definition directly."
+    },
+    {
+      "card_statement_zh": "定义 $p_{rs}=\\tfrac12\\sum_i n_i(c_{ri}^{*}c_{si}+c_{si}^{*}c_{ri})$。",
+      "card_statement_en": "Define $p_{rs}=\\tfrac12\\sum_i n_i(c_{ri}^{*}c_{si}+c_{si}^{*}c_{ri})$.",
+      "lean_declaration": "HMOPOP.bondOrder",
+      "mapping_zh": "`HMOPOP.bondOrder` 实现该式的实部；交叉项由 `HMOPOP.pairOverlap` 给出。",
+      "mapping_en": "`HMOPOP.bondOrder` implements the real part of this expression; the cross term is `HMOPOP.pairOverlap`."
+    },
+    {
+      "card_statement_zh": "实系数时 $p_{rs}=\\sum_i n_ic_{ri}c_{si}$。",
+      "card_statement_en": "For real coefficients $p_{rs}=\\sum_i n_ic_{ri}c_{si}$.",
+      "lean_declaration": "HMOPOP.bondOrder_real",
+      "mapping_zh": "`HMOPOP.bondOrder_real` 证明实系数嵌入下复键级公式退化为卡片中的实数和。",
+      "mapping_en": "`HMOPOP.bondOrder_real` proves that under the real-coefficient embedding the complex bond-order formula reduces to the real sum in the card."
+    },
+    {
+      "card_statement_zh": "正交归一性给出 $\\sum_rq_r=N_{\\pi}$。",
+      "card_statement_en": "Orthonormality gives $\\sum_rq_r=N_{\\pi}$.",
+      "lean_declaration": "HMOPOP.population_sum",
+      "mapping_zh": "`HMOPOP.population_sum` 从 `HMOPOP.orthonormal` 推出布居总和等于 `HMOPOP.electronNumber`。",
+      "mapping_en": "`HMOPOP.population_sum` derives equality of the total population with `HMOPOP.electronNumber` from `HMOPOP.orthonormal`."
+    },
+    {
+      "card_statement_zh": "$E_{\\pi}=\\alpha\\sum_rq_r+2\\beta\\sum_{r\\sim s}p_{rs}$，第二项对每个成键原子对只求和一次。",
+      "card_statement_en": "$E_{\\pi}=\\alpha\\sum_rq_r+2\\beta\\sum_{r\\sim s}p_{rs}$, where the second sum runs once over each bonded pair.",
+      "lean_declaration": "HMOPOP.piEnergy_identity",
+      "mapping_zh": "`HMOPOP.piEnergy_identity` 在 `HMOPOP.bondOrderSum` 的每对一次键索引上证明该能量恒等式。",
+      "mapping_en": "`HMOPOP.piEnergy_identity` proves this energy identity over the once-per-pair bond index in `HMOPOP.bondOrderSum`."
+    },
+    {
+      "card_statement_zh": "共轭碳原子 r 的自由价为 $F_r=\\sqrt3-\\sum_{s\\sim r}p_{rs}$。",
+      "card_statement_en": "For a conjugated carbon atom r, free valence is $F_r=\\sqrt3-\\sum_{s\\sim r}p_{rs}$.",
+      "lean_declaration": "HMOPOP.freeValence_formula",
+      "mapping_zh": "`HMOPOP.freeValence` 定义该式，`HMOPOP.freeValence_formula` 将定义展开为 `√3` 减去 `HMOPOP.incidentBondSum`。",
+      "mapping_en": "`HMOPOP.freeValence` defines the expression, and `HMOPOP.freeValence_formula` exposes it as `√3` minus `HMOPOP.incidentBondSum`."
+    },
+    {
+      "card_statement_zh": "这些恒等式采用零微分重叠与归一化 Hückel 轨道，不同于含非零重叠的 Mulliken 划分。",
+      "card_statement_en": "These identities use zero differential overlap and normalized Hückel orbitals; they are not the same partition as a nonzero-overlap Mulliken analysis.",
+      "lean_declaration": "HMOPOP.piEnergy_identity",
+      "mapping_zh": "本工件只形式化零微分重叠的布居/键级恒等式；未定义非零重叠 Mulliken 划分，因此不声称二者相同。该范围说明已写入 `limitations_zh` / `limitations_en`。",
+      "mapping_en": "This artifact formalizes only the zero-differential-overlap population/bond-order identities; it does not define a nonzero-overlap Mulliken partition and therefore does not claim the two are the same. This scope is recorded in `limitations_zh` / `limitations_en`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "HMOPOP.ethylene_population_value",
+      "kind": "witness",
+      "detail_zh": "3-4-5 双位点见证的第一轨道占据数为 2、系数为 (3/5,4/5)，计算得总布居恰为 2，排除了空指标/零电子情形的空洞满足。",
+      "detail_en": "In the 3-4-5 two-site witness the first orbital has occupation 2 and coefficients (3/5,4/5); the total population evaluates to exactly 2, ruling out a vacuous empty-index or zero-electron satisfaction."
+    },
+    {
+      "check": "HMOPOP.ethylene_bondOrder_value",
+      "kind": "witness",
+      "detail_zh": "同一见证的唯一键级计算为 24/25（非零且非 1），说明键级公式在具体数据上确实产生非平凡值。",
+      "detail_en": "The single bond order of the same witness evaluates to 24/25 (nonzero and not 1), showing that the bond-order formula produces a nontrivial value on concrete data."
+    },
+    {
+      "check": "HMOPOP.ethylene_energy_value",
+      "kind": "computation",
+      "detail_zh": "代入见证后主恒等式化为 $E_{\\pi}=2\\alpha+(48/25)\\beta$，这是对任意实数 `α`、`β` 的符号计算，不是定义展开。",
+      "detail_en": "After substitution the main identity becomes $E_{\\pi}=2\\alpha+(48/25)\\beta$, a symbolic computation for arbitrary real `α` and `β`, not a definitional unfolding."
+    },
+    {
+      "check": "HMOPOP.ethylene_freeValence_value",
+      "kind": "witness",
+      "detail_zh": "见证位点 0 的自由价计算为 $\\sqrt3-24/25$，检验了自由价定义与相邻键级求和的组合。",
+      "detail_en": "The free valence at witness site 0 evaluates to $\\sqrt3-24/25$, testing the combination of the free-valence definition with the incident bond-order sum."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "id": "DD1",
+      "decision_zh": "复系数键级取 Hermitian 交叉项的实部；`HMOPOP.bondOrder_real` 证明实系数时与卡片中的实数和完全一致。",
+      "decision_en": "For complex coefficients the bond order is the real part of the Hermitian cross term; `HMOPOP.bondOrder_real` proves exact agreement with the real sum in the card for real coefficients.",
+      "affected_results": [
+        "HMOPOP.bondOrder_real",
+        "HMOPOP.piEnergy_identity"
+      ]
+    },
+    {
+      "id": "DD2",
+      "decision_zh": "有限键类型 `σ` 作为“每个成键对只出现一次”的显式接口；未在 Lean 中构造图邻接关系或证明键列表无重复。",
+      "decision_en": "A finite bond type `σ` is the explicit once-per-bond interface; no graph adjacency relation or duplicate-freeness proof is constructed in Lean.",
+      "affected_results": [
+        "HMOPOP.piEnergy_identity",
+        "HMOPOP.freeValence_formula"
+      ]
+    }
+  ],
+  "units_conventions_zh": "`q_r`、`p_{rs}`、`n_i`、`N_π` 与自由价 `F_r` 均为无量纲数；`α`、`β` 与 `E_π` 使用同一能量单位，能量零点不固定。公式对任意一致的实参数成立，不绑定具体单位制。",
+  "units_conventions_en": "`q_r`, `p_{rs}`, `n_i`, `N_π`, and the free valence `F_r` are dimensionless; `α`, `β`, and `E_π` use one consistent energy unit with no fixed energy zero. The identities hold for arbitrary consistent real parameters and are not tied to a particular unit system.",
+  "limitations_zh": [
+    "不形式化含非零重叠的 Mulliken 划分，也不声称本布居划分与其相同。",
+    "不从第一性原理或重叠积分推导 `α`、`β`；它们是显式模型参数。",
+    "不提供数值本征值求解、几何优化或光谱精度声明。",
+    "占据数仅作为实参数进入恒等式；不额外断言 Aufbau 填充或 `0 ≤ n_i ≤ 2`。"
+  ],
+  "limitations_en": [
+    "Does not formalize a nonzero-overlap Mulliken partition and does not claim that this population partition is the same as it.",
+    "Does not derive `α` or `β` from first principles or overlap integrals; they are explicit model parameters.",
+    "Does not provide numerical eigenvalue solving, geometry optimization, or claims of spectroscopic accuracy.",
+    "Occupation numbers enter the identities only as real parameters; no Aufbau filling or `0 ≤ n_i ≤ 2` bound is additionally asserted."
+  ]
+}

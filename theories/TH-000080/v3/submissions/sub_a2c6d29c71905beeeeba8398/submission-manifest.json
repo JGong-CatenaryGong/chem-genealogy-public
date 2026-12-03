@@ -1,0 +1,380 @@
+{
+  "agent_disclosure": {
+    "harness": "pi",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audited_declaration": "HMOPOP.piEnergy_identity",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "HMOPOP.orthonormal_normalized",
+      "HMOPOP.population_sum_aux",
+      "HMOPOP.piEnergy_identity_aux",
+      "HMOPOP.bondOrder_real_aux",
+      "HMOPOP.population_nonneg",
+      "HMOPOP.freeValence_formula",
+      "HMOPOP.ethylene_orthonormal",
+      "HMOPOP.ethylene_population_value",
+      "HMOPOP.ethylene_bondOrder_value",
+      "HMOPOP.ethylene_energy_value",
+      "HMOPOP.ethylene_freeValence_value"
+    ],
+    "definitions": [
+      "HMOPOP.population",
+      "HMOPOP.pairOverlap",
+      "HMOPOP.bondOrder",
+      "HMOPOP.incidentBondSum",
+      "HMOPOP.freeValence",
+      "HMOPOP.orbitalEnergy",
+      "HMOPOP.totalPiEnergy",
+      "HMOPOP.electronNumber",
+      "HMOPOP.bondOrderSum",
+      "HMOPOP.orthonormal",
+      "HMOPOP.normalized",
+      "HMOPOP.realCoefficients",
+      "HMOPOP.ethyleneCoeff",
+      "HMOPOP.ethyleneOccupation",
+      "HMOPOP.ethyleneBondLeft",
+      "HMOPOP.ethyleneBondRight"
+    ],
+    "main_theorems": [
+      "HMOPOP.population_sum",
+      "HMOPOP.piEnergy_identity",
+      "HMOPOP.bondOrder_real"
+    ],
+    "nontriviality_checks": [
+      "HMOPOP.ethylene_population_value",
+      "HMOPOP.ethylene_bondOrder_value",
+      "HMOPOP.ethylene_energy_value",
+      "HMOPOP.ethylene_freeValence_value"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Support.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The Hückel orbitals satisfy the orthonormality condition `HMOPOP.orthonormal`: $\\sum_r c_{ri}^{*}c_{rj}=\\delta_{ij}$; the population-sum theorem uses its diagonal normalization part.",
+        "statement_zh": "Hückel 轨道满足正交归一条件 `HMOPOP.orthonormal`：$\\sum_r c_{ri}^{*}c_{rj}=\\delta_{ij}$；布居总和定理由其对角归一化部分推出。"
+      },
+      {
+        "id": "A2",
+        "source": "gap",
+        "statement_en": "The finite bond index `σ` lists each bonded atomic pair exactly once; the $\\sum_{r\\sim s}$ sums in the bond order and energy are taken over this index.",
+        "statement_zh": "有限键索引 `σ` 按每个成键原子对恰好一次列出；键级与能量中的 $\\sum_{r\\sim s}$ 均按此索引求和。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "In the zero-differential-overlap approximation the π Hamiltonian has diagonal elements `α`, off-diagonal element `β` on each bonded pair, and zero elsewhere; this fixes the expression in `HMOPOP.orbitalEnergy`.",
+        "statement_zh": "π 哈密顿量在零微分重叠近似下取对角元 `α`、每个成键对的非对角元 `β`，其余为零；这固定了 `HMOPOP.orbitalEnergy` 的表达式。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HMOPOP.population",
+        "role_en": "q_r = ∑_i n_i |c_{ri}|², the π-electron population at site r.",
+        "role_zh": "q_r = ∑_i n_i |c_{ri}|²，即 r 位点的 π 电子布居。",
+        "signature": "def population [Fintype ι] (c : ι → ρ → ℂ) (n : ι → ℝ) (r : ρ) : ℝ",
+        "units_en": "Populations, bond orders, and free valence are dimensionless; α, β, and orbital energies use one consistent energy unit.",
+        "units_zh": "布居、键级与自由价为无量纲数；α、β 与轨道能量采用同一能量单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HMOPOP.pairOverlap",
+        "role_en": "The real cross term of one orbital in the complex bond-order expression.",
+        "role_zh": "复系数键级表达式中的单个轨道交叉项实部。",
+        "signature": "def pairOverlap (c : ι → ρ → ℂ) (i : ι) (r s : ρ) : ℝ",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HMOPOP.bondOrder",
+        "role_en": "The real-valued mobile bond order p_{rs} = 1/2 ∑_i n_i (c_{ri}^* c_{si}+c_{si}^* c_{ri}).",
+        "role_zh": "p_{rs} = 1/2 ∑_i n_i (c_{ri}^* c_{si}+c_{si}^* c_{ri}) 的实值键级。",
+        "signature": "def bondOrder [Fintype ι] (c : ι → ρ → ℂ) (n : ι → ℝ) (r s : ρ) : ℝ",
+        "units_en": "Populations, bond orders, and free valence are dimensionless; α, β, and orbital energies use one consistent energy unit.",
+        "units_zh": "布居、键级与自由价为无量纲数；α、β 与轨道能量采用同一能量单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "HMOPOP.incidentBondSum",
+        "role_en": "Sum over the bonds incident to r, counting each bond index once.",
+        "role_zh": "对与 r 相连的每条键求和，每个键索引只计一次。",
+        "signature": "def incidentBondSum [Fintype σ] [DecidableEq ρ] (p : ρ → ρ → ℝ) (bondLeft bondRight : σ → ρ) (r : ρ) : ℝ",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "HMOPOP.freeValence",
+        "role_en": "F_r = √3 - ∑_{s~r} p_{rs}, the free valence at a conjugated carbon center.",
+        "role_zh": "F_r = √3 - ∑_{s~r} p_{rs}，即共轭碳中心的自由价。",
+        "signature": "def freeValence [Fintype σ] [DecidableEq ρ] (p : ρ → ρ → ℝ) (bondLeft bondRight : σ → ρ) (r : ρ) : ℝ",
+        "units_en": "Populations, bond orders, and free valence are dimensionless; α, β, and orbital energies use one consistent energy unit.",
+        "units_zh": "布居、键级与自由价为无量纲数；α、β 与轨道能量采用同一能量单位。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "HMOPOP.orbitalEnergy",
+        "role_en": "Orbital energy in the zero-differential-overlap Hückel model, α∑_r|c_{ri}|²+β∑_{r~s}(c_{ri}^*c_{si}+c_{si}^*c_{ri}).",
+        "role_zh": "零微分重叠 Hückel 模型下的轨道能量 α∑_r|c_{ri}|²+β∑_{r~s}(c_{ri}^*c_{si}+c_{si}^*c_{ri})。",
+        "signature": "def orbitalEnergy [Fintype ι] [Fintype ρ] [Fintype σ] (α β : ℝ) (c : ι → ρ → ℂ) (bondLeft bondRight : σ → ρ) (i : ι) : ℝ",
+        "units_en": "Populations, bond orders, and free valence are dimensionless; α, β, and orbital energies use one consistent energy unit.",
+        "units_zh": "布居、键级与自由价为无量纲数；α、β 与轨道能量采用同一能量单位。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "HMOPOP.totalPiEnergy",
+        "role_en": "E_π = ∑_i n_i ε_i, the occupation-weighted sum of orbital energies.",
+        "role_zh": "E_π = ∑_i n_i ε_i，按占据数加权的轨道能量和。",
+        "signature": "def totalPiEnergy [Fintype ι] [Fintype ρ] [Fintype σ] (α β : ℝ) (c : ι → ρ → ℂ) (n : ι → ℝ) (bondLeft bondRight : σ → ρ) : ℝ",
+        "units_en": "Populations, bond orders, and free valence are dimensionless; α, β, and orbital energies use one consistent energy unit.",
+        "units_zh": "布居、键级与自由价为无量纲数；α、β 与轨道能量采用同一能量单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HMOPOP.electronNumber",
+        "role_en": "N_π = ∑_i n_i, the total π-electron number.",
+        "role_zh": "N_π = ∑_i n_i，总 π 电子数。",
+        "signature": "def electronNumber [Fintype ι] (n : ι → ℝ) : ℝ",
+        "units_en": "Populations, bond orders, and free valence are dimensionless; α, β, and orbital energies use one consistent energy unit.",
+        "units_zh": "布居、键级与自由价为无量纲数；α、β 与轨道能量采用同一能量单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "HMOPOP.bondOrderSum",
+        "role_en": "∑_{r~s} p_{rs}, with each bonded pair summed once.",
+        "role_zh": "∑_{r~s} p_{rs}，每个成键对只求和一次。",
+        "signature": "def bondOrderSum [Fintype σ] (p : ρ → ρ → ℝ) (bondLeft bondRight : σ → ρ) : ℝ",
+        "units_en": "Populations, bond orders, and free valence are dimensionless; α, β, and orbital energies use one consistent energy unit.",
+        "units_zh": "布居、键级与自由价为无量纲数；α、β 与轨道能量采用同一能量单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HMOPOP.orthonormal",
+        "role_en": "The Hückel orbital orthonormality condition ∑_r c_{ri}^* c_{rj} = δ_{ij}.",
+        "role_zh": "∑_r c_{ri}^* c_{rj} = δ_{ij} 的 Hückel 轨道正交归一条件。",
+        "signature": "def orthonormal [Fintype ι] [Fintype ρ] [DecidableEq ι] (c : ι → ρ → ℂ) : Prop",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HMOPOP.normalized",
+        "role_en": "Every orbital satisfies ∑_r |c_{ri}|² = 1.",
+        "role_zh": "每个轨道满足 ∑_r |c_{ri}|² = 1。",
+        "signature": "def normalized [Fintype ι] [Fintype ρ] (c : ι → ρ → ℂ) : Prop",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HMOPOP.realCoefficients",
+        "role_en": "The embedding of real coefficients into complex coefficients.",
+        "role_zh": "把实系数视为复系数的嵌入。",
+        "signature": "def realCoefficients (c : ι → ρ → ℝ) : ι → ρ → ℂ",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HMOPOP.ethyleneCoeff",
+        "role_en": "The 3-4-5 two-site, two-orbital witness coefficients.",
+        "role_zh": "3-4-5 双位点、双轨道见证系数。",
+        "signature": "def ethyleneCoeff (i r : Fin 2) : ℝ",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HMOPOP.ethyleneOccupation",
+        "role_en": "Witness occupations: the first orbital is doubly occupied and the second is empty.",
+        "role_zh": "见证占据数：第一轨道双占，第二轨道空。",
+        "signature": "def ethyleneOccupation (i : Fin 2) : ℝ",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HMOPOP.ethyleneBondLeft",
+        "role_en": "Left endpoint of the witness single bond.",
+        "role_zh": "见证单键的左端点。",
+        "signature": "def ethyleneBondLeft (_ : Unit) : Fin 2",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HMOPOP.ethyleneBondRight",
+        "role_en": "Right endpoint of the witness single bond.",
+        "role_zh": "见证单键的右端点。",
+        "signature": "def ethyleneBondRight (_ : Unit) : Fin 2",
+        "units_en": "Dimensionless or purely algebraic indexing data.",
+        "units_zh": "无量纲或纯代数索引。"
+      }
+    ],
+    "formalization_scope_en": "Covers finite-index Hückel populations, mobile bond orders, zero-differential-overlap energy reconstruction, and the free-valence definition; it does not cover nonzero-overlap Mulliken partitioning, geometry optimization, or numerical eigenvalue solving.",
+    "formalization_scope_zh": "覆盖有限索引的 Hückel 布居、移动键级、零微分重叠能量重构与自由价定义；不覆盖含非零重叠的 Mulliken 划分、几何优化或数值本征值求解。",
+    "main_results": [
+      {
+        "assumptions": [
+          "A1"
+        ],
+        "declaration": "HMOPOP.population_sum",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem population_sum [Fintype ι] [Fintype ρ] [DecidableEq ι] (c : ι → ρ → ℂ) (n : ι → ℝ) (h : orthonormal c) : (∑ r, population c n r) = electronNumber n",
+        "summary_en": "Orthonormal coefficients give that the total π-electron population equals the electron number `N_π`.",
+        "summary_zh": "正交归一系数给出 π 电子布居总和等于总电子数 `N_π`。"
+      },
+      {
+        "assumptions": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "declaration": "HMOPOP.piEnergy_identity",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem piEnergy_identity [Fintype ι] [Fintype ρ] [Fintype σ] [DecidableEq ι] (α β : ℝ) (c : ι → ρ → ℂ) (n : ι → ℝ) (bondLeft bondRight : σ → ρ) (hOrth : orthonormal c) : totalPiEnergy α β c n bondLeft bondRight = α * (∑ r, population c n r) + 2 * β * bondOrderSum (bondOrder c n) bondLeft bondRight",
+        "summary_en": "The total π energy is reconstructed from site populations and mobile bond orders: $E_\\pi=\\alpha\\sum_r q_r+2\\beta\\sum_{r\\sim s}p_{rs}$.",
+        "summary_zh": "π 总能量由位点布居与移动键级重构：$E_\\pi=\\alpha\\sum_r q_r+2\\beta\\sum_{r\\sim s}p_{rs}$。"
+      },
+      {
+        "assumptions": [],
+        "declaration": "HMOPOP.bondOrder_real",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem bondOrder_real [Fintype ι] (c : ι → ρ → ℝ) (n : ι → ℝ) (r s : ρ) : bondOrder (realCoefficients c) n r s = ∑ i, n i * c i r * c i s",
+        "summary_en": "For real coefficients the mobile bond order reduces to `∑_i n_i c_{ri} c_{si}`.",
+        "summary_zh": "实系数时移动键级退化为 `∑_i n_i c_{ri} c_{si}`。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Hückel Coulomb integral; any real number in the chosen energy unit, with the same `α` at every site.",
+        "constraint_zh": "Hückel 库仑积分；在选定能量单位下可为任意实数，所有位点共用同一 `α`。",
+        "name": "alpha",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Hückel resonance integral; any real number, with the same `β` for every listed bonded pair and a sign following the Hamiltonian matrix-element convention.",
+        "constraint_zh": "Hückel 共振积分；可为任意实数，每个列出的成键对使用同一 `β`，符号遵循哈密顿矩阵元约定。",
+        "name": "beta",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Real occupation numbers; the algebraic identities themselves do not require nonnegativity or a Pauli range, while physical closed- or open-shell occupations are supplied by the model.",
+        "constraint_zh": "实占据数；代数恒等式本身不要求非负或 Pauli 范围，物理闭壳/开壳占据由模型给定。",
+        "name": "occupation",
+        "type": "ι → ℝ"
+      },
+      {
+        "constraint_en": "Complex Hückel coefficients; the population-sum theorem requires orthonormality, while the energy identity holds for arbitrary coefficients.",
+        "constraint_zh": "复 Hückel 系数；布居总和定理要求正交归一，能量恒等式对任意系数均成立。",
+        "name": "coefficients",
+        "type": "ι → ρ → ℂ"
+      },
+      {
+        "constraint_en": "Each bonded pair appears exactly once; no self-loop is intended in the chemical model.",
+        "constraint_zh": "每个成键对恰好出现一次；预期化学模型中无自环。",
+        "name": "bond_index",
+        "type": "finite type σ with endpoints σ → ρ"
+      }
+    ],
+    "units_conventions_en": "`q_r`, `p_{rs}`, `n_i`, `N_π`, and the free valence `F_r` are dimensionless; `α`, `β`, and `E_π` use one consistent energy unit with no fixed energy zero. The identities hold for arbitrary consistent real parameters and are not tied to a particular unit system.",
+    "units_conventions_zh": "`q_r`、`p_{rs}`、`n_i`、`N_π` 与自由价 `F_r` 均为无量纲数；`α`、`β` 与 `E_π` 使用同一能量单位，能量零点不固定。公式对任意一致的实参数成立，不绑定具体单位制。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "HMOPOP",
+  "primary_declaration": "HMOPOP.piEnergy_identity",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "HMOPOP.population",
+    "HMOPOP.pairOverlap",
+    "HMOPOP.bondOrder",
+    "HMOPOP.incidentBondSum",
+    "HMOPOP.freeValence",
+    "HMOPOP.orbitalEnergy",
+    "HMOPOP.totalPiEnergy",
+    "HMOPOP.electronNumber",
+    "HMOPOP.bondOrderSum",
+    "HMOPOP.orthonormal",
+    "HMOPOP.normalized",
+    "HMOPOP.realCoefficients"
+  ],
+  "relation_relevant_results": [
+    "HMOPOP.population_sum",
+    "HMOPOP.piEnergy_identity",
+    "HMOPOP.bondOrder_real"
+  ],
+  "self_check": {
+    "commands": [
+      "lean Theory.lean"
+    ],
+    "log_en": "Compiled `Definitions.lean`, `Proofs/Support.lean`, `Proofs.lean`, `Statements.lean`, and `Theory.lean` in dependency order under kernel-1.0.0, Lean 4.36.0, and Mathlib v4.36.0; `#print axioms HMOPOP.piEnergy_identity` reports only `propext`, `Classical.choice`, and `Quot.sound`.",
+    "log_zh": "在 kernel-1.0.0、Lean 4.36.0、Mathlib v4.36.0 环境中按依赖顺序编译 `Definitions.lean`、`Proofs/Support.lean`、`Proofs.lean`、`Statements.lean`、`Theory.lean`；`#print axioms HMOPOP.piEnergy_identity` 仅报告 `propext`、`Classical.choice`、`Quot.sound`。",
+    "result": "passed"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "ffe28246712629c60f8361351dd488cf210a231bb002ea1a329733e14aec3552",
+  "theory_no": "TH-000080",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
