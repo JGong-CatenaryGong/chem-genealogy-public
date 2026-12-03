@@ -1,0 +1,485 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "1.14.19",
+    "model_id": "glm-5.3",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom_axioms",
+      "native_decide",
+      "unsafe",
+      "bulk_import_Mathlib"
+    ],
+    "note_en": "A local audit (Lean 4.36.0 + Mathlib v4.36.0, kernel-1.0.0) ran `#print axioms` on every main and auxiliary theorem, confirming dependence only on the three standard axioms listed; the artifact contains no `sorry`/`admit`/custom axioms/`native_decide`/`unsafe`, and imports only `ChemLean.Kernel.Kinetics` plus three minimal `Mathlib.Tactic.*` modules.",
+    "note_zh": "本地审计（Lean 4.36.0 + Mathlib v4.36.0，kernel-1.0.0）对全部主定理与辅助定理运行 `#print axioms`，确认仅依赖上述三个标准公理；工件无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`，仅按需导入 `ChemLean.Kernel.Kinetics` 与三个 `Mathlib.Tactic.*` 最小模块。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "MIX.denom_pos",
+      "MIX.rate_pos",
+      "MIX.apparentVmax_pos",
+      "MIX.apparentKm_pos",
+      "MIX.michaelisMenten_half",
+      "MIX.apparentVmax_sub_rate",
+      "MIX.rate_sub_rate",
+      "MIX.rateLaw_rate"
+    ],
+    "definitions": [
+      "MIX.rate",
+      "MIX.apparentVmax",
+      "MIX.apparentKm",
+      "MIX.michaelisMentenRate",
+      "MIX.competitiveRate",
+      "MIX.uncompetitiveRate",
+      "MIX.pureNoncompetitiveRate",
+      "MIX.rateLaw"
+    ],
+    "main_theorems": [
+      "MIX.rate_eq_apparent",
+      "MIX.half_max_at_apparentKm",
+      "MIX.rate_lt_apparentVmax",
+      "MIX.rate_strictMono",
+      "MIX.rate_eq_competitive",
+      "MIX.rate_eq_uncompetitive",
+      "MIX.rate_eq_pureNoncompetitive",
+      "MIX.competitive_apparentVmax",
+      "MIX.competitive_apparentKm",
+      "MIX.uncompetitive_apparentKm",
+      "MIX.pureNoncompetitive_apparentKm"
+    ],
+    "nontriviality_checks": [
+      "MIX.numeric_check_rate",
+      "MIX.numeric_check_main",
+      "MIX.numeric_check_halfMax",
+      "MIX.numeric_check_bound",
+      "MIX.numeric_check_competitive",
+      "MIX.numeric_check_uncompetitive",
+      "MIX.numeric_check_pureNoncompetitive",
+      "MIX.numeric_check_cases_distinct"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The maximum velocity $V$ is positive: `0 < V`.",
+        "statement_zh": "最大速率 $V$ 为正：`0 < V`。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The Michaelis constant $K$ is positive: `0 < K`.",
+        "statement_zh": "Michaelis 常数 $K$ 为正：`0 < K`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The substrate concentration $S$ is positive: `0 < S`.",
+        "statement_zh": "底物浓度 $S$ 为正：`0 < S`。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "The substrate-binding factor $\\alpha$ is positive: `0 < α`.",
+        "statement_zh": "底物结合因子 $\\alpha$ 为正：`0 < α`。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The catalytic-turnover factor $\\beta$ is positive: `0 < β`.",
+        "statement_zh": "催化周转因子 $\\beta$ 为正：`0 < β`。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "The rate law under study is the rapid-equilibrium mixed-inhibition law $v = V·S/(α·K + β·S)$ as declared by the theory card; this artifact formalizes it as the definition `MIX.rate` without deriving it from micro-kinetics and claims no new chemistry.",
+        "statement_zh": "所考察的速率律是理论卡声明的快速平衡混合抑制速率律 $v = V·S/(α·K + β·S)$；本工件按声明将其形式化为定义 `MIX.rate`，不对其作微观动力学推导，也不主张新的化学内容。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "name": "MIX.rate",
+        "role_en": "The mixed-inhibition rate $v = V·S/(α·K + β·S)$, defined as the declared (rapid-equilibrium) rate law exactly as stated on the theory card, not derived from micro-kinetics.",
+        "role_zh": "混合抑制速率 $v = V·S/(α·K + β·S)$，按理论卡原文作为声明式（快速平衡）速率律定义，不作微观动力学推导。",
+        "signature": "MIX.rate (V K S α β : ℝ) : ℝ",
+        "units_en": "$V$ has units $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$, $S$ and $K$ have units $\\mathrm{mol\\,L^{-1}}$, $\\alpha$ and $\\beta$ are dimensionless, and the result $v$ has units $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$.",
+        "units_zh": "$V$ 的单位为 $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$，$S$、$K$ 的单位为 $\\mathrm{mol\\,L^{-1}}$，$\\alpha$、$\\beta$ 无量纲，结果 $v$ 的单位为 $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A5"
+        ],
+        "name": "MIX.apparentVmax",
+        "role_en": "The apparent maximum velocity $V_{\\max}^{\\mathrm{app}} = V/\\beta$, the separate factor through which the rate law modifies catalytic turnover.",
+        "role_zh": "表观最大速率 $V_{\\max}^{\\mathrm{app}} = V/\\beta$，即速率律中改变催化周转的独立因子。",
+        "signature": "MIX.apparentVmax (V β : ℝ) : ℝ",
+        "units_en": "Same units as $V$, namely $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$.",
+        "units_zh": "与 $V$ 同单位，$\\mathrm{mol\\,L^{-1}\\,s^{-1}}$。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "name": "MIX.apparentKm",
+        "role_en": "The apparent Michaelis constant $K_m^{\\mathrm{app}} = \\alpha·K/\\beta$, the separate factor through which the rate law modifies substrate binding.",
+        "role_zh": "表观 Michaelis 常数 $K_m^{\\mathrm{app}} = \\alpha·K/\\beta$，即速率律中改变底物结合的独立因子。",
+        "signature": "MIX.apparentKm (K α β : ℝ) : ℝ",
+        "units_en": "Same units as $K$, namely $\\mathrm{mol\\,L^{-1}}$.",
+        "units_zh": "与 $K$ 同单位，$\\mathrm{mol\\,L^{-1}}$。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "MIX.michaelisMentenRate",
+        "role_en": "The standard Michaelis–Menten rate form $v = V_m·S/(K_m + S)$; the main theorem reduces the mixed-inhibition rate to this form with apparent parameters, sharing the functional shape with occupancy-form theories such as TH-000014.",
+        "role_zh": "标准 Michaelis–Menten 速率形式 $v = V_m·S/(K_m + S)$；主定理将混合抑制速率归约到该形式（表观参数代入），并与占位分数形式的既有理论（如 TH-000014）共享同一泛函形状。",
+        "signature": "MIX.michaelisMentenRate (Vm Km S : ℝ) : ℝ",
+        "units_en": "$V_m$ has units $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$; $K_m$ and $S$ have units $\\mathrm{mol\\,L^{-1}}$.",
+        "units_zh": "$V_m$ 单位 $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$，$K_m$、$S$ 单位 $\\mathrm{mol\\,L^{-1}}$。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "MIX.competitiveRate",
+        "role_en": "The classical competitive-inhibition rate form $v = V·S/(\\alpha·K + S)$, i.e. the mixed-inhibition law specialized at $\\beta = 1$, exposed for direct use by relation analysis.",
+        "role_zh": "竞争性抑制的经典速率形式 $v = V·S/(\\alpha·K + S)$，即混合抑制在 $\\beta = 1$ 处的特例，供关系分析直接引用。",
+        "signature": "MIX.competitiveRate (V K S α : ℝ) : ℝ",
+        "units_en": "Same unit convention as `MIX.rate`.",
+        "units_zh": "同 `MIX.rate` 的单位约定。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "MIX.uncompetitiveRate",
+        "role_en": "The classical uncompetitive-inhibition rate form $v = V·S/(K + \\beta·S)$, i.e. the mixed-inhibition law specialized at $\\alpha = 1$.",
+        "role_zh": "反竞争性抑制的经典速率形式 $v = V·S/(K + \\beta·S)$，即混合抑制在 $\\alpha = 1$ 处的特例。",
+        "signature": "MIX.uncompetitiveRate (V K S β : ℝ) : ℝ",
+        "units_en": "Same unit convention as `MIX.rate`.",
+        "units_zh": "同 `MIX.rate` 的单位约定。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "MIX.pureNoncompetitiveRate",
+        "role_en": "The classical pure-noncompetitive-inhibition rate form $v = (V/\\beta)·S/(K + S)$, i.e. the mixed-inhibition law specialized at $\\alpha = \\beta$.",
+        "role_zh": "纯非竞争性抑制的经典速率形式 $v = (V/\\beta)·S/(K + S)$，即混合抑制在 $\\alpha = \\beta$ 处的特例。",
+        "signature": "MIX.pureNoncompetitiveRate (V K S β : ℝ) : ℝ",
+        "units_en": "Same unit convention as `MIX.rate`.",
+        "units_zh": "同 `MIX.rate` 的单位约定。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "name": "MIX.rateLaw",
+        "role_en": "The mixed-inhibition rate wrapped into the shared-kernel generic rate-law interface `ChemLean.Kernel.RateLaw` (reusing the kernel concept rather than rewriting it); the bridge theorem `MIX.rateLaw_rate` proves that the interface evaluated at $S$ equals `MIX.rate`.",
+        "role_zh": "把混合抑制速率包装进共享 kernel 的通用速率律接口 `ChemLean.Kernel.RateLaw`（复用而非重写 kernel 概念）；桥接定理 `MIX.rateLaw_rate` 证明接口在 $S$ 处的取值等于 `MIX.rate`。",
+        "signature": "MIX.rateLaw (V K α β : ℝ) : ChemLean.Kernel.RateLaw",
+        "units_en": "The convention field records $v$ with units $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$ and the rapid-equilibrium mixed-inhibition reference.",
+        "units_zh": "约定字段记 $v$，单位 $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$，参考态为快速平衡混合抑制。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "A1: `0 < V` (carried as `_hV`: part of the card's declared domain, not used by this identity's proof)",
+          "A2: `0 < K`",
+          "A3: `0 < S`",
+          "A4: `0 < α`",
+          "A5: `0 < β` (used as `β ≠ 0` in the proof)"
+        ],
+        "explicit_assumptions_zh": [
+          "A1：`0 < V`（以 `_hV` 携带：属于卡片声明域，本恒等式证明不使用）",
+          "A2：`0 < K`",
+          "A3：`0 < S`",
+          "A4：`0 < α`",
+          "A5：`0 < β`（证明中使用 `β ≠ 0`）"
+        ],
+        "name": "MIX.rate_eq_apparent",
+        "proof_type": "theorem",
+        "proof_type_en": "Field-algebra theorem: proved by `field_simp` clearing the divisions by $\\beta$; verified not to be provable by `rfl` (definitional unfolding), hence non-trivial.",
+        "proof_type_zh": "域代数定理：由 `field_simp` 消去 $\\beta$ 的分式完成，已验证不可由 `rfl`（定义展开）证明，非平凡。",
+        "relation_relevant": true,
+        "signature": "(V K S α β : ℝ) → (_hV : 0 < V) → (hK : 0 < K) → (hS : 0 < S) → (hα : 0 < α) → (hβ : 0 < β) → rate V K S α β = michaelisMentenRate (apparentVmax V β) (apparentKm K α β) S"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "name": "MIX.half_max_at_apparentKm",
+        "proof_type": "theorem",
+        "proof_type_en": "Composition theorem: obtained by composing the main theorem `MIX.rate_eq_apparent` with the Michaelis–Menten half-maximum lemma `MIX.michaelisMenten_half`, giving the operational meaning of both apparent parameters.",
+        "proof_type_zh": "组合定理：由主定理 `MIX.rate_eq_apparent` 与 Michaelis–Menten 半极大引理 `MIX.michaelisMenten_half` 复合而成，给出两个表观参数的运算意义。",
+        "relation_relevant": true,
+        "signature": "(V K α β : ℝ) → (hV : 0 < V) → (hK : 0 < K) → (hα : 0 < α) → (hβ : 0 < β) → rate V K (apparentKm K α β) α β = apparentVmax V β / 2"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "name": "MIX.rate_lt_apparentVmax",
+        "proof_type": "theorem",
+        "proof_type_en": "Behavioral-property theorem: derives the strict bound from the saturation-gap identity; $V/\\beta$ is the never-attained saturation asymptote.",
+        "proof_type_zh": "行为性质定理：由饱和差恒等式推出严格上界，$V/\\beta$ 是从未达到的饱和渐近值。",
+        "relation_relevant": true,
+        "signature": "(V K S α β : ℝ) → (hV : 0 < V) → (hK : 0 < K) → (hS : 0 < S) → (hα : 0 < α) → (hβ : 0 < β) → rate V K S α β < apparentVmax V β"
+      },
+      {
+        "explicit_assumptions_en": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "name": "MIX.rate_strictMono",
+        "proof_type": "theorem",
+        "proof_type_en": "Behavioral-property theorem: derives strict monotonicity in substrate concentration from the rate-difference identity.",
+        "proof_type_zh": "行为性质定理：由两浓度速率差恒等式推出关于底物浓度的严格单调性。",
+        "relation_relevant": true,
+        "signature": "(V K S₁ S₂ α β : ℝ) → (hV : 0 < V) → (hK : 0 < K) → (hα : 0 < α) → (hβ : 0 < β) → (hS₁ : 0 < S₁) → (hS₂ : 0 < S₂) → (hS : S₁ < S₂) → rate V K S₁ α β < rate V K S₂ α β"
+      },
+      {
+        "explicit_assumptions_en": [
+          "card case condition `β = 1`; automatic within the card's positive domain"
+        ],
+        "explicit_assumptions_zh": [
+          "卡片特例条件 `β = 1`；在卡片正性定义域内自动成立"
+        ],
+        "name": "MIX.rate_eq_competitive",
+        "proof_type": "theorem",
+        "proof_type_en": "One-directional algebraic specialization (closed by `norm_num` after substitution): the competitive identification $\\beta = 1$; no converse is claimed.",
+        "proof_type_zh": "单向代数特例定理（替换后由 `norm_num` 完成）：竞争性识别 $\\beta = 1$，不主张反向蕴含。",
+        "relation_relevant": true,
+        "signature": "(V K S α β : ℝ) → (hβ : β = 1) → rate V K S α β = competitiveRate V K S α"
+      },
+      {
+        "explicit_assumptions_en": [
+          "card case condition `α = 1`; automatic within the card's positive domain"
+        ],
+        "explicit_assumptions_zh": [
+          "卡片特例条件 `α = 1`；在卡片正性定义域内自动成立"
+        ],
+        "name": "MIX.rate_eq_uncompetitive",
+        "proof_type": "theorem",
+        "proof_type_en": "One-directional algebraic specialization (closed by `norm_num` after substitution): the uncompetitive identification $\\alpha = 1$; no converse is claimed.",
+        "proof_type_zh": "单向代数特例定理（替换后由 `norm_num` 完成）：反竞争性识别 $\\alpha = 1$，不主张反向蕴含。",
+        "relation_relevant": true,
+        "signature": "(V K S α β : ℝ) → (hα : α = 1) → rate V K S α β = uncompetitiveRate V K S β"
+      },
+      {
+        "explicit_assumptions_en": [
+          "card case condition `α = β`, together with `A2`, `A3`, `A5`"
+        ],
+        "explicit_assumptions_zh": [
+          "卡片特例条件 `α = β`，以及 `A2`、`A3`、`A5`"
+        ],
+        "name": "MIX.rate_eq_pureNoncompetitive",
+        "proof_type": "theorem",
+        "proof_type_en": "One-directional algebraic specialization (closed by `field_simp` after `rw`): the pure-noncompetitive identification $\\alpha = \\beta$; no converse is claimed.",
+        "proof_type_zh": "单向代数特例定理（`rw` 后由 `field_simp` 完成）：纯非竞争性识别 $\\alpha = \\beta$，不主张反向蕴含。",
+        "relation_relevant": true,
+        "signature": "(V K S α β : ℝ) → (hα : α = β) → (hβ : 0 < β) → (hK : 0 < K) → (hS : 0 < S) → rate V K S α β = pureNoncompetitiveRate V K S β"
+      },
+      {
+        "explicit_assumptions_en": [
+          "card case condition `β = 1`"
+        ],
+        "explicit_assumptions_zh": [
+          "卡片特例条件 `β = 1`"
+        ],
+        "name": "MIX.competitive_apparentVmax",
+        "proof_type": "theorem",
+        "proof_type_en": "Identification theorem: in the competitive case the apparent maximum velocity is unchanged ($V_{\\max}^{\\mathrm{app}} = V$).",
+        "proof_type_zh": "识别定理：竞争性特例下表观最大速率不变（$V_{\\max}^{\\mathrm{app}} = V$）。",
+        "relation_relevant": true,
+        "signature": "{V β : ℝ} → (hβ : β = 1) → apparentVmax V β = V"
+      },
+      {
+        "explicit_assumptions_en": [
+          "card case condition `β = 1`"
+        ],
+        "explicit_assumptions_zh": [
+          "卡片特例条件 `β = 1`"
+        ],
+        "name": "MIX.competitive_apparentKm",
+        "proof_type": "theorem",
+        "proof_type_en": "Identification theorem: in the competitive case the apparent Michaelis constant is scaled up by the factor $\\alpha$.",
+        "proof_type_zh": "识别定理：竞争性特例下表观 Michaelis 常数放大 $\\alpha$ 倍。",
+        "relation_relevant": true,
+        "signature": "{K α β : ℝ} → (hβ : β = 1) → apparentKm K α β = α * K"
+      },
+      {
+        "explicit_assumptions_en": [
+          "card case condition `α = 1`"
+        ],
+        "explicit_assumptions_zh": [
+          "卡片特例条件 `α = 1`"
+        ],
+        "name": "MIX.uncompetitive_apparentKm",
+        "proof_type": "theorem",
+        "proof_type_en": "Identification theorem: in the uncompetitive case the apparent Michaelis constant is scaled down by the same factor $\\beta$ as the apparent maximum velocity.",
+        "proof_type_zh": "识别定理：反竞争性特例下表观 Michaelis 常数与表观最大速率按同一因子 $\\beta$ 缩小。",
+        "relation_relevant": true,
+        "signature": "{K α β : ℝ} → (hα : α = 1) → apparentKm K α β = K / β"
+      },
+      {
+        "explicit_assumptions_en": [
+          "card case condition `α = β`, together with `A5`"
+        ],
+        "explicit_assumptions_zh": [
+          "卡片特例条件 `α = β`，以及 `A5`"
+        ],
+        "name": "MIX.pureNoncompetitive_apparentKm",
+        "proof_type": "theorem",
+        "proof_type_en": "Identification theorem: in the pure-noncompetitive case the apparent Michaelis constant is unchanged ($K_m^{\\mathrm{app}} = K$).",
+        "proof_type_zh": "识别定理：纯非竞争性特例下表观 Michaelis 常数不变（$K_m^{\\mathrm{app}} = K$）。",
+        "relation_relevant": true,
+        "signature": "{K α β : ℝ} → (hα : α = β) → (hβ : 0 < β) → apparentKm K α β = K"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "`0 < V`, the maximum velocity, in units $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$.",
+        "constraint_zh": "`0 < V`，最大速率，单位 $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$。",
+        "name": "V",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 < K`, the Michaelis constant, in units $\\mathrm{mol\\,L^{-1}}$.",
+        "constraint_zh": "`0 < K`，Michaelis 常数，单位 $\\mathrm{mol\\,L^{-1}}$。",
+        "name": "K",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 < S`, the substrate concentration, in units $\\mathrm{mol\\,L^{-1}}$.",
+        "constraint_zh": "`0 < S`，底物浓度，单位 $\\mathrm{mol\\,L^{-1}}$。",
+        "name": "S",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 < α`, the dimensionless substrate-binding (apparent-$K_m$) factor.",
+        "constraint_zh": "`0 < α`，无量纲底物结合（表观 $K_m$）因子。",
+        "name": "α",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 < β`, the dimensionless catalytic-turnover (apparent-$V_{\\max}$) factor.",
+        "constraint_zh": "`0 < β`，无量纲催化周转（表观 $V_{\\max}$）因子。",
+        "name": "β",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Derived quantity: `v = MIX.rate V K S α β > 0`, in units $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$.",
+        "constraint_zh": "导出量：`v = MIX.rate V K S α β > 0`，单位 $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$。",
+        "name": "v",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions": {
+      "units_conventions_en": "$V$ and $v$ have units $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$; $K$ and $S$ have units $\\mathrm{mol\\,L^{-1}}$; $\\alpha$ and $\\beta$ are dimensionless inhibitor factors. All quantities are real numbers in this coherent molar unit system, with no unit conversion, activity correction, or standard-state correction; this purely kinetic relation requires no thermodynamic reference state.",
+      "units_conventions_zh": "$V$ 与 $v$ 的单位为 $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$；$K$ 与 $S$ 的单位为 $\\mathrm{mol\\,L^{-1}}$；$\\alpha$、$\\beta$ 为无量纲抑制因子。所有量都是该统一摩尔单位制中的实数，不作单位换算、活度修正或标准态修正；本纯动力学关系不需要热力学参考态。"
+    },
+    "units_conventions_en": "$V$ and $v$ have units $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$; $K$ and $S$ have units $\\mathrm{mol\\,L^{-1}}$; $\\alpha$ and $\\beta$ are dimensionless inhibitor factors. All quantities are real numbers in this coherent molar unit system, with no unit conversion, activity correction, or standard-state correction; this purely kinetic relation requires no thermodynamic reference state.",
+    "units_conventions_zh": "$V$ 与 $v$ 的单位为 $\\mathrm{mol\\,L^{-1}\\,s^{-1}}$；$K$ 与 $S$ 的单位为 $\\mathrm{mol\\,L^{-1}}$；$\\alpha$、$\\beta$ 为无量纲抑制因子。所有量都是该统一摩尔单位制中的实数，不作单位换算、活度修正或标准态修正；本纯动力学关系不需要热力学参考态。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Kinetics"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "MIX.rate_eq_apparent",
+  "protocol_version": 1,
+  "provisional_definitions": [],
+  "relation_relevant_results": [
+    "MIX.rate_eq_apparent",
+    "MIX.half_max_at_apparentKm",
+    "MIX.rate_eq_competitive",
+    "MIX.rate_eq_uncompetitive",
+    "MIX.rate_eq_pureNoncompetitive",
+    "MIX.competitive_apparentVmax",
+    "MIX.competitive_apparentKm",
+    "MIX.uncompetitive_apparentKm",
+    "MIX.pureNoncompetitive_apparentKm",
+    "MIX.michaelisMenten_half"
+  ],
+  "self_check": {
+    "commands": [
+      "lake env lean Definitions.lean",
+      "lake env lean Proofs.lean",
+      "lake env lean Statements.lean",
+      "lake env lean Theory.lean"
+    ],
+    "note_en": "Local pre-check (leanprover/lean4:v4.36.0 + Mathlib v4.36.0 + kernel-1.0.0): the four files compile as independent modules in dependency order (`Definitions` → `Proofs`/`Statements` → `Theory`) with zero errors (only the same module-system future-compatibility notices the kernel files themselves produce); the verification was run locally via `lake build` in a project configured with two lean_libs, `ChemLean` (the kernel modules) and `Theory` (globs for the four theory modules); a separate `#print axioms` audit over all main and auxiliary theorems showed dependence only on the three standard axioms `propext`, `Classical.choice`, and `Quot.sound`.",
+    "note_zh": "本地预检（leanprover/lean4:v4.36.0 + Mathlib v4.36.0 + kernel-1.0.0）：四个文件按依赖序（`Definitions` → `Proofs`/`Statements` → `Theory`）各自作为独立模块编译，零错误（仅有与 kernel 文件相同的 module-system 未来兼容提示）；本地以配置了 `ChemLean`（kernel 模块）与 `Theory`（globs 为四个理论模块）两个 lean_lib 的 lake 项目运行 `lake build` 完成验证；另以 `#print axioms` 审计全部主定理与辅助定理，仅依赖 `propext`、`Classical.choice`、`Quot.sound` 三个标准公理。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "ce9f69473b585b0c2bb678e28b63a3336742ffd82a089a633da3d3ce2af9564f",
+  "theory_no": "TH-000018",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
