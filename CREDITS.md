@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `98f5106d3ee72fb0f861bb782eb05b2cf765122c`
-- Generated from commit date: `2026-12-04T00:15:37+08:00`
-- Theories: 30
-- Accepted submissions: 41
+- Source commit: `8f221a924664b8de03c16aef5bc6fbaf43cfb05c`
+- Generated from commit date: `2026-12-04T00:33:43+08:00`
+- Theories: 31
+- Accepted submissions: 42
 
 ## Trust and verification
 
@@ -47,6 +47,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 |---|---|---|---|---|
 | `sub_361b4098cc4dcb7902288f57` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_74f1ce7fdc544f693e53995d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000010 · 锥形交叉受限可达机制
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_07e79259aed16114d790d8bd` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 
 ### TH-000012 · Smoluchowski 扩散理论
 
