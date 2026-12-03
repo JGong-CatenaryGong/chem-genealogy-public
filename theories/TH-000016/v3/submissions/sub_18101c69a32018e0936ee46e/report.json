@@ -1,0 +1,376 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Result_operational",
+        "ChemRelation.decodePair_eq",
+        "ChemRelation.responseAgreement_iff_decoderAgreement",
+        "ChemRelation.decodePair_snd_eq_blank_iff",
+        "ChemRelation.zeroResponsePoint_eq",
+        "ChemRelation.responseAgreement_iff_zeroResponseAgreement",
+        "ChemRelation.Examples.witness_agree",
+        "ChemRelation.Examples.witness_slope_differ",
+        "ChemRelation.Examples.witness_blank_differ"
+      ],
+      "resolution": "resolved",
+      "description_zh": "桥前提对齐（`ChemRelation.BridgePremise`）：左右两个已接受工件各自声明自己的 `totalConcentration` 与 `responseUnderAddition`，形式化上彼此独立，关系分析必须显式声明两者相同。本工件证明两侧总浓度与响应函数作为函数完全一致（`ChemRelation.canonicalBridge` 的 `totalConcentration_eq` 与 `responseUnderAddition_eq` 字段，均由 `rfl` 成立），并把该桥前提保留为 `ChemRelation.Result` 的显式参数 `B`，未隐藏为定义展开。",
+      "description_en": "Bridge alignment (`ChemRelation.BridgePremise`): the two accepted artifacts declare their own `totalConcentration` and `responseUnderAddition`, formally independent of each other, so the relation analysis must explicitly align them. This artifact proves the two total-concentration and response functions coincide as functions (fields `totalConcentration_eq` and `responseUnderAddition_eq` of `ChemRelation.canonicalBridge`, both by `rfl`) and keeps the bridge as an explicit argument `B` of `ChemRelation.Result`, not hidden in definitional unfolding."
+    },
+    {
+      "id": "G2",
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.decodePair_eq",
+        "ChemRelation.decodePair_snd_eq_blank_iff",
+        "ChemRelation.Result_operational",
+        "ChemRelation.zeroResponsePoint_eq",
+        "ChemRelation.Examples.witness_decoded_ne_blank"
+      ],
+      "resolution": "conditional",
+      "description_zh": "继承右卡定义缺口：右卡把 `b` 同时用作模型空白（`S(x)=m(c+x)+b`）与解码输出（`b=y₁-mx₁`），但代入得 `y₁-mx₁=mc+b`，即零加入响应而非空白。本工件不把二者混同：`ChemRelation.decodePair` 的第二分量被 `ChemRelation.decodePair_eq` 证明为 `m*c+M.intercept`；`ChemRelation.decodePair_snd_eq_blank_iff` 证明它等于左卡空白当且仅当 `M.slope=0 ∨ c=0`。主等价比较的是零加入响应，故该缺口不改变结论，只限定了符号映射。",
+      "description_en": "Inherited right-card definitional gap: the right card uses `b` both as the model blank (`S(x)=m(c+x)+b`) and as the decoder output (`b=y₁-mx₁`), but substitution gives `y₁-mx₁=mc+b`, the zero-addition response rather than the blank. This artifact does not conflate them: the second component of `ChemRelation.decodePair` is proved by `ChemRelation.decodePair_eq` to equal `m*c+M.intercept`, and `ChemRelation.decodePair_snd_eq_blank_iff` proves it equals the left blank iff `M.slope=0 ∨ c=0`. The main equivalence compares zero-addition responses, so the gap does not change the conclusion; it only restricts the symbol mapping."
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result_operational",
+        "ChemRelation.zeroResponsePoint_eq",
+        "ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero",
+        "ChemRelation.responseAgreement_iff_zeroResponseAgreement",
+        "ChemRelation.Examples.witness_zero_response",
+        "ChemRelation.Examples.witness_blank_free"
+      ],
+      "resolution": "conditional",
+      "description_zh": "继承右卡模型假设缺口：零响应外推与浓度恢复要除以灵敏度，需要 `m≠0`；右卡未声明该条件。本工件把这些结论显式置于 `hm : M.slope ≠ 0`（必要时 `hn : N.slope ≠ 0`）之下：`ChemRelation.Result_operational`、`ChemRelation.zeroResponsePoint_eq`、`ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero` 及对应见证均带非零假设。主等价 `ChemRelation.Result` 与 `ChemRelation.decodePair_eq` 不做除法（只除以 `x₂-x₁`，由 `x₁≠x₂` 保证），因此不需要该假设，在 `m=0` 时仍成立。",
+      "description_en": "Inherited right-card model-assumption gap: zero-response extrapolation and concentration recovery divide by the sensitivity, requiring `m≠0`; the right card does not state this. This artifact places these conclusions under the explicit hypothesis `hm : M.slope ≠ 0` (and `hn : N.slope ≠ 0` where needed): `ChemRelation.Result_operational`, `ChemRelation.zeroResponsePoint_eq`, `ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero`, and the corresponding witnesses all carry nonzero-sensitivity hypotheses. The main equivalence `ChemRelation.Result` and `ChemRelation.decodePair_eq` perform no division by the slope (only by `x₂-x₁`, guaranteed by `x₁≠x₂`), so they do not need this hypothesis and remain valid at `m=0`."
+    },
+    {
+      "id": "G4",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result_operational",
+        "ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero",
+        "ChemRelation.Examples.witness_zero_response",
+        "ChemRelation.Examples.witness_blank_free"
+      ],
+      "resolution": "conditional",
+      "description_zh": "继承右卡第二个模型假设缺口：两次加入只确定斜率 `m` 与组合量 `mc+b`，不能把未知浓度 `c` 与空白 `b` 分离；恢复 `c` 还需要单独已知空白（或假定 `b=0`）。本工件的主等价只涉及 `(m, mc+b)` 解码参数对与零响应外推点，不声称恢复 `c`；仅在 `b=0` 时给出特例 `x₀=-c`（`ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero`），并在报告中明确该前提。",
+      "description_en": "Inherited second right-card model-assumption gap: two additions determine only the slope `m` and the combination `mc+b`; they cannot separate the unknown concentration `c` from the blank `b`. Recovering `c` additionally requires a separately known blank (or the assumption `b=0`). The main equivalence here concerns the decoded parameter pair `(m, mc+b)` and the zero-response extrapolation point and does not claim to recover `c`; only the special case `x₀=-c` under `b=0` is stated (`ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero`), with the hypothesis made explicit in this report."
+    },
+    {
+      "id": "G5",
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Result_operational",
+        "ChemRelation.decodePair_eq",
+        "ChemRelation.responseAgreement_iff_decoderAgreement",
+        "ChemRelation.decodePair_snd_eq_blank_iff",
+        "ChemRelation.zeroResponsePoint_eq",
+        "ChemRelation.responseAgreement_iff_zeroResponseAgreement",
+        "ChemRelation.Examples.witness_agree",
+        "ChemRelation.Examples.witness_slope_differ",
+        "ChemRelation.Examples.witness_blank_differ",
+        "ChemRelation.Examples.witness_decoded_A",
+        "ChemRelation.Examples.witness_decoded_D",
+        "ChemRelation.Examples.witness_zero_response",
+        "ChemRelation.Examples.witness_blank_free"
+      ],
+      "resolution": "resolved",
+      "description_zh": "双方约定缺口（继承左卡 convention 缺口与右卡 convention 缺口）：`c`、`x`、灵敏度与空白均为裸实数，无单位换算、无正性/非负性限制、不要求灵敏度非零，也不引入标准态或参考态。左端正向证明只取 `x=0` 与 `x=1` 两点，右端解码只要求 `x₁≠x₂`；两者都是任意实数中的可满足选择，因此若读者把加入量限制为非负，主等价仍可用如 `x₁=0, x₂=2` 见证（`ChemRelation.Examples.witness_*`）。",
+      "description_en": "Convention gap shared by both sides (inheriting the left card's convention gap and the right card's convention gap): `c`, `x`, sensitivities, and blanks are bare reals with no unit conversion, no positivity/nonnegativity restriction, no nonzero-sensitivity requirement, and no standard/reference state. The left forward proof uses only the two points `x=0` and `x=1`, and the right decoder requires only `x₁≠x₂`; both are satisfiable choices among arbitrary reals, so if one restricts additions to be nonnegative the main equivalence is still witnessed by e.g. `x₁=0, x₂=2` (`ChemRelation.Examples.witness_*`)."
+    },
+    {
+      "id": "G6",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Result_operational",
+        "ChemRelation.decodePair_eq",
+        "ChemRelation.responseAgreement_iff_decoderAgreement",
+        "ChemRelation.decodePair_snd_eq_blank_iff",
+        "ChemRelation.zeroResponsePoint_eq",
+        "ChemRelation.responseAgreement_iff_zeroResponseAgreement",
+        "ChemRelation.Examples.witness_agree",
+        "ChemRelation.Examples.witness_slope_differ",
+        "ChemRelation.Examples.witness_blank_differ",
+        "ChemRelation.Examples.witness_decoded_A",
+        "ChemRelation.Examples.witness_decoded_D",
+        "ChemRelation.Examples.witness_zero_response",
+        "ChemRelation.Examples.witness_blank_free"
+      ],
+      "resolution": "conditional",
+      "description_zh": "双方适用域边界（继承左卡 applicability 缺口与右卡 applicability 缺口）：只形式化仿射（线性）响应类，且各加入量下灵敏度与空白恒定。非线性校准曲线、仪器漂移、基体效应、统计回归/不确定度均不建模、不声称。主等价仅在该共享模型类内证明，不越过任一方卡片声明的边界；它也不断言外部校准法与标准加入法在物理操作上互相退化。",
+      "description_en": "Applicability boundary shared by both sides (inheriting the left card's applicability gap and the right card's applicability gap): only the affine (linear) response class is formalized, with constant sensitivity and blank across additions. Nonlinear calibration curves, instrument drift, matrix effects, and statistical regression/uncertainty are neither modelled nor asserted. The main equivalence is proved only inside this shared model class and does not cross either card's declared boundary; it also does not assert that external calibration and standard addition physically degenerate into each other."
+    }
+  ],
+  "candidate_space": {
+    "description": "The shared affine model class of the two accepted formal interfaces and its alignment bridge: any two `ChemLean.Kernel.AffineResponse` values M (standard model) and N (external model) on the left, two-point observations of the same affine model on the right; unknown concentration c and added amount x range over all reals; the main equivalence holds for any distinct x1 != x2.",
+    "description_zh": "候选空间由左右两个已接受形式化接口的共享仿射模型类及其对齐桥组成：左端为任意两个 `ChemLean.Kernel.AffineResponse` 值 `M`（标准模型）与 `N`（外标模型），右端为同一个仿射模型上的两点观测；未知浓度 `c` 与加入量 `x` 取全体实数，主等价对任意两个不同加入量 $x_1\\ne x_2$ 成立。所有量按裸实数处理，不做单位换算、非负性限制或标准态限定。桥前提 `ChemRelation.BridgePremise` 对齐两侧的总浓度函数、响应函数以及右端两个解码输出，其典范 inhabitant 为 `ChemRelation.canonicalBridge`。",
+    "description_en": "The candidate space consists of the shared affine model class of the two accepted formal interfaces and its alignment bridge: on the left, any two `ChemLean.Kernel.AffineResponse` values `M` (standard model) and `N` (external model); on the right, two-point observations of the same affine model. The unknown concentration `c` and added amount `x` range over all reals, and the main equivalence holds for any two distinct added amounts $x_1\\ne x_2$. All quantities are bare reals with no unit conversion, nonnegativity restriction, or standard-state stipulation. The bridge premise `ChemRelation.BridgePremise` aligns the two total-concentration functions, the two response functions, and the two right decoder outputs; its canonical inhabitant is `ChemRelation.canonicalBridge`.",
+    "assumptions_zh": [
+      "两侧模型均为共享 kernel `ChemLean.Kernel.AffineResponse`（kernel-1.0.0），响应为 $m\\,t+b$；左端 $m$ 即 `M.slope`、$b$ 即 `M.intercept`。",
+      "未知浓度 `c`、加入量 `x` 与响应均为裸实数；主等价额外要求两点解码所用的 $x_1\\ne x_2$，且二者为任意实数。",
+      "两侧不做单位换算、非负性或灵敏度非零限制；主等价在全体实数上成立（含 $m=0$ 与任意 `c`）。",
+      "桥前提 `ChemRelation.BridgePremise`：两侧 `totalConcentration` 与 `responseUnderAddition` 作为函数相同，右端 `decodeSlope` 返回 `M.slope`，`decodeIntercept` 返回 $m\\,c+b$。",
+      "模型类仅限仿射（线性）校准响应，各加入量下灵敏度与空白恒定。"
+    ],
+    "assumptions_en": [
+      "Both sides use the shared kernel `ChemLean.Kernel.AffineResponse` (kernel-1.0.0) with response $m\\,t+b$; on the left $m$ is `M.slope` and $b$ is `M.intercept`.",
+      "The unknown concentration `c`, added amount `x`, and responses are bare reals; the main equivalence additionally requires the two decoder points to be distinct, $x_1\\ne x_2$, and otherwise arbitrary reals.",
+      "Neither side fixes units, nonnegativity, or nonzero sensitivity; the main equivalence holds over all reals (including $m=0$ and arbitrary `c`).",
+      "Bridge premise `ChemRelation.BridgePremise`: the two `totalConcentration` and `responseUnderAddition` functions coincide, the right `decodeSlope` returns `M.slope`, and `decodeIntercept` returns $m\\,c+b$.",
+      "The model class is restricted to affine (linear) calibration responses with constant sensitivity and blank across additions."
+    ],
+    "exclusions_zh": [
+      "非线性校准曲线、仪器漂移、基体效应、统计回归与不确定度（双方卡片均明确列为不建模、不声称）。",
+      "零响应外推与浓度恢复：需要 $m\\ne0$ 且空白单独已知（或 $b=0$）；主等价 `ChemRelation.Result` 不声称恢复 `c`，操作性形式 `ChemRelation.Result_operational` 仅在两侧 $m\\ne0$ 时陈述。",
+      "把右卡解码输出 $b=y_1-mx_1$ 直接等同于左卡空白 $b$：除 $m=0\\lor c=0$ 外均不成立（`ChemRelation.decodePair_snd_eq_blank_iff`）；一般情形它是零加入响应 $m\\,c+b$。",
+      "把外标模型 `N` 识别为右端独立实体：右端只形式化单个标准加入模型；`N` 仅作为同一模型类的第二个拷贝参与解码比较。",
+      "物理上“一种校准方法退化为另一种”的断言、单位/标准态/参考态换算，以及双方卡片非声称范围内的任何经验结论。"
+    ],
+    "exclusions_en": [
+      "Nonlinear calibration curves, instrument drift, matrix effects, statistical regression, and uncertainty (explicitly outside both cards).",
+      "Zero-response extrapolation and concentration recovery require $m\\ne0$ and a separately known blank (or $b=0$); the main equivalence `ChemRelation.Result` does not claim to recover `c`, and the operational form `ChemRelation.Result_operational` is stated only for $m\\ne0$ on both sides.",
+      "Identifying the right card's decoder output $b=y_1-mx_1$ directly with the left blank $b$: this fails except when $m=0\\lor c=0$ (`ChemRelation.decodePair_snd_eq_blank_iff`); in general it is the zero-addition response $m\\,c+b$.",
+      "Treating the external model `N` as an independent right-endpoint entity: the right endpoint formalizes a single standard-addition model; `N` is only a second copy of the same model class used for decoder comparison.",
+      "Physical assertions that one calibration method degenerates into the other, unit/standard-state/reference-state conversions, and any empirical conclusion outside the two cards' declared scope."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "ExternalCalibration.totalConcentration c x",
+      "right": "StandardAddition.totalConcentration c x",
+      "mapping_zh": "两者均为 `c+x`；`ChemRelation.canonicalBridge.totalConcentration_eq` 证明对所有实数 `c,x` 相等（`rfl`）。",
+      "mapping_en": "Both are `c+x`; `ChemRelation.canonicalBridge.totalConcentration_eq` proves equality for all reals `c,x` (`rfl`)."
+    },
+    {
+      "left": "ExternalCalibration.responseUnderAddition M c x",
+      "right": "StandardAddition.responseUnderAddition M c x",
+      "mapping_zh": "两者均为 `M.response (c+x) = M.slope*(c+x)+M.intercept`；`ChemRelation.canonicalBridge.responseUnderAddition_eq` 证明相等（`rfl`）。",
+      "mapping_en": "Both are `M.response (c+x) = M.slope*(c+x)+M.intercept`; `ChemRelation.canonicalBridge.responseUnderAddition_eq` proves equality (`rfl`)."
+    },
+    {
+      "left": "c (未知浓度), x (加入量)",
+      "right": "c (未知浓度), x₁, x₂ (两个不同加入量)",
+      "mapping_zh": "左端的任意加入量变量 `x` 映射为右端两点解码的两个不同加入量 `x₁≠x₂`；左端“对所有 x”的量词对应右端在任意两点处的观测，左端正向证明本身只使用 `x=0` 与 `x=1`。",
+      "mapping_en": "The left arbitrary added-amount variable `x` maps to the two distinct decoder points `x₁≠x₂` on the right; left's \"for all x\" quantifier corresponds to right observations at any two points, and the left forward proof itself uses only `x=0` and `x=1`."
+    },
+    {
+      "left": "M.slope (m), N.slope (m_ext)",
+      "right": "M.slope (m) and a second copy for N",
+      "mapping_zh": "左端标准/外标模型的灵敏度字段直接映射为右端同一 kernel 结构的 `slope`；`ChemRelation.decodePair` 的第一分量由 `ChemRelation.decodePair_eq` 证明等于 `M.slope`。",
+      "mapping_en": "The left standard/external sensitivity fields map directly to the right `slope` of the same kernel structure; the first component of `ChemRelation.decodePair` is proved equal to `M.slope` by `ChemRelation.decodePair_eq`."
+    },
+    {
+      "left": "M.intercept (b), N.intercept (b_ext)",
+      "right": "M.intercept (b) and a second copy for N",
+      "mapping_zh": "左端标准/外标模型的空白字段直接映射为右端同一 kernel 结构的 `intercept`，如实参与响应 `m(c+x)+b` 的构造。",
+      "mapping_en": "The left standard/external blank fields map directly to the right `intercept` of the same kernel structure and enter the response `m(c+x)+b` literally."
+    },
+    {
+      "left": "ChemRelation.responseAgreement c M N",
+      "right": "ChemRelation.decoderAgreement c x₁ x₂ M N",
+      "mapping_zh": "主关系映射：左端“两模型对所有加入量响应一致”与右端“两点解码参数对一致”由 `ChemRelation.responseAgreement_iff_decoderAgreement` 在桥前提下严格等价；这是 `ChemRelation.Result` 的内容。",
+      "mapping_en": "Main relation mapping: left's \"the two models agree at every added amount\" is strictly equivalent, under the bridge, to right's \"the two-point decoded parameter pairs agree\" by `ChemRelation.responseAgreement_iff_decoderAgreement`; this is the content of `ChemRelation.Result`."
+    },
+    {
+      "left": "左卡空白 b = M.intercept",
+      "right": "右卡解码输出 b = y₁ - m x₁",
+      "mapping_zh": "非同一映射：右卡解码输出等于 `m*c+b`（`ChemRelation.decodePair_eq`），与左卡空白 `M.intercept` 相等当且仅当 `M.slope=0 ∨ c=0`（`ChemRelation.decodePair_snd_eq_blank_iff`）。本工件以零加入响应作为两者的正确对齐对象，不直接等同两个 `b`。",
+      "mapping_en": "Non-identity mapping: the right decoder output equals `m*c+b` (`ChemRelation.decodePair_eq`) and equals the left blank `M.intercept` iff `M.slope=0 ∨ c=0` (`ChemRelation.decodePair_snd_eq_blank_iff`). This artifact aligns the two via the zero-addition response and does not directly identify the two `b`'s."
+    },
+    {
+      "left": "左卡外标模型 N（第二模型）",
+      "right": "（无独立对应物；同一标准加入模型的第二个拷贝）",
+      "mapping_zh": "右端接口只形式化单个标准加入模型；`N` 仅作为同一 `AffineResponse` 模型类的第二个值参与解码比较，用于表达“两模型响应是否一致”。",
+      "mapping_en": "The right interface formalizes only a single standard-addition model; `N` is just a second value of the same `AffineResponse` model class used in the decoder comparison to express whether the two models' responses agree."
+    },
+    {
+      "left": "M.slope * c + M.intercept（零加入响应）",
+      "right": "ChemRelation.zeroResponsePoint M c",
+      "mapping_zh": "左端零加入响应映射为右端外推点 $x_0=-(mc+b)/m$；在 `m≠0` 时由 `ChemRelation.zeroResponsePoint_eq` 展开为 `-c-b/m`，并用于操作性等价 `ChemRelation.Result_operational`。",
+      "mapping_en": "The left zero-addition response maps to the right extrapolation point $x_0=-(mc+b)/m$; for `m≠0`, `ChemRelation.zeroResponsePoint_eq` expands it to `-c-b/m`, and it is used in the operational equivalence `ChemRelation.Result_operational`."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement": "Shared-model alignment `ChemRelation.BridgePremise` (fields `totalConcentration_eq` and `responseUnderAddition_eq`): both accepted artifacts instantiate the same `ChemLean.Kernel.AffineResponse` at total concentration `c + x`, so their total-concentration and response functions coincide.",
+      "statement_zh": "共享模型对齐 `ChemRelation.BridgePremise`（字段 `totalConcentration_eq` 与 `responseUnderAddition_eq`）：两个已接受工件都在总浓度 `c+x` 处实例化同一个 `ChemLean.Kernel.AffineResponse`，因此两侧 `totalConcentration` 与 `responseUnderAddition` 作为函数相同。",
+      "statement_en": "Shared-model alignment `ChemRelation.BridgePremise` (fields `totalConcentration_eq` and `responseUnderAddition_eq`): both accepted artifacts instantiate the same `ChemLean.Kernel.AffineResponse` at total concentration `c + x`, so their `totalConcentration` and `responseUnderAddition` functions coincide.",
+      "source": "shared kernel `ChemLean.Kernel.Response` / `ChemLean.Kernel.AffineResponse` (kernel-1.0.0); declarations of both accepted endpoints",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.canonicalBridge` fields `totalConcentration_eq` and `responseUnderAddition_eq` (both by `rfl`); explicit argument `B : ChemRelation.BridgePremise` of `ChemRelation.Result`"
+    },
+    {
+      "id": "BP2",
+      "statement": "Decoder alignment `ChemRelation.BridgePremise` (fields `decoderSlope_eq` and `decoderIntercept_eq`): the right two-point slope decoder returns the left sensitivity `M.slope`, and the right second decoder output returns the left zero-addition response `M.slope * c + M.intercept`, not the blank itself.",
+      "statement_zh": "解码器对齐 `ChemRelation.BridgePremise`（字段 `decoderSlope_eq` 与 `decoderIntercept_eq`）：右端两点斜率解码器返回左端灵敏度 `M.slope`，右端第二解码输出返回左端零加入响应 `M.slope*c+M.intercept`，而非空白本身。",
+      "statement_en": "Decoder alignment `ChemRelation.BridgePremise` (fields `decoderSlope_eq` and `decoderIntercept_eq`): the right two-point slope decoder returns the left sensitivity `M.slope`, and the right second decoder output returns the left zero-addition response `M.slope * c + M.intercept`, not the blank itself.",
+      "source": "accepted right-endpoint theorems `StandardAddition.slope_recovery` and `StandardAddition.card_intercept_recovery`",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.canonicalBridge` fields `decoderSlope_eq` and `decoderIntercept_eq`; combined form `ChemRelation.decodePair_eq`; boundary `ChemRelation.decodePair_snd_eq_blank_iff`"
+    }
+  ],
+  "assumption_compatibility": {
+    "kernel_compatibility": "same",
+    "matrix": [
+      {
+        "left": "A1: same linear (affine) response form `m(c+x)+b` via shared-kernel `AffineResponse`",
+        "right": "A1: linear model `S(x)=m(c+x)+b` via shared-kernel `AffineResponse` with `slope`=m, `intercept`=b",
+        "status": "compatible",
+        "note_zh": "两侧使用完全相同的 kernel 结构与响应定义；`ChemRelation.canonicalBridge.responseUnderAddition_eq` 由 `rfl` 证明响应函数一致。",
+        "note_en": "Both sides use exactly the same kernel structure and response definition; `ChemRelation.canonicalBridge.responseUnderAddition_eq` proves the response functions coincide by `rfl`."
+      },
+      {
+        "left": "A2: `c` arbitrary and `x` arbitrary real; no domain/sign restriction",
+        "right": "A2: two distinct added amounts `x₁≠x₂`; A3: `c`, `x` arbitrary reals",
+        "status": "compatible",
+        "note_zh": "`x₁≠x₂` 是右端解码的显式前提，可在左端“对所有 x”的量词内满足（如 0 与 2）；两者无冲突，主等价对任意两个不同加入量成立。",
+        "note_en": "`x₁≠x₂` is an explicit hypothesis of the right decoder and is satisfiable inside left's \"for all x\" quantifier (e.g., 0 and 2); there is no conflict, and the main equivalence holds at any two distinct additions."
+      },
+      {
+        "left": "A3/G5: bare real numbers, no units, standard state, or reference state",
+        "right": "A3/G5: bare real numbers, no units, standard state, or reference state",
+        "status": "compatible",
+        "note_zh": "双方的单位与定义域约定相同；所有结论是代数恒等式，任何一致的单位缩放同时作用于等式两边。",
+        "note_en": "The unit and domain conventions are identical; all conclusions are algebraic identities, so any consistent unit rescaling acts on both sides of every equation."
+      },
+      {
+        "left": "A4: linear (affine) model class only; nonlinearity, drift, matrix effects, statistics outside scope",
+        "right": "A6: constant sensitivity and blank; nonlinear response and matrix changes not corrected",
+        "status": "compatible",
+        "note_zh": "双方适用域边界完全一致：主等价仅在仿射模型类内证明，不越过任一方声明的边界。",
+        "note_en": "The applicability boundaries coincide exactly: the main equivalence is proved only inside the affine model class and does not cross either declared boundary."
+      },
+      {
+        "left": "No nonzero-sensitivity requirement (left main theorem holds for all `M.slope`)",
+        "right": "A4/G3: `m≠0` required for zero-response extrapolation and concentration recovery",
+        "status": "conditional",
+        "note_zh": "主等价 `ChemRelation.Result` 与 `decodePair_eq` 不需要 `m≠0`（只除以 `x₂-x₁`），在 `m=0` 时仍成立；仅操作性形式 `ChemRelation.Result_operational` 与零响应外推结论需要两侧非零灵敏度。",
+        "note_en": "The main equivalence `ChemRelation.Result` and `decodePair_eq` do not require `m≠0` (only division by `x₂-x₁`) and remain valid at `m=0`; only the operational form `ChemRelation.Result_operational` and zero-response extrapolation results require nonzero sensitivity on both sides."
+      },
+      {
+        "left": "A1: `M.intercept` is the blank `b` (model parameter)",
+        "right": "A5/G2: decoder output `b=y₁-mx₁` equals `m c+b`; recovering `c` needs a separately known blank",
+        "status": "conditional",
+        "note_zh": "主等价比较的是零加入响应 `m c+b` 而非空白本身，因此不受该定义缺口影响；`decodePair_snd_eq_blank_iff` 精确给出解码输出等于空白的条件 `m=0∨c=0`，`Result` 不声称分离 `c` 与 `b`。",
+        "note_en": "The main equivalence compares the zero-addition response `m c+b`, not the blank itself, so it is unaffected by the definitional gap; `decodePair_snd_eq_blank_iff` gives the exact condition `m=0∨c=0` for the decoder output to equal the blank, and `Result` does not claim to separate `c` from `b`."
+      },
+      {
+        "left": "Identifiability quantified over all additions `x` with fixed `c`",
+        "right": "Two-point decoder using distinct `x₁,x₂`",
+        "status": "compatible",
+        "note_zh": "左端正向证明本身只使用两个不同加入点 `x=0,1`，与右端两点解码结构一致；主等价把左端全称判据与右端两点判据严格连接。",
+        "note_en": "The left forward proof itself uses only two distinct additions `x=0,1`, matching the right two-point decoder structure; the main equivalence strictly connects the left all-additions criterion with the right two-point criterion."
+      }
+    ],
+    "intersection_zh": "假设兼容交集为：共享仿射模型 `AffineResponse`；`c` 与 `x` 为任意实数；主等价取任意两个不同加入量 `x₁≠x₂`；桥前提 `ChemRelation.BridgePremise` 成立（由 `canonicalBridge` 消解）。不需要 `m≠0`、非负性或已经空白；操作性形式额外要求两侧 `m≠0`，无空白特例额外要求 `b=0`。",
+    "intersection_en": "The compatible intersection is: the shared affine model `AffineResponse`; arbitrary real `c` and `x`; any two distinct decoder additions `x₁≠x₂`; and the bridge `ChemRelation.BridgePremise` (discharged by `canonicalBridge`). No `m≠0`, nonnegativity, or known blank is needed. The operational form additionally requires `m≠0` on both sides, and the blank-free special case additionally requires `b=0`."
+  },
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_zh": "左右双方已接受形式化均基于 `kernel-1.0.0`（工具链 `lean-4.36.0-mathlib-v4.36.0`，`leanprover/lean4:v4.36.0`），且都只使用共享模块 `ChemLean.Kernel.Response`，不存在 kernel 版本或命名空间冲突，因此 `kernel_compatibility = same`。",
+  "kernel_compatibility_detail_en": "Both accepted endpoint formalizations target `kernel-1.0.0` (toolchain `lean-4.36.0-mathlib-v4.36.0`, `leanprover/lean4:v4.36.0`) and use only the shared module `ChemLean.Kernel.Response`; there is no kernel-version or namespace conflict, so `kernel_compatibility = same`.",
+  "result": {
+    "status": "proved",
+    "relation_kind": "equivalence",
+    "declaration": "ChemRelation.Result",
+    "module": "ChemRelation",
+    "secondary_declaration": "ChemRelation.Result_operational",
+    "assumptions_used": [
+      "BP1 (shared-model alignment): both `totalConcentration` and `responseUnderAddition` coincide; explicit bridge argument `B : ChemRelation.BridgePremise`, discharged by `ChemRelation.canonicalBridge`",
+      "BP2 (decoder alignment): `StandardAddition.slope_recovery` and `StandardAddition.card_intercept_recovery` align the right decoder with the left `M.slope` and zero-addition response `M.slope*c + M.intercept`",
+      "`x₁ ≠ x₂` for the two-point decoder; `c`, `x` arbitrary reals; no positivity, no units, no `m ≠ 0`",
+      "Shared affine model class `ChemLean.Kernel.AffineResponse` only; no nonlinearity, drift, matrix effects, or statistical model"
+    ],
+    "assumptions_used_zh": [
+      "桥前提 BP1（共享模型对齐）：两侧 `totalConcentration` 与 `responseUnderAddition` 相同；作为 `ChemRelation.Result` 的显式参数 `B : ChemRelation.BridgePremise`，由 `ChemRelation.canonicalBridge` 消解。",
+      "桥前提 BP2（解码器对齐）：`StandardAddition.slope_recovery` 与 `StandardAddition.card_intercept_recovery` 将右端解码器对齐到左端 `M.slope` 与零加入响应 `M.slope*c+M.intercept`。",
+      "两点解码要求 `x₁≠x₂`；`c` 与 `x` 为任意实数；不要求正性、单位或 `m≠0`。",
+      "仅限共享仿射模型类 `ChemLean.Kernel.AffineResponse`；不含非线性、漂移、基体效应或统计模型。"
+    ],
+    "assumptions_used_en": [
+      "Bridge BP1 (shared-model alignment): the two `totalConcentration` and `responseUnderAddition` functions coincide; passed as explicit argument `B : ChemRelation.BridgePremise` of `ChemRelation.Result`, discharged by `ChemRelation.canonicalBridge`.",
+      "Bridge BP2 (decoder alignment): `StandardAddition.slope_recovery` and `StandardAddition.card_intercept_recovery` align the right decoder with the left `M.slope` and zero-addition response `M.slope*c + M.intercept`.",
+      "The two-point decoder requires `x₁ ≠ x₂`; `c` and `x` are arbitrary reals; no positivity, units, or `m ≠ 0` is required.",
+      "Only the shared affine model class `ChemLean.Kernel.AffineResponse`; no nonlinearity, drift, matrix effects, or statistical model."
+    ],
+    "summary_zh": "在双方共享的 kernel 仿射响应模型 `ChemLean.Kernel.AffineResponse`（kernel-1.0.0）上，左端外标法的可识别性判据与右端标准加入法的两点解码判据严格等价。主定理 `ChemRelation.Result` 证明：对任意固定未知浓度 $c$、任意两个不同加入量 $x_1\\ne x_2$ 与任意两个仿射模型 $M,N$，左端“两模型对所有加入量响应一致”（`ChemRelation.responseAgreement`）当且仅当右端两点解码参数对一致（`ChemRelation.decoderAgreement`）；而解码参数对恰为 $(m,\\;m c+b)$（`ChemRelation.decodePair_eq`）。桥前提 `ChemRelation.BridgePremise` 的四个对齐字段全部由共享 kernel 定义（`rfl`）与右端已接受定理 `StandardAddition.slope_recovery`、`StandardAddition.card_intercept_recovery` 给出，并由 `ChemRelation.canonicalBridge` 具体构造，不存在未消解假设。由此还得到操作性等价 `ChemRelation.Result_operational`：当两侧灵敏度非零时，同一响应一致条件等价于斜率相等且零响应外推点相同。相容性边界 `ChemRelation.decodePair_snd_eq_blank_iff` 精确指出右卡解码输出 `b=y₁-mx₁` 等于左卡空白当且仅当 $m=0\\lor c=0$，一般情形它是零加入响应 $m c+b$，故本关系不把二者混同。具体见证 `ChemRelation.Examples.witness_agree`（结构不同但响应与解码对相同）、`witness_slope_differ`、`witness_blank_differ` 与显式解码值 `(2,7)`、`(2,10)`（`witness_decoded_A/D`）表明等价两侧均非空洞，且斜率与空白差异都被解码器区分。",
+    "summary_en": "On the shared kernel affine response model `ChemLean.Kernel.AffineResponse` (kernel-1.0.0), the left external-calibration identifiability criterion is strictly equivalent to the right standard-addition two-point decoder criterion. The primary theorem `ChemRelation.Result` proves: for any fixed unknown concentration $c$, any two distinct added amounts $x_1\\ne x_2$, and any two affine models $M,N$, left's \"the two models agree at every added amount\" (`ChemRelation.responseAgreement`) holds iff the right two-point decoded parameter pairs agree (`ChemRelation.decoderAgreement`); the decoded pair is exactly $(m,\\;m c+b)$ (`ChemRelation.decodePair_eq`). All four alignment fields of the bridge `ChemRelation.BridgePremise` are supplied by the shared kernel definitions (`rfl`) and the accepted right-endpoint theorems `StandardAddition.slope_recovery` and `StandardAddition.card_intercept_recovery`, and are concretely constructed by `ChemRelation.canonicalBridge`, so no hypothesis is left undischarged. This also yields the operational equivalence `ChemRelation.Result_operational`: when both sensitivities are nonzero, the same response-agreement condition is equivalent to equal slopes together with equal zero-response extrapolation points. The compatibility boundary `ChemRelation.decodePair_snd_eq_blank_iff` states precisely that the right decoder output `b=y₁-mx₁` equals the left blank iff $m=0\\lor c=0$; in general it is the zero-addition response $m c+b$, so the relation does not conflate the two. Concrete witnesses `ChemRelation.Examples.witness_agree` (structurally distinct models with identical response and decoded pair), `witness_slope_differ`, `witness_blank_differ`, and the explicit decoded values `(2,7)` and `(2,10)` (`witness_decoded_A/D`) show both sides of the equivalence are non-vacuous and that slope and blank differences are distinguished by the decoder.",
+    "conditions_zh": [
+      "主等价 `ChemRelation.Result` 需要桥前提 `ChemRelation.BridgePremise`（由 `canonicalBridge` 消解）与两点相异 `x₁≠x₂`；不需要 `m≠0`、非负性或已知空白。",
+      "操作性形式 `ChemRelation.Result_operational` 额外要求两侧 `m≠0`，给出 `响应一致 ⇔ 斜率相等 ∧ 零响应外推点相同`。",
+      "无空白特例 `ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero` 要求 `m≠0` 且 `b=0`，给出 `x₀=-c`。",
+      "主等价在全体实参数上成立（含 `m=0` 与任意 `c`）；相容性边界由 `ChemRelation.decodePair_snd_eq_blank_iff` 给出。"
+    ],
+    "conditions_en": [
+      "The main equivalence `ChemRelation.Result` requires the bridge `ChemRelation.BridgePremise` (discharged by `canonicalBridge`) and two distinct points `x₁≠x₂`; it needs no `m≠0`, nonnegativity, or known blank.",
+      "The operational form `ChemRelation.Result_operational` additionally requires `m≠0` on both sides and states `response agreement ⇔ equal slopes ∧ equal zero-response extrapolation points`.",
+      "The blank-free special case `ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero` requires `m≠0` and `b=0` and gives `x₀=-c`.",
+      "The main equivalence holds over all real parameters (including `m=0` and arbitrary `c`); the compatibility boundary is given by `ChemRelation.decodePair_snd_eq_blank_iff`."
+    ],
+    "witness": [
+      "ChemRelation.canonicalBridge (explicit inhabitant of the bridge premise; all four fields discharged by `rfl` or accepted right-endpoint theorems)",
+      "ChemRelation.Examples.witness_agree (positive direction: structurally distinct `modelA` and `modelB` with identical response and identical decoded pair at `c=3, x₁=0, x₂=2`)",
+      "ChemRelation.Examples.witness_slope_differ (negative direction: `modelA` vs `modelC`, slopes 2 vs 3; neither response agreement nor decoder agreement holds)",
+      "ChemRelation.Examples.witness_blank_differ (negative direction: `modelA` vs `modelD`, blanks 1 vs 4; neither response agreement nor decoder agreement holds)",
+      "ChemRelation.Examples.witness_decoded_A (explicit decoded pair `(2, 7)` for `c=3, x₁=0, x₂=2`)",
+      "ChemRelation.Examples.witness_decoded_D (explicit decoded pair `(2, 10)` for `c=3, x₁=0, x₂=2`)",
+      "ChemRelation.Examples.witness_zero_response (zero-response point `-7/2` for `modelA` at `c=3`)",
+      "ChemRelation.Examples.witness_blank_free (blank-free special case `x₀=-3=-c` for `modelE` at `c=3`)"
+    ],
+    "evidence": {
+      "declaration": "ChemRelation.Result",
+      "main_conjuncts": [
+        "responseAgreement c M N ↔ decoderAgreement c x₁ x₂ M N, for any bridge B, fixed c, distinct x₁≠x₂, and affine models M,N",
+        "decodePair M c x₁ x₂ = (M.slope, M.slope*c + M.intercept) (`ChemRelation.decodePair_eq`)",
+        "decodePair second component equals the left blank iff M.slope = 0 ∨ c = 0 (`ChemRelation.decodePair_snd_eq_blank_iff`)"
+      ],
+      "secondary_conjuncts": [
+        "responseAgreement c M N ↔ M.slope = N.slope ∧ zeroResponseAgreement c M N for nonzero sensitivities (`ChemRelation.Result_operational`)",
+        "zeroResponsePoint M c = -c - M.intercept/M.slope for m≠0 (`ChemRelation.zeroResponsePoint_eq`)",
+        "zeroResponsePoint M c = -c when b=0 and m≠0 (`ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero`)"
+      ],
+      "supporting_declarations": [
+        "ChemRelation.responseAgreement_iff_decoderAgreement",
+        "ChemRelation.responseAgreement_iff_zeroResponseAgreement",
+        "ChemRelation.canonicalBridge",
+        "ChemRelation.Examples.witness_agree",
+        "ChemRelation.Examples.witness_slope_differ",
+        "ChemRelation.Examples.witness_blank_differ",
+        "ChemRelation.Examples.witness_decoded_A",
+        "ChemRelation.Examples.witness_decoded_D",
+        "ChemRelation.Examples.witness_decoded_ne_blank",
+        "ChemRelation.Examples.witness_zero_response",
+        "ChemRelation.Examples.witness_blank_free",
+        "ExternalCalibration.response_agreement_iff_sensitivity_blank",
+        "ExternalCalibration.parameters_eq_of_response_agreement",
+        "ExternalCalibration.response_agreement_of_parameters_eq",
+        "StandardAddition.slope_recovery",
+        "StandardAddition.card_intercept_recovery",
+        "StandardAddition.blank_zero_zero_response_addition",
+        "StandardAddition.two_point_recovery"
+      ]
+    }
+  },
+  "limitations_zh": [
+    "所证明的等价是共享仿射响应模型上的条件代数等价，严格依赖显式桥前提 `ChemRelation.BridgePremise`（虽由 `canonicalBridge` 完全消解）；它不是对非线性、漂移或基体效应模型的无条件等价。",
+    "主等价只连接“全加入量响应一致”与“两点解码参数对一致”，不声称恢复未知浓度 `c`；恢复 `c` 需额外已知空白与 `m≠0`，这些前提只在 `ChemRelation.Result_operational` 与无空白特例中显式出现。",
+    "右卡解码输出 `b=y₁-mx₁` 并不等于左卡空白，而是零加入响应 `m c+b`；把两者直接等同的映射在 `m≠0 ∧ c≠0` 时失效（`ChemRelation.decodePair_snd_eq_blank_iff`）。",
+    "两侧均不建模单位、标准态、统计估计或不确定度；本关系不构成对真实校准实验的经验断言。"
+  ],
+  "limitations_en": [
+    "The proved equivalence is a conditional algebraic equivalence on the shared affine response model and depends on the explicit bridge `ChemRelation.BridgePremise` (though fully discharged by `canonicalBridge`); it is not an unconditional equivalence for nonlinear, drifting, or matrix-effect models.",
+    "The main equivalence only connects \"agreement at every added amount\" with \"agreement of two-point decoded parameter pairs\"; it does not claim to recover the unknown concentration `c`. Recovering `c` requires an additionally known blank and `m≠0`, which appear explicitly only in `ChemRelation.Result_operational` and the blank-free special case.",
+    "The right decoder output `b=y₁-mx₁` is not the left blank but the zero-addition response `m c+b`; the direct identification fails when `m≠0 ∧ c≠0` (`ChemRelation.decodePair_snd_eq_blank_iff`).",
+    "Neither side models units, standard states, statistical estimation, or uncertainty; this relation makes no empirical claim about real calibration experiments."
+  ],
+  "review_notes_zh": "核心数学洞察：两套校准理论共享同一个仿射响应核，因此左端“可识别性”主定理与右端“两点解码”程序并非彼此独立，而是同一仿射模型代数的两个对偶表述。左端证明两点相减即可识别 `(m,b)`，右端把这两点差异写成显式解码器 `(m, m c+b)`；主等价把二者严格连接，并说明右端解码器在任意两个不同加入量处都是左端响应等价类的完全不变量的两个分量。相容性边界同样重要：右卡把解码输出记为 `b`，但它实际是零加入响应，只有 `m=0` 或 `c=0` 时才等于空白；本工件以该边界显式防止了错误的符号同一化。",
+  "review_notes_en": "Key mathematical insight: the two calibration theories share the same affine response kernel, so the left identifiability theorem and the right two-point decoder are not independent but two dual presentations of the same affine-model algebra. The left proof identifies `(m,b)` by subtracting two points; the right writes the two-point difference as an explicit decoder `(m, m c+b)`. The main equivalence connects them strictly and shows that, at any two distinct additions, the right decoder is a complete invariant of the left response-equivalence class. The compatibility boundary matters equally: the right card labels its decoder output `b`, but it is actually the zero-addition response, equal to the blank only when `m=0` or `c=0`; this artifact explicitly prevents that incorrect symbol identification."
+}

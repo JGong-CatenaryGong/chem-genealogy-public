@@ -1,0 +1,311 @@
+{
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "4.1.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`CheckAxioms.lean` runs `#print axioms` on the primary theorem, bridge lemmas, and witnesses; the output contains only `propext`, `Classical.choice`, and `Quot.sound`.",
+    "audit_zh": "`CheckAxioms.lean` 对主定理、桥接引理与见证逐一执行 `#print axioms`；输出仅含 `propext`、`Classical.choice`、`Quot.sound`。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom axiom declaration",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "`ChemRelation.canonicalBridge` fields `totalConcentration_eq` and `responseUnderAddition_eq` (both by `rfl`); the premise is an explicit argument `B : ChemRelation.BridgePremise` of `ChemRelation.Result`",
+      "id": "BP1",
+      "source": "shared kernel `ChemLean.Kernel.Response` / `ChemLean.Kernel.AffineResponse` (kernel-1.0.0); declarations of both accepted endpoints",
+      "statement": "Shared-model alignment `ChemRelation.BridgePremise` (fields `totalConcentration_eq` and `responseUnderAddition_eq`): the two accepted artifacts instantiate the same `ChemLean.Kernel.AffineResponse` at total concentration `c + x`, so their total-concentration and response functions coincide.",
+      "statement_en": "Shared-model alignment `ChemRelation.BridgePremise` (fields `totalConcentration_eq` and `responseUnderAddition_eq`): both accepted artifacts instantiate the same `ChemLean.Kernel.AffineResponse` at total concentration `c + x`, so their `totalConcentration` and `responseUnderAddition` functions coincide.",
+      "statement_zh": "共享模型对齐 `ChemRelation.BridgePremise`（字段 `totalConcentration_eq` 与 `responseUnderAddition_eq`）：两个已接受工件都在总浓度 `c+x` 处实例化同一个 `ChemLean.Kernel.AffineResponse`，因此两侧 `totalConcentration` 与 `responseUnderAddition` 作为函数相同。",
+      "status": "discharged"
+    },
+    {
+      "discharged_by": "`ChemRelation.canonicalBridge` fields `decoderSlope_eq` and `decoderIntercept_eq`; combined form `ChemRelation.decodePair_eq`; boundary `ChemRelation.decodePair_snd_eq_blank_iff`",
+      "id": "BP2",
+      "source": "accepted right-endpoint theorems `StandardAddition.slope_recovery` and `StandardAddition.card_intercept_recovery`",
+      "statement": "Decoder alignment `ChemRelation.BridgePremise` (fields `decoderSlope_eq` and `decoderIntercept_eq`): the right two-point slope decoder returns the left sensitivity `M.slope`, and the right second decoder output returns the left zero-addition response `M.slope * c + M.intercept` (the right card's decoded `b`), not the blank itself.",
+      "statement_en": "Decoder alignment `ChemRelation.BridgePremise` (fields `decoderSlope_eq` and `decoderIntercept_eq`): the right two-point slope decoder returns the left sensitivity `M.slope`, and the right second decoder output returns the left zero-addition response `M.slope * c + M.intercept` (the right card's decoded `b`), not the blank itself.",
+      "statement_zh": "解码器对齐 `ChemRelation.BridgePremise`（字段 `decoderSlope_eq` 与 `decoderIntercept_eq`）：右端两点斜率解码器返回左端灵敏度 `M.slope`，右端第二解码输出返回左端零加入响应 `M.slope*c+M.intercept`（即右卡解码出的 `b`），而非空白本身。",
+      "status": "discharged"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Both sides use the shared kernel `ChemLean.Kernel.AffineResponse` (kernel-1.0.0) with response $m\\,t+b$; on the left $m$ is `M.slope` and $b$ is `M.intercept`.",
+      "The unknown concentration `c`, added amount `x`, and responses are bare reals; the main equivalence additionally requires the two decoder points to be distinct, $x_1\\ne x_2$, and otherwise arbitrary reals.",
+      "Neither side fixes units, nonnegativity, or nonzero sensitivity; the main equivalence holds over all reals (including $m=0$ and arbitrary `c`).",
+      "Bridge premise `ChemRelation.BridgePremise`: `ExternalCalibration.totalConcentration` equals `StandardAddition.totalConcentration`, `ExternalCalibration.responseUnderAddition` equals `StandardAddition.responseUnderAddition`, the right `decodeSlope` returns `M.slope`, and `decodeIntercept` returns $m\\,c+b$.",
+      "The model class is restricted to affine (linear) calibration responses with constant sensitivity and blank across additions."
+    ],
+    "assumptions_zh": [
+      "两侧模型均为共享 kernel `ChemLean.Kernel.AffineResponse`（kernel-1.0.0），响应为 $m\\,t+b$，左端 $m$ 即 `M.slope`、$b$ 即 `M.intercept`。",
+      "未知浓度 `c`、加入量 `x` 与响应均为裸实数；主等价额外要求两点解码所用的 $x_1\\ne x_2$ 且二者为任意实数。",
+      "两侧不做单位换算、非负性或灵敏度非零限制；主等价在全体实数上成立（含 $m=0$ 与任意 `c`）。",
+      "桥前提 `ChemRelation.BridgePremise`：`ExternalCalibration.totalConcentration` 与 `StandardAddition.totalConcentration` 相同，`ExternalCalibration.responseUnderAddition` 与 `StandardAddition.responseUnderAddition` 相同，右端 `decodeSlope` 返回 `M.slope` 且 `decodeIntercept` 返回 $m\\,c+b$。",
+      "模型类仅限仿射（线性）校准响应；各加入量下灵敏度与空白恒定。"
+    ],
+    "description_en": "The candidate space consists of the shared affine model class of the two accepted formal interfaces and its alignment bridge: on the left, any two `ChemLean.Kernel.AffineResponse` values `M` (standard model) and `N` (external model); on the right, two-point observations of the same affine model. The unknown concentration `c` and added amount `x` range over all reals, and the main equivalence holds for any two distinct added amounts $x_1\\ne x_2$. All quantities are bare reals with no unit conversion, nonnegativity restriction, or standard-state stipulation. The bridge premise `ChemRelation.BridgePremise` aligns the two total-concentration functions, the two response functions, and the two right decoder outputs; its canonical inhabitant is `ChemRelation.canonicalBridge`.",
+    "description_zh": "候选空间由左右两个已接受形式化接口的共享仿射模型类及其对齐桥组成：左端为任意两个 `ChemLean.Kernel.AffineResponse` 值 `M`（标准模型）与 `N`（外标模型），右端为同一个仿射模型上的两点观测；未知浓度 `c` 与加入量 `x` 取全体实数，主等价对任意两个不同加入量 $x_1\\ne x_2$ 成立。所有量按裸实数处理，不做单位换算、非负性限制或标准态限定。桥前提 `ChemRelation.BridgePremise` 对齐两侧的总浓度函数、响应函数以及右端两个解码输出；其典范 inhabitant 为 `ChemRelation.canonicalBridge`。",
+    "exclusions_en": [
+      "Nonlinear calibration curves, instrument drift, matrix effects, statistical regression, and uncertainty (explicitly outside both cards).",
+      "Zero-response extrapolation and concentration recovery require $m\\ne0$ and a separately known blank (or $b=0$); the main equivalence `ChemRelation.Result` does not claim to recover `c`, and the operational form `ChemRelation.Result_operational` is stated only for $m\\ne0$ on both sides.",
+      "Identifying the right card's decoder output $b=y_1-m x_1$ directly with the left blank $b$: this fails except when $m=0\\lor c=0$ (`ChemRelation.decodePair_snd_eq_blank_iff`); in general it is the zero-addition response $m\\,c+b$.",
+      "Treating the external calibration model `N` as an independent right-endpoint entity: the right endpoint formalizes a single standard-addition model; `N` is only a second copy of the same model class used for decoder comparison, with no additional observation mechanism.",
+      "Physical assertions that one calibration method degenerates into the other, unit/standard-state/reference-state conversions, and any empirical conclusion outside the two cards' declared scope."
+    ],
+    "exclusions_zh": [
+      "非线性校准曲线、仪器漂移、基体效应、统计回归与不确定度（双方卡片均明确列为不建模、不声称）。",
+      "零响应外推与浓度恢复：需要 $m\\ne0$ 且空白单独已知（或 $b=0$）；主等价 `ChemRelation.Result` 不声称恢复 `c`，操作性形式 `ChemRelation.Result_operational` 仅在两侧 $m\\ne0$ 时陈述。",
+      "把右卡解码输出 $b=y_1-m x_1$ 直接等同于左卡空白 $b$：除 $m=0\\lor c=0$ 外均不成立（`ChemRelation.decodePair_snd_eq_blank_iff`）；一般情形它是零加入响应 $m\\,c+b$。",
+      "把外部校准模型 `N` 识别为右端独立实体：右端只形式化单个标准加入模型；`N` 仅作为同一模型类的第二个拷贝参与解码比较，不引入额外观测机制。",
+      "物理上“一种校准方法退化为另一种”的断言、单位/标准态/参考态换算，以及双方卡片非声称范围内的任何经验结论。"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ChemRelation.Result_operational",
+      "ChemRelation.decodePair_eq",
+      "ChemRelation.responseAgreement_iff_decoderAgreement",
+      "ChemRelation.decodePair_snd_eq_blank_iff",
+      "ChemRelation.zeroResponsePoint_eq",
+      "ChemRelation.responseAgreement_iff_zeroResponseAgreement",
+      "ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero"
+    ],
+    "definitions": [
+      "ChemRelation.BridgePremise",
+      "ChemRelation.canonicalBridge",
+      "ChemRelation.responseAgreement",
+      "ChemRelation.decodePair",
+      "ChemRelation.decoderAgreement",
+      "ChemRelation.zeroResponsePoint",
+      "ChemRelation.zeroResponseAgreement"
+    ],
+    "main_theorems": [
+      "ChemRelation.Result"
+    ],
+    "nontriviality_checks": [
+      "ChemRelation.Examples.modelA_ne_modelB",
+      "ChemRelation.Examples.witness_agree",
+      "ChemRelation.Examples.witness_slope_differ",
+      "ChemRelation.Examples.witness_blank_differ",
+      "ChemRelation.Examples.witness_decoded_A",
+      "ChemRelation.Examples.witness_decoded_D",
+      "ChemRelation.Examples.witness_decoded_ne_blank",
+      "ChemRelation.Examples.witness_zero_response",
+      "ChemRelation.Examples.witness_blank_free"
+    ]
+  },
+  "discipline_hash": "8d5420a72f0ccfdecbf40372d54ef534321a7e1c91e0a9d7ca52c85dc599ffd6",
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "ExternalCalibration.totalConcentration",
+        "ExternalCalibration.responseUnderAddition",
+        "ExternalCalibration.parameters_eq_of_response_agreement",
+        "ExternalCalibration.response_agreement_of_parameters_eq",
+        "ExternalCalibration.response_agreement_iff_sensitivity_blank"
+      ],
+      "name": "External Calibration",
+      "name_zh": "外标法",
+      "primary_declaration": "ExternalCalibration.response_agreement_iff_sensitivity_blank",
+      "repo_commit": "aed7ef678106ed07959383f384d7e6febdcb1529",
+      "repo_path": "theories/TH-000016/v3/submissions/sub_fc52ffc8e40e14482cce4316",
+      "submission_id": "sub_fc52ffc8e40e14482cce4316",
+      "theory_no": "TH-000016",
+      "version": 3
+    },
+    "right": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "StandardAddition.totalConcentration",
+        "StandardAddition.responseUnderAddition",
+        "StandardAddition.decodeSlope",
+        "StandardAddition.decodeIntercept",
+        "StandardAddition.zeroResponseAddition",
+        "StandardAddition.slope_recovery",
+        "StandardAddition.card_intercept_recovery",
+        "StandardAddition.blank_zero_zero_response_addition",
+        "StandardAddition.two_point_recovery"
+      ],
+      "name": "Standard Addition",
+      "name_zh": "标准加入法",
+      "primary_declaration": "StandardAddition.two_point_recovery",
+      "repo_commit": "84127ad64df1c2e31efc912a613087ec39b6f279",
+      "repo_path": "theories/TH-000021/v3/submissions/sub_1e0d208cf23cac58c043e375",
+      "submission_id": "sub_1e0d208cf23cac58c043e375",
+      "theory_no": "TH-000021",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "imports": [
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.LeftInterface",
+      "mode": "interface_copy",
+      "namespace": "ExternalCalibration",
+      "reason_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously into one module tree; following relation discipline v2 §3, a source-annotated interface copy is provided.",
+      "reason_zh": "左右两侧已接受工件都声明模块名 `Theory`，不能在同一模块树中同时 import；按关系纪律 v2 §3 提供带来源的接口副本。",
+      "repo_commit": "aed7ef678106ed07959383f384d7e6febdcb1529",
+      "side": "left",
+      "source_path": "theories/TH-000016/v3/submissions/sub_fc52ffc8e40e14482cce4316",
+      "theory_no": "TH-000016"
+    },
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.RightInterface",
+      "mode": "interface_copy",
+      "namespace": "StandardAddition",
+      "reason_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously into one module tree; following relation discipline v2 §3, a source-annotated interface copy is provided.",
+      "reason_zh": "左右两侧已接受工件都声明模块名 `Theory`，不能在同一模块树中同时 import；按关系纪律 v2 §3 提供带来源的接口副本。",
+      "repo_commit": "84127ad64df1c2e31efc912a613087ec39b6f279",
+      "side": "right",
+      "source_path": "theories/TH-000021/v3/submissions/sub_1e0d208cf23cac58c043e375",
+      "theory_no": "TH-000021"
+    }
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_en": "Both accepted endpoint formalizations target `kernel-1.0.0` (toolchain `lean-4.36.0-mathlib-v4.36.0`, `leanprover/lean4:v4.36.0`) and use only the shared module `ChemLean.Kernel.Response`; there is no kernel-version or namespace conflict, so `kernel_compatibility = same`.",
+  "kernel_compatibility_detail_zh": "左右双方已接受形式化均基于 `kernel-1.0.0`（工具链 `lean-4.36.0-mathlib-v4.36.0`，`leanprover/lean4:v4.36.0`），且都只使用共享模块 `ChemLean.Kernel.Response`，不存在 kernel 版本或命名空间冲突，因此 `kernel_compatibility = same`。",
+  "kernel_imports": [
+    "ChemLean.Kernel.Response"
+  ],
+  "kernel_release": {
+    "compatibility": "same",
+    "id": "kernel-1.0.0",
+    "module_root": "ChemLean.Kernel",
+    "source_digest": "ecede3183d5f65084822563d5637b5cbf4ad08a44263f956c17a0fd4d445da5f",
+    "status": "compiled",
+    "version": "1.0.0"
+  },
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    {
+      "kind": "interface_copy_definition",
+      "name": "ExternalCalibration.totalConcentration",
+      "reason_en": "The two endpoint modules share the module name, so a direct import is impossible; the accepted definition is copied under relation discipline v2 §3.",
+      "reason_zh": "左右模块名冲突，无法直接 import；按关系纪律 v2 §3 复制已接受定义。",
+      "source": "TH-000016 v3 sub_fc52ffc8e40e14482cce4316"
+    },
+    {
+      "kind": "interface_copy_definition",
+      "name": "ExternalCalibration.responseUnderAddition",
+      "source": "TH-000016 v3 sub_fc52ffc8e40e14482cce4316"
+    },
+    {
+      "kind": "interface_copy_definition",
+      "name": "StandardAddition.totalConcentration",
+      "source": "TH-000021 v3 sub_1e0d208cf23cac58c043e375"
+    },
+    {
+      "kind": "interface_copy_definition",
+      "name": "StandardAddition.responseUnderAddition",
+      "source": "TH-000021 v3 sub_1e0d208cf23cac58c043e375"
+    },
+    {
+      "kind": "interface_copy_definition",
+      "name": "StandardAddition.decodeSlope",
+      "source": "TH-000021 v3 sub_1e0d208cf23cac58c043e375"
+    },
+    {
+      "kind": "interface_copy_definition",
+      "name": "StandardAddition.decodeIntercept",
+      "source": "TH-000021 v3 sub_1e0d208cf23cac58c043e375"
+    },
+    {
+      "kind": "interface_copy_definition",
+      "name": "StandardAddition.zeroResponseAddition",
+      "source": "TH-000021 v3 sub_1e0d208cf23cac58c043e375"
+    },
+    {
+      "kind": "relation_definition",
+      "name": "ChemRelation.BridgePremise",
+      "reason_en": "Explicit bridge-premise structure; all four fields are discharged by the shared kernel or accepted right-endpoint theorems and are inhabited by `ChemRelation.canonicalBridge`.",
+      "reason_zh": "显式桥前提结构；四个字段均由共享 kernel 或右端已接受定理消解，并由 `ChemRelation.canonicalBridge` 具体 inhabit。",
+      "source": "agent"
+    }
+  ],
+  "relation_kind": "equivalence",
+  "relation_relevant_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Result_operational",
+    "ChemRelation.decodePair_eq",
+    "ChemRelation.responseAgreement_iff_decoderAgreement",
+    "ChemRelation.decodePair_snd_eq_blank_iff",
+    "ChemRelation.zeroResponsePoint_eq",
+    "ChemRelation.responseAgreement_iff_zeroResponseAgreement",
+    "ChemRelation.zeroResponsePoint_eq_neg_c_of_blank_zero",
+    "ChemRelation.Examples.witness_agree",
+    "ChemRelation.Examples.witness_slope_differ",
+    "ChemRelation.Examples.witness_blank_differ",
+    "ChemRelation.Examples.witness_decoded_A",
+    "ChemRelation.Examples.witness_decoded_D",
+    "ChemRelation.Examples.witness_zero_response",
+    "ChemRelation.Examples.witness_blank_free"
+  ],
+  "self_check": {
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "commands": [
+      "./build.sh",
+      "lean -o .build/lib/lean/Proofs/LeftInterface.olean Proofs/LeftInterface.lean",
+      "lean -o .build/lib/lean/Proofs/RightInterface.olean Proofs/RightInterface.lean",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean CheckAxioms.lean",
+      "forbidden-token scan (sorry/admit/native_decide/unsafe/axiom)"
+    ],
+    "environment": {
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "forbidden_tokens": "none",
+    "result": "BUILD OK"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "3fdd3111e7bb6d0575208014e558e5f67c94afe298da89ff7ca3a4628ba39a8a",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
