@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `6c394952752b10dd78c70c0db8ac7bc9d1a0f441`
-- Generated from commit date: `2026-12-04T00:13:49+08:00`
+- Source commit: `43f3cfb473c2395ace798bed922023fd959a9ccd`
+- Generated from commit date: `2026-12-04T00:13:50+08:00`
 - Theories: 30
 - Accepted submissions: 40
 
@@ -260,7 +260,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_e1aa5cc317e3da144baede88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+| `sub_e1aa5cc317e3da144baede88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000108 · 热力学势的Legendre变换
 
