@@ -1,0 +1,418 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000012",
+  "theory_version": 3,
+  "task_id": "job_4249a0bc150512ce970c9660",
+  "abbreviation": "Smoluchowski",
+  "name": "Smoluchowski Diffusion",
+  "name_zh": "Smoluchowski 扩散理论",
+  "name_en": "Smoluchowski Diffusion",
+  "statement_hash": "98d54517cfe0ad289e8545ea5646cdaa6ca5fbc17f7940ff99c4cd9c6297ffe8",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "Smoluchowski.zero_current_iff_local_detailed_balance",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Basic.lean",
+    "Proofs/Examples.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "provisional_definitions": [
+    "Smoluchowski.diffusionConvention",
+    "Smoluchowski.inverseTemperatureConvention",
+    "Smoluchowski.potentialConvention",
+    "Smoluchowski.densityConvention",
+    "Smoluchowski.currentConvention",
+    "Smoluchowski.diffusiveCurrent",
+    "Smoluchowski.driftCurrent",
+    "Smoluchowski.current",
+    "Smoluchowski.localDetailedBalance",
+    "Smoluchowski.boltzmannDensity"
+  ],
+  "declarations": {
+    "definitions": [
+      "Smoluchowski.diffusionConvention",
+      "Smoluchowski.inverseTemperatureConvention",
+      "Smoluchowski.potentialConvention",
+      "Smoluchowski.densityConvention",
+      "Smoluchowski.currentConvention",
+      "Smoluchowski.diffusiveCurrent",
+      "Smoluchowski.driftCurrent",
+      "Smoluchowski.current",
+      "Smoluchowski.localDetailedBalance",
+      "Smoluchowski.boltzmannDensity"
+    ],
+    "main_theorems": [
+      "Smoluchowski.zero_current_iff_local_detailed_balance",
+      "Smoluchowski.zero_current_iff_log_balance",
+      "Smoluchowski.boltzmann_current_zero"
+    ],
+    "auxiliary_theorems": [
+      "Smoluchowski.current_eq_smoluchowski",
+      "Smoluchowski.zero_current_iff_of_differentiableAt",
+      "Smoluchowski.log_deriv",
+      "Smoluchowski.localDetailedBalance_iff_logBalance",
+      "Smoluchowski.zero_current_iff_logBalance",
+      "Smoluchowski.current_eq_negative_D_mul_density_mul_log_gradient",
+      "Smoluchowski.boltzmannDensity_pos",
+      "Smoluchowski.boltzmannDensity_differentiableAt",
+      "Smoluchowski.boltzmann_localDetailedBalance"
+    ],
+    "nontriviality_checks": [
+      "Smoluchowski.zeroCurrentWitness",
+      "Smoluchowski.nonzeroCurrentWitness",
+      "Smoluchowski.nonzeroCurrentWitness_ne_zero",
+      "Smoluchowski.nonzeroDetailedBalanceWitness",
+      "Smoluchowski.boltzmannCurrentWitness"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "Smoluchowski.zero_current_iff_local_detailed_balance",
+    "Smoluchowski.zero_current_iff_log_balance",
+    "Smoluchowski.current_eq_smoluchowski",
+    "Smoluchowski.localDetailedBalance_iff_logBalance",
+    "Smoluchowski.boltzmann_current_zero"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "Smoluchowski.diffusiveCurrent",
+        "signature": "Smoluchowski.diffusiveCurrent (D : ℝ) (p : ℝ → ℝ) (x : ℝ) : ℝ",
+        "role_zh": "Fick 定律给出的扩散通量 $J_diff(x) = -D p'(x)$；它是 `current` 的第一个分量。",
+        "role_en": "The diffusive flux given by Fick's law, $J_diff(x) = -D p'(x)$; the first summand of `current`.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "s⁻¹（一维概率流）。",
+        "units_en": "s⁻¹ (one-dimensional probability current)."
+      },
+      {
+        "name": "Smoluchowski.driftCurrent",
+        "signature": "Smoluchowski.driftCurrent (D β : ℝ) (p V : ℝ → ℝ) (x : ℝ) : ℝ",
+        "role_zh": "漂移通量：密度乘以漂移速度 $-D\\beta V'(x)$，即 $J_drift(x) = -D \\beta p(x) V'(x)$；它是 `current` 的第二个分量。",
+        "role_en": "The drift flux: density times the drift velocity $-D\\beta V'(x)$, i.e. $J_drift(x) = -D \\beta p(x) V'(x)$; the second summand of `current`.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "s⁻¹（一维概率流）。",
+        "units_en": "s⁻¹ (one-dimensional probability current)."
+      },
+      {
+        "name": "Smoluchowski.current",
+        "signature": "Smoluchowski.current (D β : ℝ) (p V : ℝ → ℝ) (x : ℝ) : ℝ",
+        "role_zh": "总 Smoluchowski 概率流，定义为扩散通量与漂移通量之和；`Proofs.Basic.current_eq_smoluchowski` 证明它等于卡片的闭式 $-D[p'(x)+\\beta p(x)V'(x)]$。",
+        "role_en": "The total Smoluchowski probability current, defined as the sum of the diffusive and drift fluxes; `Proofs.Basic.current_eq_smoluchowski` proves that it equals the card's closed form $-D[p'(x)+\\beta p(x)V'(x)]$.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "s⁻¹（一维概率流）。",
+        "units_en": "s⁻¹ (one-dimensional probability current)."
+      },
+      {
+        "name": "Smoluchowski.localDetailedBalance",
+        "signature": "Smoluchowski.localDetailedBalance (β : ℝ) (p V : ℝ → ℝ) (x : ℝ) : Prop",
+        "role_zh": "卡片在点 $x$ 处的局部细致平衡条件，定义为命题 $p'(x)+\\beta p(x)V'(x)=0$。",
+        "role_en": "The card's local detailed-balance condition at the point `x`, defined as the proposition $p'(x)+\\beta p(x)V'(x)=0$.",
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "units_zh": "命题；方程两边量纲均为 m⁻²。",
+        "units_en": "Proposition; both sides of the equation have dimension m⁻²."
+      },
+      {
+        "name": "Smoluchowski.boltzmannDensity",
+        "signature": "Smoluchowski.boltzmannDensity (β : ℝ) (V : ℝ → ℝ) : ℝ → ℝ",
+        "role_zh": "未归一化的 Gibbs/Boltzmann 因子 $x\\mapsto \\exp(-\\beta V(x))$，仅用作局部细致平衡条件可满足的显式见证；不声称可归一化或全局平稳。",
+        "role_en": "The unnormalized Gibbs/Boltzmann factor $x\\mapsto \\exp(-\\beta V(x))$, used only as an explicit local witness that the detailed-balance condition is satisfiable; no normalizability or global stationarity is claimed.",
+        "assumption_ids": [
+          "A2",
+          "A4"
+        ],
+        "units_zh": "量纲为一（未归一化因子）；局部条件对正的常数倍不变。",
+        "units_en": "Dimensionless (unnormalized factor); the local condition is invariant under positive constant rescaling."
+      },
+      {
+        "name": "Smoluchowski.diffusionConvention",
+        "signature": "Smoluchowski.diffusionConvention : ChemLean.Kernel.QuantityConvention",
+        "role_zh": "计量约定元数据：$D$ 的符号、单位与参考态。",
+        "role_en": "Unit-convention metadata for $D$: symbol, unit and reference.",
+        "assumption_ids": [],
+        "units_zh": "m²/s。",
+        "units_en": "m²/s."
+      },
+      {
+        "name": "Smoluchowski.inverseTemperatureConvention",
+        "signature": "Smoluchowski.inverseTemperatureConvention : ChemLean.Kernel.QuantityConvention",
+        "role_zh": "计量约定元数据：$\\beta$ 的符号、单位与参考态。",
+        "role_en": "Unit-convention metadata for $\\beta$: symbol, unit and reference.",
+        "assumption_ids": [],
+        "units_zh": "1/J。",
+        "units_en": "1/J."
+      },
+      {
+        "name": "Smoluchowski.potentialConvention",
+        "signature": "Smoluchowski.potentialConvention : ChemLean.Kernel.QuantityConvention",
+        "role_zh": "计量约定元数据：$V$ 的符号、单位与参考态。",
+        "role_en": "Unit-convention metadata for $V$: symbol, unit and reference.",
+        "assumption_ids": [],
+        "units_zh": "J（相加常数任意）。",
+        "units_en": "J (additive constant arbitrary)."
+      },
+      {
+        "name": "Smoluchowski.densityConvention",
+        "signature": "Smoluchowski.densityConvention : ChemLean.Kernel.QuantityConvention",
+        "role_zh": "计量约定元数据：$p$ 的符号、单位与参考态。",
+        "role_en": "Unit-convention metadata for $p$: symbol, unit and reference.",
+        "assumption_ids": [],
+        "units_zh": "1/m。",
+        "units_en": "1/m."
+      },
+      {
+        "name": "Smoluchowski.currentConvention",
+        "signature": "Smoluchowski.currentConvention : ChemLean.Kernel.QuantityConvention",
+        "role_zh": "计量约定元数据：$J$ 的符号、单位与参考态。",
+        "role_en": "Unit-convention metadata for $J$: symbol, unit and reference.",
+        "assumption_ids": [],
+        "units_zh": "1/s。",
+        "units_en": "1/s."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "Smoluchowski.zero_current_iff_local_detailed_balance",
+        "signature": "∀ {D β : ℝ} {V p : ℝ → ℝ} {x : ℝ}, D ≠ 0 → 0 < β → (∀ y, 0 < p y) → Differentiable ℝ V → Differentiable ℝ p → (Smoluchowski.current D β p V x = 0 ↔ Smoluchowski.localDetailedBalance β p V x)",
+        "proof_type_zh": "定理（完整证明；由物理通量和的闭式与 $D\\ne0$ 推出等价，非定义展开）",
+        "proof_type_en": "Theorem (closed proof; the equivalence follows from the closed form of the flux sum and $D\\ne0$, not a definitional unfolding)",
+        "explicit_assumptions_zh": [
+          "A1：$D\\ne0$（扩散系数非零）。",
+          "A2：$\\beta>0$（正逆温度）。",
+          "A3：对所有 $y$，$p(y)>0$（正概率密度）。",
+          "A4：$V$ 处处可微（`Differentiable ℝ V`）。",
+          "A5：$p$ 处处可微（`Differentiable ℝ p`）。"
+        ],
+        "explicit_assumptions_en": [
+          "A1: $D\\ne0$ (nonzero diffusion coefficient).",
+          "A2: $\\beta>0$ (positive inverse thermal energy).",
+          "A3: $p(y)>0$ for all $y$ (positive probability density).",
+          "A4: $V$ is differentiable everywhere (`Differentiable ℝ V`).",
+          "A5: $p$ is differentiable everywhere (`Differentiable ℝ p`)."
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "Smoluchowski.zero_current_iff_log_balance",
+        "signature": "∀ {D β : ℝ} {V p : ℝ → ℝ} {x : ℝ}, D ≠ 0 → 0 < β → (∀ y, 0 < p y) → DifferentiableAt ℝ V x → DifferentiableAt ℝ p x → (Smoluchowski.current D β p V x = 0 ↔ deriv (fun y => Real.log (p y) + β * V y) x = 0)",
+        "proof_type_zh": "定理（完整证明；对数链式法则与 $p(x)\\ne0$ 的等价变换）",
+        "proof_type_en": "Theorem (closed proof; the logarithmic chain rule and an equivalence transformation using $p(x)\\ne0$)",
+        "explicit_assumptions_zh": [
+          "A1：$D\\ne0$。",
+          "A2：$\\beta>0$。",
+          "A3：对所有 $y$，$p(y)>0$；特别地 $p(x)\\ne0$。",
+          "A4′：$V$ 在 $x$ 处可微（`DifferentiableAt ℝ V x`）。",
+          "A5′：$p$ 在 $x$ 处可微（`DifferentiableAt ℝ p x`）。"
+        ],
+        "explicit_assumptions_en": [
+          "A1: $D\\ne0$.",
+          "A2: $\\beta>0$.",
+          "A3: $p(y)>0$ for all $y$; in particular $p(x)\\ne0$.",
+          "A4′: $V$ is differentiable at `x` (`DifferentiableAt ℝ V x`).",
+          "A5′: $p$ is differentiable at `x` (`DifferentiableAt ℝ p x`)."
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "Smoluchowski.boltzmann_current_zero",
+        "signature": "∀ {D β : ℝ} {V : ℝ → ℝ}, D ≠ 0 → 0 < β → Differentiable ℝ V → ∀ x, Smoluchowski.current D β (Smoluchowski.boltzmannDensity β V) V x = 0",
+        "proof_type_zh": "定理（完整证明；由主等价与 Boltzmann 因子的局部细致平衡）",
+        "proof_type_en": "Theorem (closed proof; from the primary equivalence and the local detailed balance of the Boltzmann factor)",
+        "explicit_assumptions_zh": [
+          "A1：$D\\ne0$。",
+          "A2：$\\beta>0$。",
+          "A4：$V$ 处处可微（`Differentiable ℝ V`）。",
+          "定义约定：$p$ 取未归一化 Gibbs 因子 `boltzmannDensity β V`；不要求归一化。"
+        ],
+        "explicit_assumptions_en": [
+          "A1: $D\\ne0$.",
+          "A2: $\\beta>0$.",
+          "A4: $V$ is differentiable everywhere (`Differentiable ℝ V`).",
+          "Definitional convention: $p$ is the unnormalized Gibbs factor `boltzmannDensity β V`; normalization is not required."
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_zh": "卡片假设：扩散系数 $D$ 非零，$D\\ne0$。",
+        "statement_en": "Card assumption: the diffusion coefficient $D$ is nonzero, $D\\ne0$."
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_zh": "卡片假设：逆温度 $\\beta$ 严格为正，$\\beta>0$；不固定具体温度或标准态。",
+        "statement_en": "Card assumption: the inverse thermal energy $\\beta$ is strictly positive, $\\beta>0$; no specific temperature or standard state is fixed."
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_zh": "卡片假设：概率密度 $p$ 处处严格为正，$\\forall y, p(y)>0$；归一化 $\\int p=1$ 不在局部恒等式中使用。",
+        "statement_en": "Card assumption: the probability density $p$ is strictly positive everywhere, $\\forall y, p(y)>0$; the normalization $\\int p=1$ is not used by the local identity."
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_zh": "卡片假设：外势 $V$ 可微；主定理用处处可微 `Differentiable ℝ V`，对数形式只需在点 $x$ 处可微 `DifferentiableAt ℝ V x`。",
+        "statement_en": "Card assumption: the potential $V$ is differentiable; the primary theorem uses differentiability everywhere (`Differentiable ℝ V`), while the log form only needs differentiability at `x` (`DifferentiableAt ℝ V x`)."
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_zh": "卡片假设：概率密度 $p$ 可微；主定理用处处可微 `Differentiable ℝ p`，对数形式只需在点 $x$ 处可微 `DifferentiableAt ℝ p x`。",
+        "statement_en": "Card assumption: the probability density $p$ is differentiable; the primary theorem uses differentiability everywhere (`Differentiable ℝ p`), while the log form only needs differentiability at `x` (`DifferentiableAt ℝ p x`)."
+      }
+    ],
+    "units_conventions": "All Lean quantities are real numbers interpreted in coherent SI: the diffusion coefficient $D$ is in $m^2/s$, the inverse thermal energy $\\beta$ is in $1/J$ ($\\beta = 1/(k_B T)$), the potential $V$ is in $J$, the one-dimensional probability density $p$ is in $1/m$, the coordinate $x$ is in $m$, and the probability current $J$ is in $1/s$. An additive constant in $V$ is arbitrary and does not affect $V'(x)$, hence does not affect $p'(x)+\\beta p(x)V'(x)$. The model fixes no standard-state temperature or pressure; $\\beta>0$ is the only thermodynamic parameter. `boltzmannDensity` denotes the unnormalized Gibbs factor and is dimensionless; its normalization does not affect the local condition.",
+    "units_conventions_zh": "所有 Lean 量均为实数，按相干 SI 解释：扩散系数 $D$ 的单位为 $m^2/s$，逆温度 $\\beta$ 的单位为 $1/J$（$\\beta = 1/(k_B T)$），外势 $V$ 的单位为 $J$，一维概率密度 $p$ 的单位为 $1/m$，坐标 $x$ 的单位为 $m$，概率流 $J$ 的单位为 $1/s$。$V$ 的相加常数任意，不影响 $V'(x)$，因此不影响 $p'(x)+\\beta p(x)V'(x)$。模型不固定标准态温度或压力；$\\beta>0$ 是唯一的热力学参数。`boltzmannDensity` 表示未归一化的 Gibbs 因子，量纲为一；归一化因子不影响局部条件。",
+    "units_conventions_en": "All Lean quantities are real numbers interpreted in coherent SI: the diffusion coefficient $D$ is in $m^2/s$, the inverse thermal energy $\\beta$ is in $1/J$ ($\\beta = 1/(k_B T)$), the potential $V$ is in $J$, the one-dimensional probability density $p$ is in $1/m$, the coordinate $x$ is in $m$, and the probability current $J$ is in $1/s$. An additive constant in $V$ is arbitrary and does not affect $V'(x)$, hence does not affect $p'(x)+\\beta p(x)V'(x)$. The model fixes no standard-state temperature or pressure; $\\beta>0$ is the only thermodynamic parameter. `boltzmannDensity` denotes the unnormalized Gibbs factor and is dimensionless; its normalization does not affect the local condition.",
+    "model_parameters": [
+      {
+        "name": "D",
+        "type": "ℝ",
+        "constraint_zh": "任意非零实数；卡片只要求 $D\\ne0$，不额外要求 $D>0$。",
+        "constraint_en": "Any nonzero real number; the card only requires $D\\ne0$ and does not additionally require $D>0$.",
+        "role_zh": "扩散系数，在电流闭式中作为公共因子出现。",
+        "role_en": "The diffusion coefficient, appearing as a common factor in the closed form of the current.",
+        "units_zh": "m²/s。",
+        "units_en": "m²/s."
+      },
+      {
+        "name": "β",
+        "type": "ℝ",
+        "constraint_zh": "严格为正，$\\beta>0$。",
+        "constraint_en": "Strictly positive, $\\beta>0$.",
+        "role_zh": "逆温度 $\\beta=1/(k_B T)$，标度势梯度对漂移通量的贡献。",
+        "role_en": "Inverse thermal energy $\\beta=1/(k_B T)$, scaling the potential-gradient contribution to the drift flux.",
+        "units_zh": "1/J。",
+        "units_en": "1/J."
+      },
+      {
+        "name": "V",
+        "type": "ℝ → ℝ",
+        "constraint_zh": "实值外势；主定理要求处处可微，对数形式只要求点 $x$ 处可微；相加常数任意。",
+        "constraint_en": "Real-valued external potential; the primary theorem requires differentiability everywhere, the log form only differentiability at `x`; an additive constant is arbitrary.",
+        "role_zh": "外势，$V'(x)$ 给出漂移速度 $-D\\beta V'(x)$。",
+        "role_en": "The external potential; $V'(x)$ gives the drift velocity $-D\\beta V'(x)$.",
+        "units_zh": "J。",
+        "units_en": "J."
+      },
+      {
+        "name": "p",
+        "type": "ℝ → ℝ",
+        "constraint_zh": "处处严格为正且可微；主定理要求 `∀ y, 0 < p y` 与 `Differentiable ℝ p`；不要求归一化。",
+        "constraint_en": "Strictly positive and differentiable everywhere; the primary theorem requires `∀ y, 0 < p y` and `Differentiable ℝ p`; normalization is not required.",
+        "role_zh": "一维概率密度（位置概率分布），其对数导数进入局部细致平衡。",
+        "role_en": "The one-dimensional probability density (position distribution), whose logarithmic derivative enters the local detailed balance.",
+        "units_zh": "1/m。",
+        "units_en": "1/m."
+      },
+      {
+        "name": "x",
+        "type": "ℝ",
+        "constraint_zh": "任意实数点；所有结论都在该点逐点成立。",
+        "constraint_en": "An arbitrary real point; all statements hold pointwise at that point.",
+        "role_zh": "一维空间坐标，局部恒等式的位置。",
+        "role_en": "The one-dimensional spatial coordinate at which the local identity is stated.",
+        "units_zh": "m。",
+        "units_en": "m."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result": "All 17 audited declarations depend only on [propext, Classical.choice, Quot.sound]; see logs/axioms_audit.log.",
+    "audit_result_zh": "全部 17 个被审计声明仅依赖 [propext, Classical.choice, Quot.sound]；见 logs/axioms_audit.log。",
+    "audit_result_en": "All 17 audited declarations depend only on [propext, Classical.choice, Quot.sound]; see logs/axioms_audit.log.",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "self_check": {
+    "environment": {
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "mathlib_revision": "v4.36.0",
+      "kernel_release": "kernel-1.0.0",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages",
+      "note_zh": "LEAN_PATH 指向 kernel-1.0.0 的 oleans 以及 mathlib v4.36.0 及其依赖（batteries、aesop、Qq、proofwidgets、importGraph、LeanSearchClient、plausible、Cli）的构建目录。工件 import 的 kernel 模块为 `ChemLean.Kernel.Units`（传递提供 `ChemLean.Kernel.Dimensions`）；未使用全量 `import Mathlib`。",
+      "note_en": "LEAN_PATH exposes the kernel-1.0.0 oleans and the build directories of mathlib v4.36.0 and its dependencies (batteries, aesop, Qq, proofwidgets, importGraph, LeanSearchClient, plausible, Cli). The kernel module imported by the artifact is `ChemLean.Kernel.Units` (which transitively provides `ChemLean.Kernel.Dimensions`); the umbrella `import Mathlib` is not used."
+    },
+    "commands": [
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs/Basic.olean Proofs/Basic.lean",
+      "lean -o .build/lib/lean/Proofs/Examples.olean Proofs/Examples.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean CheckAxioms.lean",
+      "grep -nwE 'sorry|admit|native_decide|unsafe|axiom' Definitions.lean Proofs/Basic.lean Proofs/Examples.lean Proofs.lean Statements.lean Theory.lean",
+      "grep -nxE '[[:space:]]*import[[:space:]]+Mathlib[[:space:]]*' Definitions.lean Proofs/Basic.lean Proofs/Examples.lean Proofs.lean Statements.lean Theory.lean"
+    ],
+    "logs": [
+      "logs/definitions.log",
+      "logs/proofs_basic.log",
+      "logs/proofs_examples.log",
+      "logs/proofs.log",
+      "logs/statements.log",
+      "logs/theory.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log",
+      "logs/import_scan.log"
+    ],
+    "expected": {
+      "compile": "exit code 0, no diagnostics",
+      "axiom_audit": "each audited declaration prints only [propext, Classical.choice, Quot.sound]",
+      "forbidden_scan": "no matches (grep exit code 1)",
+      "import_scan": "no matches (grep exit code 1)",
+      "compile_zh": "退出码 0，无诊断信息",
+      "compile_en": "exit code 0, no diagnostics",
+      "axiom_audit_zh": "每个被审计声明仅输出 [propext, Classical.choice, Quot.sound]",
+      "axiom_audit_en": "each audited declaration prints only [propext, Classical.choice, Quot.sound]",
+      "forbidden_scan_zh": "无匹配（grep 退出码 1）",
+      "forbidden_scan_en": "no matches (grep exit code 1)",
+      "import_scan_zh": "无匹配（grep 退出码 1）",
+      "import_scan_en": "no matches (grep exit code 1)"
+    }
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "zcode",
+    "harness_version": "4.1.2"
+  }
+}
