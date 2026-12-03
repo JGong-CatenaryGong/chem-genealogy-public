@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `7a46ebc6a5eeb9d2a4ea7403ef0442f8210510c9`
-- Generated from commit date: `2026-12-04T00:13:48+08:00`
+- Source commit: `69a22b4b6604f99c6242fd1bef481d075dc1209c`
+- Generated from commit date: `2026-12-04T00:13:49+08:00`
 - Theories: 30
 - Accepted submissions: 40
 
@@ -242,7 +242,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_cea5dcb05dbac750aabb537b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.3-Flash` | `zcode 4.1.2` | mismatch |
+| `sub_cea5dcb05dbac750aabb537b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.3-Flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000101 · Kramers–Kronig因果光学响应关系
 
