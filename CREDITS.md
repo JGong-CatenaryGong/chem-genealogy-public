@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `4de0f6cbce89bc09a3e3331961c1b9b48a725952`
-- Generated from commit date: `2026-12-03T21:28:09+08:00`
+- Source commit: `58eb3246daca17979c68b8f3653c539b6c5a68bc`
+- Generated from commit date: `2026-12-03T21:35:43+08:00`
 - Theories: 25
-- Accepted submissions: 30
+- Accepted submissions: 31
 
 ## Trust and verification
 
@@ -44,6 +44,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
+| `sub_361b4098cc4dcb7902288f57` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_74f1ce7fdc544f693e53995d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000012 · Smoluchowski 扩散理论
