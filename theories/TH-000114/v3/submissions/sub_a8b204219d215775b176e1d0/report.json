@@ -1,0 +1,332 @@
+{
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_locusDimension",
+        "ChemRelation.bridge_codimension",
+        "ChemRelation.bridge_clapeyron_slope"
+      ],
+      "description_zh": "左端工件只做整数约束计数，明确不把“独立强度变量”定义为某个状态空间的维数（其自身 `definition` 缺口）。本关系需要把 $C=1,P=2$ 时的计数 1 读作共存轨迹的几何维数；该读法不在任一端接口内，只能作为桥前提 B1 （`CoexistenceCurveBridge.locusDimension_eq_degrees`）显式保留。数值 1 本身由 `gibbs_phase_rule` 推出，不是结构字段的断言。",
+      "description_en": "The left artifact performs only integer constraint counting and explicitly does not define independent intensive variables as the dimension of a state space (its own `definition` gap). This relation needs the count 1 at C = 1, P = 2 to be read as the geometric dimension of the coexistence locus; that reading is not in either interface and is kept only as bridge B1 (`CoexistenceCurveBridge.locusDimension_eq_degrees`). The numerical value 1 itself is derived from `gibbs_phase_rule`, not asserted by a structure field.",
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_clapeyron_slope",
+        "ChemRelation.bridge_vapor_pressure_log_derivative"
+      ],
+      "description_zh": "右端接口以 `pressure : ℝ → ℝ` 和 `HasDerivAt pressure slope T` 假设共存轨迹是可微的单值图 `p(T)`；单值性与可微性来自隐函数定理型的正则性条件，在临界点（$\\Delta V=0$）失效。本工件没有形式化该隐函数定理，只把图表示与导数作为桥 B2 与定理的显式假设保留。",
+      "description_en": "The right interface assumes with `pressure : ℝ → ℝ` and `HasDerivAt pressure slope T` that the coexistence locus is a differentiable single-valued graph p(T); single-valuedness and differentiability come from implicit-function-type regularity and fail at a critical point (Delta V = 0). The artifact does not formalize that implicit-function theorem and keeps the graph representation and derivative only as bridge B2 and as explicit theorem hypotheses.",
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_clapeyron_slope"
+      ],
+      "description_zh": "左端把“$C(P-1)$ 个化学势相等”只作为约束数计入，不写出方程；右端把 `Coexistence`（$\\mu^{\\mathrm{vapor}}(t,p(t))=\\mu^{\\mathrm{liquid}}(t,p(t))$）作为显式假设。两侧的同一性（左端所计数的那个约束就是右端的这个方程）没有在任一端被证明，只能作为桥 B3（`CoexistenceCurveBridge.coexistence`）保留。",
+      "description_en": "The left side counts 'C(P-1) chemical-potential equalities' without writing the equation; the right side assumes `Coexistence` (mu_vapor(t, p(t)) = mu_liquid(t, p(t))) explicitly. The identity of the two (the counted constraint is this equation) is proved by neither side and is kept only as bridge B3 (`CoexistenceCurveBridge.coexistence`).",
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_stateSpaceDimension"
+      ],
+      "description_zh": "“两相共享同一温度和压力”对应左端各 $P-1$ 个热、力平衡约束。在右端这由类型直接给出：`vapor` 与 `liquid` 都是 `PhaseAlongCurve pressure`，共享参数 $t$ 与压力 `p(t)`。因此该桥 B4 由接口类型消解，不引入额外假设；但“左端的热/力约束就是右端共享 $T,p$”这一对应仍是符号映射层面的解释。",
+      "description_en": "'Both phases share the same temperature and pressure' corresponds to the left's P-1 thermal and P-1 mechanical constraints. On the right this is given by types: `vapor` and `liquid` are both `PhaseAlongCurve pressure`, sharing the parameter t and the pressure p(t). Bridge B4 is therefore discharged by the interface types and adds no hypothesis; the correspondence itself (the left's thermal/mechanical constraints are the right's shared T, p) is still an interpretation at the level of the symbol mapping.",
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_vapor_pressure_log_derivative",
+        "ChemRelation.bridge_integrated_vapor_pressure"
+      ],
+      "description_zh": "对数导数与恒定焓积分结论只在声明的理想蒸气、忽略液体体积模型内成立：$\\Delta S=H/T$、$\\Delta V=RT/p$ 是该模型内的精确等式，不是对真实流体的近似误差界。右端工件自身也把它们保留为显式假设；本工件记录为桥 B5（`IdealVaporBridge.hΔS`、`.hΔV`），不对非理想蒸气推广。",
+      "description_en": "The logarithmic-derivative and constant-enthalpy integrated conclusions hold only inside the declared ideal-vapor, negligible-liquid-volume model: Delta S = H/T and Delta V = RT/p are exact equalities of that model, not error bounds for a real fluid. The right artifact itself keeps them as explicit hypotheses; this artifact records them as bridge B5 (`IdealVaporBridge.hΔS`, `.hΔV`) and does not extend them to nonideal vapor.",
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_locusDimension",
+        "Clapeyron.clapeyron_slope"
+      ],
+      "description_zh": "临界点（$\\Delta V\\to 0$、共存轨迹奇异或退化）两侧均排除：左端未形式化临界等温线或秩下降，右端除以 $\\Delta V$ 需要非零分母。本关系不覆盖临界点，也没有把有限斜率公式延拓到那里；该边界保持为 open，不声称已解决。",
+      "description_en": "Critical points (Delta V -> 0, singular or degenerate coexistence loci) are excluded on both sides: the left has no formalized critical isotherm or rank loss, and the right needs a nonzero denominator to divide by Delta V. This relation does not cover critical points and does not extend the finite-slope formula there; the boundary remains open and is not claimed as resolved.",
+      "resolution": "open"
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.phaseRule_regimeBoundary",
+        "ChemRelation.Examples.witness_threePhase_degrees",
+        "ChemRelation.Examples.witness_binaryTwoPhase_degrees"
+      ],
+      "description_zh": "关系只在 $F=1$ 的 $C=1,P=2$ 情形成立。$(C,P)=(1,3)$ 给 $F=0$（三相点，零维），$(2,2)$ 给 $F=2$ （二维共存族）；含 $r>0$ 个独立反应或 $k>0$ 个额外独立约束时计数进一步改变。这些情形被候选空间显式排除，并已形式化为 `phaseRule_regimeBoundary` 与具体边界见证；在该意义下该边界是 resolved 的（不是被忽略，而是被明确排除并证明不适用）。",
+      "description_en": "The relation holds only in the F = 1 case C = 1, P = 2. (C, P) = (1, 3) gives F = 0 (a triple point, zero-dimensional) and (2, 2) gives F = 2 (a two-dimensional coexistence family); with r > 0 independent reactions or k > 0 additional independent constraints the count changes further. These cases are explicitly excluded by the candidate space and are formalized by `phaseRule_regimeBoundary` and concrete boundary witnesses; in that sense the boundary is resolved (not ignored: it is explicitly excluded and proved inapplicable).",
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_integrated_vapor_pressure"
+      ],
+      "description_zh": "左端所有计数均为无量纲整数，右端所有量为协调摩尔或质量单位下的实数；两侧之间没有量纲换算，也不存在单位冲突。对数只作用于无量纲压力比，$H/(RT)$ 的无量纲性由右端接口约定保证。",
+      "description_en": "All left counts are dimensionless integers, while all right quantities are real numbers in coherent molar or mass units; there is no dimensional conversion or unit conflict between the two sides. The logarithm acts only on a dimensionless pressure ratio, and the dimensionless character of H/(RT) is guaranteed by the right interface's conventions.",
+      "resolution": "resolved"
+    }
+  ],
+  "candidate_space": {
+    "description": "The candidate space is the single-component two-phase nonreacting regime of the left interface combined with the right interface's smooth two-phase coexistence-curve model, identified by explicit bridge premises. On the left: every GibbsPhaseRule.NonReactingEquilibrium with C = 1 and P = 2 (so 4 intensive variables before constraints, one thermal, one mechanical and one chemical-potential constraint, F = 1, F' = -1) and no additional independent constraints. On the right: two Clapeyron.PhaseAlongCurve branches on one differentiable pressure curve p : R -> R with Coexistence (equal chemical potentials pointwise along the whole curve) and nonzero volume change at the point where the slope is read. The two sides are related only through bridge B1 (the geometric dimension of the coexistence locus equals the left phase-rule count), bridge B2 (the right's two branches are the two coexisting phases of the single component and the locus is a smooth graph p(T)), bridge B3 (the left's counted chemical-potential constraint is the right's Coexistence equation), bridge B4 (both branches share the same T and p(T), matching thermal and mechanical equilibrium), and, only for the logarithmic/integrated refinements, bridge B5 (the declared ideal-vapor, negligible-liquid-volume, constant-enthalpy model with exact model equalities dS = H/T and dV = RT/p).",
+    "description_zh": "候选空间是左端接口的单组元二相非反应区域与右端接口的光滑两相共存曲线模型的组合，并由显式桥前提连接。左端：所有满足 $C=1$、$P=2$ 的 `GibbsPhaseRule.NonReactingEquilibrium`（约束前 4 个强度变量，热、力、化学势约束各 1，$F=1$、$F'=-1$），且无额外独立约束。右端：同一条可微压力曲线 `p : ℝ → ℝ` 上的两条 `Clapeyron.PhaseAlongCurve` 分支，满足 `Coexistence`（整条曲线上化学势逐点相等），并在读取斜率处有非零体积变化。两侧只通过以下桥前提联系：B1（共存轨迹的几何维数等于左端相律计数）、B2（右端两条分支是同一组元共存的两相，且轨迹是光滑图 `p(T)`）、B3（左端所计数的化学势约束即右端的`Coexistence` 方程）、B4（两分支共享同一 $T$ 与 `p(T)`，对应热平衡与力平衡）、以及仅用于对数/积分细化的 B5（声明的理想蒸气、忽略液体体积、恒定焓模型，模型内精确等式 $\\Delta S=H/T$ 与 $\\Delta V=RT/p$）。",
+    "description_en": "The candidate space is the single-component two-phase nonreacting regime of the left interface combined with the right interface's smooth two-phase coexistence-curve model, connected by explicit bridge premises. On the left: every GibbsPhaseRule.NonReactingEquilibrium with C = 1 and P = 2 (4 intensive variables before constraints, one thermal, one mechanical and one chemical-potential constraint, F = 1, F' = -1) and no additional independent constraints. On the right: two Clapeyron.PhaseAlongCurve branches on one differentiable pressure curve p : R -> R with Coexistence (equal chemical potentials pointwise along the whole curve) and nonzero volume change at the point where the slope is read. The two sides are related only through bridge B1 (the geometric dimension of the coexistence locus equals the left phase-rule count), bridge B2 (the right's two branches are the two coexisting phases of the single component and the locus is a smooth graph p(T)), bridge B3 (the left's counted chemical-potential constraint is the right's Coexistence equation), bridge B4 (both branches share the same T and p(T), matching thermal and mechanical equilibrium), and, only for the logarithmic/integrated refinements, bridge B5 (the declared ideal-vapor, negligible-liquid-volume, constant-enthalpy model with exact model equalities dS = H/T and dV = RT/p).",
+    "assumptions_zh": [
+      "左端模型为非反应、无额外独立约束的 `GibbsPhaseRule.NonReactingEquilibrium`，并固定 $C=1$、$P=2$。",
+      "左端计数前提 A2/A3 成立：每相 $C-1$ 个组成变量加 $T,p$，热/力平衡各 $P-1$，化学势相等 $C(P-1)$；在 $C=1,P=2$ 时给出 2 个强度变量与 1 个化学势方程。",
+      "右端压力曲线 `p : ℝ → ℝ` 在所论点可微；两相 `PhaseAlongCurve` 满足逐点 `Coexistence`；一般斜率处 $\\Delta V\\neq 0$。",
+      "桥 B1：共存轨迹在 `(T,p)` 强度状态空间中的几何维数等于左端计数 `degreesOfFreedom`；该前提不在任一端接口内。",
+      "桥 B2–B4：右端两分支视为同一单组元的两相，共享同一 $T$ 与 `p(T)`；左端所计数的化学势约束即 `Coexistence`。",
+      "桥 B5：仅对满足 $\\Delta S=H/T$、$\\Delta V=RT/p$ 的声明理想蒸气模型给出对数与积分结论，且 $R>0$、$T>0$、$p>0$。"
+    ],
+    "assumptions_en": [
+      "The left model is a nonreacting GibbsPhaseRule.NonReactingEquilibrium with no additional independent constraints, fixed at C = 1 and P = 2.",
+      "Left counting premises A2/A3 hold: C-1 composition variables plus T, p per phase, P-1 thermal and P-1 mechanical constraints, and C(P-1) chemical-potential equalities; at C = 1, P = 2 this gives 2 intensive variables and 1 chemical-potential equation.",
+      "The right pressure curve p : R -> R is differentiable at the point under study; both PhaseAlongCurve branches satisfy pointwise Coexistence; and Delta V is nonzero where the general slope is read.",
+      "Bridge B1: the geometric dimension of the coexistence locus in the (T, p) intensive state space equals the left count degreesOfFreedom; this premise is not contained in either interface.",
+      "Bridges B2-B4: the right branches are the two phases of one single component sharing the same T and p(T); the left's counted chemical-potential constraint is Coexistence.",
+      "Bridge B5: the logarithmic and integrated conclusions are claimed only for the declared ideal-vapor model satisfying Delta S = H/T and Delta V = RT/p, with R > 0, T > 0, p > 0."
+    ],
+    "exclusions_zh": [
+      "$C\\neq 1$ 或 $P\\neq 2$ 的情形：$(1,3)$ 给 $F=0$（三相点，零维，不是曲线），$(2,2)$ 给 $F=2$（二维共存族，单条 $p(T)$ 不能描述）。",
+      "含 $r>0$ 个独立反应的反应体系：左端需改用 $N-r$，单参数曲线模型不再与本关系相容。",
+      "含 $k>0$ 个额外独立约束的体系：左端计数变为 $F-k$，当 $k>0$ 时不再等于 1。",
+      "临界点、$\\Delta V=0$、奇异或退化共存轨迹：除法与隐函数/正则性前提失效，两侧均明确排除。",
+      "非理想蒸气、变焓、非平衡或动力学模型：B5 不适用，对数与积分结论不声称成立。",
+      "单位换算：左端为无量纲整数计数，右端采用一致的摩尔或质量单位，不进行自动单位换算。"
+    ],
+    "exclusions_en": [
+      "C != 1 or P != 2: (1, 3) gives F = 0 (a triple point, zero-dimensional, not a curve), and (2, 2) gives F = 2 (a two-dimensional coexistence family that a single p(T) cannot describe).",
+      "Reacting systems with r > 0 independent reactions: the left count becomes N-r and the one-parameter curve model is no longer compatible with this relation.",
+      "Systems with k > 0 additional independent constraints: the left count becomes F-k, which is no longer 1 when k > 0.",
+      "Critical points, Delta V = 0, singular or degenerate coexistence loci: division and the implicit-function/regularity premises fail, and both sides explicitly exclude them.",
+      "Nonideal vapor, variable enthalpy, nonequilibrium or kinetic models: B5 does not apply, and the logarithmic/integrated conclusions are not claimed.",
+      "Unit conversion: the left is a dimensionless integer count and the right uses consistent molar or mass units; no automatic conversion is performed."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "GibbsPhaseRule.NonReactingEquilibrium.components (C)",
+      "left_kind": "independent component count",
+      "right": "the single substance whose two phases are the PhaseAlongCurve branches (implicit)",
+      "right_kind": "chemical identity of the two coexisting phases",
+      "mapping_zh": "经桥前提固定 $C=1$：右端两相视为同一纯组元的两相，因而没有 $C-1$ 个组成变量。",
+      "mapping_en": "Fixed at C = 1 through the bridge: the right's two branches are treated as the two phases of one pure component, so there are no C-1 composition variables."
+    },
+    {
+      "left": "GibbsPhaseRule.NonReactingEquilibrium.phases (P)",
+      "left_kind": "number of coexisting phases",
+      "right": "Clapeyron.PhaseAlongCurve branches `vapor` and `liquid`",
+      "right_kind": "two phase branches on one pressure curve",
+      "mapping_zh": "经桥前提固定 $P=2$：右端恰好有 vapor 与 liquid 两条分支，与左端二相计数对应。",
+      "mapping_en": "Fixed at P = 2 through the bridge: the right has exactly two branches, vapor and liquid, matching the left's two-phase count."
+    },
+    {
+      "left": "GibbsPhaseRule.NonReactingEquilibrium.variableCount, thermalConstraints, mechanicalConstraints",
+      "left_kind": "initial variables and thermal/mechanical constraint counts",
+      "right": "the shared temperature t and pressure p(t) of both PhaseAlongCurve branches",
+      "right_kind": "two intensive variables after thermal and mechanical equilibrium",
+      "mapping_zh": "在 $C=1,P=2$ 时左端为 $4-1-1=2$ 个剩余强度变量；右端两分支共享同一 $t$ 与 `p(t)`，恰为这两个变量。该等式由 `bridge_stateSpaceDimension` 形式化。",
+      "mapping_en": "At C = 1, P = 2 the left leaves 4 - 1 - 1 = 2 intensive variables; the right's two branches share the same t and p(t), exactly these two variables. The equality is formalized by `bridge_stateSpaceDimension`."
+    },
+    {
+      "left": "GibbsPhaseRule.NonReactingEquilibrium.chemicalConstraints (C(P-1) = 1)",
+      "left_kind": "counted chemical-potential equality constraints",
+      "right": "Clapeyron.Coexistence mu_vapor(t,p(t)) = mu_liquid(t,p(t))",
+      "right_kind": "pointwise equality of the two chemical potentials along the whole curve",
+      "mapping_zh": "左端只数出一个化学势约束而不写方程；右端的 `Coexistence` 就是该方程。桥 B3 记录这一同一性。",
+      "mapping_en": "The left counts one chemical-potential constraint without writing the equation; the right's `Coexistence` is that equation. Bridge B3 records this identity."
+    },
+    {
+      "left": "GibbsPhaseRule.NonReactingEquilibrium.degreesOfFreedom (F)",
+      "left_kind": "independent intensive degree count",
+      "right": "the single real parameter t of `Clapeyron.PhaseAlongCurve (pressure : ℝ → ℝ)`",
+      "right_kind": "number of free parameters of the coexistence curve",
+      "mapping_zh": "在 $C=1,P=2$ 时左端 $F=1$；右端压力曲线是单参数族。桥 B1 把两者识别为同一维数，`bridge_locusDimension` 从 `gibbs_phase_rule` 推出该值。",
+      "mapping_en": "At C = 1, P = 2 the left gives F = 1; the right's pressure curve is a one-parameter family. Bridge B1 identifies them as the same dimension, and `bridge_locusDimension` derives the value from `gibbs_phase_rule`."
+    },
+    {
+      "left": "GibbsPhaseRule.NonReactingEquilibrium.fixedTpDegreesOfFreedom (F' = -1)",
+      "left_kind": "count after fixing T and p",
+      "right": "p is a function p(T): fixing T determines p",
+      "right_kind": "the coexistence relation is one equation in the two unknowns T, p",
+      "mapping_zh": "左端 $F'=-1$ 表示 $T,p$ 不能同时固定：两个强度变量被一个化学势方程约束，恰余一个参数。右端把该参数取为 $T$ 并令 $p=p(T)$，与 $-1$ 的计数一致。",
+      "mapping_en": "The left's F' = -1 says T and p cannot both be fixed: two intensive variables are subject to one chemical-potential equation, leaving one parameter. The right takes that parameter to be T and writes p = p(T), consistent with the count -1."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement": "For the single-component two-phase regime, the geometric dimension of the coexistence locus in the (T, p) intensive state space equals the left phase-rule count degreesOfFreedom; at C = 1, P = 2 that dimension is 1.",
+      "statement_zh": "在单组元二相情形，共存轨迹在 `(T,p)` 强度状态空间中的几何维数等于左端相律计数 `degreesOfFreedom`；在 $C=1,P=2$ 时该维数为 1。",
+      "statement_en": "For the single-component two-phase regime, the geometric dimension of the coexistence locus in the (T, p) intensive state space equals the left phase-rule count degreesOfFreedom; at C = 1, P = 2 that dimension is 1.",
+      "source": "The left artifact's own `definition` premise gap: it counts variables and independent constraints but does not define independent intensive variables as a manifold dimension; the standard manifold reading of the Gibbs phase rule. Not contained in either accepted interface.",
+      "status": "assumed",
+      "discharged_by": "Not discharged. Recorded as the explicit field `ChemRelation.CoexistenceCurveBridge.locusDimension_eq_degrees`; the value 1 is then *derived* from `GibbsPhaseRule.gibbs_phase_rule` by `ChemRelation.bridge_locusDimension`."
+    },
+    {
+      "id": "B2",
+      "statement": "The right interface's two PhaseAlongCurve branches are the two coexisting phases of one single-component system, and their coexistence locus is representable as a differentiable graph p : R -> R over temperature at the point under study.",
+      "statement_zh": "右端两条 `PhaseAlongCurve` 分支是同一单组元体系共存的两相，其共存轨迹在所论点可表示为温度上的可微图 `p : ℝ → ℝ`。",
+      "statement_en": "The right interface's two PhaseAlongCurve branches are the two coexisting phases of one single-component system, and their coexistence locus is representable as a differentiable graph p : R -> R over temperature at the point under study.",
+      "source": "Right model class: `Clapeyron.PhaseAlongCurve (pressure : R -> R)` and the `HasDerivAt pressure slope T` hypothesis of `Clapeyron.clapeyron_slope`; the graph/regularity condition is not derived from either interface and fails at a critical point (right premise gap A3/A6; left gap A11).",
+      "status": "assumed",
+      "discharged_by": "Recorded as the bridge fields `pressure`, `vapor`, `liquid` plus the explicit `HasDerivAt` hypothesis of `ChemRelation.bridge_clapeyron_slope`; not derived."
+    },
+    {
+      "id": "B3",
+      "statement": "The left's counted chemical-potential equality, C(P-1) = 1 constraint at C = 1, P = 2, is the right interface's Coexistence equation mu_vapor(t, p(t)) = mu_liquid(t, p(t)) along the curve.",
+      "statement_zh": "左端所计数的化学势相等约束（$C=1,P=2$ 时为 $C(P-1)=1$ 个）就是右端接口沿曲线的 `Coexistence` 方程 $\\mu^{\\mathrm{vapor}}(t,p(t))=\\mu^{\\mathrm{liquid}}(t,p(t))$。",
+      "statement_en": "The left's counted chemical-potential equality, C(P-1) = 1 constraint at C = 1, P = 2, is the right interface's Coexistence equation mu_vapor(t, p(t)) = mu_liquid(t, p(t)) along the curve.",
+      "source": "Left counting premise A3 counts one chemical-potential equality but writes no equation; the right has the equation as an assumption (`Clapeyron.Coexistence`). The identification is not proved by either side.",
+      "status": "assumed",
+      "discharged_by": "Recorded as the explicit field `ChemRelation.CoexistenceCurveBridge.coexistence`; not discharged."
+    },
+    {
+      "id": "B4",
+      "statement": "Both right-interface phase branches are functions of the same temperature t and the same pressure p(t), matching the left's thermal and mechanical equilibrium constraints (P-1 each).",
+      "statement_zh": "右端两相分支都是同一温度 $t$ 与同一压力 `p(t)` 的函数，对应左端的热平衡与力平衡约束（各 $P-1$ 个）。",
+      "statement_en": "Both right-interface phase branches are functions of the same temperature t and the same pressure p(t), matching the left's thermal and mechanical equilibrium constraints (P-1 each).",
+      "source": "Definitional on the right: both `vapor` and `liquid` have type `Clapeyron.PhaseAlongCurve pressure`, so they share the parameter t and the value p(t); the left's thermal/mechanical constraint counts are premise A3.",
+      "status": "definitional",
+      "discharged_by": "Discharged by the right interface's type: `vapor liquid : Clapeyron.PhaseAlongCurve pressure` in `ChemRelation.CoexistenceCurveBridge`; no extra hypothesis is needed."
+    },
+    {
+      "id": "B5",
+      "statement": "Inside the declared ideal-vapor, negligible-liquid-volume model, the exact model equalities dS = H/T (same transition direction) and dV = RT/p hold; these feed only the logarithmic and constant-enthalpy integrated refinements.",
+      "statement_zh": "在声明的理想蒸气、忽略液体体积模型内，精确等式 $\\Delta S=H/T$（同一相变方向）与 $\\Delta V=RT/p$ 成立；它们只用于对数导数与恒定焓积分细化。",
+      "statement_en": "Inside the declared ideal-vapor, negligible-liquid-volume model, the exact model equalities dS = H/T (same transition direction) and dV = RT/p hold; these feed only the logarithmic and constant-enthalpy integrated refinements.",
+      "source": "Right artifact's declared approximation model (right premise gaps A4/A5; card's approximate dV ~ RT/p); the right artifact itself keeps these as explicit hypotheses.",
+      "status": "assumed",
+      "discharged_by": "Recorded as the explicit fields `ChemRelation.IdealVaporBridge.hΔS` and `.hΔV`; not discharged."
+    }
+  ],
+  "assumption_compatibility": {
+    "kernel_compatibility": "same",
+    "matrix": [
+      {
+        "left": "Left A2/A3: C-1 composition variables plus T, p per phase; P-1 thermal, P-1 mechanical, C(P-1) chemical-potential constraints",
+        "right": "Right A1/A2: one differentiable pressure curve p(T); both phases share T and p(T); composed derivative -S + V dp/dT",
+        "status": "requires_bridge",
+        "note_zh": "在 $C=1,P=2$ 时左端给出 2 个强度变量与 1 个化学势方程，与右端单曲线模型同形；但“计数等于维数/方程同一”需要桥 B1 与 B3。",
+        "note_en": "At C = 1, P = 2 the left gives 2 intensive variables and 1 chemical-potential equation, the same shape as the right's one-curve model; but 'count equals dimension' and 'same equation' require bridges B1 and B3."
+      },
+      {
+        "left": "Left A4: coexistence_admissible requires P <= C + 2",
+        "right": "Right model is defined for any two phase branches on any pressure curve",
+        "status": "compatible",
+        "note_zh": "$C=1,P=2$ 满足 $2\\leq 3$，左端可容许性条件成立；右端不施加额外限制，二者不冲突。",
+        "note_en": "C = 1, P = 2 satisfies 2 <= 3, so the left admissibility condition holds; the right imposes no extra restriction, and the two do not conflict."
+      },
+      {
+        "left": "Left A5: fixed-T,p theorem requires P <= C and yields F' = C - P",
+        "right": "Right model: p = p(T), i.e. fixing T determines p",
+        "status": "distinguishable_if_ignored",
+        "note_zh": "在 $C=1,P=2$ 时 $P\\leq C$ 失败（$2>1$），左端固定 $T,p$ 的定理不适用，$F'=-1$ 说明 $T,p$ 不能同时固定；右端的 $p(T)$ 正是对该过定条件的模型化。忽略该区别会把负计数误读为物理自由度。",
+        "note_en": "At C = 1, P = 2 the hypothesis P <= C fails (2 > 1), so the left fixed-T,p theorem does not apply; F' = -1 says T and p cannot both be fixed. The right's p(T) models exactly this over-determination. Ignoring the distinction would misread the negative count as a physical degree of freedom."
+      },
+      {
+        "left": "Left A11: critical points and degenerate phase descriptions require separate treatment and are not covered",
+        "right": "Right A3/A6: Delta V != 0, R > 0, T > 0, p > 0; the card says near critical points use the general equation",
+        "status": "compatible_exclusion",
+        "note_zh": "两侧都排除临界点：左端未形式化临界等温线与秩下降，右端要求 $\\Delta V\\neq 0$ 才能除以体积差。排除范围相容，但均未形式化临界点本身。",
+        "note_en": "Both sides exclude critical points: the left does not formalize critical isotherms or rank loss, and the right needs Delta V != 0 to divide by the volume difference. The exclusions are compatible, though neither formalizes the critical point itself."
+      },
+      {
+        "left": "Left A6-A8: reacting systems with N species and r independent reactions, C = N - r",
+        "right": "Right: no species, reaction, or stoichiometry notion at all",
+        "status": "not_applicable",
+        "note_zh": "反应体系被候选空间排除：右端没有任何化学计量对象，无法与 $N,r$ 映射；本关系只使用非反应 $C=1,P=2$。",
+        "note_en": "Reacting systems are excluded from the candidate space: the right has no stoichiometric object at all and cannot be mapped to N, r; this relation uses only the nonreacting C = 1, P = 2 case."
+      },
+      {
+        "left": "Left A9/A10: k additional independent constraints reduce F by k",
+        "right": "Right: no additional-constraint mechanism",
+        "status": "not_applicable",
+        "note_zh": "额外约束被候选空间排除（$k=0$）；若 $k>0$，左端计数 $F-k$ 小于 1，单参数曲线模型不再与计数匹配。",
+        "note_en": "Additional constraints are excluded from the candidate space (k = 0); if k > 0, the left count F - k is below 1 and the one-parameter curve model no longer matches the count."
+      },
+      {
+        "left": "Left A1: positive component and phase counts",
+        "right": "Right A5/A6: ideal-vapor model and positivity of R, T, p at the point",
+        "status": "compatible",
+        "note_zh": "$C=1$、$P=2$ 为正；右端在所论点要求 $T>0$、$p>0$。左端计数无量纲，不与右端正性条件冲突。",
+        "note_en": "C = 1 and P = 2 are positive; the right requires T > 0 and p > 0 at the point. The left count is dimensionless and does not conflict with the right's positivity conditions."
+      },
+      {
+        "left": "Left counts: dimensionless integers; no units or reference pressure",
+        "right": "Right A9: consistent molar or mass units, one reference state, real-valued quantities",
+        "status": "orthogonal",
+        "note_zh": "左端为纯计数，无量纲；右端实数使用一致单位。两侧无单位冲突，也不需要换算；对数只作用于无量纲压力比。",
+        "note_en": "The left is a pure dimensionless count; the right uses real numbers in consistent units. There is no unit conflict or conversion; the logarithm acts only on a dimensionless pressure ratio."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "kernel_release_id": "kernel-1.0.0",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "module": "ChemRelation",
+    "summary_zh": "在显式候选空间内建立了 `conditionalComposition` 关系（proved）。左端无条件给出：$C=1,P=2$ 时 $F=1$ 且固定 $T,p$ 的计数 $F'=-1$，即 $T,p$ 不能同时固定、恰余一个强度参数；同时给出 $(C,P)=(1,3)\\Rightarrow F=0$、$(2,2)\\Rightarrow F=2$ 的适用域边界。桥 B1（共存轨迹几何维数等于相律计数；左端工件自身不推导流形维数）与左端计数恒等式推出剩余强度状态空间维数 2、轨迹维数 1、余维数 1；右端接口的 `Clapeyron.clapeyron_slope`、`Clapeyron.vapor_pressure_log_derivative` 与 `Clapeyron.constant_enthalpy_vapor_pressure` 于是适用于该共存曲线，给出 $dp/dT=\\Delta S/\\Delta V$、$d\\ln p/dT=H/(RT^2)$ 与两点积分式。组合在具体桥实例上取非零值 $2=\\Delta S/\\Delta V$（$\\Delta S=1$、$\\Delta V=1/2$），非空且非平凡。若 B1 失效（三相点 $F=0$、二元二相 $F=2$），左端仍给出整数计数而右端仍可对任意给定曲线给出斜率，两者可区分：左端不产生曲线，右端不产生计数。",
+    "summary_en": "The relation is established as a conditionalComposition within the explicit candidate space (proved). The left side unconditionally gives: at C = 1, P = 2, F = 1 and the fixed-T,p count F' = -1, i.e. T and p cannot both be fixed and exactly one intensive parameter remains; it also gives the applicability boundary (C, P) = (1, 3) => F = 0 and (2, 2) => F = 2. Bridge B1 (the geometric dimension of the coexistence locus equals the phase-rule count; the left artifact itself does not derive a manifold dimension) together with the left counting identities gives intensive state-space dimension 2, locus dimension 1 and codimension 1; the right interface's `Clapeyron.clapeyron_slope`, `Clapeyron.vapor_pressure_log_derivative` and `Clapeyron.constant_enthalpy_vapor_pressure` then apply to that coexistence curve, yielding dp/dT = dS/dV, d ln p/dT = H/(RT^2) and the two-point integrated formula. On a concrete bridge instance the composition takes the nonzero value 2 = dS/dV (dS = 1, dV = 1/2), so it is nonempty and nontrivial. If B1 fails (triple point F = 0, binary two-phase F = 2), the left still gives an integer count and the right can still give a slope for any supplied curve; the two sides are distinguishable: the left produces no curve and the right produces no count.",
+    "assumptions_used": [
+      "B1: locus dimension = left degreesOfFreedom",
+      "B2: single-component two-phase reading and smooth graph p(T)",
+      "B3: left counted chemical-potential constraint = right Coexistence",
+      "B4: both branches share T and p(T) (definitional)",
+      "B5: ideal-vapor / constant-enthalpy model for the refined conclusions",
+      "Left A1/A2/A3/A4/A11 and C = 1, P = 2, no extra constraints",
+      "Right A1/A2/A3/A5/A6/A7/A8/A9"
+    ],
+    "assumptions_used_zh": [
+      "B1：共存轨迹几何维数 = 左端 `degreesOfFreedom`",
+      "B2：单组元二相读法与光滑图 `p(T)`",
+      "B3：左端所计数的化学势约束 = 右端 `Coexistence`",
+      "B4：两分支共享 $T$ 与 `p(T)`（由类型消解）",
+      "B5：对数与积分细化所需的理想蒸气/恒定焓模型",
+      "左端 A1/A2/A3/A4/A11 且 $C=1$、$P=2$、无额外约束",
+      "右端 A1/A2/A3/A5/A6/A7/A8/A9"
+    ],
+    "assumptions_used_en": [
+      "B1: locus dimension = left degreesOfFreedom",
+      "B2: single-component two-phase reading and smooth graph p(T)",
+      "B3: left counted chemical-potential constraint = right Coexistence",
+      "B4: both branches share T and p(T) (discharged by types)",
+      "B5: ideal-vapor / constant-enthalpy model for the refined conclusions",
+      "Left A1/A2/A3/A4/A11 with C = 1, P = 2, no extra constraints",
+      "Right A1/A2/A3/A5/A6/A7/A8/A9"
+    ],
+    "witness": "ChemRelation.Examples.witnessBridge_slope",
+    "witness_zh": "具体桥实例 `ChemRelation.Examples.witnessBridge` 由左端单组元二相模型与右端非零斜率见证组成；`ChemRelation.Examples.witnessBridge_slope` 证明 $2=\\Delta S/\\Delta V$，其中 $\\Delta S=1$、$\\Delta V=1/2$，故结论非空且非零斜率。另见 `witnessBridge_nonempty`、`witness_threePhase_degrees`（$F=0$）与 `witness_binaryTwoPhase_degrees`（$F=2$）。",
+    "witness_en": "The concrete bridge instance `ChemRelation.Examples.witnessBridge` combines the left single-component two-phase model with the right artifact's nonzero-slope witnesses; `ChemRelation.Examples.witnessBridge_slope` proves 2 = dS/dV with dS = 1 and dV = 1/2, so the conclusion is nonempty and has nonzero slope. See also `witnessBridge_nonempty`, `witness_threePhase_degrees` (F = 0) and `witness_binaryTwoPhase_degrees` (F = 2).",
+    "conditions_zh": "成立条件：$C=1$、$P=2$ 的非反应、无额外约束平衡；桥 B1–B4 提供维数读法、光滑图 `p(T)`、化学势相等与共享 $T,p$；B5 仅用于对数与积分细化。临界点/奇异轨迹、反应体系、额外约束与非理想蒸气均排除在候选空间之外。",
+    "conditions_en": "Holds under: a nonreacting, no-extra-constraint equilibrium with C = 1, P = 2; bridges B1-B4 supply the dimension reading, the smooth graph p(T), chemical-potential equality and the shared T, p; B5 is used only for the logarithmic and integrated refinements. Critical points/singular loci, reacting systems, extra constraints and nonideal vapor are excluded from the candidate space.",
+    "limitations_zh": "限制：(1) B1 是解释性桥前提，本工件未形式化从约束方程到流形维数的隐函数/正则值定理；(2) 只组合 $C=1,P=2$ 非反应、无额外约束情形，不覆盖反应体系或 $k>0$ 的额外约束；(3) B5 只在声明理想蒸气模型内成立，无误差界；(4) 临界点、$\\Delta V=0$ 与退化轨迹未形式化；(5) 左端无量纲计数与右端实数单位之间不做换算。",
+    "limitations_en": "Limitations: (1) B1 is an interpretive bridge premise; the artifact does not formalize an implicit-function/regular-value theorem from constraint equations to manifold dimension; (2) only the nonreacting, no-extra-constraint C = 1, P = 2 case is composed, not reacting systems or k > 0 constraints; (3) B5 holds only inside the declared ideal-vapor model and has no error bound; (4) critical points, Delta V = 0 and degenerate loci are not formalized; (5) no conversion is made between the dimensionless left count and the right's real-valued units.",
+    "review_notes_zh": "审查要点：左端 `GibbsPhaseRule.gibbs_phase_rule` 与 `phaseRule_singleComponent_twoPhase` 给出 $F=1$、$F'=-1$；`bridge_stateSpaceDimension`、`bridge_locusDimension`、`bridge_codimension` 给出维数与余维数；右端 `Clapeyron.clapeyron_slope`、`vapor_pressure_log_derivative`、`constant_enthalpy_vapor_pressure` 给出斜率、对数导数与积分式。两端 kernel 均为 kernel-1.0.0，接口副本仅因模块名 `Theory` 冲突而使用。",
+    "review_notes_en": "Review points: the left `GibbsPhaseRule.gibbs_phase_rule` and `phaseRule_singleComponent_twoPhase` give F = 1 and F' = -1; `bridge_stateSpaceDimension`, `bridge_locusDimension`, `bridge_codimension` give the dimension and codimension; the right `Clapeyron.clapeyron_slope`, `vapor_pressure_log_derivative`, `constant_enthalpy_vapor_pressure` give the slope, logarithmic derivative and integrated formula. Both endpoints use kernel-1.0.0; the interface copies are used only because the accepted module name `Theory` clashes."
+  }
+}
