@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `f31aff3bed160446ad4f0709c6d81cf268541843`
-- Generated from commit date: `2026-12-04T01:00:13+08:00`
-- Theories: 31
-- Accepted submissions: 43
+- Source commit: `eef4dd9b6113534361db0ca0fd3ec836c78cc5bb`
+- Generated from commit date: `2026-12-04T01:02:35+08:00`
+- Theories: 32
+- Accepted submissions: 44
 
 ## Trust and verification
 
@@ -236,6 +236,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_10bb7d397e2cc6b4526fc642` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000080 · Hückel布居、键级与能量恒等式
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a2c6d29c71905beeeeba8398` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
 
 ### TH-000081 · 交替烃轨道配对定理
 
