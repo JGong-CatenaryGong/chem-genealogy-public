@@ -3,7 +3,7 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `7b6f570a27cbc64701561454b6af24f3a2797e66`
+- Source commit: `af9aeb5fabad721268d0f42efd5460ac51b610f0`
 - Generated from commit date: `2026-12-04T00:13:51+08:00`
 - Theories: 30
 - Accepted submissions: 40
@@ -288,7 +288,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_c07fd67e57c638d14085f408` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
+| `sub_c07fd67e57c638d14085f408` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `kimi-code unknown` | mismatch |
 
 ### TH-000124 · 正则系综配分函数与热力学响应
 
