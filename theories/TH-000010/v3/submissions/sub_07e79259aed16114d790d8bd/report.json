@@ -1,0 +1,286 @@
+{
+  "theory_no": "TH-000010",
+  "theory_version": 3,
+  "task_id": "job_9404a5cc9574ecc6d11805a9",
+  "language": "Lean 4",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只写明辐射速率 $k_r$ 为正，未写明非辐射前因子 $A_{nr}$ 的符号；而 $k_{nr}=A_{nr}\\exp(-B_{\\mathrm{access}}/(k_BT))$ 关于可达势垒严格递减需要 $A_{nr}>0$。若 $A_{nr}=0$，两个势垒给出相同的 $k_{nr}=0$ 与相同的 $\\Phi$，严格性失效（见 `RACI.hypothesis_Anr_pos_essential`）。该前提在 Lean 中作为显式假设 `hAnr : 0 < Anr`（或结构字段 `RACI.SharedParams.Anr_pos`）保留，未藏入定义或类型类。",
+      "description_en": "The card states positivity only for the radiative rate $k_r$ and does not state the sign of the nonradiative prefactor $A_{nr}$, while strict decrease of $k_{nr}=A_{nr}\\exp(-B_{\\mathrm{access}}/(k_BT))$ in the access barrier needs $A_{nr}>0$. For $A_{nr}=0$ both barriers give the same $k_{nr}=0$ and the same $\\Phi$, so the strictness fails (see `RACI.hypothesis_Anr_pos_essential`). The premise is kept in Lean as the explicit hypothesis `hAnr : 0 < Anr` (or the structure field `RACI.SharedParams.Anr_pos`) and is not hidden in a definition or typeclass.",
+      "affected_results": [
+        "RACI.raci_mechanism",
+        "RACI.yield_gt_iff_barrier_gt",
+        "RACI.raci_mechanism_of_constants",
+        "RACI.raci_mechanism_of_shared",
+        "RACI.raci_mechanism_ofRaw",
+        "RACI.raci_mechanism_unit_witness",
+        "RACI.nonradiativeRate_lt_of_barrier_lt",
+        "RACI.nonradiativeRate_lt_iff",
+        "RACI.nonradiativeRate_pos"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把 $T$ 列为两个物态共享的温度，但未声明其符号；而 $-B_{\\mathrm{access}}/(k_BT)$ 关于势垒严格递减需要 $k_BT>0$。若 $T<0$（取 $k_B=1$、$T=-1$），则 $k_{nr}=\\exp(B)$ 随势垒上升，主结论方向反转（见 `RACI.hypothesis_T_pos_essential`）。该前提在 Lean 中作为显式假设 `hT : 0 < T`（或结构字段 `RACI.SharedParams.T_pos`）保留；物理上它对应绝对温标。",
+      "description_en": "The card lists $T$ as a temperature shared by the two states but does not state its sign, while strict decrease of $-B_{\\mathrm{access}}/(k_BT)$ in the barrier needs $k_BT>0$. For $T<0$ (take $k_B=1$, $T=-1$) one gets $k_{nr}=\\exp(B)$, which increases with the barrier, so the direction of the main conclusion is reversed (see `RACI.hypothesis_T_pos_essential`). The premise is kept in Lean as the explicit hypothesis `hT : 0 < T` (or the structure field `RACI.SharedParams.T_pos`); physically it corresponds to the absolute temperature scale.",
+      "affected_results": [
+        "RACI.raci_mechanism",
+        "RACI.yield_gt_iff_barrier_gt",
+        "RACI.raci_mechanism_of_constants",
+        "RACI.raci_mechanism_of_shared",
+        "RACI.raci_mechanism_ofRaw",
+        "RACI.raci_mechanism_unit_witness",
+        "RACI.nonradiativeRate_lt_of_barrier_lt",
+        "RACI.nonradiativeRate_lt_iff",
+        "RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight",
+        "RACI.accessEnsemble"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片把 Boltzmann 常数 $k_B$ 列为共享常数但未声明其符号。$k_B>0$ 由 kernel 结构 `ChemLean.Kernel.PhysicalConstants` 的字段 `kB_pos` 给出（`RACI.SharedParams.kB_pos`），主定理的原始实数形式仍保留显式假设 `hkB : 0 < kB`；因此不需要卡片之外的物理前提。",
+      "description_en": "The card lists the Boltzmann constant $k_B$ as a shared constant but does not state its sign. The positivity $k_B>0$ is supplied by the field `kB_pos` of the kernel structure `ChemLean.Kernel.PhysicalConstants` (`RACI.SharedParams.kB_pos`), while the raw real form of the primary theorem keeps the explicit hypothesis `hkB : 0 < kB`; hence no physical premise beyond the card is needed.",
+      "affected_results": [
+        "RACI.raci_mechanism",
+        "RACI.raci_mechanism_of_constants",
+        "RACI.raci_mechanism_of_shared",
+        "RACI.raci_mechanism_ofRaw",
+        "RACI.nonradiativeRate_lt_of_barrier_lt",
+        "RACI.nonradiativeRate_lt_iff",
+        "RACI.SharedParams.kB_pos"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "单位约定：可达势垒 $B_{\\mathrm{access}}$ 是每分子能量，必须与 $k_BT$ 使用同一能量单位，使指数 $-B_{\\mathrm{access}}/(k_BT)$ 无量纲；本工件不做单位换算，也不使用 kernel 的 `ChemLean.Kernel.ArrheniusInterface`（其指数用摩尔气体常数 $R$，对应摩尔势垒，与卡片的 $k_B$ 形式不同）。该约定已写入 `manifest.interface.units_conventions`。",
+      "description_en": "Units convention: the access barrier $B_{\\mathrm{access}}$ is an energy per molecule and must use the same energy unit as $k_BT$, so that the exponent $-B_{\\mathrm{access}}/(k_BT)$ is dimensionless; this artifact performs no unit conversion and does not use the kernel's `ChemLean.Kernel.ArrheniusInterface` (whose exponent uses the molar gas constant $R$, i.e. a molar barrier, differing from the card's $k_B$ form). The convention is recorded in `manifest.interface.units_conventions`.",
+      "affected_results": [
+        "RACI.nonradiativeRate",
+        "RACI.quantumYield",
+        "RACI.raci_mechanism",
+        "RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片把量子产额写成 $\\Phi=k_r/(k_r+k_{nr})$，即只含辐射与非辐射两条衰减通道；形式化把它作为定义 `RACI.quantumYield`。Lean 的实数除法在分母为零时取 0，但本工件通过 $k_r>0$ 与 $k_{nr}>0$（`RACI.quantumYield_pos`）保证分母为正，因此 $\\Phi$ 的定义域无歧义，不需要额外假设。",
+      "description_en": "The card writes the quantum yield as $\\Phi=k_r/(k_r+k_{nr})$, i.e. with only the radiative and nonradiative decay channels; the formalization takes this as the definition `RACI.quantumYield`. Lean's real division returns 0 at a zero denominator, but this artifact guarantees a positive denominator through $k_r>0$ and $k_{nr}>0$ (`RACI.quantumYield_pos`), so the domain of $\\Phi$ is unambiguous and needs no extra hypothesis.",
+      "affected_results": [
+        "RACI.quantumYield",
+        "RACI.quantumYield_pos",
+        "RACI.quantumYield_lt_one",
+        "RACI.quantumYield_lt_of_knr_lt",
+        "RACI.quantumYield_lt_iff",
+        "RACI.quantumYield_add_nonradiativeFraction",
+        "RACI.raci_mechanism"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确声明该结论以受限可达机制与所列参数固定为前提，并不是关于所有聚集光化学体系的普遍定理。形式化因此只证明条件命题：聚集相势垒严格更大与参数不变是输入假设（`hB : Bsol < Bagg` 与共享同一组 `kr`/`Anr`/`kB`/`T`），本工件不推导聚集必然提高势垒，也不声称 $k_r$、$A_{nr}$、$T$ 在聚集时确实不变；这些属于具体体系的经验/机制前提。",
+      "description_en": "The card explicitly states that the conclusion is conditional on the restricted-access mechanism and on holding the listed parameters fixed, and is not a general theorem about every aggregated photochemical system. The formalization therefore proves only the conditional statement: the strictly larger aggregate barrier and the parameter invariance are input hypotheses (`hB : Bsol < Bagg` and the shared `kr`/`Anr`/`kB`/`T`), and this artifact does not derive that aggregation necessarily raises the barrier, nor that $k_r$, $A_{nr}$ and $T$ really stay unchanged upon aggregation; these are empirical/mechanistic premises of a concrete system.",
+      "affected_results": [
+        "RACI.raci_mechanism",
+        "RACI.raci_mechanism_of_constants",
+        "RACI.raci_mechanism_of_shared",
+        "RACI.raci_mechanism_ofRaw",
+        "RACI.yield_gt_iff_barrier_gt"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "RACI.raci_mechanism",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`hkr : 0 < kr`：辐射速率为正（卡片假设 A1）。",
+      "`hAnr : 0 < Anr`：非辐射前因子为正（前提缺口 A6；卡片未写明其符号）。",
+      "`hkB : 0 < kB`：Boltzmann 常数为正（前提缺口 A8；kernel 实例化中由 `PhysicalConstants.kB_pos` 给出）。",
+      "`hT : 0 < T`：温度为正（前提缺口 A7；绝对温标）。",
+      "`hB : Bsol < Bagg`：聚集相可达势垒严格更大（卡片假设 A5）。",
+      "两个物态共享同一组 `kr`、`Anr`、`kB`、`T`（卡片假设 A2）。"
+    ],
+    "assumptions_en": [
+      "`hkr : 0 < kr`: the radiative rate is positive (card assumption A1).",
+      "`hAnr : 0 < Anr`: the nonradiative prefactor is positive (premise gap A6; the card does not state its sign).",
+      "`hkB : 0 < kB`: the Boltzmann constant is positive (premise gap A8; supplied by `PhysicalConstants.kB_pos` in the kernel instantiation).",
+      "`hT : 0 < T`: the temperature is positive (premise gap A7; absolute scale).",
+      "`hB : Bsol < Bagg`: the aggregate has a strictly larger access barrier (card assumption A5).",
+      "Both states share the same `kr`, `Anr`, `kB` and `T` (card assumption A2)."
+    ],
+    "summary_zh": "主定理：在共享的 $k_r>0$、$A_{nr}>0$、$k_B>0$、$T>0$ 下，若聚集相的可达势垒严格更大（$B_{\\mathrm{sol}}<B_{\\mathrm{agg}}$），则聚集相的非辐射速率 $k_{nr}=A_{nr}\\exp(-B_{\\mathrm{access}}/(k_BT))$ 严格更小，量子产额 $\\Phi=k_r/(k_r+k_{nr})$ 严格更大。证明由势垒单调性 `RACI.nonradiativeRate_lt_of_barrier_lt` 与产额单调性 `RACI.quantumYield_lt_of_knr_lt` 组装；模型内还成立双向判据 `RACI.yield_gt_iff_barrier_gt`。",
+    "summary_en": "Primary theorem: for shared $k_r>0$, $A_{nr}>0$, $k_B>0$ and $T>0$, if the aggregate has a strictly larger access barrier ($B_{\\mathrm{sol}}<B_{\\mathrm{agg}}$), then its nonradiative rate $k_{nr}=A_{nr}\\exp(-B_{\\mathrm{access}}/(k_BT))$ is strictly smaller and its quantum yield $\\Phi=k_r/(k_r+k_{nr})$ strictly larger. The proof assembles the barrier monotonicity `RACI.nonradiativeRate_lt_of_barrier_lt` and the yield monotonicity `RACI.quantumYield_lt_of_knr_lt`; the in-model bidirectional criterion `RACI.yield_gt_iff_barrier_gt` also holds."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "设溶液相和聚集相共享正辐射速率 k_r、非辐射前因子 A_nr、温度 T 和 Boltzmann 常数 k_B。",
+      "card_statement_en": "For a solution state and an aggregate state described by the same positive radiative rate k_r, nonradiative prefactor A_nr, temperature T, and Boltzmann constant k_B.",
+      "lean_declaration": "RACI.SharedParams",
+      "mapping_zh": "共享参数组 `RACI.SharedParams` 以显式字段承载 `kr`、`Anr`、`T` 与 kernel 的 `PhysicalConstants`（提供 `kB` 与 `kB_pos`），并由 `RACI.SharedParams.ofRaw` 与解包定理 `RACI.SharedParams.ofRaw_fields` 导出；主定理 `RACI.raci_mechanism` 的原始实数形式直接以同一组变量 `kr`、`Anr`、`kB`、`T` 陈述，“两个物态共享参数”由变量复用表达，不引入额外公理。",
+      "mapping_en": "The shared parameter group `RACI.SharedParams` carries `kr`, `Anr`, `T` and the kernel `PhysicalConstants` (providing `kB` and `kB_pos`) as explicit fields, exported through `RACI.SharedParams.ofRaw` and the unpacking theorem `RACI.SharedParams.ofRaw_fields`; the raw real form of the primary theorem `RACI.raci_mechanism` states the same variables `kr`, `Anr`, `kB`, `T` directly, so that “both states share the parameters” is expressed by variable reuse without an extra axiom."
+    },
+    {
+      "card_statement_zh": "非辐射速率写成 k_nr=A_nr exp(−B_access/(k_BT))，其中 B_access 为可达势垒。",
+      "card_statement_en": "let the nonradiative rate be k_nr = A_nr exp(-B_access/(k_B T)), where B_access is the access barrier.",
+      "lean_declaration": "RACI.nonradiativeRate",
+      "mapping_zh": "定义 `RACI.nonradiativeRate (Anr B kB T : ℝ) := Anr * Real.exp (-(B / (kB * T)))` 逐字对应卡片公式；与 kernel 统计力学接口的对齐见 `RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight`。",
+      "mapping_en": "The definition `RACI.nonradiativeRate (Anr B kB T : ℝ) := Anr * Real.exp (-(B / (kB * T)))` matches the card formula verbatim; its alignment with the kernel statistical-mechanics interface is `RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight`."
+    },
+    {
+      "card_statement_zh": "量子产额为 Φ=k_r/(k_r+k_nr)。",
+      "card_statement_en": "the quantum yield be Φ = k_r/(k_r+k_nr).",
+      "lean_declaration": "RACI.quantumYield",
+      "mapping_zh": "定义 `RACI.quantumYield (kr knr : ℝ) := kr / (kr + knr)` 逐字对应卡片公式；其正性、上界与关于 $k_{nr}$ 的单调性分别见 `RACI.quantumYield_pos`、`RACI.quantumYield_lt_one`、`RACI.quantumYield_lt_of_knr_lt`。",
+      "mapping_en": "The definition `RACI.quantumYield (kr knr : ℝ) := kr / (kr + knr)` matches the card formula verbatim; its positivity, upper bound and monotonicity in $k_{nr}$ are `RACI.quantumYield_pos`, `RACI.quantumYield_lt_one` and `RACI.quantumYield_lt_of_knr_lt`."
+    },
+    {
+      "card_statement_zh": "若聚集相的可达势垒严格更大，且其他列出的参数固定不变，则其 k_nr 严格更小。",
+      "card_statement_en": "If the aggregate has a strictly larger access barrier and no other changed parameters, then its k_nr is strictly smaller.",
+      "lean_declaration": "RACI.raci_mechanism",
+      "mapping_zh": "主定理第一分量 `nonradiativeRate Anr Bagg kB T < nonradiativeRate Anr Bsol kB T`，在假设 `hB : Bsol < Bagg` 与共享参数下成立；独立形式为 `RACI.nonradiativeRate_lt_of_barrier_lt`，双向判据为 `RACI.nonradiativeRate_lt_iff`。",
+      "mapping_en": "The first component of the primary theorem, `nonradiativeRate Anr Bagg kB T < nonradiativeRate Anr Bsol kB T`, holds under the hypothesis `hB : Bsol < Bagg` and the shared parameters; its standalone form is `RACI.nonradiativeRate_lt_of_barrier_lt` and its bidirectional criterion is `RACI.nonradiativeRate_lt_iff`."
+    },
+    {
+      "card_statement_zh": "（聚集相的）Φ 严格更大。",
+      "card_statement_en": "its Φ is strictly larger than in solution.",
+      "lean_declaration": "RACI.raci_mechanism",
+      "mapping_zh": "主定理第二分量 `quantumYield kr (nonradiativeRate Anr Bsol kB T) < quantumYield kr (nonradiativeRate Anr Bagg kB T)`；独立形式为 `RACI.quantumYield_lt_of_knr_lt`（配合 `RACI.nonradiativeRate_pos`），模型内的双向判据为 `RACI.yield_gt_iff_barrier_gt`。",
+      "mapping_en": "The second component of the primary theorem, `quantumYield kr (nonradiativeRate Anr Bsol kB T) < quantumYield kr (nonradiativeRate Anr Bagg kB T)`; its standalone form is `RACI.quantumYield_lt_of_knr_lt` (together with `RACI.nonradiativeRate_pos`), and the in-model bidirectional criterion is `RACI.yield_gt_iff_barrier_gt`."
+    },
+    {
+      "card_statement_zh": "该结论以受限可达机制和参数固定为前提，并不是关于所有聚集光化学体系的普遍定理。",
+      "card_statement_en": "The statement is conditional on the restricted-access mechanism and on holding the listed parameters fixed; it is not a general theorem about every aggregated photochemical system.",
+      "lean_declaration": "RACI.raci_mechanism",
+      "mapping_zh": "范围边界以条件命题的形式实现：主定理的全部假设显式列出（`0 < kr`、`0 < Anr`、`0 < kB`、`0 < T`、`Bsol < Bagg` 与共享参数），没有任何无条件版本；该边界同时记录为 `manifest.interface.assumptions` 的 A9 与 `report.json.limitations`。",
+      "mapping_en": "The scope boundary is realized as a conditional statement: every hypothesis of the primary theorem is explicit (`0 < kr`, `0 < Anr`, `0 < kB`, `0 < T`, `Bsol < Bagg` and the shared parameters) and no unconditional version is provided; the boundary is also recorded as A9 in `manifest.interface.assumptions` and in `report.json.limitations`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "RACI.raci_mechanism",
+      "kind": "not_definitional",
+      "detail_zh": "主定理不是定义展开：第一分量需要把 $B_{\\mathrm{sol}}<B_{\\mathrm{agg}}$ 除以正数 $k_BT$（`div_lt_div_of_pos_right`）、取负号反转不等号（`neg_lt_neg`）、用 `Real.exp_lt_exp` 得到指数严格不等式，再乘正因子 $A_{nr}$（`mul_lt_mul_of_pos_left`）；第二分量需要 `RACI.nonradiativeRate_pos` 与 `div_lt_div_iff₀` 把分式不等式化为乘积不等式并消去正因子 $k_r$。没有任何主结果由 `rfl` 或 `simp` 直接得到。",
+      "detail_en": "The primary theorem is not a definitional unfolding: the first component divides $B_{\\mathrm{sol}}<B_{\\mathrm{agg}}$ by the positive number $k_BT$ (`div_lt_div_of_pos_right`), negates to reverse the inequality (`neg_lt_neg`), applies `Real.exp_lt_exp` and multiplies by the positive factor $A_{nr}$ (`mul_lt_mul_of_pos_left`); the second component uses `RACI.nonradiativeRate_pos` and `div_lt_div_iff₀` to turn the quotient inequality into a product inequality and cancel the positive factor $k_r$. No main result follows from `rfl` or `simp` alone."
+    },
+    {
+      "check": "RACI.raci_mechanism_unit_witness",
+      "kind": "non_vacuity",
+      "detail_zh": "主定理在具体参数组 `RACI.unitShared`（$k_r=A_{nr}=T=k_B=1$）上实例化，势垒取 $B_{\\mathrm{sol}}=0$、$B_{\\mathrm{agg}}=1$，得到 `unitShared.rate 1 < unitShared.rate 0` 与 `unitShared.yieldAt 0 < unitShared.yieldAt 1`。因此主定理的假设类非空，结论不是空洞真命题。",
+      "detail_en": "The primary theorem instantiates on the concrete parameter group `RACI.unitShared` ($k_r=A_{nr}=T=k_B=1$) with barriers $B_{\\mathrm{sol}}=0$ and $B_{\\mathrm{agg}}=1$, giving `unitShared.rate 1 < unitShared.rate 0` and `unitShared.yieldAt 0 < unitShared.yieldAt 1`. Hence the hypothesis class of the primary theorem is nonempty and the conclusion is not vacuously true."
+    },
+    {
+      "check": "RACI.check_rate_strict_unit",
+      "kind": "concrete_evaluation",
+      "detail_zh": "`nonradiativeRate 1 1 1 1 < nonradiativeRate 1 0 1 1`（即 $\\exp(-1)<\\exp(0)$）：在具体点上速率严格下降，不是定义恒等式。",
+      "detail_en": "`nonradiativeRate 1 1 1 1 < nonradiativeRate 1 0 1 1` (i.e. $\\exp(-1)<\\exp(0)$): at concrete points the rate strictly decreases, which is not a definitional identity."
+    },
+    {
+      "check": "RACI.check_yield_strict_unit",
+      "kind": "concrete_evaluation",
+      "detail_zh": "`quantumYield 1 (nonradiativeRate 1 0 1 1) < quantumYield 1 (nonradiativeRate 1 1 1 1)`：同一具体模型上量子产额严格上升。",
+      "detail_en": "`quantumYield 1 (nonradiativeRate 1 0 1 1) < quantumYield 1 (nonradiativeRate 1 1 1 1)`: on the same concrete model the quantum yield strictly increases."
+    },
+    {
+      "check": "RACI.check_yield_bounds_unit",
+      "kind": "concrete_evaluation",
+      "detail_zh": "聚集相（$B=1$）的量子产额满足 $0<\\Phi<1$，说明 $\\Phi$ 的取值范围非退化。",
+      "detail_en": "The quantum yield of the aggregate state ($B=1$) satisfies $0<\\Phi<1$, so the range of $\\Phi$ is non-degenerate."
+    },
+    {
+      "check": "RACI.yield_gt_iff_barrier_gt",
+      "kind": "bidirectional_criterion",
+      "detail_zh": "双向判据需要两个方向的非平凡论证：`RACI.quantumYield_lt_iff` 的反向用 `div_lt_div_iff₀` 与 `mul_lt_mul_iff_of_pos_left`，`RACI.nonradiativeRate_lt_iff` 的反向用 `mul_lt_mul_iff_of_pos_left`、`Real.exp_lt_exp`、`neg_lt_neg_iff` 与 `div_lt_div_iff₀`。",
+      "detail_en": "The bidirectional criterion needs non-trivial arguments in both directions: the converse of `RACI.quantumYield_lt_iff` uses `div_lt_div_iff₀` and `mul_lt_mul_iff_of_pos_left`, and the converse of `RACI.nonradiativeRate_lt_iff` uses `mul_lt_mul_iff_of_pos_left`, `Real.exp_lt_exp`, `neg_lt_neg_iff` and `div_lt_div_iff₀`."
+    },
+    {
+      "check": "RACI.hypothesis_Anr_pos_essential",
+      "kind": "hypothesis_necessity",
+      "detail_zh": "若取 $A_{nr}=0$，则任意两个势垒给出相同的 $k_{nr}=0$ 与相同的 $\\Phi$，主结论的严格性失效；说明前提缺口 A6 中的 $A_{nr}>0$ 不可省略。",
+      "detail_en": "For $A_{nr}=0$ any two barriers give the same $k_{nr}=0$ and the same $\\Phi$, so the strictness of the main conclusion fails; hence $A_{nr}>0$ in premise gap A6 cannot be dropped."
+    },
+    {
+      "check": "RACI.hypothesis_kr_pos_essential",
+      "kind": "hypothesis_necessity",
+      "detail_zh": "若取 $k_r=0$，则 $\\Phi=0$ 与 $k_{nr}$ 无关，量子产额的严格上升失效；说明卡片假设 A1 中的 $k_r>0$ 不可省略。",
+      "detail_en": "For $k_r=0$ one has $\\Phi=0$ independently of $k_{nr}$, so the strict increase of the quantum yield fails; hence $k_r>0$ in card assumption A1 cannot be dropped."
+    },
+    {
+      "check": "RACI.hypothesis_T_pos_essential",
+      "kind": "hypothesis_necessity",
+      "detail_zh": "若取 $k_B=1$、$T=-1$，则 `nonradiativeRate 1 0 1 (-1) < nonradiativeRate 1 1 1 (-1)`，即势垒更大时速率反而更大，主结论方向反转；说明前提缺口 A7 中的 $T>0$ 不可省略。",
+      "detail_en": "For $k_B=1$ and $T=-1$ one has `nonradiativeRate 1 0 1 (-1) < nonradiativeRate 1 1 1 (-1)`, i.e. the larger barrier gives the larger rate, so the direction of the main conclusion is reversed; hence $T>0$ in premise gap A7 cannot be dropped."
+    }
+  ],
+  "kernel_gaps": [],
+  "premise_gaps_note_zh": "`premise_gaps` 记录两条需要显式保留的数学/物理前提（$A_{nr}>0$、$T>0$，均为 `conditional` 并在 Lean 中作为显式假设保留）、两条已解决的约定（$k_B>0$ 由 kernel 字段给出；势垒与 $k_BT$ 的单位一致性）、一条已解决的定义说明（$\\Phi$ 的双通道定义与分母正性）以及一条适用域边界（结论以受限可达机制与参数固定为前提）。势垒升高本身是卡片明确写出的条件假设，记入 `manifest.interface.assumptions` 的 A5，而不是缺口。",
+  "premise_gaps_note_en": "`premise_gaps` records two mathematical/physical premises that must be kept explicit ($A_{nr}>0$ and $T>0$, both `conditional` and kept as explicit Lean hypotheses), two resolved conventions ($k_B>0$ from a kernel field; unit consistency between the barrier and $k_BT$), one resolved definitional note (the two-channel definition of $\\Phi$ and the positivity of its denominator) and one applicability boundary (the conclusion is conditional on the restricted-access mechanism and on fixed parameters). The barrier increase itself is a conditional hypothesis stated by the card, recorded as A5 in `manifest.interface.assumptions` rather than as a gap.",
+  "definition_decisions": [
+    {
+      "decision_zh": "两个核心定义逐字取自卡片：`RACI.nonradiativeRate` 为 $k_{nr}=A_{nr}\\exp(-B_{\\mathrm{access}}/(k_BT))$，`RACI.quantumYield` 为 $\\Phi=k_r/(k_r+k_{nr})$；其余卡片量（$k_r$、$A_{nr}$、$T$、$k_B$、$B_{\\mathrm{sol}}$、$B_{\\mathrm{agg}}$）以实数变量出现，不另设本地定义，以便关系分析直接使用卡片记号。",
+      "decision_en": "The two core definitions are taken verbatim from the card: `RACI.nonradiativeRate` is $k_{nr}=A_{nr}\\exp(-B_{\\mathrm{access}}/(k_BT))$ and `RACI.quantumYield` is $\\Phi=k_r/(k_r+k_{nr})$; the remaining card quantities ($k_r$, $A_{nr}$, $T$, $k_B$, $B_{\\mathrm{sol}}$, $B_{\\mathrm{agg}}$) occur as real variables without extra local definitions, so that relation analysis can use the card notation directly."
+    },
+    {
+      "decision_zh": "本地定义 `RACI.nonradiativeRate` 而非复用 kernel 的 `ChemLean.Kernel.ArrheniusInterface`：后者写作 $A\\exp(-E_a/(RT))$，使用摩尔气体常数 $R$（摩尔势垒），与卡片明确写出的 $k_BT$（每分子势垒）不同；强行复用会引入卡片没有的单位换算前提。",
+      "decision_en": "The local definition `RACI.nonradiativeRate` is used instead of the kernel's `ChemLean.Kernel.ArrheniusInterface`: the latter reads $A\\exp(-E_a/(RT))$ with the molar gas constant $R$ (molar barrier), which differs from the $k_BT$ (per-molecule barrier) written on the card; reusing it would introduce a unit-conversion premise that the card does not state."
+    },
+    {
+      "decision_zh": "`RACI.SharedParams` 用显式正性字段（`kr_pos`、`Anr_pos`、`T_pos` 与 kernel 的 `kB_pos`）承载前提，并提供实例化函数 `RACI.SharedParams.ofRaw` 与解包定理 `RACI.SharedParams.ofRaw_fields`；主定理 `RACI.raci_mechanism` 本身以原始实数形式陈述，不依赖该结构，因此结构不隐藏任何前提。",
+      "decision_en": "`RACI.SharedParams` carries the premises in explicit positivity fields (`kr_pos`, `Anr_pos`, `T_pos` and the kernel's `kB_pos`) and comes with the instantiation function `RACI.SharedParams.ofRaw` and the unpacking theorem `RACI.SharedParams.ofRaw_fields`; the primary theorem `RACI.raci_mechanism` itself is stated over raw reals and does not depend on the structure, so the structure hides no premise."
+    },
+    {
+      "decision_zh": "“其他列出的参数固定不变”通过让两个物态共享同一组变量（或同一个 `SharedParams`）实现，不引入“参数不变”的额外公理或类型类约束。",
+      "decision_en": "“No other changed parameters” is realized by letting both states share the same variables (or the same `SharedParams`), without introducing an extra axiom or typeclass constraint for parameter invariance."
+    },
+    {
+      "decision_zh": "`RACI.accessEnsemble` 与桥定理 `RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight` 只给出数学恒等式：卡片指数因子与 kernel 的 `DiscreteEnsemble.boltzmannWeight`（$\\exp(-\\beta E)$，$\\beta=1/(k_BT)$）形式相同；不声称可达势垒是某个正则系综的微观能级，因此不构成物理桥前提。",
+      "decision_en": "`RACI.accessEnsemble` and the bridge theorem `RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight` provide only a mathematical identity: the card's exponential factor has the same form as the kernel's `DiscreteEnsemble.boltzmannWeight` ($\\exp(-\\beta E)$ with $\\beta=1/(k_BT)$); it does not claim that the access barrier is a microstate energy of some canonical ensemble, so it is not a physical bridge premise."
+    },
+    {
+      "decision_zh": "双向判据 `RACI.yield_gt_iff_barrier_gt` 与 `RACI.nonradiativeRate_lt_iff` 是同一模型内的双向刻画（势垒更高 $\\iff$ 速率更低 $\\iff$ 产额更高），不把卡片结论扩展到模型之外，也不改变量词。",
+      "decision_en": "The bidirectional criteria `RACI.yield_gt_iff_barrier_gt` and `RACI.nonradiativeRate_lt_iff` are two-way characterizations inside the same model (higher barrier $\\iff$ lower rate $\\iff$ higher yield); they do not extend the card's conclusion beyond the model and do not change the quantifiers."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "辐射速率 $k_r$、非辐射速率 $k_{nr}$ 与非辐射前因子 $A_{nr}$ 的单位为 $\\mathrm{s^{-1}}$；温度 $T$ 用绝对温标 $\\mathrm{K}$；Boltzmann 常数 $k_B$ 的单位为 $\\mathrm{J/K}$（与 kernel `ChemLean.Kernel.PhysicalConstants.kB` 一致）；可达势垒 $B_{\\mathrm{access}}$ 是每分子能量，必须与 $k_BT$ 使用同一能量单位，使指数 $-B_{\\mathrm{access}}/(k_BT)$ 无量纲；量子产额 $\\Phi$ 无量纲。所有量都是同一相干单位制中的实数，不做单位换算、活度修正或标准态修正；该关系是纯速率/代数关系，不需要热力学标准态。kernel 的 `ChemLean.Kernel.ArrheniusInterface` 用摩尔气体常数 $R$（对应摩尔势垒），与卡片的 $k_B$ 形式不同，因此本工件不复用该接口，改用本地定义 `RACI.nonradiativeRate`（已记入 `provisional_definitions`）。",
+    "units_conventions_en": "The radiative rate $k_r$, the nonradiative rate $k_{nr}$ and the nonradiative prefactor $A_{nr}$ have units $\\mathrm{s^{-1}}$; the temperature $T$ is on the absolute scale $\\mathrm{K}$; the Boltzmann constant $k_B$ has units $\\mathrm{J/K}$ (matching the kernel `ChemLean.Kernel.PhysicalConstants.kB`); the access barrier $B_{\\mathrm{access}}$ is an energy per molecule and must use the same energy unit as $k_BT$, so that the exponent $-B_{\\mathrm{access}}/(k_BT)$ is dimensionless; the quantum yield $\\Phi$ is dimensionless. All quantities are real numbers in one coherent unit system; no unit conversion, activity correction or standard-state correction is applied, and this purely kinetic/algebraic relation needs no thermodynamic standard state. The kernel's `ChemLean.Kernel.ArrheniusInterface` uses the molar gas constant $R$ (molar barrier), which differs from the card's $k_B$ form, so this artifact does not reuse that interface and instead uses the local definition `RACI.nonradiativeRate` (listed in `provisional_definitions`)."
+  },
+  "bridge_targets": [
+    {
+      "declaration": "RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight",
+      "kernel_module": "ChemLean.Kernel.StatMech",
+      "statement_zh": "卡片的非辐射速率等于前因子 $A_{nr}$ 乘以单能级 kernel 系综 `RACI.accessEnsemble`（能级 $B_{\\mathrm{access}}$、简并度 1、$\\beta=1/(k_BT)$）的 `DiscreteEnsemble.boltzmannWeight`。",
+      "statement_en": "The card's nonradiative rate equals the prefactor $A_{nr}$ times the `DiscreteEnsemble.boltzmannWeight` of the single-level kernel ensemble `RACI.accessEnsemble` (level $B_{\\mathrm{access}}$, degeneracy 1, $\\beta=1/(k_BT)$).",
+      "note_zh": "该桥是已证明的数学恒等式（`discharged`），不引入物理桥前提：它只说明指数因子与 kernel Boltzmann 权重的形式相同，不声称可达势垒是某个正则系综的微观能级。",
+      "note_en": "This bridge is a proved mathematical identity (`discharged`) and introduces no physical bridge premise: it only states that the exponential factor has the same form as the kernel Boltzmann weight, and does not claim that the access barrier is a microstate energy of some canonical ensemble."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "速率公式 $k_{nr}=A_{nr}\\exp(-B_{\\mathrm{access}}/(k_BT))$ 与量子产额公式 $\\Phi=k_r/(k_r+k_{nr})$ 作为定义引入，未从微观动力学、过渡态理论或统计力学推导；其背后的锥形交叉可达图像由卡片机制承载。",
+      "limitation_en": "The rate formula $k_{nr}=A_{nr}\\exp(-B_{\\mathrm{access}}/(k_BT))$ and the yield formula $\\Phi=k_r/(k_r+k_{nr})$ are introduced as definitions and are not derived from microscopic kinetics, transition-state theory or statistical mechanics; the conical-intersection access picture behind them is carried by the card's mechanism."
+    },
+    {
+      "limitation_zh": "“聚集相势垒严格更大”与“$k_r$、$A_{nr}$、$T$、$k_B$ 不变”是输入假设；本工件不声称聚集必然提高势垒，也不声称这些参数在真实聚集体系中确实不变。",
+      "limitation_en": "“The aggregate barrier is strictly larger” and “$k_r$, $A_{nr}$, $T$ and $k_B$ are unchanged” are input hypotheses; this artifact does not claim that aggregation necessarily raises the barrier, nor that these parameters really stay unchanged in an actual aggregated system."
+    },
+    {
+      "limitation_zh": "模型只含辐射与非辐射两条通道；不涉及三重态、系间窜越、多重指数衰减、激子扩散或聚集诱导的辐射速率变化（那会改变 $k_r$，超出卡片范围）。",
+      "limitation_en": "The model contains only the radiative and nonradiative channels; it does not cover triplets, intersystem crossing, multi-exponential decay, exciton diffusion or aggregation-induced changes of the radiative rate (which would change $k_r$ and lie outside the card's scope)."
+    },
+    {
+      "limitation_zh": "与 kernel 的桥 `RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight` 只是指数因子的形式对齐，不构成“可达势垒是系综能级”的物理断言。",
+      "limitation_en": "The bridge to the kernel, `RACI.nonradiativeRate_eq_prefactor_mul_boltzmannWeight`, is only a formal alignment of the exponential factor and is not a physical assertion that the access barrier is an ensemble energy level."
+    },
+    {
+      "limitation_zh": "单位一致性由约定保证（势垒与 $k_BT$ 同为每分子能量），工件本身不做单位换算，也不引入标准态或活度修正。",
+      "limitation_en": "Unit consistency is guaranteed by convention (the barrier and $k_BT$ are both per-molecule energies); the artifact itself performs no unit conversion and introduces no standard state or activity correction."
+    }
+  ]
+}
