@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `58eb3246daca17979c68b8f3653c539b6c5a68bc`
-- Generated from commit date: `2026-12-03T21:35:43+08:00`
-- Theories: 25
-- Accepted submissions: 31
+- Source commit: `c111b310bdbeaf08b4b181cf4409b21d911a732f`
+- Generated from commit date: `2026-12-03T21:58:44+08:00`
+- Theories: 26
+- Accepted submissions: 32
 
 ## Trust and verification
 
@@ -73,6 +73,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3c1e58e87f44abad20e9e9b2` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `qoder-cn unknown` | mismatch |
+
+### TH-000015 · 竞争性抑制
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c605f2a376e390287a20cb26` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000016 · 外标法
 
