@@ -1,0 +1,161 @@
+{
+  "theory_no": "TH-000101",
+  "theory_version": 3,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片给出的两条 Kramers–Kronig 关系只声明了 $\\operatorname{PV}\\int_0^\\infty$ 与“足够可积性和衰减”，未给出可积性/衰减的具体函数类，也未给出主值的唯一极限约定。Lean 中以 `KKR.PVEven` / `KKR.PVOdd` 把半线主值显式定义为主值截断 $[0,R]$ 当 $R\\to\\infty$ 的极限，并把主值结果作为存在变量 `v` 携带，主定理以该约定为条件。",
+      "description_en": "The Card's two Kramers–Kronig relations only state $\\operatorname{PV}\\int_0^\\infty$ and 'sufficient integrability and decay'; the precise function class for integrability/decay and the unique limit convention for the principal value are not given. In Lean, `KKR.PVEven` / `KKR.PVOdd` define the half-line principal value explicitly as the limit of truncated values over $[0,R]$ as $R\\to\\infty$, and carry the principal value as the existential `v`; theorems are conditional on this convention.",
+      "affected_results": [
+        "KKR.dispersion_determined_by_absorption",
+        "KKR.bareKramersKronig_iff_card_relations",
+        "KKR.finite_band_truncation_residual"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片断言“$\\chi(\\omega)$ 在上半复频平面解析并适当有界”，但未给出从因果性 $\\chi(t)=0\\ (t<0)$ 与可积性/衰减推出解析性与有界的围道论证（含无穷远弧贡献消失的条件）。Lean 以 `KKR.CausalAnalyticData` 结构承载“解析 + 有界 + 衰减”三字段，`KKR.kramers_kronig_of_causalDatum` 与 `KKR.kramers_kronig_sector_split` 从该结构导出结果，属显式假设而非无条件结论。",
+      "description_en": "The Card asserts that $\\chi(\\omega)$ is analytic and appropriately bounded in the upper complex half-plane but does not give the contour argument (including vanishing of the arc contribution at infinity) that derives analyticity and boundedness from causality $\\chi(t)=0\\ (t<0)$ plus integrability/decay. Lean carries 'analytic + bounded + decaying' in the structure `KKR.CausalAnalyticData`, and `KKR.kramers_kronig_of_causalDatum` / `KKR.kramers_kronig_sector_split` derive their conclusions from that structure, so they are explicit hypotheses rather than unconditional results.",
+      "affected_results": [
+        "KKR.kramers_kronig_of_causalDatum",
+        "KKR.kramers_kronig_sector_split",
+        "KKR.causality_realAxis_restriction"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片用 $\\chi(\\omega)=\\chi'(\\omega)+i\\chi''(\\omega)$ 将复极化率分解为实部与虚部，但未明确 $\\chi'$、$\\chi''$ 在实频率处是否与复函数的实/虚部严格一致；Lean 在 `KKR.Susceptibility` 中把该分解作为结构字段 `chi_ofReal` 显式给出，所有定理都使用该字段。",
+      "description_en": "The Card decomposes the complex susceptibility as $\\chi(\\omega)=\\chi'(\\omega)+i\\chi''(\\omega)$ but does not make explicit whether $\\chi'$ and $\\chi''$ coincide with the real and imaginary parts of the complex function on real frequencies; Lean records the decomposition as the structure field `chi_ofReal` of `KKR.Susceptibility`, and all theorems use that field.",
+      "affected_results": [
+        "KKR.dispersion_determined_by_absorption",
+        "KKR.even_odd_of_conjugateSymmetry"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确声明等式要求完整频率范围，有限测量谱带只能支持正则化或依赖模型的重构；该边界未形式化为额外假设，`KKR.finite_band_truncation_residual` 只给出“有限带截断不能与不同极限同时相符”的抽象陈述。",
+      "description_en": "The Card states that the equalities require the full frequency range and that a finite measured band can support only regularized or model-assisted reconstruction; this boundary is not encoded as an extra hypothesis, and `KKR.finite_band_truncation_residual` only gives the abstract statement that finite-band truncations cannot simultaneously match distinct limits.",
+      "affected_results": [
+        "KKR.finite_band_truncation_residual"
+      ],
+      "resolution": "open"
+    }
+  ],
+  "main_result": {
+    "declaration": "KKR.dispersion_determined_by_absorption",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "`χ₁`、`χ₂` 是因果线性光学极化率（`KKR.Susceptibility`，满足 $\\chi(\\omega)=\\chi'(\\omega)+i\\chi''(\\omega)$）",
+      "`χ₁`、`χ₂` 的虚部 `χ''` 在实频率全轴相同（`habs`）",
+      "`χ₁`、`χ₂` 分别满足两条半线主值 Kramers–Kronig 关系（`KKR.BareKramersKronig`，主值约定见 `KKR.PVEven` / `KKR.PVOdd`）",
+      "两者的色散部分满足卡片中奇偶形式的 Kramers–Kronig 关系（`KKR.CardEvenRelation`）"
+    ],
+    "assumptions_en": [
+      "`χ₁` and `χ₂` are causal linear optical susceptibilities (`KKR.Susceptibility`, with $\\chi(\\omega)=\\chi'(\\omega)+i\\chi''(\\omega)$)",
+      "the absorption parts `χ''` of `χ₁` and `χ₂` agree on the whole real frequency axis (`habs`)",
+      "`χ₁` and `χ₂` each satisfy the two half-line principal-value Kramers–Kronig relations (`KKR.BareKramersKronig`, principal values per `KKR.PVEven` / `KKR.PVOdd`)",
+      "their dispersion parts satisfy the Card's even/odd Kramers–Kronig relation (`KKR.CardEvenRelation`)"
+    ],
+    "summary_zh": "在因果线性响应且两条 Kramers–Kronig 关系成立的条件下，色散部分 $\\chi'$ 由吸收部分 $\\chi''$ 唯一决定：若两条极化率在全部实频率上具有相同吸收谱并被允许满足 Kramers–Kronig 关系，则它们的色散在所有频率上逐点相同。这正是卡片“物理可允许的吸收谱不能与全频域色散彼此独立指定”的内容。",
+    "summary_en": "Under causal linear response and validity of the two Kramers–Kronig relations, the dispersion part $\\chi'$ is uniquely determined by the absorption part $\\chi''$: two such susceptibilities with the same absorption spectrum on the whole real frequency axis must have pointwise identical dispersion everywhere. This is exactly the Card's claim that a physically admissible absorption spectrum cannot be specified independently of dispersion over all frequencies."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "$\\chi(\\omega)=\\chi'(\\omega)+i\\chi''(\\omega)$，即复极化率的实部与虚部对应色散与吸收。",
+      "card_statement_en": "$\\chi(\\omega)=\\chi'(\\omega)+i\\chi''(\\omega)$, i.e. the real and imaginary parts of the complex susceptibility are the dispersion and absorption parts.",
+      "lean_declaration": "KKR.Susceptibility",
+      "mapping_zh": "`KKR.Susceptibility` 结构以 `chi`、`chi_re`、`chi_im` 与字段 `chi_ofReal : ∀ ω, chi (ω:ℂ) = (chi_re ω:ℂ) + I*(chi_im ω:ℂ)` 精确承载该分解。",
+      "mapping_en": "The structure `KKR.Susceptibility` with `chi`, `chi_re`, `chi_im` and the field `chi_ofReal : ∀ ω, chi (ω:ℂ) = (chi_re ω:ℂ) + I*(chi_im ω:ℂ)` carries exactly this decomposition."
+    },
+    {
+      "card_statement_zh": "$\\chi'(\\omega)=\\frac{2}{\\pi}\\operatorname{PV}\\int_0^\\infty\\frac{\\Omega\\chi''(\\Omega)}{\\Omega^2-\\omega^2}d\\Omega$。",
+      "card_statement_en": "$\\chi'(\\omega)=\\frac{2}{\\pi}\\operatorname{PV}\\int_0^\\infty\\frac{\\Omega\\chi''(\\Omega)}{\\Omega^2-\\omega^2}d\\Omega$.",
+      "lean_declaration": "KKR.CardEvenRelation",
+      "mapping_zh": "`KKR.CardEvenRelation` 断言对每个实 `ω` 存在主值 `v`（`KKR.PVEven χ.chi_im ω v`，`KKR.evenTruncation χ.chi_im ω R` 当 `R→∞` 的极限）使 `(χ.chi_re ω : ℂ) = (2/Real.pi) * v`。",
+      "mapping_en": "`KKR.CardEvenRelation χ` asserts that for every real `ω` there is a principal value `v` (`KKR.PVEven χ.chi_im ω v`, the limit of truncations over $[0,R]$) with `(χ.chi_re ω : ℂ) = (2/π) * v`. `KKR.evenIntegrand` and `KKR.evenTruncation` give the integrand and the finite-band truncation."
+    },
+    {
+      "card_statement_zh": "$\\chi''(\\omega)=-\\frac{2\\omega}{\\pi}\\operatorname{PV}\\int_0^\\infty\\frac{\\chi'(\\Omega)}{\\Omega^2-\\omega^2}d\\Omega$。",
+      "card_statement_en": "$\\chi''(\\omega)=-\\frac{2\\omega}{\\pi}\\operatorname{PV}\\int_0^\\infty\\frac{\\chi'(\\Omega)}{\\Omega^2-\\omega^2}d\\Omega$.",
+      "lean_declaration": "KKR.CardOddRelation",
+      "mapping_zh": "`KKR.CardOddRelation` 断言对每个实 `ω` 存在主值 `v`（`KKR.PVOdd χ.chi_re ω v`）使 `(χ.chi_im ω : ℂ) = -(2*ω/Real.pi) * v`。两条关系合并为 `KKR.BareKramersKronig`。",
+      "mapping_en": "`KKR.CardOddRelation χ` asserts that for every real `ω` there is a principal value `v` (`KKR.PVOdd χ.chi_re ω v`) with `(χ.chi_im ω : ℂ) = -(2*ω/π) * v`. The two relations are combined as `KKR.BareKramersKronig`, which `KKR.bareKramersKronig_iff_card_relations` shows is equivalent to the Card's form."
+    },
+    {
+      "card_statement_zh": "实频率下满足 $\\chi(-\\omega)=\\chi^*(\\omega)$。",
+      "card_statement_en": "For real frequencies $\\chi(-\\omega)=\\chi^*(\\omega)$ holds.",
+      "lean_declaration": "KKR.even_odd_of_conjugateSymmetry",
+      "mapping_zh": "`KKR.ConjugateSymmetry` 即 `χ(-ω) = star (χ ω)`（`KKR.star` 为显式实部减虚部乘 I 的共轭）；`KKR.conjugate_pair_eq`、`KKR.star_chi_eq` 与 `KKR.even_odd_of_conjugateSymmetry` 由此推出 `KKR.EvenDispersion` 与 `KKR.OddAbsorption`。",
+      "mapping_en": "`KKR.ConjugateSymmetry` is $\\chi(-\\omega)=\\chi^*(\\omega)$; `KKR.even_odd_of_conjugateSymmetry` derives from it `KKR.EvenDispersion` ($\\chi'$ even) and `KKR.OddAbsorption` ($\\chi''$ odd)."
+    },
+    {
+      "card_statement_zh": "对实值、因果且线性的响应，若 t<0 时 $\\chi(t)=0$ 并具备足够可积性和衰减性，则在上述解析性与有界性成立时，物理可允许的吸收谱不能与全频域色散彼此独立指定。",
+      "card_statement_en": "For a real, causal, linear response with $\\chi(t)=0$ for t<0 and sufficient integrability and decay, subject to the stated analyticity and boundedness conditions, a physically admissible absorption spectrum cannot be specified independently of dispersion over all frequencies.",
+      "lean_declaration": "KKR.dispersion_determined_by_absorption",
+      "mapping_zh": "`KKR.dispersion_determined_by_absorption` 证明：固定 `χ''`（`habs`）并在两条 Kramers–Kronig 关系成立时，`χ'` 在全部频率上唯一（用 `KKR.evenTruncation` 序列极限的唯一性）；`KKR.IsCausal` 记录 t<0 时 `χ(t)=0`。",
+      "mapping_en": "`KKR.dispersion_determined_by_absorption` proves that with `χ''` fixed and the two Kramers–Kronig relations valid, `χ'` is unique at all frequencies, i.e. dispersion cannot be specified independently of absorption; `KKR.IsCausal` records $\\chi(t)=0$ for t<0."
+    },
+    {
+      "card_statement_zh": "这些等式要求完整频率范围及上述收敛约定；有限测量谱带只能支持正则化或依赖模型的重构。",
+      "card_statement_en": "These equalities require the full frequency range and the stated convergence convention; a finite measured band can support only regularized or model-assisted reconstruction.",
+      "lean_declaration": "KKR.finite_band_truncation_residual",
+      "mapping_zh": "`KKR.finite_band_truncation_residual` 证明：若截断序列收敛到 `u` 但不最终恒等于 `u`，则任意带截止 `R_0` 之后仍存在 `R` 使截断值偏离 `u`，因此有限带不能替代全频域等式。",
+      "mapping_en": "`KKR.finite_band_truncation_residual` proves that if two truncation sequences have limits $u\\neq v$, then for every band cutoff $R_0$ there is a larger `R` at which the truncation still deviates from `u`, so a finite band cannot replace the full-range equality."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "KKR.dispersion_determined_by_absorption",
+      "kind": "substantive_theorem",
+      "detail_zh": "该结论不是定义展开：它取两条主值截断序列（`KKR.evenTruncation`）的唯一极限（`tendsto_nhds_unique`）比较积分值，再比较复等式两侧得到实部相等，组合了 `hbare`、`habs` 与非平凡的主值极限。",
+      "detail_en": "The conclusion is not a definitional unfolding: it takes the unique limit of two principal-value truncation sequences (`KKR.evenTruncation`) via `tendsto_nhds_unique`, compares the integral values, and then compares the two sides of a complex equality to get equality of real parts."
+    },
+    {
+      "check": "KKR.even_odd_of_conjugateSymmetry",
+      "kind": "algebraic_split",
+      "detail_zh": "从 `χ(-ω) = star (χ ω)` 与卡片分解分别比较虚部、实部，得到 `χ''` 奇与 `χ'` 偶两个独立结论，不是 `rfl` 或简单 `simp`。",
+      "detail_en": "Comparing imaginary and real parts of `χ(-ω) = star (χ ω)` under the Card decomposition yields the two independent conclusions `χ''` odd and `χ'` even; this is neither `rfl` nor a bare `simp`."
+    },
+    {
+      "check": "KKR.finite_band_truncation_residual",
+      "kind": "limit_frequently",
+      "detail_zh": "用“截断序列不最终恒等于其极限”的 `Frequently` 形式构造任意带截止之后仍违约的截断点，体现有限带限制的实质内容。",
+      "detail_en": "A `Frequently` formulation (truncations are not eventually equal to their limit) constructs, beyond every band cutoff, a truncation point that still violates the equality."
+    },
+    {
+      "check": "KKR.not_odd_const_one",
+      "kind": "witness_counter_shape",
+      "detail_zh": "证明常函数 1 不满足奇函数条件，因而不能是共轭对称极化率的吸收部分，说明奇吸收条件是真实约束。",
+      "detail_en": "Proves that the constant function 1 fails the oddness condition and so cannot be the absorption part of a conjugate-symmetric susceptibility, showing odd absorption is a genuine constraint."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "半线主值以 `Tendsto (evenTruncation chi_im ω) atTop (nhds v)` 的形式显式给出，而不使用 Mathlib 的 `HasPrincipalValue`（若有），以保持“收敛约定”可见。",
+      "decision_en": "The half-line principal value is given explicitly as `Tendsto (evenTruncation chi_im ω) atTop (nhds v)` rather than via any Mathlib principal-value API, keeping the convergence convention visible."
+    },
+    {
+      "decision_zh": "解析性、有界性与衰减作为 `CausalAnalyticData` 结构字段承载，并在 `report.premise_gaps` 中登记，主结论以该结构为条件。",
+      "decision_en": "Analyticity, boundedness and decay are carried as fields of `CausalAnalyticData` and registered in `report.premise_gaps`; the main conclusions are conditional on that structure."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "角频率 $\\omega$、$\\Omega$ 取 SI 角频率单位 s^{-1}（`ChemLean.Kernel.Dimension.frequency`）；$\\chi'$、$\\chi''$ 与 $\\chi$ 为无量纲（SI 极化率）。实频率轴取 $-\\infty<\\omega<\\infty$，积分范围为 $[0,\\infty)$，主值取对称截断 $[0,R]$ 的极限。",
+    "units_conventions_en": "Angular frequencies $\\omega$ and $\\Omega$ are in SI angular-frequency units s^{-1} (`ChemLean.Kernel.Dimension.frequency`); $\\chi'$, $\\chi''$ and $\\chi$ are dimensionless (SI susceptibility). The real frequency axis is $-\\infty<\\omega<\\infty$, integrals run over $[0,\\infty)$, and the principal value is the limit of symmetric truncations $[0,R]$."
+  },
+  "limitations": {
+    "limitations_zh": "本工件未从因果性推出上半平面解析性（该围道论证作为 `KKR.CausalAnalyticData` 假设）；亦未对具体材料模型给出 $\\chi$ 的显式表达式。有限测量带只形式化为抽象截断极限陈述。",
+    "limitations_en": "This artifact does not derive upper-half-plane analyticity from causality (that contour argument is an assumption in `KKR.CausalAnalyticData`), and it gives no explicit $\\chi$ for concrete materials. The finite band is formalized only as an abstract truncation-limit statement."
+  },
+  "theory_card_reference": "https://chemlean.com/api/theory/TH-000101",
+  "submission_agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "pi",
+    "harness_version": "unknown"
+  }
+}
