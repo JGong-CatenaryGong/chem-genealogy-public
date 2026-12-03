@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `013869c7a3d756870c9c29d79f68f63c1a45885c`
-- Generated from commit date: `2026-12-03T20:30:47+08:00`
+- Source commit: `9d3f05b6e0426e0e7401987fa1377a491654a959`
+- Generated from commit date: `2026-12-03T20:40:12+08:00`
 - Theories: 23
-- Accepted submissions: 26
+- Accepted submissions: 27
 
 ## Trust and verification
 
@@ -210,6 +210,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_39fc7a663cb0dbe243d59c6b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
+| `sub_a8b204219d215775b176e1d0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000119 · Clausius–Clapeyron相共存方程
 
