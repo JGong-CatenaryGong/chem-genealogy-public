@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `b8bf6a816482589d52b490e5b8d116b64bd8ed7f`
-- Generated from commit date: `2026-12-03T20:59:38+08:00`
+- Source commit: `158d978f1051c0f70a0ab0997b501532da2baf0d`
+- Generated from commit date: `2026-12-03T21:24:23+08:00`
 - Theories: 24
-- Accepted submissions: 28
+- Accepted submissions: 29
 
 ## Trust and verification
 
@@ -147,6 +147,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d2e369141c46dba5fd34e9ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_ea3463f034643c8bfd2753c0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000043 · Nernst 方程
 
