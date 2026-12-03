@@ -1,0 +1,412 @@
+{
+ "discipline_version": "v2",
+ "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+ "relation_kind": "conditionalComposition",
+ "kernel_compatibility": "same",
+ "kernel_compatibility_detail_zh": "两端已接受工件均基于 kernel-1.0.0（ChemLean.Kernel，leanprover/lean4:v4.36.0，mathlib v4.36.0）；接口副本与关系工件在同一 kernel release 下编译，无跨版本桥接。",
+ "kernel_compatibility_detail_en": "Both accepted artifacts are built against kernel-1.0.0 (ChemLean.Kernel, leanprover/lean4:v4.36.0, mathlib v4.36.0); the interface copies and the relation artifact compile under the same kernel release, so no cross-version bridge is needed.",
+ "premise_gaps": [
+  {
+   "id": "GAP-BP1",
+   "category": "model_assumption",
+   "source": "agent",
+   "description_zh": "驱动力桥 BP1（`dG = cell.deltaG E = -nFE`）不是任一 Theory Card 的结论。它把左端 Marcus 二抛物线模型的反应自由能变量 `dG`（卡片 ΔG°）识别为同一电子转移反应在右端可逆电池中、电极电位 `E` 处的反应 Gibbs 能 `ΔrG = -nFE`。Lean 中它是 `Prop` 结构 `ChemRelation.MarcusNernstBridge` 的字段 `drivingForce_eq`，连同 `0 < λ`、`0 < n` 作为 `ChemRelation.Result` 的显式假设传入，不是公理。`ChemRelation.Examples.demoBridge` 证明其可满足（`λ = 4`、测试电池、`E = 5/2`、`dG = -5`）；`ChemRelation.no_potential_only_barrier_formula` 证明只依赖电极电位（与 λ 无关）的函数不能重现 Marcus 垒，故桥与 λ 是实质条件而非定义展开。",
+   "description_en": "The driving-force bridge BP1 (`dG = cell.deltaG E = -nFE`) is not a consequence of either Theory Card. It identifies the left Marcus reaction-free-energy variable `dG` (the card's ΔG°) with the reaction Gibbs energy of the same electron-transfer reaction at the cell potential `E` in the right reversible cell, `ΔrG = -nFE`. In Lean it is the field `drivingForce_eq` of the `Prop` structure `ChemRelation.MarcusNernstBridge`, passed together with `0 < λ` and `0 < n` as an explicit hypothesis of `ChemRelation.Result`, not as an axiom. `ChemRelation.Examples.demoBridge` proves it satisfiable (`λ = 4`, the test cell, `E = 5/2`, `dG = -5`); `ChemRelation.no_potential_only_barrier_formula` proves that no function of the electrode potential alone (independent of λ) can reproduce the Marcus barrier, so the bridge and λ are substantive, not definitional.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.barrierAtPotential_eq_zero_iff",
+    "ChemRelation.barrierAtQuotient_eq",
+    "ChemRelation.Examples.demo_Result"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "id": "GAP-MARCUS",
+   "category": "model_assumption",
+   "source": "left premise_gaps (TH-000009, sub_74f1ce7fdc544f693e53995d)",
+   "description_zh": "左端工件固定等曲率对称二抛物线模型 `G_R(x)=λx²`、`G_P(x)=λ(x-1)²+ΔG°`，把 `ΔG‡` 定义为交点处反应物面高度减去反应物极小，并把 λ 视为给定反应在给定温度下的固定正常数、与 ΔG° 无关，且不区分内界/外界重组能。卡片未固定这些细节（左端 premise_gaps 的 resolution=conditional）。本关系继承该规范化与定义，不重新推导；若真实电子转移反应不满足等曲率二抛物线模型，复合公式 `ΔG‡ = (λ + ΔG° + RT·ln Q)²/(4λ)` 未必成立。",
+   "description_en": "The left artifact fixes the symmetric equal-curvature two-parabola model `G_R(x)=λx²`, `G_P(x)=λ(x-1)²+ΔG°`, defines `ΔG‡` as the reactant-surface height at the crossing measured from the reactant minimum, and treats λ as a fixed positive parameter of a given reaction at a given temperature, independent of ΔG°, with no inner/outer-sphere decomposition. The card does not fix these details (the left premise gaps have resolution=conditional). This relation inherits that normalization and definition without re-deriving them; if the real electron-transfer reaction is not described by the equal-curvature two-parabola model, the composed formula `ΔG‡ = (λ + ΔG° + RT·ln Q)²/(4λ)` need not hold.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.barrierAtPotential_eq",
+    "ChemRelation.barrierAtQuotient_eq",
+    "ChemRelation.normalRegion_potential",
+    "ChemRelation.invertedRegion_potential"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "id": "GAP-STD",
+   "category": "definition",
+   "source": "right premise_gaps (TH-000043, sub_b17d1c5697bfb7b7ed0c7759)",
+   "description_zh": "右端卡片的 `ΔrG = ΔrG° + RT·ln Q` 与 `ΔrG = -nFE` 两式本身不足以推出含 E° 的 Nernst 形式，还需要标准态桥 `ΔrG° = -nFE°`（即 `ΔGStd = cell.deltaG cell.E_std`）。右端工件把它保留为主定理的显式假设 `h_standard`，并证明在函数读法下它由卡片自身前提在 Q=1 处导出、去掉后结论失败（`Nernst.Examples.nernst_fails_without_standard_bridge`）。本关系把 `h_standard` 作为 `ChemRelation.Result` 的显式假设继承，不重新推导。",
+   "description_en": "The right card's two equations `ΔrG = ΔrG° + RT·ln Q` and `ΔrG = -nFE` do not by themselves yield the Nernst form containing E°; the standard-state bridge `ΔrG° = -nFE°` (i.e. `ΔGStd = cell.deltaG cell.E_std`) is also needed. The right artifact keeps it as the explicit hypothesis `h_standard`, shows that under the functional reading it follows from the card's own premises at Q = 1, and shows that without it the conclusion fails (`Nernst.Examples.nernst_fails_without_standard_bridge`). This relation inherits `h_standard` as an explicit hypothesis of `ChemRelation.Result` without re-deriving it.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.barrierAtQuotient_eq",
+    "ChemRelation.Examples.demo_Result"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "id": "GAP-CONV",
+   "category": "convention",
+   "source": "agent",
+   "description_zh": "符号与单位约定：左端 `ΔG° = G°(产物) − G°(反应物)`（产物减反应物）；右端 kernel 桥为 `ΔrG = -nFE`，E 按 IUPAC 还原电位约定。桥 BP1 假设两端反应按同一方向书写；若电池反应方向相反，ΔG 与 E 的符号同时翻转，桥的等式形式需相应调整。自由能单位为 J·mol⁻¹，E 为 V，F 为 C·mol⁻¹，n 与 Q 无量纲；Lean 使用实数且不做单位换算。",
+   "description_en": "Sign and unit convention: the left uses `ΔG° = G°(product) − G°(reactant)`; the right kernel bridge is `ΔrG = -nFE` with the IUPAC reduction-potential convention for E. Bridge BP1 assumes both reactions are written in the same direction; if the cell reaction is reversed, both ΔG and E change sign and the bridge equation must be restated accordingly. Free energies are in J·mol⁻¹, E in V, F in C·mol⁻¹, n and Q dimensionless; Lean uses reals and performs no unit conversion.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.MarcusNernstBridge"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "id": "GAP-SCOPE",
+   "category": "applicability",
+   "source": "agent",
+   "description_zh": "本关系只覆盖二抛物线模型的代数活化关系与可逆平衡电池的 Nernst 方程。不建模溶剂动力学、电子耦合、核隧穿、预指数因子、温度依赖或 Arrhenius 速率；不声称所有电子转移反应共享同一重组能，也不保证反转区可观测；不覆盖非平衡极化电池、内界/外界重组能分解、活度系数或标准态修正。这些范围限制与两卡片的非声明一致。",
+   "description_en": "This relation covers only the algebraic activation relation of the two-parabola model and the Nernst equation of a reversible equilibrium cell. It does not model solvent dynamics, electronic coupling, nuclear tunneling, the pre-exponential factor, temperature dependence or Arrhenius rates; it does not claim that all electron-transfer reactions share one reorganization energy, nor that the inverted region is observable; and it does not cover non-equilibrium polarized cells, inner/outer-sphere reorganization splitting, activity coefficients or standard-state corrections. These boundaries agree with the two cards' non-claims.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Examples.demo_Result"
+   ],
+   "resolution": "open"
+  },
+  {
+   "id": "GAP-EQ",
+   "category": "definition",
+   "source": "agent",
+   "description_zh": "复合得到的无垒电位 `E‡ = λ/(nF)` 一般不为零，与右端电化学平衡电位 `E = 0`（`ΔrG = 0`）不同：`ChemRelation.barrierAtPotential_zero` 证明在 `E = 0` 处 `ΔG‡ = λ/4 > 0`，`ChemRelation.barrierlessPotential_pos` 证明 `λ > 0`、`n > 0` 时 `E‡ > 0`。因此不能把 Marcus 无垒点与 Nernst 平衡点混同；本关系把它作为可区分性结果而非等价关系。",
+   "description_en": "The composed barrierless potential `E‡ = λ/(nF)` is generally nonzero and differs from the right electrochemical equilibrium potential `E = 0` (`ΔrG = 0`): `ChemRelation.barrierAtPotential_zero` proves that at `E = 0` the barrier is `ΔG‡ = λ/4 > 0`, and `ChemRelation.barrierlessPotential_pos` proves `E‡ > 0` for `λ > 0`, `n > 0`. Hence the Marcus barrierless point cannot be conflated with the Nernst equilibrium point; this relation records the distinction as a distinguishability result rather than an equivalence.",
+   "affected_results": [
+    "ChemRelation.barrierAtPotential_zero",
+    "ChemRelation.barrierlessPotential_pos",
+    "ChemRelation.Examples.demo_equilibrium_barrier"
+   ],
+   "resolution": "resolved"
+  }
+ ],
+ "candidate_space": {
+  "description": "Formal bridges between the left Marcus reaction-free-energy variable and the right electrochemical/thermodynamic reaction Gibbs energy. (C1) Direct driving-force embedding (adopted): identify the Marcus dG with the actual reaction Gibbs energy of the same electron-transfer reaction in the reversible cell at potential E, dG = cell.deltaG E = -nFE, with 0 < lambda and 0 < n, together with the reaction isotherm and the standard-state bridge; this yields the conditional composition ChemRelation.Result. (C2) Standard-state-only embedding (subsumed): identify dG only with the standard reaction Gibbs energy dGStd = -nF E0 (Q = 1), which cannot express the Q dependence. (C3) Equilibrium-point identification (excluded): identify the Marcus barrierless point with electrochemical equilibrium dG = 0 (E = 0); this is formally excluded because at E = 0 the Marcus barrier is lambda/4 > 0 while the barrierless potential is E-dagger = lambda/(nF) > 0.",
+  "description_zh": "候选空间是在双方已接受接口之间，把左端 Marcus 反应自由能变量与右端电化学/热力学反应 Gibbs 能联系起来的桥族。\n(C1) 直接驱动力嵌入（本工件采用）：把 Marcus 的反应自由能 `dG`（卡片 ΔG°）识别为同一电子转移反应在右端可逆电池中、电极电位 `E` 处的实际反应 Gibbs 能 `ΔrG = cell.deltaG E = -nFE`，并要求 `0 < λ`、`0 < n`；再配合右端的反应等温式 `ΔG = ΔG° + RT·ln Q` 与标准态桥 `ΔG° = -nF·E°`。在此桥上证明复合关系 `ChemRelation.Result`：`ΔG‡ = (λ - nFE)²/(4λ) = (λ + ΔG° + RT·ln Q)²/(4λ)`，无垒电位 `E‡ = λ/(nF)`，无垒反应商 `Q‡ = exp((nF·E° - λ)/(RT))`。\n(C2) 仅标准态嵌入（C1 的 Q=1 特例）：只把 Marcus `dG` 识别为标准反应 Gibbs 能 `ΔrG° = -nF·E°`，得到标准态垒 `(λ + ΔG°)²/(4λ)`；它不能表达 Q 依赖，故作为 C1 的子情形记录，而不是独立关系。\n(C3) 平衡点识别（被排除）：把 Marcus 无垒点直接等同于电化学平衡点 `ΔrG = 0`（`E = 0`）。该候选被形式化排除：`E = 0` 处 `ΔG‡ = λ/4 > 0`，且 `E‡ = λ/(nF) > 0`（`ChemRelation.barrierAtPotential_zero`、`ChemRelation.barrierlessPotential_pos`）。\n此外 `ChemRelation.no_potential_only_barrier_formula` 证明：只依赖电极电位、与 λ 无关的函数不能重现 Marcus 垒；故 Nernst 数据不足以单独决定 Marcus 活化自由能，桥与 λ 是独立实质输入。",
+  "description_en": "The candidate space is the family of formal bridges between the left Marcus reaction-free-energy variable and the right electrochemical/thermodynamic reaction Gibbs energy.\n(C1) Direct driving-force embedding (used here): identify the Marcus reaction free energy `dG` (the card's ΔG°) with the actual reaction Gibbs energy of the same electron-transfer reaction in the right reversible cell at electrode potential `E`, `ΔrG = cell.deltaG E = -nFE`, with `0 < λ` and `0 < n`; together with the right reaction isotherm `ΔG = ΔG° + RT·ln Q` and the standard-state bridge `ΔG° = -nF·E°`. On this bridge the artifact proves the conditional composition `ChemRelation.Result`: `ΔG‡ = (λ - nFE)²/(4λ) = (λ + ΔG° + RT·ln Q)²/(4λ)`, the barrierless potential `E‡ = λ/(nF)`, and the barrierless reaction quotient `Q‡ = exp((nF·E° - λ)/(RT))`.\n(C2) Standard-state-only embedding (the `Q = 1` case of C1): identify the Marcus `dG` only with the standard reaction Gibbs energy `ΔrG° = -nF·E°`, which gives the standard-state barrier `(λ + ΔG°)²/(4λ)`; it cannot express the Q dependence and is recorded as a sub-case of C1, not as an independent relation.\n(C3) Equilibrium-point identification (excluded): identify the Marcus barrierless point directly with electrochemical equilibrium `ΔrG = 0` (`E = 0`). This candidate is formally excluded: at `E = 0` the Marcus barrier is `λ/4 > 0`, while the barrierless potential is `E‡ = λ/(nF) > 0` (`ChemRelation.barrierAtPotential_zero`, `ChemRelation.barrierlessPotential_pos`).\nMoreover `ChemRelation.no_potential_only_barrier_formula` proves that no function of the electrode potential alone (independent of λ) can reproduce the Marcus barrier; hence the Nernst data alone do not determine the Marcus activation free energy, and the bridge and λ are independent substantive inputs.",
+  "assumptions_zh": [
+   "左端：等曲率对称二抛物线模型 `G_R(x)=λx²`、`G_P(x)=λ(x-1)²+ΔG°`，`ΔG‡` 定义为交点处反应物面高度减去反应物极小；`0 < λ`；λ 是给定反应在给定温度下的固定参数，与 ΔG° 及 Q 无关；不区分内界/外界重组能。",
+   "右端：可逆平衡电池；`T > 0`、`R > 0`、`F > 0`、`n > 0`、`Q > 0`；反应等温式 `ΔG = ΔG° + RT·ln Q`；kernel 桥 `ΔrG = -nFE`；标准态桥 `ΔG° = -nF·E°`。",
+   "桥 BP1：Marcus 反应自由能 `dG` 等于同一电子转移反应在该电池电位 `E` 处的反应 Gibbs 能，`dG = cell.deltaG E = -nFE`，且 `0 < λ`、`0 < n`。",
+   "桥 BP2：标准态桥 `ΔG° = cell.deltaG cell.E_std = -nF·E°` 作为显式假设；右端工件已证明在函数读法下它由卡片两条方程在 Q=1 处导出。",
+   "约定：两端反应按同一方向书写，采用 IUPAC 还原电位约定；自由能单位 J·mol⁻¹，E 单位 V，F 单位 C·mol⁻¹，n 与 Q 无量纲；Lean 实数不做单位换算。",
+   "所有等式按 Lean 全定义除法成立；物理读法限制在 `0 < λ`、`0 < n`、`Q > 0` 等正性区域。"
+  ],
+  "assumptions_en": [
+   "Left: the symmetric equal-curvature two-parabola model `G_R(x)=λx²`, `G_P(x)=λ(x-1)²+ΔG°`, with `ΔG‡` defined as the reactant-surface height at the crossing measured from the reactant minimum; `0 < λ`; λ is a fixed parameter of a given reaction at a given temperature, independent of ΔG° and Q; no inner/outer-sphere decomposition.",
+   "Right: reversible equilibrium cell; `T > 0`, `R > 0`, `F > 0`, `n > 0`, `Q > 0`; reaction isotherm `ΔG = ΔG° + RT·ln Q`; kernel bridge `ΔrG = -nFE`; standard-state bridge `ΔG° = -nF·E°`.",
+   "Bridge BP1: the Marcus reaction free energy `dG` equals the reaction Gibbs energy of the same electron-transfer reaction at the cell potential `E`, `dG = cell.deltaG E = -nFE`, with `0 < λ` and `0 < n`.",
+   "Bridge BP2: the standard-state bridge `ΔG° = cell.deltaG cell.E_std = -nF·E°` is an explicit hypothesis; the right artifact proves it follows from the two card equations at `Q = 1` under the functional reading.",
+   "Convention: both reactions are written in the same direction under the IUPAC reduction-potential convention; free energies are in J·mol⁻¹, `E` in V, `F` in C·mol⁻¹, `n` and `Q` dimensionless; Lean reals perform no unit conversion.",
+   "All identities hold under Lean's total division; the physical reading is restricted to `0 < λ`, `0 < n`, `Q > 0` and the other positivity regions."
+  ],
+  "exclusions_zh": [
+   "不声称两种理论物理等价，也不声称 Marcus 理论可由 Nernst 方程推出（或反之）；本关系是显式桥前提下的条件组合。",
+   "不把 λ 等同于任何 Nernst 参数（如 `nF·E°` 或 `RT/nF`）；λ 是 Nernst 接口之外的独立参数。`no_potential_only_barrier_formula` 形式化说明只依赖电极电位的函数不能重现 Marcus 垒。",
+   "不声称 Marcus 无垒点与电化学平衡点 `ΔrG = 0`（`E = 0`）重合；`barrierAtPotential_zero` 与 `barrierlessPotential_pos` 证明两者可区分。",
+   "不建模溶剂动力学、电子耦合、核隧穿、预指数因子、温度依赖或 Arrhenius 速率；这些不在任一卡片的形式化范围内。",
+   "不覆盖非平衡极化电池；右端卡片明确不声称非平衡极化体系。",
+   "不覆盖内界/外界重组能分解、活度系数修正、标准态修正或单位换算。",
+   "不声称所有电子转移反应共享同一重组能，也不保证反转区在额外条件之外可观测。"
+  ],
+  "exclusions_en": [
+   "No physical equivalence of the two theories is claimed, and neither theory is claimed to follow from the other; the relation is a conditional composition under explicit bridge premises.",
+   "λ is not identified with any Nernst parameter (such as `nF·E°` or `RT/nF`); λ is an independent parameter outside the Nernst interface. `no_potential_only_barrier_formula` formally shows that no function of the electrode potential alone reproduces the Marcus barrier.",
+   "No claim that the Marcus barrierless point coincides with electrochemical equilibrium `ΔrG = 0` (`E = 0`); `barrierAtPotential_zero` and `barrierlessPotential_pos` prove the two are distinguishable.",
+   "Solvent dynamics, electronic coupling, nuclear tunneling, the pre-exponential factor, temperature dependence and Arrhenius rates are not modelled; they are outside both cards' formalizations.",
+   "Non-equilibrium polarized cells are not covered; the right card explicitly disclaims them.",
+   "Inner/outer-sphere reorganization splitting, activity-coefficient corrections, standard-state corrections and unit conversion are not covered.",
+   "No claim that all electron-transfer reactions share one reorganization energy, nor that the inverted region is observable without additional assumptions."
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "`Marcus.barrier lam dG` with reaction free energy `dG` (the card's ΔG°)",
+   "right": "`cell.deltaG E = -nFE` with the cell potential `E`",
+   "mapping_zh": "桥 BP1 显式识别 `dG = cell.deltaG E = -nFE`：左端二抛物线模型中的反应自由能变量等于同一电子转移反应在右端可逆电池电位 E 处的反应 Gibbs 能。该识别是 `ChemRelation.MarcusNernstBridge` 的字段，作为 `ChemRelation.Result` 的显式假设传入，不是公理。",
+   "mapping_en": "Bridge BP1 explicitly identifies `dG = cell.deltaG E = -nFE`: the left reaction-free-energy variable of the two-parabola model equals the reaction Gibbs energy of the same electron-transfer reaction at the right reversible cell potential E. The identification is a field of `ChemRelation.MarcusNernstBridge`, passed as an explicit hypothesis of `ChemRelation.Result`, not an axiom."
+  },
+  {
+   "left": "`Marcus.barrier lam dG` (activation free energy, J·mol⁻¹)",
+   "right": "`ChemRelation.barrierAtPotential lam cell E = Marcus.barrier lam (cell.deltaG E)`",
+   "mapping_zh": "`ChemRelation.barrierAtPotential_eq` 证明在桥上 `ΔG‡ = (λ - nFE)²/(4λ)`；这就是 Marcus 二次式在右端电极电位变量上的读法。`ChemRelation.Result` 的第 2 个合取项使用该映射。",
+   "mapping_en": "`ChemRelation.barrierAtPotential_eq` proves that on the bridge `ΔG‡ = (λ - nFE)²/(4λ)`; this is the reading of the Marcus quadratic in the right electrode-potential variable. The second conjunct of `ChemRelation.Result` uses this mapping."
+  },
+  {
+   "left": "Marcus barrierless driving force `ΔG° = -λ` (`Marcus.barrier_eq_zero_iff`)",
+   "right": "`ChemRelation.barrierlessPotential lam cell = λ/(nF)`",
+   "mapping_zh": "`ChemRelation.barrierAtPotential_eq_zero_iff` 把左端无垒判据沿桥翻译为 `E‡ = λ/(nF)`：`ΔG‡ = 0 ↔ E = E‡`。这是复合推导出的电位，不是从右端卡片直接给出的参数。",
+   "mapping_en": "`ChemRelation.barrierAtPotential_eq_zero_iff` translates the left barrierless criterion through the bridge to `E‡ = λ/(nF)`: `ΔG‡ = 0 ↔ E = E‡`. This potential is derived by the composition, not supplied directly by the right card."
+  },
+  {
+   "left": "Marcus barrierless driving force `ΔG° = -λ`",
+   "right": "`ChemRelation.barrierlessQuotient lam cell = exp((nF·E° - λ)/(RT))`",
+   "mapping_zh": "`ChemRelation.barrierAtQuotient_eq_zero_iff` 进一步沿 Nernst 电位把 `E = E‡` 反解为反应商 `Q‡ = exp((nF·E° - λ)/(RT))`：`ΔG‡ = 0 ↔ Q = Q‡`。这把左端的无垒点翻译成右端可测量的反应商。",
+   "mapping_en": "`ChemRelation.barrierAtQuotient_eq_zero_iff` further inverts `E = E‡` through the Nernst potential to the reaction quotient `Q‡ = exp((nF·E° - λ)/(RT))`: `ΔG‡ = 0 ↔ Q = Q‡`. This translates the left barrierless point into a right-endpoint reaction quotient."
+  },
+  {
+   "left": "Standard reaction free energy `ΔG°`",
+   "right": "`ChemRelation.standardDrivingForce cell = cell.deltaG cell.E_std = -nF·E°`",
+   "mapping_zh": "`barrierAtStandard_eq` 与 `barrierAtQuotient_eq` 在标准态桥 `h_standard` 下把 `ΔG°` 读作 `-nF·E°`，从而得到标准态垒 `(λ + ΔG°)²/(4λ)` 与含 Q 的复合形式。",
+   "mapping_en": "`barrierAtStandard_eq` and `barrierAtQuotient_eq` read `ΔG°` as `-nF·E°` under the standard-state bridge `h_standard`, yielding the standard-state barrier `(λ + ΔG°)²/(4λ)` and the Q-dependent composed form."
+  },
+  {
+   "left": "Reorganization energy `λ > 0`",
+   "right": "no corresponding Nernst parameter",
+   "mapping_zh": "λ 不在右端 Nernst 接口中；本关系把 λ 作为独立参数保留。`ChemRelation.no_potential_only_barrier_formula` 形式化说明只依赖电极电位的函数不能重现 Marcus 垒，因此不存在把 λ 消去的 Nernst-only 公式。",
+   "mapping_en": "λ has no counterpart in the right Nernst interface; this relation keeps λ as an independent parameter. `ChemRelation.no_potential_only_barrier_formula` formally shows that no function of the electrode potential alone reproduces the Marcus barrier, so there is no Nernst-only formula eliminating λ."
+  },
+  {
+   "left": "no reaction-quotient variable",
+   "right": "`cell.quotient.Q > 0` (kernel `ReactionQuotient`)",
+   "mapping_zh": "左端卡片没有反应商；Q 只通过右端等温式 `ΔG = ΔG° + RT·ln Q` 与桥 `ΔG = -nFE` 进入复合形式。因此本关系把 Q 依赖全部归入右端/桥，不把它当作 Marcus 模型的变量。",
+   "mapping_en": "The left card has no reaction quotient; Q enters the composed form only through the right isotherm `ΔG = ΔG° + RT·ln Q` and the bridge `ΔG = -nFE`. The relation therefore attributes all Q dependence to the right endpoint/bridge and does not treat Q as a Marcus-model variable."
+  },
+  {
+   "left": "no electrode potential variable",
+   "right": "`Nernst.potential cell Q = E° - (RT/nF)·ln Q`",
+   "mapping_zh": "左端没有电极电位；`ChemRelation.barrierAtQuotient lam cell Q` 通过 `Nernst.potential` 先把 Q 映射到 E，再经 kernel 桥映射到 ΔG。主结果因此同时含 E 读法与 Q 读法。",
+   "mapping_en": "The left has no electrode potential; `ChemRelation.barrierAtQuotient lam cell Q` first maps Q to E through `Nernst.potential`, then through the kernel bridge to ΔG. The main result therefore contains both the E reading and the Q reading."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "BP1",
+   "statement": "Driving-force identification: the Marcus reaction-free-energy variable dG equals the electrochemical reaction Gibbs energy of the same electron-transfer reaction at the cell potential E, dG = cell.deltaG E = -nFE, with 0 < lambda and 0 < n.",
+   "statement_zh": "驱动力识别：Marcus 反应自由能变量 `dG` 等于同一电子转移反应在电池电位 `E` 处的电化学反应 Gibbs 能，`dG = cell.deltaG E = -nFE`，且 `0 < λ`、`0 < n`。",
+   "statement_en": "Driving-force identification: the Marcus reaction-free-energy variable `dG` equals the electrochemical reaction Gibbs energy of the same electron-transfer reaction at the cell potential `E`, `dG = cell.deltaG E = -nFE`, with `0 < λ` and `0 < n`.",
+   "source": "agent (formal driving-force identification; not asserted by either Theory Card)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.MarcusNernstBridge`; explicit hypothesis of `ChemRelation.Result`; satisfiability by `ChemRelation.Examples.demoBridge`; necessity illustrated by `ChemRelation.no_potential_only_barrier_formula` (Nernst potential data alone, independent of λ, cannot determine the Marcus barrier) and `ChemRelation.barrierAtPotential_zero` (equilibrium barrier λ/4 > 0)."
+  },
+  {
+   "id": "BP2",
+   "statement": "Standard-state bridge: the standard reaction Gibbs energy equals the standard electrochemical driving force, DeltaGStd = cell.deltaG cell.E_std = -nF E0.",
+   "statement_zh": "标准态桥：标准反应 Gibbs 能等于标准电化学驱动力，`ΔG° = cell.deltaG cell.E_std = -nF·E°`。",
+   "statement_en": "Standard-state bridge: the standard reaction Gibbs energy equals the standard electrochemical driving force, `ΔG° = cell.deltaG cell.E_std = -nF·E°`.",
+   "source": "right premise_gaps of TH-000043 (sub_b17d1c5697bfb7b7ed0c7759); inherited, not re-derived here",
+   "status": "inherited_conditional",
+   "discharged_by": "Explicit hypothesis `h_standard` of `ChemRelation.Result`; the right artifact's `Nernst.standard_bridge_of_unit_quotient` shows it follows from the card's own two equations at Q = 1 under the functional reading, and `Nernst.Examples.nernst_fails_without_standard_bridge` shows it is necessary."
+  },
+  {
+   "id": "BP3",
+   "statement": "Marcus model normalization inherited from the left artifact: symmetric equal-curvature parabolas G_R(x)=lambda x^2 and G_P(x)=lambda(x-1)^2+DeltaG, activation free energy defined as the crossing height, and lambda a fixed positive parameter independent of DeltaG and Q.",
+   "statement_zh": "从左端工件继承的 Marcus 模型规范化：等曲率对称抛物线 `G_R(x)=λx²` 与 `G_P(x)=λ(x-1)²+ΔG°`，活化自由能取交点高度，λ 为与 ΔG° 及 Q 无关的固定正常数。",
+   "statement_en": "Marcus model normalization inherited from the left artifact: symmetric equal-curvature parabolas `G_R(x)=λx²` and `G_P(x)=λ(x-1)²+ΔG°`, activation free energy defined as the crossing height, and λ a fixed positive parameter independent of ΔG° and Q.",
+   "source": "left premise_gaps of TH-000009 (sub_74f1ce7fdc544f693e53995d); inherited, not re-derived here",
+   "status": "inherited_conditional",
+   "discharged_by": "The interface copy `Proofs.LeftInterface` reproduces `Marcus.barrier`, `Marcus.activationFreeEnergy` and the accepted theorems; the composition takes λ as an explicit parameter and does not add a new model assumption beyond BP1. Documented as GAP-MARCUS in `report.json`."
+  },
+  {
+   "id": "BP4",
+   "statement": "Same-reaction and sign convention: both endpoints describe the same electron-transfer reaction written in the same direction, with DeltaG = G(product) - G(reactant) and the IUPAC reduction-potential convention for E; free energies in J/mol, E in V, F in C/mol.",
+   "statement_zh": "同一反应与符号约定：两端描述同一电子转移反应且反应方向相同，采用 `ΔG = G(产物) − G(反应物)` 与 E 的 IUPAC 还原电位约定；自由能单位 J·mol⁻¹、E 单位 V、F 单位 C·mol⁻¹。",
+   "statement_en": "Same-reaction and sign convention: both endpoints describe the same electron-transfer reaction written in the same direction, with `ΔG = G(product) − G(reactant)` and the IUPAC reduction-potential convention for `E`; free energies in J·mol⁻¹, `E` in V, `F` in C·mol⁻¹.",
+   "source": "convention (inherited from the two accepted artifacts' sign/unit conventions)",
+   "status": "convention",
+   "discharged_by": "No Lean unit conversion is needed; all quantities are bare reals in the coherent molar unit system. If the cell reaction is reversed, both ΔG and E change sign and the bridge equation must be restated (documented as GAP-CONV in `report.json`)."
+  },
+  {
+   "id": "BP5",
+   "statement": "Nernst regime: the cell is a reversible equilibrium cell with T > 0, R > 0, F > 0, n > 0, Q > 0, the reaction isotherm and the standard-state bridge; non-equilibrium polarized cells are excluded.",
+   "statement_zh": "Nernst 适用域：电池为可逆平衡电池，`T > 0`、`R > 0`、`F > 0`、`n > 0`、`Q > 0`，并满足反应等温式与标准态桥；不覆盖非平衡极化电池。",
+   "statement_en": "Nernst regime: the cell is a reversible equilibrium cell with `T > 0`, `R > 0`, `F > 0`, `n > 0`, `Q > 0`, the reaction isotherm and the standard-state bridge; non-equilibrium polarized cells are excluded.",
+   "source": "right Theory Card TH-000043 and its kernel `ElectrochemicalCell`",
+   "status": "card_assumption",
+   "discharged_by": "Kernel fields `T_pos`, `R_pos`, `F_pos`, `n_ne_zero`, `Q_pos` plus the explicit hypotheses of `ChemRelation.Result`; `Nernst.nernst_equation` is used only inside this regime."
+  }
+ ],
+ "assumption_compatibility": {
+  "kernel_compatibility": "same",
+  "matrix": [
+   {
+    "left": "λ > 0, fixed for a given reaction at a given temperature; independent of ΔG° and Q",
+    "right": "T > 0, R > 0, F > 0, n > 0, Q > 0, with a reversible equilibrium cell",
+    "status": "compatible",
+    "note_zh": "左端把 λ 固定为给定反应在给定温度下的参数，右端也把 T、n、F、R 固定；`0 < λ` 与 `0 < n` 同时进入桥 `ChemRelation.MarcusNernstBridge`，无冲突。λ 是右端接口之外的独立参数，这正是本关系不能退化为定义恒等式的原因之一。",
+    "note_en": "The left endpoint fixes λ for a given reaction at a given temperature, and the right endpoint fixes T, n, F and R; `0 < λ` and `0 < n` both enter the bridge `ChemRelation.MarcusNernstBridge`, with no conflict. λ is an independent parameter outside the right interface, which is one reason the relation cannot degenerate into a definitional identity."
+   },
+   {
+    "left": "Symmetric equal-curvature two-parabola model with ΔG‡ as the crossing height",
+    "right": "Thermodynamic equilibrium cell with ΔrG = -nFE and ΔrG = ΔG° + RT·ln Q",
+    "status": "compatible",
+    "note_zh": "左端是活化自由能的二抛物线模型，右端是反应 Gibbs 能与电位/反应商的平衡热力学关系；两者共享的对象是反应 Gibbs 能。桥 BP1 在同一电子转移反应上把二者对齐，模型类互不冲突。",
+    "note_en": "The left endpoint is a two-parabola model of the activation free energy and the right endpoint is equilibrium thermodynamics relating reaction Gibbs energy to potential and reaction quotient; the shared object is the reaction Gibbs energy. Bridge BP1 aligns them on the same electron-transfer reaction, and the model classes do not conflict."
+   },
+   {
+    "left": "ΔG° is an arbitrary real driving-force variable; λ is independent of ΔG°",
+    "right": "At fixed Q > 0, ΔrG = ΔG° + RT·ln Q is tied to Q and E; E is strictly decreasing in Q for n > 0",
+    "status": "compatible_conditionally",
+    "note_zh": "左端的任意 `dG` 在桥上被识别为右端在给定 `Q` 处的 `ΔrG`；右端的 Q 依赖由反应等温式给出，而左端本身不含 Q。主结果因此显式假设 `h_isotherm`，并在复合形式中把 Q 依赖全部放入 `ΔG° + RT·ln Q`。方向性（`n > 0` 时 E 随 Q 严格递减）与左端 ΔG‡ 关于 ΔG° 的正常/反转区单调性不冲突，因为二者是关于不同变量的单调性，且由桥通过 `ΔG = -nFE` 联系。",
+    "note_en": "The left arbitrary `dG` is identified on the bridge with the right `ΔrG` at the given `Q`; the right Q dependence is supplied by the reaction isotherm while the left has no Q. The main result therefore assumes `h_isotherm` explicitly and places all Q dependence into `ΔG° + RT·ln Q`. The directionality (E strictly decreasing in Q for `n > 0`) does not conflict with the left normal/inverted-region monotonicity in ΔG°, because they are monotonicities in different variables linked by the bridge via `ΔG = -nFE`."
+   },
+   {
+    "left": "No temperature dependence, no kinetics, no solvent dynamics, no electronic coupling, no tunneling, no pre-exponential factor",
+    "right": "T > 0 and thermodynamic equilibrium; no kinetics or non-equilibrium polarization",
+    "status": "compatible",
+    "note_zh": "两侧的形式化都只覆盖热力学/代数内容：左端只有二抛物线代数，右端只有平衡 Nernst 关系。共同缺失的动力学/溶剂/耦合内容不在候选空间内，不构成冲突。",
+    "note_en": "Both formalizations cover only thermodynamic/algebraic content: the left is purely the two-parabola algebra and the right is the equilibrium Nernst relation. The jointly missing kinetics/solvent/coupling content is outside the candidate space and does not constitute a conflict."
+   },
+   {
+    "left": "Units: λ and ΔG in J·mol⁻¹; reaction coordinate dimensionless",
+    "right": "E in V; F in C·mol⁻¹; n and Q dimensionless; RT in J·mol⁻¹",
+    "status": "compatible",
+    "note_zh": "`nFE` 的单位为 `1·(C·mol⁻¹)·V = J·mol⁻¹`，与 λ、ΔG 一致；`RT·ln Q` 的单位也是 J·mol⁻¹。因此桥等式 `dG = -nFE` 与等温式在单位上相容，Lean 中直接用实数表示，无需换算。",
+    "note_en": "`nFE` has units `1·(C·mol⁻¹)·V = J·mol⁻¹`, matching λ and ΔG; `RT·ln Q` is also in J·mol⁻¹. The bridge `dG = -nFE` and the isotherm are therefore dimensionally compatible, and Lean represents them directly as reals without conversion."
+   },
+   {
+    "left": "Sign convention ΔG° = G°(product) − G°(reactant); ΔG° itself is the driving-force variable (more negative = stronger driving force)",
+    "right": "Kernel bridge ΔrG = -nFE with the IUPAC reduction-potential convention for E",
+    "status": "compatible_conditionally",
+    "note_zh": "当电池反应按与左端相同的方向书写且 E 取该反应的还原电位时，两套符号约定一致；若反向书写反应，ΔG 与 E 同时变号，桥等式 `dG = -nFE` 需改为 `dG = +nFE`。本工件固定同一方向（GAP-CONV）。",
+    "note_en": "When the cell reaction is written in the same direction as the left reaction and E is the reduction potential of that reaction, the two sign conventions agree; if the reaction is reversed, both ΔG and E change sign and the bridge `dG = -nFE` must become `dG = +nFE`. This artifact fixes the same direction (GAP-CONV)."
+   },
+   {
+    "left": "Inherited premise gaps: equal-curvature normalization, crossing-height definition, λ fixed and positive",
+    "right": "Inherited premise gap: standard-state bridge ΔG° = -nF·E°",
+    "status": "compatible_with_inherited_gaps",
+    "note_zh": "两侧的 premise_gaps 都是条件性建模/定义缺口，彼此不冲突；本关系同时继承它们（GAP-MARCUS、GAP-STD），并在 `ChemRelation.Result` 中把标准态桥保留为显式假设。若任一缺口在具体体系失效（例如非等曲率抛物线或缺少标准态桥），复合结论只在相应条件外失效，而不是被重新证明。",
+    "note_en": "The two premise gaps are conditional modelling/definition gaps and do not conflict; this relation inherits both (GAP-MARCUS, GAP-STD) and keeps the standard-state bridge as an explicit hypothesis in `ChemRelation.Result`. If either gap fails in a concrete system (e.g. unequal-curvature parabolas or a missing standard-state bridge), the composition fails outside those conditions rather than being re-proved."
+   },
+   {
+    "left": "No integral or principal-value assumptions",
+    "right": "No integral or principal-value assumptions (the Nernst artifact uses only algebraic log/exp relations)",
+    "status": "compatible",
+    "note_zh": "两侧都不涉及积分或主值对象，因此没有右端其他关系任务中常见的 PV 形式化兼容性问题。",
+    "note_en": "Neither side involves integrals or principal values, so there is no PV-formalization compatibility issue of the kind that arises in other right-endpoint relation tasks."
+   }
+  ]
+ },
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.Result",
+  "module": "ChemRelation",
+  "secondary_declaration": "ChemRelation.no_potential_only_barrier_formula",
+  "supporting_declarations": [
+   "ChemRelation.MarcusNernstBridge",
+   "ChemRelation.barrierAtPotential",
+   "ChemRelation.barrierAtQuotient",
+   "ChemRelation.barrierlessPotential",
+   "ChemRelation.barrierlessQuotient",
+   "ChemRelation.standardDrivingForce",
+   "ChemRelation.barrierAtPotential_eq",
+   "ChemRelation.barrierAtPotential_nonneg",
+   "ChemRelation.barrierAtPotential_eq_zero_iff",
+   "ChemRelation.barrierAtStandard_eq",
+   "ChemRelation.deltaG_potential_eq",
+   "ChemRelation.barrierAtQuotient_eq",
+   "ChemRelation.barrierAtQuotient_eq_zero_iff",
+   "ChemRelation.barrierAtPotential_zero",
+   "ChemRelation.barrierlessPotential_pos",
+   "ChemRelation.barrierlessPotential_ne_zero",
+   "ChemRelation.barrierlessQuotient_pos",
+   "ChemRelation.normalRegion_potential",
+   "ChemRelation.invertedRegion_potential",
+   "ChemRelation.no_potential_only_barrier_formula",
+   "ChemRelation.Examples.demoBridge",
+   "ChemRelation.Examples.demo_Result",
+   "ChemRelation.Examples.demo_barrier_value",
+   "ChemRelation.Examples.demo_barrierAtPotential_value",
+   "ChemRelation.Examples.demo_barrierlessPotential",
+   "ChemRelation.Examples.demo_barrierlessPotential_zero",
+   "ChemRelation.Examples.demo_barrierlessQuotient",
+   "ChemRelation.Examples.demo_barrierlessQuotient_zero",
+   "ChemRelation.Examples.demo_equilibrium_barrier",
+   "ChemRelation.Examples.demo_equilibrium_barrier_ne_zero",
+   "ChemRelation.Examples.demo_no_potential_only_barrier_formula"
+  ],
+  "assumptions_used": [
+   "`cell : ChemLean.Kernel.ElectrochemicalCell`, `lam dG ΔGStd E : ℝ`, and `h : ChemRelation.MarcusNernstBridge cell lam dG E`, i.e. `0 < lam`, `0 < cell.n`, and `dG = cell.deltaG E = -nFE` (bridge BP1)",
+   "kernel cell fields `cell.T_pos : 0 < cell.T`, `cell.constants.R_pos : 0 < R`, `cell.constants.F_pos : 0 < F`, `cell.n_ne_zero : n ≠ 0`, `cell.quotient.Q_pos : 0 < Q` (right card assumptions)",
+   "reaction isotherm `h_isotherm : dG = ΔGStd + R*T*Real.log cell.quotient.Q` (right card's first equation)",
+   "standard-state bridge `h_standard : ΔGStd = cell.deltaG cell.E_std = -nF·E°` (bridge BP2, inherited right premise gap)",
+   "left accepted declarations `Marcus.barrier`, `Marcus.barrier_eq_zero_iff`, `Marcus.barrier_at_zero`, `Marcus.normalRegion`, `Marcus.invertedRegion`, `Marcus.activationRelation`",
+   "right accepted declarations `Nernst.nernst_equation`, `Nernst.potential`, `Nernst.potential_def`, `Nernst.deltaG_neg_div`, `Nernst.deltaG_injective`, `Nernst.nF_ne_zero`, `Nernst.RT_ne_zero`, `Nernst.nF_pos`"
+  ],
+  "assumptions_used_zh": [
+   "`cell : ChemLean.Kernel.ElectrochemicalCell`、`lam dG ΔGStd E : ℝ` 与 `h : ChemRelation.MarcusNernstBridge cell lam dG E`，即 `0 < λ`、`0 < cell.n` 且 `dG = cell.deltaG E = -nFE`（桥 BP1）",
+   "kernel 电池字段 `cell.T_pos : 0 < cell.T`、`cell.constants.R_pos : 0 < R`、`cell.constants.F_pos : 0 < F`、`cell.n_ne_zero : n ≠ 0`、`cell.quotient.Q_pos : 0 < Q`（右端卡片假设）",
+   "反应等温式 `h_isotherm : dG = ΔGStd + R*T*Real.log cell.quotient.Q`（右端卡片第一条方程）",
+   "标准态桥 `h_standard : ΔGStd = cell.deltaG cell.E_std = -nF·E°`（桥 BP2，继承右端 premise gap）",
+   "左端已接受声明 `Marcus.barrier`、`Marcus.barrier_eq_zero_iff`、`Marcus.barrier_at_zero`、`Marcus.normalRegion`、`Marcus.invertedRegion`、`Marcus.activationRelation`",
+   "右端已接受声明 `Nernst.nernst_equation`、`Nernst.potential`、`Nernst.potential_def`、`Nernst.deltaG_neg_div`、`Nernst.deltaG_injective`、`Nernst.nF_ne_zero`、`Nernst.RT_ne_zero`、`Nernst.nF_pos`"
+  ],
+  "assumptions_used_en": [
+   "`cell : ChemLean.Kernel.ElectrochemicalCell`, `lam dG ΔGStd E : ℝ`, and `h : ChemRelation.MarcusNernstBridge cell lam dG E`, i.e. `0 < λ`, `0 < cell.n`, and `dG = cell.deltaG E = -nFE` (bridge BP1)",
+   "kernel cell fields `cell.T_pos : 0 < cell.T`, `cell.constants.R_pos : 0 < R`, `cell.constants.F_pos : 0 < F`, `cell.n_ne_zero : n ≠ 0`, `cell.quotient.Q_pos : 0 < Q` (right card assumptions)",
+   "reaction isotherm `h_isotherm : dG = ΔGStd + R*T*Real.log cell.quotient.Q` (the right card's first equation)",
+   "standard-state bridge `h_standard : ΔGStd = cell.deltaG cell.E_std = -nF·E°` (bridge BP2, inherited right premise gap)",
+   "left accepted declarations `Marcus.barrier`, `Marcus.barrier_eq_zero_iff`, `Marcus.barrier_at_zero`, `Marcus.normalRegion`, `Marcus.invertedRegion`, `Marcus.activationRelation`",
+   "right accepted declarations `Nernst.nernst_equation`, `Nernst.potential`, `Nernst.potential_def`, `Nernst.deltaG_neg_div`, `Nernst.deltaG_injective`, `Nernst.nF_ne_zero`, `Nernst.RT_ne_zero`, `Nernst.nF_pos`"
+  ],
+  "conditions_zh": [
+   "桥 BP1：`dG = cell.deltaG E = -nFE`，`0 < λ`、`0 < n`；`no_potential_only_barrier_formula` 证明 Nernst 电位数据（与 λ 无关）不足以确定 Marcus 垒，因此桥与 λ 是实质条件。",
+   "桥 BP2：标准态桥 `ΔG° = -nF·E°`；右端工件已证明它在函数读法下由卡片自身方程在 Q=1 处导出，但不在卡片文字中明说，故保留为显式假设。",
+   "左端模型规范化（等曲率二抛物线、交点高度定义、λ 固定）由左端 premise_gaps 条件性继承；右端 Nernst 关系只适用于可逆平衡电池（非平衡极化排除）。",
+   "复合无垒电位 `E‡ = λ/(nF)` 与电化学平衡电位 `E = 0` 不同：`barrierAtPotential_zero` 给出 `E = 0` 处 `ΔG‡ = λ/4 > 0`，故不能把两者混同。"
+  ],
+  "conditions_en": [
+   "Bridge BP1: `dG = cell.deltaG E = -nFE` with `0 < λ` and `0 < n`; `no_potential_only_barrier_formula` shows that the Nernst potential data (independent of λ) do not determine the Marcus barrier, so the bridge and λ are substantive.",
+   "Bridge BP2: the standard-state bridge `ΔG° = -nF·E°`; the right artifact shows it follows from the card's own equations at Q = 1 under the functional reading, but the card does not state it explicitly, so it is kept as an explicit hypothesis.",
+   "The left model normalization (equal-curvature parabolas, crossing-height definition, fixed λ) is inherited conditionally from the left premise gaps; the right Nernst relation applies only to reversible equilibrium cells (non-equilibrium polarization excluded).",
+   "The composed barrierless potential `E‡ = λ/(nF)` differs from the electrochemical equilibrium potential `E = 0`: `barrierAtPotential_zero` gives `ΔG‡ = λ/4 > 0` at `E = 0`, so the two must not be conflated."
+  ],
+  "summary_zh": "关系成立，类型为条件组合（`conditionalComposition`），不是等价、不是蕴含、不是物理同一。在显式驱动力桥 `ChemRelation.MarcusNernstBridge`（`0 < λ`、`0 < n` 且 `dG = cell.deltaG E = -nFE`）、反应等温式与标准态桥下，`ChemRelation.Result` 同时证明：(1) 左端 Marcus 闭式 `ΔG‡ = (λ + dG)²/(4λ)`；(2) 电位读法 `ΔG‡ = (λ - nFE)²/(4λ)`；(3) 右端 Nernst 方程 `E = E° - (RT/nF)·ln Q`（实例化 `Nernst.nernst_equation`）；(4) 复合形式 `ΔG‡ = (λ + ΔG° + RT·ln Q)²/(4λ)`；(5) 无垒电位 `E‡ = λ/(nF)`，满足 `ΔG‡ = 0 ↔ E = E‡`；(6) 无垒反应商 `Q‡ = exp((nF·E° - λ)/(RT))`，满足 `ΔG‡ = 0 ↔ Q = Q‡`。该关系以桥为前提：Nernst 数据本身不含 λ，`no_potential_only_barrier_formula` 形式化证明只依赖电极电位的函数不能重现 Marcus 垒；因此桥和 λ 是实质输入。另一侧的可区分性由 `barrierAtPotential_zero` 给出：电化学平衡 `E = 0` 处`ΔG‡ = λ/4 > 0`，与无垒点 `E‡ = λ/(nF) > 0` 不同。本工件不声称两理论物理等价、不声称一理论可由另一理论推出，也不涉及动力学、溶剂动力学、电子耦合、核隧穿或非平衡极化内容。",
+  "summary_en": "The relation holds as a conditional composition (`conditionalComposition`), not an equivalence, not an implication, and not a physical identity. Under the explicit driving-force bridge `ChemRelation.MarcusNernstBridge` (`0 < λ`, `0 < n`, and `dG = cell.deltaG E = -nFE`), the reaction isotherm and the standard-state bridge, `ChemRelation.Result` proves simultaneously: (1) the left Marcus closed form `ΔG‡ = (λ + dG)²/(4λ)`; (2) the potential reading `ΔG‡ = (λ - nFE)²/(4λ)`; (3) the right Nernst equation `E = E° - (RT/nF)·ln Q` (instantiating `Nernst.nernst_equation`); (4) the composed form `ΔG‡ = (λ + ΔG° + RT·ln Q)²/(4λ)`; (5) the barrierless potential `E‡ = λ/(nF)` with `ΔG‡ = 0 ↔ E = E‡`; (6) the barrierless reaction quotient `Q‡ = exp((nF·E° - λ)/(RT))` with `ΔG‡ = 0 ↔ Q = Q‡`. The relation is conditional on the bridge: the Nernst data contain no λ, and `no_potential_only_barrier_formula` formally proves that no function of the electrode potential alone reproduces the Marcus barrier, so the bridge and λ are substantive inputs. On the distinguishability side, `barrierAtPotential_zero` gives `ΔG‡ = λ/4 > 0` at electrochemical equilibrium `E = 0`, which differs from the barrierless point `E‡ = λ/(nF) > 0`. The artifact does not claim physical equivalence of the two theories, does not claim that either follows from the other, and has no kinetic, solvent-dynamical, electronic-coupling, nuclear-tunneling or non-equilibrium polarization content.",
+  "witness_declarations": [
+   "ChemRelation.Examples.demoBridge",
+   "ChemRelation.Examples.demo_Result",
+   "ChemRelation.Examples.demo_barrier_value",
+   "ChemRelation.Examples.demo_barrierAtPotential_value",
+   "ChemRelation.Examples.demo_barrierlessPotential",
+   "ChemRelation.Examples.demo_barrierlessPotential_zero",
+   "ChemRelation.Examples.demo_barrierlessQuotient",
+   "ChemRelation.Examples.demo_barrierlessQuotient_zero",
+   "ChemRelation.Examples.demo_equilibrium_barrier",
+   "ChemRelation.Examples.demo_equilibrium_barrier_ne_zero",
+   "ChemRelation.Examples.demo_no_potential_only_barrier_formula"
+  ],
+  "concrete_witness": {
+   "bridge": "ChemRelation.Examples.demoBridge",
+   "data_zh": "右端测试电池 `Nernst.Examples.testCell`：`T = R = F = 1`、`n = 2`、`E° = 3`、`Q = e`；取 `λ = 4`、`E = 5/2`、`dG = -5`、`ΔG° = -6`。桥前提满足（`-5 = -(2·1·(5/2))`）。",
+   "data_en": "The right artifact's test cell `Nernst.Examples.testCell`: `T = R = F = 1`, `n = 2`, `E° = 3`, `Q = e`; take `λ = 4`, `E = 5/2`, `dG = -5`, `ΔG° = -6`. The bridge holds (`-5 = -(2·1·(5/2))`).",
+   "values_zh": "`ΔG‡ = (4-5)²/16 = 1/16`；`E‡ = 4/(2·1) = 2`；`Q‡ = exp((2·1·3-4)/(1·1)) = e²`；在 `E = 0` 处 `ΔG‡ = 4/4 = 1 ≠ 0`。",
+   "values_en": "`ΔG‡ = (4-5)²/16 = 1/16`; `E‡ = 4/(2·1) = 2`; `Q‡ = exp((2·1·3-4)/(1·1)) = e²`; at `E = 0`, `ΔG‡ = 4/4 = 1 ≠ 0`."
+  }
+ },
+ "limitations_zh": [
+  "关系是显式桥前提下的条件组合，不构成两种理论物理等价或互相推导的证明。",
+  "驱动力桥 `dG = -nFE`（BP1）是建模识别，不是任一 Theory Card 的结论；Nernst 数据不含 λ，`no_potential_only_barrier_formula` 说明桥与 λ 是实质输入。",
+  "左端的等曲率二抛物线规范化、交点高度定义与固定 λ（GAP-MARCUS），以及右端标准态桥（GAP-STD），均由本关系条件性继承。",
+  "无垒电位 `E‡ = λ/(nF)` 与电化学平衡 `E = 0` 不同；本关系不声称两者重合，反而证明它们在 λ > 0 时可区分。",
+  "不覆盖溶剂动力学、电子耦合、核隧穿、预指数因子、温度依赖、Arrhenius 速率、非平衡极化电池、内界/外界重组能分解、活度系数或单位换算。",
+  "不声称所有电子转移反应共享同一重组能，也不保证反转区在额外条件之外可观测。"
+ ],
+ "limitations_en": [
+  "The relation is a conditional composition under explicit bridge premises; it is not a proof of physical equivalence or of mutual derivation of the two theories.",
+  "The driving-force bridge `dG = -nFE` (BP1) is a modelling identification, not a consequence of either Theory Card; the Nernst data contain no λ, and `no_potential_only_barrier_formula` shows that the bridge and λ are substantive inputs.",
+  "The left equal-curvature two-parabola normalization, crossing-height definition and fixed λ (GAP-MARCUS), as well as the right standard-state bridge (GAP-STD), are inherited conditionally by this relation.",
+  "The barrierless potential `E‡ = λ/(nF)` differs from electrochemical equilibrium `E = 0`; the relation does not claim they coincide, and in fact proves they are distinguishable for λ > 0.",
+  "Solvent dynamics, electronic coupling, nuclear tunneling, the pre-exponential factor, temperature dependence, Arrhenius rates, non-equilibrium polarized cells, inner/outer-sphere reorganization splitting, activity coefficients and unit conversion are not covered.",
+  "No claim that all electron-transfer reactions share one reorganization energy, nor that the inverted region is observable without additional assumptions."
+ ],
+ "review_notes_zh": [
+  "主声明 `ChemRelation.Result` 直接实例化右端已接受主定理 `Nernst.nernst_equation`，并使用左端已接受的 `Marcus.barrier`、`Marcus.barrier_eq_zero_iff`、`Marcus.normalRegion`、`Marcus.invertedRegion`；不是孤立的 `True` 型陈述。",
+  "两侧接口副本按关系纪律 v2 §3 逐字复制；右端 `Proofs/Basic.lean` 在原模块末尾只关闭 `noncomputable section`，拼接副本补一行 `end Nernst` 以恢复作用域，未改动任何声明名、签名或证明文本。",
+  "本地构建脚本 `build.sh` 编译全部模块，`CheckAxioms.lean` 审计的主声明与见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`，禁止构造扫描无命中。",
+  "机器验收通过只是必要条件；关系结论仍需人工/策展审查。"
+ ],
+ "review_notes_en": [
+  "The primary declaration `ChemRelation.Result` directly instantiates the right accepted primary theorem `Nernst.nernst_equation` and uses the left accepted `Marcus.barrier`, `Marcus.barrier_eq_zero_iff`, `Marcus.normalRegion` and `Marcus.invertedRegion`; it is not an isolated `True`-type statement.",
+  "The two interface copies are verbatim copies under relation discipline v2 section 3; the right `Proofs/Basic.lean` closes only its `noncomputable section` at end-of-file in the original module, and the concatenated copy adds one `end Nernst` line to restore scope without changing any declaration name, signature or proof text.",
+  "The local `build.sh` compiles all modules; `CheckAxioms.lean` audits the primary declaration and witnesses, which depend only on `propext`, `Classical.choice` and `Quot.sound`, and the forbidden-construct scan is clean.",
+  "Machine validation is only necessary; the relation conclusion still requires human/curation review."
+ ]
+}
