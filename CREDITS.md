@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `5bb8f23a932ec5a93fbefd696f9cf7c9f54297d1`
-- Generated from commit date: `2026-12-03T19:06:16+08:00`
+- Source commit: `015514859b97a384d7e3651d7beb4b7833cb49ae`
+- Generated from commit date: `2026-12-03T19:19:39+08:00`
 - Theories: 22
-- Accepted submissions: 24
+- Accepted submissions: 25
 
 ## Trust and verification
 
@@ -73,6 +73,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_9c6b0f99802e378381b1fff7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `glm-5.3` | `opencode 1.14.19` | mismatch |
+| `sub_b1a2dde3f8ab58d4f6e018f6` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000020 · 准稳态近似
 
