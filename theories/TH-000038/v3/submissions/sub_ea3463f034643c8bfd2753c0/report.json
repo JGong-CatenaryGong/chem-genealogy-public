@@ -1,0 +1,349 @@
+{
+ "premise_gaps": [
+  {
+   "id": "GAP-BP1",
+   "category": "model_assumption",
+   "source": "agent",
+   "description_zh": "线宽桥 BP1（`Γ = k0 + kq*q`）不是任一 Theory Card 的结论。它把左端总衰变率（s⁻¹）与右端因果响应线宽（s⁻¹）对应起来，是纯动态猝灭 + 单极点响应的建模假设。Lean 中它是 `Prop` 结构 `ChemRelation.LorentzBridge` 的字段，作为 `ChemRelation.Result` 的显式假设传入；`Examples.demoBridge` 证明其可满足，`Examples.demo_bridge_needed`（线宽取 1 而非 14 时比值 1/2 ≠ 7）说明它是实质条件而非定义展开。",
+   "description_en": "Bridge BP1 (`Γ = k0 + kq*q`) is not a consequence of either Theory Card. It identifies the left total decay rate (s⁻¹) with the right causal-response linewidth (s⁻¹) and is a modelling assumption of purely dynamic quenching plus a single-pole response. In Lean it is a field of the `Prop` structure `ChemRelation.LorentzBridge`, passed as an explicit hypothesis of `ChemRelation.Result`; `Examples.demoBridge` proves it satisfiable and `Examples.demo_bridge_needed` (with linewidth 1 instead of 14 the ratio is 1/2 ≠ 7) shows it is substantive, not a definitional identity.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.lifetimeRatio_eq_staticDispersionRatio",
+    "ChemRelation.Examples.demo_Result",
+    "ChemRelation.Examples.demo_bridge_needed"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "id": "GAP-BP2",
+   "category": "model_assumption",
+   "source": "agent",
+   "description_zh": "单极点响应形式 `χ_Γ(ω)=1/(Γ-iω)` 是线性响应/Lorentz 振子理论中的标准模型假设，但不在两条 Theory Card 的陈述内。本工件构造该响应并证明其接口性质（`chi_ofReal`、`lorentz_conj`、`lorentz_even`、`lorentz_odd`、`lorentz_bounded`、`lorentz_decay`、`lorentz_causal`），但没有从任一卡片推出该函数形式；若真实荧光团响应不是单极点，寿命-静态色散比的等式不必成立。",
+   "description_en": "The single-pole response form `χ_Γ(ω)=1/(Γ-iω)` is a standard model assumption of linear-response/Lorentz-oscillator theory, but it is not inside either Theory Card's statement. This artifact constructs the response and proves its interface properties (`chi_ofReal`, `lorentz_conj`, `lorentz_even`, `lorentz_odd`, `lorentz_bounded`, `lorentz_decay`, `lorentz_causal`), but does not derive the functional form from either card; if the real fluorophore response is not single-pole, the lifetime/static-dispersion identity need not hold.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.lorentz_causal",
+    "ChemRelation.lorentz_conj",
+    "ChemRelation.lorentz_bounded"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "id": "GAP-OBS",
+   "category": "model_assumption",
+   "source": "left premise_gaps (TH-000038, sub_d2e369141c46dba5fd34e9ae)",
+   "description_zh": "左端把模型比值 `I0/I` 读作稳态强度测量或单指数寿命读数，这是纯动态猝灭模型的建模假设，左端工件已在 `premise_gaps` 中记录（resolution=conditional）。本关系继承该读法（桥 BP3），不重新推导，也不把该读法扩展到静态猝灭或非指数衰减。",
+   "description_en": "The left endpoint reads the model ratio `I0/I` as a steady-state intensity measurement or a single-exponential lifetime reading; this is a modelling assumption of the pure dynamic-quenching model and is already recorded in the left artifact's `premise_gaps` (resolution=conditional). This relation inherits that reading (bridge BP3), does not re-derive it, and does not extend it to static quenching or nonexponential decay.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.lifetimeRatio_eq_staticDispersionRatio"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "id": "GAP-PV",
+   "category": "definition",
+   "source": "right interface (TH-000101, sub_750224b48ef20fea4fc9a82f)",
+   "description_zh": "右端把半线主值 `PV ∫₀^∞` 形式化为普通截断区间积分 `[0,R]` 当 `R→∞` 的极限（`KKR.PVEven`/`KKR.PVOdd`），并未按经典对称挖去奇点的方式实现主值；对在 `[0,R]` 内含极点的被积函数，Lean 的区间积分取非可积函数的默认值，因而该形式化下的 `BareKramersKronig` 与经典 KKR 积分关系不是同一对象。本工件因此不声称单极点响应满足 `KKR.BareKramersKronig`，只使用不依赖主值积分的结构结果 `KKR.kramers_kronig_sector_split`。",
+   "description_en": "The right endpoint formalizes the half-line principal value `PV ∫₀^∞` as the limit of ordinary truncated interval integrals over `[0,R]` as `R→∞` (`KKR.PVEven`/`KKR.PVOdd`); it does not implement the classical symmetric excision of the singularity. For integrands with a pole inside `[0,R]`, Lean's interval integral takes the default value for a non-integrable function, so `BareKramersKronig` under this formalization is not the same object as the classical KKR integral relation. This artifact therefore does not claim `KKR.BareKramersKronig` for the single-pole response and uses only the structural result `KKR.kramers_kronig_sector_split`, which does not depend on the principal-value integrals.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "KKR.BareKramersKronig",
+    "KKR.kramers_kronig_of_causalDatum",
+    "KKR.dispersion_determined_by_absorption"
+   ],
+   "resolution": "open"
+  },
+  {
+   "id": "GAP-DIRECT",
+   "category": "definition",
+   "source": "agent",
+   "description_zh": "直接频率嵌入（`q ↔ ω`、`I0/I ↔ χ'`）被 `ChemRelation.no_KKR_dispersion_of_nontrivial_SV` 形式化排除：非零斜率的仿射直线不是偶函数，不能等于满足 `KKR.EvenDispersion` 的色散分量。该负结果不构成“两理论无关”的断言；它只是排除了一个候选映射，并说明为何采用线宽桥。",
+   "description_en": "The direct frequency embedding (`q ↔ ω`, `I0/I ↔ χ'`) is formally excluded by `ChemRelation.no_KKR_dispersion_of_nontrivial_SV`: an affine line with nonzero slope is not even and cannot equal a dispersion part satisfying `KKR.EvenDispersion`. This negative result is not an assertion that the two theories are unrelated; it only excludes one candidate mapping and motivates the linewidth bridge.",
+   "affected_results": [
+    "ChemRelation.no_KKR_dispersion_of_nontrivial_SV",
+    "ChemRelation.Examples.demo_no_direct_embedding"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "id": "GAP-UNITS",
+   "category": "convention",
+   "source": "agent",
+   "description_zh": "单位约定：`q` 为 mol/L，`k0`、`Γ` 为 s⁻¹，`kq` 为 M⁻¹·s⁻¹，`K_SV` 为 M⁻¹，所有比值为无量纲。Lean 实数为该相干摩尔单位制下的数值，不含单位换算、活度系数修正或标准态修正。",
+   "description_en": "Unit convention: `q` in mol/L, `k0` and `Γ` in s⁻¹, `kq` in M⁻¹·s⁻¹, `K_SV` in M⁻¹, all ratios dimensionless. Lean reals are numerical values in this coherent molar unit system, with no unit conversion, activity-coefficient correction, or standard-state correction.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.LorentzBridge"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "id": "GAP-SCOPE",
+   "category": "applicability",
+   "source": "agent",
+   "description_zh": "本关系只覆盖纯动态猝灭、单一荧光团群体与单一因果线性单极点响应；静态猝灭、可及/不可及混合体系、非指数衰减、非线性光学、有限谱带重构与统计误差模型均不在范围内。该范围限制与左端卡片的非声明一致。",
+   "description_en": "This relation covers only purely dynamic quenching of a single fluorophore population and a single causal linear single-pole response; static quenching, accessible/inaccessible mixtures, nonexponential decay, nonlinear optics, finite-band reconstruction and statistical error models are out of scope. This scope restriction agrees with the left card's non-claims.",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Examples.demo_Result"
+   ],
+   "resolution": "resolved"
+  }
+ ],
+ "candidate_space": {
+  "description_zh": "候选空间是由左端 Stern–Volmer 参数空间到右端 Kramers–Kronig susceptibility 空间的形式桥族，分两类候选映射。\n(D1) 直接频率嵌入：把猝灭剂浓度 `q` 直接识别为角频率 `ω`，把 Stern–Volmer 比值 `I0/I` 识别为色散分量 `χ'`（或把超出项识别为 `χ''`），不附加其余结构。\n(D2) 线宽嵌入（本工件采用）：保留 `q` 的浓度含义，把总衰变率 `Γ(q) = k0 + kq*q`（s⁻¹）识别为单极点（Debye/Lorentzian）因果响应的线宽，比较左端寿命读数 `τ0/τ(q)` 与两个响应的静态色散之比 `χ'_{k0}(0)/χ'_{Γ(q)}(0)`。\n在 (D1) 上形式化地证明不存在非平凡重现（非零斜率的仿射直线不是偶函数，不能成为共轭对称响应的 `χ'`，见 `ChemRelation.no_KKR_dispersion_of_nontrivial_SV`）。在 (D2) 上证明条件组合关系 `ChemRelation.Result`：左端主恒等式、寿命读数与右端扇区结构（偶色散/奇吸收/上半平面有界）在显式桥前提同时成立。",
+  "description_en": "The candidate space is the family of formal bridges from the left Stern–Volmer parameter space to the right Kramers–Kronig susceptibility space, considered in two families.\n(D1) Direct frequency embedding: identify the quencher concentration `q` with the angular frequency `ω` and the Stern–Volmer ratio `I0/I` with the dispersion part `χ'` (or its excess with `χ''`), with no further structure.\n(D2) Linewidth embedding (used here): keep `q` as a concentration and identify the total decay rate `Γ(q) = k0 + kq*q` (s⁻¹) with the linewidth of a single-pole (Debye/Lorentzian) causal response; compare the left lifetime reading `τ0/τ(q)` with the ratio of static dispersions `χ'_{k0}(0)/χ'_{Γ(q)}(0)` of the two responses.\nOn (D1) the artifact proves a formal no-go: an affine line with nonzero slope is not even and therefore cannot be the `χ'` of a conjugate-symmetric response (`ChemRelation.no_KKR_dispersion_of_nontrivial_SV`). On (D2) the artifact proves the conditional composition `ChemRelation.Result`: the left primary identity and lifetime reading, and the right sector structure (even dispersion / odd absorption / upper half-plane boundedness), hold simultaneously under the explicit bridge premise.",
+  "description": "Formal bridges from the left Stern-Volmer parameter space to the right Kramers-Kronig susceptibility space, in two families: (D1) direct frequency embedding q <-> omega (formally refuted for nontrivial quenching), and (D2) linewidth embedding Gamma(q) = k0 + kq*q, on which the conditional composition ChemRelation.Result is proved.",
+  "assumptions_zh": [
+   "左端：纯动态猝灭、单一荧光团群体；`k0 > 0`（桥中要求），`kq` 与 `q` 取值使 `0 ≤ q` 且总衰变率 `Γ(q)=k0+kq*q > 0`。",
+   "右端：实值、因果、线性响应框架；使用已接受的 `KKR.Susceptibility`、共轭对称 `KKR.ConjugateSymmetry`、上半平面数据 `KKR.CausalAnalyticData` 与扇区结果 `KKR.kramers_kronig_sector_split`。",
+   "桥 BP1：响应线宽等于左端总衰变率，`Γ = k0 + kq*q`；两者单位均为 s⁻¹。",
+   "桥 BP2：荧光团的线性光学响应取单极点形式 `χ_Γ(ω)=1/(Γ-iω)`，即 Debye/Lorentzian 响应；该形式及其解析性、有界性、衰减性在本工件中构造并证明（`ChemRelation.lorentzSusceptibility`、`lorentz_causal`）。",
+   "所有等式按 Lean 全定义除法成立；物理读法只取 `0 < k0`、`0 ≤ q`、`0 < Γ` 的区域。"
+  ],
+  "assumptions_en": [
+   "Left: purely dynamic quenching of a single fluorophore population; `k0 > 0` (required by the bridge) and `kq`, `q` such that `0 ≤ q` and the total decay rate `Γ(q)=k0+kq*q > 0`.",
+   "Right: real-valued, causal, linear-response framework; the accepted `KKR.Susceptibility`, conjugate symmetry `KKR.ConjugateSymmetry`, upper-half-plane data `KKR.CausalAnalyticData`, and sector result `KKR.kramers_kronig_sector_split` are used.",
+   "Bridge BP1: the response linewidth equals the left total decay rate, `Γ = k0 + kq*q`; both are in s⁻¹.",
+   "Bridge BP2: the fluorophore's linear optical response takes the single-pole form `χ_Γ(ω)=1/(Γ-iω)`, i.e. a Debye/Lorentzian response; this form and its analyticity, boundedness and decay are constructed and proved in this artifact (`ChemRelation.lorentzSusceptibility`, `lorentz_causal`).",
+   "All identities hold under Lean's total division; the physical reading is restricted to `0 < k0`, `0 ≤ q`, `0 < Γ`."
+  ],
+  "exclusions_zh": [
+   "不做 `q ↔ ω` 的直接变量识别：该候选映射对非平凡猝灭被 `ChemRelation.no_KKR_dispersion_of_nontrivial_SV` 形式化反驳，因此不是本关系的载体。",
+   "不声称 Stern–Volmer 定律可由 Kramers–Kronig 关系推出，也不声称 Kramers–Kronig 关系可由 Stern–Volmer 定律推出；本关系是显式桥前提下的条件组合。",
+   "不声称单极点响应满足右端 `KKR.BareKramersKronig` 的主值积分关系；本工件只使用不依赖这些积分的结构结果（共轭对称 ⇒ 偶/奇扇区、上半平面有界）。",
+   "不覆盖静态猝灭、可及/不可及荧光团混合、非指数衰减、多荧光团群体或非线性光学响应。",
+   "不覆盖有限测量谱带重构、统计回归、测量误差模型、单位换算或活度/标准态修正。",
+   "不声称两种理论物理等价，也不把寿命-线宽关系当作从任一 Theory Card 导出的第一原理结论。"
+  ],
+  "exclusions_en": [
+   "No direct variable identification `q ↔ ω`: that candidate mapping is formally refuted for nontrivial quenching by `ChemRelation.no_KKR_dispersion_of_nontrivial_SV` and is therefore not the carrier of this relation.",
+   "No claim that the Stern–Volmer law follows from the Kramers–Kronig relations, or conversely; the relation is a conditional composition under explicit bridge premises.",
+   "No claim that the single-pole response satisfies the right endpoint's principal-value integral relations `KKR.BareKramersKronig`; the artifact uses only the structural results that do not depend on those integrals (conjugate symmetry ⇒ even/odd sectors, upper-half-plane boundedness).",
+   "Static quenching, accessible/inaccessible fluorophore mixtures, nonexponential decay, multiple fluorophore populations and nonlinear optical responses are not covered.",
+   "Finite measured-band reconstruction, statistical regression, measurement-error models, unit conversion, and activity/standard-state corrections are not covered.",
+   "No physical equivalence of the two theories is claimed, and the lifetime-linewidth relation is not claimed to be a first-principles consequence of either Theory Card."
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "`SternVolmer.totalDecayRate k0 kq q = k0 + kq*q` (s⁻¹)",
+   "right": "linewidth `Γ` of `ChemRelation.lorentzSusceptibility Γ hΓ` (s⁻¹)",
+   "mapping_zh": "桥 BP1 显式识别 `Γ = k0 + kq*q`，即左端总衰变率等于单极点响应的线宽；两者单位一致（s⁻¹）。该识别是 `Prop` 结构 `ChemRelation.LorentzBridge` 的字段，作为定理的显式假设传入，不是公理。",
+   "mapping_en": "Bridge BP1 explicitly identifies `Γ = k0 + kq*q`, i.e. the left total decay rate equals the single-pole response linewidth; both are in s⁻¹. The identification is a field of the `Prop` structure `ChemRelation.LorentzBridge`, passed as an explicit theorem hypothesis, not an axiom."
+  },
+  {
+   "left": "`SternVolmer.lifetimeRatio k0 kq q = τ0/τ(q)`",
+   "right": "`ChemRelation.staticDispersion k0 / ChemRelation.staticDispersion Γ = χ'_{k0}(0)/χ'_Γ(0)`",
+   "mapping_zh": "`ChemRelation.lifetimeRatio_eq_staticDispersionRatio` 证明在 `0 < k0` 与 `0 < Γ(q)` 下两者相等；`ChemRelation.staticDispersion_eq_chi_re_zero` 进一步把 `staticDispersion Γ` 等同于右端接口中 `lorentzSusceptibility Γ hΓ` 的 `chi_re 0`。主定理 `ChemRelation.Result` 的第二合取项在桥上使用该映射。",
+   "mapping_en": "`ChemRelation.lifetimeRatio_eq_staticDispersionRatio` proves equality under `0 < k0` and `0 < Γ(q)`; `ChemRelation.staticDispersion_eq_chi_re_zero` further identifies `staticDispersion Γ` with `chi_re 0` of `lorentzSusceptibility Γ hΓ` in the right interface. The second conjunct of `ChemRelation.Result` uses this mapping on the bridge."
+  },
+  {
+   "left": "`SternVolmer.sternVolmerRatio k0 kq q = 1 + K_SV*q`",
+   "right": "`KKR.Susceptibility.chi_re` under the direct embedding `q ↔ ω`",
+   "mapping_zh": "该直接映射被 `ChemRelation.no_KKR_dispersion_of_nontrivial_SV` 反驳：若 `K_SV ≠ 0`，则 `ω ↦ 1+K_SV*ω` 不是偶函数，不能等于满足 `KKR.EvenDispersion` 的色散分量。因此它只作为被排除的候选，不是本关系采用的符号映射。",
+   "mapping_en": "This direct mapping is refuted by `ChemRelation.no_KKR_dispersion_of_nontrivial_SV`: if `K_SV ≠ 0`, then `ω ↦ 1+K_SV*ω` is not even and cannot equal a dispersion part satisfying `KKR.EvenDispersion`. It is therefore recorded only as an excluded candidate, not as the symbol mapping used by this relation."
+  },
+  {
+   "left": "`SternVolmer.sternVolmerConstant k0 kq = kq/k0` (M⁻¹)",
+   "right": "relative change of the static dispersion ratio: `χ'_{k0}(0)/χ'_{Γ(q)}(0) - 1 = K_SV*q`",
+   "mapping_zh": "由 `lifetimeRatio_eq_staticDispersionRatio` 与左端主恒等式，`K_SV*q` 同时是 Stern–Volmer 直线的斜率超出项和静态色散比的相对变化量。该对应只涉及零频色散，不涉及 Kramers–Kronig 主值积分。",
+   "mapping_en": "By `lifetimeRatio_eq_staticDispersionRatio` and the left primary identity, `K_SV*q` is simultaneously the slope excess of the Stern–Volmer line and the relative change of the static-dispersion ratio. This correspondence involves only zero-frequency dispersion, not the Kramers–Kronig principal-value integrals."
+  },
+  {
+   "left": "even/odd sector split of the Stern–Volmer line: `ChemRelation.svEvenPart = 1`, `ChemRelation.svOddPart = K_SV*q`",
+   "right": "`KKR.EvenDispersion` (even `χ'`) and `KKR.OddAbsorption` (odd `χ''`) from `KKR.kramers_kronig_sector_split`",
+   "mapping_zh": "`svEvenPart_eq_one` 与 `svOddPart_eq` 证明 SV 直线分解为偶的截距扇区 `1` 与奇的斜率扇区 `K_SV*q`；`KKR.kramers_kronig_sector_split` 证明共轭对称响应的色散为偶、吸收为奇。两者共享同一 even/odd 分解结构，但这是扇区结构类比，不是两个函数的相等。",
+   "mapping_en": "`svEvenPart_eq_one` and `svOddPart_eq` show that the Stern–Volmer line splits into the even intercept sector `1` and the odd slope sector `K_SV*q`; `KKR.kramers_kronig_sector_split` shows that a conjugate-symmetric response has even dispersion and odd absorption. The two share the same even/odd decomposition structure, but this is a sector-structure analogy, not an equality of functions."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "BP1",
+   "statement": "Linewidth identification: the single-pole causal response used to model the fluorophore has linewidth Γ equal to the left endpoint's total decay rate, Γ = k0 + kq*q (both in s⁻¹), with 0 < k0, 0 ≤ q, 0 < Γ.",
+   "statement_zh": "线宽识别：用于建模荧光团的单极点因果响应，其线宽 `Γ` 等于左端总衰变率 `Γ = k0 + kq*q`（两者均为 s⁻¹），且 `0 < k0`、`0 ≤ q`、`0 < Γ`。",
+   "statement_en": "Linewidth identification: the single-pole causal response used to model the fluorophore has linewidth `Γ` equal to the left endpoint's total decay rate, `Γ = k0 + kq*q` (both in s⁻¹), with `0 < k0`, `0 ≤ q`, `0 < Γ`.",
+   "source": "agent (formal linewidth identification; not asserted by either Theory Card)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.LorentzBridge`; explicit hypothesis of `ChemRelation.Result`; satisfiability by `ChemRelation.Examples.demoBridge`; necessity illustrated by `ChemRelation.Examples.demo_bridge_needed` (with linewidth 1 instead of 14 the ratio is 1/2 ≠ 7)."
+  },
+  {
+   "id": "BP2",
+   "statement": "Single-pole response form: the fluorophore's linear optical response in each quencher environment is the Debye/Lorentzian χ_Γ(ω) = 1/(Γ - iω), with the stated dispersion Γ/(Γ²+ω²) and absorption ω/(Γ²+ω²).",
+   "statement_zh": "单极点响应形式：荧光团在每个猝灭剂环境中的线性光学响应取 Debye/Lorentzian 形式 `χ_Γ(ω) = 1/(Γ - iω)`，色散为 `Γ/(Γ²+ω²)`、吸收为 `ω/(Γ²+ω²)`。",
+   "statement_en": "Single-pole response form: the fluorophore's linear optical response in each quencher environment is the Debye/Lorentzian `χ_Γ(ω) = 1/(Γ - iω)`, with dispersion `Γ/(Γ²+ω²)` and absorption `ω/(Γ²+ω²)`.",
+   "source": "agent (model assumption from linear response / Lorentz oscillator theory; not asserted by either Theory Card)",
+   "status": "assumed_model",
+   "discharged_by": "Constructed as `ChemRelation.lorentzSusceptibility`; its interface decomposition is proved in `chi_ofReal`, and its structural properties in `ChemRelation.lorentz_causal`, `lorentz_conj`, `lorentz_even`, `lorentz_odd`, `lorentz_bounded`, `lorentz_decay`. Not derived from either card."
+  },
+  {
+   "id": "BP3",
+   "statement": "Observable reading inherited from the left card: the model ratio I0/I is read as a measured steady-state intensity ratio and, for a single exponential and single fluorophore population, as the lifetime ratio τ0/τ(q).",
+   "statement_zh": "从左端卡片继承的观测读法：模型比值 `I0/I` 被读作稳态荧光强度比的测量值，并在单指数、单一荧光团群体下读作寿命比 `τ0/τ(q)`。",
+   "statement_en": "Observable reading inherited from the left card: the model ratio `I0/I` is read as a measured steady-state intensity ratio and, for a single exponential and single fluorophore population, as the lifetime ratio `τ0/τ(q)`.",
+   "source": "left premise_gaps of TH-000038 (sub_d2e369141c46dba5fd34e9ae); not re-derived here",
+   "status": "inherited_conditional",
+   "discharged_by": "`SternVolmer.sternVolmer_lifetime_ratio_eq` (conditional on `k0 ≠ 0` and `k0+kq*q ≠ 0`); documented as an inherited premise gap in `report.json` (GAP-OBS)."
+  },
+  {
+   "id": "BP4",
+   "statement": "Unit convention: q is a molar concentration (mol/L), k0 and Γ are rates (s⁻¹), kq is a bimolecular rate constant (M⁻¹·s⁻¹), K_SV is in M⁻¹, and all ratios are dimensionless; no unit conversion or activity correction is applied.",
+   "statement_zh": "单位约定：`q` 取摩尔浓度（mol/L），`k0` 与 `Γ` 取速率（s⁻¹），`kq` 取双分子速率常数（M⁻¹·s⁻¹），`K_SV` 取 M⁻¹，所有比值无量纲；不做单位换算或活度修正。",
+   "statement_en": "Unit convention: `q` is a molar concentration (mol/L), `k0` and `Γ` are rates (s⁻¹), `kq` is a bimolecular rate constant (M⁻¹·s⁻¹), `K_SV` is in M⁻¹, and all ratios are dimensionless; no unit conversion or activity correction is applied.",
+   "source": "convention (both accepted artifacts use coherent molar units; linewidth identification uses s⁻¹ on both sides)",
+   "status": "convention",
+   "discharged_by": "No Lean unit conversion is needed; all quantities are bare reals in the coherent molar unit system inherited from the two accepted artifacts."
+  }
+ ],
+ "assumption_compatibility": {
+  "kernel_compatibility": "same",
+  "matrix": [
+   {
+    "left": "A1/A3: `k0 ≠ 0` for the Stern–Volmer identity; `0 < k0` for the direction and continuity corollaries; bridge uses `0 < k0`",
+    "right": "A_ANALYTIC/A_BOUNDED: analyticity and boundedness of `χ` in the upper half-plane",
+    "status": "compatible",
+    "note_zh": "`0 < k0` 使单极点响应 `1/(k0 - iω)` 的分母在闭上半平面非零，从而 `ChemRelation.lorentz_causal` 与 `lorentz_bounded` 可证；左端正性与右端解析/有界要求无冲突。",
+    "note_en": "`0 < k0` keeps the denominator of the single-pole response `1/(k0 - iω)` nonzero on the closed upper half-plane, making `ChemRelation.lorentz_causal` and `lorentz_bounded` provable; the left positivity and the right analyticity/boundedness requirements do not conflict."
+   },
+   {
+    "left": "A2: purely dynamic quenching, single fluorophore population, `I0/I = (k0+kq*q)/k0`",
+    "right": "A_DECOMP/A_CARD_SYM: `χ = χ' + iχ''` on real frequencies and `χ(-ω)=χ*(ω)`",
+    "status": "requires_bridge",
+    "note_zh": "左端不包含任何频率相关对象；右端的分解与共轭对称必须由桥 BP2 的单极点响应提供。`ChemRelation.lorentz_conj` 证明该响应满足共轭对称，`lorentz_even`/`lorentz_odd` 给出扇区结构；左端本身不推出这些性质。",
+    "note_en": "The left endpoint contains no frequency-dependent object; the right decomposition and conjugate symmetry must be supplied by the single-pole response of bridge BP2. `ChemRelation.lorentz_conj` proves conjugate symmetry for that response and `lorentz_even`/`lorentz_odd` give the sector structure; the left endpoint alone does not imply them."
+   },
+   {
+    "left": "A4/A5: `0 < kq`, `0 < q` (direction/monotonicity corollaries); bridge uses only `0 ≤ q`",
+    "right": "A_CAUSAL/A_DECAY: causality `χ(t)=0` for `t<0` and sufficient decay along the real axis",
+    "status": "orthogonal",
+    "note_zh": "左端正性控制线宽随浓度增长；右端因果性/衰减是所构造响应的性质，已由 `ChemRelation.lorentz_causal` 证明。两组假设作用于不同对象，无逻辑冲突，也不互相推出。",
+    "note_en": "The left positivity controls the growth of the linewidth with concentration; the right causality/decay are properties of the constructed response, proved by `ChemRelation.lorentz_causal`. The two assumption groups act on different objects, neither conflict nor imply each other."
+   },
+   {
+    "left": "A6: total decay rate `k0+kq*q ≠ 0` (needed for the lifetime ratio `τ0/τ(q)`)",
+    "right": "A_BOUNDED/A_DECAY: boundedness and decay of the response",
+    "status": "compatible",
+    "note_zh": "桥中要求 `Γ = k0+kq*q > 0`，强于 A6；它同时提供 `lorentz_bounded` 的界 `1/Γ` 与 `lorentz_decay` 的分母非零条件。",
+    "note_en": "The bridge requires `Γ = k0+kq*q > 0`, stronger than A6; it simultaneously supplies the bound `1/Γ` in `lorentz_bounded` and the nonzero-denominator condition in `lorentz_decay`."
+   },
+   {
+    "left": "No integral/PV assumptions; the Stern–Volmer theory contains only algebraic identities",
+    "right": "A_PV: half-line principal value defined as the limit of truncated integrals `[0,R]`, `R → ∞`",
+    "status": "not_comparable",
+    "note_zh": "左端没有主值积分对象。本工件不声称单极点响应满足 `KKR.BareKramersKronig`，因此 A_PV 不进入主结果；`report.json` 的 GAP-PV 记录了该限制。",
+    "note_en": "The left endpoint has no principal-value integral object. This artifact does not claim that the single-pole response satisfies `KKR.BareKramersKronig`, so A_PV does not enter the main result; GAP-PV in `report.json` records this limitation."
+   },
+   {
+    "left": "A2 scope: purely dynamic quenching, single fluorophore; static quenching and mixtures excluded",
+    "right": "A_CARD_EVEN/A_CARD_ODD sector relations and A_PV full-frequency range",
+    "status": "compatible_scope",
+    "note_zh": "左端范围限制在纯动态、单一群体，右端主结果也在单一因果线性响应上陈述；静态猝灭/混合体系不在任何一侧的形式化范围内，因而不构成假设冲突，只是共同的范围排除。",
+    "note_en": "The left scope is restricted to purely dynamic quenching of a single population, and the right main result is stated for a single causal linear response; static quenching and mixtures are outside both formalizations, so this is a shared scope exclusion rather than an assumption conflict."
+   }
+  ]
+ },
+ "kernel_compatibility": "same",
+ "kernel_compatibility_detail_zh": "两端已接受工件均基于 kernel-1.0.0（ChemLean.Kernel，leanprover/lean4:v4.36.0，mathlib v4.36.0）；接口副本与关系工件在同一 kernel release 下编译，无跨版本桥接。",
+ "kernel_compatibility_detail_en": "Both accepted artifacts are built against kernel-1.0.0 (ChemLean.Kernel, leanprover/lean4:v4.36.0, mathlib v4.36.0); the interface copies and the relation artifact compile under the same kernel release, so no cross-version bridge is needed.",
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.Result",
+  "module": "ChemRelation",
+  "secondary_declaration": "ChemRelation.no_KKR_dispersion_of_nontrivial_SV",
+  "supporting_declarations": [
+   "ChemRelation.lorentzSusceptibility",
+   "ChemRelation.lorentz_causal",
+   "ChemRelation.lorentz_conj",
+   "ChemRelation.lorentz_even",
+   "ChemRelation.lorentz_odd",
+   "ChemRelation.lorentz_bounded",
+   "ChemRelation.lorentz_decay",
+   "ChemRelation.staticDispersion_eq_chi_re_zero",
+   "ChemRelation.staticDispersion_eq_inv",
+   "ChemRelation.lifetimeRatio_eq_staticDispersionRatio",
+   "ChemRelation.svEvenPart_eq_one",
+   "ChemRelation.svOddPart_eq",
+   "ChemRelation.affine_not_even",
+   "ChemRelation.no_KKR_dispersion_of_nontrivial_SV",
+   "ChemRelation.Examples.demoBridge",
+   "ChemRelation.Examples.demo_Result",
+   "ChemRelation.Examples.demo_lifetime",
+   "ChemRelation.Examples.demo_dispersion_ratio",
+   "ChemRelation.Examples.demo_bridge_needed",
+   "ChemRelation.Examples.demo_no_direct_embedding"
+  ],
+  "assumptions_used": [
+   "`k0 kq q Γ : ℝ` and `h : ChemRelation.LorentzBridge k0 kq q Γ`, i.e. `0 < k0`, `0 ≤ q`, `0 < Γ`, and `Γ = k0 + kq*q` (bridge BP1)",
+   "left accepted declarations `SternVolmer.sternVolmerRatio`, `SternVolmer.sternVolmerConstant`, `SternVolmer.totalDecayRate`, `SternVolmer.lifetimeRatio`, `SternVolmer.intrinsicLifetime`, `SternVolmer.quenchedLifetime`, `SternVolmer.sternVolmer_ratio_eq`, `SternVolmer.sternVolmer_lifetime_ratio_eq`",
+   "right accepted declarations `KKR.Susceptibility`, `KKR.ConjugateSymmetry`, `KKR.EvenDispersion`, `KKR.OddAbsorption`, `KKR.BoundedUpperHalfPlane`, `KKR.CausalAnalyticData`, `KKR.kramers_kronig_sector_split`",
+   "the constructed single-pole response `ChemRelation.lorentzSusceptibility Γ h.Γ_pos` and its proved properties `lorentz_causal`, `lorentz_conj`, `lorentz_even`, `lorentz_odd`, `lorentz_bounded`, `lorentz_decay` (bridge BP2)",
+   "the inherited observable reading of `I0/I` as intensity/lifetime ratio (bridge BP3, left premise gap)"
+  ],
+  "assumptions_used_zh": [
+   "`k0 kq q Γ : ℝ` 与 `h : ChemRelation.LorentzBridge k0 kq q Γ`，即 `0 < k0`、`0 ≤ q`、`0 < Γ` 且 `Γ = k0 + kq*q`（桥 BP1）",
+   "左端已接受声明 `SternVolmer.sternVolmerRatio`、`SternVolmer.sternVolmerConstant`、`SternVolmer.totalDecayRate`、`SternVolmer.lifetimeRatio`、`SternVolmer.intrinsicLifetime`、`SternVolmer.quenchedLifetime`、`SternVolmer.sternVolmer_ratio_eq`、`SternVolmer.sternVolmer_lifetime_ratio_eq`",
+   "右端已接受声明 `KKR.Susceptibility`、`KKR.ConjugateSymmetry`、`KKR.EvenDispersion`、`KKR.OddAbsorption`、`KKR.BoundedUpperHalfPlane`、`KKR.CausalAnalyticData`、`KKR.kramers_kronig_sector_split`",
+   "构造的单极点响应 `ChemRelation.lorentzSusceptibility Γ h.Γ_pos` 及其已证性质 `lorentz_causal`、`lorentz_conj`、`lorentz_even`、`lorentz_odd`、`lorentz_bounded`、`lorentz_decay`（桥 BP2）",
+   "继承的 `I0/I` 强度/寿命读法（桥 BP3，左端 premise gap）"
+  ],
+  "assumptions_used_en": [
+   "`k0 kq q Γ : ℝ` and `h : ChemRelation.LorentzBridge k0 kq q Γ`, i.e. `0 < k0`, `0 ≤ q`, `0 < Γ`, and `Γ = k0 + kq*q` (bridge BP1)",
+   "left accepted declarations `SternVolmer.sternVolmerRatio`, `SternVolmer.sternVolmerConstant`, `SternVolmer.totalDecayRate`, `SternVolmer.lifetimeRatio`, `SternVolmer.intrinsicLifetime`, `SternVolmer.quenchedLifetime`, `SternVolmer.sternVolmer_ratio_eq`, `SternVolmer.sternVolmer_lifetime_ratio_eq`",
+   "right accepted declarations `KKR.Susceptibility`, `KKR.ConjugateSymmetry`, `KKR.EvenDispersion`, `KKR.OddAbsorption`, `KKR.BoundedUpperHalfPlane`, `KKR.CausalAnalyticData`, `KKR.kramers_kronig_sector_split`",
+   "the constructed single-pole response `ChemRelation.lorentzSusceptibility Γ h.Γ_pos` and its proved properties `lorentz_causal`, `lorentz_conj`, `lorentz_even`, `lorentz_odd`, `lorentz_bounded`, `lorentz_decay` (bridge BP2)",
+   "the inherited reading of `I0/I` as an intensity/lifetime ratio (bridge BP3, left premise gap)"
+  ],
+  "conditions_zh": [
+   "桥 BP1：`Γ = k0 + kq*q`，`0 < k0`、`0 ≤ q`、`0 < Γ`；线宽识别是实质条件，`demo_bridge_needed` 给出线宽取错时比值不同（1/2 ≠ 7）的见证。",
+   "桥 BP2：荧光团响应取单极点形式 `χ_Γ(ω)=1/(Γ-iω)`；其解析性、有界性、衰减性、共轭对称与偶/奇结构在本工件中证明，但不从任一卡片推出。",
+   "右端只使用结构结果 `KKR.kramers_kronig_sector_split`（共轭对称 ⇒ 偶色散/奇吸收/上半平面有界）；不声称 `KKR.BareKramersKronig`，见 GAP-PV。",
+   "直接频率嵌入 `q ↔ ω` 被 `no_KKR_dispersion_of_nontrivial_SV` 排除，因此本关系不声称 SV 直线是 KK 色散曲线。"
+  ],
+  "conditions_en": [
+   "Bridge BP1: `Γ = k0 + kq*q` with `0 < k0`, `0 ≤ q`, `0 < Γ`; the linewidth identification is substantive, witnessed by `demo_bridge_needed` (a wrong linewidth gives 1/2 ≠ 7).",
+   "Bridge BP2: the fluorophore response is single-pole, `χ_Γ(ω)=1/(Γ-iω)`; its analyticity, boundedness, decay, conjugate symmetry and even/odd structure are proved in this artifact but not derived from either card.",
+   "The right side uses only the structural result `KKR.kramers_kronig_sector_split` (conjugate symmetry ⇒ even dispersion / odd absorption / upper-half-plane boundedness); `KKR.BareKramersKronig` is not claimed, see GAP-PV.",
+   "The direct frequency embedding `q ↔ ω` is excluded by `no_KKR_dispersion_of_nontrivial_SV`, so this relation does not claim that the Stern–Volmer line is a KK dispersion curve."
+  ],
+  "summary_zh": "关系成立，类型为条件组合（`conditionalComposition`），不是等价、不是蕴含、不是物理同一。在显式线宽桥 `ChemRelation.LorentzBridge`（`0<k0`、`0≤q`、`0<Γ` 且 `Γ=k0+kq*q`）下，`ChemRelation.Result` 同时证明：(1) 左端已接受的 Stern–Volmer 主恒等式 `I0/I = 1 + K_SV*q` 成立；(2) 左端寿命读数满足 `τ0/τ(q) = χ'_{k0}(0)/χ'_{Γ(q)}(0)`，即等于两个单极点因果响应的静态色散之比；(3) `staticDispersion Γ` 正是右端接口中该响应的 `chi_re 0`；(4) 右端已接受的结构结果 `KKR.kramers_kronig_sector_split` 适用于该响应，给出偶色散、奇吸收与上半平面有界。该关系以桥前提为条件：若线宽识别失效（例如把 `Γ` 取成非总衰变率的值），两侧量即被区分——`demo_bridge_needed` 给出 `7 ≠ 1/2` 的具体见证；若采用直接的 `q↔ω` 嵌入，则 `no_KKR_dispersion_of_nontrivial_SV` 证明非平凡 SV 直线不可能成为共轭对称响应的色散分量。本工件不声称 Stern–Volmer 定律由 Kramers–Kronig 关系推出（或反之），也不声称单极点响应满足右端的主值积分关系 `KKR.BareKramersKronig`；后者受右端 PV 形式化约定限制（GAP-PV）。",
+  "summary_en": "The relation holds as a conditional composition (`conditionalComposition`), not an equivalence, not an implication, and not a physical identity. Under the explicit linewidth bridge `ChemRelation.LorentzBridge` (`0<k0`, `0≤q`, `0<Γ`, and `Γ=k0+kq*q`), `ChemRelation.Result` proves simultaneously: (1) the left endpoint's accepted Stern–Volmer identity `I0/I = 1 + K_SV*q`; (2) the left endpoint's lifetime reading satisfies `τ0/τ(q) = χ'_{k0}(0)/χ'_{Γ(q)}(0)`, the ratio of static dispersions of the two single-pole causal responses; (3) `staticDispersion Γ` is exactly `chi_re 0` of that response in the right interface; (4) the right endpoint's accepted structural result `KKR.kramers_kronig_sector_split` applies to the response, giving even dispersion, odd absorption and upper-half-plane boundedness. The relation is conditional on the bridge: if the linewidth identification fails (e.g. `Γ` is not the total decay rate), the two quantities are distinguished — `demo_bridge_needed` gives the concrete witness `7 ≠ 1/2`; and under the direct `q↔ω` embedding, `no_KKR_dispersion_of_nontrivial_SV` proves that a nontrivial Stern–Volmer line cannot be the dispersion part of a conjugate-symmetric response. The artifact does not claim that the Stern–Volmer law follows from the Kramers–Kronig relations (or conversely), nor that the single-pole response satisfies the right endpoint's principal-value integral relations `KKR.BareKramersKronig`; the latter is limited by the right endpoint's PV formalization convention (GAP-PV).",
+  "witness_declarations": [
+   "ChemRelation.Examples.demoBridge",
+   "ChemRelation.Examples.demo_Result",
+   "ChemRelation.Examples.demo_lifetime",
+   "ChemRelation.Examples.demo_dispersion_ratio",
+   "ChemRelation.Examples.demo_bridge_needed",
+   "ChemRelation.Examples.demo_no_direct_embedding"
+  ]
+ },
+ "limitations_zh": [
+  "关系是桥前提下的条件组合，不构成两种理论物理等价或互相推导的证明。",
+  "单极点响应形式及其寿命-线宽读法是建模假设（BP1/BP2/BP3），不在两条 Theory Card 的陈述内。",
+  "未声称单极点响应满足右端 `KKR.BareKramersKronig`；右端的 PV 形式化是截断区间积分极限而非经典对称挖点主值（GAP-PV）。",
+  "未形式化 Kramers–Kronig 积分关系本身的推导；只使用其结构后果（偶/奇扇区与上半平面有界）。",
+  "未覆盖静态猝灭、混合荧光团、非指数衰减、有限谱带重构、统计误差或单位换算。",
+  "直接频率嵌入被形式化排除；该负结果不表示两理论“无关”，只排除一个候选映射。"
+ ],
+ "limitations_en": [
+  "The relation is a conditional composition under bridge premises; it is not a proof of physical equivalence or of mutual derivation between the two theories.",
+  "The single-pole response form and its lifetime-linewidth reading are modelling assumptions (BP1/BP2/BP3), not statements of either Theory Card.",
+  "It is not claimed that the single-pole response satisfies the right endpoint's `KKR.BareKramersKronig`; the right endpoint's PV formalization is a limit of truncated interval integrals rather than the classical symmetric-excision principal value (GAP-PV).",
+  "The derivation of the Kramers–Kronig integral relations themselves is not formalized; only their structural consequences (even/odd sectors and upper-half-plane boundedness) are used.",
+  "Static quenching, mixed fluorophore populations, nonexponential decay, finite-band reconstruction, statistical error models and unit conversion are not covered.",
+  "The direct frequency embedding is formally excluded; this negative result does not mean the theories are unrelated, it excludes one candidate mapping."
+ ],
+ "review_notes_zh": [
+  "主要结果 `ChemRelation.Result` 的每个合取项都引用了双方具体声明：左端 `SternVolmer.sternVolmer_ratio_eq` 与 `SternVolmer.lifetimeRatio`，右端 `KKR.kramers_kronig_sector_split` 与 `KKR.Susceptibility.chi_re`。",
+  "候选空间明确列出两类映射；直接嵌入有否定定理与具体反例见证，线宽嵌入有非空桥见证与必要性见证。",
+  "`ChemRelation.Examples.demoBridge` 给出 `k0=2,kq=3,q=4,Γ=14` 的可满足桥；`demo_Result` 证明 `τ0/τ(4)=7=χ'_2(0)/χ'_{14}(0)`；`demo_bridge_needed` 证明线宽取 1 时比值为 1/2，桥前提不可省略。",
+  "公理审计仅依赖 `propext`、`Classical.choice`、`Quot.sound`；无 `sorry`/`admit`/自定义 axiom/`native_decide`/`unsafe`。"
+ ],
+ "review_notes_en": [
+  "Every conjunct of the primary result `ChemRelation.Result` references concrete declarations from both endpoints: left `SternVolmer.sternVolmer_ratio_eq` and `SternVolmer.lifetimeRatio`, right `KKR.kramers_kronig_sector_split` and `KKR.Susceptibility.chi_re`.",
+  "The candidate space lists two mapping families; the direct embedding has a no-go theorem and a concrete counterexample witness, while the linewidth embedding has a nonempty bridge witness and a necessity witness.",
+  "`ChemRelation.Examples.demoBridge` gives the satisfiable bridge at `k0=2,kq=3,q=4,Γ=14`; `demo_Result` proves `τ0/τ(4)=7=χ'_2(0)/χ'_{14}(0)`; `demo_bridge_needed` proves that with linewidth 1 the ratio is 1/2, so the bridge premise is not removable.",
+  "The axiom audit shows dependence only on `propext`, `Classical.choice`, `Quot.sound`; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`."
+ ]
+}
