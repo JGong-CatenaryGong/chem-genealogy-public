@@ -1,0 +1,614 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.agreement_iff",
+        "ChemRelation.two_point_iff",
+        "ChemRelation.point_agreement_iff",
+        "ChemRelation.crossing_point_iff",
+        "ChemRelation.distinguishability"
+      ],
+      "description_zh": "跨理论匹配参数桥：本关系把左端的 `V`、`K`、底物变量 `S` 与右端的 `V`、`K`、`S` 识别为同一个未抑制最大速率参数、同一个 Michaelis 常数与同一个底物浓度（同一摩尔单位制），并把两个抑制因子记为独立的 `αL`、`αR`。两张卡片都没有声明这一跨理论识别；它在 Lean 中是结构 `ChemRelation.MatchedParameterBridge` 的显式字段，是所有比较定理的显式假设，而不是公理。桥成立时，速率函数恒等当且仅当 `αL=1 ∧ αR=1`（`ChemRelation.agreement_iff`）；桥失效（例如两侧 `V` 或 `K` 不同）时，可区分性判据不适用，两族速率律退化为同一个 Michaelis–Menten 族（见 `ChemRelation.uncompetitive_eq_competitive_one`、`ChemRelation.competitive_eq_uncompetitive_one`）。",
+      "description_en": "Cross-theory matched-parameter bridge: the relation identifies the left `V`, `K`, substrate variable `S` with the right `V`, `K`, `S` as the same uninhibited maximum-velocity parameter, Michaelis constant and substrate concentration (one coherent molar unit system), and records the two inhibition factors as independent `αL`, `αR`. Neither Theory Card asserts this cross-theory identification; in Lean it is the explicit fields of `ChemRelation.MatchedParameterBridge` and an explicit hypothesis of every comparison theorem, never a global assumption. Under the bridge the rate functions are identical iff `αL=1 ∧ αR=1` (`ChemRelation.agreement_iff`); when the bridge fails (e.g. different `V` or `K` on the two sides) the distinguishability criterion does not apply and the two rate-law families collapse into the same Michaelis–Menten family (`ChemRelation.uncompetitive_eq_competitive_one`, `ChemRelation.competitive_eq_uncompetitive_one`)."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.mechanism_point_agreement",
+        "ChemRelation.half_point_eq_iff",
+        "ChemRelation.matched_apparent_scale"
+      ],
+      "description_zh": "两侧抑制因子的化学角色不同：左端 `α` 增大表观 Michaelis 常数（`αK`）而保持表观最大速率 `V`；右端 `α` 把表观最大速率与表观 Michaelis 常数同时除以 `α`。两个机制都由快速平衡得到 `α = 1 + I/K_i`，但左端的 `K_i` 是抑制剂对游离酶 `E` 的解离常数，右端的 `K_i` 是抑制剂对 `ES` 复合物的解离常数，是不同的物理量。本关系只把二者作为同一无量纲尺度上的独立正参数比较；匹配因子 `αL = αR` 只作为显式假设出现（交叉、因子界、表观缩放等条款），不声称存在同一抑制剂浓度或同一解离常数。",
+      "description_en": "The two inhibition factors play different chemical roles: the left `α` raises the apparent Michaelis constant (`αK`) while keeping the apparent maximum velocity `V`; the right `α` divides both the apparent maximum velocity and the apparent Michaelis constant by `α`. Both mechanisms derive `α = 1 + I/K_i` from rapid equilibrium, but the left `K_i` is the dissociation constant of the inhibitor for the free enzyme `E` and the right `K_i` is the one for the `ES` complex — different physical quantities. The relation compares them only as independent positive parameters on the same dimensionless scale; the matched factor `αL = αR` appears only as an explicit hypothesis (crossing, factor bound, apparent scaling), and no common inhibitor concentration or common dissociation constant is claimed."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.mechanism_point_agreement",
+        "ChemRelation.competitive_slice",
+        "ChemRelation.uncompetitive_slice"
+      ],
+      "description_zh": "两张卡片的主结果都是卡片级速率律：左端是混合抑制律 `V·S/(αK+βS)` 的 `β=1` 切片，右端是同一母律的 `α=1` 切片。基元结合步骤、快速平衡时间尺度、酶守恒与不存在竞争分支等假设只在各自工件内部以机制级结构出现。机制级转移条款 `ChemRelation.mechanism_point_agreement` 额外假设两个机制共享 `Vmax` 与 `Ks`，并通过两端已接受的 `rate_eq_*` 定理继承各机制的快速平衡前提；本关系不重新推导、也不比较这些机制前提。",
+      "description_en": "Both card primary results are card-level rate laws: the left is the `β=1` slice of the mixed-inhibition law `V·S/(αK+βS)` and the right is the `α=1` slice of the same parent. The elementary binding steps, the rapid-equilibrium timescale, enzyme conservation and the absence of a competing branch occur only as mechanism-level structures inside each artifact. The mechanism-level transfer clause `ChemRelation.mechanism_point_agreement` additionally assumes that the two mechanisms share `Vmax` and `Ks`, and inherits each mechanism's rapid-equilibrium premises through the accepted `rate_eq_*` theorems; this relation neither re-derives nor compares those premises."
+    },
+    {
+      "category": "definition",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "description_zh": "左端 TH-000015 v3 的已接受形式化本身是一个关系工件（竞争性与非竞争性抑制的可区分性）：其 manifest 模块名为 `ChemRelation`、主声明为 `ChemRelation.Result`，其 `COMP` 声明源自更早被接受的工件 `sub_c605f2a376e390287a20cb26`。本关系只使用该工件内嵌的竞争侧接口声明（`COMP.*`），不使用非竞争侧（`NCOMP`、`QSSA`）声明，也不依赖该工件的 `ChemRelation.Result` 结论；端点 `declarations_used` 明确列出所用 `COMP.*` 声明。",
+      "description_en": "The accepted TH-000015 v3 formalization is itself a relation artifact (distinguishability of competitive vs noncompetitive inhibition): its manifest module is `ChemRelation` and its primary declaration is `ChemRelation.Result`; its `COMP` declarations originate in the earlier accepted artifact `sub_c605f2a376e390287a20cb26`. This relation uses only the competitive-side interface declarations (`COMP.*`) embedded in that artifact, not the noncompetitive-side declarations (`NCOMP`, `QSSA`), and does not rely on that artifact's `ChemRelation.Result`; the endpoint `declarations_used` lists the `COMP.*` declarations actually used."
+    },
+    {
+      "category": "applicability",
+      "resolution": "open",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.distinguishability",
+        "ChemRelation.agreement_iff"
+      ],
+      "description_zh": "比较只覆盖稳态速率接口 `v(S)`。不比较轨迹、时间依赖抑制、游离酶浓度或 `[ES]`、`[EI]`、`[ESI]` 等内部观测量；因此“可区分性”是速率可观测层面的结论，不排除两个模型在其他接口上的进一步差异，也不声称速率接口是唯一或最优的区分手段。",
+      "description_en": "The comparison covers only the steady-state rate interface `v(S)`. It does not compare trajectories, time-dependent inhibition, free-enzyme concentration or internal observables such as `[ES]`, `[EI]`, `[ESI]`; the 'distinguishability' conclusion is therefore a statement about the rate observable, does not exclude further differences at other interfaces, and does not claim that the rate interface is the only or the best discriminating observable."
+    },
+    {
+      "category": "definition",
+      "resolution": "open",
+      "affected_results": [
+        "ChemRelation.half_point_eq_iff",
+        "ChemRelation.two_point_iff",
+        "ChemRelation.crossing_point_iff",
+        "ChemRelation.Examples.demo_single_point_insufficient",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "在两侧因子独立的候选空间中，单个 `S = K` 读数不足以判定未抑制：`ChemRelation.half_point_eq_iff` 表明该点相等只给出 `αL = αR`；更一般地，`αR ≠ 1` 时两侧速率可在唯一一点 $S^* = K(\\alpha_L-1)/(\\alpha_R-1)$ 处相等（`ChemRelation.crossing_point_iff`），具体反例见 `ChemRelation.Examples.demo_single_point_insufficient`（$(V,K,\\alpha_L,\\alpha_R)=(1,1,3,2)$ 在 $S=2$ 处相等而两个因子都不是 $1$）。`ChemRelation.two_point_iff` 证明 $S=K$ 与 $S=2K$ 两点同时相等当且仅当 `αL = αR = 1`。测量误差、噪声与实验分辨极限不在形式化范围内。",
+      "description_en": "In the candidate space with independent factors a single reading at `S = K` is not sufficient: `ChemRelation.half_point_eq_iff` shows that equality there only gives `αL = αR`; more generally, when `αR ≠ 1` the two rates agree at the single point $S^* = K(\\alpha_L-1)/(\\alpha_R-1)$ (`ChemRelation.crossing_point_iff`); see the concrete counterexample `ChemRelation.Examples.demo_single_point_insufficient` ($(V,K,\\alpha_L,\\alpha_R)=(1,1,3,2)$ agrees at $S=2$ although neither factor is $1$). `ChemRelation.two_point_iff` proves that simultaneous equality at $S=K$ and $S=2K$ holds iff `αL = αR = 1`. Measurement error, noise and experimental resolution limits are outside the formalization."
+    },
+    {
+      "category": "definition",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.matched_lt_iff",
+        "ChemRelation.matched_gt_iff",
+        "ChemRelation.crossing_value",
+        "ChemRelation.matched_factor_bound",
+        "ChemRelation.both_below_uninhibited",
+        "ChemRelation.exclusion_point",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "两张卡片都只要求 `α > 0`；“抑制”的严格含义需要 `α > 1`。交叉结构、因子界、共同抑制效应与排除点引理都在显式假设 `1 < α` 下陈述（`ChemRelation.matched_lt_iff`、`ChemRelation.matched_gt_iff`、`ChemRelation.matched_factor_bound`、`ChemRelation.both_below_uninhibited`）；恒等判据与单点判据只需正性。在 `0 < α < 1` 时序关系反向（形式上的“激活”区），本关系不对其作化学解释。",
+      "description_en": "Both cards require only `α > 0`; the strict meaning of 'inhibition' needs `α > 1`. The crossing structure, factor bound, common inhibitory effect and exclusion-point lemma are stated under the explicit hypothesis `1 < α` (`ChemRelation.matched_lt_iff`, `ChemRelation.matched_gt_iff`, `ChemRelation.matched_factor_bound`, `ChemRelation.both_below_uninhibited`); the identity and single-point criteria need only positivity. For `0 < α < 1` the order relations reverse (a formal 'activation' regime), for which no chemical reading is offered here."
+    },
+    {
+      "category": "convention",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.point_agreement_iff",
+        "ChemRelation.agreement_iff",
+        "ChemRelation.leftRate_at_K",
+        "ChemRelation.rightRate_at_K"
+      ],
+      "description_zh": "左端卡片的正性区域为 `S > 0`，右端主结果亦为 `S > 0`；本关系在 `S ≥ 0` 上陈述函数恒等，在 `S > 0` 上陈述单点判据与序关系。`S = 0` 是平凡的相等点（两侧速率都为 $0$），不含信息，故所有逐点判据都排除该点。Lean 的全定义除法使速率等式对实数 `S` 也有代数意义，但只有 `S ≥ 0` 具有物理读法；同一相干摩尔单位制，不做单位换算。",
+      "description_en": "The left card's positivity regime is `S > 0`, and the right main results are stated for `S > 0`; the relation states function identity on `S ≥ 0` and the single-point criteria and order relations on `S > 0`. `S = 0` is a trivial agreement point (both rates vanish) and carries no information, so every pointwise criterion excludes it. Lean's total division gives the rate equalities an algebraic meaning for all real `S`, but only `S ≥ 0` has the physical reading; one coherent molar unit system is used, no unit conversion is performed."
+    },
+    {
+      "category": "applicability",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "description_zh": "两端都声明不覆盖协同（Hill、多亚基）、别构、多底物与时变抑制，右端还声明不覆盖部分抑制机制；本关系继承该适用域交集，只比较单底物、单位点、理想、恒容恒温的速率律。一般混合抑制律（$\\alpha\\ne\\beta$）只作为共享母律公式出现，不作为第三个被比较的理论。",
+      "description_en": "Both cards declare that cooperativity (Hill kinetics, multiple subunits), allostery, multi-substrate mechanisms and time-dependent inhibition are not covered, and the right card additionally excludes partial mechanisms; the relation inherits this intersection and compares only single-substrate, single-site, ideal, constant-volume/constant-temperature rate laws. The general mixed-inhibition law ($\\alpha\\ne\\beta$) enters only as the shared parent formula, not as a third theory under comparison."
+    },
+    {
+      "category": "definition",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.left_apparent_pair",
+        "ChemRelation.right_apparent_pair",
+        "ChemRelation.right_apparent_ratio",
+        "ChemRelation.left_apparent_ratio",
+        "ChemRelation.matched_apparent_scale",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "两端卡片都使用“表观 Michaelis 常数/表观最大速率”而未在卡片正文定义“表观”。本关系采用两端工件已接受的操作定义：把速率律改写为 Michaelis–Menten 形式 $v = V'\\cdot S/(K'+S)$ 的参数 $(V',K')$。由此左端表观对为 $(V,\\alpha_L K)$，右端表观对为 $(V/\\alpha_R,K/\\alpha_R)$；左端的不变量是表观 $V_{max}$，右端的不变量是比值 $V_{max}/K_m$。",
+      "description_en": "Both cards use 'apparent Michaelis constant' and 'apparent maximum velocity' without defining 'apparent' in the card text. The relation adopts the operational definition accepted by both artifacts: the parameters $(V',K')$ of the Michaelis–Menten form $v = V'\\cdot S/(K'+S)$. Hence the left apparent pair is $(V,\\alpha_L K)$ and the right apparent pair is $(V/\\alpha_R,K/\\alpha_R)$; the left invariant is the apparent $V_{max}$ and the right invariant is the ratio $V_{max}/K_m$."
+    },
+    {
+      "category": "definition",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.uncompetitive_eq_competitive_one",
+        "ChemRelation.competitive_eq_uncompetitive_one",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "族层面重写 `UNCOMP.uncompetitiveRate V K S α = COMP.competitiveRate (V/α) (K/α) S 1` 与 `COMP.competitiveRate V K S α = UNCOMP.uncompetitiveRate V (α·K) S 1` 说明两族速率律在参数空间互相重合（都是二维 Michaelis–Menten 族）。这是参数重写，不是同参数等价：同参数重合已由 `ChemRelation.agreement_iff` 排除（仅 `αL = αR = 1`），且重写改变了另一侧的 `V` 或 `K` 并把其抑制因子固定为 $1$，因此不作为模型等价或观察等价的证明依据。",
+      "description_en": "The family-level rewrites `UNCOMP.uncompetitiveRate V K S α = COMP.competitiveRate (V/α) (K/α) S 1` and `COMP.competitiveRate V K S α = UNCOMP.uncompetitiveRate V (α·K) S 1` show that the two rate-law families coincide in parameter space (both are the two-parameter Michaelis–Menten family). This is a parameter rewrite, not a same-parameter equivalence: the latter is excluded by `ChemRelation.agreement_iff` (coincidence only at `αL = αR = 1`), and the rewrite changes `V` or `K` on the other side and fixes its inhibition factor to $1$; it is therefore not used as a certificate of model or observational equivalence."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "open",
+      "affected_results": [
+        "ChemRelation.matched_factor_bound",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "本关系只证明逐点因子界 $1/\\alpha < v_C/v_U < \\alpha$，没有形式化速率比在 $S\\to 0^+$ 与 $S\\to\\infty$ 的极限值（预期分别为 $1/\\alpha$ 与 $\\alpha$），也没有形式化 $v_C/v_U$ 对 $S$ 的单调性；这些是尚未证明的陈述，不作为本关系结论的一部分。",
+      "description_en": "This relation proves only the pointwise factor bound $1/\\alpha < v_C/v_U < \\alpha$. It does not formalize the limits of the rate ratio as $S\\to 0^+$ and $S\\to\\infty$ (expected $1/\\alpha$ and $\\alpha$ respectively) nor the monotonicity of $v_C/v_U$ in $S$; these are unproved statements and are not part of the relation's conclusions."
+    }
+  ],
+  "candidate_space": {
+    "description": "The candidate space is the Cartesian product of the two card-level rate laws on the shared steady-state rate observable $v(S)$, together with an explicit matched-parameter bridge. Left: every positive $(V,K,\\alpha_L)$ with the competitive rate `COMP.competitiveRate V K S αL` $= V\\cdot S/(\\alpha_L K+S)$ and apparent pair $(V,\\alpha_L K)$. Right: every positive $(V,K,\\alpha_R)$ with the uncompetitive rate `UNCOMP.uncompetitiveRate V K S αR` $= V\\cdot S/(K+\\alpha_R S)$ and apparent pair $(V/\\alpha_R,K/\\alpha_R)$. The substrate variable $S\\ge 0$ (strict statements at $S>0$) and the units mol/(L·s) and mol/L are shared. Bridge B1 `ChemRelation.MatchedParameterBridge` shares positive $V$, $K$ and treats $\\alpha_L$, $\\alpha_R$ as the two cards' independent positive dimensionless inhibition factors (equality is not assumed). The search covers: same-parameter function identity on $S\\ge 0$; agreement at a single substrate concentration and the unique crossing point; the two-point criteria at $S=K$ and $S=2K$; order relations for independent and for matched factors; the pointwise factor bound; apparent-parameter geometry; the two slices of the common mixed-inhibition parent $V\\cdot S/(\\alpha K+\\beta S)$; the parameter-space rewriting of the two rate-law families; the reciprocal (Lineweaver–Burk) symmetry; and the rate-agreement criterion for two rapid-equilibrium mechanisms that share $V_{max}$ and $K_s$.",
+    "description_zh": "候选空间为两张卡片级速率律在共享稳态速率观测接口 $v(S)$ 上的笛卡尔积，外加一个显式的匹配参数桥。左端：任意正参数 $(V,K,\\alpha_L)$ 下的竞争性速率 `COMP.competitiveRate V K S αL` $= V\\cdot S/(\\alpha_L K+S)$，表观参数对 $(V,\\alpha_L K)$；右端：任意正参数 $(V,K,\\alpha_R)$ 下的反竞争性速率 `UNCOMP.uncompetitiveRate V K S αR` $= V\\cdot S/(K+\\alpha_R S)$，表观参数对 $(V/\\alpha_R,K/\\alpha_R)$；共享底物变量 $S\\ge 0$（严格结论取 $S>0$），速率单位 mol/(L·s)、浓度单位 mol/L。桥 B1 `ChemRelation.MatchedParameterBridge` 共享正的 $V$、$K$，把 $\\alpha_L$、$\\alpha_R$ 作为两张卡片各自独立的正无量纲抑制因子（不假定相等）。搜索覆盖：$S\\ge 0$ 上的同参数函数恒等；单个底物浓度处的相等与唯一交点；$S=K$ 与 $S=2K$ 两点判据；独立因子与匹配因子下的序关系；逐点因子界；表观参数几何；同一混合抑制母律 $V\\cdot S/(\\alpha K+\\beta S)$ 的两条切片；两族速率律的参数重写；倒数（Lineweaver–Burk）对称性；以及共享 $V_{max}$、$K_s$ 的两个快速平衡机制之间的速率相等判据。",
+    "description_en": "The candidate space is the Cartesian product of the two card-level rate laws on the shared steady-state rate observable $v(S)$, together with an explicit matched-parameter bridge. Left: every positive $(V,K,\\alpha_L)$ with the competitive rate `COMP.competitiveRate V K S αL` $= V\\cdot S/(\\alpha_L K+S)$ and apparent pair $(V,\\alpha_L K)$. Right: every positive $(V,K,\\alpha_R)$ with the uncompetitive rate `UNCOMP.uncompetitiveRate V K S αR` $= V\\cdot S/(K+\\alpha_R S)$ and apparent pair $(V/\\alpha_R,K/\\alpha_R)$. The substrate variable $S\\ge 0$ (strict statements at $S>0$) and the units mol/(L·s) and mol/L are shared. Bridge B1 `ChemRelation.MatchedParameterBridge` shares positive $V$, $K$ and treats $\\alpha_L$, $\\alpha_R$ as the two cards' independent positive dimensionless inhibition factors (equality is not assumed). The search covers: same-parameter function identity on $S\\ge 0$; agreement at a single substrate concentration and the unique crossing point; the two-point criteria at $S=K$ and $S=2K$; order relations for independent and for matched factors; the pointwise factor bound; apparent-parameter geometry; the two slices of the common mixed-inhibition parent $V\\cdot S/(\\alpha K+\\beta S)$; the parameter-space rewriting of the two rate-law families; the reciprocal (Lineweaver–Burk) symmetry; and the rate-agreement criterion for two rapid-equilibrium mechanisms that share $V_{max}$ and $K_s$.",
+    "assumptions_zh": [
+      "共享观测接口：在同一底物浓度变量 $S\\ge 0$（严格结论取 $S>0$）上比较稳态速率 $v(S)$，速率单位 mol/(L·s)；$V$ 取 mol/(L·s)，$K$、$S$ 取 mol/L，$\\alpha_L$、$\\alpha_R$ 无量纲；同一相干摩尔单位制，不做单位换算。",
+      "桥 B1 `ChemRelation.MatchedParameterBridge`：共享正参数 $V$、$K$，两侧抑制因子 $\\alpha_L$、$\\alpha_R$ 各自为正且可独立变化；该桥作为每个比较定理的显式假设携带，绝不是全局假设。",
+      "左端使用已接受声明 `COMP.competitiveRate`、`COMP.mixedRate`、`COMP.mmRate`、`COMP.apparentVmax`、`COMP.apparentKm`、机制 `COMP.RapidEquilibrium` 与卡片主定理 `COMP.competitive_inhibition_law`。",
+      "右端使用已接受声明 `UNCOMP.uncompetitiveRate`、`UNCOMP.mixedRate`、`UNCOMP.mmRate`、`UNCOMP.apparentVmax`、`UNCOMP.apparentKm`、机制 `UNCOMP.RapidEquilibrium` 与卡片主定理 `UNCOMP.uncompetitive_inhibition_law`。",
+      "恒等判据与单点判据只需正性 $0<V,K,\\alpha_L,\\alpha_R$。序关系、交叉、因子界、共同抑制效应与表观缩放条款在额外的显式假设 $\\alpha_L=\\alpha_R$ 与 $1<\\alpha_L$（严格抑制区）下陈述。",
+      "机制级条款额外假设两个机制共享 $V_{max}$ 与 $K_s$（`ChemRelation.mechanism_point_agreement` 的显式假设）；每个机制保留自己的抑制剂浓度 $I$、解离常数 $K_i$ 与各自的快速平衡前提。"
+    ],
+    "assumptions_en": [
+      "Shared observation interface: the steady-state rate $v(S)$ is compared on the same substrate variable $S\\ge 0$ (strict statements at $S>0$) in mol/(L·s); $V$ is in mol/(L·s), $K$ and $S$ in mol/L, $\\alpha_L$ and $\\alpha_R$ are dimensionless; one coherent molar unit system, no unit conversion.",
+      "Bridge B1 `ChemRelation.MatchedParameterBridge`: shared positive $V$, $K$ and two positive, independently variable inhibition factors $\\alpha_L$, $\\alpha_R$; the bridge is carried as an explicit hypothesis of every comparison theorem, never as a global assumption.",
+      "The left side uses the accepted declarations `COMP.competitiveRate`, `COMP.mixedRate`, `COMP.mmRate`, `COMP.apparentVmax`, `COMP.apparentKm`, the mechanism `COMP.RapidEquilibrium` and the card primary `COMP.competitive_inhibition_law`.",
+      "The right side uses the accepted declarations `UNCOMP.uncompetitiveRate`, `UNCOMP.mixedRate`, `UNCOMP.mmRate`, `UNCOMP.apparentVmax`, `UNCOMP.apparentKm`, the mechanism `UNCOMP.RapidEquilibrium` and the card primary `UNCOMP.uncompetitive_inhibition_law`.",
+      "The identity and single-point criteria need only positivity $0<V,K,\\alpha_L,\\alpha_R$. The order, crossing, factor-bound, common-effect and apparent-scaling clauses are stated under the additional explicit hypotheses $\\alpha_L=\\alpha_R$ and $1<\\alpha_L$ (the strict-inhibition regime).",
+      "The mechanism-level clause additionally assumes that the two mechanisms share $V_{max}$ and $K_s$ (explicit hypotheses of `ChemRelation.mechanism_point_agreement`); each mechanism keeps its own inhibitor concentration $I$ and dissociation constant $K_i$ and its own rapid-equilibrium premises."
+    ],
+    "exclusions_zh": [
+      "不做轨迹层面或时间依赖比较：$d[ES]/dt$、时变抑制、游离酶浓度以及内部酶分数 $[ES]$、$[EI]$、$[ESI]$ 都在候选空间之外。“可区分性”只是关于速率观测量 $v(S)$ 的结论。",
+      "不建立左端机制级 $\\alpha=1+I/K_i$（抑制剂结合游离酶）与右端 $\\alpha=1+I/K_i$（抑制剂结合 ES 复合物）之间的识别：两个 $K_i$ 是不同结合反应的解离常数。抑制因子是桥的独立参数；$\\alpha_L=\\alpha_R$ 只作为匹配因子条款的显式假设出现。",
+      "不覆盖协同（Hill、多亚基）、别构、多底物机制、部分抑制或一般混合抑制：$\\alpha\\ne\\beta$ 的一般混合律 $V\\cdot S/(\\alpha K+\\beta S)$ 只作为共享母律公式出现，不是第三个被比较的理论；两端卡片的适用域边界被继承。",
+      "不建立测量误差、噪声或分辨极限模型：单点与两点判据是精确速率读数下的代数结论。",
+      "不证明速率比在 $S\\to 0^+$ 或 $S\\to\\infty$ 的极限，也不证明 $v_C/v_U$ 对 $S$ 的单调性；只建立逐点因子界 $1/\\alpha<v_C/v_U<\\alpha$。",
+      "族层面重参数化只作为参数空间关系记录，不作为模型等价或观察等价的证明依据；不声称“竞争性”与“反竞争性”指同一物理机制。"
+    ],
+    "exclusions_en": [
+      "No trajectory-level or time-dependent comparison: $d[ES]/dt$, time-dependent inhibition, free-enzyme concentration and the internal enzyme fractions $[ES]$, $[EI]$, $[ESI]$ are outside the space. 'Distinguishability' is a statement about the rate observable $v(S)$ only.",
+      "No identification of the left mechanism-level $\\alpha=1+I/K_i$ (inhibitor binding to the free enzyme) with the right one (inhibitor binding to the ES complex): the two $K_i$ values are dissociation constants of different binding reactions. The factors are independent parameters of the bridge; $\\alpha_L=\\alpha_R$ appears only as an explicit hypothesis of the matched-factor clauses.",
+      "No cooperativity (Hill kinetics, multiple subunits), allostery, multi-substrate mechanisms, partial inhibition or general mixed inhibition: the mixed law $V\\cdot S/(\\alpha K+\\beta S)$ with $\\alpha\\ne\\beta$ enters only as the shared parent formula, not as a third theory; the two cards' applicability boundary is inherited.",
+      "No measurement-error, noise or resolution model: the single-point and two-point criteria are algebraic statements about exact rate readings.",
+      "No limits of the rate ratio as $S\\to 0^+$ or $S\\to\\infty$ and no monotonicity of $v_C/v_U$ in $S$ are proved; only the pointwise factor bound $1/\\alpha<v_C/v_U<\\alpha$ is established.",
+      "The family-level reparametrizations are recorded as parameter-space relations only and are not used as model-equivalence or observational-equivalence certificates; no claim is made that 'competitive' and 'uncompetitive' name the same physical mechanism."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "COMP.competitiveRate V K S α",
+      "right": "UNCOMP.uncompetitiveRate V K S α",
+      "kind": "observable",
+      "mapping_zh": "两侧的卡片级速率观测量：在桥 B1 上映为 `ChemRelation.MatchedParameterBridge.leftRate B S` 与 `rightRate B S`。两者有相同的正分子 $V\\cdot S$，所有逐点比较都化为分母 $\\alpha_L K+S$ 与 $K+\\alpha_R S$ 的比较（`ChemRelation.left_eq_right_iff`、`ChemRelation.left_lt_right_iff`）。",
+      "mapping_en": "The two card-level rate observables: on bridge B1 they are mapped to `ChemRelation.MatchedParameterBridge.leftRate B S` and `rightRate B S`. Both share the positive numerator $V\\cdot S$, so every pointwise comparison reduces to a comparison of the denominators $\\alpha_L K+S$ and $K+\\alpha_R S$ (`ChemRelation.left_eq_right_iff`, `ChemRelation.left_lt_right_iff`)."
+    },
+    {
+      "left": "COMP.mixedRate V K S α β",
+      "right": "UNCOMP.mixedRate V K S α β",
+      "kind": "shared_parent",
+      "mapping_zh": "两侧的混合抑制母律是同一公式 $V\\cdot S/(\\alpha K+\\beta S)$（`ChemRelation.mixedRate_agreement`，定义层面恒等）。左端竞争性律是 $\\beta=1$ 切片，右端反竞争性律是 $\\alpha=1$ 切片（`ChemRelation.competitive_slice`、`ChemRelation.uncompetitive_slice`）；两条切片只在 $\\alpha=\\beta=1$ 处恒等（`ChemRelation.slices_agree_iff_uninhibited`）。",
+      "mapping_en": "The two mixed-inhibition parent laws are the same formula $V\\cdot S/(\\alpha K+\\beta S)$ (`ChemRelation.mixedRate_agreement`, a definitional identity). The left competitive law is the $\\beta=1$ slice and the right uncompetitive law is the $\\alpha=1$ slice (`ChemRelation.competitive_slice`, `ChemRelation.uncompetitive_slice`); the two slices are identical only at $\\alpha=\\beta=1$ (`ChemRelation.slices_agree_iff_uninhibited`)."
+    },
+    {
+      "left": "COMP.mmRate V K S",
+      "right": "UNCOMP.mmRate V K S",
+      "kind": "shared_form",
+      "mapping_zh": "两侧的 Michaelis–Menten 速率形式是同一公式 $V\\cdot S/(K+S)$（`ChemRelation.mmRate_agreement`）；它是两侧 $\\alpha=1$ 时的公共速率律（`ChemRelation.uninhibited_coincidence`），也是两侧表观参数的操作定义载体。",
+      "mapping_en": "The two Michaelis–Menten rate forms are the same formula $V\\cdot S/(K+S)$ (`ChemRelation.mmRate_agreement`); it is the common law of both sides at $\\alpha=1$ (`ChemRelation.uninhibited_coincidence`) and the carrier of the operational definition of the apparent parameters on both sides."
+    },
+    {
+      "left": "V (left card: maximum velocity)",
+      "right": "V (right card: maximum velocity)",
+      "kind": "bridge_parameter",
+      "mapping_zh": "桥 B1 把两侧的 `V` 识别为同一个未抑制最大速率，对应 `B.V`（`B.V_pos : 0 < B.V`）。左端它等于左表观最大速率 `B.leftApparentVmax`，右端右表观最大速率为 `B.V / B.αR`。",
+      "mapping_en": "Bridge B1 identifies the two `V` as the same uninhibited maximum velocity, `B.V` (`B.V_pos : 0 < B.V`). On the left it equals the left apparent maximum velocity `B.leftApparentVmax`; on the right the right apparent maximum velocity is `B.V / B.αR`."
+    },
+    {
+      "left": "K (left card: Michaelis constant)",
+      "right": "K (right card: Michaelis constant)",
+      "kind": "bridge_parameter",
+      "mapping_zh": "桥 B1 把两侧的 `K` 识别为同一个未抑制 Michaelis 常数，对应 `B.K`（`B.K_pos : 0 < B.K`）。左端左表观Michaelis 常数为 `B.αL * B.K`，右端右表观 Michaelis 常数为 `B.K / B.αR`。",
+      "mapping_en": "Bridge B1 identifies the two `K` as the same uninhibited Michaelis constant, `B.K` (`B.K_pos : 0 < B.K`). On the left the left apparent Michaelis constant is `B.αL * B.K`; on the right the right apparent Michaelis constant is `B.K / B.αR`."
+    },
+    {
+      "left": "α (left card: competitive inhibition factor)",
+      "right": "α (right card: uncompetitive inhibition factor)",
+      "kind": "not_identified",
+      "mapping_zh": "两侧抑制因子**不作识别**：桥 B1 把它们记为独立的 `B.αL`、`B.αR`。相等关系 `B.αL = B.αR` 只作为匹配因子条款（交叉结构、因子界、表观缩放）的显式假设出现。",
+      "mapping_en": "The two inhibition factors are **not identified**: bridge B1 records them as the independent `B.αL`, `B.αR`. The equality `B.αL = B.αR` appears only as the explicit hypothesis of the matched-factor clauses (crossing structure, factor bound, apparent scaling)."
+    },
+    {
+      "left": "COMP.apparentVmax V 1",
+      "right": "UNCOMP.apparentVmax V α",
+      "kind": "apparent_parameter",
+      "mapping_zh": "两侧表观最大速率：左端 `COMP.apparentVmax V 1 = V`（`COMP.apparentVmax_one`），右端 `UNCOMP.apparentVmax V α = V/α`（`UNCOMP.apparentVmax_eq`）；在桥上分别为 `B.leftApparentVmax` 与 `B.rightApparentVmax`（`ChemRelation.left_apparent_pair`、`ChemRelation.right_apparent_pair`）。",
+      "mapping_en": "The apparent maximum velocities: left `COMP.apparentVmax V 1 = V` (`COMP.apparentVmax_one`), right `UNCOMP.apparentVmax V α = V/α` (`UNCOMP.apparentVmax_eq`); on the bridge they are `B.leftApparentVmax` and `B.rightApparentVmax` (`ChemRelation.left_apparent_pair`, `ChemRelation.right_apparent_pair`)."
+    },
+    {
+      "left": "COMP.apparentKm K α 1",
+      "right": "UNCOMP.apparentKm K 1 α",
+      "kind": "apparent_parameter",
+      "mapping_zh": "两侧表观 Michaelis 常数：注意参数位不同——左端把 $\\beta$ 固定为 $1$，右端把 $\\alpha$ 固定为 $1$。左端 `COMP.apparentKm K α 1 = αK`（`COMP.apparentKm_one`），右端 `UNCOMP.apparentKm K 1 α = K/α`（`UNCOMP.apparentKm_eq`）；在桥上分别为 `B.leftApparentKm` 与 `B.rightApparentKm`。",
+      "mapping_en": "The apparent Michaelis constants: note the different argument positions — the left fixes $\\beta=1$ and the right fixes $\\alpha=1$. Left `COMP.apparentKm K α 1 = αK` (`COMP.apparentKm_one`), right `UNCOMP.apparentKm K 1 α = K/α` (`UNCOMP.apparentKm_eq`); on the bridge they are `B.leftApparentKm` and `B.rightApparentKm`."
+    },
+    {
+      "left": "COMP.RapidEquilibrium.Vmax, COMP.RapidEquilibrium.Ks",
+      "right": "UNCOMP.RapidEquilibrium.Vmax, UNCOMP.RapidEquilibrium.Ks",
+      "kind": "mechanism_counterpart",
+      "mapping_zh": "机制级对应：两端已接受工件都把卡片参数 `V`、`K` 与机制的 `Vmax`、`Ks` 对应（`COMP.RapidEquilibrium.rate_eq_competitiveRate`、`UNCOMP.RapidEquilibrium.rate_eq_uncompetitiveRate`）。两个机制之间的相等 `M.Vmax = N.Vmax`、`M.Ks = N.Ks` 是桥 B5，作为 `ChemRelation.mechanism_point_agreement` 的显式假设。",
+      "mapping_en": "Mechanism-level counterparts: both accepted artifacts identify the card parameters `V`, `K` with the mechanism's `Vmax`, `Ks` (`COMP.RapidEquilibrium.rate_eq_competitiveRate`, `UNCOMP.RapidEquilibrium.rate_eq_uncompetitiveRate`). The equalities `M.Vmax = N.Vmax`, `M.Ks = N.Ks` across the two mechanisms form bridge B5, an explicit hypothesis of `ChemRelation.mechanism_point_agreement`."
+    },
+    {
+      "left": "COMP.RapidEquilibrium.alpha = 1 + I/Ki",
+      "right": "UNCOMP.RapidEquilibrium.alpha = 1 + I/Ki",
+      "kind": "same_formula_different_target",
+      "mapping_zh": "两个机制用同一公式由各自的抑制剂浓度与解离常数定义抑制因子，但左端 `Ki` 对应结合反应 $E + I \\rightleftharpoons EI$，右端对应 $ES + I \\rightleftharpoons ESI$，物理意义不同；因此机制级判据用 $I_M/K_i^M$ 与 $I_N/K_i^N$ 表述而不合并。",
+      "mapping_en": "Both mechanisms define their inhibition factor by the same formula from their own inhibitor concentration and dissociation constant, but the left `Ki` refers to the binding reaction $E + I \\rightleftharpoons EI$ and the right one to $ES + I \\rightleftharpoons ESI$ — different physical meanings; the mechanism-level criterion is therefore expressed with $I_M/K_i^M$ and $I_N/K_i^N$ and does not merge them."
+    },
+    {
+      "left": "card statement v = V·S/(αK + S) (TH-000015)",
+      "right": "card statement v = V·S/(K + αS) (TH-000022)",
+      "kind": "card_statement",
+      "mapping_zh": "两张卡片陈述分别是共享母律 $V\\cdot S/(\\alpha K+\\beta S)$ 的 $\\beta=1$ 切片与 $\\alpha=1$ 切片；在桥上它们分别由 `ChemRelation.card_primary_left` 与 `ChemRelation.card_primary_right` 从两端的卡片主声明实例化。",
+      "mapping_en": "The two card statements are the $\\beta=1$ and $\\alpha=1$ slices of the shared parent $V\\cdot S/(\\alpha K+\\beta S)$; on the bridge they are instantiated from the two cards' primary declarations by `ChemRelation.card_primary_left` and `ChemRelation.card_primary_right`."
+    },
+    {
+      "left": "COMP.competitive_inhibition_law",
+      "right": "UNCOMP.uncompetitive_inhibition_law",
+      "kind": "card_primary_declaration",
+      "mapping_zh": "两端的卡片级主声明：`ChemRelation.card_primary_left` 与 `ChemRelation.card_primary_right` 证明桥上的两个观测量分别满足左端主声明的速率律、表观参数 $(V,\\alpha_L K)$、上界 $V$ 条款，以及右端主声明的速率律、表观参数 $(V/\\alpha_R,K/\\alpha_R)$、上界 $V/\\alpha_R$ 条款。",
+      "mapping_en": "The two card-level primary declarations: `ChemRelation.card_primary_left` and `ChemRelation.card_primary_right` show that the two observables on the bridge satisfy, respectively, the rate-law, apparent-parameter $(V,\\alpha_L K)$ and upper-bound $V$ clauses of the left primary statement and the rate-law, apparent-parameter $(V/\\alpha_R,K/\\alpha_R)$ and upper-bound $V/\\alpha_R$ clauses of the right primary statement."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_en": "Matched-parameter bridge `ChemRelation.MatchedParameterBridge`: shared positive maximum-velocity parameter $V$ in mol/(L·s) and Michaelis constant $K$ in mol/L — each card's uninhibited $V$ and $K$ — comparing the two rates on the same substrate variable $S\\ge 0$ in one molar unit system. The inhibition factors $\\alpha_L$, $\\alpha_R$ are the two cards' independent positive dimensionless parameters; equality is not assumed. The bridge is an explicit theorem hypothesis, not a global assumption.",
+      "statement_zh": "匹配参数桥 `ChemRelation.MatchedParameterBridge`：共享正的最大速率参数 $V$（mol/(L·s)）与 Michaelis 常数 $K$（mol/L）——即两张卡片各自的未抑制 $V$、$K$——在同一底物变量 $S\\ge 0$ 与同一摩尔单位制下比较两侧速率；两侧抑制因子 $\\alpha_L$、$\\alpha_R$ 是各自卡片的独立正无量纲参数，不假定相等。该桥是定理的显式假设，不是全局假设。",
+      "source": "agent (matched rate-observable and parameter identification; neither Theory Card asserts the cross-theory identification of V and K)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "`ChemRelation.MatchedParameterBridge` fields `V_pos`, `K_pos`, `αL_pos`, `αR_pos`; explicit hypothesis `B` of every bridge clause of `ChemRelation.Result` and of `ChemRelation.agreement_iff`, `ChemRelation.point_agreement_iff`, `ChemRelation.two_point_iff`, `ChemRelation.crossing_point_iff`, `ChemRelation.half_point_eq_iff`, `ChemRelation.distinguishability`"
+    },
+    {
+      "id": "B2",
+      "statement_en": "Shared mixed-inhibition parent law: both card laws are one-parameter slices of $V\\cdot S/(\\alpha K+\\beta S)$; the left takes $\\beta=1$ and the right takes $\\alpha=1$. This is a definitional-level structural relation and does not by itself support an equivalence certificate.",
+      "statement_zh": "共享混合抑制母律：两侧速率律都是 $V\\cdot S/(\\alpha K+\\beta S)$ 的一参数切片；左端取 $\\beta=1$，右端取 $\\alpha=1$。这是定义层面的结构关系，本身不足以支撑任何等价认证。",
+      "source": "both accepted artifacts (`COMP.competitiveRate_eq_mixedRate`, `UNCOMP.uncompetitiveRate_eq_mixedRate`)",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.competitive_slice`, `ChemRelation.uncompetitive_slice`, `ChemRelation.mixedRate_agreement`, `ChemRelation.mmRate_agreement`, `ChemRelation.slices_agree_iff_uninhibited`"
+    },
+    {
+      "id": "B3",
+      "statement_en": "Family-level reparametrization: `UNCOMP.uncompetitiveRate V K S α = COMP.competitiveRate (V/α) (K/α) S 1` and `COMP.competitiveRate V K S α = UNCOMP.uncompetitiveRate V (α·K) S 1`. This is a parameter-space rewrite (it fixes the other side's inhibition factor to $1$ and changes $V$ or $K$), not a same-parameter equivalence; it is therefore not used as a basis for model or observational equivalence.",
+      "statement_zh": "族层面重参数化：`UNCOMP.uncompetitiveRate V K S α = COMP.competitiveRate (V/α) (K/α) S 1` 且 `COMP.competitiveRate V K S α = UNCOMP.uncompetitiveRate V (α·K) S 1`。这是参数空间重写（把另一侧的抑制因子固定为 $1$ 并改变 $V$ 或 $K$），不是同参数等价；因此不作为模型等价或观察等价的依据。",
+      "source": "agent (algebraic reparametrization of the two accepted rate laws through their apparent-parameter forms)",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.uncompetitive_eq_competitive_one`, `ChemRelation.competitive_eq_uncompetitive_one`"
+    },
+    {
+      "id": "B4",
+      "statement_en": "Matched factor and strict-inhibition regime: $\\alpha_L=\\alpha_R=\\alpha$ with $1<\\alpha$. This is a hypothetical comparison scenario in which the two cards' inhibition factors take the same value greater than one; no common inhibitor concentration or common dissociation constant is asserted.",
+      "statement_zh": "匹配因子与严格抑制区：$\\alpha_L=\\alpha_R=\\alpha$ 且 $1<\\alpha$。这是一个假想的比较场景：两张卡片的抑制因子取同一个大于 $1$ 的数值；不声称存在共同的抑制剂浓度或共同的解离常数。",
+      "source": "agent (hypothetical comparison scenario; both cards state an α > 1 regime for strict inhibition)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "hypotheses `hmatch : B.αL = B.αR`, `hα : 1 < B.αL` of `ChemRelation.matched_lt_iff`, `ChemRelation.matched_gt_iff`, `ChemRelation.matched_factor_bound`, `ChemRelation.both_below_uninhibited`, `ChemRelation.matched_apparent_scale`, `ChemRelation.matched_crossing_between_half_points`, `ChemRelation.exclusion_point`, `ChemRelation.matched_rate_equivalence`"
+    },
+    {
+      "id": "B5",
+      "statement_en": "Shared-enzyme mechanism bridge: for a competitive mechanism $M$ and an uncompetitive mechanism $N$, $M.V_{max}=N.V_{max}$ and $M.K_s=N.K_s$. Each accepted artifact identifies the card parameters $V$, $K$ with the mechanism's $V_{max}$, $K_s$; the equality across the two mechanisms is an agent hypothesis. The inhibitor concentrations and dissociation constants are not identified.",
+      "statement_zh": "共享酶的机制桥：对竞争性机制 $M$ 与反竞争性机制 $N$，$M.V_{max}=N.V_{max}$ 且 $M.K_s=N.K_s$。两端已接受工件都把卡片参数 $V$、$K$ 与机制的 $V_{max}$、$K_s$ 对应；两个机制之间的相等是 agent 假设。抑制剂浓度与解离常数不作识别。",
+      "source": "both accepted artifacts (`COMP.RapidEquilibrium.rate_eq_competitiveRate`, `UNCOMP.RapidEquilibrium.rate_eq_uncompetitiveRate`) identify V, K with Vmax, Ks inside each mechanism; the cross-mechanism equality is an agent hypothesis",
+      "status": "explicit_hypothesis",
+      "discharged_by": "hypotheses `hV : M.Vmax = N.Vmax`, `hK : M.Ks = N.Ks` of `ChemRelation.mechanism_point_agreement`; constructor `ChemRelation.MatchedParameterBridge.ofMechanisms`"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "TH-000015 · A1 positivity regime",
+        "right": "TH-000022 · A1 positivity regime",
+        "status": "compatible",
+        "left_zh": "A1 正性区域：每条卡片级定理都要求 $0<V,K,S,\\alpha$。",
+        "left_en": "A1 positivity regime: $0<V,K,S,\\alpha$ on every card-level theorem.",
+        "right_zh": "A1 正性区域：每条卡片级定理都要求 $0<V,K,S,\\alpha$。",
+        "right_en": "A1 positivity regime: $0<V,K,S,\\alpha$ on every card-level theorem.",
+        "note_zh": "两端的卡片级定理携带相同的正性条件；关系在 $S\\ge 0$ 上陈述恒等判据、在 $S>0$ 上陈述其余判据，所需的 $V,K,\\alpha_L,\\alpha_R>0$ 由桥 B1 的字段提供。",
+        "note_en": "Both card-level theorem sets carry the same positivity bundle; the relation states the identity criterion on $S\\ge 0$ and the remaining criteria on $S>0$, with $V,K,\\alpha_L,\\alpha_R>0$ supplied by the fields of bridge B1."
+      },
+      {
+        "left": "TH-000015 · A2 mixed-law parametrization (β = 1 slice)",
+        "right": "TH-000022 · A2 mixed-law parametrization (α = 1 slice)",
+        "status": "compatible_distinct",
+        "left_zh": "A2 混合律参数化：竞争性律是 $V\\cdot S/(\\alpha K+\\beta S)$ 的 $\\beta=1$ 切片。",
+        "left_en": "A2 mixed-law parametrization: the competitive law is the $\\beta=1$ slice of $V\\cdot S/(\\alpha K+\\beta S)$.",
+        "right_zh": "A2 混合律参数化：反竞争性律是 $V\\cdot S/(\\alpha K+\\beta S)$ 的 $\\alpha=1$ 切片。",
+        "right_en": "A2 mixed-law parametrization: the uncompetitive law is the $\\alpha=1$ slice of $V\\cdot S/(\\alpha K+\\beta S)$.",
+        "note_zh": "两条公式相容且同属一个母律，但它们是母律的两条不同切片；作为函数恒等当且仅当 $\\alpha=\\beta=1$（`ChemRelation.slices_agree_iff_uninhibited`）。",
+        "note_en": "The two formulas are compatible and belong to one parent law, but they are two different slices of it; as functions they are identical iff $\\alpha=\\beta=1$ (`ChemRelation.slices_agree_iff_uninhibited`)."
+      },
+      {
+        "left": "TH-000015 · A3 mechanism: inhibitor binds the free enzyme",
+        "right": "TH-000022 · A3 mechanism: inhibitor binds only the ES complex",
+        "status": "exclusive",
+        "left_zh": "A3 机制：抑制剂结合游离酶（$E+I\\rightleftharpoons EI$），不存在 `ESI` 复合物。",
+        "left_en": "A3 mechanism: the inhibitor binds the free enzyme ($E+I\\rightleftharpoons EI$); no `ESI` complex.",
+        "right_zh": "A3 机制：抑制剂只结合 `ES` 复合物（$ES+I\\rightleftharpoons ESI$），不存在 `EI` 复合物。",
+        "right_en": "A3 mechanism: the inhibitor binds only the `ES` complex ($ES+I\\rightleftharpoons ESI$); no `EI` complex.",
+        "note_zh": "就同一抑制剂而言，两种理想机制是互斥的：一个断言不存在 `ESI`，另一个断言不存在 `EI`，二者同时成立只能在没有抑制（$I=0$，即 $\\alpha=1$）时。作为形式对象，`COMP.RapidEquilibrium` 与 `UNCOMP.RapidEquilibrium` 是两个不同的结构，只作为不同模型并存；这一互斥性在形式上体现为恒等判据`ChemRelation.agreement_iff` 只在未抑制点给出重合。",
+        "note_en": "For one and the same inhibitor the two ideal mechanisms are mutually exclusive: one asserts that no `ESI` complex occurs, the other that no `EI` complex occurs, and both can hold only in the absence of inhibition ($I=0$, i.e. $\\alpha=1$). As formal objects `COMP.RapidEquilibrium` and `UNCOMP.RapidEquilibrium` are two different structures that coexist only as distinct models; formally this exclusivity is reflected by the identity criterion `ChemRelation.agreement_iff`, which yields coincidence only at the uninhibited point."
+      },
+      {
+        "left": "TH-000015 · A4 α = 1 + I/K_i (K_i for binding to the free enzyme)",
+        "right": "TH-000022 · A4 α = 1 + I/K_i (K_i for binding to the ES complex)",
+        "status": "not_identified",
+        "left_zh": "A4 抑制因子的微观识别：$\\alpha=1+I/K_i$，其中 $K_i$ 是抑制剂对游离酶的解离常数。",
+        "left_en": "A4 microscopic identification of the factor: $\\alpha=1+I/K_i$, with $K_i$ the dissociation constant for binding to the free enzyme.",
+        "right_zh": "A4 抑制因子的微观识别：$\\alpha=1+I/K_i$，其中 $K_i$ 是抑制剂对 `ES` 复合物的解离常数。",
+        "right_en": "A4 microscopic identification of the factor: $\\alpha=1+I/K_i$, with $K_i$ the dissociation constant for binding to the `ES` complex.",
+        "note_zh": "公式相同、物理量不同：两个 `K_i` 属于不同的结合反应。桥 B1 把 $\\alpha_L$、$\\alpha_R$ 作为独立参数；机制级判据用 $(I_M/K_i^M)\\cdot K_s=(I_N/K_i^N)\\cdot S$ 表述而不识别两个 $K_i$。",
+        "note_en": "Same formula, different physical quantities: the two `K_i` belong to different binding reactions. Bridge B1 treats $\\alpha_L$, $\\alpha_R$ as independent parameters, and the mechanism-level criterion is stated as $(I_M/K_i^M)\\cdot K_s=(I_N/K_i^N)\\cdot S$ without identifying the two $K_i$."
+      },
+      {
+        "left": "TH-000015 · A5 enzyme states E, ES, EI",
+        "right": "TH-000022 · A5 enzyme states E, ES, ESI",
+        "status": "compatible_distinct",
+        "left_zh": "A5 酶状态为 `E`、`ES`、`EI`，且 $[E]+[ES]+[EI]=E_T$。",
+        "left_en": "A5 enzyme states `E`, `ES`, `EI` with $[E]+[ES]+[EI]=E_T$.",
+        "right_zh": "A5 酶状态为 `E`、`ES`、`ESI`，且 $[E]+[ES]+[ESI]=E_T$。",
+        "right_en": "A5 enzyme states `E`, `ES`, `ESI` with $[E]+[ES]+[ESI]=E_T$.",
+        "note_zh": "两个机制各自在自己的状态集合上守恒酶（`COMP.RapidEquilibrium.fraction_sum`、`UNCOMP.RapidEquilibrium.fraction_sum`）；状态集合不同，本关系不比较酶分数。",
+        "note_en": "Each mechanism conserves enzyme on its own state set (`COMP.RapidEquilibrium.fraction_sum`, `UNCOMP.RapidEquilibrium.fraction_sum`); the state sets differ and the relation does not compare enzyme fractions."
+      },
+      {
+        "left": "TH-000015 · A6 rapid-equilibrium timescale",
+        "right": "TH-000022 · A6 rapid-equilibrium timescale",
+        "status": "compatible",
+        "left_zh": "A6 快速平衡时间尺度：催化步骤远慢于结合/解离（未形式化为误差界）。",
+        "left_en": "A6 rapid-equilibrium timescale: the catalytic step is slow relative to binding/unbinding (not formalized as an error bound).",
+        "right_zh": "A6 快速平衡时间尺度：催化步骤远慢于结合/解离（未形式化为误差界）。",
+        "right_en": "A6 rapid-equilibrium timescale: the catalytic step is slow relative to binding/unbinding (not formalized as an error bound).",
+        "note_zh": "相同的建模前提，两端都未形式化为动力学误差估计；关系不依赖也不比较这一时间尺度条件，它只经两端的 `rate_eq_*` 定理进入机制级条款。",
+        "note_en": "The same modelling premise, not formalized as a dynamical error estimate on either side; the relation neither depends on nor compares this timescale condition, which enters the mechanism-level clause only through the two accepted `rate_eq_*` theorems."
+      },
+      {
+        "left": "TH-000015 · strict inhibition: inhibited_rate_lt_uninhibited under 1 < α",
+        "right": "TH-000022 · A7 strict decrease requires 1 < α",
+        "status": "compatible",
+        "left_zh": "严格抑制：`inhibited_rate_lt_uninhibited` 在 $1<\\alpha$ 下陈述。",
+        "left_en": "Strict inhibition: `inhibited_rate_lt_uninhibited` is stated under $1<\\alpha$.",
+        "right_zh": "A7 把“降低”读作严格下降需要 $1<\\alpha$（`apparent_parameters_lower_of_one_lt`）。",
+        "right_en": "A7 reading 'reduced' as strict decrease requires $1<\\alpha$ (`apparent_parameters_lower_of_one_lt`).",
+        "note_zh": "两端的严格抑制区都是 $\\alpha>1$；关系的序关系、交叉结构、因子界与共同抑制效应条款在同一显式假设$1<\\alpha$ 下陈述。",
+        "note_en": "The strict-inhibition regime is $\\alpha>1$ on both sides; the relation's order, crossing, factor-bound and common-effect clauses are stated under the same explicit hypothesis $1<\\alpha$."
+      },
+      {
+        "left": "TH-000015 · A8 maximum velocity = substrate asymptote V",
+        "right": "TH-000022 · A8 apparent maximum velocity = substrate asymptote V/α",
+        "status": "compatible",
+        "left_zh": "A8 最大速度是底物渐近值 $V$（有限 $S$ 处 $v<V$，$S\\to\\infty$ 时 $v\\to V$）。",
+        "left_en": "A8 the maximum velocity is the substrate asymptote $V$ ($v<V$ at finite $S$, $v\\to V$ as $S\\to\\infty$).",
+        "right_zh": "A8 表观最大速度是底物渐近值 $V/\\alpha$（有限 $S$ 处 $v<V/\\alpha$，$S\\to\\infty$ 时 $v\\to V/\\alpha$）。",
+        "right_en": "A8 the apparent maximum velocity is the substrate asymptote $V/\\alpha$ ($v<V/\\alpha$ at finite $S$, $v\\to V/\\alpha$ as $S\\to\\infty$).",
+        "note_zh": "两端的操作语义相同（底物渐近值，有限 $S$ 处取不到）；在匹配参数下取值不同（$V$ 对 $V/\\alpha$），两个表观参数对相等当且仅当 $\\alpha=1$（`ChemRelation.apparent_pairs_iff`）。",
+        "note_en": "The operational semantics is the same on both sides (substrate asymptote, not attained at finite $S$); the values differ at matched parameters ($V$ versus $V/\\alpha$), and the two apparent pairs agree iff $\\alpha=1$ (`ChemRelation.apparent_pairs_iff`)."
+      },
+      {
+        "left": "TH-000015 · card scope: single substrate, no cooperativity or allostery",
+        "right": "TH-000022 · card scope: single site, ideal uncompetitive behaviour, no partial mechanisms",
+        "status": "compatible",
+        "left_zh": "卡片适用域：单底物，不覆盖协同或别构动力学。",
+        "left_en": "Card scope: single substrate; no cooperativity or allosteric kinetics.",
+        "right_zh": "卡片适用域：单位点、理想反竞争行为，不覆盖部分抑制机制。",
+        "right_en": "Card scope: single site, ideal uncompetitive behaviour; no partial mechanisms.",
+        "note_zh": "关系继承两端适用域的交集：单底物、单位点、理想机制。",
+        "note_en": "The relation inherits the intersection of the two applicability domains: single substrate, single site, ideal mechanism."
+      },
+      {
+        "left": "TH-000015 · substrate domain S > 0",
+        "right": "TH-000022 · substrate domain S > 0 (main results), S ≥ 0 (auxiliary lemmas)",
+        "status": "compatible_convention",
+        "left_zh": "底物定义域：$S>0$（卡片正性区域）。",
+        "left_en": "Substrate domain $S>0$ (card positivity regime).",
+        "right_zh": "底物定义域：主结果 $S>0$，辅助引理 $S\\ge 0$。",
+        "right_en": "Substrate domain $S>0$ for the main results, $S\\ge 0$ for auxiliary lemmas.",
+        "note_zh": "关系在 $S\\ge 0$ 上陈述函数恒等、在 $S>0$ 上陈述逐点判据；$S=0$ 是两侧速率都为 $0$ 的平凡相等点，不携带信息，已从所有逐点判据中排除。",
+        "note_en": "The relation states function identity on $S\\ge 0$ and the pointwise criteria on $S>0$; $S=0$ is a trivial agreement point where both rates vanish, carries no information, and is excluded from every pointwise criterion."
+      }
+    ],
+    "status_legend_zh": "`compatible`：两侧假设相容且关系在交集内成立；`compatible_distinct`：相容但描述不同的对象，关系在交集内成立；`exclusive`：两侧机制就同一抑制剂互斥，只在未抑制点相容；`not_identified`：两侧量同名而物理意义不同，关系不作识别；`compatible_convention`：仅约定层面的差异。",
+    "status_legend_en": "`compatible`: the two assumptions agree and the relation holds on the intersection; `compatible_distinct`: compatible but describing different objects, the relation holds on the intersection; `exclusive`: the two mechanisms are mutually exclusive for one inhibitor and compatible only at the uninhibited point; `not_identified`: same name, different physical meaning, the relation does not identify them; `compatible_convention`: a convention-level difference only.",
+    "summary_zh": "两端的卡片级假设（正性、混合律参数化、快速平衡、严格抑制区、表观最大速率的操作语义、适用域）逐项相容，关系在这些假设的交集内成立。两端机制对同一抑制剂互斥：这不妨碍形式比较（两个机制结构作为不同模型并存），且与“速率函数只在未抑制点恒等”的结论一致。两侧的 $K_i$ 与抑制因子不作识别。",
+    "summary_en": "The card-level assumptions of the two sides (positivity, mixed-law parametrization, rapid equilibrium, strict-inhibition regime, operational semantics of the apparent maximum velocity, applicability domain) are pairwise compatible, and the relation holds on their intersection. The two mechanisms are mutually exclusive for one and the same inhibitor; this does not obstruct the formal comparison (the two mechanism structures coexist as distinct models) and matches the conclusion that the rate functions coincide only at the uninhibited point. The two $K_i$ values and the two inhibition factors are not identified."
+  },
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_zh": "两端已接受工件都使用 kernel-1.0.0（`ChemLean.Kernel.Kinetics`）与 leanprover/lean4:v4.36.0（mathlib v4.36.0），无跨版本导入；双方接口以带来源注释的副本形式进入同一模块树。",
+  "kernel_compatibility_detail_en": "Both accepted artifacts use kernel-1.0.0 (`ChemLean.Kernel.Kinetics`) and leanprover/lean4:v4.36.0 (mathlib v4.36.0); there is no cross-version import, and both interfaces enter the module tree as source-annotated copies.",
+  "result": {
+    "status": "proved",
+    "relation_kind": "distinguishability",
+    "declaration": "ChemRelation.Result",
+    "summary_zh": "**结论：在匹配参数桥 B1 下，竞争性抑制（TH-000015）与反竞争性抑制（TH-000022）在稳态速率接口上严格可区分；关系类型为 `distinguishability`（proved）。** 两条卡片级速率律 $v_C(S)=V\\cdot S/(\\alpha_L K+S)$ 与 $v_U(S)=V\\cdot S/(K+\\alpha_R S)$ 是同一混合抑制母律 $V\\cdot S/(\\alpha K+\\beta S)$ 的两条切片（$\\beta=1$ 与 $\\alpha=1$），在 $S\\ge 0$ 上恒等当且仅当 $\\alpha_L=\\alpha_R=1$（`ChemRelation.agreement_iff`）。在 $S>0$ 处单点相等当且仅当 $(\\alpha_L-1)K=(\\alpha_R-1)S$；$\\alpha_R\\ne 1$ 时 $S>0$ 中的相等点至多一个：两速率在 $S>0$ 处相等当且仅当 $S=S^*=K(\\alpha_L-1)/(\\alpha_R-1)$，而 $S^*>0$ 当且仅当 $(\\alpha_L-1)(\\alpha_R-1)>0$（`ChemRelation.crossing_point_pos_iff`）；$S=K$ 与 $S=2K$ 两点读数即可把除未抑制点外的所有参数分开（`ChemRelation.two_point_iff`），而 $S=K$ 单点相等只给出 $\\alpha_L=\\alpha_R$。匹配因子 $\\alpha>1$ 时：$S<K$ 处竞争性曲线严格更低，$S=K$ 处两者相等且等于 $V/(1+\\alpha)$，$S>K$ 处竞争性曲线严格更高；两速率之比严格介于 $1/\\alpha$ 与 $\\alpha$ 之间；两条曲线都严格低于共同的未抑制 Michaelis–Menten 速率。表观参数对为 $(V,\\alpha_L K)$ 与 $(V/\\alpha_R,K/\\alpha_R)$：左端保持 $V_{max}$、右端保持 $V_{max}/K_m$；匹配因子下左对是右对的 $(\\alpha,\\alpha^2)$ 倍，两对相等当且仅当 $\\alpha=1$。另有归一化 Lineweaver–Burk 形式 $V/v_C=\\alpha\\,(K/S)+1$、$V/v_U=(K/S)+\\alpha$ 及倒数对称性 $1/v_C+1/v_U=(1+\\alpha)/v_{MM}$；机制级转移：共享 $V_{max}$、$K_s$ 的两个快速平衡机制的速率在 $S>0$ 处相等当且仅当 $(I_M/K_i^M)K_s=(I_N/K_i^N)S$。**前提失效时：**若不共享 $V$、$K$（桥 B1 不成立），单条 $v(S)$ 曲线无法区分两种理论——两族速率律经参数重写都等于二维 Michaelis–Menten 族（`ChemRelation.uncompetitive_eq_competitive_one`、`ChemRelation.competitive_eq_uncompetitive_one`）；此时抑制类型只能由表观参数相对未抑制参考的位移方向辨别（左端沿 $K_m$ 方向、右端沿 $(V,K)$ 射线方向），或通过匹配参数下的两点读数 $S=K$、$S=2K$ 分离。",
+    "summary_en": "**Verdict: under the matched-parameter bridge B1, Competitive Inhibition (TH-000015) and Uncompetitive Inhibition (TH-000022) are strictly distinguishable at the steady-state rate interface; relation kind `distinguishability` (proved).** The two card-level rate laws $v_C(S)=V\\cdot S/(\\alpha_L K+S)$ and $v_U(S)=V\\cdot S/(K+\\alpha_R S)$ are two slices of the same mixed-inhibition parent $V\\cdot S/(\\alpha K+\\beta S)$ ($\\beta=1$ and $\\alpha=1$) and are identical on $S\\ge 0$ iff $\\alpha_L=\\alpha_R=1$ (`ChemRelation.agreement_iff`). At $S>0$ they agree at a single point iff $(\\alpha_L-1)K=(\\alpha_R-1)S$; when $\\alpha_R\\ne 1$ there is at most one agreement point in $S>0$: the rates agree iff $S=S^*=K(\\alpha_L-1)/(\\alpha_R-1)$, and $S^*>0$ iff $(\\alpha_L-1)(\\alpha_R-1)>0$ (`ChemRelation.crossing_point_pos_iff`); two readings at $S=K$ and $S=2K$ separate every parameter pair except the uninhibited one (`ChemRelation.two_point_iff`), while equality at $S=K$ alone only gives $\\alpha_L=\\alpha_R$. At a matched factor $\\alpha>1$: the competitive curve is strictly lower for $S<K$, both equal $V/(1+\\alpha)$ at $S=K$, and the competitive curve is strictly higher for $S>K$; the ratio of the two rates lies strictly between $1/\\alpha$ and $\\alpha$; both curves lie strictly below the common uninhibited Michaelis–Menten rate. The apparent pairs are $(V,\\alpha_L K)$ and $(V/\\alpha_R,K/\\alpha_R)$: the left keeps $V_{max}$, the right keeps $V_{max}/K_m$; at a matched factor the left pair is $(\\alpha,\\alpha^2)$ times the right pair, and the two pairs agree iff $\\alpha=1$. There are also the normalized Lineweaver–Burk forms $V/v_C=\\alpha\\,(K/S)+1$, $V/v_U=(K/S)+\\alpha$ and the reciprocal symmetry $1/v_C+1/v_U=(1+\\alpha)/v_{MM}$; and the mechanism-level transfer: two rapid-equilibrium mechanisms sharing $V_{max}$ and $K_s$ have equal rates at $S>0$ iff $(I_M/K_i^M)K_s=(I_N/K_i^N)S$. **When the premise fails:** if $V$ and $K$ are not shared (bridge B1 fails), a single $v(S)$ curve cannot separate the two theories — both rate-law families coincide, after a parameter rewrite, with the two-parameter Michaelis–Menten family (`ChemRelation.uncompetitive_eq_competitive_one`, `ChemRelation.competitive_eq_uncompetitive_one`); the inhibition type is then identifiable only from the direction in which the apparent parameters move relative to the uninhibited reference (left: along the $K_m$ axis; right: along the $(V,K)$ ray), or from matched-parameter readings at $S=K$ and $S=2K$.",
+    "assumptions_used": [
+      "(B : ChemRelation.MatchedParameterBridge) — bridge B1: fields V_pos : 0 < B.V, K_pos : 0 < B.K, αL_pos : 0 < B.αL, αR_pos : 0 < B.αR",
+      "(S : ℝ) with 0 ≤ S for the function-identity clauses and 0 < S for every pointwise criterion",
+      "(hmatch : B.αL = B.αR) and (hα : 1 < B.αL) for the crossing, factor-bound, common-effect and apparent-scaling clauses",
+      "(hR : B.αR ≠ 1) for the unique-crossing-point clause",
+      "(hV : 0 < V), (hK : 0 < K), (hS : 0 < S), (hα : 0 < α) for the normalized-reciprocal and reciprocal-symmetry clauses",
+      "(hV : M.Vmax = N.Vmax) and (hK : M.Ks = N.Ks) for M : COMP.RapidEquilibrium, N : UNCOMP.RapidEquilibrium in the mechanism-level clause",
+      "accepted endpoint hypotheses reused as stated: 0 < V, 0 < K, 0 < S, 0 < α (card primary declarations), 1 < α (strict-inhibition theorems)"
+    ],
+    "assumptions_zh": [
+      "桥 B1：`ChemRelation.MatchedParameterBridge`，字段 $V>0$、$K>0$、$\\alpha_L>0$、$\\alpha_R>0$；共享 $V$、$K$、$S$ 与同一摩尔单位制，抑制因子相互独立。",
+      "底物浓度：函数恒等条款在 $S\\ge 0$ 上陈述；所有逐点判据在 $S>0$ 上陈述（$S=0$ 为平凡相等点）。",
+      "匹配因子与严格抑制区：交叉、因子界、共同抑制效应、表观缩放条款额外假设 $\\alpha_L=\\alpha_R$ 且 $1<\\alpha_L$。",
+      "唯一交点条款假设 $\\alpha_R\\ne 1$。",
+      "倒数形式条款假设 $V>0$、$K>0$、$S>0$、$\\alpha>0$。",
+      "机制级条款假设两个机制共享 $V_{max}$ 与 $K_s$，并经两端已接受的 `rate_eq_*` 定理继承各机制的快速平衡前提（$S\\ge 0$）。"
+    ],
+    "assumptions_en": [
+      "Bridge B1: `ChemRelation.MatchedParameterBridge` with fields $V>0$, $K>0$, $\\alpha_L>0$, $\\alpha_R>0$; shared $V$, $K$, $S$ and one molar unit system; mutually independent inhibition factors.",
+      "Substrate concentration: function-identity clauses on $S\\ge 0$; every pointwise criterion on $S>0$ ($S=0$ is a trivial agreement point).",
+      "Matched factor and strict-inhibition regime: the crossing, factor-bound, common-effect and apparent-scaling clauses additionally assume $\\alpha_L=\\alpha_R$ and $1<\\alpha_L$.",
+      "The unique-crossing-point clause assumes $\\alpha_R\\ne 1$.",
+      "The reciprocal-form clauses assume $V>0$, $K>0$, $S>0$, $\\alpha>0$.",
+      "The mechanism-level clause assumes the two mechanisms share $V_{max}$ and $K_s$, and inherits each mechanism's rapid-equilibrium premises through the accepted `rate_eq_*` theorems ($S\\ge 0$)."
+    ],
+    "witnesses": [
+      {
+        "declaration": "ChemRelation.Examples.demo_Result",
+        "kind": "nonvacuity",
+        "description_zh": "主结果非空的具体见证：`demoBridge`（$V=1$、$K=1$、$\\alpha_L=3$、$\\alpha_R=2$）上两侧速率在 $S=1$ 处不同，左值为 $1/4$（右值 $1/3$）。桥由 `ChemRelation.Examples.demoBridge_nonempty` 给出具体实例，排除空前提上的假证明。",
+        "description_en": "Concrete non-vacuity witness of the main result: on `demoBridge` ($V=1$, $K=1$, $\\alpha_L=3$, $\\alpha_R=2$) the two rates differ at $S=1$, the left value being $1/4$ (right value $1/3$). The bridge has a concrete instance (`ChemRelation.Examples.demoBridge_nonempty`), ruling out a vacuous proof.",
+        "values": {
+          "V": 1,
+          "K": 1,
+          "αL": 3,
+          "αR": 2,
+          "S": 1,
+          "leftRate": "1/4",
+          "rightRate": "1/3"
+        }
+      },
+      {
+        "declaration": "ChemRelation.Examples.demo_single_point_insufficient",
+        "kind": "single_point_counterexample",
+        "description_zh": "单点不足的反例：同一 `demoBridge` 在 $S=2$ 处两侧速率相等（都为 $2/5$），而 $\\alpha_L=3\\ne 1$、$\\alpha_R=2\\ne 1$；该点正是唯一交点 $S^*=K(\\alpha_L-1)/(\\alpha_R-1)=2$（`ChemRelation.Examples.demoBridge_crossing`、`ChemRelation.Examples.demoBridge_above`：$S=4$ 处左侧 $4/7$ 高于右侧 $4/9$）。",
+        "description_en": "Counterexample to single-point sufficiency: on the same `demoBridge` the two rates agree at $S=2$ (both $2/5$) although $\\alpha_L=3\\ne 1$ and $\\alpha_R=2\\ne 1$; that point is the unique crossing point $S^*=K(\\alpha_L-1)/(\\alpha_R-1)=2$ (`ChemRelation.Examples.demoBridge_crossing`, `ChemRelation.Examples.demoBridge_above`: at $S=4$ the left rate $4/7$ exceeds the right rate $4/9$).",
+        "values": {
+          "S": 2,
+          "leftRate": "2/5",
+          "rightRate": "2/5",
+          "crossing_point": 2,
+          "S'": 4,
+          "leftRate'": "4/7",
+          "rightRate'": "4/9"
+        }
+      },
+      {
+        "declaration": "ChemRelation.Examples.demo_matched_at_K",
+        "kind": "matched_crossing",
+        "description_zh": "匹配因子 $\\alpha=2$ 的交叉结构：$S=1/2$ 处左侧 $1/5$ 低于右侧 $1/4$；$S=K=1$ 处两者都等于 $V/(1+\\alpha)=1/3$；$S=2$ 处左侧 $1/2$ 高于右侧 $2/5$；$S=1$ 处因子界 $1/6=\\text{right}/\\alpha<\\text{left}=1/3<\\alpha\\cdot\\text{right}=2/3$（`ChemRelation.Examples.demo_matched_below`、`demo_matched_above`、`demo_matched_bound`）。",
+        "description_en": "Crossing structure at the matched factor $\\alpha=2$: at $S=1/2$ the left rate $1/5$ is below the right rate $1/4$; at $S=K=1$ both equal $V/(1+\\alpha)=1/3$; at $S=2$ the left rate $1/2$ is above the right rate $2/5$; and at $S=1$ the factor bound reads $1/6=\\text{right}/\\alpha<\\text{left}=1/3<\\alpha\\cdot\\text{right}=2/3$ (`ChemRelation.Examples.demo_matched_below`, `demo_matched_above`, `demo_matched_bound`).",
+        "values": {
+          "V": 1,
+          "K": 1,
+          "α": 2,
+          "S": "1/2",
+          "leftRate": "1/5",
+          "rightRate": "1/4",
+          "S_K": 1,
+          "both_at_K": "1/3",
+          "S'": 2,
+          "leftRate'": "1/2",
+          "rightRate'": "2/5"
+        }
+      },
+      {
+        "declaration": "ChemRelation.Examples.demoMechanisms_rates",
+        "kind": "mechanism_level",
+        "description_zh": "机制级见证：共享 $V_{max}=12$、$K_s=2$、$I=12$、$K_i=4$（故 $\\alpha=4$）的竞争性机制与反竞争性机制，速率在 $S=K_s=2$ 处相等且为 $12/5$；$S=1$ 处 $4/3<2$，$S=4$ 处 $4>8/3$（`ChemRelation.Examples.demoMechanisms_shared`）。",
+        "description_en": "Mechanism-level witness: a competitive and an uncompetitive mechanism sharing $V_{max}=12$, $K_s=2$, $I=12$, $K_i=4$ (hence $\\alpha=4$) have equal rates at $S=K_s=2$, namely $12/5$; at $S=1$ the rates are $4/3<2$ and at $S=4$ they are $4>8/3$ (`ChemRelation.Examples.demoMechanisms_shared`).",
+        "values": {
+          "Vmax": 12,
+          "Ks": 2,
+          "I": 12,
+          "Ki": 4,
+          "α": 4,
+          "S": 2,
+          "rate": "12/5",
+          "S_low": 1,
+          "rates_low": [
+            "4/3",
+            2
+          ],
+          "S_high": 4,
+          "rates_high": [
+            4,
+            "8/3"
+          ]
+        }
+      },
+      {
+        "declaration": "ChemRelation.Examples.demo_reciprocal",
+        "kind": "reciprocal_symmetry",
+        "description_zh": "倒数对称性见证：$V=K=S=1$、$\\alpha=2$ 时 $1/v_C+1/v_U=3+3=6=(1+2)/(1/2)$（另见 `ChemRelation.Examples.demo_normalized_reciprocal`、`ChemRelation.Examples.demo_apparent`、`ChemRelation.Examples.demo_Km_product`、`ChemRelation.Examples.demo_reparametrization`）。",
+        "description_en": "Reciprocal-symmetry witness: at $V=K=S=1$, $\\alpha=2$, $1/v_C+1/v_U=3+3=6=(1+2)/(1/2)$ (see also `ChemRelation.Examples.demo_normalized_reciprocal`, `ChemRelation.Examples.demo_apparent`, `ChemRelation.Examples.demo_Km_product`, `ChemRelation.Examples.demo_reparametrization`).",
+        "values": {
+          "V": 1,
+          "K": 1,
+          "S": 1,
+          "α": 2,
+          "sum_of_reciprocals": 6,
+          "(1+α)/mmRate": 6
+        }
+      }
+    ],
+    "primary_witness": "ChemRelation.Examples.demo_Result",
+    "secondary_findings": [
+      {
+        "kind": "observationalEquivalence",
+        "scope": "family level, only when bridge B1 fails (V and K not shared)",
+        "declaration": "ChemRelation.uncompetitive_eq_competitive_one",
+        "finding_zh": "若不在两理论之间识别 $V$、$K$，两族速率律作为 $S$ 的函数集合完全相同（都等于二维 Michaelis–Menten 族），单条速率曲线在观测上无法归因；这只是族层面对单曲线数据的观察等价，不是两种理论在同参数下的等价，也不作为等价认证。",
+        "finding_en": "If $V$ and $K$ are not identified across the two theories, the two rate-law families are the same set of functions of $S$ (both equal the two-parameter Michaelis–Menten family), so a single rate curve cannot be attributed observationally; this is an observational equivalence of families for single-curve data only, not an equivalence of the two theories at matched parameters, and it is not offered as an equivalence certificate."
+      },
+      {
+        "kind": "mathematicalCoincidence",
+        "scope": "matched factor αL = αR = α, S > 0",
+        "declaration": "ChemRelation.reciprocal_symmetry",
+        "finding_zh": "归一化 Lineweaver–Burk 形式 $V/v_C=\u0007lpha\\,(K/S)+1$ 与 $V/v_U=(K/S)+\u0007lpha$ 关于 $(K/S)+1$ 对称，给出恒等式 $1/v_C+1/v_U=(1+\u0007lpha)/v_{MM}$；这是两条切片的代数对称性，本身不表达任何物理等价。",
+        "finding_en": "The normalized Lineweaver–Burk forms $V/v_C=\u0007lpha\\,(K/S)+1$ and $V/v_U=(K/S)+\u0007lpha$ are symmetric about $(K/S)+1$, yielding the identity $1/v_C+1/v_U=(1+\u0007lpha)/v_{MM}$; this is an algebraic symmetry of the two slices and by itself expresses no physical equivalence."
+      },
+      {
+        "kind": "premiseDependency",
+        "scope": "mechanism level: COMP.RapidEquilibrium and UNCOMP.RapidEquilibrium sharing Vmax and Ks",
+        "declaration": "ChemRelation.mechanism_point_agreement",
+        "finding_zh": "卡片级相等判据经两端已接受的 `rate_eq_*` 定理转移到机制级：共享 $V_{max}$、$K_s$ 的两个快速平衡机制的速率在 $S>0$ 处相等当且仅当 $(I_M/K_i^M)K_s=(I_N/K_i^N)S$；因此机制级结论依赖各机制的快速平衡前提与共享酶假设。",
+        "finding_en": "The card-level agreement criterion transfers to the mechanism level through the two accepted `rate_eq_*` theorems: two rapid-equilibrium mechanisms sharing $V_{max}$ and $K_s$ have equal rates at $S>0$ iff $(I_M/K_i^M)K_s=(I_N/K_i^N)S$; the mechanism-level conclusion therefore depends on each mechanism's rapid-equilibrium premises and on the shared-enzyme hypothesis."
+      }
+    ],
+    "separation_when_premise_fails_zh": "桥 B1 失效（两侧 $V$、$K$ 不共享）时，单条 $v(S)$ 曲线不能区分两种理论：每条反竞争曲线都是 $V\\mapsto V/\\alpha$、$K\\mapsto K/\\alpha$、$\\alpha=1$ 的竞争曲线，每条竞争曲线都是 $K\\mapsto\\alpha K$、$\\alpha=1$ 的反竞争曲线。此时只能通过 (i) 匹配未抑制参考 $V$、$K$ 后的两点读数 $S=K$、$S=2K$，或 (ii) 表观参数随抑制剂浓度的位移方向（左端只移动 $K_m$，右端 $V_{max}$ 与 $K_m$ 同比例下降、$V_{max}/K_m$ 不变）来区分。",
+    "separation_when_premise_fails_en": "When bridge B1 fails ($V$ and $K$ not shared), a single $v(S)$ curve cannot separate the two theories: every uncompetitive curve is a competitive curve with $V\\mapsto V/\\alpha$, $K\\mapsto K/\\alpha$, $\\alpha=1$, and every competitive curve is an uncompetitive curve with $K\\mapsto\\alpha K$, $\\alpha=1$. Separation is then possible only through (i) two readings at $S=K$ and $S=2K$ after matching the uninhibited reference $V$, $K$, or (ii) the direction in which the apparent parameters move with inhibitor concentration (left: only $K_m$ moves; right: $V_{max}$ and $K_m$ decrease by the same factor and $V_{max}/K_m$ is unchanged).",
+    "negative_results_zh": [
+      "同参数（桥 B1 下）的模型等价与结果等价均不成立：两条速率函数只在 $\\alpha_L=\\alpha_R=1$ 处重合。",
+      "一般混合抑制律（$\\alpha\\ne\\beta$）不作为被比较的第三个理论；两侧表观参数对在匹配因子下不等（除非 $\\alpha=1$）。",
+      "速率比的极限（$S\\to 0^+$、$S\\to\\infty$）与单调性未证明，见 premise_gaps。"
+    ],
+    "negative_results_en": [
+      "Neither model equivalence nor result equivalence holds at the same parameters (under bridge B1): the two rate functions coincide only at $\\alpha_L=\\alpha_R=1$.",
+      "The general mixed-inhibition law ($\\alpha\\ne\\beta$) is not treated as a third theory under comparison; the two apparent pairs differ at a matched factor unless $\\alpha=1$.",
+      "The limits ($S\\to 0^+$, $S\\to\\infty$) and the monotonicity of the rate ratio are not proved; see premise_gaps."
+    ]
+  },
+  "limitations_zh": [
+    "本关系只对稳态速率观测量证明；不覆盖轨迹层面、时间依赖与内部观测量（如 $[ES]$、$[EI]$、$[ESI]$）的比较。",
+    "不建模测量误差、噪声与实验分辨率；单点与两点判据是精确代数结论。",
+    "未形式化 $v_C/v_U$ 在 $S\\to 0^+$、$S\\to\\infty$ 的极限及其对 $S$ 的单调性（只证明了逐点因子界）。",
+    "匹配因子场景 $\\alpha_L=\\alpha_R>1$ 以及机制级条款的共享酶假设都是显式的比较假设，不是卡片的推论。",
+    "机器验收只是必要条件；本关系仍需人工/策展审查后才能成为 certified。"
+  ],
+  "limitations_en": [
+    "The relation is proved for the steady-state rate observable only; trajectory-level, time-dependent and internal-observable comparisons are not covered.",
+    "Measurement error, noise and experimental resolution are not modeled; the one-point and two-point criteria are exact-algebra statements.",
+    "The limits of $v_C/v_U$ as $S\\to 0^+$ and $S\\to\\infty$ and the monotonicity of $v_C/v_U$ in $S$ are not formalized (only the pointwise factor bound is proved).",
+    "The matched-factor scenario $\\alpha_L=\\alpha_R>1$ and the shared-enzyme hypothesis of the mechanism-level clause are explicit comparison hypotheses, not consequences of the cards.",
+    "Machine acceptance is a necessary condition only; the relation still requires human / curatorial review before it can become certified."
+  ],
+  "limitations": [
+    "The relation is proved for the steady-state rate observable only; trajectory-level, time-dependent and internal-observable comparisons are not covered.",
+    "Measurement error, noise and experimental resolution are not modeled; the one-point and two-point criteria are exact-algebra statements.",
+    "The limits of $v_C/v_U$ as $S\\to 0^+$ and $S\\to\\infty$ and the monotonicity of $v_C/v_U$ in $S$ are not formalized (only the pointwise factor bound is proved).",
+    "The matched-factor scenario $\\alpha_L=\\alpha_R>1$ and the shared-enzyme hypothesis of the mechanism-level clause are explicit comparison hypotheses, not consequences of the cards.",
+    "Machine acceptance is a necessary condition only; the relation still requires human / curatorial review before it can become certified."
+  ],
+  "review_notes_zh": "`ChemRelation.Result` 的全部条款都是 `Proofs.lean` 中独立定理的合取，并在 `Statements.lean` 中组装；每个比较都由两条速率共有的正分子 $V\\cdot S$ 推出。本包在 kernel-1.0.0 下零警告编译；对主声明以及命名空间 `ChemRelation` 的全部声明（共 95 个）执行了 `#print axioms`，每一个都只依赖 `Classical.choice, Quot.sound, propext`（`ResultStatement` 结构类型本身不依赖任何公理）。左端已接受工件本身是一个关系工件，本关系只使用其中内嵌的 `COMP.*` 声明，并逐字复制到 `Proofs/LeftInterface.lean`。关系类型 `distinguishability` 以桥 B1 为前提：若不共享 $V$、$K$，两族速率律就与 Michaelis–Menten 族重合，因此摘要明确说明了前提失效时如何区分两种理论。",
+  "review_notes_en": "All clauses of `ChemRelation.Result` are conjunctions of standalone theorems in `Proofs.lean` and are assembled in `Statements.lean`; every comparison follows from the common positive numerator $V\\cdot S$ of the two rates. The package builds with zero warnings against kernel-1.0.0; `#print axioms` was run on the primary declaration and on every declaration of the namespace `ChemRelation` (95 declarations); every one depends only on `Classical.choice, Quot.sound, propext` (the `ResultStatement` structure type itself depends on none). The left endpoint's accepted artifact is itself a relation artifact; only its embedded `COMP.*` declarations were used, copied verbatim into `Proofs/LeftInterface.lean`. The relation kind `distinguishability` is conditional on bridge B1: without the shared $V$ and $K$ the two rate-law families coincide with the Michaelis–Menten family, which is why the summary states explicitly how the theories can be separated when the premise fails."
+}
