@@ -1,0 +1,539 @@
+{
+  "abbreviation": "WHAM",
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "4.1.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "All listed main theorems, auxiliary theorems, and witness declarations were audited with `#print axioms`; they depend only on [propext, Classical.choice, Quot.sound]. See logs/axioms_audit.log.",
+    "audit_result_zh": "全部列出的主定理、辅助定理与见证声明均以 `#print axioms` 审计；仅依赖 [propext, Classical.choice, Quot.sound]，见 logs/axioms_audit.log。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "WHAM.sumMap_const_mul",
+      "WHAM.gridIntegral_const_mul",
+      "WHAM.histogramSum_nonneg",
+      "WHAM.denominator_pos",
+      "WHAM.denominator_ne_zero",
+      "WHAM.exp_mul_exp_neg",
+      "WHAM.exp_neg_eq_inv",
+      "WHAM.gaugeShift_add",
+      "WHAM.denominator_gauge",
+      "WHAM.gridIntegral_rescaledPmf",
+      "WHAM.gaugeSolution_normalization",
+      "WHAM.gaugeSolution_normalized_iff",
+      "WHAM.normalizationConstant_pos",
+      "WHAM.normalizationConstant_zero",
+      "WHAM.normalizationConstant_gauge",
+      "WHAM.WhamSolution.mass_eq_one",
+      "WHAM.WhamSolution.pmf_eq",
+      "WHAM.WhamSolution.f_eq",
+      "WHAM.witnessK_pos",
+      "WHAM.witnessW1_bias_left",
+      "WHAM.witnessW1_bias_right",
+      "WHAM.witnessW2_bias_left",
+      "WHAM.witnessW2_bias_right",
+      "WHAM.witnessF_one",
+      "WHAM.witnessF_two",
+      "WHAM.witnessF_w1",
+      "WHAM.witnessF_w2",
+      "WHAM.witness_denominator_left",
+      "WHAM.witness_denominator_right",
+      "WHAM.witness_denominator_left_list",
+      "WHAM.witness_denominator_right_list",
+      "WHAM.witness_fEquation_one",
+      "WHAM.witness_fEquation_two",
+      "WHAM.witness_pmfEquation_left",
+      "WHAM.witness_pmfEquation_right",
+      "WHAM.witnessSolution_normalization",
+      "WHAM.witnessPmf_not_constant",
+      "WHAM.witness_gauge_zero_mass",
+      "WHAM.witness_gauge_one_mass_ne_one"
+    ],
+    "definitions": [
+      "WHAM.ExpLaw",
+      "WHAM.realExpLaw",
+      "WHAM.Window",
+      "WHAM.biasEnergy",
+      "WHAM.sumMap",
+      "WHAM.histogramSum",
+      "WHAM.denominator",
+      "WHAM.gridIntegral",
+      "WHAM.BiasOnlySolution",
+      "WHAM.WhamSolution",
+      "WHAM.gaugeShift",
+      "WHAM.rescaledPmf",
+      "WHAM.normalizationConstant",
+      "WHAM.gaugeSolution",
+      "WHAM.witnessK",
+      "WHAM.witnessW1",
+      "WHAM.witnessW2",
+      "WHAM.witnessWindows",
+      "WHAM.witnessGrid",
+      "WHAM.witnessF",
+      "WHAM.witnessPmf",
+      "WHAM.witnessSolution"
+    ],
+    "main_theorems": [
+      "WHAM.gauge_rescaled_normalized_iff",
+      "WHAM.gauge_rescaled_mass",
+      "WHAM.gauge_offset_add",
+      "WHAM.gauge_denominator_scales",
+      "WHAM.gauge_shift_preserves_wham_equations"
+    ],
+    "nontriviality_checks": [
+      "WHAM.witnessSolution",
+      "WHAM.witnessSolution_normalization",
+      "WHAM.witnessPmf_not_constant",
+      "WHAM.witness_gauge_zero_mass",
+      "WHAM.witness_gauge_one_mass_ne_one"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Core.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "gap",
+        "statement_en": "Finite grid: `grid : List ℝ`, with equal-weight grid summation `∑_k g(x_k)` (`gridIntegral`); repeated grid points are counted with multiplicity.",
+        "statement_zh": "有限网格：`grid : List ℝ`，网格求和采用等权求和 `∑_k g(x_k)`（`gridIntegral`）；网格点按列表出现次数计重。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Finite list of biased windows `ws : List Window`: each window has harmonic bias `(k_b/2)(x - x_b)^2`, a positive force constant, a positive sample count, and a nonnegative histogram.",
+        "statement_zh": "有限偏置窗口列表 `ws : List Window`：每个窗口有谐波偏置 `(k_b/2)(x - x_b)^2`、正力常数、正样本数与非负直方图。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The declared exponential law `ExpLaw`: `exp` satisfies the addition law, `exp 0 = 1`, positivity `0 < exp x`, and `exp x = 1 ↔ x = 0`. The main theorem uses only `exp_zero` and `exp_eq_one_iff`; `exp_add` is used only by the auxiliary gauge-covariance result.",
+        "statement_zh": "所声明的指数律 `ExpLaw`：`exp` 满足加法律、`exp 0 = 1`、正性 `0 < exp x`，以及 `exp x = 1 ↔ x = 0`。主定理只使用 `exp_zero` 与 `exp_eq_one_iff`；`exp_add` 只用于辅助的规范协变结果。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "Nonzero inverse temperature: `β ≠ 0`. This is an explicit hypothesis of the main theorem; the artifact does not assume the stronger `0 < β`.",
+        "statement_zh": "非零逆温度：`β ≠ 0`。这是主定理的显式假设；工件不使用更强的 `0 < β`。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "A normalized WHAM solution `S : WhamSolution E β grid ws`: the density satisfies the first WHAM equation on the grid, the offsets satisfy the second WHAM equation, the denominator is nowhere zero, the grid mass is 1, and the density is nonnegative.",
+        "statement_zh": "已归一化 WHAM 解 `S : WhamSolution E β grid ws`：密度在网格上满足第一 WHAM 方程，偏移满足第二 WHAM 方程，分母处处非零，网格总质量为 1，密度非负。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "Additive gauge parameter `C`: the window free-energy offsets shift as `f + C`, and the probability density is rescaled by `exp(-βC)`.",
+        "statement_zh": "加性规范参数 `C`：窗口自由能偏移平移为 `f + C`，概率密度按 `exp(-βC)` 缩放。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "WHAM.ExpLaw",
+        "role_en": "The declared exponential law: `exp` carries the addition law `exp (x + y) = exp x * exp y`, `exp 0 = 1`, positivity `0 < exp x`, and the injectivity property `exp x = 1 ↔ x = 0`. `Real.exp` is the intended instance.",
+        "role_zh": "所声明的指数律：`exp` 具有加法律 `exp (x + y) = exp x * exp y`、`exp 0 = 1`、正性 `0 < exp x`，以及单射性 `exp x = 1 ↔ x = 0`。`Real.exp` 是预期实例。",
+        "signature": "WHAM.ExpLaw : Type  -- fields: exp : ℝ → ℝ, exp_add, exp_zero, exp_pos, exp_eq_one_iff",
+        "units_en": "Both the argument and the value of `exp` are dimensionless; in WHAM the argument is `-β (w_b - f_b)`.",
+        "units_zh": "`exp` 的参数与取值均无量纲；在 WHAM 中参数为 `-β (w_b - f_b)`。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "WHAM.realExpLaw",
+        "role_en": "Instantiates `ExpLaw` with `Real.exp`, supplying the exponential law used by the concrete witness and its numerical checks.",
+        "role_zh": "以 `Real.exp` 实例化 `ExpLaw`，为具体见证与数值检查提供指数律。",
+        "signature": "WHAM.realExpLaw : WHAM.ExpLaw",
+        "units_en": "As in `ExpLaw`: dimensionless.",
+        "units_zh": "同 `ExpLaw`：无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "WHAM.Window",
+        "role_en": "One umbrella-biased window: a harmonic bias centre, a positive force constant, a positive sample count, and a nonnegative histogram function on the declared grid.",
+        "role_zh": "一个伞形偏置窗口：谐波偏置中心、正力常数、正样本数，以及网格上的非负直方图函数。",
+        "signature": "WHAM.Window : Type  -- fields: id : Nat, center : ℝ, forceConstant : ℝ, count : Nat, hForce : 0 < forceConstant, hCount : 0 < count, histogram : ℝ → ℝ, histogramNonneg : ∀ x, 0 ≤ histogram x",
+        "units_en": "`center` shares the grid coordinate unit (length); `forceConstant` is energy/length²; `count` is a dimensionless count; `histogram` is a dimensionless count density.",
+        "units_zh": "`center` 与网格坐标同单位（长度）；`forceConstant` 为能量/长度²；`count` 为无量纲计数；`histogram` 为无量纲计数密度。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "WHAM.biasEnergy",
+        "role_en": "Harmonic bias energy `w_b(x) = (k_b/2) (x - x_b)^2`, i.e. the bias `w_b` that enters the WHAM reweighting exponent.",
+        "role_zh": "谐波偏置能 `w_b(x) = (k_b/2) (x - x_b)^2`，即进入 WHAM 重加权指数的偏置 `w_b`。",
+        "signature": "WHAM.biasEnergy (w : WHAM.Window) (x : ℝ) : ℝ",
+        "units_en": "Energy.",
+        "units_zh": "能量。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "WHAM.sumMap",
+        "role_en": "Sums a window-indexed function over a finite window list; the empty-list sum is zero.",
+        "role_zh": "把一个窗口指标函数在有限窗口列表上求和；空列表求和为零。",
+        "signature": "WHAM.sumMap (g : WHAM.Window → ℝ) : List WHAM.Window → ℝ",
+        "units_en": "Same as the summed function.",
+        "units_zh": "与被求和函数相同。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "WHAM.histogramSum",
+        "role_en": "Numerator of the WHAM equation: the sum of all window histograms at the grid point `x`.",
+        "role_zh": "WHAM 方程的分子：所有窗口直方图在网格点 `x` 处的和。",
+        "signature": "WHAM.histogramSum (ws : List WHAM.Window) (x : ℝ) : ℝ",
+        "units_en": "Dimensionless count density.",
+        "units_zh": "无量纲计数密度。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "WHAM.denominator",
+        "role_en": "The bias-only WHAM denominator `∑_c N_c exp(-β [w_c(x) - f_c])`. The simulated potential `U_0 + w_c` must not be substituted here.",
+        "role_zh": "仅含偏置的 WHAM 分母 `∑_c N_c exp(-β [w_c(x) - f_c])`。模拟势 `U_0 + w_c` 不得代入此处。",
+        "signature": "WHAM.denominator (E : WHAM.ExpLaw) (β : ℝ) (f : ℕ → ℝ) (ws : List WHAM.Window) (x : ℝ) : ℝ",
+        "units_en": "Dimensionless (count times exponential factor); `β` is inverse energy and `w_c`, `f_c` are energies.",
+        "units_zh": "无量纲（计数乘以指数因子）；`β` 为能量倒数，`w_c` 与 `f_c` 为能量。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "WHAM.gridIntegral",
+        "role_en": "Equal-weight finite-grid sum `∑_k g(x_k)`, used to state the second WHAM equation and the total mass.",
+        "role_zh": "等权有限网格求和 `∑_k g(x_k)`，用于陈述第二个 WHAM 方程与总质量。",
+        "signature": "WHAM.gridIntegral (grid : List ℝ) (g : ℝ → ℝ) : ℝ",
+        "units_en": "Same as `g`; dimensionless when `g` is a probability density.",
+        "units_zh": "与 `g` 相同；用于概率密度时无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "name": "WHAM.BiasOnlySolution",
+        "role_en": "A bias-only WHAM solution before normalization: the density satisfies the first WHAM equation on the grid, every window offset satisfies the second WHAM equation, and the denominator is nowhere zero.",
+        "role_zh": "归一化之前的仅含偏置 WHAM 解：密度在网格上满足第一 WHAM 方程，每个窗口偏移满足第二 WHAM 方程，且分母处处非零。",
+        "signature": "WHAM.BiasOnlySolution (E : WHAM.ExpLaw) (β : ℝ) (grid : List ℝ) (ws : List WHAM.Window) : Type  -- fields: pmf : ℝ → ℝ, f : ℕ → ℝ, pmfEquation, fEquation, denominatorNonzero",
+        "units_en": "`pmf` is dimensionless; `f` is energy; `grid` is length.",
+        "units_zh": "`pmf` 无量纲；`f` 为能量；`grid` 为长度。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "name": "WHAM.WhamSolution",
+        "role_en": "A normalized finite-grid WHAM solution: extends `BiasOnlySolution` with unit grid mass `∑_k p_k = 1` and nonnegativity on the grid.",
+        "role_zh": "已归一化的有限网格 WHAM 解：在 `BiasOnlySolution` 之上增加单位网格质量 `∑_k p_k = 1` 与网格上的非负性。",
+        "signature": "WHAM.WhamSolution (E : WHAM.ExpLaw) (β : ℝ) (grid : List ℝ) (ws : List WHAM.Window) : Type  -- extends BiasOnlySolution with normalization : gridIntegral grid pmf = 1 and pmfNonneg",
+        "units_en": "`pmf` is dimensionless; `f` is energy; `grid` is length.",
+        "units_zh": "`pmf` 无量纲；`f` 为能量；`grid` 为长度。"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "name": "WHAM.gaugeShift",
+        "role_en": "Additive gauge shift of the window free-energy offsets: `(gaugeShift f C) i = f i + C`.",
+        "role_zh": "窗口自由能偏移的加性规范平移：`(gaugeShift f C) i = f i + C`。",
+        "signature": "WHAM.gaugeShift (f : ℕ → ℝ) (C : ℝ) : ℕ → ℝ",
+        "units_en": "Energy; `C` has the same unit as `f`.",
+        "units_zh": "能量；`C` 与 `f` 同单位。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A6"
+        ],
+        "name": "WHAM.rescaledPmf",
+        "role_en": "The density rescaling accompanying the gauge shift: `(rescaledPmf E β C p) x = exp(-β C) * p x`.",
+        "role_zh": "伴随规范平移的密度缩放：`(rescaledPmf E β C p) x = exp(-β C) * p x`。",
+        "signature": "WHAM.rescaledPmf (E : WHAM.ExpLaw) (β C : ℝ) (p : ℝ → ℝ) : ℝ → ℝ",
+        "units_en": "`β C` is dimensionless, so the rescaling factor is dimensionless; `p` and the result are dimensionless densities.",
+        "units_zh": "`β C` 无量纲，故缩放因子无量纲；`p` 与结果同为无量纲密度。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "WHAM.normalizationConstant",
+        "role_en": "The normalization constant `exp(-β f)` of one window.",
+        "role_zh": "一个窗口的归一化常数 `exp(-β f)`。",
+        "signature": "WHAM.normalizationConstant (E : WHAM.ExpLaw) (β f : ℝ) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "`E : ExpLaw`, with the addition law, `exp 0 = 1`, positivity, and `exp x = 1 ↔ x = 0` (A3)",
+          "`hβ : β ≠ 0` (A4)",
+          "`grid : List ℝ` is a finite grid with equal-weight summation (A1)",
+          "`ws : List Window` is a finite list of biased windows (A2)",
+          "`S : WhamSolution E β grid ws` is a normalized WHAM solution with unit grid mass (A5)",
+          "`C : ℝ` is the additive gauge parameter of the free-energy offsets (A6)"
+        ],
+        "explicit_assumptions_zh": [
+          "`E : ExpLaw`，满足加法律、`exp 0 = 1`、正性与 `exp x = 1 ↔ x = 0`（A3）",
+          "`hβ : β ≠ 0`（A4）",
+          "`grid : List ℝ` 为有限网格，等权求和（A1）",
+          "`ws : List Window` 为有限偏置窗口列表（A2）",
+          "`S : WhamSolution E β grid ws` 为已归一化 WHAM 解，含单位网格质量（A5）",
+          "`C : ℝ` 为自由能偏移的加性规范参数（A6）"
+        ],
+        "name": "WHAM.gauge_rescaled_normalized_iff",
+        "proof_type": "theorem (closed proof; no sorry/admit/custom axiom; uses the normalization field of `S`, `gridIntegral_const_mul`, and the injectivity field `ExpLaw.exp_eq_one_iff`)",
+        "relation_relevant": true,
+        "signature": "(E : ExpLaw) (β C : ℝ) (hβ : β ≠ 0) (grid : List ℝ) (ws : List Window) (S : WhamSolution E β grid ws) : gridIntegral grid (rescaledPmf E β C S.pmf) = 1 ↔ C = 0",
+        "summary_en": "Main theorem: the density rescaled by `exp(-βC)` has unit total mass if and only if `C = 0`; normalization fixes only the additive gauge, not the absolute zero.",
+        "summary_zh": "主定理：密度乘以 `exp(-βC)` 后总质量为 1 当且仅当 `C = 0`；归一化只固定加性规范，不固定绝对零点。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`E : ExpLaw` (A3)",
+          "`S : WhamSolution E β grid ws` (A5)",
+          "`grid`, `ws`, and `C` (A1, A2, A6)"
+        ],
+        "explicit_assumptions_zh": [
+          "`E : ExpLaw`（A3）",
+          "`S : WhamSolution E β grid ws`（A5）",
+          "`grid`、`ws` 与 `C`（A1、A2、A6）"
+        ],
+        "name": "WHAM.gauge_rescaled_mass",
+        "proof_type": "theorem (closed proof; constant-factor extraction from the finite grid sum and the normalization field of `S`)",
+        "relation_relevant": true,
+        "signature": "(E : ExpLaw) (β C : ℝ) (grid : List ℝ) (ws : List Window) (S : WhamSolution E β grid ws) : gridIntegral grid (rescaledPmf E β C S.pmf) = E.exp (-(β * C))",
+        "summary_en": "The total mass after the gauge rescaling is exactly `exp(-βC)`.",
+        "summary_zh": "规范化缩放后的总质量恰为 `exp(-βC)`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "No extra assumptions; `f`, `C`, `D` are arbitrary"
+        ],
+        "explicit_assumptions_zh": [
+          "无额外假设；`f`、`C`、`D` 为任意"
+        ],
+        "name": "WHAM.gauge_offset_add",
+        "proof_type": "theorem (closed proof; function extensionality and additive associativity)",
+        "relation_relevant": true,
+        "signature": "(f : ℕ → ℝ) (C D : ℝ) : gaugeShift (gaugeShift f C) D = gaugeShift f (C + D)",
+        "summary_en": "Additive gauge shifts compose additively.",
+        "summary_zh": "加性规范平移自身按加法复合。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`E : ExpLaw` (A3); `ws` is a finite window list (A2)"
+        ],
+        "explicit_assumptions_zh": [
+          "`E : ExpLaw`（A3）；`ws` 为有限窗口列表（A2）"
+        ],
+        "name": "WHAM.gauge_denominator_scales",
+        "proof_type": "theorem (closed proof; `ExpLaw.exp_add` applied window by window)",
+        "relation_relevant": true,
+        "signature": "(E : ExpLaw) (β C : ℝ) (f : ℕ → ℝ) (ws : List Window) (x : ℝ) : denominator E β (gaugeShift f C) ws x = E.exp (β * C) * denominator E β f ws x",
+        "summary_en": "Shifting the offsets by `f ↦ f + C` multiplies the bias-only denominator by `exp(βC)`.",
+        "summary_zh": "偏移平移 `f ↦ f + C` 使仅含偏置的分母乘以 `exp(βC)`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`E : ExpLaw` (A3); `S : BiasOnlySolution E β grid ws` (A5)"
+        ],
+        "explicit_assumptions_zh": [
+          "`E : ExpLaw`（A3）；`S : BiasOnlySolution E β grid ws`（A5）"
+        ],
+        "name": "WHAM.gauge_shift_preserves_wham_equations",
+        "proof_type": "theorem (closed proof; the gauge-transformed solution `gaugeSolution` is constructed and its components are projected)",
+        "relation_relevant": true,
+        "signature": "(E : ExpLaw) (β C : ℝ) (grid : List ℝ) (ws : List Window) (S : BiasOnlySolution E β grid ws) : ∃ S' : BiasOnlySolution E β grid ws, S'.pmf = rescaledPmf E β C S.pmf ∧ S'.f = gaugeShift S.f C",
+        "summary_en": "Every additive gauge shift again yields a bias-only WHAM solution: the self-consistent equations alone do not fix the absolute zero of the offsets.",
+        "summary_zh": "每个加性规范平移仍给出仅含偏置的 WHAM 解：自洽方程本身不固定偏移的绝对零点。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "The declared exponential law, carrying the addition law, `exp 0 = 1`, positivity, and `exp x = 1 ↔ x = 0` (A3).",
+        "constraint_zh": "所声明的指数律，必须带有加法律、`exp 0 = 1`、正性与 `exp x = 1 ↔ x = 0` 字段（A3）。",
+        "name": "E",
+        "type": "WHAM.ExpLaw"
+      },
+      {
+        "constraint_en": "The main theorem requires `β ≠ 0` (A4); auxiliary results hold for every real `β`.",
+        "constraint_zh": "主定理中要求 `β ≠ 0`（A4）；辅助结果对任意实数 `β` 成立。",
+        "name": "β",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "An arbitrary real number representing the additive gauge shift of the window free-energy offsets; same energy unit as the offsets `f` (A6).",
+        "constraint_zh": "任意实数，表示窗口自由能偏移的加性规范平移；与偏移 `f` 同能量单位（A6）。",
+        "name": "C",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "A finite list of grid coordinates; summation is equal-weight, with no deduplication or interpolation (A1).",
+        "constraint_zh": "有限网格坐标列表；采用等权求和，不做去重或插值（A1）。",
+        "name": "grid",
+        "type": "List ℝ"
+      },
+      {
+        "constraint_en": "A finite window list; the structure does not require nonemptiness or distinct `id`s, but the concrete witness uses a nonempty list. Each window requires a positive force constant, positive count, and nonnegative histogram (A2).",
+        "constraint_zh": "有限窗口列表；结构本身不要求非空或 `id` 互异，但具体见证使用非空列表。每个窗口要求正力常数、正计数与非负直方图（A2）。",
+        "name": "ws",
+        "type": "List WHAM.Window"
+      },
+      {
+        "constraint_en": "A normalized WHAM solution; its fields `pmf`, `f`, `pmfEquation`, `fEquation`, `denominatorNonzero`, `normalization`, and `pmfNonneg` are all available as explicit projections (A5).",
+        "constraint_zh": "已归一化 WHAM 解；其字段 `pmf`、`f`、`pmfEquation`、`fEquation`、`denominatorNonzero`、`normalization`、`pmfNonneg` 均作为显式投影可用（A5）。",
+        "name": "S",
+        "type": "WHAM.WhamSolution E β grid ws"
+      },
+      {
+        "constraint_en": "A nonnegative probability density on the grid satisfying `∑_k pmf(x_k) = 1` (A5).",
+        "constraint_zh": "网格上的非负概率密度，满足 `∑_k pmf(x_k) = 1`（A5）。",
+        "name": "pmf",
+        "type": "ℝ → ℝ (field of `WhamSolution`)"
+      },
+      {
+        "constraint_en": "Free-energy offsets indexed by the window `id`, satisfying the second WHAM equation (A5).",
+        "constraint_zh": "按窗口 `id` 索引的自由能偏移，满足第二 WHAM 方程（A5）。",
+        "name": "f",
+        "type": "ℕ → ℝ (field of `WhamSolution`)"
+      }
+    ],
+    "units_conventions_en": "All physical quantities are real numbers in Lean. Grid coordinates and bias centres carry a length unit (e.g. nm or any consistent length unit); the harmonic bias `w_b`, the free-energy offsets `f`, and the gauge parameter `C` carry an energy unit (e.g. kJ/mol or any consistent energy unit); `β` is inverse energy; the products `β w_b`, `β f`, and `β C` are dimensionless. The probability density `pmf`, histogram counts, values of `exp`, and values of `denominator` are dimensionless. Grid summation is equal-weight and carries no length measure factor. No standard state or reference state is required: the gauge fixes only the additive constant of the free energies, not their absolute zero.",
+    "units_conventions_zh": "所有物理量在 Lean 中取实数。网格坐标与偏置中心取长度单位（如 nm 或任意一致长度单位）；谐波偏置能 `w_b`、自由能偏移 `f`、规范参数 `C` 取能量单位（如 kJ/mol 或任意一致能量单位）；`β` 取能量倒数；乘积 `β w_b`、`β f`、`β C` 无量纲。概率密度 `pmf`、直方图计数、`exp` 的取值、`denominator` 的取值均无量纲。网格求和采用等权约定，不携带长度测度因子。无标准态或参考态要求：规范只确定自由能的加性常数，绝对零点不被固定。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Weighted Histogram Analysis Method",
+  "name_zh": "加权直方图分析方法",
+  "primary_declaration": "WHAM.gauge_rescaled_normalized_iff",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "WHAM.ExpLaw",
+    "WHAM.realExpLaw",
+    "WHAM.Window",
+    "WHAM.biasEnergy",
+    "WHAM.sumMap",
+    "WHAM.histogramSum",
+    "WHAM.denominator",
+    "WHAM.gridIntegral",
+    "WHAM.BiasOnlySolution",
+    "WHAM.WhamSolution",
+    "WHAM.gaugeShift",
+    "WHAM.rescaledPmf",
+    "WHAM.normalizationConstant",
+    "WHAM.gaugeSolution",
+    "WHAM.witnessK",
+    "WHAM.witnessW1",
+    "WHAM.witnessW2",
+    "WHAM.witnessWindows",
+    "WHAM.witnessGrid",
+    "WHAM.witnessF",
+    "WHAM.witnessPmf",
+    "WHAM.witnessSolution"
+  ],
+  "relation_relevant_results": [
+    "WHAM.gauge_rescaled_normalized_iff",
+    "WHAM.gauge_rescaled_mass",
+    "WHAM.gauge_shift_preserves_wham_equations",
+    "WHAM.gaugeSolution_normalized_iff",
+    "WHAM.gaugeSolution_normalization"
+  ],
+  "self_check": {
+    "commands": [
+      "./build.sh",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs/Core.olean Proofs/Core.lean",
+      "lean -o .build/lib/lean/Proofs/Witness.olean Proofs/Witness.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean CheckAxioms.lean",
+      "grep -nE forbidden-construct-pattern Definitions.lean Proofs.lean Proofs/Core.lean Proofs/Witness.lean Statements.lean Theory.lean"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "logs": [
+      "logs/definitions.log",
+      "logs/proofs_core.log",
+      "logs/proofs_witness.log",
+      "logs/proofs.log",
+      "logs/statements.log",
+      "logs/theory.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log"
+    ],
+    "result_en": "PASS: all modules compile with exit code 0; the axiom audit shows only [propext, Classical.choice, Quot.sound]; the forbidden-construct scan is clean; no wholesale `import Mathlib` is used.",
+    "result_zh": "PASS：全部模块编译退出码 0；公理审计仅显示 [propext, Classical.choice, Quot.sound]；禁止构造扫描干净；未使用 `import Mathlib` 全量导入。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Platform Admin",
+    "github_login": null,
+    "github_url": null,
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "admin",
+    "visibility": "public"
+  },
+  "statement_en": "For a finite grid, a finite list of biased windows, an exponential law ExpLaw satisfying positivity and exp(x)=1 iff x=0, β≠0, and a normalized WHAM solution S with offsets C, multiplying the probability density by exp(-βC) leaves total mass one if and only if C=0. Thus normalization determines the additive gauge of the WHAM free energies but not their absolute zero. The statement is the algebraic normalization identity for the declared finite WHAM model; it is not a proof that the self-consistent iteration converges for every data set.",
+  "statement_hash": "624bcb22dd6e9668e0d87f000e37428395dbee609d43e49be117b81d644563c5",
+  "statement_zh": "对有限网格、有限偏置窗口列表、满足正性及 exp(x)=1⇔x=0 的指数律 ExpLaw、β≠0，以及带偏移 C 的已归一化 WHAM 解 S，将概率密度乘以 exp(−βC) 后总质量仍为 1 当且仅当 C=0。因此归一化只确定 WHAM 自由能的加性规范，而不确定绝对零点。该陈述是所声明有限 WHAM 模型的代数归一化恒等式，并不证明自洽迭代对任意数据都收敛。",
+  "task_id": "job_e19a0b526c2a10efdc579000",
+  "theory_no": "TH-000013",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
