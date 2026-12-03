@@ -1,0 +1,424 @@
+{
+  "abbreviation": "BEP",
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "4.1.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result": "All audited declarations depend only on [propext, Classical.choice, Quot.sound]; see logs/axioms_audit.log.",
+    "audit_result_en": "All audited declarations depend only on [propext, Classical.choice, Quot.sound]; see logs/axioms_audit.log.",
+    "audit_result_zh": "全部被审计声明仅依赖 [propext, Classical.choice, Quot.sound]；见 logs/axioms_audit.log。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "BEP.bepDefect_eq",
+      "BEP.bepDeviation_nonneg",
+      "BEP.bepDeviation_at_zero",
+      "BEP.bepDeviation_symmetric",
+      "BEP.bepDeviation_le_of_mem",
+      "BEP.bepRadius_nonneg",
+      "BEP.bepRadius_pos",
+      "BEP.windowConforms_of_le_radius",
+      "BEP.le_radius_of_windowConforms",
+      "BEP.windowConforms_zero",
+      "BEP.not_windowConforms_of_radius_lt"
+    ],
+    "definitions": [
+      "BEP.activationEnergy",
+      "BEP.bepLine",
+      "BEP.bepDefect",
+      "BEP.bepDeviation",
+      "BEP.bepRadius",
+      "BEP.WindowConforms"
+    ],
+    "main_theorems": [
+      "BEP.deviation_bound_iff_radius",
+      "BEP.windowConforms_iff_radius",
+      "BEP.windowConforms_iff_maxDeviation_le",
+      "BEP.maxDeviation_le_iff_radius",
+      "BEP.windowConforms_at_radius",
+      "BEP.bepDeviation_eq_zero_iff",
+      "BEP.bepDeviation_eq",
+      "BEP.windowConforms_mono"
+    ],
+    "nontriviality_checks": [
+      "BEP.Examples.example_deviation_value",
+      "BEP.Examples.example_deviation_zero",
+      "BEP.Examples.example_radius_attained",
+      "BEP.Examples.example_endpoint_attained",
+      "BEP.Examples.example_not_conforms_at_three",
+      "BEP.Examples.example_radius_lt_three",
+      "BEP.Examples.example_iff_both_false",
+      "BEP.Examples.example_zero_width"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Algebra.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Reorganization-energy parameter λ>0, passed as the explicit hypothesis hlam : 0 < lam in every main result.",
+        "statement_zh": "重组能参数 λ>0，作为每个主结果的显式假设 hlam : 0 < lam 传入。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Window half-width w≥0, passed as the explicit hypothesis hw : 0 ≤ w.",
+        "statement_zh": "窗口半宽 w≥0，作为显式假设 hw : 0 ≤ w 传入。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "Deviation tolerance tol>0, passed as the explicit hypothesis htol : 0 < tol.",
+        "statement_zh": "偏差容差 tol>0，作为显式假设 htol : 0 < tol 传入。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "The activation energy and BEP line are the card's displayed formulas: E_a(x)=(λ−x)²/(4λ) and L(x)=λ/4−x/2; the deviation is |E_a(x)−L(x)|.",
+        "statement_zh": "活化能与 BEP 直线采用卡片给出的公式：E_a(x)=(λ−x)²/(4λ) 与 L(x)=λ/4−x/2；偏差为 |E_a(x)−L(x)|。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The interval is the closed symmetric interval [−w,w], represented by Lean's Set.Icc (-w) w; no points outside the interval are included.",
+        "statement_zh": "区间是对称闭区间 [−w,w]，以 Lean 的 Set.Icc (-w) w 表示；不包含区间外的点。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "Unit convention: λ, x, w, tol and all deviations are real numbers in one common energy unit (e.g. J·mol⁻¹ or eV); Lean performs no unit conversion.",
+        "statement_zh": "单位约定：λ、x、w、tol 与所有偏差均为同一能量单位下的实数（如 J·mol⁻¹ 或 eV）；Lean 不做单位换算。"
+      },
+      {
+        "id": "A7",
+        "source": "card",
+        "statement_en": "Applicability boundary (explicit card non-claims): no assertion of a universal BEP slope for all reactions and no modelling of substituent-specific effects.",
+        "statement_zh": "适用范围边界（卡片显式声明）：不声称所有反应具有统一 BEP 斜率，也不包含取代基效应。"
+      },
+      {
+        "id": "A8",
+        "source": "gap",
+        "statement_en": "Variable interpretation: x is the reaction-energy (driving-force) coordinate and λ is the reorganization-energy parameter held fixed across the compared reaction family; the card displays the formulas but does not name these quantities.",
+        "statement_zh": "变量解释：x 是反应能（驱动力）坐标，λ 是固定在所比较反应族上的重组能参数；卡片只给出公式，未命名这两个量。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_id": "A1, A4, A6, A8",
+        "name": "BEP.activationEnergy",
+        "role_en": "Parabolic (Marcus-like) activation energy E_a(x)=(λ−x)²/(4λ); λ is the reorganization-energy parameter and x is the reaction-energy (driving-force) coordinate.",
+        "role_zh": "类 Marcus 抛物线活化能 E_a(x)=(λ−x)²/(4λ)；λ 为重组能参数，x 为反应能（驱动力）坐标。",
+        "signature": "(lam x : ℝ) : ℝ := (lam - x) ^ 2 / (4 * lam)",
+        "units_en": "λ, x and the returned value are energies in one common unit (e.g. J·mol⁻¹ or eV); real-valued in Lean.",
+        "units_zh": "λ、x 与返回值均为能量（同一单位，如 J·mol⁻¹ 或 eV）；Lean 中为实数。"
+      },
+      {
+        "assumption_id": "A4, A6",
+        "name": "BEP.bepLine",
+        "role_en": "The Bell–Evans–Polanyi line L(x)=λ/4−x/2, the tangent at thermoneutrality x=0.",
+        "role_zh": "BEP 直线 L(x)=λ/4−x/2，即热中性点 x=0 处的切线。",
+        "signature": "(lam x : ℝ) : ℝ := lam / 4 - x / 2",
+        "units_en": "λ, x and the returned value are energies in one common unit.",
+        "units_zh": "λ、x 与返回值均为能量（同一单位）。"
+      },
+      {
+        "assumption_id": "A4, A6",
+        "name": "BEP.bepDefect",
+        "role_en": "Signed deviation E_a(x)−L(x), used to prove the exact identity x²/(4λ).",
+        "role_zh": "有符号偏差 E_a(x)−L(x)，用于证明其精确恒等式 x²/(4λ)。",
+        "signature": "(lam x : ℝ) : ℝ := activationEnergy lam x - bepLine lam x",
+        "units_en": "Energy in the same unit.",
+        "units_zh": "能量（同一单位）。"
+      },
+      {
+        "assumption_id": "A4, A6",
+        "name": "BEP.bepDeviation",
+        "role_en": "Absolute deviation |E_a(x)−L(x)|, the quantity compared with the tolerance tol in the card.",
+        "role_zh": "绝对偏差 |E_a(x)−L(x)|，即卡片中与容差 tol 比较的量。",
+        "signature": "(lam x : ℝ) : ℝ := |bepDefect lam x|",
+        "units_en": "Energy in the same unit.",
+        "units_zh": "能量（同一单位）。"
+      },
+      {
+        "assumption_id": "A1, A3, A6",
+        "name": "BEP.bepRadius",
+        "role_en": "Tolerance radius r(λ,tol)=2√(λ·tol), the half-width threshold on the right-hand side of the card's criterion.",
+        "role_zh": "容差半径 r(λ,tol)=2√(λ·tol)，即卡片判据右端的半宽阈值。",
+        "signature": "(lam tol : ℝ) : ℝ := 2 * Real.sqrt (lam * tol)",
+        "units_en": "Energy in the same unit (the square root of the product of λ and tol is again an energy).",
+        "units_zh": "能量（λ 与 tol 的乘积开方后仍为能量，同一单位）。"
+      },
+      {
+        "assumption_id": "A2, A4, A5",
+        "name": "BEP.WindowConforms",
+        "role_en": "Window conformance predicate: the absolute deviation is at most tol everywhere on the closed symmetric interval [−w,w]; it does not contain 0<λ or 0<tol, which are explicit hypotheses.",
+        "role_zh": "窗口一致谓词：绝对偏差在对称闭区间 [−w,w] 上处处不超过 tol；不包含 0<λ 或 0<tol，这些前提显式给出。",
+        "signature": "(lam tol w : ℝ) : Prop := ∀ x ∈ Set.Icc (-w) w, bepDeviation lam x ≤ tol",
+        "units_en": "λ, tol and w are energies in one common unit.",
+        "units_zh": "λ、tol、w 均为能量（同一单位）。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "name": "BEP.deviation_bound_iff_radius",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{lam tol w : ℝ} (hlam : 0 < lam) (htol : 0 < tol) (hw : 0 ≤ w) : (∀ x ∈ Set.Icc (-w) w, |activationEnergy lam x - bepLine lam x| ≤ tol) ↔ w ≤ 2 * Real.sqrt (lam * tol)",
+        "summary_en": "Primary result: for λ>0, tol>0 and w≥0, the deviation |E_a(x)−L(x)| is at most tol everywhere on [−w,w] if and only if w≤2√(λ·tol).",
+        "summary_zh": "主结果：λ>0、tol>0、w≥0 时，偏差 |E_a(x)−L(x)| 在 [−w,w] 上处处不超过 tol，当且仅当 w≤2√(λ·tol)。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "name": "BEP.windowConforms_iff_radius",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{lam tol w : ℝ} (hlam : 0 < lam) (htol : 0 < tol) (hw : 0 ≤ w) : WindowConforms lam tol w ↔ w ≤ bepRadius lam tol",
+        "summary_en": "The same criterion in WindowConforms form: the window condition is equivalent to w≤bepRadius λ tol.",
+        "summary_zh": "同一判据的 WindowConforms 形式：窗口条件等价于 w≤bepRadius λ tol。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "name": "BEP.windowConforms_iff_maxDeviation_le",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{lam tol w : ℝ} (hlam : 0 < lam) (hw : 0 ≤ w) : WindowConforms lam tol w ↔ w ^ 2 / (4 * lam) ≤ tol",
+        "summary_en": "The window condition is equivalent to the endpoint bound w²/(4λ)≤tol: forward is tested at x=w and backward uses x²≤w².",
+        "summary_zh": "窗口条件等价于端点界 w²/(4λ)≤tol：正向在端点 x=w 检验，反向用 x²≤w²。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A6"
+        ],
+        "name": "BEP.maxDeviation_le_iff_radius",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{lam tol w : ℝ} (hlam : 0 < lam) (htol : 0 < tol) (hw : 0 ≤ w) : w ^ 2 / (4 * lam) ≤ tol ↔ w ≤ 2 * Real.sqrt (lam * tol)",
+        "summary_en": "Equivalence between the endpoint bound and the square-root radius: w²/(4λ)≤tol ↔ w≤2√(λ·tol), proved with Real.le_sqrt and √(4·(λ·tol))=2√(λ·tol).",
+        "summary_zh": "端点界与平方根半径的等价：w²/(4λ)≤tol ↔ w≤2√(λ·tol)，用 Real.le_sqrt 与 √(4·(λ·tol))=2√(λ·tol) 证明。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "name": "BEP.windowConforms_at_radius",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{lam tol : ℝ} (hlam : 0 < lam) (htol : 0 < tol) : WindowConforms lam tol (bepRadius lam tol)",
+        "summary_en": "The radius is attained: the whole interval with w=2√(λ·tol) still conforms, so the criterion is exact rather than conservative.",
+        "summary_zh": "半径可取到：取 w=2√(λ·tol) 的整个区间仍满足容差，说明判据是精确而非保守估计。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A4",
+          "A6",
+          "A8"
+        ],
+        "name": "BEP.bepDeviation_eq_zero_iff",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{lam x : ℝ} (hlam : 0 < lam) : bepDeviation lam x = 0 ↔ x = 0",
+        "summary_en": "The deviation vanishes if and only if x=0: the BEP line coincides with the parabola only at thermoneutrality.",
+        "summary_zh": "偏差为零当且仅当 x=0：BEP 直线只在热中性点与抛物线重合。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A4",
+          "A6"
+        ],
+        "name": "BEP.bepDeviation_eq",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{lam x : ℝ} (hlam : 0 < lam) : bepDeviation lam x = x ^ 2 / (4 * lam)",
+        "summary_en": "Exact identity for the absolute deviation |E_a(x)−L(x)|=x²/(4λ), the algebraic core of the main criterion.",
+        "summary_zh": "绝对偏差的精确恒等式 |E_a(x)−L(x)|=x²/(4λ)，主判据的代数核心。"
+      },
+      {
+        "explicit_assumptions": [
+          "A4",
+          "A5"
+        ],
+        "name": "BEP.windowConforms_mono",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "signature": "{lam tol w₁ w₂ : ℝ} (hw : w₁ ≤ w₂) : WindowConforms lam tol w₂ → WindowConforms lam tol w₁",
+        "summary_en": "Window monotonicity: shrinking the half-width preserves conformance.",
+        "summary_zh": "窗口单调性：缩小半宽保持容差成立。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "0 < lam; fixed reorganization-energy parameter λ (energy, same unit).",
+        "constraint_zh": "0 < lam；固定重组能参数 λ（能量，同一单位）。",
+        "name": "lam",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Arbitrary real reaction-energy (driving-force) coordinate; restricted to x∈[−w,w], i.e. |x|≤w, in the window condition.",
+        "constraint_zh": "任意实数反应能（驱动力）坐标；在窗口条件中限制为 x∈[−w,w] 且 |x|≤w。",
+        "name": "x",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "0 ≤ w; half-width of the symmetric interval (energy, same unit as x).",
+        "constraint_zh": "0 ≤ w；对称区间半宽（能量，与 x 同单位）。",
+        "name": "w",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "0 < tol; deviation tolerance (energy, same unit as x).",
+        "constraint_zh": "0 < tol；偏差容差（能量，与 x 同单位）。",
+        "name": "tol",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "bepRadius lam tol = 2√(λ·tol), requiring λ>0 and tol>0; the threshold on the right-hand side of the main criterion.",
+        "constraint_zh": "bepRadius lam tol = 2√(λ·tol)，要求 λ>0、tol>0；主判据的右端阈值。",
+        "name": "bepRadius",
+        "type": "ℝ (derived)"
+      }
+    ],
+    "units_conventions_en": "λ, x, w, tol and all activation energies, BEP-line values and deviations are real numbers in one common energy unit (e.g. J·mol⁻¹ or eV); the interval [−w,w] and the radius 2√(λ·tol) use the same unit. Lean uses real numbers and performs no unit conversion; the card does not fix a specific unit, so the formalization only requires that the compared quantities share one unit.",
+    "units_conventions_zh": "λ、x、w、tol 以及所有活化能、BEP 直线值与偏差均为同一能量单位（如 J·mol⁻¹ 或 eV）下的实数；区间 [−w,w] 与半径 2√(λ·tol) 使用同一单位。Lean 使用实数且不做单位换算；卡片未固定具体单位，故只要求所比较的量单位一致。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Bell-Evans-Polanyi Relation",
+  "name_zh": "Bell–Evans–Polanyi 关系",
+  "primary_declaration": "BEP.deviation_bound_iff_radius",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "BEP.activationEnergy",
+    "BEP.bepLine",
+    "BEP.bepDefect",
+    "BEP.bepDeviation",
+    "BEP.bepRadius",
+    "BEP.WindowConforms"
+  ],
+  "relation_relevant_results": [
+    "BEP.deviation_bound_iff_radius",
+    "BEP.windowConforms_iff_radius",
+    "BEP.windowConforms_iff_maxDeviation_le",
+    "BEP.maxDeviation_le_iff_radius",
+    "BEP.windowConforms_at_radius",
+    "BEP.bepDeviation_eq_zero_iff",
+    "BEP.bepDeviation_eq",
+    "BEP.windowConforms_mono",
+    "BEP.bepDefect_eq",
+    "BEP.bepDeviation_symmetric",
+    "BEP.bepDeviation_le_of_mem",
+    "BEP.windowConforms_of_le_radius",
+    "BEP.le_radius_of_windowConforms"
+  ],
+  "self_check": {
+    "commands": [
+      "./build.sh",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs/Algebra.olean Proofs/Algebra.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean ContractCheck.lean",
+      "lean CheckAxioms.lean",
+      "grep -nE forbidden-construct-pattern Definitions.lean Proofs.lean Proofs/Algebra.lean Statements.lean Theory.lean"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages",
+      "note_en": "LEAN_PATH exposes the kernel-1.0.0 oleans and the mathlib v4.36.0 build directories of mathlib and its dependencies (batteries, aesop, Qq, proofwidgets, importGraph, LeanSearchClient, plausible, Cli).",
+      "note_zh": "LEAN_PATH 指向 kernel-1.0.0 的 oleans 以及 mathlib v4.36.0 及其依赖（batteries、aesop、Qq、proofwidgets、importGraph、LeanSearchClient、plausible、Cli）的构建目录。",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "logs": [
+      "logs/self_check_run.log",
+      "logs/definitions.log",
+      "logs/proofs_algebra.log",
+      "logs/proofs.log",
+      "logs/statements.log",
+      "logs/theory.log",
+      "logs/contract_check_lean.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log"
+    ],
+    "result": "PASS: all five Lean modules compile with exit 0; every manifest-referenced declaration resolves under #check; the axiom audit shows only [propext, Classical.choice, Quot.sound]; the forbidden-token scan is clean.",
+    "result_en": "PASS: all five Lean modules compile with exit 0; every manifest-referenced declaration resolves under #check; the axiom audit shows only [propext, Classical.choice, Quot.sound]; the forbidden-token scan is clean.",
+    "result_zh": "通过：五个 Lean 模块均以退出码 0 编译；manifest 引用的每个声明均可由 #check 解析；公理审计仅显示 [propext, Classical.choice, Quot.sound]；禁止构造扫描干净。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "b72d61b4c69446c2d7dc8f56ab1a97b449cd1e91675c75ec0dafd7947cd93d90",
+  "task_id": "job_867eb44de90cd943a1b6f613",
+  "theory_no": "TH-000024",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
