@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `c111b310bdbeaf08b4b181cf4409b21d911a732f`
-- Generated from commit date: `2026-12-03T21:58:44+08:00`
-- Theories: 26
-- Accepted submissions: 32
+- Source commit: `5db32656cf6c8047da69a444f0e7cc347dbefa16`
+- Generated from commit date: `2026-12-03T21:59:09+08:00`
+- Theories: 27
+- Accepted submissions: 33
 
 ## Trust and verification
 
@@ -120,6 +120,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1e0d208cf23cac58c043e375` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000022 · 反竞争性抑制
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_5c990ad6b6982b11acbf88e9` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000024 · Bell–Evans–Polanyi 关系
 
