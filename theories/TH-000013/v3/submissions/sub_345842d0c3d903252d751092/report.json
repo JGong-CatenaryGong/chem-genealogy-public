@@ -1,0 +1,263 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "关系只在声明的二态桥上成立：格点 `+1` 被解释为结合态、`-1` 为未结合态，结合态质量取 BIND 占位分数 `θ`。该解释是显式建模选择（`ChemRelation.BridgePremise`），不是从 WHAM 或 BIND 的唯一分解推出的。",
+      "description_en": "The relation holds only on the declared two-state bridge: grid point `+1` is interpreted as the bound state and `-1` as the unbound state, with bound-state mass equal to the BIND occupancy `θ`. This is an explicit modeling choice (`ChemRelation.BridgePremise`), not a unique decomposition derived from WHAM or BIND.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.binding_witness",
+        "ChemRelation.BridgePremise"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "二态桥把 BIND 的 `K_d` 与配体浓度只通过 `θ` 传入 WHAM；两个谐波窗口的偏置、力常数和样本数是声明的形式化数据，不是从 BIND 的速率常数或实验条件推出的。",
+      "description_en": "The two-state bridge passes BIND's `K_d` and ligand concentration into WHAM only through `θ`; the two harmonic windows' biases, force constants, and sample counts are declared formal data, not derived from BIND rate constants or experimental conditions.",
+      "affected_results": [
+        "ChemRelation.bindingWhamSolution",
+        "ChemRelation.binding_gauge_normalized_iff",
+        "ChemRelation.Result"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "桥用 `Real.exp` 实例化 `WHAM.ExpLaw`，并通过取对数反解窗口偏移 `f`；这要求 `β≠0`，且是代数构造，不是热力学自由能测量。",
+      "description_en": "The bridge instantiates `WHAM.ExpLaw` with `Real.exp` and inverts it by taking logarithms to define the window offsets `f`; this requires `β≠0` and is an algebraic construction, not a thermodynamic free-energy measurement.",
+      "affected_results": [
+        "ChemRelation.bindingWhamSolution",
+        "ChemRelation.bindingF_one_exp",
+        "ChemRelation.bindingF_two_exp"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "BIND 侧保留 `k_1>0`、`k_{-1}>0`、非负浓度、总受体守恒与质量作用平衡等假设；关系只在这些假设与 `K_d>0`、`[L]≥0` 的交集内成立。",
+      "description_en": "The BIND side retains `k_1>0`, `k_{-1}>0`, nonnegative concentrations, total-receptor conservation, and mass-action equilibrium; the relation holds only in the intersection of these assumptions with `K_d>0` and `[L]≥0`.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.binding_occupancy_two_state_gauge"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "`β=0` 是排除点：此时 `exp(-βC)=1`，规范作用为恒等，质量不能区分 `C=0` 与其他 `C`；主定理显式保留 `β≠0`。",
+      "description_en": "`β=0` is an excluded point: then `exp(-βC)=1`, the gauge action is the identity, and mass cannot distinguish `C=0` from other `C`; the main theorem explicitly retains `β≠0`.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.beta_zero_not_gauge_fixing",
+        "ChemRelation.beta_zero_gauge_action_trivial"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "候选空间只覆盖二态/两点子模型；不声称完整有限网格 WHAM 与多位点结合等价，也不声称 WHAM 自洽迭代收敛或能从数据估计 `K_d`。",
+      "description_en": "The candidate space covers only the two-state/two-point submodel; it does not claim equivalence between full finite-grid WHAM and multi-site binding, nor WHAM iteration convergence or estimation of `K_d` from data.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.binding_witness"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "双方接口的共享二态子模型：BIND 的单位点可逆结合在平衡时给出占位分数 `θ=[L]/(K_d+[L])`；把它解释为两点 WHAM 网格 `{-1,+1}` 上结合态（`+1`）的概率，未结合态（`-1`）概率为 `1-θ`。WHAM 侧使用声明的两个谐波窗口、`Real.exp` 指数律、非零 `β`，以及归一化非负解。关系只在这个显式桥和双方假设交集内成立。",
+    "description_en": "The shared two-state submodel of the two interfaces: BIND's one-site reversible binding gives the equilibrium occupancy `θ=[L]/(K_d+[L])`; this is interpreted as the bound-state (`+1`) probability on the two-point WHAM grid `{-1,+1}`, with unbound (`-1`) probability `1-θ`. The WHAM side uses the declared two harmonic windows, the `Real.exp` exponential law, nonzero `β`, and a normalized nonnegative solution. The relation holds only on this explicit bridge and in the intersection of the two assumption sets.",
+    "assumptions_zh": [
+      "BIND 单位点可逆结合、正速率常数、非负浓度、总受体守恒与质量作用平衡。",
+      "二态桥：`+1` 为结合态、`-1` 为未结合态，`p(+1)=θ`，`p(-1)=1-θ`。",
+      "WHAM 侧为两点网格、两个声明的谐波窗口、`Real.exp` 指数律、`β≠0`、归一化非负解。",
+      "`K_d>0` 且配体浓度非负。"
+    ],
+    "assumptions_en": [
+      "BIND one-site reversible binding with positive rate constants, nonnegative concentrations, total-receptor conservation, and mass-action equilibrium.",
+      "Two-state bridge: `+1` is bound and `-1` is unbound, with `p(+1)=θ` and `p(-1)=1-θ`.",
+      "WHAM side: two-point grid, the two declared harmonic windows, the `Real.exp` exponential law, `β≠0`, and a normalized nonnegative solution.",
+      "`K_d>0` and nonnegative ligand concentration."
+    ],
+    "exclusions_zh": [
+      "不覆盖多于两个状态/窗口的完整 WHAM 模型。",
+      "不声称 WHAM 估计 `K_d`、自由能绝对零点或自洽迭代收敛。",
+      "不覆盖多位点结合、协同性、速率常数个体值或非平衡条件。",
+      "不在 `β=0`、`K_d=0`、负浓度或缺少守恒/质量作用假设时断言关系。",
+      "不声称两侧形式化在完整模型类上模型等价或结果等价。"
+    ],
+    "exclusions_en": [
+      "Does not cover the full WHAM model with more than two states/windows.",
+      "Does not claim that WHAM estimates `K_d`, fixes an absolute free-energy zero, or that the self-consistent iteration converges.",
+      "Does not cover multi-site binding, cooperativity, individual rate-constant values, or non-equilibrium conditions.",
+      "Does not assert the relation at `β=0`, `K_d=0`, negative concentrations, or without the conservation/mass-action hypotheses.",
+      "Does not claim model equivalence or result equivalence of the full formalizations."
+    ],
+    "description": "双方接口的共享二态子模型：BIND 的单位点可逆结合在平衡时给出占位分数 `θ=[L]/(K_d+[L])`；把它解释为两点 WHAM 网格 `{-1,+1}` 上结合态（`+1`）的概率，未结合态（`-1`）概率为 `1-θ`。WHAM 侧使用声明的两个谐波窗口、`Real.exp` 指数律、非零 `β`，以及归一化非负解。关系只在这个显式桥和双方假设交集内成立。"
+  },
+  "symbol_mapping": [
+    {
+      "left": "WHAM.WhamSolution.pmf at grid point +1",
+      "right": "BIND.fractionalOccupancy (K_d) ([L])",
+      "mapping_zh": "在二态桥上，WHAM 归一化解在 `+1` 的质量等于 BIND 占位分数 `θ=[L]/(K_d+[L])`；`-1` 的质量为 `1-θ`。该映射由 `ChemRelation.bindingPmf_one_eq` 与 `ChemRelation.bindingPmf_neg_one_eq` 固定。",
+      "mapping_en": "On the two-state bridge, the mass of the normalized WHAM solution at `+1` equals the BIND occupancy `θ=[L]/(K_d+[L])`; the mass at `-1` is `1-θ`. The mapping is fixed by `ChemRelation.bindingPmf_one_eq` and `ChemRelation.bindingPmf_neg_one_eq`."
+    },
+    {
+      "left": "WHAM.rescaledPmf (density multiplied by exp(-βC))",
+      "right": "Boltzmann rescaling of the bound-state weight in the two-state binding distribution",
+      "mapping_zh": "WHAM 的规范作用 `p ↦ exp(-βC)p` 对应二态结合分布中结合态权重的 Boltzmann 重标度；`C` 是窗口自由能的加性偏移。",
+      "mapping_en": "WHAM's gauge action `p ↦ exp(-βC)p` corresponds to Boltzmann rescaling of the bound-state weight in the two-state binding distribution; `C` is the additive offset of the window free energy."
+    },
+    {
+      "left": "WHAM.gridIntegral on the two-point grid",
+      "right": "Total probability normalization p(+1)+p(-1)=1 (equivalently complex/totalReceptor + freeReceptor/totalReceptor = 1)",
+      "mapping_zh": "等权网格和 `gridIntegral` 在两点网格上就是 `p(+1)+p(-1)`；BIND 的受体守恒把它与 `complex/totalReceptor + freeReceptor/totalReceptor = 1` 对齐。",
+      "mapping_en": "The equal-weight grid sum `gridIntegral` on the two-point grid is `p(+1)+p(-1)`; BIND receptor conservation aligns it with `complex/totalReceptor + freeReceptor/totalReceptor = 1`."
+    },
+    {
+      "left": "WHAM.gaugeShift (f ↦ f+C)",
+      "right": "Additive free-energy offset in the two-state Boltzmann weights",
+      "mapping_zh": "`WHAM.gaugeShift` 把窗口偏移平移 `C`；在二态桥中这对应结合态自由能的加性零点平移，物理上只有差值进入占据比。",
+      "mapping_en": "`WHAM.gaugeShift` shifts the window offsets by `C`; on the two-state bridge this is an additive zero-point shift of the bound-state free energy, and only differences enter the occupancy ratio."
+    },
+    {
+      "left": "WHAM.gauge_rescaled_normalized_iff",
+      "right": "BIND.equilibrium_occupancy",
+      "mapping_zh": "主组合定理把 `BIND.equilibrium_occupancy` 给出的 `complex/totalReceptor = θ` 与 WHAM 的归一化规范定理连接起来：桥解的规范重标度保持单位质量当且仅当 `C=0`。",
+      "mapping_en": "The main composition connects `BIND.equilibrium_occupancy` (`complex/totalReceptor = θ`) with WHAM's normalization-gauge theorem: the gauge rescaling of the bridge solution preserves unit mass exactly when `C=0`."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement_zh": "二态桥：两点网格 `+1` 表示结合态、`-1` 表示未结合态；结合态质量取 BIND 占位分数 `θ = [L]/(K_d+[L])`，未结合态质量为 `1-θ`。",
+      "statement_en": "Two-state bridge: grid point `+1` is the bound state and `-1` the unbound state; the bound-state mass is the BIND occupancy `θ = [L]/(K_d+[L])` and the unbound-state mass is `1-θ`.",
+      "source": "declared bridge in `Definitions.BridgePremise`, following `BIND.fractionalOccupancy`",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.bridgePremise_holds"
+    },
+    {
+      "id": "BP2",
+      "statement_zh": "归一化/规范作用：总概率用 WHAM 的等权网格和 `gridIntegral` 表示，规范平移把密度乘以 `exp(-βC)`（`WHAM.rescaledPmf`）。",
+      "statement_en": "Normalization/gauge action: total probability is the WHAM equal-weight grid sum `gridIntegral`, and the gauge shift multiplies the density by `exp(-βC)` (`WHAM.rescaledPmf`).",
+      "source": "`WHAM.WhamSolution.normalization`, `WHAM.rescaledPmf`",
+      "status": "definitional",
+      "discharged_by": "`ChemRelation.bindingWhamSolution` uses `WHAM.WhamSolution` fields"
+    },
+    {
+      "id": "BP3",
+      "statement_zh": "二态 WHAM 实现：对任意 `K_d>0`、`[L]≥0`、`β≠0`，二态桥密度可由两个声明的谐波窗口、正样本数和由对数反解得到的窗口偏移实现为归一化 `WHAM.WhamSolution`。",
+      "statement_en": "Two-state WHAM realization: for any `K_d>0`, `[L]≥0`, and `β≠0`, the bridge density is realized as a normalized `WHAM.WhamSolution` with the two declared harmonic windows, positive sample counts, and offsets obtained by logarithmic inversion.",
+      "source": "construction `ChemRelation.bindingWhamSolution`",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.bindingWhamSolution"
+    },
+    {
+      "id": "BP4",
+      "statement_zh": "BIND 平衡占位：在单位点守恒与质量作用平衡下，`complex/totalReceptor = θ`。",
+      "statement_en": "BIND equilibrium occupancy: under one-site conservation and mass-action equilibrium, `complex/totalReceptor = θ`.",
+      "source": "`BIND.equilibrium_occupancy`",
+      "status": "discharged",
+      "discharged_by": "BIND.equilibrium_occupancy"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "BIND A1: rates.kForward > 0 and rates.kReverse > 0",
+        "right": "WHAM finite-grid normalized nonnegative solution",
+        "status": "compatible",
+        "note_zh": "BIND 的正速率常数通过 `BIND.dissociationConstant_pos` 给出 `K_d>0`；桥用 `θ∈[0,1)` 构造非负归一化密度。",
+        "note_en": "BIND's positive rate constants give `K_d>0` via `BIND.dissociationConstant_pos`; the bridge uses `θ∈[0,1)` to construct a nonnegative normalized density."
+      },
+      {
+        "left": "BIND A3: nonnegative ligand/freeReceptor/complex and positive totalReceptor",
+        "right": "WHAM pmfNonneg and unit grid mass",
+        "status": "compatible",
+        "note_zh": "`0≤[L]` 与 `K_d>0` 保证 `0≤θ<1`，从而 `1-θ≥0`；桥的网格质量由 `ChemRelation.bindingPmf_mass_one` 证明为 1。",
+        "note_en": "`0≤[L]` and `K_d>0` ensure `0≤θ<1`, hence `1-θ≥0`; the bridge grid mass is proved to be 1 by `ChemRelation.bindingPmf_mass_one`."
+      },
+      {
+        "left": "BIND A4: totalReceptor = freeReceptor + complex",
+        "right": "WHAM normalization gridIntegral p = 1",
+        "status": "compatible",
+        "note_zh": "BIND 守恒用于把 `complex/totalReceptor` 识别为 `θ`；桥的归一化是独立构造的 `p(+1)+p(-1)=1`。",
+        "note_en": "BIND conservation identifies `complex/totalReceptor` with `θ`; the bridge normalization is the independently constructed `p(+1)+p(-1)=1`."
+      },
+      {
+        "left": "BIND A5: mass-action k_1 [L][R] = k_{-1}[RL]",
+        "right": "WHAM second self-consistent equation / denominator",
+        "status": "conditional",
+        "note_zh": "质量作用通过 `BIND.equilibrium_occupancy` 给出占位分数；WHAM 的 `f` 方程由桥构造满足，不是由质量作用推出的。",
+        "note_en": "Mass action yields the occupancy through `BIND.equilibrium_occupancy`; WHAM's `f`-equation is satisfied by the bridge construction, not derived from mass action."
+      },
+      {
+        "left": "WHAM A4: β≠0",
+        "right": "BIND has no inverse-temperature parameter",
+        "status": "conditional",
+        "note_zh": "`β` 是桥引入的自由参数；`β=0` 时规范作用为恒等，主定理的 iff 失败（见 `ChemRelation.beta_zero_not_gauge_fixing`）。",
+        "note_en": "`β` is a free parameter introduced by the bridge; at `β=0` the gauge action is the identity and the main iff fails (see `ChemRelation.beta_zero_not_gauge_fixing`)."
+      },
+      {
+        "left": "WHAM A3: ExpLaw positivity and exp(x)=1 ↔ x=0",
+        "right": "BIND has no exponential-law structure",
+        "status": "compatible",
+        "note_zh": "桥用 `WHAM.realExpLaw` 实例化；BIND 侧不受影响，`Real.exp` 的正性与单射性用于反解 `f`。",
+        "note_en": "The bridge instantiates `WHAM.realExpLaw`; the BIND side is unaffected, and positivity/injectivity of `Real.exp` is used to invert `f`."
+      },
+      {
+        "left": "WHAM finite grid and two harmonic windows",
+        "right": "BIND has no grid/window data",
+        "status": "conditional",
+        "note_zh": "两点网格与两个谐波窗口是声明的桥数据，不是从 BIND 的速率常数或浓度推出的；候选空间只覆盖这个二态子模型。",
+        "note_en": "The two-point grid and two harmonic windows are declared bridge data, not derived from BIND rate constants or concentrations; the candidate space covers only this two-state submodel."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "ChemRelation.BridgePremise (discharged by ChemRelation.bridgePremise_holds)",
+      "BIND.equilibrium_occupancy hypotheses: 0 ≤ ligand, 0 < totalReceptor, 0 ≤ freeReceptor, 0 ≤ complex, totalReceptor = freeReceptor + complex, rates.kForward * ligand * freeReceptor = rates.kReverse * complex",
+      "rates.kForward > 0 and rates.kReverse > 0 (fields of ChemLean.Kernel.PreEquilibriumApprox)",
+      "β ≠ 0",
+      "K_d = BIND.dissociationConstant rates > 0",
+      "WHAM.WhamSolution normalization, nonnegativity, and the two declared harmonic windows (constructed in ChemRelation.bindingWhamSolution)"
+    ],
+    "assumptions_zh": [
+      "二态桥前提 `ChemRelation.BridgePremise`，由 `ChemRelation.bridgePremise_holds` 证明。",
+      "BIND 单位点平衡假设：非负配体/自由受体/复合物浓度、正总受体浓度、受体守恒、质量作用平衡。",
+      "正速率常数 `k_1>0`、`k_{-1}>0`（来自 `ChemLean.Kernel.PreEquilibriumApprox` 字段）。",
+      "非零逆温度 `β≠0`。",
+      "正解离常数 `K_d>0`。",
+      "WHAM 归一化非负解、两个声明的谐波窗口与 `Real.exp` 指数律（由 `ChemRelation.bindingWhamSolution` 构造）。"
+    ],
+    "assumptions_en": [
+      "The two-state bridge premise `ChemRelation.BridgePremise`, proved by `ChemRelation.bridgePremise_holds`.",
+      "BIND one-site equilibrium hypotheses: nonnegative ligand/free-receptor/complex concentrations, positive total receptor, receptor conservation, and mass-action equilibrium.",
+      "Positive rate constants `k_1>0` and `k_{-1}>0` (fields of `ChemLean.Kernel.PreEquilibriumApprox`).",
+      "Nonzero inverse temperature `β≠0`.",
+      "Positive dissociation constant `K_d>0`.",
+      "A normalized nonnegative WHAM solution with the two declared harmonic windows and the `Real.exp` exponential law (constructed in `ChemRelation.bindingWhamSolution`)."
+    ],
+    "witness": {
+      "declaration": "ChemRelation.binding_witness",
+      "description_zh": "具体见证取 `k_1=k_{-1}=2`、`[L]=[R]=[RL]=1`、`totalReceptor=2`，于是 `K_d=1`、`θ=1/2`。`ChemRelation.binding_witness` 给出一个归一化 WHAM 解，其 `+1` 质量为 `BIND.fractionalOccupancy 1 1 = 1/2`，并验证 `C=0` 保持单位质量、`C=1` 不保持。",
+      "description_en": "The concrete witness takes `k_1=k_{-1}=2`, `[L]=[R]=[RL]=1`, and `totalReceptor=2`, so `K_d=1` and `θ=1/2`. `ChemRelation.binding_witness` supplies a normalized WHAM solution whose `+1` mass is `BIND.fractionalOccupancy 1 1 = 1/2`, and checks that `C=0` preserves unit mass while `C=1` does not."
+    },
+    "summary_zh": "在声明的二态桥上，BIND 的单位点平衡占位 `θ=[L]/(K_d+[L])` 可实现为两点 WHAM 网格上的归一化密度的结合态质量。把 WHAM 的归一化/规范定理应用到该实现，得到：对 `β≠0`，规范重标度 `exp(-βC)` 保持总质量 1 当且仅当 `C=0`。因此该组合在二态子模型内固定了自由能的加性规范，但不声称 WHAM 能估计 `K_d`，也不声称完整 WHAM 与结合平衡模型等价。前提失效时（例如 `β=0` 或 `K_d=0`）关系不再成立：`β=0` 时 `C=1` 也保持质量，`K_d=0` 时占位公式饱和；这些点由边界引理显式排除。",
+    "summary_en": "On the declared two-state bridge, BIND's one-site equilibrium occupancy `θ=[L]/(K_d+[L])` is realized as the bound-state mass of a normalized density on a two-point WHAM grid. Applying WHAM's normalization/gauge theorem to this realization yields: for `β≠0`, the gauge rescaling `exp(-βC)` preserves total mass 1 if and only if `C=0`. The composition therefore fixes the additive free-energy gauge inside the two-state submodel, but it does not claim that WHAM estimates `K_d` or that full WHAM is equivalent to the binding-equilibrium model. When the premises fail (for example `β=0` or `K_d=0`), the relation no longer holds: at `β=0`, `C=1` also preserves mass, and at `K_d=0` the occupancy formula saturates; these points are explicitly excluded by the boundary lemmas."
+  },
+  "limitations": {
+    "description_zh": "本关系是条件组合而非完整模型等价：桥只覆盖二态/两点子模型，窗口数据是声明的形式化数据；不证明 WHAM 自洽迭代收敛、统计误差、自由能绝对零点或真实结合坐标的选取。",
+    "description_en": "This relation is a conditional composition, not a full model equivalence: the bridge covers only the two-state/two-point submodel, and the window data are declared formal data; it does not prove WHAM iteration convergence, statistical error, an absolute free-energy zero, or the choice of a physical binding coordinate."
+  },
+  "review_notes": {
+    "description_zh": "主声明 `ChemRelation.Result` 引用 `BIND.equilibrium_occupancy` 与 `WHAM.gauge_rescaled_normalized_iff`；桥前提 `ChemRelation.BridgePremise` 由 `ChemRelation.bridgePremise_holds` 证明，具体见证为 `ChemRelation.binding_witness`。`β=0` 与 `K_d=0` 的排除点由 `Statements.lean` 中的边界引理记录。",
+    "description_en": "The primary declaration `ChemRelation.Result` uses `BIND.equilibrium_occupancy` and `WHAM.gauge_rescaled_normalized_iff`; the bridge premise `ChemRelation.BridgePremise` is proved by `ChemRelation.bridgePremise_holds`, with concrete witness `ChemRelation.binding_witness`. The excluded points `β=0` and `K_d=0` are recorded by boundary lemmas in `Statements.lean`."
+  }
+}
