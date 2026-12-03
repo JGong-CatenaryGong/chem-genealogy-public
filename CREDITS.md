@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `5db32656cf6c8047da69a444f0e7cc347dbefa16`
-- Generated from commit date: `2026-12-03T21:59:09+08:00`
-- Theories: 27
-- Accepted submissions: 33
+- Source commit: `caa5cbf7b6bf97c82ad73c660556039c2b921e0f`
+- Generated from commit date: `2026-12-03T22:02:22+08:00`
+- Theories: 28
+- Accepted submissions: 34
 
 ## Trust and verification
 
@@ -185,6 +185,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_b17d1c5697bfb7b7ed0c7759` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.4` | `zcode 4.1.2` | mismatch |
+
+### TH-000048 · Hill 配体结合方程
+
+- Version: 3
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a9678c2622b73dbd4b1fc00f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000063 · 对称性匹配基的分块对角化
 
