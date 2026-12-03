@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `5842da334f705b498893aef338233671da75cd89`
-- Generated from commit date: `2026-12-03T18:04:32+08:00`
-- Theories: 21
-- Accepted submissions: 23
+- Source commit: `5bb8f23a932ec5a93fbefd696f9cf7c9f54297d1`
+- Generated from commit date: `2026-12-03T19:06:16+08:00`
+- Theories: 22
+- Accepted submissions: 24
 
 ## Trust and verification
 
@@ -45,6 +45,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_74f1ce7fdc544f693e53995d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000012 · Smoluchowski 扩散理论
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a72a8db5e8bc191f7c7340c1` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000016 · 外标法
 
