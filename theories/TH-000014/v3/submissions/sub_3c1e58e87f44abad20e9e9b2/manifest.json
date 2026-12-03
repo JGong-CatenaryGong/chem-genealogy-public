@@ -1,0 +1,220 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000014",
+  "theory_version": 3,
+  "statement_hash": "de99904d7a4e6a3d3d6148ed518ad2b71a1a97b2472342bdd30ae4b01a30e995",
+  "module": "Theory",
+  "primary_declaration": "BIND.equilibrium_occupancy",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Audit.lean",
+    "Theory.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "toolchain": {
+    "lean_version": "leanprover/lean4:v4.36.0",
+    "mathlib_commit": "v4.36.0"
+  },
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Kinetics"
+  ],
+  "provisional_definitions": [],
+  "declarations": {
+    "definitions": [
+      "BIND.dissociationConstant",
+      "BIND.fractionalOccupancy"
+    ],
+    "main_theorems": [
+      "BIND.equilibrium_occupancy",
+      "BIND.fractionalOccupancy_half"
+    ],
+    "auxiliary_theorems": [
+      "BIND.dissociationConstant_pos",
+      "BIND.dissociationConstant_mul_K_eq",
+      "BIND.fractionalOccupancy_nonneg",
+      "BIND.fractionalOccupancy_lt_one"
+    ],
+    "nontriviality_checks": [
+      "BIND.fractionalOccupancy_half",
+      "BIND.equilibrium_occupancy_numeric"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "BIND.equilibrium_occupancy",
+    "BIND.dissociationConstant_mul_K_eq",
+    "BIND.fractionalOccupancy_half"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "BIND.dissociationConstant",
+        "signature": "BIND.dissociationConstant (rates : ChemLean.Kernel.PreEquilibriumApprox) : ℝ",
+        "role_zh": "解离常数 $K_d=k_{-1}/k_1$，使用实数除法；它是 kernel 前向/逆向平衡常数 `PreEquilibriumApprox.K_eq` 的倒数。",
+        "role_en": "The dissociation constant $K_d=k_{-1}/k_1$, defined using real division; it is the reciprocal of the kernel forward/reverse equilibrium constant `PreEquilibriumApprox.K_eq`.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "$K_d$ 的单位为 $\\mathrm{mol\\,L^{-1}}$；分子速率常数为 $\\mathrm{s^{-1}}$，分母速率常数为 $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$。",
+        "units_en": "$K_d$ has units $\\mathrm{mol\\,L^{-1}}$; the numerator rate constant has units $\\mathrm{s^{-1}}$ and the denominator rate constant has units $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$."
+      },
+      {
+        "name": "BIND.fractionalOccupancy",
+        "signature": "BIND.fractionalOccupancy (Kd ligand : ℝ) : ℝ",
+        "role_zh": "占位分数 $\\theta=[L]/(K_d+[L])$ 的实数函数；物理适用域为 $K_d>0$ 且 $[L]\\geq 0$。",
+        "role_en": "The real-valued occupancy function $\\theta=[L]/(K_d+[L])$; its physical domain is $K_d>0$ and $[L]\\geq 0$.",
+        "assumption_ids": [],
+        "units_zh": "$K_d$ 与 `ligand` 使用相同浓度单位 $\\mathrm{mol\\,L^{-1}}$，结果无量纲。",
+        "units_en": "$K_d$ and `ligand` use the same concentration unit $\\mathrm{mol\\,L^{-1}}$, and the result is dimensionless."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "BIND.equilibrium_occupancy",
+        "signature": "(rates : ChemLean.Kernel.PreEquilibriumApprox) → (ligand totalReceptor freeReceptor complex : ℝ) → 0 ≤ ligand → 0 < totalReceptor → 0 ≤ freeReceptor → 0 ≤ complex → totalReceptor = freeReceptor + complex → rates.kForward * ligand * freeReceptor = rates.kReverse * complex → complex / totalReceptor = BIND.fractionalOccupancy (BIND.dissociationConstant rates) ligand",
+        "proof_type": "theorem",
+        "proof_type_zh": "完整代数定理；由质量作用平衡和受体守恒消去未知量，并非定义展开。",
+        "proof_type_en": "Closed algebraic theorem; it eliminates the unknowns using mass-action equilibrium and receptor conservation and is not a definitional unfolding.",
+        "explicit_assumptions_zh": [
+          "A1：`rates.kForward > 0` 且 `rates.kReverse > 0`。",
+          "A3：`0 ≤ ligand`、`0 ≤ freeReceptor`、`0 ≤ complex` 且 `0 < totalReceptor`。",
+          "A4：`totalReceptor = freeReceptor + complex`。",
+          "A5：`rates.kForward * ligand * freeReceptor = rates.kReverse * complex`。"
+        ],
+        "explicit_assumptions_en": [
+          "A1: `rates.kForward > 0` and `rates.kReverse > 0`.",
+          "A3: `0 ≤ ligand`, `0 ≤ freeReceptor`, `0 ≤ complex`, and `0 < totalReceptor`.",
+          "A4: `totalReceptor = freeReceptor + complex`.",
+          "A5: `rates.kForward * ligand * freeReceptor = rates.kReverse * complex`."
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "BIND.fractionalOccupancy_half",
+        "signature": "{Kd : ℝ} → 0 < Kd → BIND.fractionalOccupancy Kd Kd = 1 / 2",
+        "proof_type": "theorem",
+        "proof_type_zh": "正分母下的域运算定理，验证 $K_d$ 的浓度尺度解释。",
+        "proof_type_en": "Field-algebra theorem under a positive denominator, verifying the concentration-scale interpretation of $K_d$.",
+        "explicit_assumptions_zh": [
+          "$K_d>0$；在完整模型中由 A1 的正速率常数推出。"
+        ],
+        "explicit_assumptions_en": [
+          "$K_d>0$; in the full model this follows from the positive rate constants in A1."
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "gap",
+        "statement_zh": "结合速率常数与解离速率常数严格为正：`rates.kForward > 0` 且 `rates.kReverse > 0`。",
+        "statement_en": "The association and dissociation rate constants are strictly positive: `rates.kForward > 0` and `rates.kReverse > 0`."
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_zh": "模型是一价可逆结合 $L+R\\rightleftharpoons RL$；`ligand`、`freeReceptor`、`complex` 与 `totalReceptor` 分别是自由配体、自由受体、复合物和总受体浓度。",
+        "statement_en": "The model is reversible one-to-one binding $L+R\\rightleftharpoons RL$; `ligand`, `freeReceptor`, `complex`, and `totalReceptor` are the free-ligand, free-receptor, complex, and total-receptor concentrations, respectively."
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_zh": "浓度域条件为 `0 ≤ ligand`、`0 ≤ freeReceptor`、`0 ≤ complex`，并且 `0 < totalReceptor`。",
+        "statement_en": "The concentration-domain conditions are `0 ≤ ligand`, `0 ≤ freeReceptor`, `0 ≤ complex`, and `0 < totalReceptor`."
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_zh": "单位点受体守恒：`totalReceptor = freeReceptor + complex`。",
+        "statement_en": "One-site receptor conservation: `totalReceptor = freeReceptor + complex`."
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_zh": "质量作用平衡：`rates.kForward * ligand * freeReceptor = rates.kReverse * complex`。",
+        "statement_en": "Mass-action equilibrium: `rates.kForward * ligand * freeReceptor = rates.kReverse * complex`."
+      }
+    ],
+    "units_conventions": {
+      "units_conventions_zh": "$k_1$ 的单位为 $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$，$k_{-1}$ 的单位为 $\\mathrm{s^{-1}}$，$K_d$、$[L]$、$R_T$、$[R]$ 与 $[RL]$ 的单位为 $\\mathrm{mol\\,L^{-1}}$，$\\theta$ 无量纲。所有量都是该统一摩尔单位制中的实数，不作单位换算、活度修正或标准态修正；本纯动力学关系不需要热力学标准态。",
+      "units_conventions_en": "$k_1$ has units $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$, $k_{-1}$ has units $\\mathrm{s^{-1}}$, $K_d$, $[L]$, $R_T$, $[R]$, and $[RL]$ have units $\\mathrm{mol\\,L^{-1}}$, and $\\theta$ is dimensionless. All quantities are real numbers in this coherent molar unit system, with no unit conversion, activity correction, or standard-state correction; this purely kinetic relation requires no thermodynamic standard state."
+    },
+    "units_conventions_zh": "$k_1$ 的单位为 $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$，$k_{-1}$ 的单位为 $\\mathrm{s^{-1}}$，$K_d$、$[L]$、$R_T$、$[R]$ 与 $[RL]$ 的单位为 $\\mathrm{mol\\,L^{-1}}$，$\\theta$ 无量纲。所有量都是该统一摩尔单位制中的实数，不作单位换算、活度修正或标准态修正；本纯动力学关系不需要热力学标准态。",
+    "units_conventions_en": "$k_1$ has units $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$, $k_{-1}$ has units $\\mathrm{s^{-1}}$, $K_d$, $[L]$, $R_T$, $[R]$, and $[RL]$ have units $\\mathrm{mol\\,L^{-1}}$, and $\\theta$ is dimensionless. All quantities are real numbers in this coherent molar unit system, with no unit conversion, activity correction, or standard-state correction; this purely kinetic relation requires no thermodynamic standard state.",
+    "model_parameters": [
+      {
+        "name": "rates",
+        "type": "ChemLean.Kernel.PreEquilibriumApprox",
+        "constraint_zh": "`rates.kForward > 0` 且 `rates.kReverse > 0`。",
+        "constraint_en": "`rates.kForward > 0` and `rates.kReverse > 0`."
+      },
+      {
+        "name": "ligand",
+        "type": "ℝ",
+        "constraint_zh": "`ligand ≥ 0`，单位为 $\\mathrm{mol\\,L^{-1}}$。",
+        "constraint_en": "`ligand ≥ 0`, in units of $\\mathrm{mol\\,L^{-1}}$."
+      },
+      {
+        "name": "totalReceptor",
+        "type": "ℝ",
+        "constraint_zh": "`totalReceptor > 0`，单位为 $\\mathrm{mol\\,L^{-1}}$。",
+        "constraint_en": "`totalReceptor > 0`, in units of $\\mathrm{mol\\,L^{-1}}$."
+      },
+      {
+        "name": "freeReceptor",
+        "type": "ℝ",
+        "constraint_zh": "`freeReceptor ≥ 0`，单位为 $\\mathrm{mol\\,L^{-1}}$。",
+        "constraint_en": "`freeReceptor ≥ 0`, in units of $\\mathrm{mol\\,L^{-1}}$."
+      },
+      {
+        "name": "complex",
+        "type": "ℝ",
+        "constraint_zh": "`complex ≥ 0`，单位为 $\\mathrm{mol\\,L^{-1}}$。",
+        "constraint_en": "`complex ≥ 0`, in units of $\\mathrm{mol\\,L^{-1}}$."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "project-defined axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "status": "passed",
+    "summary_zh": "所有导出定理的公理审计仅列出 `propext`、`Classical.choice` 与 `Quot.sound`；Lean 源文件中未发现禁止构造。",
+    "summary_en": "The axiom audit of every exported theorem lists only `propext`, `Classical.choice`, and `Quot.sound`; no forbidden construct was found in the Lean sources."
+  },
+  "self_check": {
+    "commands": [
+      "lean --root=. Theory.lean",
+      "lean --root=. Proofs/Audit.lean"
+    ],
+    "compile_command": "lean --root=. Theory.lean",
+    "axiom_audit_command": "lean --root=. Proofs/Audit.lean",
+    "compile_status": "passed",
+    "axiom_audit_status": "passed",
+    "forbidden_construct_scan_status": "passed",
+    "summary_zh": "已用 Lean 4.36.0 与 Mathlib v4.36.0 编译全部工件，运行 `Proofs/Audit.lean` 的公理审计，并扫描 `sorry`、`admit`、自定义 `axiom`、`native_decide`、`unsafe` 及全量 `import Mathlib`。",
+    "summary_en": "All artifacts were compiled with Lean 4.36.0 and Mathlib v4.36.0, the axiom audit in `Proofs/Audit.lean` was run, and the sources were scanned for `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`, and full `import Mathlib`."
+  },
+  "agent_disclosure": {
+    "model_id": "unknown",
+    "harness": "qoder-cn",
+    "harness_version": "unknown"
+  }
+}

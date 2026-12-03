@@ -1,0 +1,112 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片未显式给出速率常数的正性。为了复用 `ChemLean.Kernel.PreEquilibriumApprox` 并保证 $K_d=k_{-1}/k_1>0$ 及相应分母非零，形式化采用 $k_1>0$ 与 $k_{-1}>0$ 作为显式条件。",
+      "description_en": "The card does not explicitly state positivity of the rate constants. To reuse `ChemLean.Kernel.PreEquilibriumApprox` and ensure $K_d=k_{-1}/k_1>0$ and the relevant denominators are nonzero, the formalization uses $k_1>0$ and $k_{-1}>0$ as explicit conditions.",
+      "affected_results": [
+        "BIND.dissociationConstant_pos",
+        "BIND.dissociationConstant_mul_K_eq",
+        "BIND.fractionalOccupancy_half",
+        "BIND.equilibrium_occupancy",
+        "BIND.equilibrium_occupancy_numeric"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片的单位点模型没有逐项列出浓度域的数学条件。形式化显式要求自由配体、自由受体和复合物浓度非负，并且总受体浓度严格为正。",
+      "description_en": "The card's one-site model does not itemize the mathematical conditions on the concentration domain. The formalization explicitly requires nonnegative free-ligand, free-receptor, and complex concentrations and a strictly positive total-receptor concentration.",
+      "affected_results": [
+        "BIND.fractionalOccupancy_nonneg",
+        "BIND.fractionalOccupancy_lt_one",
+        "BIND.equilibrium_occupancy",
+        "BIND.equilibrium_occupancy_numeric"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "从占位分数推导卡片公式需要单位点受体守恒 $R_T=[R]+[RL]$。该等式在卡片中仅由“单位点模型”隐含，形式化将其作为显式假设而不宣称无条件成立。",
+      "description_en": "Deriving the card's occupancy formula from the bound fraction requires one-site receptor conservation $R_T=[R]+[RL]$. The card only implies this equality through the phrase “one-site model”; the formalization keeps it as an explicit hypothesis rather than claiming it unconditionally.",
+      "affected_results": [
+        "BIND.equilibrium_occupancy",
+        "BIND.equilibrium_occupancy_numeric"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "平衡占位公式的推导需要质量作用平衡条件 $k_1[L][R]=k_{-1}[RL]$。卡片陈述了平衡解释，但没有显式写出该通量等式；形式化将其作为条件性桥假设。",
+      "description_en": "Deriving the equilibrium occupancy formula requires the mass-action equilibrium condition $k_1[L][R]=k_{-1}[RL]$. The card states the equilibrium interpretation but does not explicitly write this flux equality; the formalization keeps it as a conditional bridging hypothesis.",
+      "affected_results": [
+        "BIND.equilibrium_occupancy",
+        "BIND.equilibrium_occupancy_numeric"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "BIND.equilibrium_occupancy",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`rates : ChemLean.Kernel.PreEquilibriumApprox`，即 `rates.kForward > 0` 且 `rates.kReverse > 0`。",
+      "`ligand`、`freeReceptor` 与 `complex` 是非负浓度，且 `totalReceptor > 0`。",
+      "单位点受体守恒：`totalReceptor = freeReceptor + complex`。",
+      "质量作用平衡：`rates.kForward * ligand * freeReceptor = rates.kReverse * complex`。"
+    ],
+    "assumptions_en": [
+      "`rates : ChemLean.Kernel.PreEquilibriumApprox`, namely `rates.kForward > 0` and `rates.kReverse > 0`.",
+      "`ligand`, `freeReceptor`, and `complex` are nonnegative concentrations, and `totalReceptor > 0`.",
+      "One-site receptor conservation: `totalReceptor = freeReceptor + complex`.",
+      "Mass-action equilibrium: `rates.kForward * ligand * freeReceptor = rates.kReverse * complex`."
+    ],
+    "summary_zh": "在正速率常数、非负浓度、正总受体、单位点受体守恒和质量作用平衡的显式条件下，主定理推出 $[RL]/R_T=[L]/(K_d+[L])$，其中 $K_d=k_{-1}/k_1$。证明需要代数消去，并非定义展开。",
+    "summary_en": "Under the explicit conditions of positive rate constants, nonnegative concentrations, positive total receptor, one-site receptor conservation, and mass-action equilibrium, the main theorem derives $[RL]/R_T=[L]/(K_d+[L])$, where $K_d=k_{-1}/k_1$. The proof requires algebraic cancellation and is not a definitional unfolding."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对一价可逆结合模型，设结合速率为 $k_1$、解离速率为 $k_{-1}$，则解离常数定义为 $K_d=k_{-1}/k_1$（形式化中使用实数除法）。",
+      "card_statement_en": "For a reversible one-to-one binding model with association rate $k_1$ and dissociation rate $k_{-1}$, the dissociation constant is $K_d=k_{-1}/k_1$ (with real division in the formalization).",
+      "lean_declaration": "BIND.dissociationConstant",
+      "mapping_zh": "`BIND.dissociationConstant` 直接使用实数除法 `rates.kReverse / rates.kForward`；`BIND.dissociationConstant_pos` 证明其在正速率常数下为正，`BIND.dissociationConstant_mul_K_eq` 给出它与 kernel 的 `PreEquilibriumApprox.K_eq` 互为倒数的关系。",
+      "mapping_en": "`BIND.dissociationConstant` uses real division `rates.kReverse / rates.kForward` directly; `BIND.dissociationConstant_pos` proves positivity under positive rate constants, and `BIND.dissociationConstant_mul_K_eq` relates it to the kernel's `PreEquilibriumApprox.K_eq` by reciprocity."
+    },
+    {
+      "card_statement_zh": "在一价位点与平衡假设下，占位分数为 $\\theta=[L]/(K_d+[L])$，其中 $[L]$ 为自由配体浓度。",
+      "card_statement_en": "At equilibrium the occupancy is $\\theta=[L]/(K_d+[L])$ for free ligand concentration $[L]$ when the one-site model and equilibrium assumptions hold.",
+      "lean_declaration": "BIND.equilibrium_occupancy",
+      "mapping_zh": "`BIND.equilibrium_occupancy` 将 $[RL]/R_T$ 与 `BIND.fractionalOccupancy` 相等起来，并把单位点守恒和质量作用平衡保留为显式假设；`BIND.fractionalOccupancy_half` 进一步证明 $[L]=K_d$ 时占据一半位点。",
+      "mapping_en": "`BIND.equilibrium_occupancy` identifies $[RL]/R_T$ with `BIND.fractionalOccupancy` while keeping one-site conservation and mass-action equilibrium as explicit hypotheses; `BIND.fractionalOccupancy_half` further proves half-occupancy at $[L]=K_d$."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "BIND.fractionalOccupancy_half",
+      "kind": "theorem",
+      "detail_zh": "对任意 $K_d>0$ 证明 $\\theta(K_d)=1/2$。该证明使用正分母和域运算，不是 `rfl` 或单纯定义展开，并验证 $K_d$ 的浓度尺度解释。",
+      "detail_en": "For every $K_d>0$, the theorem proves $\\theta(K_d)=1/2$. The proof uses a positive denominator and field algebra rather than `rfl` or mere definitional unfolding, verifying the concentration-scale interpretation of $K_d$."
+    },
+    {
+      "check": "BIND.equilibrium_occupancy_numeric",
+      "kind": "instantiation",
+      "detail_zh": "取 $k_1=k_{-1}=2$、$[L]=2$、$R_T=3$、$[R]=1$、$[RL]=2$，满足全部显式假设；主定理实例给出 $2/3=2/(1+2)$，表明主结果非空且非平凡。",
+      "detail_en": "Taking $k_1=k_{-1}=2$, $[L]=2$, $R_T=3$, $[R]=1$, and $[RL]=2$ satisfies all explicit hypotheses; the main-theorem instance gives $2/3=2/(1+2)$, showing that the main result is non-vacuous and nontrivial."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": {
+    "definition_decisions_zh": "复用 `ChemLean.Kernel.PreEquilibriumApprox` 承载正的前向与逆向速率常数；不在本地重写 kernel 已有的速率常数接口。$K_d$ 与占位分数均按卡片要求使用实数除法。浓度以统一的摩尔单位数值表示，Lean 类型本身不携带单位。",
+    "definition_decisions_en": "Reuse `ChemLean.Kernel.PreEquilibriumApprox` to carry positive forward and reverse rate constants; do not duplicate the existing kernel rate-constant interface locally. Both $K_d$ and occupancy use real division as required by the card. Concentrations are numerical values in a coherent molar unit system, while the Lean types themselves do not carry units."
+  },
+  "units_conventions": {
+    "units_conventions_zh": "$k_1$ 的单位为 $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$，$k_{-1}$ 的单位为 $\\mathrm{s^{-1}}$，$K_d$、$[L]$、$R_T$、$[R]$ 与 $[RL]$ 的单位为 $\\mathrm{mol\\,L^{-1}}$，$\\theta$ 无量纲。所有量都是该统一摩尔单位制中的实数，不作单位换算、活度修正或标准态修正；本纯动力学关系不需要热力学标准态。",
+    "units_conventions_en": "$k_1$ has units $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$, $k_{-1}$ has units $\\mathrm{s^{-1}}$, $K_d$, $[L]$, $R_T$, $[R]$, and $[RL]$ have units $\\mathrm{mol\\,L^{-1}}$, and $\\theta$ is dimensionless. All quantities are real numbers in this coherent molar unit system, with no unit conversion, activity correction, or standard-state correction; this purely kinetic relation requires no thermodynamic standard state."
+  },
+  "limitations": {
+    "limitations_zh": "本工件只覆盖一价可逆结合的条件性平衡代数，不声称所有分子体系都服从单位点结合，也不建模协同性、变构、多个位点、活度系数或非理想溶液。",
+    "limitations_en": "This artifact covers only the conditional equilibrium algebra of reversible one-to-one binding. It does not assert one-site binding for all molecular systems and does not model cooperativity, allostery, multiple sites, activity coefficients, or nonideal solutions."
+  },
+  "bridge_targets": []
+}
