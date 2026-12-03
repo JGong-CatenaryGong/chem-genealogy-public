@@ -1,0 +1,239 @@
+{
+  "theory_no": "TH-000022",
+  "theory_version": 3,
+  "task_id": "job_761aa6f3107831a52fbb93f4",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "工件形式化了反竞争性抑制的速率律：v=VS/(K+αS) 是混合抑制律 v=VS/(αK+βS) 在游离酶因子 1、ES 因子 α 时的特例；表观最大速率 V/α 与表观 Michaelis 常数 K/α 按同一因子 α 缩放（比值相等），且当 α>1 时二者都严格降低。主定理 `UNCOMP.uncompetitive_inhibition_law` 以卡片正性区域为显式假设，非平凡地结合速率律、表观参数重参数化、严格上界 v<V/α 与底物渐近极限 v→V/α。另由快速平衡单位点机制（E+S⇌ES、ES+I⇌ESI、抑制剂只结合 ES、酶守恒、v=Vmax·[ES]/E_T）推导 α=1+I/K_i、表观参数 (Vmax/α, Ks/α) 与机制速率律，并给出具体数值见证。",
+  "formalization_summary_en": "The artifact formalizes the uncompetitive-inhibition rate law: v=VS/(K+αS) is the mixed-inhibition law v=VS/(αK+βS) at free-enzyme factor 1 and ES factor α; the apparent maximum velocity V/α and apparent Michaelis constant K/α are scaled by the same factor α (their ratios are equal), and both strictly decrease when α>1. The primary theorem `UNCOMP.uncompetitive_inhibition_law` takes the card's positivity regime as explicit hypotheses and non-trivially combines the rate law, the apparent-parameter reparametrization, the strict bound v<V/α and the substrate asymptote v→V/α. From the rapid-equilibrium single-site mechanism (E+S⇌ES, ES+I⇌ESI, inhibitor binding only to ES, enzyme conservation, v=Vmax·[ES]/E_T) the artifact also derives α=1+I/K_i, apparent parameters (Vmax/α, Ks/α) and the mechanism rate law, with concrete numeric witnesses.",
+  "main_result": {
+    "declaration": "UNCOMP.uncompetitive_inhibition_law",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`hV : 0 < V`：正的最大速率参数（A1）。",
+      "`hK : 0 < K`：正的 Michaelis 常数（A1）。",
+      "`hS : 0 < S`：正的底物浓度（A1）。",
+      "`hα : 0 < α`：正的反竞争性抑制因子（A1）。"
+    ],
+    "assumptions_en": [
+      "`hV : 0 < V`: positive maximum-velocity parameter (A1).",
+      "`hK : 0 < K`: positive Michaelis constant (A1).",
+      "`hS : 0 < S`: positive substrate concentration (A1).",
+      "`hα : 0 < α`: positive uncompetitive-inhibition factor (A1)."
+    ],
+    "summary_zh": "在卡片正性区域下，反竞争性速率等于 `V*S/(K+α*S)`，等于游离酶因子 1 的混合抑制律，也是表观参数 `(V/α, K/α)` 的 Michaelis–Menten 形式；速率在有限正 `S` 处严格小于 `V/α`，且 `S → ∞` 时趋于 `V/α`。",
+    "summary_en": "Under the card's positivity regime, the uncompetitive rate equals `V*S/(K+α*S)`, equals the mixed-inhibition law at free-enzyme factor 1, and is the Michaelis–Menten form with apparent parameters `(V/α, K/α)`; the rate is strictly below `V/α` at finite positive `S` and tends to `V/α` as `S → ∞`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对正的 V、K、S、α，反竞争性抑制速率为 v=VS/(K+αS)。",
+      "card_statement_en": "For positive V, K, S, and α, the uncompetitive rate is v = V S/(K+α S).",
+      "lean_declaration": "UNCOMP.uncompetitive_inhibition_law",
+      "mapping_zh": "主定理的第二个合取项直接给出该速率律；定义 `UNCOMP.uncompetitiveRate V K S α` 就是 `V * S / (K + α * S)`，并由 `UNCOMP.uncompetitiveRate_eq_form` 单独陈述。",
+      "mapping_en": "The second conjunct of the primary theorem states this rate law directly; the definition `UNCOMP.uncompetitiveRate V K S α` is `V * S / (K + α * S)`, also stated separately by `UNCOMP.uncompetitiveRate_eq_form`."
+    },
+    {
+      "card_statement_zh": "该速率律由混合抑制速率律取 α=1 得到。",
+      "card_statement_en": "This rate law is obtained from the mixed-inhibition law with α=1.",
+      "lean_declaration": "UNCOMP.uncompetitive_rate_of_mixed_alpha_one",
+      "mapping_zh": "该定理给出 `mixedRate V K S 1 α = uncompetitiveRate V K S α`；主定理的第一个合取项同述。这里卡片中的“α=1”指混合律的游离酶因子为 1，而 ES 因子仍为卡片参数 `α`。",
+      "mapping_en": "The theorem proves `mixedRate V K S 1 α = uncompetitiveRate V K S α`; the first conjunct of the primary theorem states the same. The card's 'α=1' refers to the mixed law's free-enzyme factor being 1, while the ES factor remains the card parameter `α`."
+    },
+    {
+      "card_statement_zh": "表观最大速率 V/α 与表观 Michaelis 常数 K/α 都按同一因子 α 降低。",
+      "card_statement_en": "Both the apparent maximum velocity V/α and the apparent Michaelis constant K/α are reduced by the same factor α.",
+      "lean_declaration": "UNCOMP.uncompetitive_apparent_parameters",
+      "mapping_zh": "该定理给出 `apparentVmax V α = V/α`、`apparentKm K 1 α = K/α` 与相应的 Michaelis–Menten 形式；`UNCOMP.apparent_parameters_same_factor` 进一步证明两参数相对未抑制值的比值相等，`UNCOMP.apparent_parameters_lower_of_one_lt` 在 `α > 1` 时证明严格下降。",
+      "mapping_en": "The theorem proves `apparentVmax V α = V/α`, `apparentKm K 1 α = K/α` and the corresponding Michaelis–Menten form; `UNCOMP.apparent_parameters_same_factor` further proves the ratios to the uninhibited values are equal, and `UNCOMP.apparent_parameters_lower_of_one_lt` proves strict decrease under `α > 1`."
+    },
+    {
+      "card_statement_zh": "该结论以快速平衡单位点模型和理想反竞争行为为前提，即抑制剂只与酶—底物复合物结合。",
+      "card_statement_en": "The statement assumes the rapid-equilibrium single-site model and ideal uncompetitive behavior, i.e. the inhibitor binds only the enzyme–substrate complex.",
+      "lean_declaration": "UNCOMP.rapidEquilibrium_law",
+      "mapping_zh": "`UNCOMP.RapidEquilibrium` 显式编码 `E + S ⇌ ES`、`ES + I ⇌ ESI`、抑制剂不结合游离酶、酶守恒以及 `v = V_max · [ES]/E_T`；`UNCOMP.rapidEquilibrium_law` 推出机制速率等于 `α = 1 + I/K_i` 的反竞争性速率律，`UNCOMP.rapidEquilibrium_apparentParameters` 给出表观参数 `(V_max/α, K_s/α)`。",
+      "mapping_en": "`UNCOMP.RapidEquilibrium` explicitly encodes `E + S ⇌ ES`, `ES + I ⇌ ESI`, no inhibitor binding to free enzyme, enzyme conservation and `v = V_max · [ES]/E_T`; `UNCOMP.rapidEquilibrium_law` derives that the mechanism rate is the uncompetitive rate law with `α = 1 + I/K_i`, and `UNCOMP.rapidEquilibrium_apparentParameters` gives the apparent parameters `(V_max/α, K_s/α)`."
+    },
+    {
+      "card_statement_zh": "该结论不覆盖部分抑制机制。",
+      "card_statement_en": "It does not cover partial mechanisms.",
+      "lean_declaration": "UNCOMP.RapidEquilibrium",
+      "mapping_zh": "机制结构只包含游离酶 `E`、`ES` 与 `ESI` 三种状态，且速率取 `V_max · [ES]/E_T` 的全有或全无形式；没有部分抑制的残余活性参数。工件不形式化部分机制，并在 `limitations_zh`/`limitations_en` 中声明该边界。",
+      "mapping_en": "The mechanism structure contains only the free enzyme `E`, `ES` and `ESI` states, and the rate is the all-or-none form `V_max · [ES]/E_T`; there is no residual-activity parameter for partial inhibition. The artifact does not formalize partial mechanisms and records this boundary in `limitations_zh`/`limitations_en`."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡把结论表述为“以快速平衡单位点模型和理想反竞争行为为前提”，但没有写出基元步骤。机制级结果 `UNCOMP.RapidEquilibrium.*` 显式假定：底物结合 `E + S ⇌ ES`（常数 `K_s`），抑制剂只结合 ES 复合物 `ES + I ⇌ ESI`（常数 `K_i`），不存在 `E + I` 竞争分支或部分抑制分支，酶守恒 `[E] + [ES] + [ESI] = E_T`，产物生成速率 `v = V_max · [ES]/E_T`。以上均为 `UNCOMP.RapidEquilibrium` 的结构字段或定理假设；卡片级主定理不依赖它们（`α` 是原始正参数）。",
+      "description_en": "The card states the conclusion 'conditional on the rapid-equilibrium single-site model and ideal uncompetitive behavior' but does not spell out the elementary steps. The mechanism-level results `UNCOMP.RapidEquilibrium.*` explicitly assume: substrate binding `E + S ⇌ ES` (constant `K_s`), inhibitor binding only to the ES complex `ES + I ⇌ ESI` (constant `K_i`), no `E + I` competitive branch or partial-inhibition branch, enzyme conservation `[E] + [ES] + [ESI] = E_T`, and the product-formation rate `v = V_max · [ES]/E_T`. These are structure fields or theorem hypotheses of `UNCOMP.RapidEquilibrium`; the card-level primary theorem does not depend on them (`α` is a primitive positive parameter).",
+      "affected_results": [
+        "UNCOMP.rapidEquilibrium_law",
+        "UNCOMP.rapidEquilibrium_apparentParameters",
+        "UNCOMP.rapidEquilibrium_apparentParameters_lt",
+        "UNCOMP.rapidEquilibrium_rate_tendsto",
+        "UNCOMP.rapidEquilibrium_rate_lt_apparentVmax",
+        "UNCOMP.rapidEquilibrium_rate_lt_uninhibited",
+        "UNCOMP.rapidEquilibrium_enzyme_conservation"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只要求抑制因子 `α > 0`，未说明 `α` 与抑制剂浓度 `I`、ES 解离常数 `K_i` 的关系。本工件仅在机制级结果中由快速平衡推导 `α = 1 + I/K_i`（`I ≥ 0`、`K_i > 0`），卡片级主定理保持 `α` 为原始参数。",
+      "description_en": "The card requires only the inhibition factor `α > 0` and does not specify its relation to the inhibitor concentration `I` and the ES dissociation constant `K_i`. The artifact derives `α = 1 + I/K_i` (`I ≥ 0`, `K_i > 0`) from rapid equilibrium only in the mechanism-level results; the card-level primary theorem keeps `α` as a primitive parameter.",
+      "affected_results": [
+        "UNCOMP.rapidEquilibrium_law",
+        "UNCOMP.rapidEquilibrium_apparentParameters",
+        "UNCOMP.rapidEquilibrium_apparentParameters_lt",
+        "UNCOMP.rapidEquilibrium_rate_tendsto",
+        "UNCOMP.rapidEquilibrium_rate_lt_uninhibited"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "快速平衡条件要求催化步骤相对结合/解离足够慢（`k_cat ≪ k_off`），使 `E + S ⇌ ES` 与 `ES + I ⇌ ESI` 维持平衡，从而 `K_s`、`K_i` 可读作解离常数。卡片只声明“快速平衡”而未给出时间尺度条件；本工件把该条件作为机制模型的建模前提，不形式化为动力学误差估计或奇异摄动界。",
+      "description_en": "Rapid equilibrium requires the catalytic step to be slow relative to binding/unbinding (`k_cat ≪ k_off`) so that `E + S ⇌ ES` and `ES + I ⇌ ESI` remain at equilibrium and `K_s`, `K_i` can be read as dissociation constants. The card names 'rapid equilibrium' without a timescale condition; the artifact treats it as a modelling premise of the mechanism and does not formalize a dynamical error estimate or singular-perturbation bound.",
+      "affected_results": [
+        "UNCOMP.rapidEquilibrium_law",
+        "UNCOMP.RapidEquilibrium.rate_eq_uncompetitiveRate",
+        "UNCOMP.rapidEquilibrium_enzyme_conservation"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片说表观参数“按同一因子 α 降低”，但显式假设只有 `α > 0`。主定理把该表述形式化为精确等式 `apparentVmax V α = V/α` 与 `apparentKm K 1 α = K/α`，以及两参数相对未抑制值的比值相等；若把“降低”读作严格下降，则需 `α > 1`，由 `UNCOMP.apparent_parameters_lower_of_one_lt` 在显式假设 `1 < α` 下给出。",
+      "description_en": "The card says the apparent parameters are 'reduced by the same factor α', but its explicit hypothesis is only `α > 0`. The primary theorem formalizes the wording as the exact identities `apparentVmax V α = V/α` and `apparentKm K 1 α = K/α`, together with equality of their ratios to the uninhibited values; reading 'reduced' as strict decrease requires `α > 1`, supplied by `UNCOMP.apparent_parameters_lower_of_one_lt` under the explicit hypothesis `1 < α`.",
+      "affected_results": [
+        "UNCOMP.uncompetitive_inhibition_law",
+        "UNCOMP.uncompetitive_apparent_parameters",
+        "UNCOMP.apparent_parameters_same_factor",
+        "UNCOMP.apparent_parameters_lower_of_one_lt",
+        "UNCOMP.inhibited_rate_lt_uninhibited",
+        "UNCOMP.inhibited_rate_lt_uninhibited_mm"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "“表观最大速率 `V/α`”被形式化为底物浓度趋于无穷时的渐近值，而不是在有限正 `S` 处取到的最大值。主定理同时给出有限正 `S` 处 `v < V/α` 与 `S → ∞` 时 `v → V/α`（`Filter.Tendsto`），从而明确该操作语义。",
+      "description_en": "'The apparent maximum velocity `V/α`' is formalized as the substrate asymptote as `S → ∞`, not a value attained at finite positive `S`. The primary theorem supplies both `v < V/α` at finite positive `S` and `v → V/α` as `S → ∞` (`Filter.Tendsto`), making that operational semantics explicit.",
+      "affected_results": [
+        "UNCOMP.uncompetitive_inhibition_law",
+        "UNCOMP.uncompetitive_asymptote",
+        "UNCOMP.uncompetitive_rate_lt_apparentVmax",
+        "UNCOMP.rapidEquilibrium_rate_tendsto",
+        "UNCOMP.rapidEquilibrium_rate_lt_apparentVmax"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "UNCOMP.Examples.uncompetitive_concrete",
+      "kind": "numeric_evaluation",
+      "detail_zh": "在 `V = 12, K = 2, S = 6, α = 4` 处速率为 `72/26 = 36/13`，是非平凡有理数，排除了 0/1 退化情形。",
+      "detail_en": "At `V = 12, K = 2, S = 6, α = 4` the rate is `72/26 = 36/13`, a nontrivial rational value, ruling out degenerate 0/1 cases."
+    },
+    {
+      "check": "UNCOMP.Examples.half_saturation_concrete",
+      "kind": "numeric_evaluation",
+      "detail_zh": "在 `S = K/α = 1/2` 处速率为 `3/2 = (V/α)/2`，直接验证表观 Michaelis 常数的半饱和语义。",
+      "detail_en": "At `S = K/α = 1/2` the rate is `3/2 = (V/α)/2`, directly verifying the half-saturation semantics of the apparent Michaelis constant."
+    },
+    {
+      "check": "UNCOMP.Examples.same_factor_concrete",
+      "kind": "numeric_evaluation",
+      "detail_zh": "在 `V=12, K=2, α=4` 处有 `(V/α)/V = (K/α)/K = 1/4`，验证两个表观参数按同一因子缩放。",
+      "detail_en": "At `V=12, K=2, α=4`, `(V/α)/V = (K/α)/K = 1/4`, verifying that the two apparent parameters are scaled by the same factor."
+    },
+    {
+      "check": "UNCOMP.Examples.both_apparent_lower_concrete",
+      "kind": "inequality_witness",
+      "detail_zh": "在 `α=4>1` 时 `3 < 12` 且 `1/2 < 2`，验证两个表观参数都严格降低。",
+      "detail_en": "For `α=4>1`, `3 < 12` and `1/2 < 2`, verifying that both apparent parameters strictly decrease."
+    },
+    {
+      "check": "UNCOMP.Examples.exampleMechanism_rate_six",
+      "kind": "mechanism_instantiation",
+      "detail_zh": "完整机制实例 `K_s=2, K_i=4, I=12, α=4, V_max=12` 在 `S=6` 处的速率为 `36/13`，验证机制推导与卡片速率律一致。",
+      "detail_en": "The fully instantiated mechanism with `K_s=2, K_i=4, I=12, α=4, V_max=12` has rate `36/13` at `S=6`, verifying that the mechanism derivation agrees with the card's rate law."
+    },
+    {
+      "check": "UNCOMP.Examples.exampleMechanism_fraction_sum",
+      "kind": "conservation_check",
+      "detail_zh": "游离酶、`ES` 与 `ESI` 分数之和为 `1`，验证单位点反竞争机制的酶守恒。",
+      "detail_en": "The free-enzyme, `ES` and `ESI` fractions sum to `1`, verifying enzyme conservation in the single-site uncompetitive mechanism."
+    },
+    {
+      "check": "UNCOMP.Examples.exampleMechanism_rate_lt_apparentVmax",
+      "kind": "inequality_witness",
+      "detail_zh": "实例速率 `36/13` 严格小于表观最大速率 `3`，验证有限底物处速率不取到渐近值。",
+      "detail_en": "The example rate `36/13` is strictly below the apparent maximum velocity `3`, verifying that the asymptote is not attained at finite substrate."
+    },
+    {
+      "check": "UNCOMP.uncompetitive_half_iff",
+      "kind": "non_definitional_theorem",
+      "detail_zh": "半饱和等价关系需要分母非零的代数消去与 `V/α > 0` 的乘法消去，不能仅由定义展开得到。",
+      "detail_en": "The half-saturation equivalence requires algebraic cancellation with a nonzero denominator and multiplication cancellation using `V/α > 0`; it is not obtainable by definition unfolding alone."
+    },
+    {
+      "check": "UNCOMP.uncompetitive_inhibition_law",
+      "kind": "non_definitional_theorem",
+      "detail_zh": "主定理包含表观参数重参数化、严格上界 `v < V/α` 与 `Filter.Tendsto` 底物渐近极限，均不是定义展开。",
+      "detail_en": "The primary theorem contains the apparent-parameter reparametrization, the strict bound `v < V/α` and a `Filter.Tendsto` substrate asymptote, none of which is a definition unfolding."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "KG-4",
+      "status": "local_provisional",
+      "concept_zh": "Michaelis–Menten 家族速率形式：饱和形式 v=V·S/(K+S)、混合抑制律 v=V·S/(αK+βS) 及其表观参数重参数化（apparentVmax、apparentKm）；反竞争性抑制为游离酶因子 1、ES 因子 α 的特例。",
+      "concept_en": "Michaelis–Menten family rate forms: the saturation form v=V·S/(K+S), the mixed-inhibition law v=V·S/(αK+βS), and their apparent-parameter reparametrization (apparentVmax, apparentKm); uncompetitive inhibition is the specialization with free-enzyme factor 1 and ES factor α.",
+      "signature": "UNCOMP.mmRate, UNCOMP.mixedRate, UNCOMP.uncompetitiveRate, UNCOMP.apparentVmax, UNCOMP.apparentKm"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision_zh": "`UNCOMP.mixedRate` 采用与已接受的非竞争性抑制工件 TH-000019 和竞争性抑制工件 TH-000015 一致的五参数形式 `V*S/(αK+βS)`；反竞争性抑制是游离酶因子 `1`、ES 因子 `α` 的特例，便于后续关系分析与 kernel gap KG-4 的合并。",
+      "decision_en": "`UNCOMP.mixedRate` uses the five-parameter form `V*S/(αK+βS)` consistent with the accepted noncompetitive-inhibition artifact TH-000019 and competitive-inhibition artifact TH-000015; uncompetitive inhibition is the specialization with free-enzyme factor `1` and ES factor `α`, facilitating later relation analysis and the KG-4 kernel-gap merge."
+    },
+    {
+      "decision_zh": "`UNCOMP.uncompetitiveRate` 直接定义为卡片公式 `V*S/(K+α*S)`；它与 `mixedRate V K S 1 α` 的相等由 `UNCOMP.uncompetitiveRate_eq_mixedRate` 证明（需化简 `1*K` 与 `1*S`），因此卡片级公式是两个等价读法中的直接定义。",
+      "decision_en": "`UNCOMP.uncompetitiveRate` is defined directly as the card formula `V*S/(K+α*S)`; its equality with `mixedRate V K S 1 α` is proved by `UNCOMP.uncompetitiveRate_eq_mixedRate` (simplifying `1*K` and `1*S`), so the card-level formula is the direct definition among two equivalent readings."
+    },
+    {
+      "decision_zh": "表观参数采用混合律的一般形式 `apparentVmax V β = V/β` 与 `apparentKm K α β = αK/β`，与 TH-000015/TH-000019 的签名一致；反竞争性特化 `β = α`、`α = 1` 给出 `V/α` 与 `K/α`。",
+      "decision_en": "The apparent parameters use the general mixed-law forms `apparentVmax V β = V/β` and `apparentKm K α β = αK/β`, matching the TH-000015/TH-000019 signatures; the uncompetitive specialization `β = α`, `α = 1` gives `V/α` and `K/α`."
+    },
+    {
+      "decision_zh": "卡片级定理把 `α` 当作原始正参数；只有机制级结果才通过显式结构字段把它识别为 `1 + I/K_i`。这保持了卡片与机制推导之间的忠实分层。",
+      "decision_en": "The card-level theorems treat `α` as a primitive positive parameter; only the mechanism-level results identify it as `1 + I/K_i` through explicit structure fields. This keeps a faithful separation between the card and the mechanism derivation."
+    },
+    {
+      "decision_zh": "结合平衡复用 kernel `ChemLean.Kernel.PreEquilibriumApprox`：`K_s` 是 `E+S⇌ES` 的 `K_eq`，`K_i` 是 `ES+I⇌ESI` 的 `K_eq`，其正性由 kernel 的 `K_eq_pos` 提供。",
+      "decision_en": "The binding equilibria reuse the kernel `ChemLean.Kernel.PreEquilibriumApprox`: `K_s` is the `K_eq` of `E+S⇌ES`, and `K_i` is the `K_eq` of `ES+I⇌ESI`, whose positivity is supplied by the kernel lemma `K_eq_pos`."
+    },
+    {
+      "decision_zh": "机制分母取 `D(S) = K_s + S + S·(I/K_i)` 而非 `1 + K_s/S + I/K_i`，使三个酶分数在 `S=0` 处仍有定义且总和恒为 1；速率定理只在 `S ≥ 0` 的物理域使用该分母。",
+      "decision_en": "The mechanism denominator is `D(S) = K_s + S + S·(I/K_i)` rather than `1 + K_s/S + I/K_i`, so the three enzyme fractions remain defined at `S=0` and still sum to 1; the rate theorems use this denominator only on the physical domain `S ≥ 0`."
+    }
+  ],
+  "units_conventions_zh": "`V`、`Vmax` 的单位为 mol·L⁻¹·s⁻¹；`K`、`K_m`、`K_s`、`K_i`、`S`、`I` 的单位为 mol·L⁻¹；`α`、`β` 无量纲。速率取 extent-based 产物生成速率（共享 kernel `RateLaw` 约定）。无热力学参考态，这是纯动力学关系。浓度为理想、充分混合、恒容恒温溶液中的浓度，不含活度系数。所有量在 Lean 中作为裸实数处理，不做单位换算。",
+  "units_conventions_en": "`V` and `Vmax` are in mol·L⁻¹·s⁻¹; `K`, `K_m`, `K_s`, `K_i`, `S` and `I` are in mol·L⁻¹; `α` and `β` are dimensionless. The rate is the extent-based product-formation rate (shared kernel `RateLaw` convention). There is no thermodynamic reference state; this is a purely kinetic relation. Concentrations are those of an ideal, well-mixed, constant-volume, constant-temperature solution without activity coefficients. All quantities are treated as bare reals in Lean, with no unit conversion.",
+  "limitations_zh": [
+    "不覆盖部分抑制机制：速率取全有或全无的 `V_max·[ES]/E_T` 形式，没有残余活性或部分抑制参数。",
+    "不覆盖协同、别构或多底物动力学；机制结构只有游离酶 `E`、`ES` 与 `ESI` 三种状态。",
+    "不形式化快速平衡的时间尺度误差估计或奇异摄动界；只把快速平衡作为机制建模前提。",
+    "浓度按理想、充分混合、恒容恒温溶液处理，不含活度系数或非理想校正。",
+    "所有量在 Lean 中为裸实数，不做单位换算；单位约定见 `units_conventions_zh`/`units_conventions_en`。"
+  ],
+  "limitations_en": [
+    "Does not cover partial-inhibition mechanisms: the rate has the all-or-none form `V_max·[ES]/E_T`, with no residual-activity or partial-inhibition parameter.",
+    "Does not cover cooperative, allosteric or multi-substrate kinetics; the mechanism structure has only the free enzyme `E`, `ES` and `ESI` states.",
+    "Does not formalize a timescale error estimate or singular-perturbation bound for rapid equilibrium; rapid equilibrium is treated only as a modelling premise of the mechanism.",
+    "Concentrations are treated as those of an ideal, well-mixed, constant-volume, constant-temperature solution without activity coefficients or nonideal corrections.",
+    "All quantities are bare reals in Lean, with no unit conversion; see `units_conventions_zh`/`units_conventions_en` for the unit conventions."
+  ]
+}
