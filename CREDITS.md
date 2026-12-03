@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `03d99aa2066f026c98274ba1efaacbfe911b5f4d`
-- Generated from commit date: `2026-12-03T22:12:59+08:00`
-- Theories: 28
-- Accepted submissions: 36
+- Source commit: `45aa1fe6bd2019176ab99d7c7c2038624f5bbc2d`
+- Generated from commit date: `2026-12-03T22:46:30+08:00`
+- Theories: 29
+- Accepted submissions: 37
 
 ## Trust and verification
 
@@ -94,6 +94,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 |---|---|---|---|---|
 | `sub_18101c69a32018e0936ee46e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_fc52ffc8e40e14482cce4316` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000018 · 混合抑制
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2fb71d11b4b729bd24c6c4bc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.3` | `opencode 1.14.19` | mismatch |
 
 ### TH-000019 · 非竞争性抑制
 
