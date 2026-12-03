@@ -1,0 +1,332 @@
+{
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "4.1.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`CheckAxioms.lean` runs `#print axioms` on the primary theorem, the converse realization, the observational equivalence, the bridge lemmas and the witnesses; the output contains only `propext`, `Classical.choice` and `Quot.sound`.",
+    "audit_zh": "`CheckAxioms.lean` 对主定理、反向实现、观察等价、桥接引理与见证逐一执行 `#print axioms`；输出仅含 `propext`、`Classical.choice`、`Quot.sound`。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom axiom declaration",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "`ChemRelation.ApparentParameterBridge`; explicit hypothesis of `ChemRelation.rate_correspondence`, `ChemRelation.rateLaw_correspondence`, `ChemRelation.observable_parameters_unique`, `ChemRelation.rate_correspondence_iff`; satisfiability by `ChemRelation.bridge_satisfiable`; necessity/sufficiency by `ChemRelation.rate_correspondence_iff`",
+      "id": "B1",
+      "source": "agent (derived from the left card's apparent-parameter statement and the right mechanism definitions; not asserted by either Theory Card)",
+      "statement": "Apparent-parameter bridge: for a QSSA mechanism M and left diagonal parameters (V,K,α), identify M.Vmax = V/α and M.Km = K.",
+      "statement_en": "Apparent-parameter bridge: for a QSSA mechanism `M` and left diagonal parameters `(V,K,α)`, identify `M.Vmax = V/α` and `M.Km = K`.",
+      "statement_zh": "表观参数桥：对 QSSA 机制 `M` 与左端对角参数 `(V,K,α)`，识别 `M.Vmax = V/α` 且 `M.Km = K`。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`ChemRelation.rate_correspondence` (pointwise identity, total division for all S); physical reading on `S ≥ 0` by `QSSA.Mechanism.qssa_rate_of_steadyState`; asymptote and half-saturation agreement by `ChemRelation.asymptote_correspondence` and `ChemRelation.half_saturation_correspondence`",
+      "id": "B2",
+      "source": "agent (candidate-space identification; grounded on the accepted `QSSA.Mechanism.qssa_rate_of_steadyState` and `NCOMP.noncompetitive_asymptote`)",
+      "statement": "Rate-observable identification: the left noncompetitiveRate V K S α and the right qssaRate M S denote the same steady-state rate v(S) at the same substrate concentration S, read in one coherent molar unit system; the physical domain is S >= 0.",
+      "statement_en": "Rate-observable identification: the left `noncompetitiveRate V K S α` and the right `qssaRate M S` denote the same steady-state rate `v(S)` at the same substrate concentration `S`, read in one coherent molar unit system; the physical domain is `S ≥ 0`.",
+      "statement_zh": "速率观测量识别：左端 `noncompetitiveRate V K S α` 与右端 `qssaRate M S` 表示同一底物浓度 `S` 下的同一稳态速率 `v(S)`，采用同一相干摩尔单位制；物理定义域为 `S ≥ 0`。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`ChemRelation.realizedMechanism_Vmax`, `ChemRelation.realizedMechanism_Km`, `ChemRelation.bridge_satisfiable`",
+      "id": "B3",
+      "source": "agent construction `ChemRelation.realizedMechanism` (not a physical premise; a representability theorem)",
+      "statement": "Realizability of apparent parameters: every positive pair (V_max, K_m) is realized by a QSSA mechanism, so the apparent-parameter bridge is satisfiable for every positive (V,K,α).",
+      "statement_en": "Realizability of apparent parameters: every positive pair `(V_max, K_m)` is realized by a QSSA mechanism, so the apparent-parameter bridge is satisfiable for every positive `(V,K,α)`.",
+      "statement_zh": "表观参数的可实现性：每个正参数对 `(V_max, K_m)` 都可被某个 QSSA 机制实现，因此对每个正的 `(V,K,α)` 表观参数桥都可满足。",
+      "status": "proved"
+    },
+    {
+      "discharged_by": "`ChemRelation.Result_converse`; family-level version `ChemRelation.observationalFamily_eq`",
+      "id": "B4",
+      "source": "agent construction (algebraic reparametrization; not a physical premise)",
+      "statement": "Converse reparametrization: every QSSA mechanism M and every positive α are reproduced by the left law with V = α·M.Vmax and K = M.Km.",
+      "statement_en": "Converse reparametrization: every QSSA mechanism `M` and every positive `α` are reproduced by the left law with `V = α·M.Vmax` and `K = M.Km`.",
+      "statement_zh": "反向重新参数化：每个 QSSA 机制 `M` 与任意正 `α` 都被左端取 `V = α·M.Vmax`、`K = M.Km` 的速率律观察重现。",
+      "status": "proved"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Left: `0 < V`, `0 < K`, `0 < α`; the rate law is the card's diagonal pure noncompetitive law `(V/α)·S/(K+S)`; physical substrate domain `S ≥ 0`.",
+      "Right: any `QSSA.Mechanism` with structure fields `0 < k1`, `0 ≤ km1`, `0 < k2`, `0 < ET`; the algebraic QSSA rate `qssaRate` is used, whose physical steady-state reading relies on the accepted `qssa_rate_of_steadyState` (exact `d[ES]/dt=0` and enzyme conservation).",
+      "Bridge B1: `M.Vmax = V/α` and `M.Km = K`; this is an explicit hypothesis and is satisfiable for every positive left triple.",
+      "Bridge B2: both sides use the same substrate concentration variable `S` and the same steady-state rate observable `v(S)`, in a coherent molar unit system.",
+      "All rate equalities hold for all real `S` under Lean's total division; the physical conclusion is the restriction to `S ≥ 0`."
+    ],
+    "assumptions_zh": [
+      "左端：`0 < V`、`0 < K`、`0 < α`；速率律为卡片主结论的对角纯非竞争律 `(V/α)·S/(K+S)`；底物浓度物理域 `S ≥ 0`。",
+      "右端：任意 `QSSA.Mechanism`，结构字段 `0 < k1`、`0 ≤ km1`、`0 < k2`、`0 < ET`；使用代数 QSSA 速率 `qssaRate`，其物理稳态读法依赖已接受的 `qssa_rate_of_steadyState`（精确 `d[ES]/dt=0` 与酶守恒）。",
+      "桥 B1：`M.Vmax = V/α` 且 `M.Km = K`；这是显式假设，并且对每个正左端三元组可满足。",
+      "桥 B2：两侧使用同一个底物浓度变量 `S` 与同一个稳态速率观测量 `v(S)`，单位制为相干摩尔单位制。",
+      "所有速率等式按 Lean 的全定义除法对所有实数 `S` 成立；物理结论只取 `S ≥ 0` 的限制。"
+    ],
+    "description": "The candidate space is the Cartesian product of the model classes of the two accepted formal interfaces together with one explicit formal bridge. Left: every positive parameter triple `(V,K,α)`, using the card's diagonal pure noncompetitive rate law `(V/α)·S/(K+S)` on the physical substrate domain `S ≥ 0`; mixed mechanisms with `α ≠ β` are not included. Right: every `QSSA.Mechanism` (`0<k1`, `0≤km1`, `0<k2`, `0<ET`), using the algebraic QSSA rate `qssaRate` and the accepted steady-state rate theorem `qssa_rate_of_steadyState`. Bridge: the apparent-parameter identification `ApparentParameterBridge M V K α`, i.e. `M.Vmax = V/α` and `M.Km = K`, together with the identification of the two substrate variables `S`. The relation was searched over the full Cartesian product; the observational equivalence is proved on the submanifold where the bridge is satisfiable, and `bridge_satisfiable`, `Result_converse`, `observationalFamily_eq` respectively prove left-to-right realizability, right-to-left reproduction, and equality of the two rate-function families.",
+    "description_en": "The candidate space is the Cartesian product of the model classes of the two accepted formal interfaces together with one explicit formal bridge. Left: every positive parameter triple `(V,K,α)`, using the card's diagonal pure noncompetitive rate law `(V/α)·S/(K+S)` on the physical substrate domain `S ≥ 0`; mixed mechanisms with `α ≠ β` are not included. Right: every `QSSA.Mechanism` (`0<k1`, `0≤km1`, `0<k2`, `0<ET`), using the algebraic QSSA rate `qssaRate` and the accepted steady-state rate theorem `qssa_rate_of_steadyState`. Bridge: the apparent-parameter identification `ApparentParameterBridge M V K α`, i.e. `M.Vmax = V/α` and `M.Km = K`, together with the identification of the two substrate variables `S`. The relation was searched over the full Cartesian product; the observational equivalence is proved on the submanifold where the bridge is satisfiable, and `bridge_satisfiable`, `Result_converse`, `observationalFamily_eq` respectively prove left-to-right realizability, right-to-left reproduction, and equality of the two rate-function families.",
+    "description_zh": "候选空间是两个已接受形式化接口模型类的笛卡尔积，外加一条显式形式桥。左端：任意正参数三元组 `(V,K,α)`，使用卡片主结论的对角纯非竞争速率律 `(V/α)·S/(K+S)`，物理底物域 `S ≥ 0`；不包含 `α ≠ β` 的混合机制。右端：任意 `QSSA.Mechanism`（`0<k1`、`0≤km1`、`0<k2`、`0<ET`），使用代数 QSSA 速率 `qssaRate` 及已接受的稳态速率定理 `qssa_rate_of_steadyState`。桥：表观参数识别 `ApparentParameterBridge M V K α`，即 `M.Vmax = V/α` 且 `M.Km = K`，并把两侧的 `S` 视为同一浓度变量。关系在全笛卡尔积上搜索；观察等价在桥可满足的子流形上证明，且 `bridge_satisfiable`、`Result_converse`、`observationalFamily_eq` 分别证明左到右可实现、右到左可重现以及两侧速率函数族整体相等。",
+    "exclusions_en": [
+      "No claim that noncompetitive inhibition and the QSSA are the same physical mechanism, and no claim that either theory is physically derived from the other.",
+      "No claim that an inhibitor is present in the right QSSA mechanism; `α` is a free factor of the left parametrization and appears on the right only as a rescaling of `V_max`.",
+      "Partial inhibition (residual ESI activity) and mixed mechanisms with `α ≠ β` are not covered; the left card's ideal noncompetitive behaviour is `α = β`.",
+      "No trajectory-level identity is claimed; the exact QSSA condition fails at `[ES]=0`, and the right side has internal observables (`[ES]`, free enzyme) absent from the left.",
+      "The microscopic parameters `(k₁,k₋₁,k₂,E_T)` are not identified one-by-one with the macroscopic `(V,K,α)`; only the apparent pair `(V/α,K) = (V_max,K_m)` is observable.",
+      "The QSSA timescale-separation / singular-perturbation error bound is not formalized, and cooperativity (Hill kinetics, multiple subunits) or time-dependent inhibition is not covered.",
+      "No unit conversion or dimensional analysis is performed; the identities hold at the level of bare Lean reals under the conventions of `CONV-1` in `report.json`."
+    ],
+    "exclusions_zh": [
+      "不声称非竞争性抑制与 QSSA 是同一个物理机制，也不声称任一理论可由另一理论物理推导。",
+      "不声称右端 QSSA 机制中存在抑制剂；`α` 只是左端参数化中的自由因子，右端只通过 `V_max` 的重新标度出现。",
+      "不覆盖部分抑制（ESI 残余活性）与 `α ≠ β` 的混合机制；左端卡片的理想非竞争行为是 `α = β`。",
+      "不声称轨迹层面的恒等；精确 QSSA 条件在 `[ES]=0` 处失败，且右端有左端不包含的内部观测量 `[ES]`、游离酶。",
+      "不把微观参数 `(k₁,k₋₁,k₂,E_T)` 与宏观参数 `(V,K,α)` 逐个识别；只有表观对 `(V/α,K) = (V_max,K_m)` 是可观测的。",
+      "不形式化 QSSA 的时间尺度分离/奇异摄动误差界，也不覆盖协同性（Hill 动力学、多亚基）或时变抑制。",
+      "不做单位换算或量纲分析；等式在 Lean 裸实数层面成立，单位约定见 `report.json` 的 `CONV-1`。"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ChemRelation.rate_correspondence",
+      "ChemRelation.observable_parameters_unique",
+      "ChemRelation.rate_correspondence_iff",
+      "ChemRelation.rateLaw_correspondence",
+      "ChemRelation.bridge_satisfiable",
+      "ChemRelation.realizedMechanism_Km",
+      "ChemRelation.realizedMechanism_Vmax",
+      "ChemRelation.qssaRate_half",
+      "ChemRelation.half_saturation_correspondence",
+      "ChemRelation.asymptote_correspondence",
+      "ChemRelation.alpha_one_eq_mmRate",
+      "ChemRelation.ncomp_gauge",
+      "ChemRelation.qssa_rate_determined_by_parameters",
+      "ChemRelation.diagonal_premise_substantive",
+      "ChemRelation.qssa_condition_substantive",
+      "ChemRelation.qssa_has_internal_complex"
+    ],
+    "definitions": [
+      "ChemRelation.ApparentParameterBridge",
+      "ChemRelation.realizedMechanism",
+      "ChemRelation.ncompRateLawFamily",
+      "ChemRelation.qssaRateLawFamily"
+    ],
+    "main_theorems": [
+      "ChemRelation.Result",
+      "ChemRelation.Result_converse",
+      "ChemRelation.observationalFamily_eq"
+    ],
+    "nontriviality_checks": [
+      "ChemRelation.Examples.demo_bridge",
+      "ChemRelation.Examples.demo_Result",
+      "ChemRelation.Examples.demo_values",
+      "ChemRelation.Examples.demo_gauge",
+      "ChemRelation.Examples.demo_family_redundancy"
+    ]
+  },
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "NCOMP.noncompetitiveRate",
+        "NCOMP.mixedRate",
+        "NCOMP.apparentVmax",
+        "NCOMP.apparentKm",
+        "NCOMP.noncompetitiveRateLaw",
+        "NCOMP.noncompetitiveRateLaw_rate",
+        "NCOMP.noncompetitive_rate_of_mixed_diagonal",
+        "NCOMP.noncompetitive_apparent_parameters",
+        "NCOMP.noncompetitive_half_saturation",
+        "NCOMP.noncompetitive_asymptote",
+        "NCOMP.Examples.offDiagonal_ne"
+      ],
+      "name": "Noncompetitive Inhibition",
+      "name_zh": "非竞争性抑制",
+      "primary_declaration": "NCOMP.noncompetitive_rate_of_mixed_diagonal",
+      "repo_commit": "505e1d21c488bad35d42e4efea3fe863fdec70c2",
+      "repo_path": "theories/TH-000019/v3/submissions/sub_9c6b0f99802e378381b1fff7",
+      "submission_id": "sub_9c6b0f99802e378381b1fff7",
+      "theory_no": "TH-000019",
+      "version": 3
+    },
+    "right": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "QSSA.Mechanism",
+        "QSSA.Mechanism.Km",
+        "QSSA.Mechanism.Vmax",
+        "QSSA.Mechanism.Km_pos",
+        "QSSA.Mechanism.Vmax_pos",
+        "QSSA.Mechanism.Km_denom_pos",
+        "QSSA.Mechanism.esSteadyStateResidual",
+        "QSSA.Mechanism.qssaES",
+        "QSSA.Mechanism.qssaRate",
+        "QSSA.Mechanism.mmRate",
+        "QSSA.Mechanism.qssaRate_eq_mmRate",
+        "QSSA.Mechanism.qssaRate_tendsto_atTop",
+        "QSSA.Mechanism.qssaRateLaw",
+        "QSSA.Mechanism.qssaRateLaw_rate",
+        "QSSA.Mechanism.qssa_rate_eq",
+        "QSSA.Mechanism.qssa_rate_of_steadyState",
+        "QSSA.Mechanism.not_steady_at_initialState",
+        "QSSA.Mechanism.qssaES_pos",
+        "QSSA.Examples.exampleMechanism"
+      ],
+      "name": "Quasi-Steady-State Approximation",
+      "name_zh": "准稳态近似",
+      "primary_declaration": "QSSA.Mechanism.qssa_rate_of_steadyState",
+      "repo_commit": "139fcf040c5d657a1430c6d311be8e83343b1497",
+      "repo_path": "theories/TH-000020/v3/submissions/sub_fba6407118bcdd0bc14a22ef",
+      "submission_id": "sub_fba6407118bcdd0bc14a22ef",
+      "theory_no": "TH-000020",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "imports": [
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.LeftInterface",
+      "mode": "interface_copy",
+      "namespace": "NCOMP",
+      "reason_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously into one module tree; following relation discipline v2 section 3, a source-annotated interface copy is provided with declaration names, signatures and proof texts copied verbatim.",
+      "reason_zh": "左右两侧已接受工件都声明模块名 `Theory`，不能在同一模块树中同时 import；按关系纪律 v2 §3 提供带来源注释的接口副本，声明名、签名与证明文本逐字保留。",
+      "repo_commit": "505e1d21c488bad35d42e4efea3fe863fdec70c2",
+      "side": "left",
+      "source_path": "theories/TH-000019/v3/submissions/sub_9c6b0f99802e378381b1fff7",
+      "theory_no": "TH-000019"
+    },
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.RightInterface",
+      "mode": "interface_copy",
+      "namespace": "QSSA",
+      "reason_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously into one module tree; following relation discipline v2 section 3, a source-annotated interface copy is provided with declaration names, signatures and proof texts copied verbatim.",
+      "reason_zh": "左右两侧已接受工件都声明模块名 `Theory`，不能在同一模块树中同时 import；按关系纪律 v2 §3 提供带来源注释的接口副本，声明名、签名与证明文本逐字保留。",
+      "repo_commit": "139fcf040c5d657a1430c6d311be8e83343b1497",
+      "side": "right",
+      "source_path": "theories/TH-000020/v3/submissions/sub_fba6407118bcdd0bc14a22ef",
+      "theory_no": "TH-000020"
+    }
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_en": "Both accepted artifacts are built against kernel-1.0.0 (ChemLean.Kernel, leanprover/lean4:v4.36.0, mathlib v4.36.0); the interface copies compile under the same kernel release, so no cross-version bridge is needed.",
+  "kernel_compatibility_detail_zh": "两端已接受工件均基于 kernel-1.0.0（ChemLean.Kernel，leanprover/lean4:v4.36.0，mathlib v4.36.0）；接口副本在同一 kernel release 下编译，无跨版本桥接。",
+  "kernel_imports": [
+    "ChemLean.Kernel.Kinetics"
+  ],
+  "kernel_release": {
+    "compatibility": "same",
+    "id": "kernel-1.0.0",
+    "module_root": "ChemLean.Kernel",
+    "status": "compiled",
+    "version": "1.0.0"
+  },
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    {
+      "kind": "relation_definition",
+      "name": "ChemRelation.ApparentParameterBridge",
+      "reason_en": "Apparent-parameter bridge: identifies the apparent parameters `(V/α,K)` of the left diagonal pure noncompetitive law with `(Vmax,Km)` of the right mechanism; used as a `Prop` definition and explicit hypothesis.",
+      "reason_zh": "表观参数桥：把左端对角纯非竞争律的表观参数 `(V/α,K)` 识别为右端机制的 `(Vmax,Km)`；作为 `Prop` 定义与显式假设使用。",
+      "source": "new definition of this relation artifact"
+    },
+    {
+      "kind": "relation_definition",
+      "name": "ChemRelation.realizedMechanism",
+      "reason_en": "Constructs a QSSA mechanism for every positive `(Vmax,Km)`; used to prove universal satisfiability of the apparent-parameter bridge.",
+      "reason_zh": "对每个正 `(Vmax,Km)` 构造一个 QSSA 机制；用于证明表观参数桥的普遍可满足性。",
+      "source": "new definition of this relation artifact"
+    },
+    {
+      "kind": "relation_definition",
+      "name": "ChemRelation.ncompRateLawFamily",
+      "reason_en": "The family of steady-state rate functions generated by all positive noncompetitive parameter triples; used for the set-level observational-equivalence statement.",
+      "reason_zh": "由所有正非竞争参数三元组生成的稳态速率函数族；用于集合层面的观察等价陈述。",
+      "source": "new definition of this relation artifact"
+    },
+    {
+      "kind": "relation_definition",
+      "name": "ChemRelation.qssaRateLawFamily",
+      "reason_en": "The family of steady-state rate functions generated by all QSSA mechanisms; it equals `ncompRateLawFamily`.",
+      "reason_zh": "由所有 QSSA 机制生成的稳态速率函数族；与 `ncompRateLawFamily` 相等。",
+      "source": "new definition of this relation artifact"
+    }
+  ],
+  "relation_kind": "observationalEquivalence",
+  "relation_relevant_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Result_converse",
+    "ChemRelation.observationalFamily_eq",
+    "ChemRelation.rate_correspondence_iff",
+    "ChemRelation.observable_parameters_unique",
+    "ChemRelation.bridge_satisfiable",
+    "ChemRelation.half_saturation_correspondence",
+    "ChemRelation.asymptote_correspondence"
+  ],
+  "secondary_declaration": "ChemRelation.observationalFamily_eq",
+  "self_check": {
+    "axiom_audit": "only propext, Classical.choice, Quot.sound",
+    "commands": [
+      "./build.sh",
+      "lean -o .build/lib/lean/Proofs/LeftInterface.olean Proofs/LeftInterface.lean",
+      "lean -o .build/lib/lean/Proofs/RightInterface.olean Proofs/RightInterface.lean",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean CheckAxioms.lean"
+    ],
+    "environment": {
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "forbidden_token_scan": "no forbidden token",
+    "notes_en": "All modules were compiled locally against the prebuilt oleans of kernel-1.0.0 and mathlib v4.36.0; the umbrella `import Mathlib` was not used.",
+    "notes_zh": "本地使用 kernel-1.0.0 与 mathlib v4.36.0 的预构建 oleans 编译全部模块；未使用全量 `import Mathlib`。",
+    "result": "BUILD OK"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "6fe0868ca9d0b178525aea328f907fe36353d6b09948fa0efc4832269ca3db11",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
