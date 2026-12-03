@@ -1,0 +1,319 @@
+{
+  "agent_disclosure": {
+    "harness": "pi",
+    "harness_version": "1.8.0",
+    "model_id": "deepseek-flash",
+    "model_provider": "custom"
+  },
+  "assumption_compatibility": {
+    "kernel_compatibility": "same",
+    "matrix": [
+      {
+        "left": "左端动力学符号条件：`k1>0`、`km1≥0`、`k2>0`、`ET>0`（结构字段）",
+        "note_en": "Both sides impose positivity on independent parameters; under bridges B2/B3, Vmax>0 and Km>0 make the right-hand positivity automatic.",
+        "note_zh": "两侧都是正参数约束，作用于独立参数；在桥 B2/B3 下 `Vmax>0`、`Km>0` 保证右端正性自动满足。",
+        "right": "右端正性：`V>0`、`K>0`、`α>0`；快速平衡机制 `Vmax>0`、`Ks>0`、`Ki>0`、`I≥0`",
+        "status": "compatible"
+      },
+      {
+        "left": "底物浓度 `S≥0`（`hS` 假设；`Km+S≠0` 由 `Km>0` 推出）",
+        "note_en": "The intersection is S>=0; at S=0 both definitions give rate 0, and nonphysical negative substrate is excluded.",
+        "note_zh": "交集取 `S≥0`；主定理中的 `S=0` 情形由两侧定义直接给出速率 0，非物理负底物被排除。",
+        "right": "卡级定理要求 `S>0`；接口本身允许任意实数 `S`",
+        "status": "restricted"
+      },
+      {
+        "left": "精确 QSSA 平衡 `esSteadyStateResidual=0` 与酶守恒 `E+ES=E_T`",
+        "note_en": "The left side has only E and ES; the right side has ESI when I>0. They are compatible only on the I=0 slice (alpha=1, ESI fraction 0); for I>0 the left model cannot represent ESI and the relation reduces to the rate-law apparent-parameter map B3.",
+        "note_zh": "左侧只有 E 与 ES 两种酶形态；右侧在 `I>0` 时还有 ESI。二者只在 `I=0`（`α=1`、ESI 分数为 0）的切片上兼容；对 `I>0`，左端模型无法表示 ESI，关系退化为速率律层面的表观参数映射 B3。",
+        "right": "快速平衡 `E+S⇌ES`、`ES+I⇌ESI`、酶守恒 `[E]+[ES]+[ESI]=E_T`",
+        "status": "restricted"
+      },
+      {
+        "left": "QSSA 时间尺度分离（精度条件，scope boundary，未形式化）",
+        "note_en": "Neither dynamical applicability condition is formalized; the relation transfers only the algebraic rate laws, not any timescale or error-bound claim.",
+        "note_zh": "两侧的动力学适用性条件都未形式化，关系只传递代数速率律；不传递任何时间尺度或误差界声明。",
+        "right": "快速平衡条件 `k_cat ≪ k_off`（scope boundary，未形式化）",
+        "status": "orthogonal"
+      },
+      {
+        "left": "单底物、常速率常数、无协同性/时变抑制（左卡适用范围）",
+        "note_en": "Both sides exclude cooperativity and partial mechanisms; they are compatible in the shared single-site Michaelis-Menten subclass.",
+        "note_zh": "两侧都排除协同性与部分机制；在共享的单位点米氏子类中兼容。",
+        "right": "单位点、理想反竞争、无部分抑制/竞争分支（右卡适用范围）",
+        "status": "compatible"
+      },
+      {
+        "left": "`Vmax`、`Km` 由 `k1,km1,k2,ET` 导出（`Vmax=k2·ET`，`Km=(km1+k2)/k1`）",
+        "note_en": "Bridge B3 maps the right primitive parameters to the left derived parameters; ChemRelation.mechanismOf proves every positive (V,K,alpha) is realised by some formal mechanism, but this is not a physical correspondence.",
+        "note_zh": "桥 B3 把右端原始参数映射为左端导出参数；`ChemRelation.mechanismOf` 证明任意正 `(V,K,α)` 都可由某形式机理实现，但这不是物理对应。",
+        "right": "`V`、`K`、`α` 为原始正参数；仅机制级结果推出 `α=1+I/Ki`",
+        "status": "conditional"
+      },
+      {
+        "left": "单位：浓度 mol/L、速率 mol/(L·s)、`k1` L/(mol·s)、`km1,k2` 1/s",
+        "note_en": "Both sides use one coherent molar unit system; alpha is dimensionless and the apparent-parameter maps V/alpha, K/alpha preserve dimensions.",
+        "note_zh": "两侧采用一致的摩尔单位制；`α` 无量纲，表观参数映射 `V/α`、`K/α` 保持量纲。",
+        "right": "单位：`V,Vmax` mol/(L·s)、`K,Ks,Ki,S,I` mol/L、`α` 无量纲",
+        "status": "compatible"
+      }
+    ]
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "`ChemRelation.SharedSubstrate` fields `S`, `S_nonneg`; explicit hypothesis `hS` of `ChemRelation.uninhibited_equivalence`, `ChemRelation.qssa_representation`, `ChemRelation.rapidEquilibrium_zero_inhibitor`",
+      "id": "B1",
+      "source": "agent (formal coordinate identification derived from both accepted interfaces; not asserted by either Theory Card)",
+      "statement": "Shared substrate coordinate: both sides are compared at the same nonnegative substrate concentration S>=0, with S in mol/L.",
+      "statement_en": "Shared substrate coordinate: both sides are compared at the same nonnegative substrate concentration S>=0, with S in mol/L.",
+      "statement_zh": "共享底物坐标：两侧在同一非负底物浓度 `S≥0` 处比较，`S` 的单位为 mol/L。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`ChemRelation.UninhibitedMatch` fields `V_eq`, `K_eq`, `alpha_eq`; explicit hypothesis `b` of `ChemRelation.uninhibited_equivalence` and of `ChemRelation.Result` field `uninhibited_equivalence`",
+      "id": "B2",
+      "source": "agent (parameter identification for the zero-inhibitor slice; the left card has no inhibitor and the right card leaves alpha primitive)",
+      "statement": "Uninhibited parameter match: V = M.Vmax, K = M.Km, alpha = 1.",
+      "statement_en": "Uninhibited parameter match: V = M.Vmax, K = M.Km, alpha = 1, i.e. at zero inhibitor the right-hand uncompetitive parameters coincide with the left-hand mechanism parameters.",
+      "statement_zh": "未抑制参数匹配：`V = M.Vmax`、`K = M.Km`、`α = 1`，即零抑制剂时右端反竞争参数与左端机理参数一致。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`ChemRelation.ApparentParameterMatch` fields `alpha_pos`, `Vmax_eq`, `Km_eq`; explicit hypothesis `b` in `ChemRelation.apparent_match_realization`; the underlying algebra is `ChemRelation.apparent_reparametrization`",
+      "id": "B3",
+      "source": "agent (formal parameter map derived from the right interface's apparent-parameter identities; not asserted by either Theory Card)",
+      "statement": "Apparent-parameter reparametrization: for alpha>0, M.Vmax = V/alpha and M.Km = K/alpha.",
+      "statement_en": "Apparent-parameter reparametrization: for alpha>0, set M.Vmax = V/alpha and M.Km = K/alpha, reading the uncompetitive law as a Michaelis-Menten law.",
+      "statement_zh": "表观参数重参数化：当 `α>0` 时，取 `M.Vmax = V/α`、`M.Km = K/α`，把反竞争速率律解释为米氏速率律。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`QSSA.Mechanism.Km_pos`, `QSSA.Mechanism.Vmax_pos`, `UNCOMP.RapidEquilibrium.Ks_pos`, `UNCOMP.RapidEquilibrium.alpha_pos`; no additional hidden hypothesis",
+      "id": "B4",
+      "source": "derived from the accepted interfaces (`QSSA.Mechanism.Km_pos`, `QSSA.Mechanism.Vmax_pos`, `UNCOMP.RapidEquilibrium.Ks_pos`, `UNCOMP.RapidEquilibrium.alpha_pos`) and the explicit hypotheses of the main theorems",
+      "statement": "Positivity and nonzero-denominator conditions for both rate laws.",
+      "statement_en": "Positivity and nonzero-denominator conditions: V>0, K>0, alpha>0, S>=0, together with Km>0, Vmax>0, K+alpha*S>0 and K/alpha+S>0 derived from the two interfaces.",
+      "statement_zh": "正性与分母非零条件：`V>0`、`K>0`、`α>0`、`S≥0`，以及由两侧接口推出的 `Km>0`、`Vmax>0`、`K+αS>0`、`K/α+S>0`。",
+      "status": "proved"
+    },
+    {
+      "discharged_by": "`ChemRelation.mechanismOf`, `ChemRelation.mechanismOf_Vmax`, `ChemRelation.mechanismOf_Km`, `ChemRelation.qssa_representation`, `ChemRelation.apparent_match_realization`",
+      "id": "B5",
+      "source": "agent (formal existence construction over the accepted QSSA mechanism structure; not a physical realisation claim)",
+      "statement": "Formal realizability of every positive (V,K,alpha) as a QSSA mechanism.",
+      "statement_en": "Formal realizability: for every positive (V,K,alpha) there exists a formal QSSA mechanism with Vmax=V/alpha and Km=K/alpha; the construction uses k1=alpha/K, km1=0, k2=1, ET=V/alpha.",
+      "statement_zh": "形式可实现性：任意正参数 `(V,K,α)` 都存在一个形式 QSSA 机理，使 `Vmax=V/α`、`Km=K/α`；构造取 `k1=α/K`、`km1=0`、`k2=1`、`ET=V/α`。",
+      "status": "proved"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Left: any QSSA.Mechanism with k1>0, km1>=0, k2>0, ET>0; substrate concentration S>=0; the primary rate law uses the exact QSSA balance esSteadyStateResidual=0 and enzyme conservation E+ES=E_T.",
+      "Right: any UNCOMP parameters (V,K,S,alpha) with alpha>0; the card-level theorem additionally assumes V>0, K>0, S>0; the mechanism-level results use the UNCOMP.RapidEquilibrium rapid-equilibrium single-site structure with alpha=1+I/Ki.",
+      "Bridge B1: both sides are compared at the same nonnegative substrate concentration S>=0.",
+      "Bridge B2 (uninhibited slice): V=M.Vmax, K=M.Km, alpha=1.",
+      "Bridge B3 (apparent-parameter slice): alpha>0, M.Vmax=V/alpha, M.Km=K/alpha.",
+      "Nonzero-denominator conditions follow from the two interfaces (Km>0, Vmax>0, K>0, alpha>0, S>=0); no hidden hypothesis is added."
+    ],
+    "assumptions_zh": [
+      "左端：任意 `QSSA.Mechanism`，`k1>0`、`km1≥0`、`k2>0`、`ET>0`；底物浓度 `S≥0`；引用主速率律时使用精确 QSSA 平衡 `esSteadyStateResidual=0` 与酶守恒 `E+ES=E_T`。",
+      "右端：任意 `UNCOMP` 参数 `(V,K,S,α)`，`α>0`；卡级主定理另有 `V>0`、`K>0`、`S>0`；机制级结果使用 `UNCOMP.RapidEquilibrium` 的快速平衡单位点结构与 `α=1+I/Ki`。",
+      "桥 B1：两侧在同一非负底物浓度 `S≥0` 上比较。",
+      "桥 B2（未抑制切片）：`V=M.Vmax`、`K=M.Km`、`α=1`。",
+      "桥 B3（表观参数切片）：`α>0`、`M.Vmax=V/α`、`M.Km=K/α`。",
+      "分母非零条件由两侧接口的 `Km>0`、`Vmax>0`、`K>0`、`α>0` 与 `S≥0` 推出，不另设隐藏假设。"
+    ],
+    "description": "Candidate space: the Cartesian product of the two accepted interface model classes, compared at one shared nonnegative substrate coordinate S. Left: every QSSA.Mechanism (0<k1, 0<=km1, 0<k2, 0<ET) with Vmax=k2*ET, Km=(km1+k2)/k1 and the accepted rate qssaRate(S)=Vmax*S/(Km+S) under the exact QSSA balance and enzyme conservation. Right: every UNCOMP parameter tuple (V,K,S,alpha) with alpha>0 and the accepted uncompetitive law v=V*S/(K+alpha*S), plus the accepted rapid-equilibrium single-site mechanism (Vmax,Ks,Ki,I) with alpha=1+I/Ki. Three explicit bridges are added: B1 identifies the substrate coordinate and its nonnegative domain; B2 matches (V,K,alpha)=(Vmax,Km,1) for the uninhibited slice; B3 matches Vmax=V/alpha and Km=K/alpha for the apparent-parameter slice. The relation was searched over the full cross-product; the proved results are an exact result equivalence on these slices and a strict separation outside them.",
+    "description_en": "Candidate space: the Cartesian product of the two accepted interface model classes, compared at one shared nonnegative substrate coordinate S. Left: every QSSA.Mechanism (0<k1, 0<=km1, 0<k2, 0<ET) with Vmax=k2*ET, Km=(km1+k2)/k1 and the accepted rate qssaRate(S)=Vmax*S/(Km+S) under the exact QSSA balance and enzyme conservation. Right: every UNCOMP parameter tuple (V,K,S,alpha) with alpha>0 and the accepted uncompetitive law v=V*S/(K+alpha*S), plus the accepted rapid-equilibrium single-site mechanism (Vmax,Ks,Ki,I) with alpha=1+I/Ki. Three explicit bridges are added: B1 identifies the substrate coordinate and its nonnegative domain; B2 matches (V,K,alpha)=(Vmax,Km,1) for the uninhibited slice; B3 matches Vmax=V/alpha and Km=K/alpha for the apparent-parameter slice. The relation was searched over the full cross-product; the proved results are an exact result equivalence on these slices and a strict separation outside them.",
+    "description_zh": "候选空间为两个已接受接口模型类的笛卡尔积，并在同一非负底物坐标 `S` 上比较。左端：任意 `QSSA.Mechanism`（`0<k1`、`0≤km1`、`0<k2`、`0<ET`），`Vmax=k2·ET`、`Km=(km1+k2)/k1`，在精确 QSSA 平衡与酶守恒下使用已接受速率 `qssaRate(S)=Vmax·S/(Km+S)`。右端：任意 `UNCOMP` 参数元组 `(V,K,S,α)`（`α>0`）与已接受反竞争速率律 `v=V·S/(K+α·S)`，以及已接受快速平衡单位点机理 `(Vmax,Ks,Ki,I)`（`α=1+I/Ki`）。另加三条显式桥：B1 识别底物坐标及其非负定义域；B2 在未抑制切片上匹配 `(V,K,α)=(Vmax,Km,1)`；B3 在表观参数切片上匹配 `Vmax=V/α`、`Km=K/α`。关系在全笛卡尔积上搜索；已证明的结论是这些切片上的精确结果等价以及切片外的严格分离。",
+    "exclusions_en": [
+      "No claim that QSSA and uncompetitive inhibition describe the same physical process; the equivalence holds only at the level of rate-law functions and explicit parameter maps.",
+      "No claim that the left QSSA mechanism contains an inhibitor, an ESI complex or an uncompetitive branch; the left interface has no such objects.",
+      "No claim that an arbitrary alpha>1 uncompetitive rate equals the QSSA rate with the same (Vmax,Km); that region is strictly separated by strict_distinguishability.",
+      "Partial inhibition, the beta!=1 branch of competitive/mixed inhibition, cooperativity (Hill kinetics, multiple subunits) and time-dependent inhibition are excluded.",
+      "The QSSA timescale-separation/singular-perturbation error bound and the rapid-equilibrium k_cat << k_off dynamical condition are not formalized; they are applicability boundaries recorded by both cards.",
+      "No claim that the formal construction mechanismOf (k1=alpha/K, km1=0, k2=1, ET=V/alpha) corresponds to real enzyme rate constants.",
+      "No experimental measurement, regression or unit conversion is covered; both sides use one coherent molar unit system."
+    ],
+    "exclusions_zh": [
+      "不声称 QSSA 与反竞争性抑制描述同一物理过程；等价只在速率律函数与显式参数映射层面成立。",
+      "不声称左端 QSSA 机理包含抑制剂、ESI 复合物或反竞争分支；左端没有这些对象。",
+      "不声称任意 `α>1` 的反竞争速率与同一 `(Vmax,Km)` 的 QSSA 速率相等；该区域由 `strict_distinguishability` 严格分离。",
+      "不覆盖部分抑制、竞争性/混合抑制的 `β≠1` 分支、协同性（Hill 动力学、多亚基）或时变抑制。",
+      "不形式化 QSSA 的时间尺度分离/奇异摄动误差界，也不形式化快速平衡的 `k_cat ≪ k_off` 动力学条件；这些是双方理论卡记录的适用域边界。",
+      "不声称形式化构造 `mechanismOf`（`k1=α/K`、`km1=0`、`k2=1`、`ET=V/α`）对应真实酶参数。",
+      "不覆盖实验测量、回归或单位换算；两侧均使用一致的摩尔单位制。"
+    ]
+  },
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "QSSA.Mechanism",
+        "QSSA.Mechanism.Km",
+        "QSSA.Mechanism.Vmax",
+        "QSSA.Mechanism.esSteadyStateResidual",
+        "QSSA.Mechanism.qssaES",
+        "QSSA.Mechanism.qssaFreeEnzyme",
+        "QSSA.Mechanism.qssaRate",
+        "QSSA.Mechanism.mmRate",
+        "QSSA.Mechanism.Km_pos",
+        "QSSA.Mechanism.Vmax_pos",
+        "QSSA.Mechanism.qssa_rate_of_steadyState",
+        "QSSA.Mechanism.qssa_rate_eq",
+        "QSSA.Mechanism.qssa_rate_eq_mmRate",
+        "QSSA.Mechanism.qssaRate_eq_mmRate",
+        "QSSA.Examples.exampleMechanism",
+        "QSSA.Examples.exampleMechanism_Km",
+        "QSSA.Examples.exampleMechanism_Vmax"
+      ],
+      "name": "Quasi-Steady-State Approximation",
+      "name_zh": "准稳态近似",
+      "primary_declaration": "QSSA.Mechanism.qssa_rate_of_steadyState",
+      "repo_commit": "139fcf040c5d657a1430c6d311be8e83343b1497",
+      "repo_path": "theories/TH-000020/v3/submissions/sub_fba6407118bcdd0bc14a22ef",
+      "submission_id": "sub_fba6407118bcdd0bc14a22ef",
+      "theory_no": "TH-000020",
+      "version": 3
+    },
+    "right": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "UNCOMP.mmRate",
+        "UNCOMP.mixedRate",
+        "UNCOMP.uncompetitiveRate",
+        "UNCOMP.apparentVmax",
+        "UNCOMP.apparentKm",
+        "UNCOMP.RapidEquilibrium",
+        "UNCOMP.RapidEquilibrium.Ks",
+        "UNCOMP.RapidEquilibrium.Ki",
+        "UNCOMP.RapidEquilibrium.alpha",
+        "UNCOMP.RapidEquilibrium.rate",
+        "UNCOMP.RapidEquilibrium.Ks_pos",
+        "UNCOMP.RapidEquilibrium.alpha_pos",
+        "UNCOMP.RapidEquilibrium.rate_eq_uncompetitiveRate",
+        "UNCOMP.uncompetitive_inhibition_law",
+        "UNCOMP.uncompetitive_apparent_parameters",
+        "UNCOMP.uncompetitive_rate_lt_apparentVmax",
+        "UNCOMP.inhibited_rate_lt_uninhibited_mm",
+        "UNCOMP.uncompetitiveRate_eq_mmRate",
+        "UNCOMP.uncompetitiveRate_lt_mmRate",
+        "UNCOMP.apparentVmax_eq",
+        "UNCOMP.apparentKm_eq"
+      ],
+      "name": "Uncompetitive Inhibition",
+      "name_zh": "反竞争性抑制",
+      "primary_declaration": "UNCOMP.uncompetitive_inhibition_law",
+      "repo_commit": "0f85a337a7dc1efae03866b6f4c92e4216b39430",
+      "repo_path": "theories/TH-000022/v3/submissions/sub_5c990ad6b6982b11acbf88e9",
+      "submission_id": "sub_5c990ad6b6982b11acbf88e9",
+      "theory_no": "TH-000022",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.LeftInterface",
+      "mode": "interface_copy",
+      "namespace": "QSSA",
+      "reason_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously into one module tree; following relation discipline v2 section 3, a source-annotated interface copy is provided with declaration names, signatures and proof texts copied verbatim.",
+      "reason_zh": "左右两侧已接受工件都声明模块名 `Theory`，不能在同一模块树中同时 import；按关系纪律 v2 §3 提供带来源注释的接口副本，声明名、签名与证明文本逐字保留。",
+      "repo_commit": "139fcf040c5d657a1430c6d311be8e83343b1497",
+      "side": "left",
+      "source_path": "theories/TH-000020/v3/submissions/sub_fba6407118bcdd0bc14a22ef",
+      "theory_no": "TH-000020"
+    },
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.RightInterface",
+      "mode": "interface_copy",
+      "namespace": "UNCOMP",
+      "reason_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously into one module tree; following relation discipline v2 section 3, a source-annotated interface copy is provided with declaration names, signatures and proof texts copied verbatim.",
+      "reason_zh": "左右两侧已接受工件都声明模块名 `Theory`，不能在同一模块树中同时 import；按关系纪律 v2 §3 提供带来源注释的接口副本，声明名、签名与证明文本逐字保留。",
+      "repo_commit": "0f85a337a7dc1efae03866b6f4c92e4216b39430",
+      "side": "right",
+      "source_path": "theories/TH-000022/v3/submissions/sub_5c990ad6b6982b11acbf88e9",
+      "theory_no": "TH-000022"
+    }
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_en": "Both accepted artifacts are built against kernel-1.0.0 (ChemLean.Kernel.Kinetics, leanprover/lean4:v4.36.0, mathlib v4.36.0); the interface copies compile under the same kernel release, so no cross-version bridge is needed.",
+  "kernel_compatibility_detail_zh": "两端已接受工件均基于 kernel-1.0.0（`ChemLean.Kernel.Kinetics`，leanprover/lean4:v4.36.0，mathlib v4.36.0）；接口副本在同一 kernel release 下编译，无跨版本桥接。",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "relation_kind": "resultEquivalence",
+  "self_check": {
+    "axiom_result": "All audited declarations depend only on [propext, Classical.choice, Quot.sound].",
+    "commands": [
+      "./build.sh",
+      "lean Proofs/LeftInterface.lean",
+      "lean Proofs/RightInterface.lean",
+      "lean Definitions.lean",
+      "lean Proofs.lean",
+      "lean Statements.lean",
+      "lean Theory.lean",
+      "lean CheckAxioms.lean"
+    ],
+    "forbidden_constructs": "none",
+    "logs": "logs/",
+    "result": "BUILD OK"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "6100486c8500f55de1e01eef02d451cc0695b82c1730eff0314bdcfee33233bb",
+  "symbol_mapping": [
+    {
+      "left": "`QSSA.Mechanism.qssaRate M S`",
+      "mapping_en": "On the uninhibited slice (V,K,alpha)=(Vmax,Km,1), the left QSSA rate and the right uncompetitive rate are the same substrate-saturation function; ChemRelation.uninhibited_equivalence proves the identity for every mechanism and every S>=0.",
+      "mapping_zh": "在未抑制切片 `(V,K,α)=(Vmax,Km,1)` 上，左端 QSSA 速率与右端反竞争速率是同一个底物饱和函数；`ChemRelation.uninhibited_equivalence` 对任意机理与 `S≥0` 给出该恒等。",
+      "right": "`UNCOMP.uncompetitiveRate M.Vmax M.Km S 1` (and `UNCOMP.mmRate M.Vmax M.Km S`)"
+    },
+    {
+      "left": "`QSSA.Mechanism.Vmax`",
+      "mapping_en": "Maximum-velocity correspondence on the apparent-parameter slice: the left Vmax equals the right apparent maximum velocity V/alpha (ChemRelation.ApparentParameterMatch.Vmax_eq).",
+      "mapping_zh": "表观参数切片上的最大速率对应：左端 `Vmax` 等于右端表观最大速率 `V/α`（`ChemRelation.ApparentParameterMatch.Vmax_eq`）。",
+      "right": "`UNCOMP.apparentVmax V alpha = V / alpha`"
+    },
+    {
+      "left": "`QSSA.Mechanism.Km`",
+      "mapping_en": "Michaelis-constant correspondence on the apparent-parameter slice: the left Km equals the right apparent Michaelis constant K/alpha (ChemRelation.ApparentParameterMatch.Km_eq).",
+      "mapping_zh": "表观参数切片上的 Michaelis 常数对应：左端 `Km` 等于右端表观 Michaelis 常数 `K/α`（`ChemRelation.ApparentParameterMatch.Km_eq`）。",
+      "right": "`UNCOMP.apparentKm K 1 alpha = K / alpha`"
+    },
+    {
+      "left": "`QSSA.Mechanism.mmRate`",
+      "mapping_en": "Both sides define the same Michaelis-Menten closed form V*S/(K+S); under the parameter map they are the same function, and ChemRelation.apparent_reparametrization gives the exact rewrite of the right uncompetitive law into that form.",
+      "mapping_zh": "两侧各自定义了同形的米氏闭式 `V·S/(K+S)`；在参数映射下二者是同一函数，`ChemRelation.apparent_reparametrization` 给出右端反竞争律到该形式的精确改写。",
+      "right": "`UNCOMP.mmRate`"
+    },
+    {
+      "left": "`QSSA.Mechanism.qssaES M S` / `QSSA.Mechanism.qssaFreeEnzyme M S` (fractions of E_T)",
+      "mapping_en": "At I=0 (hence alpha=1 and esiFraction=0), the right fractions [ES]/E_T=S/(Ks+S) and [E]/E_T=Ks/(Ks+S) have the same form as the left QSSA fractional saturation and free-enzyme fraction; rapidEquilibrium_zero_inhibitor proves equality of the mechanism rates under shared Vmax and Ks=Km.",
+      "mapping_zh": "在 `I=0`（故 `α=1`、`esiFraction=0`）时，右端 `[ES]/E_T=S/(Ks+S)`、`[E]/E_T=Ks/(Ks+S)` 与左端 QSSA 分数饱和度、游离酶分数同形；`rapidEquilibrium_zero_inhibitor` 在共享 `Vmax,Ks=Km` 下证明机理速率相等。",
+      "right": "`UNCOMP.RapidEquilibrium.esFraction` / `.freeFraction` at `I=0`"
+    }
+  ]
+}
