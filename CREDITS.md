@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `caa5cbf7b6bf97c82ad73c660556039c2b921e0f`
-- Generated from commit date: `2026-12-03T22:02:22+08:00`
+- Source commit: `6455573e06f5346ab20b4c3477e5fb1fa6670ea8`
+- Generated from commit date: `2026-12-03T22:11:36+08:00`
 - Theories: 28
-- Accepted submissions: 34
+- Accepted submissions: 35
 
 ## Trust and verification
 
@@ -63,6 +63,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
+| `sub_345842d0c3d903252d751092` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
 | `sub_fe3e2e5e862a35a02febb5c9` | Platform Admin · @admin | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000014 · 结合平衡
