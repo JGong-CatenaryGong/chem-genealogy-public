@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `45aa1fe6bd2019176ab99d7c7c2038624f5bbc2d`
-- Generated from commit date: `2026-12-03T22:46:30+08:00`
-- Theories: 29
-- Accepted submissions: 37
+- Source commit: `865ee1fc47186aada682e32f8ff2bcc4c9bb4ed2`
+- Generated from commit date: `2026-12-03T23:12:28+08:00`
+- Theories: 30
+- Accepted submissions: 38
 
 ## Trust and verification
 
@@ -196,6 +196,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_b17d1c5697bfb7b7ed0c7759` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.4` | `zcode 4.1.2` | mismatch |
+
+### TH-000044 · Langmuir 吸附等温式
+
+- Version: 3
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_20b236c99a1fd1c2d08ee1b1` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode 4.1.2` | mismatch |
 
 ### TH-000048 · Hill 配体结合方程
 
