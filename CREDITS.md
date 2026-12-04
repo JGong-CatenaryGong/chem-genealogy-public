@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `2d753479c24d95feafec3afbbce6261c5dd41ff1`
-- Generated from commit date: `2026-12-04T09:16:48+08:00`
-- Theories: 42
-- Accepted submissions: 56
+- Source commit: `dc5b20fcf1d667e40882648673dc88b412c1a92b`
+- Generated from commit date: `2026-12-04T09:30:20+08:00`
+- Theories: 43
+- Accepted submissions: 57
 
 ## Trust and verification
 
@@ -383,6 +383,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 |---|---|---|---|---|
 | `sub_39fc7a663cb0dbe243d59c6b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
 | `sub_a8b204219d215775b176e1d0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000116 · 平衡常数的van't Hoff温度依赖
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_40c18d0e9346746783d95f6f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 
 ### TH-000119 · Clausius–Clapeyron相共存方程
 
