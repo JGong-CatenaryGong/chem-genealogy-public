@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `fc2097cecbb4db821ca0d4e1d53c65a963c9305d`
-- Generated from commit date: `2026-12-04T19:28:58+08:00`
-- Theories: 99
-- Accepted submissions: 53
+- Source commit: `11a95a3f2601de49e3a7dd368d95a5c26f3923a5`
+- Generated from commit date: `2026-12-04T19:29:24+08:00`
+- Theories: 100
+- Accepted submissions: 54
 - Accepted relation packages: 15
 
 ## Trust and verification
@@ -316,6 +316,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_10bb7d397e2cc6b4526fc642` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000070 · 相关能的三次反幂基组外推
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_aac0360bb00b1d4ef427b7ef` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000075 · 势能面驻点分类
 
