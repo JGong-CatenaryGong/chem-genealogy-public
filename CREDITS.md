@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b2cf6d0f7ad4063a22450fb931f6b0f8923d9603`
-- Generated from commit date: `2026-12-04T19:47:54+08:00`
-- Theories: 100
-- Accepted submissions: 54
+- Source commit: `b16e732a89f257e40d3875ba2b79eedec440f819`
+- Generated from commit date: `2026-12-04T19:53:15+08:00`
+- Theories: 101
+- Accepted submissions: 55
 - Accepted relation packages: 16
 
 ## Trust and verification
@@ -397,6 +397,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e1aa5cc317e3da144baede88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000107 · 热力学基本关系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_49319bffdc1d02cf6d54a0e0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000108 · 热力学势的Legendre变换
 
