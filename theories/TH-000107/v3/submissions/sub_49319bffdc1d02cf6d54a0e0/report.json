@@ -1,0 +1,203 @@
+{
+ "theory_no": "TH-000107",
+ "theory_version": 3,
+ "task_id": "job_10e772fe0301e18f9fce7242",
+ "language": "zh-en",
+ "premise_gaps": [
+  {
+   "category": "definition",
+   "description_zh": "卡片用 $T=(\\partial U/\\partial S)_{V,n}$ 等“其余变量固定”的偏导数记号；本工件用 Mathlib 的 Fréchet 导数 `fderiv ℝ U x` 沿坐标方向 $(1,0,0)$、$(0,1,0)$、$(0,0,\\mathrm{e}_i)$ 作用实现 $T$、$-p$、$\\mu_i$。对可微 $U$ 两者一致；这一实现选择使全微分恒等式成为 `fderiv` 的线性分解，并避免引入一元 `deriv` 与多元偏导数之间的桥接假设。",
+   "description_en": "The card writes partial derivatives such as $T=(\\partial U/\\partial S)_{V,n}$ with the other variables held fixed; the artifact realizes $T$, $-p$, and $\\mu_i$ as the Mathlib Fréchet derivative `fderiv ℝ U x` applied along the coordinate directions $(1,0,0)$, $(0,1,0)$, and $(0,0,\\mathrm{e}_i)$. For differentiable $U$ the two notions agree; this implementation choice turns the total-differential identity into the linear decomposition of `fderiv` and avoids a bridge hypothesis between one-variable `deriv` and multivariate partial derivatives.",
+   "affected_results": [
+    "FUND.fundamental_relation_differential",
+    "FUND.fundamental_relation_directional",
+    "FUND.fundamental_relation_path_integral"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片假设 $U$ 连续可微。本工件在逐点形式上显式使用 `DifferentiableAt ℝ U x`（全微分恒等式、方向导数）与路径上的逐点可微性（链式法则）；连续可微蕴含这些条件，因此没有引入比卡片更强的正则性假设。",
+   "description_en": "The card assumes $U$ is continuously differentiable. The artifact explicitly uses `DifferentiableAt ℝ U x` at the pointwise level (total-differential identity and directional derivative) and pointwise differentiability along paths (chain rule); continuous differentiability implies these conditions, so no regularity stronger than the card's is introduced.",
+   "affected_results": [
+    "FUND.fundamental_relation_differential",
+    "FUND.fundamental_relation_directional",
+    "FUND.fundamental_relation_path_integral",
+    "FUND.fundamental_relation_path_independent",
+    "FUND.fundamental_relation_segment",
+    "FUND.fundamental_relation_extended"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片没有写出“可逆路径”的正则性。`fundamental_relation_path_integral` 与 `fundamental_relation_path_independent` 显式假设 $\\gamma$ 在闭区间上可微、速度为 $\\gamma'$，并且 Pfaff 形式沿路径连续，以保证区间积分存在。若 $\\gamma$ 仅为分段可微，可在各段上分别应用本定理后相加（本工件未单独形式化分段拼接）。",
+   "description_en": "The card does not spell out the regularity of a 'reversible path'. `fundamental_relation_path_integral` and `fundamental_relation_path_independent` explicitly assume that $\\gamma$ is differentiable on the closed interval with velocity $\\gamma'$, and that the Pfaffian form is continuous along the path, so that the interval integral exists. If $\\gamma$ is only piecewise differentiable, one can apply the theorem on each piece and add the results (piecewise gluing is not separately formalized here).",
+   "affected_results": [
+    "FUND.fundamental_relation_path_integral",
+    "FUND.fundamental_relation_path_independent",
+    "FUND.fundamental_relation_segment"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "applicability",
+   "description_zh": "卡片说“即使实际过程不可逆”，两个平衡态之间的变化也可沿可逆路径积分。本工件形式化的是其数学核心：基本形式的线积分只依赖端点，因此任意满足正则性的可微路径给出相同的 $U$ 端点差。它不建模熵产生、耗散、弛豫或非平衡态；把可逆路径上的积分用于不可逆过程的物理解释属于本工件的适用域假设。",
+   "description_en": "The card says that even when the actual process is irreversible, a change between two equilibrium states can be integrated along a reversible path. The artifact formalizes the mathematical core: the line integral of the fundamental form depends only on the endpoints, so any differentiable path satisfying the regularity hypotheses yields the same endpoint difference of $U$. It does not model entropy production, dissipation, relaxation, or non-equilibrium states; using the integral along a reversible path for an irreversible process is an applicability assumption of the artifact.",
+   "affected_results": [
+    "FUND.fundamental_relation_path_integral",
+    "FUND.fundamental_relation_path_independent"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片列举电、磁、表面或重力功并要求加入相应共轭项，但没有指定这些功的状态变量。本工件用单个通用共轭位移 $\\xi$ 与共轭力 $Y=(\\partial U/\\partial\\xi)$ 形式化一个额外功模式；多个额外模式可按同样方式逐个加入坐标，但本工件没有给出多模式的单一“$\\sum_j Y_j\\,d\\xi_j$”定理。",
+   "description_en": "The card lists electric, magnetic, surface, or gravitational work and requires the corresponding conjugate terms, but does not specify the state variables of these work modes. The artifact formalizes one extra work mode with a single generic conjugate displacement $\\xi$ and conjugate force $Y=(\\partial U/\\partial\\xi)$; several extra modes can be added one coordinate at a time in the same way, but the artifact does not provide a single multi-mode theorem of the form $\\sum_j Y_j\\,d\\xi_j$.",
+   "affected_results": [
+    "FUND.fundamental_relation_extended"
+   ],
+   "resolution": "conditional"
+  }
+ ],
+ "formalization_kind": "substantive",
+ "main_result": {
+  "declaration": "FUND.fundamental_relation_path_integral",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`U : State C → ℝ` 是简单可压缩多组元平衡体系的内能状态函数；对路径上的每个状态点有 `DifferentiableAt ℝ U (γ t)`（卡片写“连续可微”，这里使用其蕴含的逐点可微性）。",
+   "`γ γ' : ℝ → State C` 是路径与速度，在 `Set.uIcc a b` 上满足 `HasDerivAt γ (γ' t) t`。",
+   "`fun t => fundamentalOneForm U (γ t) (γ' t)` 在 `Set.uIcc a b` 上连续（`hcont`），保证区间积分存在。",
+   "基本形式只含 $pV$ 功的共轭项 $T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i$（无其他功模式）。"
+  ],
+  "assumptions_en": [
+   "`U : State C → ℝ` is the internal-energy state function of a simple compressible multicomponent equilibrium system; at every state point on the path, `DifferentiableAt ℝ U (γ t)` holds (the card says 'continuously differentiable'; the artifact uses the pointwise differentiability it implies).",
+   "`γ γ' : ℝ → State C` are the path and its velocity, satisfying `HasDerivAt γ (γ' t) t` on `Set.uIcc a b`.",
+   "`fun t => fundamentalOneForm U (γ t) (γ' t)` is continuous on `Set.uIcc a b` (`hcont`), so the interval integral exists.",
+   "The fundamental form contains only the conjugate terms of $pV$ work, $T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i$ (no other work modes)."
+  ],
+  "summary_zh": "基本形式 $T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i$ 沿任意满足正则性的可微路径的积分等于内能的端点差 $U(\\gamma(b))-U(\\gamma(a))$。这就是卡片“由于 $U$ 是状态函数，两个平衡态之间的变化可沿可逆路径积分”的精确数学内容；配合 `FUND.fundamental_relation_path_independent`，积分只依赖端点，与路径选择无关。",
+  "summary_en": "The integral of the fundamental form $T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i$ along any differentiable path satisfying the regularity hypotheses equals the endpoint difference of the internal energy, $U(\\gamma(b))-U(\\gamma(a))$. This is the precise mathematical content of the card's statement that, because $U$ is a state function, a change between two equilibrium states can be integrated along a reversible path; together with `FUND.fundamental_relation_path_independent`, the integral depends only on the endpoints and not on the chosen path.",
+  "proof_type_zh": "定理（完整证明；链式法则 + `FUND.differential_identity` + 微积分基本定理 `intervalIntegral.integral_eq_sub_of_hasDerivAt`；公理审计只含 `[propext, Classical.choice, Quot.sound]`）。",
+  "proof_type_en": "Theorem (closed proof; chain rule + `FUND.differential_identity` + the fundamental theorem of calculus `intervalIntegral.integral_eq_sub_of_hasDerivAt`; the axiom audit contains only `[propext, Classical.choice, Quot.sound]`)."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "对除 $pV$ 功外无其他功模式的简单可压缩平衡体系，令 $U=U(S,V,n_1,\\dots,n_C)$ 连续可微，则 $dU=T\\,dS-p\\,dV+\\sum_{i=1}^{C}\\mu_i\\,dn_i$，其中 $T=(\\partial U/\\partial S)_{V,n}$、$-p=(\\partial U/\\partial V)_{S,n}$、$\\mu_i=(\\partial U/\\partial n_i)_{S,V,n_{j\\ne i}}$。",
+   "card_statement_en": "For a simple compressible equilibrium system with no work modes other than $pV$ work, let $U=U(S,V,n_1,\\dots,n_C)$ be continuously differentiable. Then $dU=T\\,dS-p\\,dV+\\sum_{i=1}^{C}\\mu_i\\,dn_i$, with $T=(\\partial U/\\partial S)_{V,n}$, $-p=(\\partial U/\\partial V)_{S,n}$, and $\\mu_i=(\\partial U/\\partial n_i)_{S,V,n_{j\\ne i}}$.",
+   "lean_declaration": "FUND.fundamental_relation_differential",
+   "mapping_zh": "以 `FUND.State C = ℝ × ℝ × (Fin C → ℝ)` 表示 $(S,V,n)$；`FUND.temperature`、`FUND.pressure`、`FUND.chemicalPotential` 用 `fderiv` 沿坐标方向定义；`FUND.fundamentalOneForm` 就是 $T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i$。`FUND.fundamental_relation_differential` 证明 `fderiv ℝ U x v = fundamentalOneForm U x v`；方向导数形式另见 `FUND.fundamental_relation_directional`。",
+   "mapping_en": "The state is `FUND.State C = ℝ × ℝ × (Fin C → ℝ)` for $(S,V,n)$; `FUND.temperature`, `FUND.pressure`, and `FUND.chemicalPotential` are defined with `fderiv` along coordinate directions; `FUND.fundamentalOneForm` is exactly $T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i$. `FUND.fundamental_relation_differential` proves `fderiv ℝ U x v = fundamentalOneForm U x v`; the directional-derivative form is `FUND.fundamental_relation_directional`."
+  },
+  {
+   "card_statement_zh": "由于 $U$ 是状态函数，即使实际过程不可逆，两个平衡态之间的变化也可沿可逆路径积分。",
+   "card_statement_en": "Because $U$ is a state function, an arbitrary change between equilibrium states can be integrated along a reversible path even when the actual process is irreversible.",
+   "lean_declaration": "FUND.fundamental_relation_path_integral",
+   "mapping_zh": "`FUND.fundamental_relation_path_integral` 证明路径积分等于端点势差：$\\int_a^b(T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i)=U(\\gamma(b))-U(\\gamma(a))$，用链式法则、`FUND.differential_identity` 与微积分基本定理。`FUND.fundamental_relation_path_independent` 进一步证明端点相同的两条路径给出相同积分；`FUND.fundamental_relation_segment` 是直线路径的特例。",
+   "mapping_en": "`FUND.fundamental_relation_path_integral` proves that the path integral equals the endpoint potential difference: $\\int_a^b(T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i)=U(\\gamma(b))-U(\\gamma(a))$, using the chain rule, `FUND.differential_identity`, and the fundamental theorem of calculus. `FUND.fundamental_relation_path_independent` further proves that two paths with equal endpoints give the same integral; `FUND.fundamental_relation_segment` is the straight-path special case."
+  },
+  {
+   "card_statement_zh": "若存在电、磁、表面或重力功，还须加入相应的共轭项。",
+   "card_statement_en": "Additional electric, magnetic, surface, or gravitational work requires additional conjugate terms.",
+   "lean_declaration": "FUND.fundamental_relation_extended",
+   "mapping_zh": "扩展状态 `FUND.ExtendedState C = State C × ℝ` 增加共轭位移 $\\xi$；`FUND.workModeDerivative` 是 $Y=(\\partial U/\\partial\\xi)_{S,V,n}$；`FUND.fundamental_relation_extended` 证明 $dU=T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i+Y\\,d\\xi$。多个额外模式可按同样方式逐个加入坐标。",
+   "mapping_en": "The extended state `FUND.ExtendedState C = State C × ℝ` adds the conjugate displacement $\\xi$; `FUND.workModeDerivative` is $Y=(\\partial U/\\partial \\xi)_{S,V,n}$; `FUND.fundamental_relation_extended` proves $dU=T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dn_i+Y\\,d\\xi$. Several extra modes can be added one coordinate at a time in the same way."
+  },
+  {
+   "card_statement_zh": "对除 $pV$ 功外无其他功模式的简单可压缩平衡体系。",
+   "card_statement_en": "For a simple compressible equilibrium system with no work modes other than $pV$ work.",
+   "lean_declaration": "FUND.fundamentalOneForm",
+   "mapping_zh": "状态空间 `FUND.State C` 与 Pfaff 形式 `FUND.fundamentalOneForm` 把“简单可压缩、无其他功模式”编码为只含 $dS$、$dV$、$dn_i$ 三项的微分形式，不含其他共轭项；`FUND.stateConvention` 复用 kernel 的 `QuantityConvention` 记录单位与参考态约定。",
+   "mapping_en": "The state space `FUND.State C` and the Pfaffian form `FUND.fundamentalOneForm` encode 'simple compressible with no other work modes' as a differential form containing only the $dS$, $dV$, and $dn_i$ terms, with no other conjugate terms; `FUND.stateConvention` reuses the kernel `QuantityConvention` to record the unit and reference-state convention."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "FUND.clm_state_decompose",
+   "kind": "not_definitional",
+   "detail_zh": "核心分解不是定义展开：证明把 $v$ 拆成熵、体积、物质的量三块（`Prod.ext`），对每块用 `map_add`、`map_smul`，物质的量块用 `clm_pi_apply`（由 `Finset.univ_sum_single` 展开坐标基并向每个基向量应用线性性），最后 `ring`。结论 $L(v)=L(1,0,0)\\,dS+L(0,1,0)\\,dV+\\sum_i L(0,0,\\mathrm{e}_i)\\,dn_i$ 不出现在任何假设中。",
+   "detail_en": "The core decomposition is not a definitional unfolding: the proof splits $v$ into entropy, volume, and amount blocks (`Prod.ext`), uses `map_add` and `map_smul` on each block, applies `clm_pi_apply` for the amount block (expanding the coordinate basis with `Finset.univ_sum_single` and using linearity on each basis vector), and finishes with `ring`. The conclusion $L(v)=L(1,0,0)\\,dS+L(0,1,0)\\,dV+\\sum_i L(0,0,\\mathrm{e}_i)\\,dn_i$ occurs in no hypothesis."
+  },
+  {
+   "check": "FUND.demo_differential_nonzero",
+   "kind": "concrete_evaluation",
+   "detail_zh": "具体见证：$U(S,V,n)=2S-3V+5n$（$C=1$），$x=(0,0,0)$，$v=(1,2,3)$。`demo_differential_value` 给出 $dU=2\\cdot1-3\\cdot2+5\\cdot3$，`demo_differential_nonzero` 证明其值 $=11\\ne0$，排除 $0=0$ 式平凡满足。",
+   "detail_en": "Concrete witness: $U(S,V,n)=2S-3V+5n$ ($C=1$), $x=(0,0,0)$, $v=(1,2,3)$. `demo_differential_value` gives $dU=2\\cdot1-3\\cdot2+5\\cdot3$, and `demo_differential_nonzero` proves that its value is $=11\\ne0$, ruling out a trivial $0=0$ satisfaction."
+  },
+  {
+   "check": "FUND.demo_all_conjugate_nonzero",
+   "kind": "nonzero_conjugates",
+   "detail_zh": "同一见证模型中 $T=2$、$p=3$、$\\mu=5$：三个共轭量都非零且互不相同，因此 $T\\,dS$、$-p\\,dV$、$\\mu\\,dn$ 三项都有实际贡献，恒等式不是靠零系数成立。",
+   "detail_en": "In the same witness model, $T=2$, $p=3$, and $\\mu=5$: all three conjugate quantities are nonzero and pairwise distinct, so the terms $T\\,dS$, $-p\\,dV$, and $\\mu\\,dn$ all contribute and the identity does not hold through vanishing coefficients."
+  },
+  {
+   "check": "FUND.demo_term_necessity",
+   "kind": "hypothesis_necessity",
+   "detail_zh": "去掉 $-p\\,dV$ 项后，$x=(0,0,0)$、$v=(1,2,3)$ 处的值从 $11$ 变为 $2\\cdot1+5\\cdot3=7$；`demo_term_necessity` 证明 $11\\ne7$，说明压力项不能省略。",
+   "detail_en": "Dropping the $-p\\,dV$ term changes the value at $x=(0,0,0)$, $v=(1,2,3)$ from $11$ to $2\\cdot1+5\\cdot3=7$; `demo_term_necessity` proves $11\\ne7$, so the pressure term cannot be omitted."
+  },
+  {
+   "check": "FUND.demo_directional_value",
+   "kind": "concrete_evaluation",
+   "detail_zh": "方向形式的具体见证：$t\\mapsto U(x+t v)$ 在 $0$ 处的导数等于 $11$，与 `demo_differential_nonzero` 的全微分值一致；由 `FUND.fundamental_relation_directional` 实例化得到，而不是直接计算一元导数。",
+   "detail_en": "Concrete witness for the directional form: the derivative at $0$ of $t\\mapsto U(x+t v)$ equals $11$, matching the total-differential value of `demo_differential_nonzero`; it is obtained by instantiating `FUND.fundamental_relation_directional`, not by directly differentiating a one-variable function."
+  },
+  {
+   "check": "FUND.demo_segment_value",
+   "kind": "concrete_evaluation",
+   "detail_zh": "路径积分见证：沿直线路径 $\\gamma(t)=(0,0,0)+t(1,2,3)$，`demo_segment_value` 与 `FUND.fundamental_relation_segment` 给出 $\\int_0^1(T\\,dS-p\\,dV+\\mu\\,dn)=U(1,2,3)-U(0,0,0)=11\\ne0$；积分值由端点势差得到，不是逐项手算的恒等式。",
+   "detail_en": "Path-integral witness: along the straight path $\\gamma(t)=(0,0,0)+t(1,2,3)$, `demo_segment_value` and `FUND.fundamental_relation_segment` give $\\int_0^1(T\\,dS-p\\,dV+\\mu\\,dn)=U(1,2,3)-U(0,0,0)=11\\ne0$; the value is obtained from the endpoint potential difference, not by term-by-term hand integration."
+  },
+  {
+   "check": "FUND.demo_extended_value",
+   "kind": "concrete_evaluation",
+   "detail_zh": "扩展见证：$U(S,V,n,\\xi)=2S-3V+5n+7\\xi$。`extendedOneForm_demoExtU` 给出 $dU=2\\,dS-3\\,dV+5\\,dn+7\\,d\\xi$，`demo_extended_value` 证明 `fderiv` 与扩展 Pfaff 形式相等；`workModeDerivative_demoExtU` 证明共轭力 $Y=7\\ne0$，额外共轭项不是零项。",
+   "detail_en": "Extended witness: $U(S,V,n,\\xi)=2S-3V+5n+7\\xi$. `extendedOneForm_demoExtU` gives $dU=2\\,dS-3\\,dV+5\\,dn+7\\,d\\xi$, and `demo_extended_value` proves that `fderiv` equals the extended Pfaffian form; `workModeDerivative_demoExtU` proves that the conjugate force is $Y=7\\ne0$, so the additional conjugate term is not a zero term."
+  }
+ ],
+ "kernel_gaps": [
+  {
+   "id": "KG-5",
+   "concept_zh": "热力学势作为其自然变量的可微函数，以及共轭变量由势函数偏导数给出的全微分识别。当前 kernel 的 `ChemLean.Kernel.Thermo` 只提供逐点 `ThermoState` 与代数恒等式 `ThermodynamicPotentials`（H = U + PV 等），没有 $U(S,V,n)$ 作为状态变量函数的接口，也没有 $T$、$-p$、$\\mu_i$ 的偏导数定义。",
+   "concept_en": "A thermodynamic potential as a differentiable function of its natural variables, and the identification of conjugate variables through the total differential as partial derivatives of the potential. The current `ChemLean.Kernel.Thermo` only provides the pointwise `ThermoState` and the algebraic identities `ThermodynamicPotentials` (H = U + PV, etc.); it has no interface for $U(S,V,n)$ as a function of the state variables and no partial-derivative definitions of $T$, $-p$, and $\\mu_i$.",
+   "signature": "FUND.State, FUND.temperature, FUND.pressure, FUND.chemicalPotential, FUND.fundamentalOneForm, FUND.workModeDerivative, FUND.extendedOneForm",
+   "status": "local_provisional"
+  }
+ ],
+ "definition_decisions": [
+  {
+   "decision_zh": "偏导数用 `fderiv ℝ U x` 沿坐标方向实现：$T$ 取方向 $(1,0,0)$，$p$ 取 $-\\,$方向 $(0,1,0)$，$\\mu_i$ 取方向 $(0,0,\\mathrm{e}_i)$。",
+   "decision_en": "Partial derivatives are realized with `fderiv ℝ U x` along coordinate directions: $T$ uses $(1,0,0)$, $p$ uses minus the value along $(0,1,0)$, and $\\mu_i$ uses $(0,0,\\mathrm{e}_i)$."
+  },
+  {
+   "decision_zh": "压力采用卡片约定 $-p=(\\partial U/\\partial V)_{S,n}$，因此 `FUND.pressure` 的定义带负号；基本形式中的项为 $-p\\,dV$。",
+   "decision_en": "Pressure follows the card's convention $-p=(\\partial U/\\partial V)_{S,n}$, so `FUND.pressure` carries a minus sign; the term in the fundamental form is $-p\\,dV$."
+  },
+  {
+   "decision_zh": "额外功模式用一个通用坐标 $\\xi$ 表示，而不是分别建模电荷、磁化、面积、高度；这样一条定理覆盖卡片列举的全部额外功类型。",
+   "decision_en": "An extra work mode is represented by one generic coordinate $\\xi$ rather than separately modeling charge, magnetization, area, or height; a single theorem thus covers all extra work types listed by the card."
+  }
+ ],
+ "units_conventions_zh": "coherent-SI：$U$ 为 J、$S$ 为 J/K、$V$ 为 m$^3$、$n_i$ 为 mol；$T$ 为 K、$p$ 为 Pa、$\\mu_i$ 为 J/mol。偏导数按卡片固定其余变量。参考态为声明的平衡态，不使用标准态偏移。",
+ "units_conventions_en": "Coherent-SI: $U$ in J, $S$ in J/K, $V$ in m$^3$, $n_i$ in mol; $T$ in K, $p$ in Pa, $\\mu_i$ in J/mol. Partial derivatives hold the other variables fixed as in the card. The reference state is the declared equilibrium state, with no standard-state offset.",
+ "bridge_targets": [
+  {
+   "target_zh": "与 kernel 的逐点接口 `ChemLean.Kernel.Thermo.ThermoState` / `ThermodynamicPotentials` 的连接可通过在状态 `x` 处取 $U=U(x)$、$T$、$p$ 并令 $H=U+pV$、$G=H-TS$、$A=U-TS$ 得到；本工件不证明这些 Legendre 恒等式，也不把它们当作卡片结论。",
+   "target_en": "A connection to the kernel's pointwise `ChemLean.Kernel.Thermo.ThermoState` / `ThermodynamicPotentials` interface can be obtained at a state `x` by taking $U=U(x)$, $T$, $p$ and setting $H=U+pV$, $G=H-TS$, $A=U-TS$; the artifact does not prove these Legendre identities and does not treat them as card conclusions."
+  }
+ ],
+ "limitations": [
+  {
+   "limitation_zh": "本工件不形式化焓、Gibbs 自由能、Helmholtz 自由能等 Legendre 变换，也不证明 Maxwell 关系或 Gibbs–Duhem 关系；卡片只陈述基本关系，这些内容超出范围。",
+   "limitation_en": "The artifact does not formalize Legendre transforms such as enthalpy, Gibbs free energy, or Helmholtz free energy, and does not prove Maxwell relations or the Gibbs–Duhem relation; the card only states the fundamental relation, and these topics are out of scope."
+  },
+  {
+   "limitation_zh": "本工件不假设 $U$ 的凸性、稳定性，也不假设 $T$、$p$、$\\mu_i$ 的符号；这些是热力学稳定性与平衡条件理论的额外内容。",
+   "limitation_en": "The artifact assumes neither convexity or stability of $U$ nor signs of $T$, $p$, or $\\mu_i$; those belong to thermodynamic stability and equilibrium-condition theory and are not claimed here."
+  },
+  {
+   "limitation_zh": "本工件不建模不可逆过程动力学、熵产生、耗散或非平衡态；路径无关性只陈述基本形式线积分的端点依赖性。",
+   "limitation_en": "The artifact does not model irreversible-process dynamics, entropy production, dissipation, or non-equilibrium states; path independence only states the endpoint dependence of the line integral of the fundamental form."
+  }
+ ]
+}
