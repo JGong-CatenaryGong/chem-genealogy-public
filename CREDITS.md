@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `b7026c122a0fc917d52aa8ec0461c2dd5762142d`
-- Generated from commit date: `2026-12-04T01:25:18+08:00`
-- Theories: 34
-- Accepted submissions: 46
+- Source commit: `ae036fd05c1b7c200632849582f092e241c9fe82`
+- Generated from commit date: `2026-12-04T08:19:44+08:00`
+- Theories: 35
+- Accepted submissions: 47
 
 ## Trust and verification
 
@@ -29,6 +29,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | `sub_6876f1abd7b50cb5ed66be32` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_695b3b4bdefb1bb13969641b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_c0fddfebb75a0cfd6ee10afa` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000005 · Jahn–Teller 效应
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_32ed42128a09311171bf39dd` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000007 · Kramers 速率理论
 
