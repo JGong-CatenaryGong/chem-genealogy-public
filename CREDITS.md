@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `9299a99ca33f0242a218d6ee70f792be46b2d838`
-- Generated from commit date: `2026-12-05T00:01:21+08:00`
+- Source commit: `100d3ae958cab9efb97c9615ff786986e94658a1`
+- Generated from commit date: `2026-12-05T00:01:43+08:00`
 - Theories: 102
 - Accepted submissions: 56
 - Accepted relation packages: 16
@@ -441,7 +441,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_39fc7a663cb0dbe243d59c6b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
+| `sub_39fc7a663cb0dbe243d59c6b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `kimi-code unknown` | mismatch |
 
 ### TH-000116 · 平衡常数的van't Hoff温度依赖
 
