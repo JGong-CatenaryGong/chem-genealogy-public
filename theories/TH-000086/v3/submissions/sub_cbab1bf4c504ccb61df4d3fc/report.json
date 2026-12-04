@@ -1,0 +1,193 @@
+{
+  "theory_no": "TH-000086",
+  "theory_version": 3,
+  "task_id": "job_0899ec41a20357806644990e",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "本工件形式化理论卡对孤立 Lennard-Jones 12-6 对势的代数与微积分恒等式：V(σ)=0、r→∞ 时 V(r)→0、唯一正驻点 r_m=2^(1/6)σ、V(r_m)=-ε、V''(r_m)>0，以及等价参数化 V(r)=ε[(r_m/r)^12-2(r_m/r)^6]。主定理 `LJ.lj_equilibrium_characterization` 汇总这些结论；证明经由六次幂恒等式 r_m^6=2σ^6、一阶/二阶导数显式公式与正定性论证。当前 kernel-1.0.0 无对势接口，故 V、rm、Vderiv、Vsecond 为本地临时定义，kernel_imports=[]。",
+  "formalization_summary_en": "This artifact formalizes the card's algebraic and calculus identities for the isolated Lennard-Jones 12-6 pair potential: V(σ)=0, V(r)→0 as r→∞, the unique positive stationary point r_m=2^(1/6)σ, V(r_m)=-ε, V''(r_m)>0, and the equivalent parametrization V(r)=ε[(r_m/r)^12-2(r_m/r)^6]. The primary theorem `LJ.lj_equilibrium_characterization` collects these conclusions; the proofs use the sixth-power identity r_m^6=2σ^6, explicit first/second derivative formulas, and positivity arguments. The current kernel-1.0.0 has no pair-potential interface, so V, rm, Vderiv, and Vsecond are local provisional definitions and kernel_imports=[].",
+  "main_result": {
+    "declaration": "LJ.lj_equilibrium_characterization",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`ε : ℝ` 且 `0 < ε`（理论卡 A2）",
+      "`σ : ℝ` 且 `0 < σ`（理论卡 A3）",
+      "驻点等价性对 `r : ℝ` 且 `0 < r` 量化（理论卡 A1）"
+    ],
+    "assumptions_en": [
+      "`ε : ℝ` with `0 < ε` (card A2)",
+      "`σ : ℝ` with `0 < σ` (card A3)",
+      "the stationary-point equivalence quantifies over `r : ℝ` with `0 < r` (card A1)"
+    ],
+    "summary_zh": "对孤立 Lennard-Jones 12-6 对势，证明 `V(σ)=0`、`V(r)→0`（`r→∞`）、唯一正驻点 `r_m=2^(1/6)σ`、`V(r_m)=-ε` 以及 `V''(r_m)>0`。",
+    "summary_en": "For the isolated Lennard-Jones 12-6 pair potential, proves `V(σ)=0`, `V(r)→0` as `r→∞`, the unique positive stationary point `r_m=2^(1/6)σ`, `V(r_m)=-ε`, and `V''(r_m)>0`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "定义 V(r)=4ε[(σ/r)^12-(σ/r)^6]（r>0、ε>0、σ>0）。",
+      "card_statement_en": "Define V(r)=4ε[(σ/r)^12-(σ/r)^6] for r>0, ε>0, and σ>0.",
+      "lean_declaration": "LJ.V",
+      "mapping_zh": "`LJ.V ε σ r = 4 * ε * ((σ / r)^12 - (σ / r)^6)`，逐个对应卡片公式。",
+      "mapping_en": "`LJ.V ε σ r = 4 * ε * ((σ / r)^12 - (σ / r)^6)` matches the card formula term by term."
+    },
+    {
+      "card_statement_zh": "V(σ)=0。",
+      "card_statement_en": "Then V(σ)=0.",
+      "lean_declaration": "LJ.lj_equilibrium_characterization",
+      "mapping_zh": "主定理的第一个合取项由 `LJ.V_sigma` 证明：当 σ≠0 时 V(σ)=0；主定理在 0<σ 下取出该结论。",
+      "mapping_en": "The first conjunct of the primary theorem is proved by `LJ.V_sigma`: V(σ)=0 for σ≠0; the primary theorem extracts it under 0<σ."
+    },
+    {
+      "card_statement_zh": "当 r→∞ 时 V(r)→0。",
+      "card_statement_en": "lim_{r→∞} V(r)=0.",
+      "lean_declaration": "LJ.lj_equilibrium_characterization",
+      "mapping_zh": "第二个合取项使用 `LJ.tendsto_V`，把 r→∞ 形式化为 `Tendsto (V ε σ) atTop (𝓝 0)`。",
+      "mapping_en": "The second conjunct uses `LJ.tendsto_V`, representing r→∞ as `Tendsto (V ε σ) atTop (𝓝 0)`."
+    },
+    {
+      "card_statement_zh": "唯一驻点为 r_m=2^(1/6)σ。",
+      "card_statement_en": "The unique stationary point is r_m=2^(1/6)σ.",
+      "lean_declaration": "LJ.rm_is_unique_stationary",
+      "mapping_zh": "`LJ.rm_is_unique_stationary` 断言对所有 r>0，`HasDerivAt (V ε σ) 0 r ↔ r = rm σ`，并给出 r_m 处确实驻定；唯一性由 `LJ.eq_rm_of_pow_six` 与正数六次幂单射得到。",
+      "mapping_en": "`LJ.rm_is_unique_stationary` asserts for every r>0 that `HasDerivAt (V ε σ) 0 r ↔ r = rm σ`, and that r_m is actually stationary; uniqueness follows from `LJ.eq_rm_of_pow_six` and injectivity of the sixth power on positives."
+    },
+    {
+      "card_statement_zh": "V(r_m)=-ε。",
+      "card_statement_en": "V(r_m)=-ε.",
+      "lean_declaration": "LJ.lj_equilibrium_characterization",
+      "mapping_zh": "第四个合取项由 `LJ.V_rm` 证明：由 r_m^6=2σ^6 得 (σ/r_m)^6=1/2，从而 V(r_m)=4ε(1/4-1/2)=-ε。",
+      "mapping_en": "The fourth conjunct is proved by `LJ.V_rm`: from r_m^6=2σ^6 one gets (σ/r_m)^6=1/2, hence V(r_m)=4ε(1/4-1/2)=-ε."
+    },
+    {
+      "card_statement_zh": "V''(r_m)>0。",
+      "card_statement_en": "V''(r_m)>0.",
+      "lean_declaration": "LJ.second_deriv_rm_pos",
+      "mapping_zh": "`LJ.second_deriv_rm_pos` 证明 `0 < deriv (deriv (V ε σ)) (rm σ)`；先由 `LJ.second_deriv_V` 识别二阶导数，再由 `LJ.Vsecond_rm_pos` 证明显式表达式为正。",
+      "mapping_en": "`LJ.second_deriv_rm_pos` proves `0 < deriv (deriv (V ε σ)) (rm σ)`; `LJ.second_deriv_V` identifies the second derivative and `LJ.Vsecond_rm_pos` proves the explicit expression positive."
+    },
+    {
+      "card_statement_zh": "等价地，V(r)=ε[(r_m/r)^12-2(r_m/r)^6]。",
+      "card_statement_en": "Equivalently, V(r)=ε[(r_m/r)^12-2(r_m/r)^6].",
+      "lean_declaration": "LJ.lj_rm_form",
+      "mapping_zh": "`LJ.lj_rm_form` 对 σ>0、r>0 证明该等式，使用 r_m^6=2σ^6 将 (r_m/r)^6 与 (σ/r)^6 联系起来。",
+      "mapping_en": "`LJ.lj_rm_form` proves the equality for σ>0 and r>0, using r_m^6=2σ^6 to relate (r_m/r)^6 to (σ/r)^6."
+    },
+    {
+      "card_statement_zh": "这些恒等式刻画孤立原子对势；与其他力场项组合后，分子复合物的平衡间距可以移动。",
+      "card_statement_en": "These identities characterize the isolated pair potential; combining it with other force-field terms can shift the equilibrium separation of a molecular complex.",
+      "lean_declaration": "LJ.lj_equilibrium_characterization",
+      "mapping_zh": "Lean 工件只形式化孤立对势的恒等式；卡片中关于与其他力场项组合后平衡间距移动的定性说明没有具体模型，未作为定理声称，并在 `premise_gaps` 中记录为适用域边界。",
+      "mapping_en": "The Lean artifact formalizes only the isolated-pair identities; the card's qualitative remark about combining with other force-field terms and shifting the equilibrium separation has no concrete model, is not asserted as a theorem, and is recorded as an applicability boundary in `premise_gaps`."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "applicability",
+      "description_zh": "理论卡指出这些恒等式刻画孤立原子对势，并说与其他力场项组合后分子复合物的平衡间距可以移动。工件没有给出其他力场项的具体模型，也没有证明任何平衡间距移动；该定性说明保持在理论卡的非声称范围内，未作为 Lean 定理断言。",
+      "description_en": "The card states that these identities characterize the isolated pair potential and that combining it with other force-field terms can shift the equilibrium separation of a molecular complex. The artifact supplies no concrete model for additional force-field terms and proves no equilibrium-shift claim; this qualitative remark is left within the card's non-claim boundary and is not asserted as a Lean theorem.",
+      "affected_results": [
+        "LJ.lj_equilibrium_characterization",
+        "LJ.lj_rm_form",
+        "LJ.rm_is_unique_stationary"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "definition",
+      "description_zh": "理论卡写 r>0，但没有显式说明驻点唯一性只在该定义域内成立，也没有说明 r→∞ 的拓扑含义。形式化把驻点结论限制在 0<r 上，并把无穷远极限写成 `Tendsto (V ε σ) atTop (𝓝 0)`；r=0 与负距离不在结论范围内。",
+      "description_en": "The card writes r>0 but does not explicitly state that stationary-point uniqueness is restricted to that domain, nor does it spell out the topology of r→∞. The formalization restricts stationary-point conclusions to 0<r and writes the infinite-distance limit as `Tendsto (V ε σ) atTop (𝓝 0)`; r=0 and negative distances are outside the conclusion.",
+      "affected_results": [
+        "LJ.lj_equilibrium_characterization",
+        "LJ.rm_is_unique_stationary"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "理论卡没有指定长度与能量的具体单位，也没有给出参考态。工件采用同一连贯长度单位下的 r、σ、r_m 与同一连贯能量单位下的 ε、V，只做实数代数，不做单位换算；这不是物理数值预测，而是所声明单位制下的恒等式。",
+      "description_en": "The card does not specify concrete length and energy units or a reference state. The artifact uses r, σ, r_m in one coherent length unit and ε, V in one coherent energy unit, performing real algebra without unit conversion; this is an identity in the declared unit system, not a numerical physical prediction.",
+      "affected_results": [
+        "LJ.V",
+        "LJ.lj_equilibrium_characterization",
+        "LJ.lj_rm_form"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "LJ.witness_V_sigma",
+      "kind": "concrete_evaluation",
+      "detail_zh": "直接计算 `LJ.V 1 1 1 = 4·1·(1^12-1^6)=0`，确认零交叉结论在具体参数下被取到，而不是空洞蕴含。",
+      "detail_en": "Direct evaluation `LJ.V 1 1 1 = 4·1·(1^12-1^6)=0` confirms the zero-crossing conclusion is attained for concrete parameters, not vacuously true."
+    },
+    {
+      "check": "LJ.witness_V_rm",
+      "kind": "concrete_evaluation",
+      "detail_zh": "在 ε=1、σ=1 时直接得到 `LJ.V 1 1 (LJ.rm 1) = -1`，即势阱深度恰好为 -ε，非空真。",
+      "detail_en": "For ε=1 and σ=1, `LJ.V 1 1 (LJ.rm 1) = -1`, so the well depth is exactly -ε and the statement is non-vacuous."
+    },
+    {
+      "check": "LJ.witness_V_rm_neg",
+      "kind": "concrete_evaluation",
+      "detail_zh": "由 `LJ.witness_V_rm` 得 `LJ.V 1 1 (LJ.rm 1) = -1 < 0`，说明平衡距离处确实位于势阱内部。",
+      "detail_en": "From `LJ.witness_V_rm`, `LJ.V 1 1 (LJ.rm 1) = -1 < 0`, showing the equilibrium distance indeed lies inside the well."
+    },
+    {
+      "check": "LJ.witness_rm_stationary",
+      "kind": "existence_witness",
+      "detail_zh": "在 ε=1、σ=1 下由 `LJ.rm_is_unique_stationary` 得 `HasDerivAt (LJ.V 1 1) 0 (LJ.rm 1)`，证明驻点存在前提可满足且 r_m 确实驻定。",
+      "detail_en": "For ε=1 and σ=1, `LJ.rm_is_unique_stationary` gives `HasDerivAt (LJ.V 1 1) 0 (LJ.rm 1)`, showing the stationary-point hypotheses are satisfiable and r_m is actually stationary."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "理论卡的 σ、ε、r、r_m 分别写作 Lean 参数 `σ`、`ε`、`r`、`rm`；`V` 与 `rm` 的公式逐项照卡片定义。",
+      "decision_en": "The card's σ, ε, r, r_m are written as Lean parameters `σ`, `ε`, `r`, `rm`; the formulas for `V` and `rm` follow the card term by term."
+    },
+    {
+      "decision_zh": "为把 V''(r_m)>0 写成可检查的 Lean 命题，显式定义一阶、二阶导数表达式 `Vderiv`、`Vsecond`，并另证它们确实等于 `deriv` 的相应值。",
+      "decision_en": "To state V''(r_m)>0 as a checkable Lean proposition, the explicit first and second derivative expressions `Vderiv` and `Vsecond` are defined, with separate proofs that they equal the corresponding `deriv` values."
+    },
+    {
+      "decision_zh": "卡片中的 r>0、ε>0、σ>0 均作为显式定理假设保留，不藏在 structure/typeclass 中。",
+      "decision_en": "The card's r>0, ε>0, and σ>0 are kept as explicit theorem hypotheses, not hidden in a structure or typeclass."
+    },
+    {
+      "decision_zh": "由于 kernel-1.0.0 没有 Lennard-Jones 或对势接口，本工件不导入任何 kernel 模块，相关定义记入 `provisional_definitions`，但不登记为跨理论 `kernel_gaps`。",
+      "decision_en": "Because kernel-1.0.0 has no Lennard-Jones or pair-potential interface, this artifact imports no kernel module; the related definitions are listed in `provisional_definitions` but are not registered as cross-theory `kernel_gaps`."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "工件只刻画孤立 Lennard-Jones 12-6 对势，不包含其他键合/非键力场项，也不证明任何分子复合物平衡间距的移动。",
+      "limitation_en": "The artifact characterizes only the isolated Lennard-Jones 12-6 pair potential; it includes no other bonded or nonbonded force-field terms and proves no shift of any molecular-complex equilibrium separation."
+    },
+    {
+      "limitation_zh": "12-6 势形式与 r_m=2^(1/6)σ 是作为理论卡模型直接采用的，不从电子结构或量子化学第一性原理推导。",
+      "limitation_en": "The 12-6 form and r_m=2^(1/6)σ are adopted directly as the card's model; they are not derived from electronic structure or first-principles quantum chemistry."
+    },
+    {
+      "limitation_zh": "Lean 中所有量均为实数，未进行任何单位换算或数值拟合；结论是所声明单位制下的代数/微积分恒等式。",
+      "limitation_en": "All quantities in Lean are real numbers; no unit conversion or numerical fitting is performed, and the conclusions are algebraic/calculus identities in the declared unit system."
+    }
+  ],
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_zh": "主声明 `LJ.lj_equilibrium_characterization` 及所有公开结果经 #print axioms 审计仅依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "audit_result_en": "The primary declaration `LJ.lj_equilibrium_characterization` and all public results audited with #print axioms depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe.",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ],
+    "audit_result": "The primary declaration and all public results audited with #print axioms depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe."
+  }
+}
