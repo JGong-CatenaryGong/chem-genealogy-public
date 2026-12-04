@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `a290537676b51b8a2d4e64b041d56738c981daf8`
-- Generated from commit date: `2026-12-04T09:04:41+08:00`
+- Source commit: `8f33c2a1f8f363af23b0d29b709b3b508d29dc17`
+- Generated from commit date: `2026-12-04T09:08:16+08:00`
 - Theories: 41
-- Accepted submissions: 54
+- Accepted submissions: 55
 
 ## Trust and verification
 
@@ -142,6 +142,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
+| `sub_82ed59a4eb2066f98d82f83c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_9c6b0f99802e378381b1fff7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `glm-5.3` | `opencode 1.14.19` | mismatch |
 | `sub_b1a2dde3f8ab58d4f6e018f6` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
