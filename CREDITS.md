@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `a90505df6c2be8cbd3ce10ce78377007b4bbd992`
-- Generated from commit date: `2026-12-04T08:37:43+08:00`
-- Theories: 36
-- Accepted submissions: 48
+- Source commit: `d23529620a223faeecd64a89a44b93e5dc85610d`
+- Generated from commit date: `2026-12-04T08:42:28+08:00`
+- Theories: 37
+- Accepted submissions: 49
 
 ## Trust and verification
 
@@ -326,6 +326,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d5eebc4cdfe658eabdab5f46` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000109 · 由恰当微分导出的Maxwell关系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a8781a6f7e15c32f7fdfab00` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
 
 ### TH-000114 · Gibbs相律
 
