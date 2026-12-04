@@ -1,0 +1,461 @@
+{
+  "abbreviation": "BOLTZ",
+  "agent_disclosure": {
+    "harness": "pi",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result": "All public declarations audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe.",
+    "audit_result_en": "All public declarations audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe.",
+    "audit_result_zh": "所有公开声明经 `#print axioms` 审计仅依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "Boltz.entropyTerm_nonneg",
+      "Boltz.entropyTerm_mul",
+      "Boltz.entropyTerm_le_one_sub_self",
+      "Boltz.entropyTerm_lt_one_sub_self",
+      "Boltz.entropyTerm_eq_one_sub_self_iff",
+      "Boltz.entropyTerm_inv",
+      "Boltz.entropyTerm_mix",
+      "Boltz.stateCount_nonneg",
+      "Boltz.stateCount_pos",
+      "Boltz.sum_const_univ",
+      "Boltz.sum_entropyTerm_eq",
+      "Boltz.sum_one_sub_mul",
+      "Boltz.sum_entropyTerm_le_log",
+      "Boltz.sum_entropyTerm_lt_log",
+      "Boltz.entropyDeficit_nonneg",
+      "Boltz.sum_entropyDeficit",
+      "Boltz.sum_entropyTerm_eq_log_iff"
+    ],
+    "definitions": [
+      "Boltz.entropyTerm",
+      "Boltz.shannonEntropy",
+      "Boltz.gibbsEntropy",
+      "Boltz.boltzmannEntropy",
+      "Boltz.uniformDist",
+      "Boltz.stateCount",
+      "Boltz.entropyDeficit",
+      "Boltz.twoState",
+      "Boltz.diracZero",
+      "Boltz.diracOne"
+    ],
+    "main_theorems": [
+      "Boltz.gibbsEntropy_max_uniform",
+      "Boltz.gibbsEntropy_uniform",
+      "Boltz.gibbsEntropy_le_boltzmann",
+      "Boltz.gibbsEntropy_lt_boltzmann",
+      "Boltz.gibbsEntropy_eq_boltzmann_iff",
+      "Boltz.gibbsEntropy_mix_ge",
+      "Boltz.ensemble_entropy_le",
+      "Boltz.ensemble_entropy_eq_iff"
+    ],
+    "nontriviality_checks": [
+      "Boltz.nontriviality_uniform_is_prob",
+      "Boltz.nontriviality_uniform_two",
+      "Boltz.nontriviality_two_state_strict",
+      "Boltz.nontriviality_mix_strict"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The microscopic state space is fixed, finite and nonempty: represented in Lean by `[Fintype ι]` and `[Nonempty ι]`, so `Ω = Fintype.card ι ≥ 1`.",
+        "statement_zh": "微观状态空间固定且为有限非空集合：Lean 中以 `[Fintype ι]` 与 `[Nonempty ι]` 表示，故 `Ω = Fintype.card ι ≥ 1`。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Probabilities are normalized: `∑ i, p i = 1`.",
+        "statement_zh": "概率归一：`∑ i, p i = 1`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "Probabilities are nonnegative: `∀ i, 0 ≤ p i`.",
+        "statement_zh": "概率非负：`∀ i, 0 ≤ p i`。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "Boltzmann's constant is positive: the upper bound only needs `0 ≤ k_B`, while uniqueness and strict inequalities need `0 < k_B`; each theorem carries this as an explicit hypothesis.",
+        "statement_zh": "Boltzmann 常数为正：最大上界只需 `0 ≤ k_B`，唯一性与严格不等式需要 `0 < k_B`；每个定理都把该条件写成显式假设。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "Restricted to discrete finite state spaces; continuum and quantum versions require suitable measures or density operators and are not claimed.",
+        "statement_zh": "仅限离散有限状态空间；连续与量子情形需要相应测度或密度算符，工件不作声称。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "Mixing parameter range: `0 ≤ lam ≤ 1`.",
+        "statement_zh": "混合参数范围：`0 ≤ lam ≤ 1`。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "Boltz.entropyTerm",
+        "role_en": "The Gibbs-entropy summand `-x log x` (Mathlib's `Real.negMulLog`), which implements `0 log 0 = 0`.",
+        "role_zh": "逐项 Gibbs 熵 `-x log x`（即 `Real.negMulLog`），内建约定 `0 log 0 = 0`。",
+        "signature": "(x : ℝ) : ℝ",
+        "units_en": "Dimensionless (nats); multiplying by `k_B` yields energy per temperature.",
+        "units_zh": "无量纲（概率的对数项，单位为 nat）；乘以 `k_B` 后为能量每温度。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "Boltz.shannonEntropy",
+        "role_en": "Shannon term `S_G/k_B = ∑_i -p_i log p_i` with `0 log 0 = 0`.",
+        "role_zh": "Shannon 项 `S_G/k_B = ∑_i -p_i log p_i`，`0 log 0 = 0`。",
+        "signature": "p : ι → ℝ : ℝ",
+        "units_en": "Nats (natural-log information units).",
+        "units_zh": "nat（以自然对数计的信息单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "Boltz.gibbsEntropy",
+        "role_en": "Gibbs entropy `S_G = -k_B ∑_i p_i log p_i`.",
+        "role_zh": "Gibbs 熵 `S_G = -k_B ∑_i p_i log p_i`。",
+        "signature": "(kB : ℝ) (p : ι → ℝ) : ℝ",
+        "units_en": "Energy per temperature (same unit system as `k_B`), natural logarithm.",
+        "units_zh": "能量每温度（与 `k_B` 同单位制）；以自然对数计。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "name": "Boltz.boltzmannEntropy",
+        "role_en": "Boltzmann entropy `S = k_B log Ω`.",
+        "role_zh": "Boltzmann 熵 `S = k_B log Ω`。",
+        "signature": "(kB : ℝ) (Ω : ℕ) : ℝ",
+        "units_en": "Energy per temperature; `log` is the natural logarithm.",
+        "units_zh": "能量每温度；`log` 为自然对数。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "Boltz.uniformDist",
+        "role_en": "Microcanonical uniform distribution `p_i = 1/Ω` with `Ω = Fintype.card ι`.",
+        "role_zh": "微正则均匀分布 `p_i = 1/Ω`，`Ω = Fintype.card ι`。",
+        "signature": "(ι : Type*) [Fintype ι] : ι → ℝ",
+        "units_en": "Dimensionless probabilities.",
+        "units_zh": "无量纲概率。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "Boltz.stateCount",
+        "role_en": "The microstate count `Ω` as a real number, `(Fintype.card ι : ℝ)`.",
+        "role_zh": "微观状态数 `Ω` 的实数形式 `(Fintype.card ι : ℝ)`。",
+        "signature": "(ι : Type*) [Fintype ι] : ℝ",
+        "units_en": "Dimensionless count.",
+        "units_zh": "无量纲计数。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "Boltz.entropyDeficit",
+        "role_en": "Pointwise Gibbs slack `d_i = (1 - Ω p_i) - (-Ω p_i log (Ω p_i))`, nonnegative and zero exactly at `p_i = 1/Ω`.",
+        "role_zh": "逐点 Gibbs 松弛量 `d_i = (1 - Ω p_i) - (-Ω p_i log (Ω p_i))`，非负且恰在 `p_i = 1/Ω` 时为零。",
+        "signature": "(p : ι → ℝ) (i : ι) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "Boltz.twoState",
+        "role_en": "Two-state distribution `(1/4, 3/4)` used as a non-triviality witness.",
+        "role_zh": "非平凡性见证用二态分布 `(1/4, 3/4)`。",
+        "signature": ": Fin 2 → ℝ",
+        "units_en": "Dimensionless probabilities.",
+        "units_zh": "无量纲概率。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "Boltz.diracZero",
+        "role_en": "Point mass `(1, 0)` used as a non-triviality witness.",
+        "role_zh": "非平凡性见证用点质量 `(1, 0)`。",
+        "signature": ": Fin 2 → ℝ",
+        "units_en": "Dimensionless probabilities.",
+        "units_zh": "无量纲概率。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "Boltz.diracOne",
+        "role_en": "Point mass `(0, 1)` used as a non-triviality witness.",
+        "role_zh": "非平凡性见证用点质量 `(0, 1)`。",
+        "signature": ": Fin 2 → ℝ",
+        "units_en": "Dimensionless probabilities.",
+        "units_zh": "无量纲概率。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "kB : ℝ, 0 < kB（A4）",
+          "[Nonempty ι]，即 Ω ≥ 1（A1）",
+          "p : ι → ℝ，0 ≤ p i（A3）",
+          "∑ i, p i = 1（A2）"
+        ],
+        "name": "Boltz.gibbsEntropy_max_uniform",
+        "proof_type": "theorem; 组合最大熵界、唯一性与 Boltzmann 取值",
+        "proof_type_en": "theorem; combines the maximum bound, the uniqueness statement and the Boltzmann value",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] {kB : ℝ} (hkB : 0 < kB) [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i = 1) : gibbsEntropy kB p ≤ gibbsEntropy kB (uniformDist ι) ∧ (gibbsEntropy kB p = gibbsEntropy kB (uniformDist ι) ↔ p = uniformDist ι) ∧ gibbsEntropy kB (uniformDist ι) = boltzmannEntropy kB (Fintype.card ι)",
+        "summary_en": "On a finite state space with Ω states, among all normalized nonnegative distributions the Gibbs entropy is maximized at the uniform distribution `p_i = 1/Ω`, equality holds exactly for that distribution, and the maximum value is `k_B log Ω`.",
+        "summary_zh": "在含 Ω 个状态的有限状态空间上，所有归一化非负分布中 Gibbs 熵在均匀分布 `p_i = 1/Ω` 处取得最大值，等号当且仅当该分布就是均匀分布，且该最大值为 `k_B log Ω`。"
+      },
+      {
+        "explicit_assumptions": [
+          "[Nonempty ι]，即 Ω ≥ 1（A1）"
+        ],
+        "name": "Boltz.gibbsEntropy_uniform",
+        "proof_type": "theorem; 逐项计算 `-Ω⁻¹ log Ω⁻¹ = Ω⁻¹ log Ω` 后求和",
+        "proof_type_en": "theorem; sums the summand identity `-Ω⁻¹ log Ω⁻¹ = Ω⁻¹ log Ω`",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (kB : ℝ) [Nonempty ι] : gibbsEntropy kB (uniformDist ι) = boltzmannEntropy kB (Fintype.card ι)",
+        "summary_en": "The uniform distribution over Ω equiprobable accessible microstates has Gibbs entropy exactly equal to the Boltzmann entropy `k_B log Ω`.",
+        "summary_zh": "Ω 个等概率可及微观状态上的均匀分布，其 Gibbs 熵恰为 Boltzmann 熵 `k_B log Ω`。"
+      },
+      {
+        "explicit_assumptions": [
+          "kB : ℝ, 0 ≤ kB（A4）",
+          "[Nonempty ι]（A1）",
+          "0 ≤ p i（A3）",
+          "∑ i, p i = 1（A2）"
+        ],
+        "name": "Boltz.gibbsEntropy_le_boltzmann",
+        "proof_type": "theorem; 由逐项 Gibbs 不等式 `-x log x ≤ 1 - x` 求和得到",
+        "proof_type_en": "theorem; obtained by summing the summand Gibbs inequality `-x log x ≤ 1 - x`",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] {kB : ℝ} (hkB : 0 ≤ kB) [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i = 1) : gibbsEntropy kB p ≤ boltzmannEntropy kB (Fintype.card ι)",
+        "summary_en": "The Gibbs entropy of any normalized discrete distribution is at most `k_B log Ω` (summed form of Gibbs' inequality).",
+        "summary_zh": "任意归一化离散分布的 Gibbs 熵不超过 `k_B log Ω`（Gibbs 不等式的求和形式）。"
+      },
+      {
+        "explicit_assumptions": [
+          "kB : ℝ, 0 < kB（A4）",
+          "[Nonempty ι]（A1）",
+          "0 ≤ p i（A3）",
+          "∑ i, p i = 1（A2）",
+          "存在某状态 p i ≠ 1/Ω"
+        ],
+        "name": "Boltz.gibbsEntropy_lt_boltzmann",
+        "proof_type": "theorem; 逐项严格 Gibbs 不等式之和",
+        "proof_type_en": "theorem; sum of the strict summand Gibbs inequalities",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] {kB : ℝ} (hkB : 0 < kB) [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i = 1) (hne : ∃ i, p i ≠ (stateCount ι)⁻¹) : gibbsEntropy kB p < boltzmannEntropy kB (Fintype.card ι)",
+        "summary_en": "If some state probability deviates from `1/Ω`, the Gibbs entropy is strictly below `k_B log Ω`.",
+        "summary_zh": "若某状态的概率偏离 `1/Ω`，则 Gibbs 熵严格小于 `k_B log Ω`。"
+      },
+      {
+        "explicit_assumptions": [
+          "kB : ℝ, 0 < kB（A4）",
+          "[Nonempty ι]（A1）",
+          "0 ≤ p i（A3）",
+          "∑ i, p i = 1（A2）"
+        ],
+        "name": "Boltz.gibbsEntropy_eq_boltzmann_iff",
+        "proof_type": "theorem; 由熵亏空非负且和为零推出每个亏空为零",
+        "proof_type_en": "theorem; nonnegative entropy deficits with zero total force every deficit to vanish",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] {kB : ℝ} (hkB : 0 < kB) [Nonempty ι] (p : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hsum : ∑ i, p i = 1) : gibbsEntropy kB p = boltzmannEntropy kB (Fintype.card ι) ↔ ∀ i, p i = (stateCount ι)⁻¹",
+        "summary_en": "The Gibbs entropy equals `k_B log Ω` if and only if the distribution is uniform, `p_i = 1/Ω`.",
+        "summary_zh": "Gibbs 熵等于 `k_B log Ω` 当且仅当分布为均匀分布 `p_i = 1/Ω`。"
+      },
+      {
+        "explicit_assumptions": [
+          "kB : ℝ, 0 ≤ kB（A4）",
+          "0 ≤ p i, 0 ≤ q i（A3）",
+          "0 ≤ lam ≤ 1（A6）"
+        ],
+        "name": "Boltz.gibbsEntropy_mix_ge",
+        "proof_type": "theorem; 由 `Real.concaveOn_negMulLog` 的逐点凹性求和",
+        "proof_type_en": "theorem; sum of the pointwise concavity from `Real.concaveOn_negMulLog`",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] {kB : ℝ} (hkB : 0 ≤ kB) (p q : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i, 0 ≤ q i) {lam : ℝ} (hlam0 : 0 ≤ lam) (hlam1 : lam ≤ 1) : lam * gibbsEntropy kB p + (1 - lam) * gibbsEntropy kB q ≤ gibbsEntropy kB (fun i => lam * p i + (1 - lam) * q i)",
+        "summary_en": "The Gibbs entropy is concave in the distribution: `S_G[λp+(1-λ)q] ≥ λS_G[p]+(1-λ)S_G[q]` for `0 ≤ λ ≤ 1`.",
+        "summary_zh": "Gibbs 熵关于概率分布是凹的：`S_G[λp+(1-λ)q] ≥ λS_G[p]+(1-λ)S_G[q]`，`0 ≤ λ ≤ 1`。"
+      },
+      {
+        "explicit_assumptions": [
+          "E : ChemLean.Kernel.DiscreteEnsemble ι（kernel 结构，自带正简并度与正逆温度）",
+          "kB : ℝ, 0 < kB（A4）"
+        ],
+        "name": "Boltz.ensemble_entropy_le",
+        "proof_type": "theorem; 把主上界实例化到 kernel 的 `DiscreteEnsemble.prob`",
+        "proof_type_en": "theorem; instantiates the main bound at the kernel's `DiscreteEnsemble.prob`",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (E : ChemLean.Kernel.DiscreteEnsemble ι) {kB : ℝ} (hkB : 0 < kB) : gibbsEntropy kB E.prob ≤ boltzmannEntropy kB (Fintype.card ι)",
+        "summary_en": "The kernel canonical-ensemble Boltzmann probabilities form a normalized distribution, so their Gibbs entropy is at most `k_B log Ω`; this is a bridge theorem on the kernel interface.",
+        "summary_zh": "kernel 正则系综的 Boltzmann 概率构成归一化分布，故其 Gibbs 熵不超过 `k_B log Ω`；这是 kernel 接口上的桥接定理。"
+      },
+      {
+        "explicit_assumptions": [
+          "E : ChemLean.Kernel.DiscreteEnsemble ι",
+          "kB : ℝ, 0 < kB（A4）"
+        ],
+        "name": "Boltz.ensemble_entropy_eq_iff",
+        "proof_type": "theorem; 把唯一性实例化到 kernel 的 `DiscreteEnsemble.prob`",
+        "proof_type_en": "theorem; instantiates uniqueness at the kernel's `DiscreteEnsemble.prob`",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (E : ChemLean.Kernel.DiscreteEnsemble ι) {kB : ℝ} (hkB : 0 < kB) : (gibbsEntropy kB E.prob = boltzmannEntropy kB (Fintype.card ι) ↔ ∀ i, E.prob i = (stateCount ι)⁻¹)",
+        "summary_en": "The Gibbs entropy of the kernel canonical ensemble reaches `k_B log Ω` exactly when all its Boltzmann probabilities equal `1/Ω`.",
+        "summary_zh": "kernel 正则系综的 Gibbs 熵达到 `k_B log Ω` 当且仅当其 Boltzmann 概率全为 `1/Ω`。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Boltzmann's constant; the bound and concavity require only `0 ≤ kB`, while uniqueness and strict inequalities require `0 < kB`; no numerical value is fixed.",
+        "constraint_zh": "Boltzmann 常数；上界与凹性只需 `0 ≤ kB`，唯一性与严格不等式需 `0 < kB`；数值不作固定。",
+        "name": "kB",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Number of accessible microstates, `Ω = Fintype.card ι ≥ 1` (nonempty finite state space).",
+        "constraint_zh": "可及微观状态数，`Ω = Fintype.card ι ≥ 1`（非空有限状态空间）。",
+        "name": "Ω",
+        "type": "ℕ（经 `stateCount` 视为 ℝ）"
+      },
+      {
+        "constraint_en": "Probability distribution: `∀ i, 0 ≤ p i`, with `∑ i, p i = 1` required in the maximum/uniqueness theorems; the concavity theorem only requires pointwise nonnegativity.",
+        "constraint_zh": "概率分布：`∀ i, 0 ≤ p i`，并在最大值/唯一性定理中要求 `∑ i, p i = 1`；凹性定理只要求逐点非负。",
+        "name": "p",
+        "type": "ι → ℝ"
+      },
+      {
+        "constraint_en": "Mixing parameter, `0 ≤ lam ≤ 1`.",
+        "constraint_zh": "混合参数，`0 ≤ lam ≤ 1`。",
+        "name": "lam",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions_en": "`k_B` and the entropies `S_G`, `S` use one coherent unit system: `k_B` is energy per temperature and the entropies are energy per temperature; probabilities and `Ω` are dimensionless; logarithms are natural (information unit: nat). Lean performs only real-algebraic and order reasoning, with no unit conversion and no standard/reference state (this theory needs no thermodynamic reference state).",
+    "units_conventions_zh": "`k_B` 与熵 `S_G`、`S` 取同一连贯单位制：`k_B` 为能量每温度，熵为能量每温度；概率与 `Ω` 无量纲；对数为自然对数（信息单位 nat）。Lean 只在实数上做代数与不等式推理，不做单位换算，也不涉及标准态或参考态（本理论不需要热力学参考态）。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.StatMech"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Boltzmann–Gibbs Statistical Entropy",
+  "name_en": "Boltzmann–Gibbs Statistical Entropy",
+  "name_zh": "Boltzmann–Gibbs统计熵",
+  "primary_declaration": "Boltz.gibbsEntropy_max_uniform",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "Boltz.entropyTerm",
+    "Boltz.shannonEntropy",
+    "Boltz.gibbsEntropy",
+    "Boltz.boltzmannEntropy",
+    "Boltz.uniformDist",
+    "Boltz.stateCount",
+    "Boltz.entropyDeficit",
+    "Boltz.twoState",
+    "Boltz.diracZero",
+    "Boltz.diracOne"
+  ],
+  "relation_relevant_results": [
+    "Boltz.gibbsEntropy_max_uniform",
+    "Boltz.gibbsEntropy_uniform",
+    "Boltz.gibbsEntropy_eq_boltzmann_iff",
+    "Boltz.gibbsEntropy_mix_ge",
+    "Boltz.ensemble_entropy_le"
+  ],
+  "self_check": {
+    "commands": [
+      "./selfcheck.sh",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean Audit.lean"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "log_file": "self_check.log",
+    "result": "PASS: all modules compile with exit 0; forbidden-token and umbrella-import scans are clean; the axiom audit shows only [propext, Classical.choice, Quot.sound].",
+    "result_en": "PASS: all modules compile with exit 0; forbidden-token and umbrella-import scans are clean; the axiom audit shows only [propext, Classical.choice, Quot.sound].",
+    "result_zh": "PASS：所有模块编译成功（exit 0）；禁止构造与全量 Mathlib 导入扫描均干净；公理审计仅显示 [propext, Classical.choice, Quot.sound]。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "c23dbfb39eba591e269abc0f8c7f02633f879b95b58647af2949866dee5ec3e6",
+  "task_id": "job_f76e8f0a63d58510c41aba3b",
+  "theory_no": "TH-000123",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

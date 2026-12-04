@@ -1,0 +1,186 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "理论卡把 `k_B` 写作 Boltzmann 常数但未显式声明其正性。最大值上界只需 `0 ≤ k_B`，而唯一性（`gibbsEntropy_eq_boltzmann_iff`）与严格不等式（`gibbsEntropy_lt_boltzmann`）需要 `0 < k_B`。工件把该条件作为每条定理的显式假设 `hkB`，未隐藏进结构或类型类。",
+      "description_en": "The card writes `k_B` as Boltzmann's constant but does not explicitly assert its positivity. The maximum bound only needs `0 ≤ k_B`, whereas uniqueness (`gibbsEntropy_eq_boltzmann_iff`) and the strict inequality (`gibbsEntropy_lt_boltzmann`) need `0 < k_B`. The artifact carries this as an explicit hypothesis `hkB` in every theorem; it is not hidden in a structure or typeclass.",
+      "affected_results": [
+        "Boltz.gibbsEntropy_le_boltzmann",
+        "Boltz.gibbsEntropy_lt_boltzmann",
+        "Boltz.gibbsEntropy_eq_boltzmann_iff",
+        "Boltz.gibbsEntropy_max_uniform",
+        "Boltz.ensemble_entropy_le",
+        "Boltz.ensemble_entropy_eq_iff",
+        "Boltz.nontriviality_uniform_two",
+        "Boltz.nontriviality_two_state_strict"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "约定 `0 log 0 = 0`。Lean 的 `Real.log 0 = 0`，因此 Mathlib 的 `Real.negMulLog x = -x log x` 在 `x = 0` 处自动取值为 `0`，与理论卡约定一致；工件通过 `Boltz.entropyTerm` 显式命名该约定，未另行引入分段定义。",
+      "description_en": "The convention `0 log 0 = 0`. Lean has `Real.log 0 = 0`, so Mathlib's `Real.negMulLog x = -x log x` automatically takes the value `0` at `x = 0`, matching the card's convention; the artifact gives this convention a dedicated name `Boltz.entropyTerm` instead of introducing a separate piecewise definition.",
+      "affected_results": [
+        "Boltz.entropyTerm",
+        "Boltz.shannonEntropy",
+        "Boltz.gibbsEntropy",
+        "Boltz.gibbsEntropy_uniform",
+        "Boltz.gibbsEntropy_max_uniform"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "理论卡限定于离散有限微观状态空间与归一化概率，并明确说明连续与量子版本需要相应测度或密度算符。工件只对 `[Fintype ι]`、`[Nonempty ι]` 与 `∑ p = 1` 的分布作声称，不包含连续（测度）或量子（密度算符）版本。",
+      "description_en": "The card restricts to discrete finite microscopic state spaces with normalized probabilities and states explicitly that continuum and quantum versions require suitable measures or density operators. The artifact only makes claims for `[Fintype ι]`, `[Nonempty ι]` and distributions with `∑ p = 1`; no continuum (measure) or quantum (density operator) version is included.",
+      "affected_results": [
+        "Boltz.gibbsEntropy",
+        "Boltz.gibbsEntropy_uniform",
+        "Boltz.gibbsEntropy_max_uniform",
+        "Boltz.gibbsEntropy_mix_ge"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡把 `S_G` 与热力学熵联系起来（“Statistical entropy connects ... with thermodynamic entropy”）。工件只证明 `S_G` 作为概率泛函的数学性质，以及它等于 `k_B log Ω` 的微正则情形；不引入温度、热容或热量，也不声称 `S_G` 等于任何可测热力学熵。",
+      "description_en": "The card links `S_G` with thermodynamic entropy (\"Statistical entropy connects ... with thermodynamic entropy\"). The artifact only proves mathematical properties of `S_G` as a functional of probability, together with its microcanonical value `k_B log Ω`; it introduces no temperature, heat capacity or heat, and does not assert that `S_G` equals any measured thermodynamic entropy.",
+      "affected_results": [
+        "Boltz.gibbsEntropy_max_uniform",
+        "Boltz.gibbsEntropy_uniform",
+        "Boltz.ensemble_entropy_le"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "Boltz.gibbsEntropy_max_uniform",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`kB : ℝ` 且 `0 < kB`（Boltzmann 常数正性，见 premise_gaps 的 convention 项）",
+      "`[Fintype ι] [Nonempty ι]`：固定、有限、非空的微观状态空间，`Ω = Fintype.card ι ≥ 1`",
+      "`p : ι → ℝ` 且 `∀ i, 0 ≤ p i`（概率非负）",
+      "`∑ i, p i = 1`（概率归一）"
+    ],
+    "assumptions_en": [
+      "`kB : ℝ` with `0 < kB` (positivity of Boltzmann's constant, see the convention item in premise_gaps)",
+      "`[Fintype ι] [Nonempty ι]`: a fixed, finite, nonempty microscopic state space, `Ω = Fintype.card ι ≥ 1`",
+      "`p : ι → ℝ` with `∀ i, 0 ≤ p i` (nonnegative probabilities)",
+      "`∑ i, p i = 1` (normalized probabilities)"
+    ],
+    "summary_zh": "在 `Ω` 个状态的有限状态空间上，对任意归一化非负分布 `p`：`S_G[p] ≤ S_G[1/Ω]`，等号当且仅当 `p = 1/Ω`，且 `S_G[1/Ω] = k_B log Ω`。这同时给出 Boltzmann 微正则公式、最大熵原理与最大点唯一性。",
+    "summary_en": "On a finite state space with `Ω` states, for every normalized nonnegative distribution `p`: `S_G[p] ≤ S_G[1/Ω]`, with equality exactly when `p = 1/Ω`, and `S_G[1/Ω] = k_B log Ω`. This yields Boltzmann's microcanonical formula, the maximum-entropy principle, and uniqueness of the maximizer in one statement."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对 Ω 个等概率可及微观状态，Boltzmann 熵为 `S = k_B ln Ω`。",
+      "card_statement_en": "For Ω equiprobable accessible microstates, the Boltzmann entropy is `S = k_B ln Ω`.",
+      "lean_declaration": "Boltz.gibbsEntropy_uniform",
+      "mapping_zh": "把均匀分布 `uniformDist ι`（`p_i = 1/Ω`）代入 Gibbs 熵定义，逐项化简 `-(1/Ω)log(1/Ω) = (1/Ω)log Ω` 后求和，得到 `gibbsEntropy kB (uniformDist ι) = boltzmannEntropy kB (Fintype.card ι)`，即 `S = k_B log Ω`。",
+      "mapping_en": "Substituting the uniform distribution `uniformDist ι` (`p_i = 1/Ω`) into the Gibbs entropy and summing the simplified summands `-(1/Ω)log(1/Ω) = (1/Ω)log Ω` gives `gibbsEntropy kB (uniformDist ι) = boltzmannEntropy kB (Fintype.card ι)`, i.e. `S = k_B log Ω`."
+    },
+    {
+      "card_statement_zh": "更一般地，对归一化离散分布 `{p_i}`，Gibbs 熵为 `S_G = -k_B ∑ p_i ln p_i`，并约定 `0 ln 0 = 0`。",
+      "card_statement_en": "More generally, for a normalized discrete distribution `{p_i}`, the Gibbs entropy is `S_G = -k_B ∑ p_i ln p_i` with `0 ln 0 = 0`.",
+      "lean_declaration": "Boltz.gibbsEntropy",
+      "mapping_zh": "`Boltz.gibbsEntropy kB p = kB * ∑ i, Boltz.entropyTerm (p i)`，其中 `Boltz.entropyTerm = Real.negMulLog` 实现 `-x log x` 且自动满足 `0 log 0 = 0`（因为 `Real.log 0 = 0`）。",
+      "mapping_en": "`Boltz.gibbsEntropy kB p = kB * ∑ i, Boltz.entropyTerm (p i)`, where `Boltz.entropyTerm = Real.negMulLog` realizes `-x log x` and automatically satisfies `0 log 0 = 0` (because `Real.log 0 = 0`)."
+    },
+    {
+      "card_statement_zh": "在含 Ω 个状态的有限集合上，所有概率分布中仅 `p_i = 1/Ω` 使 `S_G` 取得最大值 `k_B ln Ω`。",
+      "card_statement_en": "Among all probability distributions supported on a finite set of Ω states, `S_G` is maximized uniquely by `p_i = 1/Ω`, whose value is `k_B ln Ω`.",
+      "lean_declaration": "Boltz.gibbsEntropy_max_uniform",
+      "mapping_zh": "主定理同时给出三部分：上界 `gibbsEntropy kB p ≤ gibbsEntropy kB (uniformDist ι)`、等号刻画 `… ↔ p = uniformDist ι`、以及最大值 `gibbsEntropy kB (uniformDist ι) = boltzmannEntropy kB (Fintype.card ι)`。上界来自 `sum_entropyTerm_le_log`（Gibbs 不等式求和），唯一性来自 `sum_entropyTerm_eq_log_iff`（逐点亏空非负且和为零）。",
+      "mapping_en": "The main theorem gives all three parts at once: the upper bound `gibbsEntropy kB p ≤ gibbsEntropy kB (uniformDist ι)`, the equality characterization `… ↔ p = uniformDist ι`, and the value `gibbsEntropy kB (uniformDist ι) = boltzmannEntropy kB (Fintype.card ι)`. The bound comes from `sum_entropyTerm_le_log` (summed Gibbs' inequality) and uniqueness from `sum_entropyTerm_eq_log_iff` (nonnegative pointwise deficits with zero total)."
+    },
+    {
+      "card_statement_zh": "凹性给出 `0 ≤ λ ≤ 1` 时 `S_G[λp+(1-λ)q] ≥ λ S_G[p] + (1-λ) S_G[q]`。",
+      "card_statement_en": "Concavity gives `S_G[λp+(1-λ)q] ≥ λ S_G[p] + (1-λ) S_G[q]` for `0 ≤ λ ≤ 1`.",
+      "lean_declaration": "Boltz.gibbsEntropy_mix_ge",
+      "mapping_zh": "逐点使用 `entropyTerm_mix`（由 `Real.concaveOn_negMulLog` 得到 `-x log x` 在 `[0,∞)` 上的凹性），求和后乘以非负的 `k_B`，得到分布层面的凹性不等式。",
+      "mapping_en": "Applying `entropyTerm_mix` pointwise (concavity of `-x log x` on `[0,∞)` from `Real.concaveOn_negMulLog`), summing, and multiplying by the nonnegative `k_B` yields the distribution-level concavity inequality."
+    },
+    {
+      "card_statement_zh": "这些恒等式假设微观状态空间固定且概率归一（卡片对适用范围的说明）。",
+      "card_statement_en": "These identities assume a fixed microscopic state space and normalized probabilities (the card's scope statement).",
+      "lean_declaration": "Boltz.ensemble_entropy_le",
+      "mapping_zh": "把卡片要求的“固定状态空间 + 归一概率”实例化到共享 kernel 的 `ChemLean.Kernel.DiscreteEnsemble`：其 `prob` 字段已被 kernel 证明满足 `sum_prob_eq_one` 与 `prob_pos`，因此直接得到 `gibbsEntropy kB E.prob ≤ boltzmannEntropy kB (Fintype.card ι)`。",
+      "mapping_en": "The card's requirement of a fixed state space with normalized probabilities is instantiated on the shared kernel structure `ChemLean.Kernel.DiscreteEnsemble`: the kernel already proves `sum_prob_eq_one` and `prob_pos` for its `prob` field, so `gibbsEntropy kB E.prob ≤ boltzmannEntropy kB (Fintype.card ι)` follows directly."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Boltz.nontriviality_uniform_is_prob",
+      "kind": "satisfiability_witness",
+      "detail_zh": "在 `Ω = 2`（`Fin 2`）上验证主定理的假设可同时满足：`∀ i, 0 ≤ uniformDist (Fin 2) i` 且 `∑ i, uniformDist (Fin 2) i = 1`。这说明主定理的假设集非空，结论不是空真。",
+      "detail_en": "Verifies at `Ω = 2` (`Fin 2`) that the main theorem's hypotheses are simultaneously satisfiable: `∀ i, 0 ≤ uniformDist (Fin 2) i` and `∑ i, uniformDist (Fin 2) i = 1`. Hence the hypothesis set is nonempty and the main statement is not vacuously true."
+    },
+    {
+      "check": "Boltz.nontriviality_uniform_two",
+      "kind": "value_witness",
+      "detail_zh": "二态均匀分布的 Gibbs 熵恰为 `kB * Real.log 2`，且当 `0 < kB` 时严格为正（用 `Real.log_pos`）。这证明最大熵值不是恒为零或退化值，且该等式不是定义展开（需要 `Real.log 2 > 0`）。",
+      "detail_en": "The Gibbs entropy of the two-state uniform distribution is exactly `kB * Real.log 2`, and is strictly positive when `0 < kB` (via `Real.log_pos`). This shows the maximum value is neither identically zero nor degenerate, and the identity is not a mere definitional unfolding (it needs `Real.log 2 > 0`)."
+    },
+    {
+      "check": "Boltz.nontriviality_two_state_strict",
+      "kind": "strict_inequality_witness",
+      "detail_zh": "具体非均匀分布 `twoState = (1/4, 3/4)` 满足归一与非负，但 `gibbsEntropy kB twoState < gibbsEntropy kB (uniformDist (Fin 2))`（`0 < kB`）。这把 `gibbsEntropy_lt_boltzmann` 与最大点唯一性落在一个可计算的具体状态上，排除“所有分布都相等”的退化情形。",
+      "detail_en": "The concrete non-uniform distribution `twoState = (1/4, 3/4)` is nonnegative and normalized, yet `gibbsEntropy kB twoState < gibbsEntropy kB (uniformDist (Fin 2))` for `0 < kB`. This instantiates `gibbsEntropy_lt_boltzmann` and the uniqueness of the maximizer at a computable distribution, ruling out the degenerate case where all distributions tie."
+    },
+    {
+      "check": "Boltz.nontriviality_mix_strict",
+      "kind": "strict_inequality_witness",
+      "detail_zh": "以 `λ = 1/2` 混合两个点质量 `diracZero = (1,0)`、`diracOne = (0,1)` 得均匀分布：两端 Gibbs 熵均为 `0`，混合后为 `Real.log 2 > 0`，故凹性不等式在该点严格成立。这说明凹性定理有实质内容，而非仅 `0 ≤ 0` 形式的平凡等式。",
+      "detail_en": "Mixing the two point masses `diracZero = (1,0)` and `diracOne = (0,1)` with `λ = 1/2` yields the uniform distribution: both endpoints have Gibbs entropy `0`, while the mixture has entropy `Real.log 2 > 0`, so the concavity inequality is strict at this point. This shows the concavity theorem is substantive rather than a trivial `0 ≤ 0` identity."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "`Boltz.entropyTerm` 直接复用 Mathlib 的 `Real.negMulLog`（位于 `Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean`），而不是本地重写 `-x log x`；该定义自带 `negMulLog_zero`、`negMulLog_mul`、`negMulLog_le_one_sub_self`、`negMulLog_lt_one_sub_self` 与 `concaveOn_negMulLog`，正是本理论所需的全部工具。",
+      "decision_en": "`Boltz.entropyTerm` reuses Mathlib's `Real.negMulLog` (from `Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean`) rather than re-implementing `-x log x` locally; that definition ships `negMulLog_zero`, `negMulLog_mul`, `negMulLog_le_one_sub_self`, `negMulLog_lt_one_sub_self` and `concaveOn_negMulLog`, which are exactly the tools this theory needs."
+    },
+    {
+      "decision_zh": "`Ω` 用 `Boltz.stateCount ι = (Fintype.card ι : ℝ)` 统一表示，`uniformDist ι` 定义为常值 `((Fintype.card ι : ℝ))⁻¹`；这样状态空间可以是任意有限类型（不限于 `Fin n`），便于直接承接 kernel 的 `DiscreteEnsemble`。",
+      "decision_en": "`Ω` is uniformly represented by `Boltz.stateCount ι = (Fintype.card ι : ℝ)` and `uniformDist ι` is the constant `((Fintype.card ι : ℝ))⁻¹`; this lets the state space be any finite type (not just `Fin n`), so the kernel's `DiscreteEnsemble` can be used directly."
+    },
+    {
+      "decision_zh": "最大熵上界采用“逐项 Gibbs 不等式 `-x log x ≤ 1 - x` 作用于 `x = Ω p_i` + 标度恒等式 `∑ -Ωp_i log(Ωp_i) = Ω∑-p_i log p_i - Ω log Ω`”的路线，等价于 Gibbs/KL 不等式但不需要引入 KL 散度或测度论；唯一性通过逐点亏空 `Boltz.entropyDeficit` 的非负性与和为零来刻画。",
+      "decision_en": "The maximum-entropy bound follows the route \"apply the summand Gibbs inequality `-x log x ≤ 1 - x` at `x = Ω p_i` and use the scaling identity `∑ -Ωp_i log(Ωp_i) = Ω∑-p_i log p_i - Ω log Ω`\", which is equivalent to Gibbs'/KL inequality but needs no KL divergence or measure theory; uniqueness is characterized by nonnegativity and zero total of the pointwise deficit `Boltz.entropyDeficit`."
+    },
+    {
+      "decision_zh": "`gibbsEntropy kB p` 分解为 `kB * shannonEntropy p`，使“每 `k_B` 的 Shannon 项”与“完整 Gibbs 熵”两个层次都可被后续关系分析引用（例如 `sum_entropyTerm_eq_log_iff` 与 `gibbsEntropy_eq_boltzmann_iff`）。",
+      "decision_en": "`gibbsEntropy kB p` is factored as `kB * shannonEntropy p`, so both the \"Shannon term per `k_B`\" and the \"full Gibbs entropy\" levels can be referenced by later relation analysis (e.g. `sum_entropyTerm_eq_log_iff` and `gibbsEntropy_eq_boltzmann_iff`)."
+    },
+    {
+      "decision_zh": "kernel-1.0.0 的 `ChemLean.Kernel.StatMech` 只提供 `DiscreteEnsemble`（能量、简并度、逆温度、Boltzmann 权重、配分函数与归一化概率），没有熵泛函；因此 `entropyTerm`/`shannonEntropy`/`gibbsEntropy`/`boltzmannEntropy` 作为本地 provisional 定义登记，同时用 `ensemble_entropy_le`/`ensemble_entropy_eq_iff` 把主结果实例化到 kernel 结构上。",
+      "decision_en": "kernel-1.0.0's `ChemLean.Kernel.StatMech` only provides `DiscreteEnsemble` (energies, degeneracies, inverse temperature, Boltzmann weights, partition function and normalized probabilities) and has no entropy functional; hence `entropyTerm`/`shannonEntropy`/`gibbsEntropy`/`boltzmannEntropy` are registered as local provisional definitions, while `ensemble_entropy_le`/`ensemble_entropy_eq_iff` instantiate the main results on the kernel structure."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "`k_B` 与 `S_G`、`S` 取同一连贯单位制（`k_B` 能量每温度，熵能量每温度）；概率与 `Ω` 无量纲；`log` 为自然对数（nat）。Lean 只做实数代数与序推理，不做单位换算；本理论不需要标准态或参考态，也未引入温度数值。",
+    "units_conventions_en": "`k_B` and `S_G`, `S` use one coherent unit system (`k_B` in energy per temperature, entropies in energy per temperature); probabilities and `Ω` are dimensionless; `log` is the natural logarithm (nats). Lean performs only real-algebraic and order reasoning without unit conversion; this theory needs no standard or reference state and introduces no numerical temperature."
+  },
+  "bridge_targets": [
+    {
+      "target": "ChemLean.Kernel.DiscreteEnsemble",
+      "note_zh": "kernel 的正则系综接口：其 `prob` 满足 `sum_prob_eq_one` 与 `prob_pos`，因此理论卡的 Gibbs 熵与最大熵结论可直接在其上实例化（`ensemble_entropy_le`、`ensemble_entropy_eq_iff`）。",
+      "note_en": "The kernel's canonical-ensemble interface: its `prob` satisfies `sum_prob_eq_one` and `prob_pos`, so the card's Gibbs entropy and maximum-entropy conclusions instantiate directly on it (`ensemble_entropy_le`, `ensemble_entropy_eq_iff`)."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "仅限离散有限非空状态空间；连续（测度）与量子（密度算符 `Tr ρ log ρ`）版本不在本工件中，符合理论卡的明示边界。",
+      "limitation_en": "Restricted to discrete finite nonempty state spaces; the continuum (measure) and quantum (`Tr ρ log ρ` with density operators) versions are outside this artifact, matching the card's explicit boundary."
+    },
+    {
+      "limitation_zh": "不声称 `S_G` 等于任何可测热力学熵，也不引入温度、热量、热容或动力学；只证明概率泛函的数学性质及其微正则取值 `k_B log Ω`。",
+      "limitation_en": "No claim that `S_G` equals any measured thermodynamic entropy is made, and no temperature, heat, heat capacity or dynamics is introduced; only mathematical properties of the probability functional and its microcanonical value `k_B log Ω` are proved."
+    },
+    {
+      "limitation_zh": "只处理固定状态空间上的分布；不形式化“给定约束（如平均能量）下的最大熵推导”，那需要额外的约束集与拉格朗日乘子结构，超出卡片陈述。",
+      "limitation_en": "Only distributions on a fixed state space are treated; the derivation of maximum entropy under constraints (e.g. fixed mean energy) is not formalized, since it needs extra constraint sets and Lagrange-multiplier structure beyond the card's statement."
+    }
+  ]
+}
