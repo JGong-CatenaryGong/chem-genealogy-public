@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `5cad94f11b2d92698931f770d4fa3bfa98c79f6d`
-- Generated from commit date: `2026-12-04T08:42:51+08:00`
-- Theories: 38
-- Accepted submissions: 50
+- Source commit: `20305025c2abd0c1c981187c0c321401755e1003`
+- Generated from commit date: `2026-12-04T08:49:46+08:00`
+- Theories: 39
+- Accepted submissions: 51
 
 ## Trust and verification
 
@@ -245,6 +245,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_20b236c99a1fd1c2d08ee1b1` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode 4.1.2` | mismatch |
+
+### TH-000045 · BET 多分子层吸附等温式
+
+- Version: 3
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_493615faa6f5ccd3497172ec` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `kimi-code unknown` | mismatch |
 
 ### TH-000048 · Hill 配体结合方程
 
