@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-SCHEMA_VERSION = "chem-credits-v1"
+SCHEMA_VERSION = "chem-credits-v2"
 
 
 def git(root: Path, *args: str) -> str:
@@ -44,6 +44,8 @@ def solver_label(solver: dict) -> str:
         parts.append(affiliation)
     if solver.get("orcid_id"):
         parts.append(f"ORCID {solver['orcid_id']}")
+    if solver.get("github_login"):
+        parts.append(f"GitHub @{solver['github_login']}")
     return " · ".join(parts)
 
 
@@ -57,9 +59,42 @@ def harness_label(disclosure: dict) -> str:
     return f"{harness} {version}"
 
 
+def submission_entry(root: Path, submission_dir: Path) -> dict | None:
+    manifest_path = submission_dir / "submission-manifest.json"
+    solver_path = submission_dir / "solver.json"
+    if not manifest_path.is_file():
+        return None
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    solver = json.loads(solver_path.read_text(encoding="utf-8")) if solver_path.is_file() else {
+        "visibility": "anonymous",
+        "display_name": "anonymous",
+        "username": None,
+        "affiliation": None,
+    }
+    expected_hashes = manifest.get("artifact_sha256", {})
+    verified = bool(expected_hashes)
+    for relative, expected in expected_hashes.items():
+        artifact = submission_dir / relative
+        if not artifact.is_file() or sha256(artifact) != expected:
+            verified = False
+    relative_path = submission_dir.relative_to(root).as_posix()
+    return {
+        "submission_id": submission_dir.name,
+        "path": relative_path,
+        "git_commit": git(root, "log", "-1", "--format=%H", "--", relative_path),
+        "solver": solver,
+        "model": manifest.get("agent_disclosure", {}),
+        "statement_hash": manifest.get("statement_hash"),
+        "primary_declaration": manifest.get("primary_declaration"),
+        "mathlib_revision": manifest.get("mathlib_revision"),
+        "artifact_sha256": expected_hashes,
+        "artifacts_verified": verified,
+    }
+
+
 def build(root: Path) -> dict:
-    source_commit = git(root, "log", "-1", "--format=%H", "--", "theories", "archive/theories")
-    source_date = git(root, "log", "-1", "--format=%cI", "--", "theories", "archive/theories")
+    source_commit = git(root, "log", "-1", "--format=%H", "--", "theories", "archive/theories", "relations")
+    source_date = git(root, "log", "-1", "--format=%cI", "--", "theories", "archive/theories", "relations")
     theories = []
     submission_count = 0
     groups = (
@@ -78,36 +113,10 @@ def build(root: Path) -> dict:
                 card = json.loads(card_path.read_text(encoding="utf-8"))
                 submissions = []
                 for submission_dir in sorted((version_dir / "submissions").glob("sub_*")):
-                    manifest_path = submission_dir / "submission-manifest.json"
-                    solver_path = submission_dir / "solver.json"
-                    if not manifest_path.is_file():
+                    entry = submission_entry(root, submission_dir)
+                    if entry is None:
                         continue
-                    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-                    solver = json.loads(solver_path.read_text(encoding="utf-8")) if solver_path.is_file() else {
-                        "visibility": "anonymous",
-                        "display_name": "anonymous",
-                        "username": None,
-                        "affiliation": None,
-                    }
-                    expected_hashes = manifest.get("artifact_sha256", {})
-                    verified = bool(expected_hashes)
-                    for relative, expected in expected_hashes.items():
-                        artifact = submission_dir / relative
-                        if not artifact.is_file() or sha256(artifact) != expected:
-                            verified = False
-                    relative_path = submission_dir.relative_to(root).as_posix()
-                    submissions.append({
-                        "submission_id": submission_dir.name,
-                        "path": relative_path,
-                        "git_commit": git(root, "log", "-1", "--format=%H", "--", relative_path),
-                        "solver": solver,
-                        "model": manifest.get("agent_disclosure", {}),
-                        "statement_hash": manifest.get("statement_hash"),
-                        "primary_declaration": manifest.get("primary_declaration"),
-                        "mathlib_revision": manifest.get("mathlib_revision"),
-                        "artifact_sha256": expected_hashes,
-                        "artifacts_verified": verified,
-                    })
+                    submissions.append(entry)
                     submission_count += 1
                 theories.append({
                     "theory_no": theory_dir.name,
@@ -119,13 +128,25 @@ def build(root: Path) -> dict:
                     "credit": card.get("credit", {}),
                     "submissions": submissions,
                 })
+    # 关系的主语是一对理论：关系包放在 relations/<左端>--<右端>/submissions/，不记在任何一条理论名下。
+    relations = []
+    for pair_dir in sorted((root / "relations").glob("*--*")):
+        left_no, right_no = pair_dir.name.split("--", 1)
+        for submission_dir in sorted((pair_dir / "submissions").glob("sub_*")):
+            entry = submission_entry(root, submission_dir)
+            if entry is None:
+                continue
+            entry.update({"left_theory_no": left_no, "right_theory_no": right_no})
+            relations.append(entry)
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": source_date or datetime.now(timezone.utc).isoformat(),
         "source_commit": source_commit,
         "theory_count": len(theories),
         "submission_count": submission_count,
+        "relation_count": len(relations),
         "theories": theories,
+        "relations": relations,
     }
 
 
@@ -140,6 +161,7 @@ def markdown(data: dict) -> str:
         f"- Generated from commit date: `{data['generated_at']}`",
         f"- Theories: {data['theory_count']}",
         f"- Accepted submissions: {data['submission_count']}",
+        f"- Accepted relation packages: {data.get('relation_count', len(data.get('relations', [])))}",
         "",
         "## Trust and verification",
         "",
@@ -182,6 +204,25 @@ def markdown(data: dict) -> str:
                 f"| `{submission['submission_id']}` | {solver} | `{model}` | `{harness}` | {verified} |"
             )
         lines.append("")
+    lines.extend(["## Relation credits", ""])
+    relations = data.get("relations") or []
+    if not relations:
+        lines.extend(["No accepted relation package is recorded in this repository.", ""])
+    else:
+        lines.extend([
+            "| Relation | Pair | Solver | Model | Harness | Artifacts |",
+            "|---|---|---|---|---|---|",
+        ])
+        for relation in relations:
+            solver = solver_label(relation["solver"]).replace("|", "\\|")
+            model = model_label(relation["model"]).replace("|", "\\|")
+            harness = harness_label(relation["model"]).replace("|", "\\|")
+            verified = "verified" if relation["artifacts_verified"] else "mismatch"
+            pair = f"`{relation['left_theory_no']}` ↔ `{relation['right_theory_no']}`"
+            lines.append(
+                f"| `{relation['submission_id']}` | {pair} | {solver} | `{model}` | `{harness}` | {verified} |"
+            )
+        lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -196,6 +237,7 @@ def main() -> None:
     print(json.dumps({
         "theories": data["theory_count"],
         "submissions": data["submission_count"],
+        "relations": data["relation_count"],
         "credits_sha256": digest,
     }, ensure_ascii=False))
 

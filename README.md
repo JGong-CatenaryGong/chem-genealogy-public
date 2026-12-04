@@ -55,6 +55,16 @@ theories/
           solver.json
           report.json
 
+relations/
+  TH-XXXXXX--TH-YYYYYY/
+    submissions/
+      sub_XXXXXXXX/
+        Theory.lean
+        Proofs/
+        submission-manifest.json
+        solver.json
+        report.json
+
 archive/
   theories/
     TH-XXXXXX/            2026-12-01 前的旧形式化快照
@@ -69,6 +79,8 @@ scripts/
 ```
 
 `theories/` 只存放当前版本体系下新产生并通过审查的形式化；`archive/theories/` 保存 2026-12-01 旧形式化纪律重置前的完整快照。归档内容不删除、不改写，`CREDITS` 仍会包含归档版本并标记 `Archived: yes`。
+
+关系的主语是一对理论：关系包放在 `relations/<左端>--<右端>/submissions/`，不放进任何一条理论的目录；`CREDITS` 里它们单独成段。
 
 ## 解决者与模型记录
 

@@ -55,6 +55,16 @@ theories/
           solver.json
           report.json
 
+relations/
+  TH-XXXXXX--TH-YYYYYY/
+    submissions/
+      sub_XXXXXXXX/
+        Theory.lean
+        Proofs/
+        submission-manifest.json
+        solver.json
+        report.json
+
 archive/
   theories/
     TH-XXXXXX/            Pre-2026-12-01 formalization snapshot
@@ -69,6 +79,8 @@ scripts/
 ```
 
 `theories/` contains only formalizations produced under the current versioning and review regime. `archive/theories/` preserves the complete snapshot from before the 2026-12-01 formalization-discipline reset. Archived content is not deleted or rewritten, and remains represented in `CREDITS` with `Archived: yes`.
+
+A relation is about a pair of theories: relation packages live under `relations/<left>--<right>/submissions/`, not inside either theory's directory, and they are credited in their own section of `CREDITS`.
 
 ## Solver and model records
 
