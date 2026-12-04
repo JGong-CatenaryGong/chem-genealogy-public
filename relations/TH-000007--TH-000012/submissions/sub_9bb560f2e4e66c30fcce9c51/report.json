@@ -1,0 +1,543 @@
+{
+  "formalization_kind": "substantive",
+  "discipline_version": "v2",
+  "theory_no": "TH-000007 vs TH-000012",
+  "relation_kind": "conditionalComposition",
+  "premise_gaps": [
+    {
+      "id": "BRIDGE-1",
+      "category": "model_assumption",
+      "source": "agent",
+      "description_zh": "跨理论桥前提 B1：Smoluchowski 外势在标定点 x_b 处的取值被识别为 Kramers 势垒高度，即 V(x_b)=E_b。两个已接受形式化各自都不知道对方的势垒/外势概念，该等式不是任一方定理的推论。Lean 中以 `ChemRelation.bridgePremise M V xb`（即 `V xb = M.Eb`）作为 `BarrierBridge.barrierHeight` 字段并作为 `ChemRelation.Result` 的显式假设进入，未作为公理。",
+      "description_en": "Cross-theory bridge premise B1: the value of the Smoluchowski potential at the marked point x_b is identified with the Kramers barrier height, i.e. V(x_b)=E_b. Neither accepted formalization knows the other's barrier/potential concept, so the identity is not a consequence of either theory's theorems. In Lean it is `ChemRelation.bridgePremise M V xb` (i.e. `V xb = M.Eb`), carried as the field `BarrierBridge.barrierHeight` and entering `ChemRelation.Result` as an explicit hypothesis, never as a postulated principle.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.BarrierBridge.density_eq_expFactor",
+        "ChemRelation.highFrictionRate_eq_prefactor_mul_density",
+        "ChemRelation.tstPlateau_eq_prefactor_mul_density"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "BRIDGE-2",
+      "category": "convention",
+      "source": "gap",
+      "description_zh": "桥前提 B2（共享 β）：两侧卡片都把 β>0 读作逆热能，工件通过在 `BarrierBridge.density` 中字面复用字段 `B.M.beta` 实现“同一 β”，因此 Lean 中不需要额外假设。但“两个 β 符号指同一个物理量”本身是继承自卡片的约定，不是任一方形式化的定理；若换成两个不同的正参数，速率比与序关系仍然不变（`ratio_independent_of_bridge`、`ordering_independent_of_beta_and_barrier`），但“共享 Boltzmann 因子”的物理解读将失去依据。",
+      "description_en": "Bridge premise B2 (shared β): both cards read β>0 as inverse thermal energy, and the artifact implements 'the same β' by literally reusing the field `B.M.beta` in `BarrierBridge.density`, so no Lean hypothesis is required. But the identification of the two β symbols as one physical quantity is a convention inherited from the cards, not a theorem of either formalization; with two distinct positive parameters the rate ratio and the ordering still do not change (`ratio_independent_of_bridge`, `ordering_independent_of_beta_and_barrier`), yet the physical reading of a 'shared Boltzmann factor' would lose its support.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.BarrierBridge.density",
+        "ChemRelation.ratio_independent_of_bridge",
+        "ChemRelation.ordering_independent_of_beta_and_barrier"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "BRIDGE-3",
+      "category": "applicability",
+      "source": "agent",
+      "description_zh": "物理桥 B3 未被形式化也未被使用：把 Kramers 高摩擦（空间扩散）区等同于 Smoluchowski 扩散描述，从而由右端电流推导左端速率公式（含平均首达时间积分、势垒曲率与透射系数），在两份已接受工件中都没有相应数据（右端无二阶导数/曲率、无反应速率，左端无电流与动力学）。因此 `regimeLimit` 候选在候选空间内 not established；本工件的所有定理都不使用 B3，只使用 B1/B2 的代数/定义内容。",
+      "description_en": "Physical bridge B3 is neither formalized nor used: identifying the Kramers high-friction (spatial-diffusion) regime with the Smoluchowski diffusion description, and hence deriving the left rate formulas from the right-endpoint current (mean-first-passage-time integral, barrier curvature, transmission coefficient), requires data present in neither accepted artifact (the right side has no second derivatives/curvature and no reaction rate, the left side has no current or dynamics). The `regimeLimit` candidate is therefore not established within the candidate space; no theorem of this artifact uses B3, only the algebraic/definitional content of B1/B2.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.barrier_localDetailedBalance",
+        "ChemRelation.ordering_iff_prefactor"
+      ],
+      "resolution": "open"
+    },
+    {
+      "id": "KRAM-1",
+      "category": "model_assumption",
+      "source": "gap",
+      "description_zh": "Kramers 侧的高摩擦渐近区未被形式化：已接受工件没有从 Kramers/Fokker–Planck 扩散方程推导速率公式，只把该区域编码为代数不等式 0<ω_b<γ。本关系因此只覆盖该代数区域，不涵盖空间扩散极限之外的情形，也不声称低摩擦 turnover 公式；`Result_iff_regime` 表明严格比较的真值恰等于 ω_b<γ。",
+      "description_en": "The Kramers high-friction asymptotic regime is not itself formalized: the accepted artifact does not derive the rate formulas from the Kramers/Fokker–Planck equation and encodes the regime only as the algebraic inequality 0<ω_b<γ. This relation therefore covers only that algebraic regime, not validity outside the spatial-diffusion limit, and asserts no low-friction turnover formula; `Result_iff_regime` shows that the truth value of the strict comparison is exactly ω_b<γ.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Result_iff_regime",
+        "ChemRelation.barrier_highFriction_strict"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "KRAM-2",
+      "category": "definition",
+      "source": "gap",
+      "description_zh": "Kramers 侧两条速率公式按 Theory Card 原式作为定义引入（k_H=(ω₀ω_b/(2πγ))exp(−βE_b)、k_TST=(ω₀/(2π))exp(−βE_b)），不是从微观动力学推出的定理。关系结论继承这一地位：它证明的是这两条已定义速率与右端 Boltzmann 密度之间的分解、约去与判据，而非从第一性原理预测速率。",
+      "description_en": "The two Kramers rate formulas are introduced as definitions taken verbatim from the Theory Card (k_H=(ω₀ω_b/(2πγ))exp(−βE_b), k_TST=(ω₀/(2π))exp(−βE_b)), not derived from microscopic dynamics. The relation inherits this status: it proves the factorisation, cancellation and criterion linking these defined rates to the right-endpoint Boltzmann density, not a first-principles prediction of a rate.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.highFrictionRate_eq_prefactor_mul_density",
+        "ChemRelation.tstPlateau_eq_prefactor_mul_density"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "SML-1",
+      "category": "applicability",
+      "source": "gap",
+      "description_zh": "右端结论是一维逐点局部恒等式：不包含全局稳态分布、归一化 ∫p=1、边界条件或反应速率。因此右端无法提供任何速率量，`resultEquivalence`/`modelEquivalence` 候选缺乏对象（左端量 k_H、k_TST 在右端无对应），本工件只把它作为“共享指数因子的细致平衡见证”使用。边界见证 `leftOrdering_nonzero_current` 进一步表明左端序关系不蕴含任意正密度的零电流。",
+      "description_en": "The right-endpoint result is a one-dimensional pointwise local identity: it contains no global stationary distribution, no normalization ∫p=1, no boundary condition and no reaction rate. The right side therefore supplies no rate quantity, so the `resultEquivalence`/`modelEquivalence` candidates lack an object (the left quantities k_H, k_TST have no right counterpart); the artifact uses the right side only as the detailed-balance witness of the shared exponential factor. The boundary witness `leftOrdering_nonzero_current` further shows that the left ordering does not imply a zero current for an arbitrary positive density.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.barrier_current_zero",
+        "ChemRelation.Examples.leftOrdering_nonzero_current"
+      ],
+      "resolution": "open"
+    },
+    {
+      "id": "SML-2",
+      "category": "model_assumption",
+      "source": "gap",
+      "description_zh": "右端工件把 β 视为任意严格正实数，其物理读法 β=1/(k_B T) 只是约定；右端也不固定温度或标准态。本关系只使用 β>0 与 exp(−β·energy) 的代数性质，任何温度依赖结论都未被形式化。",
+      "description_en": "The right artifact treats β as an arbitrary strictly positive real; its physical reading β=1/(k_B T) is only a convention, and no temperature or standard state is fixed. This relation uses only β>0 and the algebra of exp(−β·energy); no temperature-dependence conclusion is formalized.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.BarrierBridge.density_eq_expFactor"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "CONV-1",
+      "category": "convention",
+      "source": "gap",
+      "description_zh": "单位约定：左侧速率量纲为 s⁻¹（γ、ω₀、ω_b 为 s⁻¹，E_b 为 J，β 为 J⁻¹），右侧电流 J 为 s⁻¹、D 为 m²/s、V 为 J、p 为 1/m、x 为 m。两侧量纲在“速率/电流同为 s⁻¹、β 同为 J⁻¹”这一点上相容，但 Lean 层面为纯实数、不做单位换算；把 k_H 与 k_TST 的比值读成无量纲量、把 p(x_b) 读成无量纲 Boltzmann 因子，均依赖卡片未固定的单位约定。",
+      "description_en": "Unit conventions: the left rates carry s⁻¹ (γ, ω₀, ω_b in s⁻¹, E_b in J, β in J⁻¹); on the right the current J is in s⁻¹, D in m²/s, V in J, p in 1/m and x in m. The two sides are dimensionally coherent in that rates and currents are both s⁻¹ and β is J⁻¹ on both sides, but the Lean layer uses bare reals and performs no unit conversion; reading k_H/k_TST as a dimensionless ratio and p(x_b) as a dimensionless Boltzmann factor relies on unit conventions that neither card fixes.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.ratio_eq_transmission",
+        "ChemRelation.Examples.demo_ratio_value"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "DIST-1",
+      "category": "applicability",
+      "source": "agent",
+      "description_zh": "可区分性边界（负结果）：两个方向的朴素蕴含都被反例否定。(i) 右端局部细致平衡不蕴含左端严格压低：`ChemRelation.detailedBalance_not_implying_ordering` 与实例 `Examples.above_detailedBalance_no_ordering`（γ=1、ω_b=3，桥前提仍成立、J(x_b)=0、局部细致平衡成立，但 k_H<k_TST 为假）。(ii) 左端序关系不蕴含任意正密度的零电流：`Examples.leftOrdering_nonzero_current`（同一桥点、D=1、β=1、V(y)=1+y 下 p=exp 给出 J(x_b)=−2≠0，而 k_H<k_TST 为真）。这些负结果说明关系只能是条件组合，而非蕴含、等价或归约。",
+      "description_en": "Distinguishability boundary (negative results): the naive implications in both directions are refuted by counterexamples. (i) Right-endpoint local detailed balance does not imply left strict suppression: `ChemRelation.detailedBalance_not_implying_ordering` and the instance `Examples.above_detailedBalance_no_ordering` (γ=1, ω_b=3; the bridge premise still holds, J(x_b)=0 and local detailed balance hold, but k_H<k_TST is false). (ii) The left ordering does not imply a zero current for every positive density: `Examples.leftOrdering_nonzero_current` (at the same bridge point with D=1, β=1, V(y)=1+y, the density p=exp gives J(x_b)=−2≠0 while k_H<k_TST is true). These negative results show that the relation can only be a conditional composition, not an implication, equivalence or reduction.",
+      "affected_results": [
+        "ChemRelation.detailedBalance_not_implying_ordering",
+        "ChemRelation.Examples.above_detailedBalance_no_ordering",
+        "ChemRelation.Examples.leftOrdering_nonzero_current",
+        "ChemRelation.Result"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "candidate_space": {
+    "description": "The candidate space is the model class of the two accepted formal interfaces together with two explicit bridge premises. Left: any `Kramers.KramersModel` (m, γ, ω₀, ω_b, E_b, β all positive; k_H and k_TST are the accepted definitions; the high-friction condition is the algebraic inequality ω_b < γ). Right: any one-dimensional Smoluchowski configuration (D ≠ 0, β > 0, V differentiable, p > 0 differentiable) at a marked point x_b, with the accepted current identity J(x) = −D[p'(x)+βp(x)V'(x)] and its local detailed-balance equivalence. Bridge B1: V(x_b) = E_b (the potential realises the barrier height at the marked point). Bridge B2: a single shared inverse thermal energy β. Over this space the search covers implication in both directions, model/result equivalence, observational equivalence, distinguishability, regimeLimit (Kramers high friction as the Smoluchowski spatial-diffusion limit) and conditionalComposition. Only the conditional composition is proved; every other candidate is recorded as not established with its reason.",
+    "description_zh": "候选空间由两个已接受形式化接口的模型类与两条显式桥前提组成。左侧：任意 `Kramers.KramersModel`（m、γ、ω₀、ω_b、E_b、β 均正；k_H 与 k_TST 为已接受定义；高摩擦条件为代数不等式 ω_b<γ）。右侧：任意一维 Smoluchowski 构型（D≠0、β>0、V 可微、p 正且可微）在标定点 x_b 处，携带已接受的电流恒等式 J(x)=−D[p'(x)+βp(x)V'(x)] 与局部细致平衡等价。桥前提 B1：V(x_b)=E_b（外势在标定点实现势垒高度）。桥前提 B2：共享同一逆热能 β。在该空间上搜索双向蕴含、模型/结果等价、观测等价、可区分性、极限退化（Kramers 高摩擦作为 Smoluchowski 空间扩散极限）与条件组合。只有条件组合被证明；其余候选均连同理由记为 not_established。",
+    "description_en": "The candidate space is the model class of the two accepted formal interfaces together with two explicit bridge premises. Left: any `Kramers.KramersModel` (m, γ, ω₀, ω_b, E_b, β all positive; k_H and k_TST are the accepted definitions; the high-friction condition is the algebraic inequality ω_b < γ). Right: any one-dimensional Smoluchowski configuration (D ≠ 0, β > 0, V differentiable, p > 0 differentiable) at a marked point x_b, with the accepted current identity J(x) = −D[p'(x)+βp(x)V'(x)] and its local detailed-balance equivalence. Bridge B1: V(x_b) = E_b (the potential realises the barrier height at the marked point). Bridge B2: a single shared inverse thermal energy β. Over this space the search covers implication in both directions, model/result equivalence, observational equivalence, distinguishability, regimeLimit (Kramers high friction as the Smoluchowski spatial-diffusion limit) and conditionalComposition. Only the conditional composition is proved; every other candidate is recorded as not established with its reason.",
+    "scope_zh": [
+      "Kramers 高摩擦渐近区（0<ω_b<γ）下的两条已定义速率及其严格比较。",
+      "Smoluchowski 一维局部电流恒等式 J(x)=−D[p'(x)+βp(x)V'(x)] 与局部细致平衡 J(x)=0 ↔ p'(x)+βp(x)V'(x)=0。",
+      "桥前提 B1（V(x_b)=E_b）与 B2（共享 β），二者均以显式假设/共享字段出现。",
+      "结论：两条 Kramers 速率通过右端 Boltzmann 密度 p(x_b) 分解、该因子满足右端零电流与局部细致平衡、并在速率比与序关系中精确约去。"
+    ],
+    "scope_en": [
+      "The two defined rates and their strict comparison in the Kramers high-friction regime (0<ω_b<γ).",
+      "The one-dimensional Smoluchowski local current identity J(x)=−D[p'(x)+βp(x)V'(x)] and the local detailed-balance equivalence J(x)=0 ↔ p'(x)+βp(x)V'(x)=0.",
+      "Bridge B1 (V(x_b)=E_b) and B2 (a shared β), both appearing only as explicit hypotheses / shared fields.",
+      "Conclusion: both Kramers rates factor through the right-endpoint Boltzmann density p(x_b); that factor satisfies the right-endpoint zero-current and local detailed-balance condition; it cancels exactly in the rate ratio and in the ordering."
+    ],
+    "assumptions_zh": [
+      "Kramers 六个参数全部严格为正（结构字段，含 m>0 与 β>0）。",
+      "右端 D≠0、β>0、V 处处可微、p 处处严格正且处处可微。",
+      "桥前提 B1：存在标定点 x_b 使 V(x_b)=E_b（显式假设 `BarrierBridge.barrierHeight`）。",
+      "桥前提 B2：两侧使用同一字段 `M.beta` 作为逆热能（无需额外假设，但属于约定）。",
+      "Kramers 高摩擦区条件 ω_b<γ（显式定理假设，非桥前提）。"
+    ],
+    "assumptions_en": [
+      "All six Kramers parameters are strictly positive (structure fields, including m>0 and β>0).",
+      "On the right: D≠0, β>0, V differentiable everywhere, p strictly positive and differentiable everywhere.",
+      "Bridge B1: there is a marked point x_b with V(x_b)=E_b (explicit hypothesis `BarrierBridge.barrierHeight`).",
+      "Bridge B2: both sides use the single field `M.beta` as inverse thermal energy (no extra hypothesis, but a convention).",
+      "Kramers high-friction condition ω_b<γ (explicit theorem hypothesis, not a bridge premise)."
+    ],
+    "exclusions_zh": [
+      "低摩擦区与完整 Kramers turnover 公式（ω_b≥γ 只作为边界反例出现，不作为结论）。",
+      "从 Kramers/Fokker–Planck 方程或 Smoluchowski 方程推导两条速率公式；从平均首达时间积分推导 k_H。",
+      "把右端局部恒等式升级为全局稳态分布、归一化、边界条件或反应速率（右端卡片明确不声称）。",
+      "势垒曲率识别（如 V''(x_b)=−mω_b²、ω₀²=V''(x_w)/m）：双方接口均无二阶导数/曲率数据，该桥不可形式化。",
+      "温度依赖与 β=1/(k_B T) 的物理读法；每摩尔/每粒子与 SI 单位换算。",
+      "粒子质量 m 的任何作用：两条速率公式均不含 m，工件显式保留其正性但不使用。"
+    ],
+    "exclusions_en": [
+      "The low-friction regime and the full Kramers turnover formula (ω_b≥γ appears only as a boundary counterexample, never as a conclusion).",
+      "Deriving the rate formulas from the Kramers/Fokker–Planck or Smoluchowski equation; deriving k_H from a mean-first-passage-time integral.",
+      "Upgrading the right-endpoint local identity to a global stationary distribution, normalization, boundary conditions or a reaction rate (the right card explicitly does not claim this).",
+      "Barrier-curvature identifications (e.g. V''(x_b)=−mω_b², ω₀²=V''(x_w)/m): neither interface contains second-derivative/curvature data, so this bridge cannot be formalized.",
+      "Temperature dependence and the physical reading β=1/(k_B T); molar/per-particle and SI unit conversions.",
+      "Any role for the particle mass m: neither rate formula contains m, and the artifact keeps its positivity field explicit but unused."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "Kramers.KramersModel.beta (β > 0)",
+      "left_kind": "inverse thermal energy field of the Kramers model",
+      "right": "Smoluchowski.boltzmannDensity β V (argument β : ℝ, hypothesis 0 < β)",
+      "right_kind": "inverse thermal energy argument of the Boltzmann density",
+      "mapping_zh": "桥前提 B2：两侧使用同一 β。Lean 中 `ChemRelation.BarrierBridge.density` 定义为 `Smoluchowski.boltzmannDensity B.M.beta B.V`，共享字段 `B.M.beta`，无需额外假设。",
+      "mapping_en": "Bridge premise B2: both sides use the same β. In Lean, `ChemRelation.BarrierBridge.density` is defined as `Smoluchowski.boltzmannDensity B.M.beta B.V`, sharing the field `B.M.beta` with no extra hypothesis."
+    },
+    {
+      "left": "Kramers.KramersModel.Eb (E_b > 0)",
+      "left_kind": "barrier height (energy)",
+      "right": "B.V B.xb (value of the Smoluchowski potential at the marked point)",
+      "right_kind": "potential value at a point (energy)",
+      "mapping_zh": "桥前提 B1：`ChemRelation.bridgePremise M V xb` 定义为 `V xb = M.Eb`，并由 `BarrierBridge.barrierHeight` 字段承载。双方接口都没有对方的势垒/外势概念，故这是显式桥前提而非定理。",
+      "mapping_en": "Bridge premise B1: `ChemRelation.bridgePremise M V xb` is defined as `V xb = M.Eb` and is carried by the field `BarrierBridge.barrierHeight`. Neither interface contains the other's barrier/potential notion, so this is an explicit bridge premise, not a theorem."
+    },
+    {
+      "left": "Real.exp (-(M.beta * M.Eb)) (shared Boltzmann factor of k_H and k_TST)",
+      "left_kind": "exponential factor of both Kramers rates",
+      "right": "Smoluchowski.boltzmannDensity B.M.beta B.V B.xb",
+      "right_kind": "Gibbs/Boltzmann density evaluated at the marked point",
+      "mapping_zh": "`ChemRelation.BarrierBridge.density_eq_expFactor` 证明 `B.density B.xb = Real.exp (-(B.M.beta * B.M.Eb))`；这是桥前提的唯一计算内容。",
+      "mapping_en": "`ChemRelation.BarrierBridge.density_eq_expFactor` proves `B.density B.xb = Real.exp (-(B.M.beta * B.M.Eb))`; this is the entire computational content of the bridge premise."
+    },
+    {
+      "left": "Kramers.highFrictionRate M = (ω₀ω_b/(2πγ))·exp(−βE_b)",
+      "left_kind": "high-friction asymptotic rate",
+      "right": "(ω₀·ω_b/(2π·γ)) · B.density B.xb",
+      "right_kind": "left prefactor times the right-endpoint Boltzmann density",
+      "mapping_zh": "`ChemRelation.highFrictionRate_eq_prefactor_mul_density` 证明 k_H 等于左端纯前因子乘以右端密度在 x_b 的取值。",
+      "mapping_en": "`ChemRelation.highFrictionRate_eq_prefactor_mul_density` proves that k_H equals the purely left-side prefactor times the right-endpoint density value at x_b."
+    },
+    {
+      "left": "Kramers.tstPlateau M = (ω₀/(2π))·exp(−βE_b)",
+      "left_kind": "transition-state plateau",
+      "right": "(ω₀/(2π)) · B.density B.xb",
+      "right_kind": "left prefactor times the same right-endpoint Boltzmann density",
+      "mapping_zh": "`ChemRelation.tstPlateau_eq_prefactor_mul_density` 证明 k_TST 与 k_H 共用同一个右端密度因子。",
+      "mapping_en": "`ChemRelation.tstPlateau_eq_prefactor_mul_density` proves that k_TST shares the very same right-endpoint density factor with k_H."
+    },
+    {
+      "left": "Kramers.transmission M = ω_b/γ (dimensionless)",
+      "left_kind": "Kramers transmission/suppression coefficient κ",
+      "right": "no counterpart in the right interface",
+      "right_kind": "—",
+      "mapping_zh": "右端没有阻尼率、频率或透射系数。κ 完全由左端提供；`ChemRelation.ratio_eq_transmission` 证明 k_H/k_TST=κ，故该无量纲量在组合中不可被右端探测。",
+      "mapping_en": "The right interface has no damping rate, frequency or transmission coefficient. κ is supplied entirely by the left side; `ChemRelation.ratio_eq_transmission` proves k_H/k_TST=κ, so the right endpoint cannot probe this dimensionless quantity."
+    },
+    {
+      "left": "no counterpart in the left interface",
+      "left_kind": "—",
+      "right": "Smoluchowski.current, Smoluchowski.localDetailedBalance, D, p, x",
+      "right_kind": "current, local detailed-balance proposition, diffusion coefficient, density and coordinate",
+      "mapping_zh": "左端接口没有电流、导数、密度或坐标，因此 J、局部细致平衡、D、p、x 均无左端对应物；它们只通过桥所携带的 Boltzmann 密度 p=B.density 参与关系。故任何“右端给出速率”或“左端给出电流”的候选关系都不成立（见边界见证）。",
+      "mapping_en": "The left interface has no current, derivative, density or coordinate, so J, local detailed balance, D, p and x have no left counterpart; they enter the relation only through the bridge-carried Boltzmann density p=B.density. Hence no candidate relation of the form 'the right side yields a rate' or 'the left side yields a current' can hold (see the boundary witnesses)."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_zh": "存在标定点 x_b，使 Smoluchowski 外势取值恰为 Kramers 势垒高度：V(x_b)=E_b。",
+      "statement_en": "There is a marked point x_b at which the Smoluchowski potential takes exactly the Kramers barrier height: V(x_b)=E_b.",
+      "statement": "V(x_b) = E_b",
+      "source": "agent symbol mapping between the two accepted interfaces (left field `Kramers.KramersModel.Eb`; right object `V : ℝ → ℝ` at `x_b`); neither interface contains the other's notion",
+      "status": "explicit_hypothesis",
+      "discharged_by": "field `ChemRelation.BarrierBridge.barrierHeight`; predicate `ChemRelation.bridgePremise`; theorem `ChemRelation.BarrierBridge.bridgePremise_holds`; every use is as an explicit hypothesis of `ChemRelation.Result`"
+    },
+    {
+      "id": "B2",
+      "statement_zh": "两侧共享同一逆热能 β：Kramers 的 `M.beta` 与 Smoluchowski 的 `β` 是同一 Strictly positive 实数符号。",
+      "statement_en": "Both sides share the same inverse thermal energy β: the Kramers field `M.beta` and the Smoluchowski argument `β` are the same strictly positive real symbol.",
+      "statement": "β_Kramers = β_Smoluchowski = M.beta > 0",
+      "source": "both accepted Theory Cards declare β>0 as inverse thermal energy; formalized by using the single field `M.beta` in `BarrierBridge.density`",
+      "status": "by_construction",
+      "discharged_by": "no Lean hypothesis is needed: `ChemRelation.BarrierBridge.density` is `Smoluchowski.boltzmannDensity B.M.beta B.V`, so both sides literally share `B.M.beta`"
+    },
+    {
+      "id": "B3",
+      "statement_zh": "物理桥（未使用、未形式化）：Kramers 高摩擦（空间扩散）区就是 Smoluchowski 扩散描述，因而可从右端电流推导左端速率公式。",
+      "statement_en": "Physical bridge (unused, unformalized): the Kramers high-friction (spatial-diffusion) regime *is* the Smoluchowski diffusion description, so the left rate formulas could be derived from the right-endpoint current.",
+      "statement": "Kramers high-friction regime = Smoluchowski spatial-diffusion limit (derivation of k_H from J)",
+      "source": "textbook physical reading of the two cards; not contained in, and not derivable from, either accepted interface",
+      "status": "not_formalized",
+      "discharged_by": "not discharged; deliberately unused by every theorem; recorded as premise gap BRIDGE-3 and as the reason the `regimeLimit` candidate is not established"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "A1: all six Kramers parameters strictly positive (m, γ, ω₀, ω_b, E_b, β)",
+        "right": "A2 (right): β > 0 strictly positive inverse thermal energy",
+        "status": "compatible",
+        "note_zh": "两侧都要求 β>0，且桥通过共享字段 `B.M.beta` 使用同一个正 β；`KramersModel.beta_pos` 同时满足右端 `0 < β` 假设。",
+        "note_en": "Both sides require β>0, and the bridge shares the single positive field `B.M.beta`; `KramersModel.beta_pos` discharges the right-endpoint hypothesis `0 < β`."
+      },
+      {
+        "left": "A1: E_b > 0 (barrier height field)",
+        "right": "A4 (right): V differentiable; no positivity requirement on V",
+        "status": "conditional",
+        "note_zh": "桥前提 B1 与 E_b>0 联合给出 V(x_b)=E_b>0，故标定点势值为正；右端本身不要求 V 为正，桥只在一个点上固定其值。`BarrierBridge` 中 V 只需处处可微，E_b>0 由左端字段保证。",
+        "note_en": "Bridge B1 combined with E_b>0 yields V(x_b)=E_b>0, so the potential value at the marked point is positive; the right side itself imposes no sign condition on V, and the bridge fixes its value at a single point only. In `BarrierBridge`, V need only be differentiable while E_b>0 comes from the left field."
+      },
+      {
+        "left": "A3: high-friction regime ω_b < γ (explicit theorem hypothesis)",
+        "right": "no corresponding assumption (the right interface has no damping, frequency or regime parameter)",
+        "status": "orthogonal",
+        "note_zh": "高摩擦条件是纯左端条件；右端局部恒等式对任意 D≠0、β>0、正可微 p 与可微 V 成立。`Result_iff_regime` 表明条件组合的真值恰由 ω_b<γ 决定，而右端零电流在 ω_b>γ 时同样成立（`above_detailedBalance_no_ordering`）。",
+        "note_en": "The high-friction condition is purely left-side; the right-endpoint local identity holds for any D≠0, β>0, positive differentiable p and differentiable V. `Result_iff_regime` shows that the composition's truth value is decided exactly by ω_b<γ, while the right-endpoint zero current also holds for ω_b>γ (`above_detailedBalance_no_ordering`)."
+      },
+      {
+        "left": "A4/A5: units — γ, ω₀, ω_b in s⁻¹, E_b in J, β in J⁻¹, rates in s⁻¹",
+        "right": "units — D in m²/s, V in J, p in 1/m, x in m, J in s⁻¹, β in J⁻¹",
+        "status": "convention_pending",
+        "note_zh": "两侧 β 同为 J⁻¹、速率与电流同为 s⁻¹，量纲相容；但卡片未固定单位，Lean 层面为纯实数、不做换算。该约定记录于 premise_gaps CONV-1，不隐藏在定义中。",
+        "note_en": "Both sides have β in J⁻¹ and rates/currents in s⁻¹, so the dimensions are coherent; however, neither card fixes units and the Lean layer uses bare reals with no conversion. The convention is recorded in premise_gaps CONV-1 rather than hidden in the definitions."
+      },
+      {
+        "left": "A6: scope — no low-friction turnover formula; comparison only under 0<ω_b<γ",
+        "right": "scope — local pointwise identity only; no global stationarity, normalization or reaction rate",
+        "status": "compatible",
+        "note_zh": "双方的适用域边界相容：组合只使用各自的代数/局部核心（Kramers 的速率代数与 Smoluchowski 的局部细致平衡），不越过任一方声明的边界，也不声称右端给出速率或左端给出电流。",
+        "note_en": "The applicability boundaries are compatible: the composition uses only each side's algebraic/local core (the Kramers rate algebra and the Smoluchowski local detailed balance), crosses neither declared boundary, and claims neither that the right side yields a rate nor that the left side yields a current."
+      },
+      {
+        "left": "A1: m > 0 (mass field, unused by both rate formulas)",
+        "right": "no mass parameter in the right interface",
+        "status": "orthogonal",
+        "note_zh": "质量只在左端结构中出现且不进入任何速率公式；桥不涉及 m。工件保留 `m_pos` 字段但不使用，与已接受工件的处理一致。",
+        "note_en": "The mass occurs only in the left structure and enters neither rate formula; the bridge does not involve m. The artifact keeps the `m_pos` field but never uses it, matching the accepted artifact's treatment."
+      }
+    ],
+    "intersection_zh": "假设兼容交集为：Kramers 六个参数为正（含 β>0、E_b>0）、存在标定点 x_b 使 V(x_b)=E_b、V 处处可微、D≠0，且 ω_b<γ。在右端密度取 Boltzmann 密度 p=B.density 时，该交集上 `ChemRelation.Result` 的全部结论成立。",
+    "intersection_en": "The assumption-compatibility intersection is: six positive Kramers parameters (including β>0, E_b>0), a marked point x_b with V(x_b)=E_b, V differentiable everywhere, D≠0, and ω_b<γ. With the right-endpoint density taken to be the Boltzmann density p=B.density, every conclusion of `ChemRelation.Result` holds on this intersection.",
+    "conflicts_zh": [
+      "没有实质冲突：唯一需要小心的是把右端结论读成反应速率或把左端速率读成电流——两者都被双方卡片明确排除，并在 SML-1/B3 与边界见证中记录。"
+    ],
+    "conflicts_en": [
+      "No substantive conflict: the only care needed is not to read the right-endpoint result as a reaction rate nor the left rates as currents — both readings are explicitly excluded by the cards and are recorded in SML-1/B3 and in the boundary witnesses."
+    ]
+  },
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail": {
+    "status": "same",
+    "left": {
+      "kernel_release_id": "kernel-1.0.0",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+      "lean_version": "leanprover/lean4:v4.36.0",
+      "mathlib_revision": "v4.36.0"
+    },
+    "right": {
+      "kernel_release_id": "kernel-1.0.0",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+      "lean_version": "leanprover/lean4:v4.36.0",
+      "mathlib_revision": "v4.36.0"
+    },
+    "note_zh": "双方已接受工件均记录 kernel-1.0.0、leanprover/lean4:v4.36.0、mathlib v4.36.0；本关系工件在同一工具链下编译，故为 same，无需跨版本 bridge。",
+    "note_en": "Both accepted artifacts record kernel-1.0.0, leanprover/lean4:v4.36.0 and mathlib v4.36.0; this relation artifact compiles under the same toolchain, hence `same`, and no cross-version bridge is needed."
+  },
+  "main_result": {
+    "declaration": "ChemRelation.Result",
+    "kind": "conditional_composition",
+    "assumptions_zh": [
+      "`B : ChemRelation.BarrierBridge`：Kramers 六参数均正、外势 V 处处可微、标定点 xb、D≠0，且桥前提 `B.barrierHeight : V xb = M.Eb`。",
+      "`hregime : B.M.omegab < B.M.gamma`，Kramers 高摩擦区条件。",
+      "右端密度取 Boltzmann 密度 `B.density = Smoluchowski.boltzmannDensity B.M.beta B.V`。",
+      "桥前提 B2（共享 β）由构造满足：两侧使用同一字段 `B.M.beta`。"
+    ],
+    "assumptions_en": [
+      "`B : ChemRelation.BarrierBridge`: six positive Kramers parameters, a potential V differentiable everywhere, a marked point xb, D≠0, and the bridge premise `B.barrierHeight : V xb = M.Eb`.",
+      "`hregime : B.M.omegab < B.M.gamma`, the Kramers high-friction condition.",
+      "The right-endpoint density is the Boltzmann density `B.density = Smoluchowski.boltzmannDensity B.M.beta B.V`.",
+      "Bridge B2 (shared β) is discharged by construction: both sides use the single field `B.M.beta`."
+    ],
+    "summary_zh": "关系成立，类型为条件组合（conditionalComposition），不是等价或归约。在显式桥前提 V(x_b)=E_b 与共享 β 下，两条 Kramers 速率都分解为“左端纯前因子 × 右端 Boltzmann 密度在 x_b 的取值”：k_H=(ω₀ω_b/(2πγ))·p(x_b)、k_TST=(ω₀/(2π))·p(x_b)（`highFrictionRate_eq_prefactor_mul_density`、`tstPlateau_eq_prefactor_mul_density`）；右端接口进一步证明该共享因子严格为正且满足 J(x_b)=0 与 p'(x_b)+βp(x_b)V'(x_b)=0（`barrier_current_zero`、`barrier_localDetailedBalance`，后者调用右端主声明 `zero_current_iff_local_detailed_balance`）；由于该因子是正公共乘子，它在比值与序关系中精确约去：k_H/k_TST=ω_b/γ（`ratio_eq_transmission`），且 k_H<k_TST ↔ (ω₀ω_b/(2πγ))<(ω₀/(2π))（`ordering_iff_prefactor`）。因此在高摩擦区 ω_b<γ 下 k_H<k_TST 严格成立（左端主定理 `highFrictionRate_lt_tstPlateau`），并且序关系与比值完全不依赖 β、E_b、D、V、x_b（`ordering_independent_of_beta_and_barrier`、`ratio_independent_of_bridge`）。前提失效时两者可区分且已被区分：若 ω_b>γ，右端零电流与局部细致平衡仍成立而左端严格比较为假（`detailedBalance_not_implying_ordering`、`Examples.above_detailedBalance_no_ordering`）；反之左端序关系成立时，对非 Boltzmann 密度（如 p=exp）右端电流可以非零（`Examples.leftOrdering_nonzero_current`，J(x_b)=−2）。故右端只能作为共享 Boltzmann 因子的细致平衡见证，不能判定速率序关系。",
+    "summary_en": "The relation holds as a conditional composition (conditionalComposition), not as an equivalence or a reduction. Under the explicit bridge premise V(x_b)=E_b and a shared β, both Kramers rates factor as 'purely left-side prefactor × the right-endpoint Boltzmann density at x_b': k_H=(ω₀ω_b/(2πγ))·p(x_b) and k_TST=(ω₀/(2π))·p(x_b) (`highFrictionRate_eq_prefactor_mul_density`, `tstPlateau_eq_prefactor_mul_density`); the right interface further proves that this shared factor is strictly positive and satisfies J(x_b)=0 and p'(x_b)+βp(x_b)V'(x_b)=0 (`barrier_current_zero`, `barrier_localDetailedBalance`, the latter invoking the right primary declaration `zero_current_iff_local_detailed_balance`). Because the factor is a positive common multiplier, it cancels exactly in the ratio and in the ordering: k_H/k_TST=ω_b/γ (`ratio_eq_transmission`) and k_H<k_TST ↔ (ω₀ω_b/(2πγ))<(ω₀/(2π)) (`ordering_iff_prefactor`). Hence in the high-friction regime ω_b<γ, k_H<k_TST holds strictly (the left primary theorem `highFrictionRate_lt_tstPlateau`), and both the ordering and the ratio are completely independent of β, E_b, D, V and x_b (`ordering_independent_of_beta_and_barrier`, `ratio_independent_of_bridge`). When the premises fail the two sides are distinguishable, and this is proved: for ω_b>γ the right-endpoint zero current and local detailed balance still hold while the left strict comparison is false (`detailedBalance_not_implying_ordering`, `Examples.above_detailedBalance_no_ordering`); conversely, when the left ordering holds, a non-Boltzmann density such as p=exp can carry a nonzero right-endpoint current (`Examples.leftOrdering_nonzero_current`, J(x_b)=−2). The right endpoint is therefore only a detailed-balance witness of the shared Boltzmann factor and cannot decide the rate ordering."
+  },
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "module": "ChemRelation",
+    "assumptions_used": [
+      "`B : ChemRelation.BarrierBridge`, i.e. `M : Kramers.KramersModel` (m, γ, ω₀, ω_b, E_b, β all positive), `V : ℝ → ℝ` differentiable everywhere, `xb : ℝ`, `D : ℝ` with `D ≠ 0`, and the bridge premise `B.barrierHeight : V xb = M.Eb`",
+      "`hregime : B.M.omegab < B.M.gamma` (Kramers high-friction regime)",
+      "right-endpoint density fixed to the Boltzmann density `B.density = Smoluchowski.boltzmannDensity B.M.beta B.V`",
+      "bridge B2 (shared β) is discharged by construction: both sides use the single field `B.M.beta`"
+    ],
+    "assumptions_zh": [
+      "`B : ChemRelation.BarrierBridge`：Kramers 六参数均正、外势 V 处处可微、标定点 xb、D≠0，且桥前提 `B.barrierHeight : V xb = M.Eb`。",
+      "`hregime : B.M.omegab < B.M.gamma`，Kramers 高摩擦区条件。",
+      "右端密度取 Boltzmann 密度 `B.density = Smoluchowski.boltzmannDensity B.M.beta B.V`。",
+      "桥前提 B2（共享 β）由构造满足：两侧使用同一字段 `B.M.beta`。"
+    ],
+    "assumptions_en": [
+      "`B : ChemRelation.BarrierBridge`: six positive Kramers parameters, a potential V differentiable everywhere, a marked point xb, D≠0, and the bridge premise `B.barrierHeight : V xb = M.Eb`.",
+      "`hregime : B.M.omegab < B.M.gamma`, the Kramers high-friction condition.",
+      "The right-endpoint density is the Boltzmann density `B.density = Smoluchowski.boltzmannDensity B.M.beta B.V`.",
+      "Bridge B2 (shared β) is discharged by construction: both sides use the single field `B.M.beta`."
+    ],
+    "summary_zh": "关系成立，类型为条件组合（conditionalComposition），不是等价或归约。在显式桥前提 V(x_b)=E_b 与共享 β 下，两条 Kramers 速率都分解为“左端纯前因子 × 右端 Boltzmann 密度在 x_b 的取值”：k_H=(ω₀ω_b/(2πγ))·p(x_b)、k_TST=(ω₀/(2π))·p(x_b)（`highFrictionRate_eq_prefactor_mul_density`、`tstPlateau_eq_prefactor_mul_density`）；右端接口进一步证明该共享因子严格为正且满足 J(x_b)=0 与 p'(x_b)+βp(x_b)V'(x_b)=0（`barrier_current_zero`、`barrier_localDetailedBalance`，后者调用右端主声明 `zero_current_iff_local_detailed_balance`）；由于该因子是正公共乘子，它在比值与序关系中精确约去：k_H/k_TST=ω_b/γ（`ratio_eq_transmission`），且 k_H<k_TST ↔ (ω₀ω_b/(2πγ))<(ω₀/(2π))（`ordering_iff_prefactor`）。因此在高摩擦区 ω_b<γ 下 k_H<k_TST 严格成立（左端主定理 `highFrictionRate_lt_tstPlateau`），并且序关系与比值完全不依赖 β、E_b、D、V、x_b（`ordering_independent_of_beta_and_barrier`、`ratio_independent_of_bridge`）。前提失效时两者可区分且已被区分：若 ω_b>γ，右端零电流与局部细致平衡仍成立而左端严格比较为假（`detailedBalance_not_implying_ordering`、`Examples.above_detailedBalance_no_ordering`）；反之左端序关系成立时，对非 Boltzmann 密度（如 p=exp）右端电流可以非零（`Examples.leftOrdering_nonzero_current`，J(x_b)=−2）。故右端只能作为共享 Boltzmann 因子的细致平衡见证，不能判定速率序关系。",
+    "summary_en": "The relation holds as a conditional composition (conditionalComposition), not as an equivalence or a reduction. Under the explicit bridge premise V(x_b)=E_b and a shared β, both Kramers rates factor as 'purely left-side prefactor × the right-endpoint Boltzmann density at x_b': k_H=(ω₀ω_b/(2πγ))·p(x_b) and k_TST=(ω₀/(2π))·p(x_b) (`highFrictionRate_eq_prefactor_mul_density`, `tstPlateau_eq_prefactor_mul_density`); the right interface further proves that this shared factor is strictly positive and satisfies J(x_b)=0 and p'(x_b)+βp(x_b)V'(x_b)=0 (`barrier_current_zero`, `barrier_localDetailedBalance`, the latter invoking the right primary declaration `zero_current_iff_local_detailed_balance`). Because the factor is a positive common multiplier, it cancels exactly in the ratio and in the ordering: k_H/k_TST=ω_b/γ (`ratio_eq_transmission`) and k_H<k_TST ↔ (ω₀ω_b/(2πγ))<(ω₀/(2π)) (`ordering_iff_prefactor`). Hence in the high-friction regime ω_b<γ, k_H<k_TST holds strictly (the left primary theorem `highFrictionRate_lt_tstPlateau`), and both the ordering and the ratio are completely independent of β, E_b, D, V and x_b (`ordering_independent_of_beta_and_barrier`, `ratio_independent_of_bridge`). When the premises fail the two sides are distinguishable, and this is proved: for ω_b>γ the right-endpoint zero current and local detailed balance still hold while the left strict comparison is false (`detailedBalance_not_implying_ordering`, `Examples.above_detailedBalance_no_ordering`); conversely, when the left ordering holds, a non-Boltzmann density such as p=exp can carry a nonzero right-endpoint current (`Examples.leftOrdering_nonzero_current`, J(x_b)=−2). The right endpoint is therefore only a detailed-balance witness of the shared Boltzmann factor and cannot decide the rate ordering.",
+    "evidence": {
+      "declaration": "ChemRelation.Result",
+      "result_statement_declaration": "ChemRelation.ResultStatement",
+      "main_conjuncts": [
+        "Kramers.highFrictionRate B.M < Kramers.tstPlateau B.M",
+        "Kramers.highFrictionRate B.M = (B.M.omega0 * B.M.omegab / (2 * Real.pi * B.M.gamma)) * B.density B.xb",
+        "Kramers.tstPlateau B.M = (B.M.omega0 / (2 * Real.pi)) * B.density B.xb",
+        "Smoluchowski.current B.D B.M.beta B.density B.V B.xb = 0",
+        "Smoluchowski.localDetailedBalance B.M.beta B.density B.V B.xb",
+        "0 < B.density B.xb",
+        "Kramers.highFrictionRate B.M / Kramers.tstPlateau B.M = Kramers.transmission B.M",
+        "Kramers.highFrictionRate B.M < Kramers.tstPlateau B.M ↔ (B.M.omega0 * B.M.omegab / (2 * Real.pi * B.M.gamma)) < (B.M.omega0 / (2 * Real.pi))",
+        "Kramers.highFrictionRate B.M / Kramers.tstPlateau B.M = B.M.omegab / B.M.gamma"
+      ],
+      "supporting_declarations": [
+        "ChemRelation.bridgePremise",
+        "ChemRelation.BarrierBridge",
+        "ChemRelation.BarrierBridge.density",
+        "ChemRelation.BarrierBridge.density_eq_expFactor",
+        "ChemRelation.BarrierBridge.density_pos",
+        "ChemRelation.highFrictionRate_eq_prefactor_mul_density",
+        "ChemRelation.tstPlateau_eq_prefactor_mul_density",
+        "ChemRelation.barrier_current_zero",
+        "ChemRelation.barrier_localDetailedBalance",
+        "ChemRelation.ordering_iff_prefactor",
+        "ChemRelation.ratio_eq_transmission",
+        "ChemRelation.ratio_eq_omegab_div_gamma",
+        "ChemRelation.ordering_independent_of_beta_and_barrier",
+        "ChemRelation.ratio_independent_of_bridge",
+        "ChemRelation.detailedBalance_not_implying_ordering",
+        "ChemRelation.Result_iff_regime",
+        "Kramers.highFrictionRate_lt_tstPlateau",
+        "Kramers.rate_lt_tst_iff",
+        "Kramers.highFrictionRate_eq_tst_mul_transmission",
+        "Kramers.transmission_lt_one_iff",
+        "Smoluchowski.zero_current_iff_local_detailed_balance",
+        "Smoluchowski.boltzmann_current_zero",
+        "Smoluchowski.boltzmannDensity_pos",
+        "Smoluchowski.boltzmannDensity_differentiableAt"
+      ],
+      "witnesses": [
+        "ChemRelation.Examples.demo_Result",
+        "ChemRelation.Examples.demo_strict",
+        "ChemRelation.Examples.demo_ratio_value",
+        "ChemRelation.Examples.demo_density_value",
+        "ChemRelation.Examples.demo_current_zero",
+        "ChemRelation.Examples.above_detailedBalance_no_ordering",
+        "ChemRelation.Examples.leftOrdering_nonzero_current"
+      ]
+    },
+    "conditions_zh": [
+      "Kramers 六参数为正；V 处处可微；D≠0",
+      "桥前提 B1：V(x_b)=E_b；B2：两侧共享 β",
+      "高摩擦区 0<ω_b<γ"
+    ],
+    "conditions_en": [
+      "Six positive Kramers parameters; V differentiable everywhere; D≠0",
+      "Bridge B1: V(x_b)=E_b; B2: a shared β",
+      "High-friction regime 0<ω_b<γ"
+    ]
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "左端卡片：若 0<ω_b<γ，则 k_H=(ω₀ω_b/(2πγ))exp(−βE_b) < (ω₀/(2π))exp(−βE_b)=k_TST。",
+      "card_statement_en": "Left card: if 0<ω_b<γ, then k_H=(ω₀ω_b/(2πγ))exp(−βE_b) < (ω₀/(2π))exp(−βE_b)=k_TST.",
+      "lean_declaration": "Kramers.highFrictionRate_lt_tstPlateau",
+      "mapping_zh": "以接口副本形式引用已接受声明，并在 `ChemRelation.Result` 的字段 `strict_ordering` 中经 `barrier_highFriction_strict` 应用于桥数据。",
+      "mapping_en": "The accepted declaration is referenced through the source-annotated interface copy and applied to the bridge data in the field `strict_ordering` of `ChemRelation.Result` via `barrier_highFriction_strict`."
+    },
+    {
+      "card_statement_zh": "右端卡片：J(x)=−D[p'(x)+βp(x)V'(x)]，且 J(x)=0 当且仅当 p'(x)+βp(x)V'(x)=0（局部细致平衡）。",
+      "card_statement_en": "Right card: J(x)=−D[p'(x)+βp(x)V'(x)], and J(x)=0 iff p'(x)+βp(x)V'(x)=0 (local detailed balance).",
+      "lean_declaration": "Smoluchowski.zero_current_iff_local_detailed_balance",
+      "mapping_zh": "在 `ChemRelation.barrier_localDetailedBalance` 中作用于桥所携带的 Boltzmann 密度 p=B.density 于标定点 x_b，得到 `Smoluchowski.localDetailedBalance B.M.beta B.density B.V B.xb`，即 `ChemRelation.Result` 的字段 `barrier_detailedBalance`。",
+      "mapping_en": "In `ChemRelation.barrier_localDetailedBalance` it is applied to the bridge-carried Boltzmann density p=B.density at the marked point x_b, yielding `Smoluchowski.localDetailedBalance B.M.beta B.density B.V B.xb`, i.e. the field `barrier_detailedBalance` of `ChemRelation.Result`."
+    },
+    {
+      "card_statement_zh": "右端卡片：Gibbs/Boltzmann 密度 x↦exp(−βV(x)) 在每个可微点处电流为零。",
+      "card_statement_en": "Right card: the Gibbs/Boltzmann density x↦exp(−βV(x)) has zero current at every differentiable point.",
+      "lean_declaration": "Smoluchowski.boltzmann_current_zero",
+      "mapping_zh": "`ChemRelation.barrier_current_zero` 直接调用它，得到 `J(x_b)=0`（`ChemRelation.Result` 的字段 `barrier_zero_current`）。",
+      "mapping_en": "`ChemRelation.barrier_current_zero` calls it directly, yielding `J(x_b)=0` (the field `barrier_zero_current` of `ChemRelation.Result`)."
+    },
+    {
+      "card_statement_zh": "关系任务要求的关系：在桥前提 V(x_b)=E_b 与共享 β 下，两个理论的条件组合。",
+      "card_statement_en": "The relation required by the task: the conditional composition of the two theories under the bridge premise V(x_b)=E_b and a shared β.",
+      "lean_declaration": "ChemRelation.Result",
+      "mapping_zh": "主定理把桥前提作为显式假设、把高摩擦条件作为 `hregime`，结论为 `ResultStatement B`：严格比较、两条速率的右端密度分解、右端零电流与局部细致平衡、共享因子正性、精确速率比与序关系判据。",
+      "mapping_en": "The primary theorem takes the bridge premise as an explicit hypothesis and the high-friction condition as `hregime`, concluding `ResultStatement B`: the strict comparison, the right-endpoint factorisation of both rates, the right-endpoint zero current and local detailed balance, positivity of the shared factor, the exact rate ratio and the ordering criterion."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemRelation.Examples.demo_Result",
+      "kind": "concrete_instance",
+      "detail_zh": "高摩擦区实例：左端取已接受工件的 `Kramers.Examples.demo`（m=1、γ=3、ω₀=2、ω_b=1、E_b=1、β=1），右端 D=1、V(y)=1+y、x_b=0，故 V(x_b)=1=E_b，桥前提成立且 ω_b<γ，`ResultStatement demoBridge` 全部字段成立。",
+      "detail_en": "High-friction instance: the left endpoint is the accepted artifact's `Kramers.Examples.demo` (m=1, γ=3, ω₀=2, ω_b=1, E_b=1, β=1); the right endpoint is D=1, V(y)=1+y, x_b=0, so V(x_b)=1=E_b, the bridge premise holds and ω_b<γ, and every field of `ResultStatement demoBridge` holds."
+    },
+    {
+      "check": "ChemRelation.Examples.demo_ratio_value",
+      "kind": "concrete_instance",
+      "detail_zh": "显式数值：k_H/k_TST=1/3，恰为 ω_b/γ，与 β=1、E_b=1 无关；说明共享 Boltzmann 因子确实在比值中约去，而非仅作空洞陈述。",
+      "detail_en": "Explicit number: k_H/k_TST=1/3, exactly ω_b/γ and independent of β=1 and E_b=1; this witnesses that the shared Boltzmann factor really cancels in the ratio rather than the claim being vacuous."
+    },
+    {
+      "check": "ChemRelation.Examples.demo_density_value",
+      "kind": "concrete_instance",
+      "detail_zh": "共享因子取值：p(x_b)=exp(−1)，即两条 Kramers 速率共用的 Boltzmann 因子，确认桥前提把右端密度与左端指数因子对齐。",
+      "detail_en": "Value of the shared factor: p(x_b)=exp(−1), the Boltzmann factor shared by both Kramers rates, confirming that the bridge premise aligns the right-endpoint density with the left exponential factor."
+    },
+    {
+      "check": "ChemRelation.Examples.above_detailedBalance_no_ordering",
+      "kind": "boundary_witness",
+      "detail_zh": "区分性反例：γ=1、ω_b=3（桥前提仍成立）时右端 J(x_b)=0 与局部细致平衡成立，但 k_H<k_TST 为假。故“右端局部细致平衡 ⇒ 左端严格压低”不成立，高摩擦假设本质。",
+      "detail_en": "Distinguishing counterexample: for γ=1, ω_b=3 (the bridge premise still holds) the right-endpoint J(x_b)=0 and local detailed balance hold, but k_H<k_TST is false. Hence 'right local detailed balance ⇒ left strict suppression' fails and the high-friction hypothesis is essential."
+    },
+    {
+      "check": "ChemRelation.Examples.leftOrdering_nonzero_current",
+      "kind": "boundary_witness",
+      "detail_zh": "反方向区分：同一桥点、D=1、β=1、V(y)=1+y 下左端 k_H<k_TST 为真，但密度 p=exp（严格正、处处可微）给出 J(x_b)=−2≠0。故“左端序关系 ⇒ 任意正密度零电流”不成立，右端零电流只对 Boltzmann 密度成立。",
+      "detail_en": "Distinguishing witness in the opposite direction: at the same bridge point with D=1, β=1, V(y)=1+y the left ordering k_H<k_TST is true, but the strictly positive, everywhere differentiable density p=exp gives J(x_b)=−2≠0. Hence 'left ordering ⇒ zero current for every positive density' fails, and the right-endpoint zero current holds only for the Boltzmann density."
+    }
+  ],
+  "definition_decisions": [
+    {
+      "id": "DD-1",
+      "decision_zh": "桥前提 B1 不用公理或固定实例表示，而用 `def bridgePremise (M) (V) (xb) : Prop := V xb = M.Eb` 表示，并作为 `BarrierBridge.barrierHeight` 字段与每个定理的显式假设。",
+      "decision_en": "Bridge premise B1 is not represented by a postulated principle or a fixed instance, but by `def bridgePremise (M) (V) (xb) : Prop := V xb = M.Eb`, carried as the field `BarrierBridge.barrierHeight` and as an explicit hypothesis of every theorem that uses it."
+    },
+    {
+      "id": "DD-2",
+      "decision_zh": "两侧已接受工件都声明模块名 `Theory`，不能同时 import；按关系纪律 v2 §3 在 `Proofs/LeftInterface.lean` 与 `Proofs/RightInterface.lean` 提供带来源的接口副本，声明名、签名与证明保持原样。",
+      "decision_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously; following relation discipline v2 §3, source-annotated interface copies are provided in `Proofs/LeftInterface.lean` and `Proofs/RightInterface.lean`, preserving declaration names, signatures and proofs."
+    },
+    {
+      "id": "DD-3",
+      "decision_zh": "桥前提 B2（共享 β）通过共享字段实现而非新增假设：`BarrierBridge.density B = Smoluchowski.boltzmannDensity B.M.beta B.V`，因此两侧字面上使用同一个 β。",
+      "decision_en": "Bridge premise B2 (shared β) is implemented by a shared field instead of a new hypothesis: `BarrierBridge.density B = Smoluchowski.boltzmannDensity B.M.beta B.V`, so both sides literally use the same β."
+    },
+    {
+      "id": "DD-4",
+      "decision_zh": "桥所携带的右端密度固定取 Boltzmann 密度（右端接口已有的 `boltzmannDensity`），而不是任意正密度；这是使“共享指数因子”成为可证事实的唯一选择，也使右端零电流可被已接受定理直接提供。",
+      "decision_en": "The right-endpoint density carried by the bridge is fixed to the Boltzmann density (the right interface's existing `boltzmannDensity`), not an arbitrary positive density; this is the only choice that makes the 'shared exponential factor' a provable fact and lets the accepted theorem supply the right-endpoint zero current directly."
+    }
+  ],
+  "units_conventions_zh": "左端：γ、ω₀、ω_b 为频率（s⁻¹），E_b 为能量（J），β 为正逆能量（J⁻¹），故 β·E_b、ω_b/γ、ω₀/(2πγ) 无量纲，速率为 s⁻¹。右端：D 为 m²/s，V 为 J，p 为 1/m，x 为 m，J 为 s⁻¹，β 为 J⁻¹。桥前提在 Lean 的纯实数层面使用；物理解读依赖两侧各自的单位约定，本工件不做单位换算（见 CONV-1）。",
+  "units_conventions_en": "Left: γ, ω₀, ω_b are frequencies (s⁻¹), E_b is an energy (J), β is a positive inverse energy (J⁻¹), so β·E_b, ω_b/γ and ω₀/(2πγ) are dimensionless and the rates carry s⁻¹. Right: D in m²/s, V in J, p in 1/m, x in m, J in s⁻¹, β in J⁻¹. The bridge premise is used at the Lean level of bare real numbers; a physical reading relies on each side's unit convention, and this artifact performs no unit conversion (see CONV-1).",
+  "limitations": {
+    "zh": [
+      "条件组合不等于理论等价或归约：本工件只证明两条已定义 Kramers 速率通过右端 Boltzmann 密度分解、该因子满足右端局部细致平衡、并在比值与序关系中约去；不声称任一理论可由另一理论推出。",
+      "`regimeLimit` 候选未建立：从 Smoluchowski 方程/Fokker–Planck 极限推导 k_H（平均首达时间、势垒曲率、透射系数）所需的曲率与动力学数据在两份接口中都不存在，物理桥 B3 未被形式化也未被使用。",
+      "右端只有局部逐点恒等式：无全局稳态、归一化、边界条件或反应速率，故不能提供任何速率量；`resultEquivalence`/`modelEquivalence` 因缺乏共同对象而未建立。",
+      "未覆盖低摩擦 turnover、ω_b≥γ 的速率关系、温度依赖（β 仅为任意正参数）、溶剂/摩擦微观模型、单位换算与每摩尔约定。",
+      "机器验收通过不等于 certified；关系结论仍需人工/策展审查。"
+    ],
+    "en": [
+      "Conditional composition is not theory equivalence or reduction: the artifact only proves that the two defined Kramers rates factor through the right-endpoint Boltzmann density, that this factor satisfies the right-endpoint local detailed balance, and that it cancels in the ratio and in the ordering; it does not claim that either theory follows from the other.",
+      "The `regimeLimit` candidate is not established: deriving k_H from the Smoluchowski/Fokker–Planck limit (mean first-passage time, barrier curvature, transmission coefficient) needs curvature and dynamical data present in neither interface, and the physical bridge B3 is neither formalized nor used.",
+      "The right endpoint supplies only a local pointwise identity: no global stationarity, normalization, boundary condition or reaction rate, hence no rate quantity; `resultEquivalence`/`modelEquivalence` are not established for lack of a common object.",
+      "The artifact does not cover low-friction turnover, the ω_b≥γ rate relation, temperature dependence (β is only an arbitrary positive parameter), microscopic solvent/friction models, unit conversion or molar conventions.",
+      "Machine acceptance is not certification; the relation conclusion still requires human/curation review."
+    ]
+  },
+  "review_notes": {
+    "zh": "本关系是条件组合（conditionalComposition），不是蕴含、等价或归约。建议审查重点：(1) 桥前提 V(x_b)=E_b 的物理正当性（它把“势垒高度”与“外势在某点的取值”视为同一个量）；(2) 共享 β 的约定（BRIDGE-2）；(3) 为何 `regimeLimit` 不可建立（BRIDGE-3、SML-1：无曲率/无速率）；(4) 两个方向的区分性反例是否被接受为关系边界的证据。接口副本位于 `Proofs/LeftInterface.lean` 与 `Proofs/RightInterface.lean`，声明名与证明保持原样。",
+    "en": "This relation is a conditional composition, not an implication, equivalence or reduction. Recommended review focus: (1) the physical justification of the bridge V(x_b)=E_b (it treats 'barrier height' and 'value of the potential at a point' as the same quantity); (2) the shared-β convention (BRIDGE-2); (3) why `regimeLimit` cannot be established (BRIDGE-3, SML-1: no curvature, no rate); (4) whether the distinguishability counterexamples in both directions are acceptable as evidence about the relation boundary. The interface copies are in `Proofs/LeftInterface.lean` and `Proofs/RightInterface.lean`, preserving declaration names and proofs."
+  }
+}
