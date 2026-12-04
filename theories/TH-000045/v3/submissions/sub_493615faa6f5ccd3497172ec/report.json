@@ -1,0 +1,193 @@
+{
+  "theory_no": "TH-000045",
+  "theory_version": 3,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "convention",
+      "description_zh": "卡片把 `x` 解释为相对压力 `P/P₀`，但没有显式声明 `P₀>0`、`0<P<P₀` 或压强比的形式关系。工件直接把 `x` 视为满足 `0<x<1` 的原始实数：涉及等温式与线性化形式的结论都在该区间内陈述；参数反解结论不依赖 `x`，只依赖 `Vm`、`C` 及线性图参数。",
+      "description_en": "The card interprets `x` as the relative pressure `P/P₀` but does not explicitly state `P₀>0`, `0<P<P₀`, or the formal ratio relation. The artifact treats `x` directly as a primitive real satisfying `0<x<1`: results about the isotherm and its linearized form are stated on that interval, while the parameter-recovery results do not depend on `x`, only on `Vm`, `C`, and the linear-plot parameters.",
+      "affected_results": [
+        "BET.bet_linearization",
+        "BET.bet_linear_form_iff",
+        "BET.bet_isotherm_iff_linearized",
+        "BET.bet_reconstruct"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "G2",
+      "category": "definition",
+      "description_zh": "数学上 `x/(V(x)(1-x))` 在 `V(x)=0` 处无定义，而 Lean 实数除法是全定义的：该处取值为 0。工件通过“线性化右端 `betLinear` 非零”证明 `V(x)=0` 分支不能满足线性化等式，因此逐点等价与函数级等价无需额外的 `V≠0` 假设；这一约定在报告中显式记录。",
+      "description_en": "Mathematically `x/(V(x)(1-x))` is undefined at `V(x)=0`, whereas Lean's real division is total and returns 0 there. The artifact proves that the linearized right-hand side `betLinear` is nonzero, so the `V(x)=0` branch cannot satisfy the linearized equality; hence the pointwise and function-level equivalences need no extra `V≠0` hypothesis. This convention is recorded explicitly here.",
+      "affected_results": [
+        "BET.bet_linearization",
+        "BET.bet_linear_form_iff",
+        "BET.bet_isotherm_iff_linearized"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "description_zh": "卡片把 BET 等温式作为多分子层物理吸附的模型方程，但没有给出层间平衡、上层性质相同等动力学/热力学推导。工件只证明该模型方程与线性化形式的代数等价以及参数反解，不声称从微观假设推出等温式；所有主结果都以 `SatisfiesBET` 或显式公式为条件。",
+      "description_en": "The card presents the BET equation as the model equation for multilayer physisorption but does not provide the kinetic/thermodynamic derivation (interlayer equilibrium, identical upper-layer properties, etc.). The artifact proves only the algebraic equivalence of that model equation with the linearized form and the parameter recovery; it does not claim to derive the isotherm from microscopic assumptions. Every main result is conditional on `SatisfiesBET` or on the explicit formula.",
+      "affected_results": [
+        "BET.bet_linearization",
+        "BET.bet_linear_form_iff",
+        "BET.bet_isotherm_iff_linearized",
+        "BET.bet_recover_parameters",
+        "BET.bet_recover_of_slope_intercept",
+        "BET.bet_slope_intercept_roundtrip",
+        "BET.bet_reconstruct",
+        "BET.bet_parameters_unique"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G4",
+      "category": "applicability",
+      "description_zh": "卡片从正参数 `Vm>0`、`C>0` 定义的 `s`、`b` 出发，故 `b>0`、`s+b=C/(Vm C)>0` 自动成立。工件的逆方向（`bet_slope_intercept_roundtrip`、`bet_reconstruct`、`bet_recovered_parameters_pos`）把结论推广到任意线性图数据，因此显式要求 `b>0` 与 `s+b>0`；这是对卡片反解方向的加强，不是额外物理假设。",
+      "description_en": "The card starts from `s` and `b` defined by positive parameters `Vm>0` and `C>0`, so `b>0` and `s+b=C/(Vm C)>0` hold automatically. The artifact's inverse direction (`bet_slope_intercept_roundtrip`, `bet_reconstruct`, `bet_recovered_parameters_pos`) extends the conclusion to arbitrary linear-plot data and therefore requires `b>0` and `s+b>0` explicitly; this strengthens the card's recovery direction rather than adding a physical assumption.",
+      "affected_results": [
+        "BET.bet_recovered_parameters_pos",
+        "BET.bet_slope_intercept_roundtrip",
+        "BET.bet_reconstruct"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "main_result": {
+    "declaration": "BET.bet_isotherm_iff_linearized",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "相对压力满足 `0 < x < 1`；函数级形式对区间内每个 `x` 施加该条件。",
+      "单层饱和吸附量 `Vm > 0`。",
+      "BET 常数 `C > 0`。",
+      "`V : ℝ → ℝ` 是待检验的吸附量函数；等温式一侧由 `SatisfiesBET` 给出，线性化一侧由 `SatisfiesLinearizedBET` 给出。",
+      "不额外假设 `V` 非零；`V(x)=0` 的退化点由线性化右端非零自动排除。"
+    ],
+    "assumptions_en": [
+      "The relative pressure satisfies `0 < x < 1`; the function-level form imposes this at every `x` in the interval.",
+      "The monolayer capacity satisfies `Vm > 0`.",
+      "The BET constant satisfies `C > 0`.",
+      "`V : ℝ → ℝ` is the adsorbed-amount function under test; the isotherm side is `SatisfiesBET` and the linearized side is `SatisfiesLinearizedBET`.",
+      "No extra assumption that `V` is nonzero is needed; the degenerate `V(x)=0` point is excluded automatically by the nonzero linearized right-hand side."
+    ],
+    "summary_zh": "主定理把卡片第一句形式化为函数级等价：在 `0<Vm`、`0<C` 下，`SatisfiesBET Vm C V` 与 `SatisfiesLinearizedBET Vm C V` 等价。证明先对每个 `0<x<1` 建立逐点等价 `bet_linear_form_iff`：正向由 `bet_linearization` 的代数恒等式给出；反向由 `betLinear` 非零、解出 `V(x)=x/((1-x)(b+s x))`，再与 `betIsotherm_eq_div_linear` 比较；`V(x)=0` 的退化分支因右端非零而不可能。该证明不是定义展开，且 `witness_point` 在 `Vm=1、C=2、x=1/2` 处给出非零值 `4/3` 与 `3/4`。",
+    "summary_en": "The main theorem formalizes the card's first sentence as a function-level equivalence: for `0<Vm` and `0<C`, `SatisfiesBET Vm C V` is equivalent to `SatisfiesLinearizedBET Vm C V`. The proof first establishes the pointwise equivalence `bet_linear_form_iff` for every `0<x<1`: the forward direction is the algebraic identity `bet_linearization`; the converse uses the nonzero `betLinear` to solve `V(x)=x/((1-x)(b+s x))` and compares with `betIsotherm_eq_div_linear`; the degenerate `V(x)=0` branch is impossible because the right-hand side is nonzero. The proof is not definition unfolding, and `witness_point` supplies the nonzero values `4/3` and `3/4` at `Vm=1`, `C=2`, `x=1/2`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "BET 等温式 $V(x)=\\frac{V_m C x}{(1-x)(1+(C-1)x)}$ 等价于线性化形式 $\\frac{x}{V(x)(1-x)}=\\frac{1}{V_m C}+\\frac{C-1}{V_m C}x$。",
+      "card_statement_en": "The BET isotherm $V(x)=\\frac{V_m C x}{(1-x)(1+(C-1)x)}$ is equivalent to the linearized form $\\frac{x}{V(x)(1-x)}=\\frac{1}{V_m C}+\\frac{C-1}{V_m C}x$.",
+      "lean_declaration": "BET.bet_isotherm_iff_linearized",
+      "mapping_zh": "`SatisfiesBET` 与 `SatisfiesLinearizedBET` 分别把两侧量化为整个区间 `0<x<1` 上的逐点等式；定理给出二者的函数级双向蕴含。",
+      "mapping_en": "`SatisfiesBET` and `SatisfiesLinearizedBET` quantify the two sides as pointwise equalities on the whole interval `0<x<1`; the theorem gives the function-level bidirectional implication between them."
+    },
+    {
+      "card_statement_zh": "把 $V(x)$ 的 BET 表达式代入，得到线性化等式 $\\frac{x}{V(x)(1-x)}=\\frac{1}{V_m C}+\\frac{C-1}{V_m C}x$。",
+      "card_statement_en": "Substituting the BET expression for $V(x)$ yields the linearized equality $\\frac{x}{V(x)(1-x)}=\\frac{1}{V_m C}+\\frac{C-1}{V_m C}x$.",
+      "lean_declaration": "BET.bet_linearization",
+      "mapping_zh": "`linearizedOrdinate (betIsotherm Vm C x) x` 经 `field_simp` 在 `x≠0`、`1-x≠0`、`Vm C≠0`、`1+(C-1)x≠0` 下化为 `betLinear Vm C x`；这些非零性由 `0<x<1`、`Vm>0`、`C>0` 证明。",
+      "mapping_en": "`linearizedOrdinate (betIsotherm Vm C x) x` is reduced by `field_simp` to `betLinear Vm C x` under `x≠0`, `1-x≠0`, `Vm C≠0`, and `1+(C-1)x≠0`; these nonzeroness facts follow from `0<x<1`, `Vm>0`, and `C>0`."
+    },
+    {
+      "card_statement_zh": "对每个相对压力 $0<x<1$，$V$ 等于 BET 等温式当且仅当它满足该点的线性化等式。",
+      "card_statement_en": "For each relative pressure $0<x<1$, $V$ equals the BET isotherm if and only if it satisfies the linearized equality at that point.",
+      "lean_declaration": "BET.bet_linear_form_iff",
+      "mapping_zh": "逐点等价；反向利用 `betLinear` 非零从线性化等式解出 `V(x)=x/((1-x)(b+s x))`，再与等温式的除法表示比较。",
+      "mapping_en": "Pointwise equivalence; the converse uses the nonzero `betLinear` to solve `V(x)=x/((1-x)(b+s x))` from the linearized equality and compares it with the isotherm's divisive representation."
+    },
+    {
+      "card_statement_zh": "由斜率 $s=\\frac{C-1}{V_m C}$ 与截距 $b=\\frac{1}{V_m C}>0$ 可反解 $V_m=\\frac{1}{s+b}$ 与 $C=1+\\frac{s}{b}$。",
+      "card_statement_en": "Given slope $s=\\frac{C-1}{V_m C}$ and intercept $b=\\frac{1}{V_m C}>0$, one recovers $V_m=\\frac{1}{s+b}$ and $C=1+\\frac{s}{b}$.",
+      "lean_declaration": "BET.bet_recover_of_slope_intercept",
+      "mapping_zh": "把 `s`、`b` 识别为 `betSlope Vm C`、`betIntercept Vm C`，再由 `bet_recover_parameters` 计算 `s+b=C/(Vm C)=1/Vm` 与 `s/b=C-1`。",
+      "mapping_en": "Identifies `s` and `b` with `betSlope Vm C` and `betIntercept Vm C`, then uses `bet_recover_parameters` to compute `s+b=C/(Vm C)=1/Vm` and `s/b=C-1`."
+    },
+    {
+      "card_statement_zh": "截距 $b=\frac{1}{V_m C}$ 严格为正。",
+      "card_statement_en": "The intercept $b=\frac{1}{V_m C}$ is strictly positive.",
+      "lean_declaration": "BET.bet_intercept_pos",
+      "mapping_zh": "`bet_intercept_pos` 在 `Vm>0`、`C>0` 下由 `betIntercept Vm C = 1/(Vm C)` 与正数除法直接证明 `0 < betIntercept Vm C`。",
+      "mapping_en": "`bet_intercept_pos` proves `0 < betIntercept Vm C` directly from `betIntercept Vm C = 1/(Vm C)` and division of positives under `Vm>0` and `C>0`."
+    },
+    {
+      "card_statement_zh": "反解是唯一的：不同的正参数对不可能给出相同的斜率与截距。",
+      "card_statement_en": "The recovery is unique: distinct positive parameter pairs cannot produce the same slope and intercept.",
+      "lean_declaration": "BET.bet_parameters_unique",
+      "mapping_zh": "对两组正参数分别应用 `bet_recover_parameters`，再用相同的 `s`、`b` 等式替换，得到 `Vm=Vm'` 与 `C=C'`；逆方向的 `bet_slope_intercept_roundtrip` 进一步证明反解映射的往返性质。",
+      "mapping_en": "Applies `bet_recover_parameters` to both positive parameter pairs and rewrites with the equal `s` and `b` to obtain `Vm=Vm'` and `C=C'`; the inverse-direction `bet_slope_intercept_roundtrip` further proves the round-trip property of the recovery map."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "BET.witness_point",
+      "kind": "concrete_nonzero_values",
+      "detail_zh": "取 `Vm=1`、`C=2`、`x=1/2`：`betIsotherm 1 2 (1/2)=4/3`，`linearizedOrdinate (betIsotherm 1 2 (1/2)) (1/2)=3/4`；两值均非零，且线性化值由主线性化定理得到，排除了恒等或零值退化。",
+      "detail_en": "With `Vm=1`, `C=2`, and `x=1/2`: `betIsotherm 1 2 (1/2)=4/3` and `linearizedOrdinate (betIsotherm 1 2 (1/2)) (1/2)=3/4`. Both values are nonzero, and the linearized value is obtained from the main linearization theorem, ruling out identity or zero-value degeneracy."
+    },
+    {
+      "check": "BET.witness_recover_values",
+      "kind": "concrete_parameter_recovery",
+      "detail_zh": "取 `Vm=1`、`C=2`，则 `s=b=1/2`；`bet_recover_parameters` 实例给出 `1=1/(s+b)` 与 `2=1+s/b`，斜率非零，说明反解不是空真命题。",
+      "detail_en": "With `Vm=1` and `C=2`, `s=b=1/2`; the instantiated `bet_recover_parameters` gives `1=1/(s+b)` and `2=1+s/b` with nonzero slope, showing that recovery is not vacuously true."
+    },
+    {
+      "check": "BET.witness_roundtrip_values",
+      "kind": "concrete_inverse_roundtrip",
+      "detail_zh": "取 `s=b=1/2`，`bet_slope_intercept_roundtrip` 给出 `betSlope (recoverVm 1/2 1/2) (recoverC 1/2 1/2)=1/2` 与 `betIntercept ...=1/2`；反解映射在非零参数点上往返一致。",
+      "detail_en": "With `s=b=1/2`, `bet_slope_intercept_roundtrip` gives `betSlope (recoverVm 1/2 1/2) (recoverC 1/2 1/2)=1/2` and `betIntercept ...=1/2`; the recovery map round-trips consistently at a nonzero parameter point."
+    },
+    {
+      "check": "BET.witness_reconstruct_value",
+      "kind": "concrete_reconstruction",
+      "detail_zh": "由 `s=b=1/2` 重构的 `V(1/2)` 等于反解参数下的 BET 值 `4/3`；重构不是零函数或恒等函数的退化情形。",
+      "detail_en": "The reconstructed `V(1/2)` from `s=b=1/2` equals the BET value `4/3` at the recovered parameters; the reconstruction is not a zero or identity degenerate case."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "name": "BET.betPlot",
+      "decision_zh": "复用 kernel 的 `AffineResponse` 仿射响应接口表示 BET 线性图，而不是本地重写斜率/截距结构；`betPlot_response` 显式连接 kernel 响应与本地 `betLinear`。",
+      "decision_en": "Reuses the kernel `AffineResponse` affine-response interface for the BET linear plot instead of duplicating a slope/intercept structure locally; `betPlot_response` explicitly connects the kernel response with the local `betLinear`."
+    },
+    {
+      "name": "BET.betIsotherm",
+      "decision_zh": "把卡片公式直接定义为模型方程，不试图从层间平衡动力学推导它；因此主结果是等温式与线性化形式的代数等价及参数反解，而不是微观模型的推出。",
+      "decision_en": "Defines the card's formula directly as the model equation rather than deriving it from interlayer equilibrium kinetics; the main results are therefore the algebraic equivalence with the linearized form and the parameter recovery, not a derivation from a microscopic model."
+    },
+    {
+      "name": "BET.SatisfiesBET",
+      "decision_zh": "用函数级谓词量化整个区间上的逐点等式，避免把等价性写成只在一个压力点成立；逐点核心 `bet_linear_form_iff` 仍单独导出，便于关系分析。",
+      "decision_en": "Uses a function-level predicate quantifying pointwise equality on the whole interval, avoiding an equivalence that holds at only one pressure point; the pointwise core `bet_linear_form_iff` is still exported separately for relation analysis."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "`x=P/P₀` 与 `C` 为无量纲量；`V` 与 `Vm` 使用同一吸附量或吸附体积单位；`s`、`b` 使用该单位的倒数；`Vm=1/(s+b)` 与 `C=1+s/b` 在一致单位下成立。Lean 中全部为实数，不执行单位换算，也不固定 STP 或标况体积基准。",
+    "units_conventions_en": "`x=P/P₀` and `C` are dimensionless; `V` and `Vm` use the same adsorbed-amount or adsorbed-volume unit; `s` and `b` use the reciprocal of that unit; `Vm=1/(s+b)` and `C=1+s/b` hold in consistent units. Everything is a real number in Lean, with no unit conversion and no fixed STP or standard-volume basis."
+  },
+  "limitations": [
+    {
+      "description_zh": "卡片描述提到 BET 可用于固体比表面积测定，但提交的陈述本身没有给出比表面积公式、吸附质分子截面积或单层覆盖量换算；本工件不形式化这些应用步骤，也不主张它们。",
+      "description_en": "The card description mentions that BET supports surface-area determination, but the submitted statement itself contains no surface-area formula, adsorbate cross-sectional area, or monolayer-coverage conversion; the artifact does not formalize or assert those application steps."
+    },
+    {
+      "description_zh": "未形式化从层间平衡动力学或统计热力学推出 BET 等温式的过程；工件只处理卡片给出的模型方程的代数性质。",
+      "description_en": "No derivation of the BET equation from interlayer equilibrium kinetics or statistical thermodynamics is formalized; the artifact treats only the algebraic properties of the model equation stated on the card."
+    },
+    {
+      "description_zh": "未处理实验线性拟合的误差、有限压力区间截断或非理想多层吸附；`bet_reconstruct` 只覆盖满足 `b>0`、`s+b>0` 的精确线性图数据。",
+      "description_en": "Experimental fitting error, finite-pressure-range truncation, and nonideal multilayer adsorption are not treated; `bet_reconstruct` covers only exact linear-plot data satisfying `b>0` and `s+b>0`."
+    }
+  ],
+  "self_check": {
+    "log_file": "selfcheck.log",
+    "result": "passed",
+    "detail_zh": "在 Lean 4.36.0（提交 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9）与 mathlib v4.36.0 下，kernel 的 `Response` 模块及本工件六个 Lean 模块全部编译成功；`Proofs/Audit.lean` 的 20 条 `#print axioms` 均仅列出 propext、Classical.choice、Quot.sound；契约、双语字段、声明接口、禁用构造与 statement hash 自检全部通过。",
+    "detail_en": "Under Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) and mathlib v4.36.0, the kernel `Response` module and all six artifact Lean modules compiled successfully. All 20 `#print axioms` results in `Proofs/Audit.lean` list only propext, Classical.choice, and Quot.sound. Contract, bilingual-field, declaration-interface, forbidden-construct, and statement-hash checks all passed."
+  }
+}
