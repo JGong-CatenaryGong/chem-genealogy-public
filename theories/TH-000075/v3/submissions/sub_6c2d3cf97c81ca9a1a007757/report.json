@@ -1,0 +1,195 @@
+{
+  "theory_no": "TH-000075",
+  "theory_version": 3,
+  "task_id": "job_1a538837966a8bc030d244f5",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "工件形式化了势能面驻点由 Hessian 本征值分类的判据。模型是驻点几何 q₀ 附近的二次势能面 U(q)=U₀+½∑ᵢλᵢ(qᵢ-q₀ᵢ)²，其中 λ 是去除整体平动/转动零模后、正交简正模基下的 Hessian 本征值。主定理 `PESStat.stationaryPointClassification` 组合：q₀ 处 ∇U=0；H 正定 ⇒ 局部极小点；H 非奇异且恰有一个负本征值 ⇒ 一阶鞍点（唯一不稳定模的下降 + 横截超平面上的能量上升）；负本征值个数为正 ⇒ 不是局部极小点；正定与过渡态谱互斥。另有频率分析结论（负本征值 ⇔ 无实频率，即虚频率）、零模/多个负模需另行分类的结论，以及两个具体二模见证（(1,2) 与 (-1,-2)）说明仅有驻点条件不足以判定极小点或过渡态。所有证明只用求和正性、有限集基数与初等导数，无 `sorry`、无自定义公理。",
+  "formalization_summary_en": "The artifact formalizes the classification of potential-energy-surface stationary points by Hessian eigenvalues. The model is the quadratic surface U(q)=U₀+½∑ᵢλᵢ(qᵢ-q₀ᵢ)² around the stationary geometry q₀, where λ collects the Hessian eigenvalues in an orthonormal normal-mode basis after the overall translation/rotation zero modes have been removed. The primary theorem `PESStat.stationaryPointClassification` bundles: ∇U=0 at q₀; H positive definite ⇒ local minimum; H nonsingular with exactly one negative eigenvalue ⇒ first-order saddle point (descent along the unique unstable mode plus energy increase on the transverse hyperplane); positive negative-mode count ⇒ not a local minimum; positive definiteness and the transition-state spectrum are mutually exclusive. Further results cover the frequency analysis (negative eigenvalue ⇔ no real frequency, i.e. imaginary frequency), the need for separate classification with zero or multiple negative modes, and two concrete two-mode witnesses ((1,2) and (-1,-2)) showing that stationarity alone decides neither a minimum nor a transition state. All proofs use only sum positivity, finite-set cardinality and elementary derivatives; there is no `sorry` and no custom axiom.",
+  "main_result": {
+    "declaration": "PESStat.stationaryPointClassification",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`S : StationaryModel n`：驻点几何 q₀ 处的二次势能面模型，`n` 为去除整体平动/转动零模后的非冗余内自由度数。",
+      "`S.curvature` 是正交简正模基下的 Hessian 本征值列表（Hessian 在 `hessian` 中定义为 λᵢδᵢⱼ）。",
+      "卡片陈述的首句 `∇U(q₀)=0` 不是额外假设，而是模型的结论（`isStationaryAt_geometry`）。"
+    ],
+    "assumptions_en": [
+      "`S : StationaryModel n`: the quadratic potential-energy model at the stationary geometry q₀, where `n` is the number of nonredundant internal degrees of freedom after the overall translation/rotation zero modes are removed.",
+      "`S.curvature` is the Hessian eigenvalue list in an orthonormal normal-mode basis (the Hessian is `hessian i j = λᵢδᵢⱼ`).",
+      "The card's opening condition `∇U(q₀)=0` is not an extra hypothesis but a conclusion of the model (`isStationaryAt_geometry`)."
+    ],
+    "summary_zh": "在二次简正模模型中：`q₀` 处梯度为零；正定 Hessian 使 `q₀` 成为局部极小点；非奇异且恰有一个负本征值的 Hessian 使 `q₀` 成为一阶鞍点（唯一不稳定模下降、横截超平面上升）；负模存在时 `q₀` 不是局部极小点；正定与过渡态谱互斥。",
+    "summary_en": "In the quadratic normal-mode model: the gradient vanishes at `q₀`; a positive definite Hessian makes `q₀` a local minimum; a nonsingular Hessian with exactly one negative eigenvalue makes `q₀` a first-order saddle point (descent along the unique unstable mode, ascent on the transverse hyperplane); a negative mode rules out a local minimum; positive definiteness and the transition-state spectrum are mutually exclusive."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "在驻点核几何 q₀ 处, ∇U(q₀)=0。",
+      "card_statement_en": "At a stationary nuclear geometry q₀, ∇U(q₀)=0.",
+      "lean_declaration": "PESStat.stationaryPointClassification",
+      "mapping_zh": "主定理的第一个合取项即 `S.IsStationaryAt S.geometry`；模型中的梯度定义为 `∂U/∂qᵢ = λᵢ(qᵢ-q₀ᵢ)`，在 `q₀` 处逐个分量为零（`PESStat.StationaryModel.isStationaryAt_geometry`）。",
+      "mapping_en": "The first conjunct of the primary theorem is `S.IsStationaryAt S.geometry`; the model gradient is `∂U/∂qᵢ = λᵢ(qᵢ-q₀ᵢ)`, which vanishes componentwise at `q₀` (`PESStat.StationaryModel.isStationaryAt_geometry`)."
+    },
+    {
+      "card_statement_zh": "设 H_ij=∂²U/∂q_i∂q_j 为非冗余内坐标中的 Hessian，并已去除平动与转动零模。",
+      "card_statement_en": "Let H_ij = ∂²U/∂q_i∂q_j be the Hessian in nonredundant internal coordinates with translational and rotational zero modes removed.",
+      "lean_declaration": "PESStat.StationaryModel.directionalCurvature_eq_hessian",
+      "mapping_zh": "`hessian` 给出 `H_ij = λᵢδ_ij`，而 `directionalCurvature_eq_hessian` 证明方向曲率 `∑ᵢλᵢvᵢ²` 等于二次型 `∑ᵢ∑ⱼ vᵢ H_ij vⱼ`；`PESStat.hessianEigenvalue_isSecondDerivative` 进一步说明 `λᵢ` 是驻点处沿该模的二阶导数。非冗余内坐标与零模去除由模型参数 `n` 与假设 A1 承载。",
+      "mapping_en": "`hessian` gives `H_ij = λᵢδ_ij`, and `directionalCurvature_eq_hessian` proves that the directional curvature `∑ᵢλᵢvᵢ²` equals the quadratic form `∑ᵢ∑ⱼ vᵢ H_ij vⱼ`; `PESStat.hessianEigenvalue_isSecondDerivative` additionally shows that `λᵢ` is the second derivative along that mode at the stationary point. Nonredundant internal coordinates and the removal of zero modes are carried by the model parameter `n` and assumption A1."
+    },
+    {
+      "card_statement_zh": "若 H 正定，则 q₀ 为局部极小点。",
+      "card_statement_en": "If H is positive definite, q₀ is a local minimum.",
+      "lean_declaration": "PESStat.positiveDefinite_isLocalMinimum",
+      "mapping_zh": "该定理以 `S.IsPositiveDefinite`（全部 λᵢ>0）为显式假设给出 `S.IsLocalMinimum`；证明经 `potential_add` 把能量差写为 ½vᵀHv，并用 `Finset.single_le_sum` 说明 v≠0 时 vᵀHv>0。",
+      "mapping_en": "The theorem takes `S.IsPositiveDefinite` (all λᵢ>0) as an explicit hypothesis and yields `S.IsLocalMinimum`; the proof writes the energy difference as ½vᵀHv via `potential_add` and uses `Finset.single_le_sum` to show vᵀHv>0 whenever v≠0."
+    },
+    {
+      "card_statement_zh": "若 H 非奇异且恰有一个负本征值、其余本征值均为正，则 q₀ 为一阶鞍点，对应常规过渡态几何。",
+      "card_statement_en": "If H is nonsingular and has exactly one negative eigenvalue with all remaining eigenvalues positive, q₀ is a first-order saddle point and corresponds to a conventional transition-state geometry.",
+      "lean_declaration": "PESStat.transitionStateSpectrum_isFirstOrderSaddle",
+      "mapping_zh": "`HasTransitionStateSpectrum` 形式化了“非奇异 + 恰一个负本征值”，`IsFirstOrderSaddle` 形式化了“一阶鞍点/常规过渡态几何”：唯一不稳定模沿两个方向都下降，横截超平面上能量上升。`exists_unique_negativeMode` 证明其余本征值确实严格为正。",
+      "mapping_en": "`HasTransitionStateSpectrum` formalises 'nonsingular + exactly one negative eigenvalue', and `IsFirstOrderSaddle` formalises 'first-order saddle / conventional transition-state geometry': the unique unstable mode descends in both directions and the energy rises on the transverse hyperplane. `exists_unique_negativeMode` proves that the remaining eigenvalues are indeed strictly positive."
+    },
+    {
+      "card_statement_zh": "负本征值产生虚谐振频率。",
+      "card_statement_en": "Negative eigenvalues produce imaginary harmonic frequencies.",
+      "lean_declaration": "PESStat.negativeCurvature_imaginaryFrequency",
+      "mapping_zh": "该定理断言 λᵢ<0 时为虚频率且不存在实数 ω 满足 ω²=λᵢ；`hasRealHarmonicFrequency_iff_nonneg` 给出实频率存在 ⇔ λᵢ≥0，`transitionState_spectrum_frequencies` 说明过渡态谱恰有一个虚频率、其余为实频率。",
+      "mapping_en": "The theorem states that λᵢ<0 is an imaginary frequency and that no real ω solves ω²=λᵢ; `hasRealHarmonicFrequency_iff_nonneg` gives real frequency ⇔ λᵢ≥0, and `transitionState_spectrum_frequencies` shows that a transition-state spectrum has exactly one imaginary frequency with all remaining frequencies real."
+    },
+    {
+      "card_statement_zh": "存在零模或更多负模时需另行分类。",
+      "card_statement_en": "Zero or additional negative modes require a different classification.",
+      "lean_declaration": "PESStat.flatOrMulti_not_classified",
+      "mapping_zh": "该定理覆盖两种情形：(零模且非正定) 或 (负模个数 ≥2)，结论是既不属于正定类也不属于过渡态谱类。`flatExample`（曲率 `(0,1)`）给出零模见证。",
+      "mapping_en": "The theorem covers both cases: (a zero mode with non-positive-definiteness) or (at least 2 negative modes), concluding membership in neither the positive definite class nor the transition-state spectrum class. `flatExample` (curvatures `(0,1)`) witnesses the zero-mode case."
+    },
+    {
+      "card_statement_zh": "因此仅有驻点条件不足以判定极小点或过渡态。",
+      "card_statement_en": "Hence stationarity alone does not establish either a minimum or a transition state.",
+      "lean_declaration": "PESStat.stationarityAloneInsufficient",
+      "mapping_zh": "定理给出两个同为驻点（原点、梯度为零）的二模模型：曲率 `(1,2)` 者为局部极小点，曲率 `(-1,-2)` 者既非局部极小点也非一阶鞍点。",
+      "mapping_en": "The theorem provides two two-mode models that are both stationary at the origin with zero gradient: curvatures `(1,2)` give a local minimum, while curvatures `(-1,-2)` give a point that is neither a local minimum nor a first-order saddle."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片按 Hessian 本征值分类，但未给出正交对角化（对称 Hessian 的谱定理）或质量加权简正坐标变换的推导。本工件把本征值列表 `λ` 作为模型的原始数据（`curvature` 字段，`hessian i j = λᵢδᵢⱼ`），未形式化谱定理或坐标变换本身。",
+      "description_en": "The card classifies by Hessian eigenvalues but does not derive the orthonormal diagonalisation (spectral theorem for symmetric Hessians) or the mass-weighted normal-coordinate transformation. This artifact treats the eigenvalue list `λ` as primitive model data (the `curvature` field with `hessian i j = λᵢδᵢⱼ`) and does not formalise the spectral theorem or the coordinate change itself.",
+      "affected_results": [
+        "PESStat.stationaryPointClassification",
+        "PESStat.positiveDefinite_isLocalMinimum",
+        "PESStat.transitionStateSpectrum_isFirstOrderSaddle",
+        "PESStat.negativeCurvature_imaginaryFrequency",
+        "PESStat.transitionState_spectrum_frequencies",
+        "PESStat.StationaryModel.exists_unique_negativeMode"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片 `scope.model_class` 规定模型为二次（谐振）势能面，因此本工件的极小点/鞍点结论只在二次截断内严格成立：未引入三次及更高阶项、Taylor 余项或非谐性修正。一般势能面需要在此基础上加高阶项并处理退化情形。",
+      "description_en": "The card's `scope.model_class` fixes a quadratic (harmonic) potential-energy surface, so the minimum/saddle conclusions of this artifact hold exactly only within the quadratic truncation: no cubic or higher-order terms, Taylor remainder, or anharmonic corrections are introduced. A general potential-energy surface would require these on top, together with handling of degenerate cases.",
+      "affected_results": [
+        "PESStat.stationaryPointClassification",
+        "PESStat.positiveDefinite_isLocalMinimum",
+        "PESStat.transitionStateSpectrum_isFirstOrderSaddle",
+        "PESStat.firstOrderSaddle_not_isLocalMinimum",
+        "PESStat.stationarityAloneInsufficient"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片说 Hessian 取在“非冗余内坐标中且已去除平动与转动零模”，但未给出从 3N 个 Cartesian 坐标到内坐标的投影构造。本工件把 `n` 当作已给定的非冗余内自由度数（非线性分子 3N-6、线性分子 3N-5），不构造投影算子；内部真正的平坦方向仍以 `λᵢ = 0` 出现，由 `flatOrMulti_not_classified` 与 `flatExample` 处理。",
+      "description_en": "The card says the Hessian is taken in nonredundant internal coordinates with the translational and rotational zero modes removed, but does not give the projection from the 3N Cartesian coordinates to internal coordinates. This artifact takes `n` as the given number of nonredundant internal degrees of freedom (3N-6 for a nonlinear molecule, 3N-5 for a linear one) and does not construct the projector; genuinely flat internal directions still appear as `λᵢ = 0` and are handled by `flatOrMulti_not_classified` and `flatExample`.",
+      "affected_results": [
+        "PESStat.stationaryPointClassification",
+        "PESStat.StationaryModel.isStationaryAt_iff",
+        "PESStat.flatOrMulti_not_classified"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "频率分析接口采用惯例 λᵢ = ωᵢ²（质量加权简正坐标、单位有效质量），因此“负本征值 ⇒ 虚频率”被形式化为“不存在实数 ω 满足 ω² = λᵢ”。未形式化约化质量、力常数 k 与 ω² = k/μ 的关系，也未做 Hz 与 cm⁻¹ 的数值换算；频率单位只通过 kernel 的 `SIUnit.hertz`（`PESStat.frequencyUnit`）在接口层面固定。",
+      "description_en": "The frequency-analysis interface uses the convention λᵢ = ωᵢ² (mass-weighted normal coordinates, unit effective mass), so 'negative eigenvalue ⇒ imaginary frequency' is formalised as 'no real ω satisfies ω² = λᵢ'. The relation between reduced mass, force constant k and ω² = k/μ is not formalised, nor are numerical Hz-to-cm⁻¹ conversions; the frequency unit is fixed only through the kernel `SIUnit.hertz` (`PESStat.frequencyUnit`) at the interface level.",
+      "affected_results": [
+        "PESStat.negativeCurvature_imaginaryFrequency",
+        "PESStat.transitionState_spectrum_frequencies",
+        "PESStat.StationaryModel.hasRealHarmonicFrequency_iff_nonneg",
+        "PESStat.StationaryModel.frequencyUnit_valueIn_ofValue"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "PESStat.stationaryPointClassification",
+      "kind": "non_definitional",
+      "detail_zh": "主定理不是 `rfl` 或定义展开：它由五个独立证明的引理合成，其中 `positiveDefinite_isLocalMinimum` 依赖有限和的正性（`Finset.single_le_sum`）与二次型恒等式，`transitionStateSpectrum_isFirstOrderSaddle` 依赖有限集基数冲突（排除第二个负模）与删除负模后的正项求和。",
+      "detail_en": "The primary theorem is not `rfl` or a definitional unfolding: it combines five independently proved lemmas, where `positiveDefinite_isLocalMinimum` relies on positivity of a finite sum (`Finset.single_le_sum`) and the quadratic-form identity, and `transitionStateSpectrum_isFirstOrderSaddle` relies on a finite-set cardinality conflict (ruling out a second negative mode) and a positive sum over the modes left after deleting the negative one."
+    },
+    {
+      "check": "PESStat.StationaryModel.minimumExample_isLocalMinimum",
+      "kind": "witness",
+      "detail_zh": "具体二模模型 `minimumExample`（原点、曲率 `(1,2)`）满足正定条件并被证明为局部极小点，说明正定分支非空。",
+      "detail_en": "The concrete two-mode model `minimumExample` (origin, curvatures `(1,2)`) satisfies the positive definite hypothesis and is proved to be a local minimum, so the positive definite branch is nonempty."
+    },
+    {
+      "check": "PESStat.StationaryModel.saddleExample_isFirstOrderSaddle",
+      "kind": "witness",
+      "detail_zh": "具体二模模型 `saddleExample`（原点、曲率 `(1,-1)`）满足过渡态判据并被证明为一阶鞍点，说明鞍点分支非空；`saddleExample_not_isLocalMinimum` 同时说明该点不是极小点。",
+      "detail_en": "The concrete two-mode model `saddleExample` (origin, curvatures `(1,-1)`) satisfies the transition-state criterion and is proved to be a first-order saddle, so the saddle branch is nonempty; `saddleExample_not_isLocalMinimum` additionally shows the point is not a minimum."
+    },
+    {
+      "check": "PESStat.StationaryModel.saddleExample_hasImaginaryFrequency",
+      "kind": "witness",
+      "detail_zh": "`saddleExample` 的负本征值 `-1` 被证明为虚频率（不存在实数 ω 满足 ω²=-1），兑现卡片“负本征值产生虚谐振频率”。",
+      "detail_en": "The negative eigenvalue `-1` of `saddleExample` is proved to be an imaginary frequency (no real ω satisfies ω²=-1), realising the card's clause that negative eigenvalues produce imaginary harmonic frequencies."
+    },
+    {
+      "check": "PESStat.StationaryModel.flatExample_not_classified",
+      "kind": "counterexample",
+      "detail_zh": "零模见证 `flatExample`（曲率 `(0,1)`）既不正定也没有过渡态谱，说明卡片两类不覆盖零模，需另行分类。",
+      "detail_en": "The zero-mode witness `flatExample` (curvatures `(0,1)`) is neither positive definite nor of transition-state spectrum, showing that the card's two classes do not cover zero modes and a separate classification is needed."
+    },
+    {
+      "check": "PESStat.positiveDefinite_not_transitionState",
+      "kind": "disjointness",
+      "detail_zh": "极小点类与过渡态类互斥：正定 Hessian 使负模计数为 0，与判据要求的 1 冲突。",
+      "detail_en": "The minimum class and the transition-state class are disjoint: a positive definite Hessian gives a negative-mode count of 0, conflicting with the 1 required by the criterion."
+    },
+    {
+      "check": "PESStat.StationaryModel.maximumExample_not_firstOrderSaddle",
+      "kind": "counterexample",
+      "detail_zh": "曲率 `(-1,-2)` 的驻点即使有两个负模也不是一阶鞍点（横截超平面上能量下降，违反横截稳定性），排除把“非极小点”误当作“过渡态”。",
+      "detail_en": "A stationary point with curvatures `(-1,-2)` is not a first-order saddle even though it has two negative modes (energy decreases on the transverse hyperplane, violating transverse stability), ruling out conflating 'not a minimum' with 'transition state'."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "局部极值用坐标盒邻域 `InBox ε v := ∀ i, |vᵢ| < ε` 定义，而不是用 `‖v‖ < ε`；在有限维内坐标空间中坐标盒构成邻域基，因此与通常的拓扑局部极值定义等价，并让单模见证的步长估计只涉及一维绝对值。",
+      "decision_en": "Local extrema are defined with the coordinate box `InBox ε v := ∀ i, |vᵢ| < ε` rather than `‖v‖ < ε`; in finite-dimensional internal-coordinate space the boxes form a neighbourhood basis, so this agrees with the usual topological notion while keeping the step-size estimates of the single-mode witnesses one-dimensional."
+    },
+    {
+      "decision_zh": "“一阶鞍点/常规过渡态几何”形式化为 `IsFirstOrderSaddle`：存在唯一不稳定模 i，沿它两方向能量都下降，且横截超平面 `vᵢ = 0` 上能量都上升。这抓住了“恰一个负本征值”的几何内容，而不只是谱条件。",
+      "decision_en": "'First-order saddle point / conventional transition-state geometry' is formalised as `IsFirstOrderSaddle`: there is a unique unstable mode i along which the energy decreases in both directions, while the energy increases on the transverse hyperplane `vᵢ = 0`. This captures the geometric content of 'exactly one negative eigenvalue', not merely the spectral condition."
+    },
+    {
+      "decision_zh": "“虚谐振频率”不引入复数频率对象，而是用 `IsImaginaryFrequency c := c < 0` 与 `HasRealHarmonicFrequency c := ∃ ω, ω² = c` 两个谓词表达：负曲率意味着不存在实频率。",
+      "decision_en": "'Imaginary harmonic frequency' does not introduce a complex-frequency object; it is expressed by the two predicates `IsImaginaryFrequency c := c < 0` and `HasRealHarmonicFrequency c := ∃ ω, ω² = c`: a negative curvature means no real frequency exists."
+    },
+    {
+      "decision_zh": "频率单位直接复用 kernel 的 `SIUnit.hertz`（`PESStat.frequencyUnit`），未在本地重定义单位系统；`frequencyUnit_valueIn_ofValue` 通过 kernel 引理 `SIUnit.valueIn_ofValue` 固定接口。",
+      "decision_en": "Frequency units reuse the kernel `SIUnit.hertz` (`PESStat.frequencyUnit`) instead of redefining a unit system locally; `frequencyUnit_valueIn_ofValue` pins the interface through the kernel lemma `SIUnit.valueIn_ofValue`."
+    }
+  ],
+  "units_conventions_zh": "能量以焦耳计（kernel 一致 SI 单位 `SIUnit.joule`）；内坐标为质量加权简正坐标，曲率 λᵢ 的量纲为能量每内坐标平方，即频率平方；谐振频率以 `SIUnit.hertz`（`PESStat.frequencyUnit`）报告。能量零点取驻点几何处 `U(q₀)`，故不需要标准态（298.15 K / 1 bar）参考态，也不做单位换算；示例模型中的数值按内坐标单位无量纲化理解。",
+  "units_conventions_en": "Energies are measured in joule (the kernel coherent SI unit `SIUnit.joule`); internal coordinates are mass-weighted normal coordinates, so each curvature λᵢ has the dimension of energy per internal coordinate squared, i.e. frequency squared; harmonic frequencies are reported in `SIUnit.hertz` (`PESStat.frequencyUnit`). The energy zero is taken at the stationary geometry `U(q₀)`, so no standard-state (298.15 K / 1 bar) reference is needed and no unit conversion is performed; the numbers in the example models are read as non-dimensionalised in internal-coordinate units.",
+  "limitations_zh": "工件只覆盖卡片所述的 Hessian 本征值分类判据：不包含过渡态理论速率常数（Eyring 型公式）、势垒高度、反应坐标或分界面的构造，也不把虚频率的数值大小与势垒宽度联系起来。谱定理、从 Cartesian 坐标到内坐标的投影、非谐性与高阶 Taylor 余项均未形式化（见 `premise_gaps`）。此外，一般（非二次）势能面上的极小点/鞍点判定需要更高阶分析与退化情形处理，不在本工件范围内。",
+  "limitations_en": "The artifact covers only the Hessian-eigenvalue classification criterion stated on the card: it contains no transition-state-theory rate constant (Eyring-type formula), barrier height, reaction coordinate or dividing-surface construction, and it does not link the magnitude of an imaginary frequency to a barrier width. The spectral theorem, the projection from Cartesian to internal coordinates, anharmonicity and higher-order Taylor remainders are not formalised (see `premise_gaps`). Moreover, deciding minima/saddles on a general (non-quadratic) potential-energy surface needs higher-order analysis and degenerate-case handling and is outside the scope of this artifact."
+}
