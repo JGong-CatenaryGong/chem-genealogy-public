@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `df27a896bab3d9291c234573d5c3cb698f95631f`
-- Generated from commit date: `2026-12-04T16:41:35+08:00`
-- Theories: 46
-- Accepted submissions: 61
+- Source commit: `01d94b44f8e978e97af0503094f2810d8d7428db`
+- Generated from commit date: `2026-12-04T16:43:02+08:00`
+- Theories: 47
+- Accepted submissions: 62
 
 ## Trust and verification
 
@@ -293,6 +293,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8645fffa0824cbccc050e933` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000062 · Mulliken布居分析
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_943cb1993e47e7eb39df6b2f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000063 · 对称性匹配基的分块对角化
 
