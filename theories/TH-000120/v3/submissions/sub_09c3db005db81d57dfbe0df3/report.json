@@ -1,0 +1,205 @@
+{
+  "theory_no": "TH-000120",
+  "theory_version": 3,
+  "task_id": "job_e874723022b16c3bebcb55f7",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只说“若蒸气理想”，未写出理想的显式判据。形式化把理想蒸气建模为理想气体化学势 $ν_i = ν_i^* + R T \\ln(p_i/p_i^*)$（$p_i>0$、$p_i^*>0$），并把它作为 `IdealVapor` 的结构字段与 `Raoult.raoultLaw_explicit` 的显式假设 `hVapor`。这是推导 $p_i = x_i p_i^*$ 所需、卡片未显式给出的模型前提。",
+      "description_en": "The card only says \"if the vapor is ideal\" without an explicit criterion. The formalization models the ideal vapor by the ideal-gas chemical potential $ν_i = ν_i^* + R T \\ln(p_i/p_i^*)$ ($p_i>0$, $p_i^*>0$), kept as a structure field of `IdealVapor` and as the explicit hypothesis `hVapor` of `Raoult.raoultLaw_explicit`. This is a model premise required for the derivation of $p_i = x_i p_i^*$ that the card does not state explicitly.",
+      "affected_results": [
+        "Raoult.raoultLaw",
+        "Raoult.raoultLaw_explicit"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "reference",
+      "description_zh": "卡片用 $p_i^*$ 记号隐含了纯组元参考态匹配：同温同压下纯液体的化学势等于纯蒸气在纯蒸气压 $p_i^*$ 处的化学势，即 $ν_i^* = μ_i^*$。形式化把它作为 `Raoult.raoultLaw` 的显式假设 `hPure` 与 `raoultLaw_explicit` 的 `hPure`；没有它，两式相减只能得到 $\\ln x_i - \\ln(p_i/p_i^*) = (ν_i^* - μ_i^*)/(RT)$，无法消去参考项。",
+      "description_en": "The card's notation $p_i^*$ implicitly assumes pure-component reference matching: at the same T and p the pure-liquid chemical potential equals the pure-vapor chemical potential at the pure vapor pressure $p_i^*$, i.e. $ν_i^* = μ_i^*$. The formalization keeps it as the explicit hypothesis `hPure` of `Raoult.raoultLaw` and `raoultLaw_explicit`; without it, subtracting the two laws only gives $\\ln x_i - \\ln(p_i/p_i^*) = (ν_i^* - μ_i^*)/(RT)$, and the reference term cannot be cancelled.",
+      "affected_results": [
+        "Raoult.raoultLaw",
+        "Raoult.raoultLaw_explicit"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "Lean 的 `Real.log 0 = 0` 与卡片的 $0\\ln 0 = 0$ 约定一致，但物理上 $x_i \\to 0^+$ 时 $μ_i \\to -\\infty$、$p_i \\to 0$。因此 Raoult 定律的推导限制在 $x_i > 0$（`hx`）；边界 $x_i = 0$ 不满足 $p_i = x_i p_i^*$（在 $\\mathbb{R}$ 的 `log` 模型下会得到形式值 $μ_i = μ_i^*$ 而非 $-\\infty$）。物理边界行为由 `Raoult.idealChemicalPotential_tendsto_atBot`（$x\\to0^+$ 时 $μ\\to-\\infty$）记录。",
+      "description_en": "Lean's `Real.log 0 = 0` agrees with the card's $0\\ln 0 = 0$ convention, but physically $μ_i \\to -\\infty$ and $p_i \\to 0$ as $x_i \\to 0^+$. The Raoult derivation is therefore restricted to $x_i > 0$ (`hx`); the boundary $x_i = 0$ does not satisfy $p_i = x_i p_i^*$ (in the real-`log` model it gives the formal value $μ_i = μ_i^*$ rather than $-\\infty$). The physical boundary behavior is recorded by `Raoult.idealChemicalPotential_tendsto_atBot` ($μ\\to-\\infty$ as $x\\to0^+$).",
+      "affected_results": [
+        "Raoult.raoultLaw",
+        "Raoult.raoultLaw_explicit",
+        "Raoult.raoultLaw_hypotheses_at_zero"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "气体常数与绝对温度的正性 $R>0$、$T>0$（以及固定总压 $p>0$）是符号与严格性结论所需的标准物理性质，卡片未逐字写出。形式化把它们放在 `IdealSolution`、`IdealVapor`、`Mixture` 的字段 `R_pos`、`T_pos`、`p_pos` 中，并在显式定理中作为假设列出。",
+      "description_en": "Positivity of the gas constant and absolute temperature, $R>0$ and $T>0$ (together with the fixed total pressure $p>0$), are standard physical properties needed for the sign and strictness conclusions, but the card does not spell them out. The formalization keeps them as the fields `R_pos`, `T_pos`, `p_pos` of `IdealSolution`, `IdealVapor` and `Mixture`, and as explicit hypotheses in the structure-free theorems.",
+      "affected_results": [
+        "Raoult.raoultLaw",
+        "Raoult.raoultLaw_explicit",
+        "Raoult.Mixture.mixingLaws",
+        "Raoult.Mixture.mixingLaws_strict",
+        "Raoult.mixingLaws_explicit",
+        "Raoult.mixingLaws_explicit_strict"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "由纯组元混合时，物质的量满足 $n_i \\ge 0$、$\\sum_i n_i > 0$，摩尔分数定义为 $x_i = n_i/\\sum_j n_j$。卡片使用了 $n_i$ 与 $x_i$ 但未显式写出这些定义域条件；形式化把它们作为 `Mixture` 的字段 `n_nonneg`、`n_total_pos`，并用 `Raoult.Mixture.moleFraction_sum` 证明 $\\sum_i x_i = 1$（把卡片中理想溶液的组成约束与混合数据连起来）。",
+      "description_en": "When mixing pure components the amounts satisfy $n_i \\ge 0$ and $\\sum_i n_i > 0$, and mole fractions are defined by $x_i = n_i/\\sum_j n_j$. The card uses $n_i$ and $x_i$ but does not spell out these domain conditions; the formalization keeps them as the fields `n_nonneg` and `n_total_pos` of `Mixture` and proves $\\sum_i x_i = 1$ in `Raoult.Mixture.moleFraction_sum`, connecting the card's ideal-solution composition constraint with the mixing data.",
+      "affected_results": [
+        "Raoult.Mixture.mixingLaws",
+        "Raoult.Mixture.mixingLaws_strict",
+        "Raoult.mixingLaws_explicit",
+        "Raoult.mixingLaws_explicit_strict"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "Raoult.raoultLaw",
+    "kind": "theorem",
+    "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；使用 `Real.log_injOn_pos`、`mul_left_cancel₀` 与 `div_mul_cancel₀`，公理审计只含 `[propext, Classical.choice, Quot.sound]`）。",
+    "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses `Real.log_injOn_pos`, `mul_left_cancel₀` and `div_mul_cancel₀`; the axiom audit contains only `[propext, Classical.choice, Quot.sound]`).",
+    "assumptions_zh": [
+      "`S : IdealSolution ι`：固定 `S.T > 0`、`S.p > 0` 的理想溶液，`S.R > 0`，`∀ i, 0 ≤ S.x i`，`∑ i, S.x i = 1`，且化学势满足 `S.mu i = S.muStar i + S.R * S.T * Real.log (S.x i)`（卡片 A1）。",
+      "`V : IdealVapor ι`：同一温度下的理想蒸气，分压与纯蒸气压为正，`V.nu i = V.nuStar i + V.R * V.T * Real.log (V.partialPressure i / V.vaporPressure i)`（卡片“理想蒸气”的显式模型）。",
+      "`hR : V.R = S.R` 与 `hT : V.T = S.T`：蒸气与溶液共享气体常数与温度。",
+      "`hPure : ∀ i, V.nuStar i = S.muStar i`：纯组元参考化学势匹配（卡片 $p_i^*$ 记号隐含）。",
+      "`hEq : ∀ i, S.mu i = V.nu i`：化学平衡（卡片“化学平衡给出”）。",
+      "`hx : ∀ i, 0 < S.x i`：Raoult 推导要求摩尔分数为正（实数 `log` 在 0 处不能表示 $-\\infty$）。"
+    ],
+    "assumptions_en": [
+      "`S : IdealSolution ι`: an ideal solution at fixed `S.T > 0` and `S.p > 0`, with `S.R > 0`, `∀ i, 0 ≤ S.x i`, `∑ i, S.x i = 1`, and chemical potentials `S.mu i = S.muStar i + S.R * S.T * Real.log (S.x i)` (card A1).",
+      "`V : IdealVapor ι`: an ideal vapor at the same temperature, with positive partial and pure vapor pressures and `V.nu i = V.nuStar i + V.R * V.T * Real.log (V.partialPressure i / V.vaporPressure i)` (the explicit model of the card's \"ideal vapor\").",
+      "`hR : V.R = S.R` and `hT : V.T = S.T`: vapor and solution share the gas constant and temperature.",
+      "`hPure : ∀ i, V.nuStar i = S.muStar i`: pure-component reference chemical potentials match (implicit in the card's $p_i^*$ notation).",
+      "`hEq : ∀ i, S.mu i = V.nu i`: chemical equilibrium (the card's \"chemical equilibrium gives\").",
+      "`hx : ∀ i, 0 < S.x i`: the Raoult derivation requires positive mole fractions (the real `log` cannot represent $-\\infty$ at 0)."
+    ],
+    "summary_zh": "在理想溶液对数化学势律、理想蒸气对数压力律、纯组元参考匹配与化学平衡下，对每个 $x_i>0$ 的组元，蒸气压形式的 Raoult 定律 $p_i = x_i p_i^*$ 成立。证明做法：把 $\\mu_i$ 与 $\\nu_i$ 的表达式相减，由 $R T \\ne 0$ 消去公共因子得到 $\\ln x_i = \\ln(p_i/p_i^*)$，再由 $\\ln$ 在 $(0,\\infty)$ 上的单射得到 $x_i = p_i/p_i^*$，等价地 $p_i = x_i p_i^*$。",
+    "summary_en": "Under the ideal-solution logarithmic chemical-potential law, the ideal-vapor logarithmic pressure law, pure-component reference matching and chemical equilibrium, every component with $x_i>0$ satisfies the vapor-pressure form of Raoult's law, $p_i = x_i p_i^*$. The proof subtracts the expressions for $\\mu_i$ and $\\nu_i$, cancels the common factor because $R T \\ne 0$ to get $\\ln x_i = \\ln(p_i/p_i^*)$, and uses injectivity of $\\ln$ on $(0,\\infty)$ to obtain $x_i = p_i/p_i^*$, equivalently $p_i = x_i p_i^*$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "恒温恒压理想溶液中，任一组元 i 均满足 $\\mu_i=\\mu_i^*+RT\\ln x_i$，其中 $x_i\\ge0$ 且 $\\sum_i x_i=1$。",
+      "card_statement_en": "For an ideal solution at fixed T and p, $\\mu_i=\\mu_i^*+RT\\ln x_i$ for every component i, where $x_i\\ge0$ and $\\sum_ix_i=1$.",
+      "lean_declaration": "Raoult.IdealSolution.mu_eq",
+      "mapping_zh": "`Raoult.IdealSolution.mu` 定义为 `idealChemicalPotential S.muStar S.R S.T S.x i`，`Raoult.IdealSolution.mu_eq` 给出 $μ_i = μ_i^* + R T \\ln x_i$；`IdealSolution` 结构字段 `x_nonneg` 与 `x_sum` 分别是 $x_i\\ge0$ 与 $\\sum_i x_i=1$。该等式是模型定义接口（定义展开），不是本工件的实质结论。",
+      "mapping_en": "`Raoult.IdealSolution.mu` is defined as `idealChemicalPotential S.muStar S.R S.T S.x i`, and `Raoult.IdealSolution.mu_eq` states $μ_i = μ_i^* + R T \\ln x_i$; the structure fields `x_nonneg` and `x_sum` of `IdealSolution` are $x_i\\ge0$ and $\\sum_i x_i=1$. This equality is the model's definitional interface (a definitional unfolding), not a substantive conclusion of the artifact."
+    },
+    {
+      "card_statement_zh": "若蒸气理想，化学平衡给出 $p_i=x_i p_i^*$。",
+      "card_statement_en": "If the vapor is ideal, chemical equilibrium gives $p_i=x_i p_i^*$.",
+      "lean_declaration": "Raoult.raoultLaw",
+      "mapping_zh": "主定理 `Raoult.raoultLaw`：`IdealVapor` 携带理想蒸气律 $ν_i = ν_i^* + R T \\ln(p_i/p_i^*)$，`hEq : S.mu i = V.nu i` 是化学平衡，`hPure : V.nuStar i = S.muStar i` 是纯参考匹配；结论为 `V.partialPressure i = S.x i * V.vaporPressure i`。结构无关的版本是 `Raoult.raoultLaw_explicit`。",
+      "mapping_en": "Primary theorem `Raoult.raoultLaw`: `IdealVapor` carries the ideal-vapor law $ν_i = ν_i^* + R T \\ln(p_i/p_i^*)$, `hEq : S.mu i = V.nu i` is chemical equilibrium, and `hPure : V.nuStar i = S.muStar i` is pure-reference matching; the conclusion is `V.partialPressure i = S.x i * V.vaporPressure i`. The structure-free version is `Raoult.raoultLaw_explicit`."
+    },
+    {
+      "card_statement_zh": "由纯组元形成溶液时，$\\Delta_{mix}H=0$、$\\Delta_{mix}S=-R\\sum_i n_i\\ln x_i\\ge0$、$\\Delta_{mix}G=RT\\sum_i n_i\\ln x_i\\le0$。",
+      "card_statement_en": "Mixing pure components to form the solution satisfies $\\Delta_{mix}H=0$, $\\Delta_{mix}S=-R\\sum_in_i\\ln x_i\\ge0$, and $\\Delta_{mix}G=RT\\sum_in_i\\ln x_i\\le0$.",
+      "lean_declaration": "Raoult.Mixture.mixingLaws",
+      "mapping_zh": "`Raoult.Mixture.mixingLaws` 是一个合取：`M.mixingEnthalpy = 0`、`M.mixingEntropy = -M.R * ∑ i, M.n i * Real.log (M.moleFraction i)`、`M.mixingGibbs = M.R * M.T * ∑ i, M.n i * Real.log (M.moleFraction i)`、`M.mixingGibbs = M.mixingEnthalpy - M.T * M.mixingEntropy`、`0 ≤ M.mixingEntropy`、`M.mixingGibbs ≤ 0`。结构无关的版本是 `Raoult.mixingLaws_explicit`。",
+      "mapping_en": "`Raoult.Mixture.mixingLaws` is a conjunction: `M.mixingEnthalpy = 0`, `M.mixingEntropy = -M.R * ∑ i, M.n i * Real.log (M.moleFraction i)`, `M.mixingGibbs = M.R * M.T * ∑ i, M.n i * Real.log (M.moleFraction i)`, `M.mixingGibbs = M.mixingEnthalpy - M.T * M.mixingEntropy`, `0 ≤ M.mixingEntropy`, and `M.mixingGibbs ≤ 0`. The structure-free version is `Raoult.mixingLaws_explicit`."
+    },
+    {
+      "card_statement_zh": "当至少两种初始组元均有非零物质的量时，混合熵严格为正、混合 Gibbs 自由能严格为负。",
+      "card_statement_en": "When at least two initial components are present with nonzero amounts, the entropy of mixing is strictly positive and the Gibbs energy of mixing is strictly negative.",
+      "lean_declaration": "Raoult.Mixture.mixingLaws_strict",
+      "mapping_zh": "`Raoult.Mixture.mixingLaws_strict` 假设 `∃ i j, i ≠ j ∧ 0 < M.n i ∧ 0 < M.n j`，结论为 `0 < M.mixingEntropy ∧ M.mixingGibbs < 0`；结构无关版本为 `Raoult.mixingLaws_explicit_strict`。证明核心是 `Raoult.sum_mul_log_neg`：两个正分量之和至多为 1，故至少一个分量 $x_i<1$，由 `Real.log_lt_sub_one_of_pos` 得到严格不等式。",
+      "mapping_en": "`Raoult.Mixture.mixingLaws_strict` assumes `∃ i j, i ≠ j ∧ 0 < M.n i ∧ 0 < M.n j` and concludes `0 < M.mixingEntropy ∧ M.mixingGibbs < 0`; the structure-free version is `Raoult.mixingLaws_explicit_strict`. The proof core is `Raoult.sum_mul_log_neg`: the sum of two positive components is at most 1, so at least one component has $x_i<1$, and `Real.log_lt_sub_one_of_pos` yields the strict inequality."
+    },
+    {
+      "card_statement_zh": "约定 $0\\ln0=0$。",
+      "card_statement_en": "with $0\\ln0=0$.",
+      "lean_declaration": "Raoult.Mixture.zero_amount_term",
+      "mapping_zh": "`Raoult.Mixture.zero_amount_term`：若 `M.n i = 0`，则 `M.n i * Real.log (M.moleFraction i) = 0`。Lean 的 `Real.log 0 = 0` 使该约定自动成立；`Raoult.sum_mul_log_nonpos` 的证明也在 $x_i=0$ 分支显式使用了这一点。",
+      "mapping_en": "`Raoult.Mixture.zero_amount_term`: if `M.n i = 0` then `M.n i * Real.log (M.moleFraction i) = 0`. Lean's `Real.log 0 = 0` makes this convention automatic; the proof of `Raoult.sum_mul_log_nonpos` explicitly uses it in the $x_i=0$ branch."
+    },
+    {
+      "card_statement_zh": "Raoult 行为要求理想分子间相互作用，蒸气压形式还要求蒸气理想。",
+      "card_statement_en": "Raoult behavior requires ideal intermolecular interactions and, for the vapor-pressure form, ideal vapor behavior.",
+      "lean_declaration": "Raoult.raoultLaw_explicit",
+      "mapping_zh": "“理想分子间相互作用”由理想溶液的对数化学势模型 `idealChemicalPotential` 承载；“蒸气理想”由 `IdealVapor.nu_eq` 的对数压力律承载。`Raoult.raoultLaw_explicit` 把这些前提逐条作为显式假设列出（`hVapor`、`hPure`、`hEq`、`hx`），证明结构接口没有隐藏额外前提；工件不声称描述真实（非理想）溶液。",
+      "mapping_en": "\"Ideal intermolecular interactions\" are carried by the ideal-solution logarithmic chemical-potential model `idealChemicalPotential`, and \"ideal vapor\" by the logarithmic pressure law `IdealVapor.nu_eq`. `Raoult.raoultLaw_explicit` lists these premises one by one as explicit hypotheses (`hVapor`, `hPure`, `hEq`, `hx`), showing that the structure interface hides no extra premise; the artifact does not claim to describe real (nonideal) solutions."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Raoult.raoultLaw",
+      "kind": "not_definitional",
+      "detail_zh": "主定理不是定义展开：证明先用 `calc` 把 $μ_i$ 与 $ν_i$ 的表达式合并，由 `R * T ≠ 0` 用 `mul_left_cancel₀` 得到 $\\ln x_i = \\ln(p_i/p_i^*)$，再用 `Real.log_injOn_pos`（$\\ln$ 在正数上单射）得到 $x_i = p_i/p_i^*$，最后用 `div_mul_cancel₀` 化为 $p_i = x_i p_i^*$。结论 $p_i = x_i p_i^*$ 没有出现在任何假设中。",
+      "detail_en": "The primary theorem is not a definitional unfolding: the proof first merges the expressions for $μ_i$ and $ν_i$ with `calc`, uses `R * T ≠ 0` and `mul_left_cancel₀` to obtain $\\ln x_i = \\ln(p_i/p_i^*)$, then applies `Real.log_injOn_pos` (injectivity of $\\ln$ on positive reals) to get $x_i = p_i/p_i^*$, and finally `div_mul_cancel₀` to reach $p_i = x_i p_i^*$. The conclusion $p_i = x_i p_i^*$ occurs in no hypothesis."
+    },
+    {
+      "check": "Raoult.Mixture.mixingLaws",
+      "kind": "not_definitional",
+      "detail_zh": "混合定律的符号部分不是定义展开：`Raoult.sum_mul_log_nonpos` 对每个分量用 `Real.log_le_sub_one_of_pos` 得 $x_i\\ln x_i\\le x_i(x_i-1)$，再用 $0\\le x_i\\le1$ 得 $\\sum x_i^2\\le1$，从而 $\\sum x_i\\ln x_i\\le0$；`Raoult.Mixture.sum_n_mul_log_eq` 把它转写到 $\\sum n_i\\ln x_i$。`mixingGibbs_eq_enthalpy_sub_T_entropy` 用 `ring` 从两个定义得到 $Δ_{mix}G=Δ_{mix}H-TΔ_{mix}S$。",
+      "detail_en": "The sign part of the mixing laws is not a definitional unfolding: `Raoult.sum_mul_log_nonpos` applies `Real.log_le_sub_one_of_pos` componentwise to get $x_i\\ln x_i\\le x_i(x_i-1)$, then uses $0\\le x_i\\le1$ to get $\\sum x_i^2\\le1$, hence $\\sum x_i\\ln x_i\\le0$; `Raoult.Mixture.sum_n_mul_log_eq` transfers this to $\\sum n_i\\ln x_i$. `mixingGibbs_eq_enthalpy_sub_T_entropy` uses `ring` to derive $Δ_{mix}G=Δ_{mix}H-TΔ_{mix}S$ from the two definitions."
+    },
+    {
+      "check": "Raoult.raoultLaw_demo",
+      "kind": "concrete_evaluation",
+      "detail_zh": "具体双组元见证：$x=(1/2,1/2)$、$p^*=(2,4)$、$p=(1,2)$，$R=T=1$，$μ^*=ν^*=0$，$ν_i=\\ln(1/2)$。`Raoult.raoultLaw_demo` 通过 `raoultLaw_explicit` 证明 `demoP i = demoX i * demoPStar i`，即 $1=(1/2)\\cdot2$ 与 $2=(1/2)\\cdot4$；这是非平凡数值等式，不是 `rfl`。",
+      "detail_en": "Concrete two-component witness: $x=(1/2,1/2)$, $p^*=(2,4)$, $p=(1,2)$, $R=T=1$, $μ^*=ν^*=0$, $ν_i=\\ln(1/2)$. `Raoult.raoultLaw_demo` applies `raoultLaw_explicit` to prove `demoP i = demoX i * demoPStar i`, i.e. $1=(1/2)\\cdot2$ and $2=(1/2)\\cdot4$; these are nontrivial numerical identities, not `rfl`."
+    },
+    {
+      "check": "Raoult.demoMixture_entropy_eq",
+      "kind": "concrete_evaluation",
+      "detail_zh": "等摩尔双组元混合物（$R=1$、$T=300$、$n=(1,1)$）的混合熵有精确值 $Δ_{mix}S=2\\ln2$：`Raoult.demoMixture_entropy_eq` 用 `Real.log_inv` 把 $\\ln(1/2)$ 换成 $-\\ln2$ 后 `ring` 化简得到。配合 `demoMixture_entropy_pos` 与 `demoMixture_gibbs_neg` 给出严格符号。",
+      "detail_en": "For the equimolar two-component mixture ($R=1$, $T=300$, $n=(1,1)$) the entropy of mixing has the exact value $Δ_{mix}S=2\\ln2$: `Raoult.demoMixture_entropy_eq` rewrites $\\ln(1/2)$ as $-\\ln2$ via `Real.log_inv` and simplifies with `ring`. Together with `demoMixture_entropy_pos` and `demoMixture_gibbs_neg` this gives the strict signs."
+    },
+    {
+      "check": "Raoult.singleMixture_entropy_eq_zero",
+      "kind": "sharpness_witness",
+      "detail_zh": "退化单组元混合物（$n=(1,0)$）满足 `Mixture` 的全部假设，但 `Raoult.singleMixture_entropy_eq_zero` 证明 $Δ_{mix}S=0$（`singleMixture_gibbs_eq_zero` 给出 $Δ_{mix}G=0$）。这说明 `mixingLaws_strict` 中“至少两个正物质的量”的条件不可去掉，严格性不是无条件成立的。",
+      "detail_en": "The degenerate single-component mixture ($n=(1,0)$) satisfies all hypotheses of `Mixture`, yet `Raoult.singleMixture_entropy_eq_zero` proves $Δ_{mix}S=0$ (`singleMixture_gibbs_eq_zero` gives $Δ_{mix}G=0$). This shows that the \"at least two positive amounts\" hypothesis in `mixingLaws_strict` cannot be dropped and strictness is not unconditional."
+    },
+    {
+      "check": "Raoult.raoultLaw_hypotheses_at_zero",
+      "kind": "hypothesis_necessity",
+      "detail_zh": "边界反例：取 $x=(0,1)$、$p=p^*=1$、$ν^*=μ^*=0$，`Raoult.raoultLaw_hypotheses_at_zero` 证明理想蒸气律、纯参考匹配与化学平衡都成立，但 $p_0=1\\ne0=x_0p_0^*$。因此 `hx : ∀ i, 0 < x_i` 对主定理不可省略；它正是 `premise_gaps` 中 $0\\ln0=0$ 约定与物理 $-\\infty$ 极限差别的具体体现。",
+      "detail_en": "Boundary counterexample: with $x=(0,1)$, $p=p^*=1$, $ν^*=μ^*=0$, `Raoult.raoultLaw_hypotheses_at_zero` proves that the ideal-vapor law, pure-reference matching and chemical equilibrium all hold, but $p_0=1\\ne0=x_0p_0^*$. Hence `hx : ∀ i, 0 < x_i` cannot be dropped from the primary theorem; it is precisely the concrete manifestation of the `premise_gaps` entry contrasting the $0\\ln0=0$ convention with the physical $-\\infty$ limit."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "理想溶液采用 `IdealSolution` 结构：固定 `T`、`p`（均为正），`x : ι → ℝ` 满足 `0 ≤ x i`、`∑ i, x i = 1`，化学势由 `idealChemicalPotential S.muStar S.R S.T S.x i` 定义。没有为化学势单独设字段，避免把结论藏进结构；`Raoult.IdealSolution.mu_eq` 是定义展开接口。",
+      "decision_en": "The ideal solution is the `IdealSolution` structure: fixed positive `T` and `p`, `x : ι → ℝ` with `0 ≤ x i` and `∑ i, x i = 1`, and the chemical potential defined by `idealChemicalPotential S.muStar S.R S.T S.x i`. No separate chemical-potential field is used, so the conclusion is not hidden in the structure; `Raoult.IdealSolution.mu_eq` is the definitional interface."
+    },
+    {
+      "decision_zh": "理想蒸气采用 `IdealVapor` 结构，显式携带分压、纯蒸气压、`nuStar` 与 `nu`，并把对数压力律作为字段 `nu_eq`；`Raoult.raoultLaw` 另外把纯参考匹配 `hPure` 和化学平衡 `hEq` 作为显式假设，避免把物理桥前提藏进结构。",
+      "decision_en": "The ideal vapor is the `IdealVapor` structure, explicitly carrying partial pressures, pure vapor pressures, `nuStar` and `nu`, with the logarithmic pressure law as the field `nu_eq`; `Raoult.raoultLaw` additionally takes pure-reference matching `hPure` and chemical equilibrium `hEq` as explicit hypotheses, so physical bridge premises are not hidden in the structure."
+    },
+    {
+      "decision_zh": "混合量直接从 `n_i` 与 `x_i = n_i/∑ n_j` 定义：`mixingEnthalpy = 0`、`mixingEntropy = -R ∑ n_i ln x_i`、`mixingGibbs = R T ∑ n_i ln x_i`；关系 $Δ_{mix}G=Δ_{mix}H-TΔ_{mix}S$ 是由这些定义证明的定理（`mixingGibbs_eq_enthalpy_sub_T_entropy`），不是额外假设。",
+      "decision_en": "The mixing quantities are defined directly from `n_i` and `x_i = n_i/∑ n_j`: `mixingEnthalpy = 0`, `mixingEntropy = -R ∑ n_i ln x_i`, and `mixingGibbs = R T ∑ n_i ln x_i`; the relation $Δ_{mix}G=Δ_{mix}H-TΔ_{mix}S$ is a theorem proved from these definitions (`mixingGibbs_eq_enthalpy_sub_T_entropy`), not an extra assumption."
+    },
+    {
+      "decision_zh": "$0\\ln0=0$ 不单独设为公理：Lean 的 `Real.log 0 = 0` 与乘积项 `n_i * Real.log x_i` 自动实现该约定，`Raoult.Mixture.zero_amount_term` 把它作为引理明确记录。",
+      "decision_en": "The convention $0\\ln0=0$ is not introduced as a separate axiom: Lean's `Real.log 0 = 0` together with the product terms `n_i * Real.log x_i` realizes it automatically, and `Raoult.Mixture.zero_amount_term` records it explicitly as a lemma."
+    }
+  ],
+  "units_conventions_zh": "所有物理量在 Lean 中为实数，采用相干 SI 摩尔单位：$R$ 为 J/(mol·K)，$T$ 为 K，$p$、$p_i$、$p_i^*$ 为 Pa，$μ_i$、$μ_i^*$、$ν_i$、$ν_i^*$ 为 J/mol，$n_i$ 为 mol，$Δ_{mix}H$、$Δ_{mix}G$ 为 J，$Δ_{mix}S$ 为 J/K，摩尔分数与对数项无量纲。本工件不固定具体数值单位、不做单位换算。",
+  "units_conventions_en": "All physical quantities are real numbers in Lean, in coherent SI molar units: $R$ in J/(mol·K), $T$ in K, $p$, $p_i$, $p_i^*$ in Pa, $μ_i$, $μ_i^*$, $ν_i$, $ν_i^*$ in J/mol, $n_i$ in mol, $Δ_{mix}H$ and $Δ_{mix}G$ in J, $Δ_{mix}S$ in J/K, and mole fractions and logarithmic terms dimensionless. The artifact fixes no numerical units and performs no unit conversions.",
+  "limitations_zh": [
+    "本工件只覆盖卡片声明的理想溶液/理想蒸气模型；不声称描述真实（非理想）溶液，也不从分子间相互作用或配分函数推导对数化学势律。",
+    "Raoult 定律的推导限制在 $x_i>0$；$x_i=0$ 的边界在实数 `log` 模型中只能给出形式约定值，物理极限 $μ_i\\to-\\infty$、$p_i\\to0$ 由 `Raoult.idealChemicalPotential_tendsto_atBot` 记录。",
+    "混合热力学的严格性需要至少两个正物质的量；单组元退化情形的 $Δ_{mix}S=Δ_{mix}G=0$ 由 `singleMixture_entropy_eq_zero` 与 `singleMixture_gibbs_eq_zero` 见证。",
+    "工件不包含活度系数、超额函数、Debye-Hückel 等非理想修正，也不包含相平衡之外的其他热力学势。"
+  ],
+  "limitations_en": [
+    "The artifact covers only the card's ideal-solution/ideal-vapor model; it does not claim to describe real (nonideal) solutions and does not derive the logarithmic chemical-potential law from intermolecular interactions or partition functions.",
+    "The Raoult derivation is restricted to $x_i>0$; at $x_i=0$ the real-`log` model can only give the formal convention value, while the physical limits $μ_i\\to-\\infty$, $p_i\\to0$ are recorded by `Raoult.idealChemicalPotential_tendsto_atBot`.",
+    "Strictness of the mixing thermodynamics requires at least two positive amounts; the single-component degenerate case $Δ_{mix}S=Δ_{mix}G=0$ is witnessed by `singleMixture_entropy_eq_zero` and `singleMixture_gibbs_eq_zero`.",
+    "The artifact contains no activity coefficients, excess functions, Debye-Hückel or other nonideal corrections, and no thermodynamic potentials beyond the phase-equilibrium setting."
+  ]
+}
