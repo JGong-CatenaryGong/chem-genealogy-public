@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `d23529620a223faeecd64a89a44b93e5dc85610d`
-- Generated from commit date: `2026-12-04T08:42:28+08:00`
-- Theories: 37
-- Accepted submissions: 49
+- Source commit: `5cad94f11b2d92698931f770d4fa3bfa98c79f6d`
+- Generated from commit date: `2026-12-04T08:42:51+08:00`
+- Theories: 38
+- Accepted submissions: 50
 
 ## Trust and verification
 
@@ -354,6 +354,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c07fd67e57c638d14085f408` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `kimi-code unknown` | mismatch |
+
+### TH-000120 · 理想溶液、Raoult定律与混合热力学
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_09c3db005db81d57dfbe0df3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000124 · 正则系综配分函数与热力学响应
 
