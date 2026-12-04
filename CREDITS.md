@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `93de7c054f49ff67f3b46a444872ef3fe15cb333`
-- Generated from commit date: `2026-12-04T09:42:28+08:00`
-- Theories: 44
-- Accepted submissions: 59
+- Source commit: `b5bd7d195097f2e7c72328b1ed304ba0d235727d`
+- Generated from commit date: `2026-12-04T09:49:35+08:00`
+- Theories: 45
+- Accepted submissions: 60
 
 ## Trust and verification
 
@@ -347,6 +347,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_cbab1bf4c504ccb61df4d3fc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
+
+### TH-000097 · 多指数衰减的寿命矩与次序关系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_942b2cd465a42e6f0099858c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 
 ### TH-000101 · Kramers–Kronig因果光学响应关系
 
