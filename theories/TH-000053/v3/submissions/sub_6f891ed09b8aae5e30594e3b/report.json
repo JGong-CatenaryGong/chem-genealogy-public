@@ -1,0 +1,322 @@
+{
+  "theory_no": "TH-000053",
+  "theory_version": 3,
+  "statement_hash": "bded1efaa324e3461c7a46861fa4f8c92816d80be7ecb9a30a70ff8226c0a120",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact",
+        "HFSCF.HFRayleigh.hf_upper_bound_chain",
+        "HFSCF.HFRayleigh.correlationEnergy_nonpos",
+        "HFSCF.HFRayleigh.hf_exact_of_determinant_ground",
+        "HFSCF.exampleModel_hf_scf_main"
+      ],
+      "resolution": "conditional",
+      "description_zh": "变分原理本身未被理论卡给出：卡片只陈述「HF 能量是精确非相对论能量的上界」这一结论，没有陈述「精确基态能量是每个容许试探态能量期望值的下界」。本工件把该原理作为结构字段 `HFRayleigh.exact_le` 显式保留，上界定理 `HFSCF.HFRayleigh.hf_energy_ge_exact` 以它为前提；未引入任何无来源的物理桥前提来替代它。",
+      "description_en": "The variational principle itself is not given by the theory card: the card states only the conclusion that the HF energy is an upper bound to the exact nonrelativistic energy, not that the exact ground-state energy lower-bounds the energy expectation value of every admissible trial state. This artifact keeps that principle as the explicit structure field `HFRayleigh.exact_le`, on which the bound theorem `HFSCF.HFRayleigh.hf_energy_ge_exact` depends; no unsourced physical bridge premise is introduced in its place."
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact",
+        "HFSCF.HFRayleigh.hf_upper_bound_chain",
+        "HFSCF.HFRayleigh.hf_exact_of_determinant_ground"
+      ],
+      "resolution": "conditional",
+      "description_zh": "「单一 Slater 行列式波函数是容许试探态」未被理论卡显式声明。要把变分原理应用到 HF 行列式上，必须知道该行列式属于变分域（满足归一化、边界条件与 Pauli 反对称性）。本工件把它作为结构字段 `HFRayleigh.det_admissible` 显式保留；行列式的反对称结构本身没有形式化，只用谓词 `HFRayleigh.IsDeterminant` 标记其成员资格。",
+      "description_en": "The card does not explicitly state that a single Slater-determinant wavefunction is an admissible trial state. Applying the variational principle to the HF determinant requires that the determinant lies in the variational domain (normalization, boundary conditions and Pauli antisymmetry). This artifact keeps this as the explicit structure field `HFRayleigh.det_admissible`; the antisymmetric structure of the determinant is not formalized and its membership is only marked by the predicate `HFRayleigh.IsDeterminant`."
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.HFModel.fock_equations_of_bridge",
+        "HFSCF.exampleModel_hf_scf_main"
+      ],
+      "resolution": "conditional",
+      "description_zh": "桥前提「HF 行列式的变分最优性蕴含 Fock 方程」：理论卡陈述了这一结论（「变分优化……所得占据自旋轨道满足 Fock 方程」），但没有给出证明，而它需要 Lagrange 乘子法与 Grassmann 流形上的变分计算。本工件不推导它，而是以显式结构 `HFSCF.VariationalFockBridge` 保留，其字段 `optimal_implies_fock` 就是该蕴含；主定理 `HFSCF.hf_scf_main` 把它作为显式假设 `B`。在 `Proofs.Checks` 的具体模型中该桥前提由两侧独立证明给出实例 `HFSCF.exampleBridge`。",
+      "description_en": "Bridge premise \"variational optimality of the HF determinant implies the Fock equations\": the card states this conclusion (\"variationally optimizes ... the resulting occupied spin-orbitals satisfy the Fock equations\") but does not prove it, and a proof would require Lagrange multipliers and variational calculus on a Grassmannian. This artifact does not derive it and keeps it as the explicit structure `HFSCF.VariationalFockBridge`, whose field `optimal_implies_fock` is exactly that implication; the main theorem `HFSCF.hf_scf_main` takes it as the explicit hypothesis `B`. In the concrete model of `Proofs.Checks` the bridge premise is instantiated by `HFSCF.exampleBridge`, where both sides are proved independently."
+    },
+    {
+      "category": "definition",
+      "affected_results": [
+        "HFSCF.HFModel.IsFockSolution",
+        "HFSCF.HFModel.SCFStep",
+        "HFSCF.HFModel.IsSelfConsistent",
+        "HFSCF.hf_scf_main",
+        "HFSCF.HFModel.selfConsistent_of_stationary"
+      ],
+      "resolution": "resolved",
+      "description_zh": "卡片未显式声明自旋轨道的归一化。若不要求 $\\chi_i\\neq0$，零向量会平凡满足 $\\hat{f}\\chi_i=\\varepsilon_i\\chi_i$（对任意 $\\varepsilon_i$），使 Fock 方程与自洽条件退化为恒真命题。因此 `HFSCF.HFModel.IsFockSolution` 与 `HFSCF.HFModel.SCFStep` 显式要求 $i\\in occ$ 时 $\\chi_i\\neq0$；归一化本身没有形式化，只保留其推论「非零」。",
+      "description_en": "The card does not explicitly state normalization of the spin-orbitals. Without requiring $\\chi_i\\neq0$, the zero vector trivially satisfies $\\hat{f}\\chi_i=\\varepsilon_i\\chi_i$ for any $\\varepsilon_i$, which would degenerate the Fock equations and the self-consistency condition into tautologies. `HFSCF.HFModel.IsFockSolution` and `HFSCF.HFModel.SCFStep` therefore explicitly require $\\chi_i\\neq0$ for $i\\in occ$; normalization itself is not formalized and only its consequence \"nonzero\" is kept."
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.HFModel.fock_apply",
+        "HFSCF.HFModel.fockOn_sub",
+        "HFSCF.HFModel.fockOn_congr",
+        "HFSCF.HFModel.fockOn_union_inter",
+        "HFSCF.HFModel.fock_add_not_eigen_of_ne",
+        "HFSCF.hf_scf_main"
+      ],
+      "resolution": "conditional",
+      "description_zh": "自旋轨道空间与算符的建模选择：卡片写的是量子力学算符 $\\hat{f}$、$\\hat{h}$、$\\hat{J}_j$、$\\hat{K}_j$ 与自旋轨道 $\\chi_i$，但没有指定具体的 Hilbert 空间或函数空间。本工件取一般实向量空间 `χ`（`AddCommGroup` + `Module ℝ`），算符取实线性自同态 `χ →ₗ[ℝ] χ`，因而复值波函数、内积结构与自旋变量都没有形式化。本工件的所有算符代数结论都条件于这一建模选择；本征值 $\\varepsilon_i$ 取实数。",
+      "description_en": "Modeling choice for the spin-orbital space and the operators: the card writes quantum-mechanical operators $\\hat{f}$, $\\hat{h}$, $\\hat{J}_j$, $\\hat{K}_j$ and spin-orbitals $\\chi_i$ but does not specify a concrete Hilbert space or function space. This artifact takes a general real vector space `χ` (`AddCommGroup` + `Module ℝ`) and real linear endomorphisms `χ →ₗ[ℝ] χ`, so complex-valued wavefunctions, the inner-product structure and spin variables are not formalized. All operator-algebra results are conditional on this modeling choice; the eigenvalues $\\varepsilon_i$ are real."
+    },
+    {
+      "category": "convention",
+      "affected_results": [
+        "HFSCF.HFModel.fock_apply",
+        "HFSCF.HFModel.fock",
+        "HFSCF.HFModel.fockOn",
+        "HFSCF.hf_scf_main"
+      ],
+      "resolution": "resolved",
+      "description_zh": "求和范围约定：理论卡的陈述句写「由全部占据自旋轨道构成的库仑算符与交换算符」，而卡片描述写「每个自旋轨道在其余所有轨道的库仑与交换场中运动」。两者在是否包含 $j=i$ 上有差别。本工件按陈述句取 $\\sum_{j\\in occ}(\\hat{J}_j-\\hat{K}_j)$（包含 $j=i$ 自身），不对 $j=i$ 项作抵消、剔除或任何额外处理；`HFSCF.HFModel.fockOn_sub` 与 `HFSCF.HFModel.fockOn_congr` 说明算符只依赖占据集上的轨道值。",
+      "description_en": "Summation-range convention: the card statement says \"Coulomb operators and exchange operators built from all occupied spin-orbitals\", while the card description says \"each spin-orbital moves in the Coulomb and exchange field of all the others\". The two differ on whether $j=i$ is included. This artifact follows the statement and takes $\\sum_{j\\in occ}(\\hat{J}_j-\\hat{K}_j)$ (including $j=i$ itself), with no cancellation, removal or other treatment of the $j=i$ term; `HFSCF.HFModel.fockOn_sub` and `HFSCF.HFModel.fockOn_congr` show that the operator depends only on the orbital values on the occupied set."
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.scf_iteration_to_self_consistency",
+        "HFSCF.HFModel.selfConsistent_of_stationary",
+        "HFSCF.HFModel.selfConsistent_of_stationary_all"
+      ],
+      "resolution": "open",
+      "description_zh": "SCF 收敛性未被形式化。卡片只说「方程须迭代求解至自洽」，本工件把一次宏迭代形式化为 `HFSCF.HFModel.SCFStep`（由当前轨道构造 Fock 算符，再取其本征轨道），并证明「迭代到达不动点即为自洽解」（`HFSCF.HFModel.selfConsistent_of_stationary`）。本工件不声称 SCF 迭代必然收敛、不动点必然存在，也不声称自洽解唯一；这些都不在卡片声明的范围内。",
+      "description_en": "SCF convergence is not formalized. The card only says that the equations are solved iteratively to self-consistency; this artifact formalizes one macro-iteration as `HFSCF.HFModel.SCFStep` (build the Fock operator from the current orbitals, then take its eigen-orbitals) and proves that reaching a fixed point yields a self-consistent solution (`HFSCF.HFModel.selfConsistent_of_stationary`). It does not claim that the SCF iteration converges, that a fixed point exists, or that the self-consistent solution is unique; none of these is within the card's declared scope."
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact"
+      ],
+      "resolution": "open",
+      "description_zh": "适用域边界：卡片声明的模型类是「自洽场平均场模型」，并明确只讨论精确非相对论能量。本工件不覆盖相对论效应（自旋轨道耦合、相对论质量修正）、Born–Oppenheimer 近似之外的核运动、有限基组截断误差、溶剂或环境效应，也不覆盖多参考态或超出单一 Slater 行列式类的波函数。相关能只按定义 $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$ 引入，没有形式化任何具体的相关能近似方法。",
+      "description_en": "Applicability boundary: the card declares the model class to be a self-consistent-field mean-field model and discusses only the exact nonrelativistic energy. This artifact does not cover relativistic effects (spin-orbit coupling, relativistic mass corrections), nuclear motion beyond the Born–Oppenheimer approximation, finite-basis-set truncation error, solvent or environment effects, nor multireference or beyond-single-Slater-determinant wavefunctions. The correlation energy is introduced only by the definition $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$; no specific correlation-energy approximation method is formalized."
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "HFSCF.hf_scf_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "A1–A5（理论卡明述）：Fock 算符形如 `M.h + ∑ j ∈ M.occ, (M.J (orb j) - M.K (orb j))`；占据自旋轨道满足 Fock 方程；HF 对单一 Slater 行列式作变分优化；算符依赖其自身解故须迭代至自洽；HF 能量是精确非相对论能量的上界、其差额定义相关能。",
+      "A6（缺口）：变分原理，即精确非相对论基态能量是每个容许试探态能量期望值的下界，作为结构字段 `HFRayleigh.exact_le` 显式保留。",
+      "A7（缺口）：单一 Slater 行列式是容许试探态，作为结构字段 `HFRayleigh.det_admissible` 显式保留。",
+      "A8（桥前提）：HF 行列式的变分最优性蕴含 Fock 方程，作为显式假设 `B : VariationalFockBridge M` 保留；理论卡陈述了该结论但未证明，本工件不推导它。",
+      "A9（缺口）：占据自旋轨道非零（归一化的推论），写入 `HFSCF.HFModel.IsFockSolution` 与 `HFSCF.HFModel.SCFStep`，以排除零向量这一平凡解。",
+      "A10（缺口）：自旋轨道空间取一般实向量空间、算符取实线性自同态 `χ →ₗ[ℝ] χ`；卡片未指定具体 Hilbert 空间。",
+      "A11（约定）：求和范围按陈述句取全部占据自旋轨道（含 $j=i$ 自身），未对 $j=i$ 项作抵消。",
+      "A12（缺口）：SCF 迭代按宏迭代 `HFSCF.HFModel.SCFStep` 建模；不声称迭代收敛、不动点存在或自洽解唯一。",
+      "`hopt : M.IsHFOptimal`：HF 行列式在行列式类中变分最优。",
+      "`horbit : M.SCFOrbit seq`：迭代轨道每一步都满足宏迭代条件。"
+    ],
+    "assumptions_en": [
+      "A1–A5 (stated in the card): the Fock operator has the form `M.h + ∑ j ∈ M.occ, (M.J (orb j) - M.K (orb j))`; the occupied spin-orbitals satisfy the Fock equations; HF variationally optimizes a single Slater determinant; because the operator depends on its own solutions the equations are iterated to self-consistency; the HF energy upper-bounds the exact nonrelativistic energy and the difference defines the correlation energy.",
+      "A6 (gap): the variational principle, i.e. the exact nonrelativistic ground-state energy lower-bounds the energy expectation value of every admissible trial state, kept explicitly as the structure field `HFRayleigh.exact_le`.",
+      "A7 (gap): a single Slater determinant is an admissible trial state, kept explicitly as the structure field `HFRayleigh.det_admissible`.",
+      "A8 (bridge premise): variational optimality of the HF determinant implies the Fock equations, kept as the explicit hypothesis `B : VariationalFockBridge M`; the card states this conclusion but does not prove it and this artifact does not derive it.",
+      "A9 (gap): occupied spin-orbitals are nonzero (a consequence of normalization), built into `HFSCF.HFModel.IsFockSolution` and `HFSCF.HFModel.SCFStep` to exclude the trivial zero-vector solution.",
+      "A10 (gap): the spin-orbital space is a general real vector space and operators are real linear endomorphisms `χ →ₗ[ℝ] χ`; the card does not specify a concrete Hilbert space.",
+      "A11 (convention): the summation range follows the statement and runs over all occupied spin-orbitals (including $j=i$ itself), with no cancellation of the $j=i$ term.",
+      "A12 (gap): the SCF iteration is modeled by the macro-iteration `HFSCF.HFModel.SCFStep`; convergence, existence of a fixed point and uniqueness of the self-consistent solution are not claimed.",
+      "`hopt : M.IsHFOptimal`: the HF determinant is variationally optimal within the determinant class.",
+      "`horbit : M.SCFOrbit seq`: every step of the iteration orbit satisfies the macro-iteration condition."
+    ],
+    "summary_zh": "主定理 `HFSCF.hf_scf_main` 证明理论卡的打包陈述 `HFSCF.HFSelfConsistentFieldStatement`：在显式桥前提 `VariationalFockBridge` 与变分最优性下，占据自旋轨道满足 Fock 方程 $\\hat{f}\\chi_i=\\varepsilon_i\\chi_i$，其中 $\\hat{f}=\\hat{h}+\\sum_{j\\in occ}(\\hat{J}_j-\\hat{K}_j)$ 由这些轨道本身构造（自洽）；SCF 迭代的任一不动点都是自洽解；HF 能量是精确非相对论能量的上界；相关能非正且恰为精确能量与 HF 能量之差。证明由桥前提解包、线性映射有限和的归纳作用公式、不动点改写、变分原理与 `ring`/`linarith` 组成，不是定义展开。",
+    "summary_en": "The main theorem `HFSCF.hf_scf_main` proves the packaged card statement `HFSCF.HFSelfConsistentFieldStatement`: under the explicit bridge premise `VariationalFockBridge` and variational optimality, the occupied spin-orbitals satisfy the Fock equations $\\hat{f}\\chi_i=\\varepsilon_i\\chi_i$ with $\\hat{f}=\\hat{h}+\\sum_{j\\in occ}(\\hat{J}_j-\\hat{K}_j)$ built from those very orbitals (self-consistency); every fixed point of the SCF iteration is a self-consistent solution; the HF energy upper-bounds the exact nonrelativistic energy; and the correlation energy is nonpositive and exactly the difference between the exact and the HF energy. The proof consists of unpacking the bridge premise, an inductive action formula for finite sums of linear maps, fixed-point rewriting, the variational principle and `ring`/`linarith`; it is not a definition expansion."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "Fock 算符 $\\hat{f}=\\hat{h}+\\sum_{j}(\\hat{J}_{j}-\\hat{K}_{j})$ 包含单电子部分以及由全部占据自旋轨道构成的库仑算符 $\\hat{J}_j$ 与交换算符 $\\hat{K}_j$。",
+      "card_statement_en": "The Fock operator $\\hat{f}=\\hat{h}+\\sum_{j}(\\hat{J}_{j}-\\hat{K}_{j})$ contains the one-electron part plus Coulomb operators $\\hat{J}_j$ and exchange operators $\\hat{K}_j$ built from all occupied spin-orbitals.",
+      "lean_declaration": "HFSCF.HFModel.fock_apply",
+      "mapping_zh": "`HFSCF.HFModel.fock` 定义 $\\hat{f}$ 为 `M.h + ∑ j ∈ M.occ, M.meanField (orb j)`，其中 `HFSCF.HFModel.meanField φ = M.J φ - M.K φ`，且 `M.J`、`M.K` 以自旋轨道 $\\varphi$ 为参数，因而「由占据自旋轨道构成」被直接编码。`HFSCF.HFModel.fock_apply` 证明解包公式 $\\hat{f}x=\\hat{h}x+\\sum_{j\\in occ}(\\hat{J}_j x-\\hat{K}_j x)$。",
+      "mapping_en": "`HFSCF.HFModel.fock` defines $\\hat{f}$ as `M.h + ∑ j ∈ M.occ, M.meanField (orb j)` with `HFSCF.HFModel.meanField φ = M.J φ - M.K φ`, and `M.J`, `M.K` take the spin-orbital $\\varphi$ as argument, so \"built from occupied spin-orbitals\" is encoded directly. `HFSCF.HFModel.fock_apply` proves the unpacking formula $\\hat{f}x=\\hat{h}x+\\sum_{j\\in occ}(\\hat{J}_j x-\\hat{K}_j x)$."
+    },
+    {
+      "card_statement_zh": "所得占据自旋轨道满足 Fock 方程 $\\hat{f}(1)\\chi_{i}(1)=\\varepsilon_{i}\\chi_{i}(1)$。",
+      "card_statement_en": "The resulting occupied spin-orbitals satisfy the Fock equations $\\hat{f}(1)\\chi_{i}(1)=\\varepsilon_{i}\\chi_{i}(1)$.",
+      "lean_declaration": "HFSCF.HFModel.IsFockSolution",
+      "mapping_zh": "`HFSCF.HFModel.IsFockSolution M` 逐字编码该方程：`∀ i ∈ M.occ, M.orbital i ≠ 0 ∧ ∃ ε : ℝ, M.fock M.orbital (M.orbital i) = ε • M.orbital i`。`HFSCF.HFModel.fock_equations_of_bridge` 在显式桥前提下由变分最优性推出它，`HFSCF.hf_scf_main` 把它作为结论的一部分。",
+      "mapping_en": "`HFSCF.HFModel.IsFockSolution M` encodes the equation verbatim: `∀ i ∈ M.occ, M.orbital i ≠ 0 ∧ ∃ ε : ℝ, M.fock M.orbital (M.orbital i) = ε • M.orbital i`. `HFSCF.HFModel.fock_equations_of_bridge` derives it from variational optimality under the explicit bridge premise, and `HFSCF.hf_scf_main` includes it in its conclusion."
+    },
+    {
+      "card_statement_zh": "Hartree–Fock 方法对单一 Slater 行列式波函数作变分优化。",
+      "card_statement_en": "The Hartree–Fock method variationally optimizes a single Slater-determinant wavefunction.",
+      "lean_declaration": "HFSCF.HFModel.IsHFOptimal",
+      "mapping_zh": "`HFSCF.HFModel.IsHFOptimal M` 是 `∀ orb' : ι → χ, M.detEnergy M.orbital ≤ M.detEnergy orb'`，即 HF 轨道组在单一 Slater 行列式类中能量最小。`HFRayleigh` 侧另有 `IsDeterminant`（行列式类）、`hf_isDet` 与 `hf_optimal` 字段承载同一陈述。",
+      "mapping_en": "`HFSCF.HFModel.IsHFOptimal M` is `∀ orb' : ι → χ, M.detEnergy M.orbital ≤ M.detEnergy orb'`, i.e. the HF orbital assignment minimizes the energy within the class of single Slater determinants. On the `HFRayleigh` side the fields `IsDeterminant` (determinant class), `hf_isDet` and `hf_optimal` carry the same statement."
+    },
+    {
+      "card_statement_zh": "由于算符依赖于其自身解，方程须迭代求解至自洽（SCF）。",
+      "card_statement_en": "Because the operator depends on its own solutions, the equations are solved iteratively to self-consistency (SCF).",
+      "lean_declaration": "HFSCF.HFModel.fockOn_sub",
+      "mapping_zh": "「算符依赖于其自身解」被形式化为差值恒等式 `HFSCF.HFModel.fockOn_sub`（两组轨道给出的 Fock 算符之差等于各占据轨道平均场贡献之差的和）与一致性定理 `HFSCF.HFModel.fockOn_congr`（算符只依赖占据轨道）。「迭代至自洽」被形式化为 `HFSCF.HFModel.SCFStep` / `HFSCF.HFModel.SCFOrbit` / `HFSCF.HFModel.IsStationaryAt`，并由 `HFSCF.HFModel.selfConsistent_of_stationary` 证明不动点即自洽解。",
+      "mapping_en": "\"The operator depends on its own solutions\" is formalized as the difference identity `HFSCF.HFModel.fockOn_sub` (the difference of the Fock operators built from two assignments equals the sum of the differences of the mean-field contributions) and the congruence theorem `HFSCF.HFModel.fockOn_congr` (the operator depends only on the occupied orbitals). \"Iteratively to self-consistency\" is formalized by `HFSCF.HFModel.SCFStep` / `HFSCF.HFModel.SCFOrbit` / `HFSCF.HFModel.IsStationaryAt`, and `HFSCF.HFModel.selfConsistent_of_stationary` proves that a fixed point is a self-consistent solution."
+    },
+    {
+      "card_statement_zh": "HF 能量是精确非相对论能量的上界。",
+      "card_statement_en": "The HF energy is an upper bound to the exact nonrelativistic energy.",
+      "lean_declaration": "HFSCF.HFRayleigh.hf_energy_ge_exact",
+      "mapping_zh": "`HFSCF.HFRayleigh.hf_energy_ge_exact` 证明 `V.Eexact ≤ V.EHF`，其中 `HFSCF.HFRayleigh.EHF` 是 HF 行列式的能量期望值。证明使用 `HFRayleigh.det_admissible`（行列式是容许试探态）与 `HFRayleigh.exact_le`（变分原理）；`HFSCF.HFRayleigh.hf_upper_bound_chain` 进一步给出 $E_{\\mathrm{exact}}\\le E_{\\mathrm{HF}}\\le E(\\text{任一 Slater 行列式})$。",
+      "mapping_en": "`HFSCF.HFRayleigh.hf_energy_ge_exact` proves `V.Eexact ≤ V.EHF`, where `HFSCF.HFRayleigh.EHF` is the energy expectation value of the HF determinant. The proof uses `HFRayleigh.det_admissible` (a determinant is an admissible trial state) and `HFRayleigh.exact_le` (variational principle); `HFSCF.HFRayleigh.hf_upper_bound_chain` further gives $E_{\\mathrm{exact}}\\le E_{\\mathrm{HF}}\\le E(\\text{any Slater determinant})$."
+    },
+    {
+      "card_statement_zh": "其差额定义相关能。",
+      "card_statement_en": "The difference defines the correlation energy.",
+      "lean_declaration": "HFSCF.HFRayleigh.correlationEnergy",
+      "mapping_zh": "`HFSCF.HFRayleigh.correlationEnergy V := V.Eexact - V.EHF` 直接按卡片定义差额。`HFSCF.HFRayleigh.energy_add_correlationEnergy` 证明 $E_{\\mathrm{HF}}+E_{\\mathrm{corr}}=E_{\\mathrm{exact}}$，`HFSCF.HFRayleigh.correlationEnergy_nonpos` 证明 $E_{\\mathrm{corr}}\\le0$，`HFSCF.HFRayleigh.correlationEnergy_eq_zero_iff` 给出零相关能判据，`HFSCF.HFRayleigh.hf_exact_of_determinant_ground` 给出等号情形。",
+      "mapping_en": "`HFSCF.HFRayleigh.correlationEnergy V := V.Eexact - V.EHF` defines the difference exactly as the card does. `HFSCF.HFRayleigh.energy_add_correlationEnergy` proves $E_{\\mathrm{HF}}+E_{\\mathrm{corr}}=E_{\\mathrm{exact}}$, `HFSCF.HFRayleigh.correlationEnergy_nonpos` proves $E_{\\mathrm{corr}}\\le0$, `HFSCF.HFRayleigh.correlationEnergy_eq_zero_iff` gives the zero-correlation criterion, and `HFSCF.HFRayleigh.hf_exact_of_determinant_ground` gives the equality case."
+    },
+    {
+      "card_statement_zh": "Hartree–Fock 理论是多电子体系的变分平均场理论：优化单一 Slater 行列式，得到 Fock 方程——每个自旋轨道在其余所有轨道的库仑与交换场中运动——并迭代至自洽。",
+      "card_statement_en": "Hartree–Fock theory is the variational mean-field theory of many-electron systems: a single Slater determinant is optimized, leading to Fock equations in which each spin-orbital moves in the Coulomb and exchange field of all the others, solved iteratively to self-consistency.",
+      "lean_declaration": "HFSCF.hf_scf_main",
+      "mapping_zh": "主定理 `HFSCF.hf_scf_main` 把上述各条打包为 `HFSCF.HFSelfConsistentFieldStatement`：Fock 方程、自洽性、迭代至自洽、HF 能量上界与相关能。描述中的「其余所有轨道」与陈述中的「全部占据自旋轨道」在求和范围上的差别记入 `premise_gaps` 的 convention 条目，本工件按陈述取 $\\sum_{j\\in occ}$。",
+      "mapping_en": "The main theorem `HFSCF.hf_scf_main` packages the above items into `HFSCF.HFSelfConsistentFieldStatement`: the Fock equations, self-consistency, iteration to self-consistency, the HF energy upper bound and the correlation energy. The discrepancy between \"all the others\" in the description and \"all occupied spin-orbitals\" in the statement is recorded as the convention entry of `premise_gaps`; this artifact follows the statement and takes $\\sum_{j\\in occ}$."
+    },
+    {
+      "card_statement_zh": "HF 能量是精确能量的上界，而缺失的余项定义电子相关能。",
+      "card_statement_en": "The HF energy is an upper bound to the exact energy, and the missing remainder defines the electron correlation energy.",
+      "lean_declaration": "HFSCF.hf_energy_bounds",
+      "mapping_zh": "`HFSCF.hf_energy_bounds` 把「上界」与「余项定义相关能」合并为一条：$E_{\\mathrm{exact}}\\le E_{\\mathrm{HF}}$、$E_{\\mathrm{corr}}\\le0$、$E_{\\mathrm{HF}}+E_{\\mathrm{corr}}=E_{\\mathrm{exact}}$，以及 $E_{\\mathrm{corr}}=0\\leftrightarrow E_{\\mathrm{HF}}=E_{\\mathrm{exact}}$；其中「缺失的余项」对应 $E_{\\mathrm{corr}}\\le0$。",
+      "mapping_en": "`HFSCF.hf_energy_bounds` merges \"upper bound\" and \"the missing remainder defines the correlation energy\" into one statement: $E_{\\mathrm{exact}}\\le E_{\\mathrm{HF}}$, $E_{\\mathrm{corr}}\\le0$, $E_{\\mathrm{HF}}+E_{\\mathrm{corr}}=E_{\\mathrm{exact}}$, and $E_{\\mathrm{corr}}=0\\leftrightarrow E_{\\mathrm{HF}}=E_{\\mathrm{exact}}$; \"the missing remainder\" corresponds to $E_{\\mathrm{corr}}\\le0$."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "HFSCF.exampleModel_hf_scf_main",
+      "kind": "instantiation",
+      "detail_zh": "把主定理 `HFSCF.hf_scf_main` 应用于二维具体模型 `HFSCF.exampleModel` 与严格上界实例 `HFSCF.exampleRayleighStrict`，常值 SCF 轨道由已证明的自洽性 `HFSCF.exampleModel_selfConsistent` 给出，桥前提由 `HFSCF.exampleBridge` 实例化。这说明打包命题 `HFSCF.HFSelfConsistentFieldStatement` 可满足，主定理的假设集非空，不是恒真命题。",
+      "detail_en": "Applies the main theorem `HFSCF.hf_scf_main` to the concrete two-dimensional model `HFSCF.exampleModel` and the strict-bound instance `HFSCF.exampleRayleighStrict`, with the constant SCF orbit supplied by the proved self-consistency `HFSCF.exampleModel_selfConsistent` and the bridge premise instantiated by `HFSCF.exampleBridge`. This shows that the packaged statement `HFSCF.HFSelfConsistentFieldStatement` is satisfiable and that the hypothesis set of the main theorem is nonempty, so the theorem is not vacuously true."
+    },
+    {
+      "check": "HFSCF.exampleModel_isFockSolution",
+      "kind": "witness",
+      "detail_zh": "在具体模型中显式给出满足 Fock 方程的占据自旋轨道 $(1,1)$ 与本征值 $\\varepsilon=3$：$\\hat{f}(1,1)=(2,2)+(1,1)=(3,3)=3\\cdot(1,1)$。这说明 `HFSCF.HFModel.IsFockSolution` 有具体见证。",
+      "detail_en": "Explicitly exhibits in the concrete model an occupied spin-orbital $(1,1)$ satisfying the Fock equations with eigenvalue $\\varepsilon=3$: $\\hat{f}(1,1)=(2,2)+(1,1)=(3,3)=3\\cdot(1,1)$. This shows that `HFSCF.HFModel.IsFockSolution` has a concrete witness."
+    },
+    {
+      "check": "HFSCF.exampleModel_not_selfConsistent",
+      "kind": "nontriviality",
+      "detail_zh": "在同一模型中把占据轨道换成 $(1,0)$：$\\hat{f}(1,0)=(1,1)+(1,0)=(2,1)$，它不是 $(1,0)$ 的标量倍（第二分量给出 $1=0$ 的矛盾）。因此自洽条件不是恒真命题，Fock 方程确实对轨道施加了限制。",
+      "detail_en": "Replacing the occupied orbital by $(1,0)$ in the same model gives $\\hat{f}(1,0)=(1,1)+(1,0)=(2,1)$, which is not a scalar multiple of $(1,0)$ (the second component yields the contradiction $1=0$). Hence the self-consistency condition is not a tautology and the Fock equations really constrain the orbitals."
+    },
+    {
+      "check": "HFSCF.exampleModel_fock_ne",
+      "kind": "nontriviality",
+      "detail_zh": "两组不同的占据轨道 $(2,1)$ 与 $(1,1)$ 给出不同的 Fock 算符（在 $(1,0)$ 上分别给出 $(3,1)$ 与 $(2,1)$）。这说明卡片「由于算符依赖于其自身解」不是空话，`HFSCF.HFModel.fockOn_sub` 的差值恒等式有非零内容。",
+      "detail_en": "Two different occupied orbitals $(2,1)$ and $(1,1)$ give different Fock operators (on $(1,0)$ they give $(3,1)$ and $(2,1)$ respectively). This shows that the card's phrase \"because the operator depends on its own solutions\" is not vacuous and that the difference identity `HFSCF.HFModel.fockOn_sub` has nonzero content."
+    },
+    {
+      "check": "HFSCF.exampleRayleighStrict_bound",
+      "kind": "strictness",
+      "detail_zh": "在 `HFSCF.exampleRayleighStrict` 中 $E_{\\mathrm{exact}}=0$ 而 $E_{\\mathrm{HF}}=1$，故上界严格成立（$0<1$）。这说明「HF 能量是上界」不是等号恒等式。",
+      "detail_en": "In `HFSCF.exampleRayleighStrict` one has $E_{\\mathrm{exact}}=0$ and $E_{\\mathrm{HF}}=1$, so the bound holds strictly ($0<1$). This shows that \"the HF energy is an upper bound\" is not an identity."
+    },
+    {
+      "check": "HFSCF.exampleRayleighStrict_correlationEnergy",
+      "kind": "strictness",
+      "detail_zh": "同一实例中相关能 $E_{\\mathrm{corr}}=0-1=-1<0$，说明相关能可以严格为负，「缺失的余项」确实非零。",
+      "detail_en": "In the same instance the correlation energy is $E_{\\mathrm{corr}}=0-1=-1<0$, showing that the correlation energy can be strictly negative and that \"the missing remainder\" is genuinely nonzero."
+    },
+    {
+      "check": "HFSCF.exampleRayleighTight_hf_exact",
+      "kind": "equality_case",
+      "detail_zh": "在 `HFSCF.exampleRayleighTight` 中精确基态本身是行列式（$s=3$，$E(3)=1=E_{\\mathrm{exact}}$），由 `HFSCF.HFRayleigh.hf_exact_of_determinant_ground` 得 $E_{\\mathrm{HF}}=E_{\\mathrm{exact}}$ 且相关能为零。这说明上界可以取到，等号情形非空。",
+      "detail_en": "In `HFSCF.exampleRayleighTight` the exact ground state is itself a determinant ($s=3$, $E(3)=1=E_{\\mathrm{exact}}$), and `HFSCF.HFRayleigh.hf_exact_of_determinant_ground` gives $E_{\\mathrm{HF}}=E_{\\mathrm{exact}}$ with vanishing correlation energy. This shows that the bound can be attained and that the equality case is nonempty."
+    },
+    {
+      "check": "HFSCF.exampleModel_isHFOptimal",
+      "kind": "witness",
+      "detail_zh": "具体模型的 `detEnergy` 取 $((\\text{轨道第一分量})-1)^2$，故 `HFSCF.exampleModel.orbital` 是其全局极小点（由 `sq_nonneg` 证明）。这说明 `HFSCF.HFModel.IsHFOptimal` 有具体见证。",
+      "detail_en": "The concrete model's `detEnergy` is $((\\text{first component})-1)^2$, so `HFSCF.exampleModel.orbital` is its global minimizer (proved by `sq_nonneg`). This shows that `HFSCF.HFModel.IsHFOptimal` has a concrete witness."
+    },
+    {
+      "check": "HFSCF.exampleBridge",
+      "kind": "bridge_instantiation",
+      "detail_zh": "具体模型上的桥前提实例：变分最优蕴含 Fock 方程，此处 Fock 方程已由 `HFSCF.exampleModel_isFockSolution` 独立证明。这说明 `HFSCF.VariationalFockBridge` 不是不可满足的结构。",
+      "detail_en": "Bridge-premise instance on the concrete model: variational optimality implies the Fock equations, where the Fock equations are already proved independently by `HFSCF.exampleModel_isFockSolution`. This shows that `HFSCF.VariationalFockBridge` is not an unsatisfiable structure."
+    },
+    {
+      "check": "HFSCF.HFModel.fock_add_not_eigen_of_ne",
+      "kind": "negative_theorem",
+      "detail_zh": "非简并本征值下两个本征轨道之和不是本征轨道。该定理的结论是否定式，其证明用线性无关性排除任何本征值 $\\mu$，因此不是定义展开，也不依赖任何具体模型。",
+      "detail_en": "For non-degenerate eigenvalues the sum of two eigen-orbitals is not an eigen-orbital. The conclusion is negative and its proof uses linear independence to rule out every eigenvalue $\\mu$, so it is not a definition expansion and does not depend on any concrete model."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "Fock 算符按 `HFSCF.HFModel.fockOn` 对 `Finset ι` 求和定义，`HFSCF.HFModel.fock` 取 `s = M.occ`。",
+      "decision_en": "The Fock operator is defined by summing `HFSCF.HFModel.fockOn` over `Finset ι`, with `HFSCF.HFModel.fock` taking `s = M.occ`.",
+      "reason_zh": "把求和范围作为显式参数，可以在同一框架内证明空占据集退化、单轨道加入与容斥恒等式，同时让「求和遍及全部占据自旋轨道」这一卡片陈述可被逐字检查。",
+      "reason_en": "Making the summation range an explicit parameter allows proving the empty-occupation degeneration, single-orbital insertion and the inclusion–exclusion identity in the same framework, while keeping the card statement \"summed over all occupied spin-orbitals\" verbatim checkable."
+    },
+    {
+      "decision_zh": "`HFSCF.HFModel.IsFockSolution` 与 `HFSCF.HFModel.SCFStep` 都要求 $i\\in occ$ 时轨道非零。",
+      "decision_en": "`HFSCF.HFModel.IsFockSolution` and `HFSCF.HFModel.SCFStep` both require the orbital to be nonzero for $i\\in occ$.",
+      "reason_zh": "不要求非零时零向量对任意 $\\varepsilon$ 都满足本征方程，会使 Fock 方程与自洽条件退化为恒真命题；非零是归一化的推论，且不引入新的物理假设。",
+      "reason_en": "Without the nonvanishing requirement the zero vector satisfies the eigen-equation for every $\\varepsilon$, which would degenerate the Fock equations and the self-consistency condition into tautologies; nonvanishing is a consequence of normalization and introduces no new physical assumption."
+    },
+    {
+      "decision_zh": "相关能取 $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$（而不是 $E_{\\mathrm{HF}}-E_{\\mathrm{exact}}$）。",
+      "decision_en": "The correlation energy is taken as $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$ (not $E_{\\mathrm{HF}}-E_{\\mathrm{exact}}$).",
+      "reason_zh": "卡片说「其差额定义相关能」并把相关能描述为 HF 相对精确能量「缺失的余项」；按此符号约定，在上界成立时相关能非正，与 `HFSCF.HFRayleigh.correlationEnergy_nonpos` 一致。",
+      "reason_en": "The card says \"the difference defines the correlation energy\" and describes it as the remainder missing from HF relative to the exact energy; with this sign convention the correlation energy is nonpositive whenever the bound holds, consistent with `HFSCF.HFRayleigh.correlationEnergy_nonpos`."
+    },
+    {
+      "decision_zh": "自旋轨道空间取一般实向量空间，算符取 `χ →ₗ[ℝ] χ`，本征值取实数。",
+      "decision_en": "The spin-orbital space is a general real vector space, operators are `χ →ₗ[ℝ] χ` and eigenvalues are real.",
+      "reason_zh": "卡片没有指定 Hilbert 空间或函数空间；取抽象实向量空间可以在不引入无来源物理前提的情况下形式化算符代数，并让本征值 $\\varepsilon_i$ 为实能量。代价是复值波函数、内积与自旋变量未被形式化，已记入 `premise_gaps`。",
+      "reason_en": "The card specifies no Hilbert space or function space; an abstract real vector space formalizes the operator algebra without introducing unsourced physical premises and keeps the eigenvalues $\\varepsilon_i$ as real energies. The price is that complex-valued wavefunctions, the inner product and spin variables are not formalized, which is recorded in `premise_gaps`."
+    },
+    {
+      "decision_zh": "把「变分最优蕴含 Fock 方程」作为显式结构 `HFSCF.VariationalFockBridge` 而不是定理假设。",
+      "decision_en": "The implication \"variational optimality implies the Fock equations\" is kept as the explicit structure `HFSCF.VariationalFockBridge` rather than as a bare theorem hypothesis.",
+      "reason_zh": "纪律要求结构承载的假设必须可导出并可实例化；该结构的字段 `optimal_implies_fock` 就是该蕴含，解包定理 `HFSCF.HFModel.fock_equations_of_bridge` 与实例 `HFSCF.exampleBridge` 分别给出投影与实例化。",
+      "reason_en": "The discipline requires that assumption-carrying structures be exportable and instantiable; the field `optimal_implies_fock` of this structure is exactly that implication, and the unpacking theorem `HFSCF.HFModel.fock_equations_of_bridge` together with the instance `HFSCF.exampleBridge` provide the projection and the instantiation."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "$E_{\\mathrm{HF}}$、$E_{\\mathrm{exact}}$、$E_{\\mathrm{corr}}$ 与 Fock 本征值 $\\varepsilon_i$ 都是能量，以 coherent-SI 或 Hartree 表示；$\\hat{h}$、$\\hat{J}_j$、$\\hat{K}_j$ 与 $\\hat{f}$ 是同一自旋轨道空间上的能量算符。理论卡不涉及热力学标准态或参考态，本工件也不引入参考态。自旋轨道空间取一般实向量空间 `χ`，形式化不做单位换算。相关能符号约定为 $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$，故在 HF 上界成立时非正。`Proofs.Checks` 中的玩具实例没有任何物理单位，只用于非空性检验。",
+    "units_conventions_en": "$E_{\\mathrm{HF}}$, $E_{\\mathrm{exact}}$, $E_{\\mathrm{corr}}$ and the Fock eigenvalues $\\varepsilon_i$ are energies, expressed in coherent-SI or Hartree; $\\hat{h}$, $\\hat{J}_j$, $\\hat{K}_j$ and $\\hat{f}$ are energy operators on the same spin-orbital space. The card involves no thermodynamic standard or reference state, and none is introduced here. The spin-orbital space is a general real vector space `χ` and no unit conversion is performed. The correlation-energy sign convention is $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$, which is nonpositive whenever the HF upper bound holds. The toy instances in `Proofs.Checks` carry no physical units and are used only for non-vacuity checking."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "本工件不证明「变分最优蕴含 Fock 方程」；该蕴含作为显式结构 `HFSCF.VariationalFockBridge` 保留。",
+      "limitation_en": "This artifact does not prove that variational optimality implies the Fock equations; that implication is kept as the explicit structure `HFSCF.VariationalFockBridge`."
+    },
+    {
+      "limitation_zh": "本工件不声称 SCF 迭代收敛、不动点存在或自洽解唯一；只证明迭代到达不动点时该点自洽。",
+      "limitation_en": "This artifact does not claim that the SCF iteration converges, that a fixed point exists or that the self-consistent solution is unique; it only proves that a fixed point of the iteration is self-consistent."
+    },
+    {
+      "limitation_zh": "Slater 行列式的反对称结构、归一化、内积与自旋变量没有形式化；行列式类只用谓词 `HFRayleigh.IsDeterminant` 标记。",
+      "limitation_en": "The antisymmetric structure of the Slater determinant, normalization, the inner product and spin variables are not formalized; the determinant class is only marked by the predicate `HFRayleigh.IsDeterminant`."
+    },
+    {
+      "limitation_zh": "库仑算符与交换算符的具体积分定义（$\\hat{J}_j$、$\\hat{K}_j$ 的双电子积分形式）没有形式化；它们只作为由自旋轨道构造的线性算符出现。",
+      "limitation_en": "The concrete integral definitions of the Coulomb and exchange operators (the two-electron integral forms of $\\hat{J}_j$ and $\\hat{K}_j$) are not formalized; they appear only as linear operators built from spin-orbitals."
+    },
+    {
+      "limitation_zh": "本工件只覆盖理论卡声明的非相对论平均场范围；相对论效应、有限基组截断误差、环境效应与多参考态方法都不在覆盖范围内。",
+      "limitation_en": "This artifact only covers the nonrelativistic mean-field scope declared by the card; relativistic effects, finite-basis-set truncation error, environmental effects and multireference methods are outside the covered range."
+    },
+    {
+      "limitation_zh": "`Proofs.Checks` 中的二维模型与两个变分实例是玩具实例，只用于检验形式化的非空性，不是物理上的真实 HF 能量。",
+      "limitation_en": "The two-dimensional model and the two variational instances in `Proofs.Checks` are toy instances used only to check non-vacuity of the formalization; they are not physical HF energies."
+    }
+  ]
+}
