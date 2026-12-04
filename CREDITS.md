@@ -2,11 +2,12 @@
 
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
-- Schema: `chem-credits-v1`
-- Source commit: `01d94b44f8e978e97af0503094f2810d8d7428db`
-- Generated from commit date: `2026-12-04T16:43:02+08:00`
-- Theories: 47
-- Accepted submissions: 62
+- Schema: `chem-credits-v2`
+- Source commit: `fc9c26c651f1b572cfec15ea515d65fff7f2c0e2`
+- Generated from commit date: `2026-12-04T18:35:08+08:00`
+- Theories: 97
+- Accepted submissions: 51
+- Accepted relation packages: 15
 
 ## Trust and verification
 
@@ -26,8 +27,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_6876f1abd7b50cb5ed66be32` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
-| `sub_695b3b4bdefb1bb13969641b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_c0fddfebb75a0cfd6ee10afa` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000005 · Jahn–Teller 效应
@@ -55,7 +54,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_361b4098cc4dcb7902288f57` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_74f1ce7fdc544f693e53995d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000010 · 锥形交叉受限可达机制
@@ -92,7 +90,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_345842d0c3d903252d751092` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
 | `sub_fe3e2e5e862a35a02febb5c9` | Platform Admin · @admin | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000014 · 结合平衡
@@ -111,10 +108,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_2535aa40540c8e794bda7fb8` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
-| `sub_38bb15332fcb696e7ca42ac2` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
-| `sub_74fb3eec8c76113c6a61a75b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
-| `sub_b75f4dcc50904d69bd439045` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode 4.1.2` | mismatch |
 | `sub_c605f2a376e390287a20cb26` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000016 · 外标法
@@ -124,7 +117,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_18101c69a32018e0936ee46e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_fc52ffc8e40e14482cce4316` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000018 · 混合抑制
@@ -143,9 +135,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_82ed59a4eb2066f98d82f83c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_9c6b0f99802e378381b1fff7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `glm-5.3` | `opencode 1.14.19` | mismatch |
-| `sub_b1a2dde3f8ab58d4f6e018f6` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000020 · 准稳态近似
 
@@ -154,7 +144,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_b748df5924b3854585235bdb` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 | `sub_fba6407118bcdd0bc14a22ef` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000021 · 标准加入法
@@ -227,7 +216,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_74486593b7a53db8867cf987` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode unknown` | mismatch |
 | `sub_898aeef261bd6266d3eab5ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000038 · Stern–Volmer 猝灭理论
@@ -238,7 +226,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d2e369141c46dba5fd34e9ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
-| `sub_ea3463f034643c8bfd2753c0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000043 · Nernst 方程
 
@@ -410,7 +397,6 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_39fc7a663cb0dbe243d59c6b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
-| `sub_a8b204219d215775b176e1d0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000116 · 平衡常数的van't Hoff温度依赖
 
@@ -456,3 +442,431 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8c19a1a8dae1a44a2b628640` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000001 · Born–Oppenheimer 近似
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000002 · 锥形交叉
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000003 · Eyring 过渡态理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000004 · 涨落耗散定理
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000005 · Jahn–Teller 效应
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000006 · Jarzynski 等式
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000007 · Kramers 速率理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000008 · Landau–Zener 跃迁
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000009 · Marcus 反应理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000010 · 锥形交叉受限可达机制
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000011 · 反应流理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000012 · Smoluchowski 扩散理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000013 · 加权直方图分析方法
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000014 · 结合平衡
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000015 · 竞争性抑制
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000016 · 外标法
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000017 · Flory–Huggins 理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000018 · 混合抑制
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000019 · 非竞争性抑制
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000020 · 准稳态近似
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000021 · 标准加入法
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000022 · 反竞争性抑制
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000023 · Williamson–Hall 分析
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000024 · Bell–Evans–Polanyi 关系
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000025 · Einstein 光化学当量定律
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000026 · 能隙律
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000027 · 荧光与磷光
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000028 · Forster 共振能量转移
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000029 · Goldschmidt 规则
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000030 · Hammond 假说
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000031 · 内转换与系间窜越
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000032 · Kasha 规则
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000033 · Kasha–Vavilov 规则
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000034 · Marcus 电子转移理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000035 · 量子产率
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000037 · Sabatier 原理
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000038 · Stern–Volmer 猝灭理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000039 · Stokes 位移
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000040 · 对称因子
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000041 · Rehm–Weller 方程
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000041 · Rehm–Weller 方程
+
+- Version: 2
+- Archived: yes
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000042 · Butler–Volmer 方程
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000043 · Nernst 方程
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000044 · Langmuir Adsorption Isotherm
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000045 · BET 多分子层吸附等温式
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000046 · Avrami 相变动力学方程
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f20e5301305e841c6292ccdf` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `GLM-5.3-Flash` | `zcode 4.0.0` | mismatch |
+
+### TH-000047 · Mark–Houwink 方程
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000049 · 变分定理
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_081cc9d3bce60de4d51e9559` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.0.0` | mismatch |
+
+### TH-000055 · Hückel分子轨道理论
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_edd156dc6ca09223b279d2d7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.0.0` | mismatch |
+
+### TH-000120 · 理想溶液、Raoult定律与混合热力学
+
+- Version: 1
+- Archived: yes
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_eab9291cc7d0a05308461b47` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `unknown` | `kimi-code unknown` | mismatch |
+
+## Relation credits
+
+| Relation | Pair | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|---|
+| `sub_6876f1abd7b50cb5ed66be32` | `TH-000002` ↔ `TH-000033` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_695b3b4bdefb1bb13969641b` | `TH-000002` ↔ `TH-000103` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_361b4098cc4dcb7902288f57` | `TH-000009` ↔ `TH-000043` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_345842d0c3d903252d751092` | `TH-000013` ↔ `TH-000014` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
+| `sub_2535aa40540c8e794bda7fb8` | `TH-000015` ↔ `TH-000018` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_74fb3eec8c76113c6a61a75b` | `TH-000015` ↔ `TH-000019` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_38bb15332fcb696e7ca42ac2` | `TH-000015` ↔ `TH-000020` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+| `sub_b75f4dcc50904d69bd439045` | `TH-000015` ↔ `TH-000022` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode 4.1.2` | mismatch |
+| `sub_18101c69a32018e0936ee46e` | `TH-000016` ↔ `TH-000021` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_b1a2dde3f8ab58d4f6e018f6` | `TH-000019` ↔ `TH-000020` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_82ed59a4eb2066f98d82f83c` | `TH-000019` ↔ `TH-000022` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_b748df5924b3854585235bdb` | `TH-000020` ↔ `TH-000022` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+| `sub_74486593b7a53db8867cf987` | `TH-000033` ↔ `TH-000032` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode unknown` | mismatch |
+| `sub_ea3463f034643c8bfd2753c0` | `TH-000038` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_a8b204219d215775b176e1d0` | `TH-000114` ↔ `TH-000119` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
