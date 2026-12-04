@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `b5bd7d195097f2e7c72328b1ed304ba0d235727d`
-- Generated from commit date: `2026-12-04T09:49:35+08:00`
-- Theories: 45
-- Accepted submissions: 60
+- Source commit: `df27a896bab3d9291c234573d5c3cb698f95631f`
+- Generated from commit date: `2026-12-04T16:41:35+08:00`
+- Theories: 46
+- Accepted submissions: 61
 
 ## Trust and verification
 
@@ -429,6 +429,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_09c3db005db81d57dfbe0df3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000123 · Boltzmann–Gibbs统计熵
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f0d5d712475f76165e1a039c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
 
 ### TH-000124 · 正则系综配分函数与热力学响应
 
