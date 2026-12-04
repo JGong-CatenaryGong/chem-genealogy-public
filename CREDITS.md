@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `9501de16d04f9c0b9a3a52cca38bfe144be12900`
-- Generated from commit date: `2026-12-05T00:01:20+08:00`
+- Source commit: `9299a99ca33f0242a218d6ee70f792be46b2d838`
+- Generated from commit date: `2026-12-05T00:01:21+08:00`
 - Theories: 102
 - Accepted submissions: 56
 - Accepted relation packages: 16
@@ -225,7 +225,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_d2e369141c46dba5fd34e9ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_d2e369141c46dba5fd34e9ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000039 · Stokes 位移
 
