@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `fc9c26c651f1b572cfec15ea515d65fff7f2c0e2`
-- Generated from commit date: `2026-12-04T18:35:08+08:00`
-- Theories: 97
-- Accepted submissions: 51
+- Source commit: `8298c950461358b05a60804b0c0b803d917e3b28`
+- Generated from commit date: `2026-12-04T19:28:32+08:00`
+- Theories: 98
+- Accepted submissions: 52
 - Accepted relation packages: 15
 
 ## Trust and verification
@@ -226,6 +226,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d2e369141c46dba5fd34e9ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000039 · Stokes 位移
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ac7fe162f522d9c79053609c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `hunyuan-hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000043 · Nernst 方程
 
