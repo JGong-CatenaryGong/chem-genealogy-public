@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b16e732a89f257e40d3875ba2b79eedec440f819`
-- Generated from commit date: `2026-12-04T19:53:15+08:00`
-- Theories: 101
-- Accepted submissions: 55
+- Source commit: `4595b3dd488ae66eb2a5f48e07fef06df39c0714`
+- Generated from commit date: `2026-12-04T19:55:57+08:00`
+- Theories: 102
+- Accepted submissions: 56
 - Accepted relation packages: 16
 
 ## Trust and verification
@@ -298,6 +298,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8645fffa0824cbccc050e933` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000059 · 闭壳层密度矩阵形式体系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_5238bb2907afb2fc0405e887` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `hunyuan-hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000062 · Mulliken布居分析
 
