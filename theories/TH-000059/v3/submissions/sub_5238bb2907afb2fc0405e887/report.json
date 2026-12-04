@@ -1,0 +1,144 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片写 `∫ρ(r)d³r`，未指定积分的测度、可积性与线性。工件把积分表示为结构字段 `DensityConventions.integral : (R → ℂ) →ₗ[ℂ] ℂ`，线性由 `LinearMap` 结构提供；这一表示是额外约定而非卡片明文前提。",
+      "description_en": "The card writes `∫ρ(r)d³r` without specifying the measure, integrability or linearity. The artefact represents integration by the field `DensityConventions.integral : (R → ℂ) →ₗ[ℂ] ℂ`, whose linearity is supplied by the `LinearMap` structure; this representation is an added convention rather than an explicit card premise.",
+      "affected_results": [
+        "CSDM.integral_density_eq_forward",
+        "CSDM.closed_shell_trace_identity"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片定义 `S_{μν}=⟨χ_μ|χ_ν⟩`，却在迹恒等式中写 `∑_{μν}P_{μν}S_{νμ}`。当重叠矩阵含复元素时，这两个指标顺序并不一般相等；工件显式加入 `overlap_symmetric : ∀ μ ν, S ν μ = S μ ν`（实基组约定）作为结构字段。卡片只说“约定一致”，未给出此条件。",
+      "description_en": "The card defines `S_{μν}=⟨χ_μ|χ_ν⟩` but writes the trace identity as `∑_{μν}P_{μν}S_{νμ}`. For a complex overlap matrix the two index orders are not generally equal; the artefact adds `overlap_symmetric : ∀ μ ν, S ν μ = S μ ν` (a real-basis convention) as an explicit structure field. The card only says the conventions are consistent without stating this condition.",
+      "affected_results": [
+        "CSDM.trace_sum_eq_two_mul_occ",
+        "CSDM.closed_shell_trace_identity"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片说恒等式“要求轨道归一”，但未说明以哪个度量归一，也未说明不同占据轨道是否必须正交。工件把最小所需前提显式化为 `OrbitalsNormalized C S : ∀ i, c_i† S c_i = 1`；迹恒等式不要求不同占据轨道间的正交条件。",
+      "description_en": "The card says the identities assume normalised orbitals but does not specify the metric or whether distinct occupied orbitals must be orthogonal. The artefact makes the minimal required premise explicit as `OrbitalsNormalized C S : ∀ i, c_i† S c_i = 1`; orthogonality between distinct occupied orbitals is not needed for the trace identity.",
+      "affected_results": [
+        "CSDM.forward_sum_eq_two_mul_occ",
+        "CSDM.closed_shell_trace_identity",
+        "CSDM.witness_bad_not_normalized"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "CSDM.closed_shell_trace_identity",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "闭壳层行列式与卡片给出的 `P_{μν}`、`S_{μν}`、`ρ(r)` 定义（A1）。",
+      "积分是复线性泛函，且 `S_{μν}=∫χ*_μχ_ν d³r`（A2、A3）。",
+      "实基组对称约定 `S_{νμ}=S_{μν}`（A4）。",
+      "每个占据轨道满足 `c_i† S c_i=1`（A5）。"
+    ],
+    "assumptions_en": [
+      "A closed-shell determinant with the card's definitions of `P_{μν}`, `S_{μν}` and `ρ(r)` (A1).",
+      "Integration is a complex-linear functional and `S_{μν}=∫χ*_μχ_ν d³r` (A2, A3).",
+      "The real-basis symmetry convention `S_{νμ}=S_{μν}` (A4).",
+      "Every occupied orbital satisfies `c_i† S c_i=1` (A5)."
+    ],
+    "summary_zh": "主定理证明三条等式同时成立：积分密度等于卡片写的重叠指标和 `∑_{μν}P_{μν}S_{νμ}`；该和等于 `Tr(PS)`；在 `m` 个占据空间轨道的闭壳层下它等于 `N=2m`。证明先用线性性展开积分，再重排有限和并用归一化，最后用对称约定换指标顺序。",
+    "summary_en": "The main theorem proves three equalities at once: the integrated density equals the card's overlap sum `∑_{μν}P_{μν}S_{νμ}`; that sum is `Tr(PS)`; and for a closed shell with `m` occupied spatial orbitals it equals `N=2m`. The proof expands the integral by linearity, reorders finite sums using normalisation, and finally uses the symmetry convention to change the index order."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "定义 `P_{μν}=2∑_{i∈occ}c*_{μi}c_{νi}` 及 `S_{μν}=⟨χ_μ|χ_ν⟩`。",
+      "card_statement_en": "Define `P_{μν}=2∑_{i∈occ}c*_{μi}c_{νi}` and `S_{μν}=⟨χ_μ|χ_ν⟩`.",
+      "lean_declaration": "CSDM.densityMatrix",
+      "mapping_zh": "`densityMatrix` 逐字实现密度矩阵定义；重叠矩阵由 `DensityConventions` 的字段承载，故未另建重复定义。",
+      "mapping_en": "`densityMatrix` implements the density-matrix definition literally; the overlap matrix is carried by a `DensityConventions` field, so no duplicate definition is introduced."
+    },
+    {
+      "card_statement_zh": "`ρ(r)=∑_{μν}P_{μν}χ*_μ(r)χ_ν(r)`。",
+      "card_statement_en": "`ρ(r)=∑_{μν}P_{μν}χ*_μ(r)χ_ν(r)`.",
+      "lean_declaration": "CSDM.densityFunction",
+      "mapping_zh": "按卡片用双重有限和实现电子密度函数。",
+      "mapping_en": "The electron density is implemented as the double finite sum exactly as stated."
+    },
+    {
+      "card_statement_zh": "`P=P†`。",
+      "card_statement_en": "`P=P†`.",
+      "lean_declaration": "CSDM.density_matrix_hermitian_statement",
+      "mapping_zh": "用逐元素共轭对称谓词 `IsHermitian` 表达，并由 `densityMatrix_hermitian` 证明。",
+      "mapping_en": "Expressed by the entrywise predicate `IsHermitian` and proved by `densityMatrix_hermitian`."
+    },
+    {
+      "card_statement_zh": "`∫ρ(r)d³r = ∑_{μν}P_{μν}S_{νμ} = Tr(PS) = N`。",
+      "card_statement_en": "`∫ρ(r)d³r = ∑_{μν}P_{μν}S_{νμ} = Tr(PS) = N`.",
+      "lean_declaration": "CSDM.closed_shell_trace_identity",
+      "mapping_zh": "主定理以合取同时给出积分等于卡片指标和、该和等于 `2m`；`Tr(PS)` 在有限基组下即该指标和，`N=2m` 来自闭壳层。",
+      "mapping_en": "The main theorem gives as a conjunction both the equality of the integral with the card's index sum and the equality of that sum with `2m`; `Tr(PS)` is this finite index sum and `N=2m` follows from the closed shell."
+    },
+    {
+      "card_statement_zh": "`E_el=1/2∑_{μν}P_{νμ}(H^core_{μν}+F_{μν})`；加入核排斥得总分子能量。",
+      "card_statement_en": "`E_el=1/2∑_{μν}P_{νμ}(H^core_{μν}+F_{μν})`; adding nuclear repulsion gives the total molecular energy.",
+      "lean_declaration": "CSDM.electronicEnergy",
+      "mapping_zh": "能量公式按卡片实现为定义（`totalEnergy` 再加核排斥）；卡片未给出可证明的 Fock 构造，故不作为定理断言。",
+      "mapping_en": "The energy formula is implemented as a definition (`totalEnergy` adds nuclear repulsion); no provable Fock construction is supplied by the card, so it is not asserted as a theorem."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "CSDM.witness_densityMatrix_nonzero",
+      "kind": "concrete_nonzero_witness",
+      "detail_zh": "具体见证 `witnessC=(1,0)` 给出 `P_{00}=2≠0`，密度矩阵非零，主刻画不是空真。",
+      "detail_en": "The concrete witness `witnessC=(1,0)` gives `P_{00}=2≠0`, so the density matrix is nonzero and the main statement is not vacuously true."
+    },
+    {
+      "check": "CSDM.witness_trace_numeric",
+      "kind": "concrete_numeric_witness",
+      "detail_zh": "两维基组、一个占据轨道的见证给出迹 `2`，与 `N=2m=2` 一致；`witness_closed_shell_trace_identity` 把主定理实例化于此。",
+      "detail_en": "A two-dimensional basis with one occupied orbital gives trace `2`, matching `N=2m=2`; `witness_closed_shell_trace_identity` instantiates the main theorem there."
+    },
+    {
+      "check": "CSDM.witness_bad_not_normalized",
+      "kind": "load_bearing_hypothesis",
+      "detail_zh": "把系数改为 `(2,0)` 后归一化失败，迹变为 `8` 而非 `2`（`witness_bad_trace_numeric`），证明归一化假设不可省。",
+      "detail_en": "Changing the coefficients to `(2,0)` breaks normalisation and changes the trace to `8` instead of `2` (`witness_bad_trace_numeric`), showing that the normalisation hypothesis is load-bearing."
+    },
+    {
+      "check": "axiom_audit",
+      "kind": "axiom_audit",
+      "detail_zh": "`Proofs/Audit.lean` 对所有主定理、辅助定理与见证执行 `#print axioms`，仅出现 propext、Classical.choice、Quot.sound；编译零警告。",
+      "detail_en": "`Proofs/Audit.lean` runs `#print axioms` on all main theorems, auxiliary theorems and witnesses, yielding only propext, Classical.choice and Quot.sound; compilation has zero warnings."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "积分用 `LinearMap` 建模而非测度论积分，以避免引入未被卡片指定的可积性前提；该项记入 premise_gaps。",
+      "decision_en": "Integration is modelled by a `LinearMap` rather than a measure-theoretic integral, to avoid introducing integrability premises not specified by the card; this is recorded in premise_gaps."
+    },
+    {
+      "decision_zh": "`P` 的共轭放在第一个系数上（`c*_{μi}c_{νi}`），与卡片一致；不改用化学中另一种常见约定。",
+      "decision_en": "The conjugate in `P` is placed on the first coefficient (`c*_{μi}c_{νi}`), as in the card; the alternative chemistry convention is not substituted."
+    },
+    {
+      "decision_zh": "电子数写作 `N=2m`（`m` 为占据空间轨道数），卡片未引入独立的 `N` 参数。",
+      "decision_en": "The electron number is written `N=2m` for `m` occupied spatial orbitals; the card introduces no independent `N` parameter."
+    },
+    {
+      "decision_zh": "电子能量公式按卡片实现为定义，不从 Fock 算符或自洽场方程推导；这部分只作为接口，不作为实质定理。",
+      "decision_en": "The electronic-energy formula is implemented as a definition as stated by the card, not derived from a Fock operator or SCF equations; it serves only as an interface, not as a substantive theorem."
+    }
+  ],
+  "units_conventions": {
+    "units_zh": "卡片未指定单位或参考态；系数、重叠、密度矩阵与电子数无量纲，能量项共用一个相干能量单位。",
+    "units_en": "The card fixes no unit or reference state; coefficients, overlap and the density matrix are dimensionless, and all energy terms share one coherent energy unit."
+  },
+  "limitations": {
+    "limitations_zh": "本工件不证明 Fock 矩阵的构造、SCF 收敛、基组完备性或总能量的数值正确性；不在规范的复 Hermitian 重叠下改写指标顺序，而是把实基组对称性作为显式前提；不覆盖开壳层、相对论效应或有限温度占据。",
+    "limitations_en": "This artefact does not prove the construction of the Fock matrix, SCF convergence, basis-set completeness or the numerical correctness of the total energy; it does not rewrite the index order for a genuinely complex Hermitian overlap but keeps real-basis symmetry as an explicit premise; open-shell systems, relativistic effects and finite-temperature occupations are outside scope."
+  }
+}
