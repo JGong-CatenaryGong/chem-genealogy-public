@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `8f33c2a1f8f363af23b0d29b709b3b508d29dc17`
-- Generated from commit date: `2026-12-04T09:08:16+08:00`
-- Theories: 41
-- Accepted submissions: 55
+- Source commit: `2d753479c24d95feafec3afbbce6261c5dd41ff1`
+- Generated from commit date: `2026-12-04T09:16:48+08:00`
+- Theories: 42
+- Accepted submissions: 56
 
 ## Trust and verification
 
@@ -200,6 +200,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_21ef4b762c0998c666ec1a74` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000030 · Hammond 假说
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1b63b9fbf52acb2d4307f11d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4-pro` | `pi unknown` | mismatch |
 
 ### TH-000032 · Kasha 规则
 
