@@ -1,0 +1,129 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "理论卡只说“按速度符号累加通量贡献”，未显式给出每个速度成员的统计权重。形式化采用单位权重，并令成员的带符号贡献等于其速度；这固定了反例中的数值 `0` 与 `v`。",
+      "description_en": "The card says only that flux contributions are accumulated with their velocity signs and does not state the statistical weight per velocity member. The formalization uses unit weight and sets a member's signed contribution equal to its velocity, which fixes the values `0` and `v` in the counterexample.",
+      "affected_results": [
+        "ReactiveFlux.signedFlux_ne_two_mul_oneSidedFlux",
+        "ReactiveFlux.oneSidedFlux_symmetricPair"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "理论卡未指定速度集合的测度类型；本形式化把速度样本取为有限有理速度列表，这与卡片“考虑对称速度对 [v,−v]”的离散表述一致，但不覆盖连续速度分布上的通量关联函数。",
+      "description_en": "The card does not specify the measure type of the velocity set. This formalization takes the velocity sample to be a finite list of rational velocities, matching the card's discrete phrasing 'consider the symmetric velocity pair [v,-v]', but it does not cover flux correlation functions over continuous velocity distributions.",
+      "affected_results": [
+        "ReactiveFlux.signedFlux_ne_two_mul_oneSidedFlux",
+        "ReactiveFlux.fluxIdentity_false"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ReactiveFlux.signedFlux_ne_two_mul_oneSidedFlux",
+    "kind": "counterexample",
+    "assumptions_zh": [
+      "`v` 是正有理速度：`0 < v`。",
+      "速度样本为有限列表 `[v, -v]`，每个成员统计权重为 1，带符号通量贡献等于其速度。"
+    ],
+    "assumptions_en": [
+      "`v` is a positive rational velocity: `0 < v`.",
+      "The velocity sample is the finite list `[v, -v]`, each member has statistical weight 1, and a member's signed flux contribution equals its velocity."
+    ],
+    "summary_zh": "对任意正有理速度 `v`，对称对 `[v, -v]` 上的带符号总通量为 `0`，而单向正通量为 `v`，因此恒等式 `signedFlux = 2·oneSidedFlux` 在该对上的取值为 `0 ≠ 2v`，一般恒等式不成立。",
+    "summary_en": "For every positive rational velocity `v`, the signed total flux on the symmetric pair `[v, -v]` is `0` while the one-sided positive flux is `v`, so the identity `signedFlux = 2·oneSidedFlux` evaluates to `0 ≠ 2v` on that pair; the general identity therefore fails."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对任意正有理速度 v，考虑对称速度对 [v,−v]。",
+      "card_statement_en": "For any positive rational velocity v, consider the symmetric velocity pair [v,-v].",
+      "lean_declaration": "ReactiveFlux.symmetricPair",
+      "mapping_zh": "`symmetricPair v` 定义为有理数列表 `[v, -v]`；`VelocitySample` 是有限速度列表的缩写。",
+      "mapping_en": "`symmetricPair v` is defined as the rational list `[v, -v]`; `VelocitySample` abbreviates finite velocity lists."
+    },
+    {
+      "card_statement_zh": "带符号总通量按速度符号累加通量贡献，在该对上得到 0。",
+      "card_statement_en": "The signed total-flux functional sums flux contributions with their velocity signs and therefore gives zero on this pair.",
+      "lean_declaration": "ReactiveFlux.signedFlux_symmetricPair",
+      "mapping_zh": "`signedFlux (symmetricPair v) = 0` 对任意有理 `v` 成立；`signedFlux` 是对全体成员带符号贡献求和。",
+      "mapping_en": "`signedFlux (symmetricPair v) = 0` holds for every rational `v`; `signedFlux` sums the signed contributions of all members."
+    },
+    {
+      "card_statement_zh": "单向正通量只保留正速度成员，得到 v。",
+      "card_statement_en": "The one-sided positive-flux functional retains only positive-velocity members and gives v.",
+      "lean_declaration": "ReactiveFlux.oneSidedFlux_symmetricPair",
+      "mapping_zh": "在 `0 < v` 下，`oneSidedFlux (symmetricPair v) = v`；实现方式为滤除不满足 `0 < v` 的成员后求和。",
+      "mapping_en": "Under `0 < v`, `oneSidedFlux (symmetricPair v) = v`; it is implemented by filtering out members that do not satisfy `0 < v` and then summing."
+    },
+    {
+      "card_statement_zh": "因此一般恒等式 signedFlux=2·oneSidedFlux 不成立。",
+      "card_statement_en": "Hence the general identity signedFlux = 2·oneSidedFlux is false.",
+      "lean_declaration": "ReactiveFlux.signedFlux_ne_two_mul_oneSidedFlux",
+      "mapping_zh": "主定理给出 `signedFlux (symmetricPair v) ≠ 2 * oneSidedFlux (symmetricPair v)`（`0 < v`），即反例在参数 `v` 上的逐点形式。",
+      "mapping_en": "The primary theorem gives `signedFlux (symmetricPair v) ≠ 2 * oneSidedFlux (symmetricPair v)` for `0 < v`, the pointwise form of the counterexample in the parameter `v`."
+    },
+    {
+      "card_statement_zh": "该结论是模型层面的反例，并不定义一个完整的反应流速率常数，也不否定通量关联方法本身。",
+      "card_statement_en": "This is a model-level counterexample; it does not define a complete reactive-flux rate constant or prove that flux correlation methods are invalid.",
+      "lean_declaration": "ReactiveFlux.fluxIdentity_false",
+      "mapping_zh": "只把反例提升为对全称恒等式的否定 `¬ ∀ vs, FluxIdentity vs`，不引入速率常数、温度、Boltzmann 因子或关联函数，因此保持卡片声明的模型层面范围。",
+      "mapping_en": "The counterexample is lifted only to the negation of the universal identity `¬ ∀ vs, FluxIdentity vs`; no rate constant, temperature, Boltzmann factor, or correlation function is introduced, so the card's model-level scope is preserved."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ReactiveFlux.concretePairValues",
+      "kind": "concrete_evaluation",
+      "detail_zh": "在 `v = 3` 处具体算出 `signedFlux [3, -3] = 0` 且 `oneSidedFlux [3, -3] = 3`，需要真实算术化简而非定义展开。",
+      "detail_en": "At `v = 3` the concrete values `signedFlux [3, -3] = 0` and `oneSidedFlux [3, -3] = 3` are computed, requiring genuine arithmetic simplification rather than definitional unfolding."
+    },
+    {
+      "check": "ReactiveFlux.not_forall_fluxIdentity",
+      "kind": "logical_non_vacuity",
+      "detail_zh": "以 `[1, -1]` 为见证否定全称断言，说明被反驳的恒等式确实是一个可陈述的全称命题。",
+      "detail_en": "The universal claim is refuted with the witness `[1, -1]`, showing that the disputed identity is a genuine universal proposition."
+    },
+    {
+      "check": "ReactiveFlux.exists_fluxIdentity",
+      "kind": "satisfiability_witness",
+      "detail_zh": "空样本满足 `signedFlux = 2 * oneSidedFlux`（`0 = 2·0`），说明否定全称命题不是空域上的空洞结论。",
+      "detail_en": "The empty sample satisfies `signedFlux = 2 * oneSidedFlux` (`0 = 2·0`), so the refutation is not vacuous over an empty domain."
+    },
+    {
+      "check": "ReactiveFlux.oneSidedFlux_nonneg",
+      "kind": "structural_sanity",
+      "detail_zh": "证明单向正通量对所有有限样本非负，表明单向泛函不是靠符号约定人为构造的。",
+      "detail_en": "The one-sided flux is proved nonnegative for every finite sample, showing that the one-sided functional is not an artificial sign convention."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "速度用有理数 `ℚ` 而非实数，以精确匹配理论卡的“正有理速度”表述并使反例成为精确算术陈述。",
+      "decision_en": "Velocities use rationals `ℚ` rather than reals to match the card's 'positive rational velocity' wording exactly and to make the counterexample an exact arithmetic statement."
+    },
+    {
+      "decision_zh": "抽样集合用 `List ℚ` 表示，因为卡片的反例只涉及两个成员的对称对，且不需要连续测度。",
+      "decision_en": "The sample set is represented by `List ℚ` because the card's counterexample involves only the two-member symmetric pair and requires no continuum measure."
+    },
+    {
+      "decision_zh": "未复用 kernel 模块：`ChemLean.Kernel` 没有带符号速度通量或单向正通量泛函，且用 `DiscreteEnsemble` 会额外引入归一化概率权重，超出卡片声明。",
+      "decision_en": "No kernel module is reused: `ChemLean.Kernel` has no signed-velocity-flux or one-sided positive-flux functional, and using `DiscreteEnsemble` would add normalized probability weights beyond the card's statement."
+    }
+  ],
+  "units_conventions_zh": "速度取同一速度单位下的精确有理数；`signedFlux` 与 `oneSidedFlux` 均与速度同单位；成员统计权重无量纲且取 1；不涉及能量、温度、浓度或时间单位。",
+  "units_conventions_en": "Velocities are exact rationals in one common velocity unit; both `signedFlux` and `oneSidedFlux` carry velocity units; member statistical weights are dimensionless and equal to 1; no energy, temperature, concentration, or time units are involved.",
+  "limitations_zh": [
+    "只形式化卡片所述的代数反例，不定义反应流速率常数、透射系数或通量关联函数。",
+    "不声称通量关联方法无效，也不处理连续速度分布或分界面位置的优化。",
+    "反例依赖单位权重约定；非单位权重下应把贡献写成 `w·v` 并重新陈述结论。"
+  ],
+  "limitations_en": [
+    "Only the algebraic counterexample stated by the card is formalized; no reactive-flux rate constant, transmission coefficient, or flux correlation function is defined.",
+    "No claim is made that flux correlation methods are invalid, and neither continuous velocity distributions nor dividing-surface optimization are treated.",
+    "The counterexample relies on the unit-weight convention; with non-unit weights the contribution should be written `w·v` and the conclusion restated."
+  ]
+}
