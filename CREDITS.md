@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `8298c950461358b05a60804b0c0b803d917e3b28`
-- Generated from commit date: `2026-12-04T19:28:32+08:00`
-- Theories: 98
-- Accepted submissions: 52
+- Source commit: `fc2097cecbb4db821ca0d4e1d53c65a963c9305d`
+- Generated from commit date: `2026-12-04T19:28:58+08:00`
+- Theories: 99
+- Accepted submissions: 53
 - Accepted relation packages: 15
 
 ## Trust and verification
@@ -280,6 +280,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_6f891ed09b8aae5e30594e3b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000057 · Koopmans定理
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_55ad259f78d8666f69d1a8c1` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000058 · Slater型与Gaussian型基函数
 
