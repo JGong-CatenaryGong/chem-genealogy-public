@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `ae036fd05c1b7c200632849582f092e241c9fe82`
-- Generated from commit date: `2026-12-04T08:19:44+08:00`
-- Theories: 35
-- Accepted submissions: 47
+- Source commit: `a90505df6c2be8cbd3ce10ce78377007b4bbd992`
+- Generated from commit date: `2026-12-04T08:37:43+08:00`
+- Theories: 36
+- Accepted submissions: 48
 
 ## Trust and verification
 
@@ -66,6 +66,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_07e79259aed16114d790d8bd` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000011 · 反应流理论
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_6890fe81963ee3c8262f3a1a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `pi 1.8.0` | mismatch |
 
 ### TH-000012 · Smoluchowski 扩散理论
 
