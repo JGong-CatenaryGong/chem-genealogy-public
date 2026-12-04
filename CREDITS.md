@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `20305025c2abd0c1c981187c0c321401755e1003`
-- Generated from commit date: `2026-12-04T08:49:46+08:00`
-- Theories: 39
-- Accepted submissions: 51
+- Source commit: `fdc1f97a40d62a478cf5f389e6c52bd41d741239`
+- Generated from commit date: `2026-12-04T08:50:24+08:00`
+- Theories: 40
+- Accepted submissions: 52
 
 ## Trust and verification
 
@@ -281,6 +281,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_10bb7d397e2cc6b4526fc642` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000075 · 势能面驻点分类
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_6c2d3cf97c81ca9a1a007757` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000080 · Hückel布居、键级与能量恒等式
 
