@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `ef8811f2961df7746031507a3e1ce5d26772dcc4`
-- Generated from commit date: `2026-12-05T00:01:13+08:00`
+- Source commit: `9501de16d04f9c0b9a3a52cca38bfe144be12900`
+- Generated from commit date: `2026-12-05T00:01:20+08:00`
 - Theories: 102
 - Accepted submissions: 56
 - Accepted relation packages: 16
@@ -216,7 +216,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_898aeef261bd6266d3eab5ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+| `sub_898aeef261bd6266d3eab5ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000038 · Stern–Volmer 猝灭理论
 
