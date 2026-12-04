@@ -1,0 +1,195 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只说“由混合偏导数相等”给出四条 Maxwell 关系，但没有写出把共轭变量与势函数偏导数联系起来的恰当微分：dU = T dS − p dV、dF = −S dT − p dV、dH = T dS + V dp、dG = −S dT + V dp。没有这一识别，Maxwell 关系无法从“混合二阶偏导数相等”读出具体的物理量。因此本工件把四个识别式作为四个模型结构的显式字段（`InternalEnergyModel.T_eq` / `p_eq`、`HelmholtzModel.S_eq` / `p_eq`、`EnthalpyModel.T_eq` / `V_eq`、`GibbsModel.S_eq` / `V_eq`），而不是藏进定义；每个结构都配有实例化定理 `…Model.ofPotential`，说明这些字段除该识别本身外不承载任何额外假设。",
+      "description_en": "The card says only that equality of mixed partial derivatives gives the four Maxwell relations, but it does not state the exact differentials that tie the conjugate variables to partial derivatives of the potentials: dU = T dS − p dV, dF = −S dT − p dV, dH = T dS + V dp and dG = −S dT + V dp. Without this identification the Maxwell relations cannot be read off from equality of mixed second derivatives. The artifact therefore carries the four identifications as explicit fields of four model structures (`InternalEnergyModel.T_eq` / `p_eq`, `HelmholtzModel.S_eq` / `p_eq`, `EnthalpyModel.T_eq` / `V_eq`, `GibbsModel.S_eq` / `V_eq`) rather than hiding them in definitions; each structure comes with an instantiation theorem `…Model.ofPotential` showing that the fields carry nothing beyond that identification.",
+      "affected_results": [
+        "MaxwellR.maxwell_relations",
+        "MaxwellR.maxwell_from_U",
+        "MaxwellR.maxwell_from_F",
+        "MaxwellR.maxwell_from_H",
+        "MaxwellR.maxwell_from_G",
+        "MaxwellR.exactDifferentialCrossDerivatives",
+        "MaxwellR.maxwellRelationsStatement"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片在四个关系的偏导数下标中都写了 n（物质的量），但势函数的自变量只有两个自然变量。本工件约定 n 在全部关系中固定，势函数只以两个自然变量为自变量，下标中的 n 不作为第三个自变量出现；同时约定状态点写成有序对 (第一自然变量, 第二自然变量)，即 U 为 (S,V)、F 为 (T,V)、H 为 (S,p)、G 为 (T,p)。",
+      "description_en": "The card writes n (amount of substance) in the derivative subscripts of all four relations, but each potential has only two natural variables. This artifact fixes n throughout, so each potential is a function of its two natural variables only and the n in the subscripts is not a third argument; a state is written as the ordered pair (first natural variable, second natural variable), namely (S,V) for U, (T,V) for F, (S,p) for H and (T,p) for G.",
+      "affected_results": [
+        "MaxwellR.maxwell_relations",
+        "MaxwellR.maxwell_from_U",
+        "MaxwellR.maxwell_from_F",
+        "MaxwellR.maxwell_from_H",
+        "MaxwellR.maxwell_from_G",
+        "MaxwellR.exactDifferentialCrossDerivatives"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "“混合二阶偏导数”在卡片中未给出形式定义。本工件采用经典定义：先固定一个变量求一元导数（mathlib 的 `deriv`），再对另一个变量求一元导数，得到 `partial₁₂` 与 `partial₂₁`。没有采用二阶 Fréchet 导数 `fderiv ℝ (fderiv ℝ f) x`，因为后者在势函数不可微处恒为 0，无法表达卡片最后一句所讨论的奇点情形；两者的关系由 `pderiv₁_eq_fderiv` / `pderiv₂_eq_fderiv` 在可微点上建立。",
+      "description_en": "The card gives no formal definition of “mixed second partial derivative”. This artifact adopts the classical one: differentiate in one variable with the other held fixed (mathlib's `deriv`), then differentiate in the other variable, giving `partial₁₂` and `partial₂₁`. The second Fréchet derivative `fderiv ℝ (fderiv ℝ f) x` is not used as the definition, because it is identically 0 where the potential fails to be differentiable and therefore cannot express the singular case discussed in the card's last sentence; the relation between the two notions is established at differentiable points by `pderiv₁_eq_fderiv` / `pderiv₂_eq_fderiv`.",
+      "affected_results": [
+        "MaxwellR.partial₁₂_eq_partial₂₁",
+        "MaxwellR.maxwell_relations",
+        "MaxwellR.noInterchangeAtSingularity",
+        "MaxwellR.not_contDiffAt_singularPotential"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片声明每个关系只适用于势函数光滑的单相区域，在一级相变或其他奇点处导数不连续时不能交换求导次序。本工件把“光滑”落实为逐点假设 `ContDiffAt ℝ 2`，因此定理天然是局部的；同时给出逆否命题 `MaxwellR.noInterchangeAtSingularity`（混合二阶偏导数不等则不可能 C²）与经典奇异势的具体反例 `MaxwellR.not_contDiffAt_singularPotential`，形式化了“奇点处不能直接交换求导次序”这一非声明。卡片所说的“需采用广义表述”本身不在本工件范围内。",
+      "description_en": "The card states that each relation is local to a single-phase region in which the potential is smooth, and that at first-order phase transitions or other singularities discontinuous derivatives cannot be interchanged. This artifact realizes “smooth” as the pointwise hypothesis `ContDiffAt ℝ 2`, so the theorems are local by construction; it also provides the contrapositive `MaxwellR.noInterchangeAtSingularity` (if the mixed second partial derivatives differ then the potential cannot be C²) and the concrete counterexample `MaxwellR.not_contDiffAt_singularPotential`, formalizing the non-claim that derivatives cannot be interchanged at singularities. The “generalized formulation” mentioned by the card is outside the scope of this artifact.",
+      "affected_results": [
+        "MaxwellR.partial₁₂_eq_partial₂₁",
+        "MaxwellR.noInterchangeAtSingularity",
+        "MaxwellR.mixedPartialsFail_singularPotential",
+        "MaxwellR.not_contDiffAt_singularPotential"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "MaxwellR.maxwell_relations",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "四个势模型各自满足共轭变量的恰当微分识别：内能满足 `InternalEnergyModel.T_eq` 与 `InternalEnergyModel.p_eq`（即 dU = T dS − p dV），Helmholtz 能满足 `HelmholtzModel.S_eq` 与 `HelmholtzModel.p_eq`（dF = −S dT − p dV），焓满足 `EnthalpyModel.T_eq` 与 `EnthalpyModel.V_eq`（dH = T dS + V dp），Gibbs 能满足 `GibbsModel.S_eq` 与 `GibbsModel.V_eq`（dG = −S dT + V dp）。这四条识别不在卡片中，是本工件显式声明的桥前提。",
+      "相应势函数在所考察状态点具有连续二阶偏导数，即 `ContDiffAt ℝ 2` 成立；这是卡片给出的光滑性前提。",
+      "物质的量 n 固定，势函数只以两个自然变量为自变量；状态点按 (第一自然变量, 第二自然变量) 的次序书写。",
+      "偏导数取经典定义（固定另一变量后的一元导数 `deriv`），见 `MaxwellR.pderiv₁`、`MaxwellR.pderiv₂`、`MaxwellR.partial₁₂`、`MaxwellR.partial₂₁`。"
+    ],
+    "assumptions_en": [
+      "Each of the four potential models satisfies the exact-differential identification of its conjugate variables: the internal energy satisfies `InternalEnergyModel.T_eq` and `InternalEnergyModel.p_eq` (dU = T dS − p dV), the Helmholtz energy satisfies `HelmholtzModel.S_eq` and `HelmholtzModel.p_eq` (dF = −S dT − p dV), the enthalpy satisfies `EnthalpyModel.T_eq` and `EnthalpyModel.V_eq` (dH = T dS + V dp), and the Gibbs energy satisfies `GibbsModel.S_eq` and `GibbsModel.V_eq` (dG = −S dT + V dp). These four identifications are not in the card and are explicitly declared bridge premises of this artifact.",
+      "The corresponding potential has continuous second partial derivatives at the state under consideration, i.e. `ContDiffAt ℝ 2` holds; this is the smoothness premise given by the card.",
+      "The amount of substance n is fixed, so each potential is a function of its two natural variables only, and a state is written as (first natural variable, second natural variable).",
+      "Partial derivatives are taken in the classical sense (one-variable derivatives with the other variable held fixed, `deriv`); see `MaxwellR.pderiv₁`, `MaxwellR.pderiv₂`, `MaxwellR.partial₁₂` and `MaxwellR.partial₂₁`."
+    ],
+    "summary_zh": "在四个势函数各自于所考察状态点 C² 的前提下，四条 Maxwell 关系同时成立：U 给出 $(\\partial T/\\partial V)_{S,n}=-(\\partial p/\\partial S)_{V,n}$，F 给出 $(\\partial S/\\partial V)_{T,n}=(\\partial p/\\partial T)_{V,n}$，H 给出 $(\\partial T/\\partial p)_{S,n}=(\\partial V/\\partial S)_{p,n}$，G 给出 $(\\partial S/\\partial p)_{T,n}=-(\\partial V/\\partial T)_{p,n}$。证明的核心是把 mathlib 的二阶 Fréchet 导数对称性搬运到经典的逐次一元偏导数上，得到 `MaxwellR.partial₁₂_eq_partial₂₁`，再逐条代入四个模型的共轭变量字段。",
+    "summary_en": "Under the hypothesis that each of the four potentials is C² at the state under consideration, all four Maxwell relations hold: U gives $(\\partial T/\\partial V)_{S,n}=-(\\partial p/\\partial S)_{V,n}$, F gives $(\\partial S/\\partial V)_{T,n}=(\\partial p/\\partial T)_{V,n}$, H gives $(\\partial T/\\partial p)_{S,n}=(\\partial V/\\partial S)_{p,n}$ and G gives $(\\partial S/\\partial p)_{T,n}=-(\\partial V/\\partial T)_{p,n}$. The core of the proof transports mathlib's symmetry of the second Fréchet derivative to the classical iterated one-variable partial derivatives, giving `MaxwellR.partial₁₂_eq_partial₂₁`, which is then specialized to the conjugate-variable fields of the four models."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "若相关热力学势具有连续二阶偏导数，则由混合偏导数相等，U 给出 $(\\partial T/\\partial V)_{S,n}=-(\\partial p/\\partial S)_{V,n}$。",
+      "card_statement_en": "If the relevant thermodynamic potentials have continuous second derivatives, equality of mixed partial derivatives gives $(\\partial T/\\partial V)_{S,n}=-(\\partial p/\\partial S)_{V,n}$ from U.",
+      "lean_declaration": "MaxwellR.maxwell_from_U",
+      "mapping_zh": "“连续二阶偏导数”映射为定理前提 `ContDiffAt ℝ 2 M.U x`；“混合偏导数相等”由 `MaxwellR.partial₁₂_eq_partial₂₁` 提供；关系本身映射为 `MaxwellR.MaxwellFromU`，其中 `(∂T/∂V)_{S,n}` 是 `deriv (fun V => M.T (x.1, V)) x.2`，`-(∂p/∂S)_{V,n}` 是 `-deriv (fun S => M.p (S, x.2)) x.1`。",
+      "mapping_en": "“Continuous second derivatives” maps to the hypothesis `ContDiffAt ℝ 2 M.U x`; “equality of mixed partial derivatives” is supplied by `MaxwellR.partial₁₂_eq_partial₂₁`; the relation itself maps to `MaxwellR.MaxwellFromU`, where `(∂T/∂V)_{S,n}` is `deriv (fun V => M.T (x.1, V)) x.2` and `-(∂p/∂S)_{V,n}` is `-deriv (fun S => M.p (S, x.2)) x.1`."
+    },
+    {
+      "card_statement_zh": "F 给出 $(\\partial S/\\partial V)_{T,n}=(\\partial p/\\partial T)_{V,n}$。",
+      "card_statement_en": "F gives $(\\partial S/\\partial V)_{T,n}=(\\partial p/\\partial T)_{V,n}$.",
+      "lean_declaration": "MaxwellR.maxwell_from_F",
+      "mapping_zh": "映射为 `MaxwellR.MaxwellFromF`：左端 `deriv (fun V => M.S (x.1, V)) x.2`，右端 `deriv (fun T => M.p (T, x.2)) x.1`；前提为 `ContDiffAt ℝ 2 M.F x` 与 `HelmholtzModel` 的共轭变量字段。",
+      "mapping_en": "Maps to `MaxwellR.MaxwellFromF`: the left-hand side is `deriv (fun V => M.S (x.1, V)) x.2` and the right-hand side `deriv (fun T => M.p (T, x.2)) x.1`; the hypotheses are `ContDiffAt ℝ 2 M.F x` and the conjugate-variable fields of `HelmholtzModel`."
+    },
+    {
+      "card_statement_zh": "H 给出 $(\\partial T/\\partial p)_{S,n}=(\\partial V/\\partial S)_{p,n}$。",
+      "card_statement_en": "H gives $(\\partial T/\\partial p)_{S,n}=(\\partial V/\\partial S)_{p,n}$.",
+      "lean_declaration": "MaxwellR.maxwell_from_H",
+      "mapping_zh": "映射为 `MaxwellR.MaxwellFromH`：左端 `deriv (fun p => M.T (x.1, p)) x.2`，右端 `deriv (fun S => M.V (S, x.2)) x.1`；前提为 `ContDiffAt ℝ 2 M.H x` 与 `EnthalpyModel` 的共轭变量字段。",
+      "mapping_en": "Maps to `MaxwellR.MaxwellFromH`: the left-hand side is `deriv (fun p => M.T (x.1, p)) x.2` and the right-hand side `deriv (fun S => M.V (S, x.2)) x.1`; the hypotheses are `ContDiffAt ℝ 2 M.H x` and the conjugate-variable fields of `EnthalpyModel`."
+    },
+    {
+      "card_statement_zh": "G 给出 $(\\partial S/\\partial p)_{T,n}=-(\\partial V/\\partial T)_{p,n}$。",
+      "card_statement_en": "G gives $(\\partial S/\\partial p)_{T,n}=-(\\partial V/\\partial T)_{p,n}$.",
+      "lean_declaration": "MaxwellR.maxwell_from_G",
+      "mapping_zh": "映射为 `MaxwellR.MaxwellFromG`：左端 `deriv (fun p => M.S (x.1, p)) x.2`，右端 `-deriv (fun T => M.V (T, x.2)) x.1`；前提为 `ContDiffAt ℝ 2 M.G x` 与 `GibbsModel` 的共轭变量字段。",
+      "mapping_en": "Maps to `MaxwellR.MaxwellFromG`: the left-hand side is `deriv (fun p => M.S (x.1, p)) x.2` and the right-hand side `-deriv (fun T => M.V (T, x.2)) x.1`; the hypotheses are `ContDiffAt ℝ 2 M.G x` and the conjugate-variable fields of `GibbsModel`."
+    },
+    {
+      "card_statement_zh": "四条关系合起来：若相关热力学势具有连续二阶偏导数，则由混合偏导数相等得到上述四个等式。",
+      "card_statement_en": "The four relations together: if the relevant thermodynamic potentials have continuous second derivatives, equality of mixed partial derivatives gives the four equalities above.",
+      "lean_declaration": "MaxwellR.maxwell_relations",
+      "mapping_zh": "四条关系打包为合取式；每个合取项的前提分别是相应势函数在该状态点 `ContDiffAt ℝ 2`。",
+      "mapping_en": "The four relations are packaged as a conjunction; the hypothesis of each conjunct is `ContDiffAt ℝ 2` of the corresponding potential at the corresponding state."
+    },
+    {
+      "card_statement_zh": "Maxwell 关系是热力学状态函数的可积性条件；二阶混合偏导数相等把难以直接测量的熵随体积或压力的变化转换为状态方程的可测导数。",
+      "card_statement_en": "Maxwell relations are integrability conditions for thermodynamic state functions; equality of mixed second derivatives converts entropy changes with volume or pressure, which are difficult to measure, into measurable derivatives of an equation of state.",
+      "lean_declaration": "MaxwellR.exactDifferentialCrossDerivatives",
+      "mapping_zh": "卡片描述中的“状态函数的可积性条件”映射为通用接口 `MaxwellR.ConjugatePair` 上的 `MaxwellR.CrossDerivativesAgree`：共轭量 X 对第二变量的导数等于共轭量 Y 对第一变量的导数；四条具体关系是它的带符号特例。",
+      "mapping_en": "The “integrability condition for state functions” of the card's description maps to `MaxwellR.CrossDerivativesAgree` on the generic interface `MaxwellR.ConjugatePair`: the derivative of the conjugate quantity X in the second variable equals the derivative of Y in the first variable; the four concrete relations are its signed specializations."
+    },
+    {
+      "card_statement_zh": "每个关系都适用于势函数光滑的单相区域。在一级相变或其他奇点处，导数不连续时不能直接交换求导次序，需采用广义表述。",
+      "card_statement_en": "Each relation is local to a single-phase region in which the potential is smooth. At first-order phase transitions or other singularities, discontinuous derivatives cannot be interchanged without a generalized formulation.",
+      "lean_declaration": "MaxwellR.noInterchangeAtSingularity",
+      "mapping_zh": "“局部于光滑区域”由逐点前提 `ContDiffAt ℝ 2` 体现；“奇点处不能交换求导次序”映射为逆否命题 `MixedPartialsFail f x → ¬ ContDiffAt ℝ 2 f x`，并由具体反例 `MaxwellR.not_contDiffAt_singularPotential` 见证（经典奇异势在原点处两个混合二阶偏导数分别为 −1 与 1）。“需采用广义表述”不在本工件范围内，记为局限。",
+      "mapping_en": "“Local to a smooth region” is realized by the pointwise hypothesis `ContDiffAt ℝ 2`; “derivatives cannot be interchanged at singularities” maps to the contrapositive `MixedPartialsFail f x → ¬ ContDiffAt ℝ 2 f x`, witnessed by the concrete counterexample `MaxwellR.not_contDiffAt_singularPotential` (the two mixed second partial derivatives of the classical singular potential at the origin are −1 and 1). The “generalized formulation” is outside the scope of this artifact and is recorded as a limitation."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "MaxwellR.partial₁₂_of_mul / MaxwellR.partial₂₁_of_mul",
+      "kind": "explicit_computation",
+      "detail_zh": "对双线性势 f(x₁,x₂) = x₁x₂ 显式计算出两个混合二阶偏导数都等于 1（分别经 `deriv_mul_const` 与 `deriv_const_mul` 求得，不是定义展开），说明交换定理的结论在光滑势上不是空洞的；`MaxwellR.mixedPartialsInterchange_of_mul` 与 `MaxwellR.nontrivialityStatement` 把该计算打包为非空性证据。",
+      "detail_en": "For the bilinear potential f(x₁,x₂) = x₁x₂ both mixed second partial derivatives are computed explicitly as 1 (via `deriv_mul_const` and `deriv_const_mul` respectively, not by definitional unfolding), showing that the conclusion of the interchange theorem is not vacuous on smooth potentials; `MaxwellR.mixedPartialsInterchange_of_mul` and `MaxwellR.nontrivialityStatement` package this computation as non-vacuity evidence."
+    },
+    {
+      "check": "MaxwellR.mixedPartialsFail_singularPotential / MaxwellR.not_contDiffAt_singularPotential",
+      "kind": "hypothesis_necessity",
+      "detail_zh": "经典奇异势 f(x₁,x₂) = x₁x₂(x₁²−x₂²)/(x₁²+x₂²)（原点处取 0）在原点处的两个混合二阶偏导数被显式计算为 −1 与 1，因此不相等；由逆否命题得到它在该点不是 C²。这说明 `ContDiffAt ℝ 2` 前提不可去除，也直接支撑卡片关于奇点处不能交换求导次序的陈述。",
+      "detail_en": "For the classical singular potential f(x₁,x₂) = x₁x₂(x₁²−x₂²)/(x₁²+x₂²) (0 at the origin) the two mixed second partial derivatives at the origin are computed explicitly as −1 and 1 and hence differ; the contrapositive then gives that it is not C² there. This shows that the `ContDiffAt ℝ 2` hypothesis is irremovable and directly supports the card's statement that derivatives cannot be interchanged at singularities."
+    },
+    {
+      "check": "MaxwellR.InternalEnergyModel.ofPotential / MaxwellR.HelmholtzModel.ofPotential / MaxwellR.EnthalpyModel.ofPotential / MaxwellR.GibbsModel.ofPotential / MaxwellR.ConjugatePair.ofPotential",
+      "kind": "structure_inhabitation",
+      "detail_zh": "四个势模型结构与通用共轭对结构都对任意势函数可实例化，说明结构字段只承载共轭变量的恰当微分识别这一条桥前提，没有把额外假设藏进结构后仍宣称结论无条件。",
+      "detail_en": "All four potential model structures and the generic conjugate-pair structure are instantiable for any potential, showing that the structure fields carry only the single bridge premise of the exact-differential identification, and that no extra assumption is hidden in a structure while the conclusion is claimed unconditionally."
+    },
+    {
+      "check": "MaxwellR.partial₁₂_eq_partial₂₁",
+      "kind": "non_definitional_proof",
+      "detail_zh": "主定理不是定义展开：它需要先把切片导数在邻域上改写为 Fréchet 导数沿坐标轴的取值，再用 `HasFDerivAt.clm_apply`、链式法则与 `Filter.EventuallyEq.deriv_eq` 把逐次一元导数化为 `fderiv ℝ (fderiv ℝ f) x` 的两个取值，最后应用 mathlib 的 `ContDiffAt.isSymmSndFDerivAt`。",
+      "detail_en": "The main theorem is not a definitional unfolding: it requires rewriting the slice derivatives on a neighbourhood as evaluations of the Fréchet derivative along the coordinate axes, then using `HasFDerivAt.clm_apply`, the chain rule and `Filter.EventuallyEq.deriv_eq` to turn the iterated one-variable derivatives into two evaluations of `fderiv ℝ (fderiv ℝ f) x`, and finally applying mathlib's `ContDiffAt.isSymmSndFDerivAt`."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "KG-5",
+      "concept_zh": "热力学势作为其自然变量的函数，以及共轭变量由势函数偏导数给出的恰当微分识别（含 `partial₁₂` / `partial₂₁` 这类逐次一元混合偏导数）。当前 kernel 的 `ChemLean.Kernel.Thermo` 只提供固定状态上的 `ThermoState` 与代数恒等式 `ThermodynamicPotentials`（H = U + PV 等），没有把势函数当作状态变量的函数，也没有共轭变量的识别。",
+      "concept_en": "Thermodynamic potentials as functions of their natural variables, together with the exact-differential identification of the conjugate variables as partial derivatives of the potential (including iterated one-variable mixed partial derivatives such as `partial₁₂` / `partial₂₁`). The current kernel module `ChemLean.Kernel.Thermo` only provides `ThermoState` on a fixed state and the algebraic identities `ThermodynamicPotentials` (H = U + PV and friends); it does not treat potentials as functions of state variables and has no conjugate-variable identification.",
+      "signature": "MaxwellR.pderiv₁, MaxwellR.pderiv₂, MaxwellR.partial₁₂, MaxwellR.partial₂₁, MaxwellR.ConjugatePair, MaxwellR.ConjugatePair.ofPotential",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision_zh": "偏导数采用逐次一元导数的经典定义（`deriv` 作用于切片），而不采用二阶 Fréchet 导数。理由：卡片最后一句讨论的是导数不连续的奇点，在那里二阶 Fréchet 导数恒为 0，无法区分“导数不存在”与“导数为 0”；经典定义则能表达经典反例中两个混合偏导数都存在但不相等的情形。两者在可微点由 `pderiv₁_eq_fderiv` / `pderiv₂_eq_fderiv` 建立联系。",
+      "decision_en": "Partial derivatives are defined as classical iterated one-variable derivatives (`deriv` applied to slices) rather than as the second Fréchet derivative. Reason: the card's last sentence concerns singularities where derivatives are discontinuous, and there the second Fréchet derivative is identically 0, so it cannot distinguish “the derivative does not exist” from “the derivative is 0”; the classical definition can express the classical counterexample in which both mixed partial derivatives exist but differ. The two notions are linked at differentiable points by `pderiv₁_eq_fderiv` / `pderiv₂_eq_fderiv`."
+    },
+    {
+      "decision_zh": "共轭变量的识别不写进定义，而写成四个模型结构的显式字段，并配实例化定理 `…Model.ofPotential`。这样主定理的条件性完全可见，符合纪律第 1 条关于不得把额外前提藏进 structure 的要求。",
+      "decision_en": "The conjugate-variable identifications are not baked into definitions but written as explicit fields of four model structures, each with an instantiation theorem `…Model.ofPotential`. This keeps the conditionality of the main theorem fully visible, in line with discipline section 1 on not hiding extra premises inside a structure."
+    },
+    {
+      "decision_zh": "光滑性采用逐点的 `ContDiffAt ℝ 2`，而不是在整个区域上的 `ContDiffOn`。卡片说关系“局部于势函数光滑的单相区域”，逐点假设既忠实又更弱；同时奇点处的失效由逆否命题与具体反例表达。",
+      "decision_en": "Smoothness is taken as the pointwise `ContDiffAt ℝ 2` rather than `ContDiffOn` on a whole region. The card says the relations are “local to a single-phase region in which the potential is smooth”, so the pointwise hypothesis is both faithful and weaker; the failure at singularities is expressed by the contrapositive and a concrete counterexample."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "全部状态量以实标量表示，采用相干 SI 量纲：T 为 K，S 为 J·K⁻¹，V 为 m³，p 为 Pa，U、F、H、G 为 J。物质的量 n 固定，不作为自变量。形式化不引入单位换算系数，也不引入标准态或参考态；`singularPotential` 为无量纲示例函数。",
+    "units_conventions_en": "All state quantities are real scalars with coherent SI dimensions: T in K, S in J·K⁻¹, V in m³, p in Pa and U, F, H, G in J. The amount of substance n is fixed and is not an argument. No unit conversion factors, standard states or reference states are introduced; `singularPotential` is a dimensionless example function."
+  },
+  "bridge_targets": [],
+  "limitations": [
+    {
+      "limitation_zh": "卡片最后一句所说的“需采用广义表述”（奇点处的广义 Maxwell 关系，例如用分布或有限差分形式表述）不在本工件范围内；本工件只形式化了“不能直接交换求导次序”这一否定性结论。",
+      "limitation_en": "The “generalized formulation” mentioned in the card's last sentence (generalized Maxwell relations at singularities, e.g. in distributional or finite-difference form) is outside the scope of this artifact, which formalizes only the negative conclusion that the order of differentiation cannot be interchanged there."
+    },
+    {
+      "limitation_zh": "本工件只处理单相、单组分、物质的量 n 固定的光滑模型；不涉及多组分体系（组分变量作为额外自然变量时的混合偏导数）、表面效应或外场。",
+      "limitation_en": "This artifact covers only the smooth single-phase, single-component model at fixed amount of substance n; it does not cover multicomponent systems (mixed partial derivatives with composition variables as additional natural variables), surface effects or external fields."
+    },
+    {
+      "limitation_zh": "势函数与共轭变量都取实值函数，状态点不要求落在物理可行域内（例如不要求 T > 0、V > 0）；可行性约束在需要时由调用方另行假设。",
+      "limitation_en": "Potentials and conjugate variables are real-valued functions and state points are not required to lie in the physically admissible region (e.g. T > 0 or V > 0 is not assumed); admissibility constraints must be supplied separately by the caller when needed."
+    }
+  ]
+}

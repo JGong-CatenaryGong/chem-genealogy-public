@@ -1,0 +1,606 @@
+{
+  "agent_disclosure": {
+    "harness": "codebuddy",
+    "harness_version": "unknown",
+    "model_id": "MiniMax-M4",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "custom_axioms": false,
+    "native_decide": false,
+    "note_en": "No project-specific axioms are introduced; the `singularPotential` counterexample uses only real-number computation at the level of `norm_num` and `ring`.",
+    "note_zh": "未引入任何自定义公理；`singularPotential` 的反例只用 `norm_num` 与 `ring` 级别的实数计算。",
+    "unsafe": false
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "MaxwellR.mixedPartialsInterchange_of_contDiffAt",
+      "MaxwellR.not_contDiffAt_of_mixedPartialsFail",
+      "MaxwellR.crossDerivatives_agree",
+      "MaxwellR.partial₁₂_singularPotential",
+      "MaxwellR.partial₂₁_singularPotential",
+      "MaxwellR.mixedPartialsFail_singularPotential",
+      "MaxwellR.not_contDiffAt_singularPotential"
+    ],
+    "definitions": [
+      "MaxwellR.pderiv₁",
+      "MaxwellR.pderiv₂",
+      "MaxwellR.partial₁₂",
+      "MaxwellR.partial₂₁",
+      "MaxwellR.InternalEnergyModel",
+      "MaxwellR.InternalEnergyModel.ofPotential",
+      "MaxwellR.HelmholtzModel",
+      "MaxwellR.HelmholtzModel.ofPotential",
+      "MaxwellR.EnthalpyModel",
+      "MaxwellR.EnthalpyModel.ofPotential",
+      "MaxwellR.GibbsModel",
+      "MaxwellR.GibbsModel.ofPotential",
+      "MaxwellR.ConjugatePair",
+      "MaxwellR.ConjugatePair.ofPotential",
+      "MaxwellR.singularPotential",
+      "MaxwellR.MaxwellFromU",
+      "MaxwellR.MaxwellFromF",
+      "MaxwellR.MaxwellFromH",
+      "MaxwellR.MaxwellFromG",
+      "MaxwellR.MixedPartialsInterchange",
+      "MaxwellR.MixedPartialsFail",
+      "MaxwellR.CrossDerivativesAgree",
+      "MaxwellR.MaxwellRelationsStatement"
+    ],
+    "main_theorems": [
+      "MaxwellR.maxwell_relations",
+      "MaxwellR.maxwellRelationsStatement",
+      "MaxwellR.maxwell_from_U",
+      "MaxwellR.maxwell_from_F",
+      "MaxwellR.maxwell_from_H",
+      "MaxwellR.maxwell_from_G",
+      "MaxwellR.partial₁₂_eq_partial₂₁",
+      "MaxwellR.mixedPartialsInterchange",
+      "MaxwellR.noInterchangeAtSingularity",
+      "MaxwellR.exactDifferentialCrossDerivatives"
+    ],
+    "nontriviality_checks": [
+      "MaxwellR.partial₁₂_of_mul",
+      "MaxwellR.partial₂₁_of_mul",
+      "MaxwellR.mixedPartialsInterchange_of_mul",
+      "MaxwellR.nontrivialityStatement",
+      "MaxwellR.mixedPartialsFail_singularPotential",
+      "MaxwellR.singularWitnessStatement",
+      "MaxwellR.InternalEnergyModel.ofPotential",
+      "MaxwellR.HelmholtzModel.ofPotential",
+      "MaxwellR.EnthalpyModel.ofPotential",
+      "MaxwellR.GibbsModel.ofPotential"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Theory.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A_CARD_SMOOTH",
+        "source": "card",
+        "statement_en": "The relevant thermodynamic potential has continuous second partial derivatives at the state under consideration (i.e. it is `ContDiffAt ℝ 2` there).",
+        "statement_zh": "相关热力学势在所考察的状态点具有连续二阶偏导数（即在该点 `ContDiffAt ℝ 2`）。"
+      },
+      {
+        "id": "A_GAP_CONJUGATE_U",
+        "source": "gap",
+        "statement_en": "The exact differential of the internal energy is dU = T dS − p dV, i.e. T = (∂U/∂S)_{V,n} and p = −(∂U/∂V)_{S,n}. The card does not state this, so it is carried by the explicit structure fields `InternalEnergyModel.T_eq` / `InternalEnergyModel.p_eq`.",
+        "statement_zh": "内能的恰当微分 dU = T dS − p dV，即 T = (∂U/∂S)_{V,n}、p = −(∂U/∂V)_{S,n}。卡片未写出此式，故作为显式结构字段 `InternalEnergyModel.T_eq` / `InternalEnergyModel.p_eq` 承载。"
+      },
+      {
+        "id": "A_GAP_CONJUGATE_F",
+        "source": "gap",
+        "statement_en": "The exact differential of the Helmholtz energy is dF = −S dT − p dV, i.e. S = −(∂F/∂T)_{V,n} and p = −(∂F/∂V)_{T,n}; carried by `HelmholtzModel.S_eq` / `HelmholtzModel.p_eq`.",
+        "statement_zh": "Helmholtz 能的恰当微分 dF = −S dT − p dV，即 S = −(∂F/∂T)_{V,n}、p = −(∂F/∂V)_{T,n}；由 `HelmholtzModel.S_eq` / `HelmholtzModel.p_eq` 承载。"
+      },
+      {
+        "id": "A_GAP_CONJUGATE_H",
+        "source": "gap",
+        "statement_en": "The exact differential of the enthalpy is dH = T dS + V dp, i.e. T = (∂H/∂S)_{p,n} and V = (∂H/∂p)_{S,n}; carried by `EnthalpyModel.T_eq` / `EnthalpyModel.V_eq`.",
+        "statement_zh": "焓的恰当微分 dH = T dS + V dp，即 T = (∂H/∂S)_{p,n}、V = (∂H/∂p)_{S,n}；由 `EnthalpyModel.T_eq` / `EnthalpyModel.V_eq` 承载。"
+      },
+      {
+        "id": "A_GAP_CONJUGATE_G",
+        "source": "gap",
+        "statement_en": "The exact differential of the Gibbs energy is dG = −S dT + V dp, i.e. S = −(∂G/∂T)_{p,n} and V = (∂G/∂p)_{T,n}; carried by `GibbsModel.S_eq` / `GibbsModel.V_eq`.",
+        "statement_zh": "Gibbs 能的恰当微分 dG = −S dT + V dp，即 S = −(∂G/∂T)_{p,n}、V = (∂G/∂p)_{T,n}；由 `GibbsModel.S_eq` / `GibbsModel.V_eq` 承载。"
+      },
+      {
+        "id": "A_GAP_CONJUGATE_GENERIC",
+        "source": "gap",
+        "statement_en": "Generic form: the two conjugate quantities of a potential Φ are given by its two partial derivatives, X = ∂Φ/∂x₁ and Y = ∂Φ/∂x₂; carried by `ConjugatePair.X_eq` / `ConjugatePair.Y_eq`.",
+        "statement_zh": "通用形式：势函数 Φ 的两个共轭量由其两个偏导数给出，X = ∂Φ/∂x₁、Y = ∂Φ/∂x₂；由 `ConjugatePair.X_eq` / `ConjugatePair.Y_eq` 承载。"
+      },
+      {
+        "id": "A_CONV_FIXED_N",
+        "source": "gap",
+        "statement_en": "The amount of substance n is held fixed in all four relations, so each potential is a function of its two natural variables only; the n in the derivative subscripts is not a third argument.",
+        "statement_zh": "物质的量 n 在全部四个关系中保持固定，势函数只以两个自然变量为自变量；偏导数下标中的 n 不作为第三个自变量出现。"
+      },
+      {
+        "id": "A_CONV_NATURAL_VARS",
+        "source": "gap",
+        "statement_en": "A state is written as the ordered pair (first natural variable, second natural variable): (S,V) for U, (T,V) for F, (S,p) for H and (T,p) for G.",
+        "statement_zh": "状态点写成有序对 (第一自然变量, 第二自然变量)：U 为 (S,V)，F 为 (T,V)，H 为 (S,p)，G 为 (T,p)。"
+      },
+      {
+        "id": "A_CONV_SLICE_DERIV",
+        "source": "gap",
+        "statement_en": "Partial derivatives are taken in the classical sense: one-variable derivatives with the other variable held fixed (`deriv`), rather than the second Fréchet derivative; the two agree at differentiable points by `pderiv₁_eq_fderiv` / `pderiv₂_eq_fderiv`. This definition remains meaningful at points where the potential is not C², which is exactly the semantics needed for the singularities the card excludes.",
+        "statement_zh": "偏导数取经典定义：固定另一个变量后的一元导数（`deriv`），而不是二阶 Fréchet 导数；两者在可微点由 `pderiv₁_eq_fderiv` / `pderiv₂_eq_fderiv` 一致。该定义在势函数不 C² 的点上仍有意义，正是卡片排除奇点时所需的语义。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.pderiv₁",
+        "role_en": "Classical partial derivative in the first natural variable: the one-variable derivative of the slice `s ↦ f (s, x.2)` at `x.1`.",
+        "role_zh": "对第一个自然变量的经典偏导数：切片 `s ↦ f (s, x.2)` 在 `x.1` 处的单变量导数。",
+        "signature": "(f : ℝ × ℝ → ℝ) → (x : ℝ × ℝ) → ℝ",
+        "units_en": "Potential value divided by the unit of the first natural variable; all quantities are real scalars and no unit conversion factors are introduced.",
+        "units_zh": "势函数值除以第一个自然变量的单位；形式化中全部为实标量，未引入单位换算系数。"
+      },
+      {
+        "assumption_ids": [
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.pderiv₂",
+        "role_en": "Classical partial derivative in the second natural variable: the one-variable derivative of the slice `t ↦ f (x.1, t)` at `x.2`.",
+        "role_zh": "对第二个自然变量的经典偏导数：切片 `t ↦ f (x.1, t)` 在 `x.2` 处的单变量导数。",
+        "signature": "(f : ℝ × ℝ → ℝ) → (x : ℝ × ℝ) → ℝ",
+        "units_en": "Potential value divided by the unit of the second natural variable; all quantities are real scalars.",
+        "units_zh": "势函数值除以第二个自然变量的单位；形式化中全部为实标量。"
+      },
+      {
+        "assumption_ids": [
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.partial₁₂",
+        "role_en": "Mixed second partial derivative ∂²f/∂x₂∂x₁: differentiate first in the first variable, then in the second.",
+        "role_zh": "混合二阶偏导数 ∂²f/∂x₂∂x₁：先对第一个变量求导，再对第二个变量求导。",
+        "signature": "(f : ℝ × ℝ → ℝ) → (x : ℝ × ℝ) → ℝ",
+        "units_en": "Potential value divided by the product of the units of the two natural variables.",
+        "units_zh": "势函数值除以两个自然变量单位之积。"
+      },
+      {
+        "assumption_ids": [
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.partial₂₁",
+        "role_en": "Mixed second partial derivative ∂²f/∂x₁∂x₂: differentiate first in the second variable, then in the first.",
+        "role_zh": "混合二阶偏导数 ∂²f/∂x₁∂x₂：先对第二个变量求导，再对第一个变量求导。",
+        "signature": "(f : ℝ × ℝ → ℝ) → (x : ℝ × ℝ) → ℝ",
+        "units_en": "Potential value divided by the product of the units of the two natural variables.",
+        "units_zh": "势函数值除以两个自然变量单位之积。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_U",
+          "A_CONV_FIXED_N",
+          "A_CONV_NATURAL_VARS"
+        ],
+        "name": "MaxwellR.InternalEnergyModel",
+        "role_en": "Internal energy U(S,V) with its conjugate variables T and p; the fields `T_eq` and `p_eq` are the explicit bridge premises dU = T dS − p dV, not hidden inside a definition.",
+        "role_zh": "内能 U(S,V) 及其共轭变量 T、p；字段 `T_eq` 与 `p_eq` 是恰当微分 dU = T dS − p dV 的显式桥前提，不隐藏在定义里。",
+        "signature": "structure InternalEnergyModel where U : ℝ × ℝ → ℝ; T : ℝ × ℝ → ℝ; p : ℝ × ℝ → ℝ; T_eq : ∀ x, T x = pderiv₁ U x; p_eq : ∀ x, p x = -pderiv₂ U x",
+        "units_en": "U is energy, S entropy, V volume, T temperature and p pressure; all are real scalars and no reference state is introduced.",
+        "units_zh": "U 为能量，S 为熵，V 为体积，T 为温度，p 为压强；全部以实标量表示，不引入参考态。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_U"
+        ],
+        "name": "MaxwellR.InternalEnergyModel.ofPotential",
+        "role_en": "Unpacking/instantiation theorem: every potential U yields a canonical model whose conjugate variables are defined by the partial derivatives of U, showing that the structure fields carry no extra assumption.",
+        "role_zh": "解包/实例化定理：任意势函数 U 都给出唯一的规范模型，其共轭变量由 U 的偏导数定义，说明结构字段不承载额外假设。",
+        "signature": "(U : ℝ × ℝ → ℝ) → InternalEnergyModel",
+        "units_en": "Same as `MaxwellR.InternalEnergyModel`.",
+        "units_zh": "与 `MaxwellR.InternalEnergyModel` 相同。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_F",
+          "A_CONV_FIXED_N",
+          "A_CONV_NATURAL_VARS"
+        ],
+        "name": "MaxwellR.HelmholtzModel",
+        "role_en": "Helmholtz energy F(T,V) with its conjugate variables S and p; the fields are the explicit bridge premises dF = −S dT − p dV.",
+        "role_zh": "Helmholtz 能 F(T,V) 及其共轭变量 S、p；字段是 dF = −S dT − p dV 的显式桥前提。",
+        "signature": "structure HelmholtzModel where F : ℝ × ℝ → ℝ; S : ℝ × ℝ → ℝ; p : ℝ × ℝ → ℝ; S_eq : ∀ x, S x = -pderiv₁ F x; p_eq : ∀ x, p x = -pderiv₂ F x",
+        "units_en": "F is energy, T temperature, V volume, S entropy and p pressure; all are real scalars.",
+        "units_zh": "F 为能量，T 为温度，V 为体积，S 为熵，p 为压强；全部以实标量表示。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_F"
+        ],
+        "name": "MaxwellR.HelmholtzModel.ofPotential",
+        "role_en": "Unpacking/instantiation theorem: every potential F yields a canonical model.",
+        "role_zh": "解包/实例化定理：任意势函数 F 都给出规范模型。",
+        "signature": "(F : ℝ × ℝ → ℝ) → HelmholtzModel",
+        "units_en": "Same as `MaxwellR.HelmholtzModel`.",
+        "units_zh": "与 `MaxwellR.HelmholtzModel` 相同。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_H",
+          "A_CONV_FIXED_N",
+          "A_CONV_NATURAL_VARS"
+        ],
+        "name": "MaxwellR.EnthalpyModel",
+        "role_en": "Enthalpy H(S,p) with its conjugate variables T and V; the fields are the explicit bridge premises dH = T dS + V dp.",
+        "role_zh": "焓 H(S,p) 及其共轭变量 T、V；字段是 dH = T dS + V dp 的显式桥前提。",
+        "signature": "structure EnthalpyModel where H : ℝ × ℝ → ℝ; T : ℝ × ℝ → ℝ; V : ℝ × ℝ → ℝ; T_eq : ∀ x, T x = pderiv₁ H x; V_eq : ∀ x, V x = pderiv₂ H x",
+        "units_en": "H is energy, S entropy, p pressure, T temperature and V volume; all are real scalars.",
+        "units_zh": "H 为能量，S 为熵，p 为压强，T 为温度，V 为体积；全部以实标量表示。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_H"
+        ],
+        "name": "MaxwellR.EnthalpyModel.ofPotential",
+        "role_en": "Unpacking/instantiation theorem: every potential H yields a canonical model.",
+        "role_zh": "解包/实例化定理：任意势函数 H 都给出规范模型。",
+        "signature": "(H : ℝ × ℝ → ℝ) → EnthalpyModel",
+        "units_en": "Same as `MaxwellR.EnthalpyModel`.",
+        "units_zh": "与 `MaxwellR.EnthalpyModel` 相同。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_G",
+          "A_CONV_FIXED_N",
+          "A_CONV_NATURAL_VARS"
+        ],
+        "name": "MaxwellR.GibbsModel",
+        "role_en": "Gibbs energy G(T,p) with its conjugate variables S and V; the fields are the explicit bridge premises dG = −S dT + V dp.",
+        "role_zh": "Gibbs 能 G(T,p) 及其共轭变量 S、V；字段是 dG = −S dT + V dp 的显式桥前提。",
+        "signature": "structure GibbsModel where G : ℝ × ℝ → ℝ; S : ℝ × ℝ → ℝ; V : ℝ × ℝ → ℝ; S_eq : ∀ x, S x = -pderiv₁ G x; V_eq : ∀ x, V x = pderiv₂ G x",
+        "units_en": "G is energy, T temperature, p pressure, S entropy and V volume; all are real scalars.",
+        "units_zh": "G 为能量，T 为温度，p 为压强，S 为熵，V 为体积；全部以实标量表示。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_G"
+        ],
+        "name": "MaxwellR.GibbsModel.ofPotential",
+        "role_en": "Unpacking/instantiation theorem: every potential G yields a canonical model.",
+        "role_zh": "解包/实例化定理：任意势函数 G 都给出规范模型。",
+        "signature": "(G : ℝ × ℝ → ℝ) → GibbsModel",
+        "units_en": "Same as `MaxwellR.GibbsModel`.",
+        "units_zh": "与 `MaxwellR.GibbsModel` 相同。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_GENERIC",
+          "A_CONV_FIXED_N"
+        ],
+        "name": "MaxwellR.ConjugatePair",
+        "role_en": "Generic exact-differential interface: a potential Φ with the two conjugate quantities X and Y read off as its partial derivatives. The four concrete potential models are its signed specializations.",
+        "role_zh": "通用恰当微分接口：势函数 Φ 与由其偏导数读出的两个共轭量 X、Y。四个具体势模型是它的带符号特例。",
+        "signature": "structure ConjugatePair where Φ : ℝ × ℝ → ℝ; X : ℝ × ℝ → ℝ; Y : ℝ × ℝ → ℝ; X_eq : ∀ x, X x = pderiv₁ Φ x; Y_eq : ∀ x, Y x = pderiv₂ Φ x",
+        "units_en": "The units of X and Y are the unit of Φ divided by the units of the first and second natural variable respectively.",
+        "units_zh": "X 与 Y 的单位分别为 Φ 的单位除以第一、第二个自然变量的单位。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_GENERIC"
+        ],
+        "name": "MaxwellR.ConjugatePair.ofPotential",
+        "role_en": "Unpacking/instantiation theorem: every potential Φ yields a canonical conjugate pair.",
+        "role_zh": "解包/实例化定理：任意势函数 Φ 都给出规范共轭对。",
+        "signature": "(Φ : ℝ × ℝ → ℝ) → ConjugatePair",
+        "units_en": "Same as `MaxwellR.ConjugatePair`.",
+        "units_zh": "与 `MaxwellR.ConjugatePair` 相同。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "MaxwellR.singularPotential",
+        "role_en": "The classical singular potential f(x₁,x₂) = x₁x₂(x₁²−x₂²)/(x₁²+x₂²) (0 at the origin), used to show that the C² hypothesis cannot be dropped.",
+        "role_zh": "经典奇异势 f(x₁,x₂) = x₁x₂(x₁²−x₂²)/(x₁²+x₂²)（原点处取 0），用于证明 C² 假设不可去除。",
+        "signature": "(p : ℝ × ℝ) → ℝ",
+        "units_en": "A dimensionless example function used only as a witness for the necessity of the smoothness hypothesis; it carries no physical units.",
+        "units_zh": "无量纲示例函数，仅作为光滑性假设必要性的见证，不携带物理单位。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_U",
+          "A_CONV_FIXED_N"
+        ],
+        "name": "MaxwellR.MaxwellFromU",
+        "role_en": "Maxwell relation obtained from U: $(\\partial T/\\partial V)_{S,n}=-(\\partial p/\\partial S)_{V,n}$.",
+        "role_zh": "由 U 给出的 Maxwell 关系：$(\\partial T/\\partial V)_{S,n}=-(\\partial p/\\partial S)_{V,n}$。",
+        "signature": "(M : InternalEnergyModel) → (x : ℝ × ℝ) → Prop",
+        "units_en": "The left-hand side is temperature per volume and the right-hand side pressure per entropy; both are K·m⁻³ in SI.",
+        "units_zh": "左端为温度/体积，右端为压强/熵，两端在 SI 下同为 K·m⁻³。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_F",
+          "A_CONV_FIXED_N"
+        ],
+        "name": "MaxwellR.MaxwellFromF",
+        "role_en": "Maxwell relation obtained from F: $(\\partial S/\\partial V)_{T,n}=(\\partial p/\\partial T)_{V,n}$.",
+        "role_zh": "由 F 给出的 Maxwell 关系：$(\\partial S/\\partial V)_{T,n}=(\\partial p/\\partial T)_{V,n}$。",
+        "signature": "(M : HelmholtzModel) → (x : ℝ × ℝ) → Prop",
+        "units_en": "The left-hand side is entropy per volume and the right-hand side pressure per temperature; both are J·K⁻¹·m⁻³ in SI.",
+        "units_zh": "左端为熵/体积，右端为压强/温度，两端在 SI 下同为 J·K⁻¹·m⁻³。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_H",
+          "A_CONV_FIXED_N"
+        ],
+        "name": "MaxwellR.MaxwellFromH",
+        "role_en": "Maxwell relation obtained from H: $(\\partial T/\\partial p)_{S,n}=(\\partial V/\\partial S)_{p,n}$.",
+        "role_zh": "由 H 给出的 Maxwell 关系：$(\\partial T/\\partial p)_{S,n}=(\\partial V/\\partial S)_{p,n}$。",
+        "signature": "(M : EnthalpyModel) → (x : ℝ × ℝ) → Prop",
+        "units_en": "The left-hand side is temperature per pressure and the right-hand side volume per entropy; both are K·Pa⁻¹ in SI.",
+        "units_zh": "左端为温度/压强，右端为体积/熵，两端在 SI 下同为 K·Pa⁻¹。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_G",
+          "A_CONV_FIXED_N"
+        ],
+        "name": "MaxwellR.MaxwellFromG",
+        "role_en": "Maxwell relation obtained from G: $(\\partial S/\\partial p)_{T,n}=-(\\partial V/\\partial T)_{p,n}$.",
+        "role_zh": "由 G 给出的 Maxwell 关系：$(\\partial S/\\partial p)_{T,n}=-(\\partial V/\\partial T)_{p,n}$。",
+        "signature": "(M : GibbsModel) → (x : ℝ × ℝ) → Prop",
+        "units_en": "The left-hand side is entropy per pressure and the right-hand side volume per temperature; both are J·K⁻¹·Pa⁻¹ in SI.",
+        "units_zh": "左端为熵/压强，右端为体积/温度，两端在 SI 下同为 J·K⁻¹·Pa⁻¹。"
+      },
+      {
+        "assumption_ids": [
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.MixedPartialsInterchange",
+        "role_en": "Integrability condition: the two mixed second partial derivatives of the potential agree at x.",
+        "role_zh": "可积性条件：势函数在 x 处的两个混合二阶偏导数相等。",
+        "signature": "(f : ℝ × ℝ → ℝ) → (x : ℝ × ℝ) → Prop",
+        "units_en": "Potential value divided by the product of the units of the two natural variables.",
+        "units_zh": "势函数值除以两个自然变量单位之积。"
+      },
+      {
+        "assumption_ids": [
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.MixedPartialsFail",
+        "role_en": "Failure mode at a singularity: the two mixed second partial derivatives differ at x.",
+        "role_zh": "奇点处的失效形态：两个混合二阶偏导数在 x 处不相等。",
+        "signature": "(f : ℝ × ℝ → ℝ) → (x : ℝ × ℝ) → Prop",
+        "units_en": "Potential value divided by the product of the units of the two natural variables.",
+        "units_zh": "势函数值除以两个自然变量单位之积。"
+      },
+      {
+        "assumption_ids": [
+          "A_GAP_CONJUGATE_GENERIC",
+          "A_CONV_FIXED_N"
+        ],
+        "name": "MaxwellR.CrossDerivativesAgree",
+        "role_en": "Generic Maxwell relation: the derivative of X in the second variable equals the derivative of Y in the first variable.",
+        "role_zh": "通用 Maxwell 关系：共轭量 X 对第二变量的导数等于共轭量 Y 对第一变量的导数。",
+        "signature": "(M : ConjugatePair) → (x : ℝ × ℝ) → Prop",
+        "units_en": "The unit of Φ divided by the product of the units of the two natural variables.",
+        "units_zh": "Φ 的单位除以两个自然变量单位之积。"
+      },
+      {
+        "assumption_ids": [
+          "A_CARD_SMOOTH",
+          "A_GAP_CONJUGATE_U",
+          "A_GAP_CONJUGATE_F",
+          "A_GAP_CONJUGATE_H",
+          "A_GAP_CONJUGATE_G",
+          "A_CONV_FIXED_N"
+        ],
+        "name": "MaxwellR.MaxwellRelationsStatement",
+        "role_en": "Packaged form of the card statement: each of the four Maxwell relations conditional on the corresponding potential being C² at the relevant state.",
+        "role_zh": "卡片陈述的打包形式：四条 Maxwell 关系各自以其势函数在相应状态点 C² 为前提。",
+        "signature": "(U : InternalEnergyModel) → (F : HelmholtzModel) → (H : EnthalpyModel) → (G : GibbsModel) → (xU xF xH xG : ℝ × ℝ) → Prop",
+        "units_en": "The dimensions of the four relations are those of `MaxwellR.MaxwellFromU` and its siblings.",
+        "units_zh": "四条关系的量纲各自见 `MaxwellR.MaxwellFromU` 等定义。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumptions": [
+          "A_CARD_SMOOTH",
+          "A_GAP_CONJUGATE_U",
+          "A_GAP_CONJUGATE_F",
+          "A_GAP_CONJUGATE_H",
+          "A_GAP_CONJUGATE_G",
+          "A_CONV_FIXED_N",
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.maxwell_relations",
+        "proof_type_en": "Substantive proof: the symmetry of the second Fréchet derivative (`ContDiffAt.isSymmSndFDerivAt` in mathlib) is transported to equality of the mixed second partial derivatives, then specialized to the conjugate-variable fields of the four potential models.",
+        "proof_type_zh": "实质证明：由 mathlib 的二阶 Fréchet 导数对称性 `ContDiffAt.isSymmSndFDerivAt` 推出混合二阶偏导数相等，再逐条代入四个势模型的共轭变量字段。",
+        "relation_relevant": true,
+        "signature": "∀ (U : InternalEnergyModel) (F : HelmholtzModel) (H : EnthalpyModel) (G : GibbsModel) (xU xF xH xG : ℝ × ℝ), ContDiffAt ℝ 2 U.U xU → ContDiffAt ℝ 2 F.F xF → ContDiffAt ℝ 2 H.H xH → ContDiffAt ℝ 2 G.G xG → MaxwellFromU U xU ∧ MaxwellFromF F xF ∧ MaxwellFromH H xH ∧ MaxwellFromG G xG",
+        "summary_en": "The four Maxwell relations of the card hold simultaneously at states where the respective potentials are C².",
+        "summary_zh": "卡片陈述的四条 Maxwell 关系在各自势函数 C² 的状态点上同时成立。"
+      },
+      {
+        "assumptions": [
+          "A_CARD_SMOOTH",
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.partial₁₂_eq_partial₂₁",
+        "proof_type_en": "Substantive proof: on a neighbourhood the slice derivatives are rewritten as the Fréchet derivative along the coordinate axes, `HasFDerivAt.clm_apply` and the chain rule turn the iterated derivatives into two evaluations of `fderiv ℝ (fderiv ℝ f) x`, and symmetry is applied.",
+        "proof_type_zh": "实质证明：把切片导数在邻域上换成 Fréchet 导数沿坐标轴的取值，再用 `HasFDerivAt.clm_apply` 与链式法则把逐次导数化为 `fderiv ℝ (fderiv ℝ f) x` 的两个取值，最后应用对称性。",
+        "relation_relevant": true,
+        "signature": "∀ {f : ℝ × ℝ → ℝ} {x : ℝ × ℝ}, ContDiffAt ℝ 2 f x → partial₁₂ f x = partial₂₁ f x",
+        "summary_en": "At a point where the potential is C², the two mixed second partial derivatives agree; this is the integrability condition.",
+        "summary_zh": "势函数在一点 C² 时两个混合二阶偏导数相等，即可积性条件。"
+      },
+      {
+        "assumptions": [
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.noInterchangeAtSingularity",
+        "proof_type_en": "Contrapositive of the interchange theorem; no extra construction is needed.",
+        "proof_type_zh": "逆否命题：由交换定理直接推出，无需额外构造。",
+        "relation_relevant": true,
+        "signature": "∀ {f : ℝ × ℝ → ℝ} {x : ℝ × ℝ}, MixedPartialsFail f x → ¬ ContDiffAt ℝ 2 f x",
+        "summary_en": "If the two mixed second partial derivatives differ at a point, the potential cannot be C² there; this is the formal counterpart of the card's statement that derivatives cannot be interchanged at first-order phase transitions and other singularities.",
+        "summary_zh": "若两个混合二阶偏导数在一点不等，则势函数在该点不可能 C²；这正是一级相变等奇点处不能交换求导次序的形式化表述。"
+      },
+      {
+        "assumptions": [
+          "A_CARD_SMOOTH",
+          "A_GAP_CONJUGATE_GENERIC",
+          "A_CONV_FIXED_N",
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.exactDifferentialCrossDerivatives",
+        "proof_type_en": "Substantive proof: unfolding the conjugate-variable fields into partial derivatives and applying the interchange theorem.",
+        "proof_type_zh": "实质证明：把共轭量字段展开为偏导数后直接应用交换定理。",
+        "relation_relevant": true,
+        "signature": "∀ (M : ConjugatePair) (x : ℝ × ℝ), ContDiffAt ℝ 2 M.Φ x → CrossDerivativesAgree M x",
+        "summary_en": "For any exact-differential potential the cross derivatives of the conjugate quantities agree; the four Maxwell relations are its signed specializations.",
+        "summary_zh": "任意恰当微分势的共轭量交叉导数相等，四条 Maxwell 关系都是它的带符号特例。"
+      },
+      {
+        "assumptions": [
+          "A_CONV_SLICE_DERIV"
+        ],
+        "name": "MaxwellR.not_contDiffAt_singularPotential",
+        "proof_type_en": "Substantive proof: the two mixed second partial derivatives of the classical singular potential at the origin are computed explicitly as −1 and 1, and the contrapositive is applied.",
+        "proof_type_zh": "实质证明：显式计算经典奇异势在原点的两个混合二阶偏导数为 −1 与 1，再用逆否命题。",
+        "relation_relevant": true,
+        "signature": "¬ ContDiffAt ℝ 2 singularPotential (0, 0)",
+        "summary_en": "The classical singular potential is not C² at the origin, showing that the smoothness hypothesis of the interchange theorem is genuinely irremovable.",
+        "summary_zh": "经典奇异势在原点不是 C²，说明交换定理的光滑性假设确实不可去除。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "The internal energy as a function of entropy and volume; the main theorem requires it to be `ContDiffAt ℝ 2` at the state under consideration, and imposes no other constraint.",
+        "constraint_zh": "内能作为熵与体积的函数；主定理要求它在所考察状态点 `ContDiffAt ℝ 2`，除此之外无约束。",
+        "name": "U.U",
+        "type": "ℝ × ℝ → ℝ"
+      },
+      {
+        "constraint_en": "The Helmholtz energy as a function of temperature and volume; the main theorem requires it to be `ContDiffAt ℝ 2` at the state under consideration.",
+        "constraint_zh": "Helmholtz 能作为温度与体积的函数；主定理要求它在所考察状态点 `ContDiffAt ℝ 2`。",
+        "name": "F.F",
+        "type": "ℝ × ℝ → ℝ"
+      },
+      {
+        "constraint_en": "The enthalpy as a function of entropy and pressure; the main theorem requires it to be `ContDiffAt ℝ 2` at the state under consideration.",
+        "constraint_zh": "焓作为熵与压强的函数；主定理要求它在所考察状态点 `ContDiffAt ℝ 2`。",
+        "name": "H.H",
+        "type": "ℝ × ℝ → ℝ"
+      },
+      {
+        "constraint_en": "The Gibbs energy as a function of temperature and pressure; the main theorem requires it to be `ContDiffAt ℝ 2` at the state under consideration.",
+        "constraint_zh": "Gibbs 能作为温度与压强的函数；主定理要求它在所考察状态点 `ContDiffAt ℝ 2`。",
+        "name": "G.G",
+        "type": "ℝ × ℝ → ℝ"
+      },
+      {
+        "constraint_en": "The state points (ordered pairs of natural variables) of the four relations; they need not lie in the physically admissible region, only the corresponding potential must be C² there.",
+        "constraint_zh": "四个关系各自的状态点（自然变量有序对）；不要求落在物理可行域内，只要求相应势函数在该点 C²。",
+        "name": "xU, xF, xH, xG",
+        "type": "ℝ × ℝ"
+      },
+      {
+        "constraint_en": "The amount of substance is fixed in all relations and is not a third argument of the potentials; this convention is recorded in `A_CONV_FIXED_N` and in `report.json.premise_gaps`.",
+        "constraint_zh": "物质的量在全部关系中固定，不作为势函数的第三个自变量；这一约定记录在 `A_CONV_FIXED_N` 与 `report.json.premise_gaps` 中。",
+        "name": "n",
+        "type": "隐含的固定常数"
+      }
+    ],
+    "units_conventions": {
+      "units_conventions_en": "All state quantities (T, S, V, p, U, F, H, G) are real scalars with coherent SI dimensions: T in K, S in J·K⁻¹, V in m³, p in Pa and U, F, H, G in J. The amount of substance n is fixed throughout and is not an argument. No unit conversion factors, standard states or reference states are introduced; `singularPotential` is a dimensionless example function used only as a witness for the necessity of the smoothness hypothesis.",
+      "units_conventions_zh": "全部状态量（T、S、V、p、U、F、H、G）以实标量表示，采用相干 SI 量纲：T 为 K，S 为 J·K⁻¹，V 为 m³，p 为 Pa，U、F、H、G 为 J。物质的量 n 在整个形式化中固定，不作为自变量。形式化不引入任何单位换算系数，也不引入标准态或参考态；`singularPotential` 为无量纲示例函数，仅用作光滑性假设必要性的见证。"
+    },
+    "units_conventions_en": "All state quantities (T, S, V, p, U, F, H, G) are real scalars with coherent SI dimensions: T in K, S in J·K⁻¹, V in m³, p in Pa and U, F, H, G in J. The amount of substance n is fixed throughout and is not an argument. No unit conversion factors, standard states or reference states are introduced; `singularPotential` is a dimensionless example function used only as a witness for the necessity of the smoothness hypothesis.",
+    "units_conventions_zh": "全部状态量（T、S、V、p、U、F、H、G）以实标量表示，采用相干 SI 量纲：T 为 K，S 为 J·K⁻¹，V 为 m³，p 为 Pa，U、F、H、G 为 J。物质的量 n 在整个形式化中固定，不作为自变量。形式化不引入任何单位换算系数，也不引入标准态或参考态；`singularPotential` 为无量纲示例函数，仅用作光滑性假设必要性的见证。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "MaxwellR.maxwell_relations",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "MaxwellR.pderiv₁",
+    "MaxwellR.pderiv₂",
+    "MaxwellR.partial₁₂",
+    "MaxwellR.partial₂₁",
+    "MaxwellR.InternalEnergyModel",
+    "MaxwellR.InternalEnergyModel.ofPotential",
+    "MaxwellR.HelmholtzModel",
+    "MaxwellR.HelmholtzModel.ofPotential",
+    "MaxwellR.EnthalpyModel",
+    "MaxwellR.EnthalpyModel.ofPotential",
+    "MaxwellR.GibbsModel",
+    "MaxwellR.GibbsModel.ofPotential",
+    "MaxwellR.ConjugatePair",
+    "MaxwellR.ConjugatePair.ofPotential",
+    "MaxwellR.singularPotential",
+    "MaxwellR.MaxwellFromU",
+    "MaxwellR.MaxwellFromF",
+    "MaxwellR.MaxwellFromH",
+    "MaxwellR.MaxwellFromG",
+    "MaxwellR.MixedPartialsInterchange",
+    "MaxwellR.MixedPartialsFail",
+    "MaxwellR.CrossDerivativesAgree",
+    "MaxwellR.MaxwellRelationsStatement"
+  ],
+  "relation_relevant_results": [
+    "MaxwellR.maxwell_relations",
+    "MaxwellR.maxwell_from_U",
+    "MaxwellR.maxwell_from_F",
+    "MaxwellR.maxwell_from_H",
+    "MaxwellR.maxwell_from_G",
+    "MaxwellR.partial₁₂_eq_partial₂₁",
+    "MaxwellR.mixedPartialsInterchange",
+    "MaxwellR.noInterchangeAtSingularity",
+    "MaxwellR.exactDifferentialCrossDerivatives",
+    "MaxwellR.not_contDiffAt_singularPotential"
+  ],
+  "self_check": {
+    "commands": [
+      "lake env lean Definitions.lean",
+      "lake env lean Statements.lean",
+      "lake env lean Proofs.lean",
+      "lake env lean Theory.lean",
+      "python self_check.py"
+    ],
+    "log": "self_check.log",
+    "note_en": "The commands are run locally after mathlib v4.36.0 has been fully built and the log is kept; server-side compilation is the final authoritative check.",
+    "note_zh": "本地在 mathlib v4.36.0 完整构建后运行上述命令并保留日志；服务器端编译为最终权威验证。",
+    "workdir": "mx"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "0bc536b2bc2fc4046261ffdd42f1b1b071c8645f6c1584c60f249e806ed3b903",
+  "theory_no": "TH-000109",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
