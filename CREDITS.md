@@ -3,8 +3,8 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `4595b3dd488ae66eb2a5f48e07fef06df39c0714`
-- Generated from commit date: `2026-12-04T19:55:57+08:00`
+- Source commit: `19b10d653d3213e3260044433399341d30f7a780`
+- Generated from commit date: `2026-12-05T00:01:03+08:00`
 - Theories: 102
 - Accepted submissions: 56
 - Accepted relation packages: 16
@@ -54,7 +54,7 @@ This file is generated automatically from committed theory cards, `solver.json`,
 
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
-| `sub_74f1ce7fdc544f693e53995d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_74f1ce7fdc544f693e53995d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000010 · 锥形交叉受限可达机制
 
