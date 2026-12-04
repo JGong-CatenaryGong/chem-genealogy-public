@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v1`
-- Source commit: `6054e061408902481ee0ff04246f2d1e8aed82c3`
-- Generated from commit date: `2026-12-04T09:02:18+08:00`
-- Theories: 40
-- Accepted submissions: 53
+- Source commit: `a290537676b51b8a2d4e64b041d56738c981daf8`
+- Generated from commit date: `2026-12-04T09:04:41+08:00`
+- Theories: 41
+- Accepted submissions: 54
 
 ## Trust and verification
 
@@ -264,6 +264,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_a9678c2622b73dbd4b1fc00f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000053 · Hartree–Fock自洽场理论
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_6f891ed09b8aae5e30594e3b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 
 ### TH-000058 · Slater型与Gaussian型基函数
 
