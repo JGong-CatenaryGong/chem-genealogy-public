@@ -1,0 +1,430 @@
+{
+ "discipline_version": "v2",
+ "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+ "task_id": "job_1cbb73353729d0f48428bd66",
+ "relation_kind": "conditionalComposition",
+ "candidate_space": {
+  "description": "The candidate space consists of the accepted left thermodynamic processes and Legendre potentials, the accepted right nonreacting and reacting integer counting models, and an explicit phase-family bridge between them; see the bilingual description.",
+  "description_zh": "候选空间由三部分组成。(i) 左端：所有 `Legendre.Process m`，即可微的单参数热力学过程，带显式第一定律 `first_law`，可观察量为 $F=U-TS$、$H=U+pV$、$G=U-TS+pV$ 及其微分$dF,dH,dG$、自然变量偏导数、化学势 $\\mu_i$ 与一维 Legendre 包络定理；还包含 kernel 桥 `toThermoState`（需要正 $T,p,V$，本关系不使用）。(ii) 右端：所有 `GibbsPhaseRule.NonReactingEquilibrium` 计数模型（$C,P>0$、$P\\leq C+2$、显式变量数与热/力/化学约束计数），可观察量为 $F=C-P+2$ 与固定 $T,p$ 的 $F'=C-P$；还搜索了 `ReactingEquilibrium`（$N,r,P$、`LinearIndependent` 反应、$F=N-r-P+2$）与额外约束的 `constrainedDegrees`，但这些未纳入主关系。(iii) 跨理论：显式相族桥 `ChemRelation.PhaseBridge`，把每个右相读成一条左端过程，要求参考参数处共同 $T,p$、组元数 $m=C$、相数 $|\\iota|=P$，并使用组元守恒的切向转移 $\\xi$；搜索了模型内等价、结果等价、蕴含、极限退化与观测等价，没有找到不依赖该桥的对应，只认证桥下的条件组合。",
+  "description_en": "The candidate space has three parts. (i) Left: all `Legendre.Process m`, i.e. differentiable one-parameter thermodynamic processes with an explicit first law `first_law`; the observables are $F=U-TS$, $H=U+pV$, $G=U-TS+pV$ and their differentials $dF,dH,dG$, the natural-variable derivatives, the chemical potentials $\\mu_i$ and the one-dimensional Legendre envelope theorems; the kernel bridge `toThermoState` (requiring positive $T,p,V$) is present but not used here. (ii) Right: all `GibbsPhaseRule.NonReactingEquilibrium` counting models ($C,P>0$, $P\\leq C+2$, explicit variable and thermal/mechanical/chemical constraint counts), with observables $F=C-P+2$ and the fixed-$T,p$ count $F'=C-P$; the `ReactingEquilibrium` model ($N,r,P$, `LinearIndependent` reactions, $F=N-r-P+2$) and the additional-constraint `constrainedDegrees` were also searched but are not part of the main relation. (iii) Cross-theory: the explicit phase-family bridge `ChemRelation.PhaseBridge`, reading each right phase as a left process with a common reference $T,p$, component count $m=C$ and phase count $|\\iota|=P$, and component-conserving tangent transfers $\\xi$. Model equivalence, result equivalence, implication, regime limits and observational equivalence were searched; no bridge-independent correspondence was found, and only the bridge-conditional composition is certified.",
+  "assumptions_zh": [
+   "左端卡片假设 A1–A6：第一定律沿过程成立；$T,p,S,V,n_i$ 可微（`hasDeriv_*` 字段）；kernel 桥的正性；一维共轭/驻点条件；固定变量条件；压力功项取 $-p\\,dV$。本关系只使用第一定律、可微性与 $dG$ 恒等式。",
+   "右端卡片假设 A1–A11：$C,P>0$；每相组成归一化给 $C-1$ 个组成变量；热/力平衡各 $P-1$、化学势相等 $C(P-1)$ 个独立约束；$P\\leq C+2$；固定 $T,p$ 再减 2 且要求 $P\\leq C$；反应模型 $N,r$ 与 `LinearIndependent`；额外独立约束逐项减一；临界点另行处理。",
+   "桥 B1–B6（显式）：每个右相是一条左端过程且 $m=C$；参考参数处共同 $T,p$；转移是组元守恒的切向变化且 $T'=p'=0$；相数与组元数对齐；右端计数方程原样保留；只声称一阶驻定性。"
+  ],
+  "assumptions_en": [
+   "Left card assumptions A1-A6: the first law holds along the process; T, p, S, V and n_i are differentiable (`hasDeriv_*` fields); positivity for the kernel bridge; the one-dimensional conjugacy/stationarity conditions; fixed-variable conditions; pressure work is -p dV. This relation uses only the first law, differentiability and the dG identity.",
+   "Right card assumptions A1-A11: C,P > 0; per-phase composition normalisation gives C-1 composition variables; thermal and mechanical equilibrium give P-1 each and chemical-potential equality gives C(P-1) independent constraints; P <= C+2; fixing T,p subtracts 2 and requires P <= C; the reacting model has N, r and `LinearIndependent` reactions; each additional independent constraint subtracts one; critical points are treated separately.",
+   "Bridges B1-B6 (explicit): each right phase is a left process with m = C; a common T and p at the reference parameter; transfers are component-conserving tangent changes with T'=p'=0; phase and component counts are aligned; the right counting equations are retained unchanged; only first-order stationarity is claimed."
+  ],
+  "exclusions_zh": [
+   "不声称模型内等价或结果等价：右端是整数计数模型，左端是可微过程模型，二者没有共同模型类或字面结果对应。",
+   "不声称从 Legendre 形式化推导出相律：右端的变量数与约束数仍是独立前提，本工件只用左端解释化学势约束的含义。",
+   "不声称全局热力学稳定性、有限转移平衡或临界点/简并相：只证明一阶驻定性，右端的临界点排除原样保留。",
+   "不声称反应相律 $F=N-r-P+2$ 与左端化学势的组合：反应亲和势桥未形式化，记为未建立。",
+   "不做单位换算或量纲分析；左端实数与右端整数只在显式桥下组合。",
+   "不把化学势 $\\mu_i$ 与任何右端整数计数识别为同一对象；桥只对齐对象角色与计数。"
+  ],
+  "exclusions_en": [
+   "No model or result equivalence is claimed: the right side is an integer counting model and the left side a differentiable process model; they share no model class or literal result correspondence.",
+   "No derivation of the phase rule from the Legendre formalism is claimed: the right variable and constraint counts remain independent premises; the left side is used only to interpret the meaning of the chemical-potential constraints.",
+   "No global thermodynamic stability, finite-transfer equilibrium or critical/degenerate phases are claimed: only first-order stationarity is proved, and the right-side exclusion of critical points is retained.",
+   "No composition of the reacting phase rule F = N-r-P+2 with the left chemical potentials is claimed: the reaction-affinity bridge is not formalized and is recorded as not established.",
+   "No unit conversion or dimensional analysis is performed; the left real numbers and the right integers are combined only under the explicit bridge.",
+   "No chemical potential mu_i is identified with a right-hand integer count; the bridge aligns object roles and counts only."
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "`Legendre.Process.hasDerivAt_G`",
+   "right": "`GibbsPhaseRule.gibbs_phase_rule`",
+   "mapping_zh": "主组合：左端给出 $dG=-S\\,dT+V\\,dp+\\sum_i\\mu_i\\,dn_i$，在 $T'=p'=0$ 时约化为 $G'=\\sum_i\\mu_i n_i'$；右端给出 $F=C-P+2$。二者不是同一命题，而是在 `PhaseBridge` 下组合成“右端化学约束 = 左端总 Gibbs 能一阶驻定条件”的条件组合（`ChemRelation.Result`）。",
+   "mapping_en": "Main composition: the left identity gives dG = -S dT + V dp + sum_i mu_i dn_i, reducing at T'=p'=0 to G' = sum_i mu_i n_i'; the right theorem gives F = C-P+2. They are not the same proposition; under `PhaseBridge` they compose into 'the right chemical constraints are the first-order stationarity conditions of the left total Gibbs energy' (`ChemRelation.Result`)."
+  },
+  {
+   "left": "`Legendre.Process.mu`",
+   "right": "`GibbsPhaseRule.NonReactingEquilibrium.chemicalConstraints` / `chemicalConstraints_eq`",
+   "mapping_zh": "左端化学势 $\\mu_i$ 在固定 $T,p$ 时是 $dG$ 中 $dn_i$ 的系数；右端把化学势相等计为 $C(P-1)$ 个独立约束。桥把右端的这一计数前提解释为左端 $\\mu$ 的相间等式（`chemical_stationary_iff`、`chemical_constraints_reference`）。",
+   "mapping_en": "The left chemical potential mu_i is the coefficient of dn_i in dG at fixed T,p; the right side counts chemical-potential equality as C(P-1) independent constraints. The bridge interprets this right counting premise as phase equality of the left mu (`chemical_stationary_iff`, `chemical_constraints_reference`)."
+  },
+  {
+   "left": "`Legendre.Process.T` and `Legendre.Process.p`",
+   "right": "the two intensive variables $T,p$ of the phase rule; `thermalConstraints` and `mechanicalConstraints`",
+   "mapping_zh": "右端把每相的温度和压力作为两个初始强度变量，并各扣 $P-1$ 个热/力平衡约束；桥 B2 把共同 $T,p$ 显式化（`commonT`、`commonP`）。左端 $T,p$ 是过程的共轭强度量。",
+   "mapping_en": "The right side treats temperature and pressure as two initial intensive variables per phase and subtracts P-1 thermal and P-1 mechanical constraints; bridge B2 makes the common T,p explicit (`commonT`, `commonP`). On the left, T and p are the conjugate intensive quantities of the process."
+  },
+  {
+   "left": "`Legendre.Process.n` and `Legendre.Process.n'`",
+   "right": "the $C-1$ composition variables per phase; the transfer $\\xi$ of `ConservedTransfer`",
+   "mapping_zh": "右端每相 $C$ 个摩尔分数归一化后剩 $C-1$ 个组成变量；桥用组元守恒的切向转移 $\\xi_{a,i}$ 表示相的组成变化，并要求每个组元的总和为零（`ConservedTransfer`）。",
+   "mapping_en": "On the right, C mole fractions per phase leave C-1 composition variables after normalisation; the bridge represents phase composition changes by component-conserving tangent transfers xi_{a,i} with zero total for every species (`ConservedTransfer`)."
+  },
+  {
+   "left": "`Legendre.Process.G` (and `PhaseBridge.totalG`)",
+   "right": "the Gibbs energy whose phase equilibrium underlies the phase rule (no literal right declaration)",
+   "mapping_zh": "右端工件没有 $G$ 字段，只有整数计数；`PhaseBridge.totalG` 是桥构造的总 Gibbs 能，其导数由左端 `hasDerivAt_G` 逐相求和得到。该映射是桥定义，不是右端已接受声明的同一对象。",
+   "mapping_en": "The right artifact has no G field, only integer counts; `PhaseBridge.totalG` is the bridge's total Gibbs energy, whose derivative is obtained by summing the left `hasDerivAt_G` over phases. This mapping is a bridge definition, not an identification with an accepted right declaration."
+  },
+  {
+   "left": "`Legendre.Process` (one per phase)",
+   "right": "`GibbsPhaseRule.NonReactingEquilibrium.phases`",
+   "mapping_zh": "每个右相被读成一条左端过程，相位索引类型 $\\iota$ 的基数等于 `M.phases`；这是桥 B1/B4，不是右端计数模型的定理。",
+   "mapping_en": "Each right phase is read as a left process, and the cardinality of the phase index type iota equals M.phases; this is bridge B1/B4, not a theorem of the right counting model."
+  },
+  {
+   "left": "no literal map from the potentials $F,H,G$ or their values",
+   "right": "`GibbsPhaseRule.NonReactingEquilibrium.degreesOfFreedom` (an integer)",
+   "mapping_zh": "未建立：左端势函数值是实数，右端自由度是整数；没有字面函数把势值映射到自由度数。本关系只把化学势约束的角色与计数对齐，不声称势值与整数自由度同一。",
+   "mapping_en": "Not established: the left potential values are real numbers while the right degrees of freedom are integers; no literal function maps potential values to a degree count. This relation aligns only the role and count of the chemical-potential constraints, not the potential values themselves."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "B1",
+   "statement_zh": "相族桥：每个右端相 $a:\\iota$ 对应一条左端 `Legendre.Process m`，且 `M.components = m`。这是 `ChemRelation.PhaseBridge.phase` 与 `components_eq` 的显式字段；两张卡片都没有声明这种多相读法。",
+   "statement_en": "Phase-family bridge: every right-hand phase a : iota is a left-hand `Legendre.Process m`, and `M.components = m`. This is the explicit field pair `ChemRelation.PhaseBridge.phase` and `components_eq`; neither card asserts this multiphase reading.",
+   "source": "relation-analysis (bridge structure; no card asserts it)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.PhaseBridge.phase`; `ChemRelation.PhaseBridge.components_eq`"
+  },
+  {
+   "id": "B2",
+   "statement_zh": "热/力平衡：所有相在参考参数 $t$ 处共享温度与压力（`commonT`、`commonP`）。右端把热/力平衡各计为 $P-1$ 个约束；本桥把这一前提显式化，而不从计数方程推导它。",
+   "statement_en": "Thermal/mechanical equilibrium: all phases share the temperature and pressure at the reference parameter t (`commonT`, `commonP`). The right side counts P-1 thermal and P-1 mechanical constraints; the bridge makes this premise explicit instead of deriving it from the counting equations.",
+   "source": "relation-analysis (bridge scope; no card asserts the common value)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.PhaseBridge.commonT`; `ChemRelation.PhaseBridge.commonP`"
+  },
+  {
+   "id": "B3",
+   "statement_zh": "切向组元转移：转移方向 $\\xi:\\iota\\to\\mathrm{Fin}\\,m\\to\\mathbb{R}$ 满足每个组元的守恒 $\\sum_a\\xi_{a,i}=0$（`ConservedTransfer`），且 $T'=p'=0$。这是固定 $T,p$ 下的一阶组成变化，不声称有限转移或全局平衡。",
+   "statement_en": "Tangent component transfer: a transfer direction xi : iota -> Fin m -> R satisfies conservation sum_a xi_{a,i} = 0 for every species (`ConservedTransfer`) and has T'=p'=0. This is a first-order composition change at fixed T and p; no finite transfer or global equilibrium is claimed.",
+   "source": "relation-analysis (bridge scope; first-order variation)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.ConservedTransfer`; hypotheses of `ChemRelation.totalG_hasDerivAt`"
+  },
+  {
+   "id": "B4",
+   "statement_zh": "相数对齐：$\\iota$ 是有限类型且 $|\\iota|=M.\\text{phases}$（`card_phases`）；结合右端的 `phases_pos` 得到 $\\iota$ 非空（`PhaseBridge.nonempty`）。",
+   "statement_en": "Phase-count alignment: iota is a finite type with |iota| = M.phases (`card_phases`); together with the right-hand `phases_pos` this makes iota nonempty (`PhaseBridge.nonempty`).",
+   "source": "relation-analysis (count alignment)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.PhaseBridge.card_phases`; `ChemRelation.PhaseBridge.nonempty`"
+  },
+  {
+   "id": "B5",
+   "statement_zh": "右端计数保留：相律 $F=C-P+2$、固定 $T,p$ 的 $F'=C-P$ 与化学约束计数 $C(P-1)$ 分别来自 `gibbs_phase_rule`、`fixed_temperature_pressure` 与 `chemicalConstraints_eq`，本关系不把它们从左端导数重推。",
+   "statement_en": "Right counting retained: the phase rule F = C-P+2, the fixed-T,p count F' = C-P and the chemical-constraint count C(P-1) come from `gibbs_phase_rule`, `fixed_temperature_pressure` and `chemicalConstraints_eq`; this relation does not re-derive them from the left derivatives.",
+   "source": "relation-analysis (premise retention)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`GibbsPhaseRule.gibbs_phase_rule`; `GibbsPhaseRule.fixed_temperature_pressure`; `GibbsPhaseRule.NonReactingEquilibrium.chemicalConstraints_eq`"
+  },
+  {
+   "id": "B6",
+   "statement_zh": "局部性：主结论只涉及 `HasDerivAt` 意义下的一阶导数（`totalG_hasDerivAt`、`chemical_stationary_iff`），不涉及势函数的全局图、凸性域或极小值。",
+   "statement_en": "Locality: the main conclusion concerns only first derivatives in the `HasDerivAt` sense (`totalG_hasDerivAt`, `chemical_stationary_iff`), not global charts of the potentials, convexity domains or minima.",
+   "source": "relation-analysis (local differential reading)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.totalG_hasDerivAt`; `ChemRelation.chemical_stationary_iff`"
+  }
+ ],
+ "assumption_compatibility": {
+  "matrix": [
+   {
+    "left": "A1 第一定律与可微过程（`Process.first_law`、`hasDeriv_*`）",
+    "right": "A1 非反应模型 $C,P>0$ 与共存可行域",
+    "status": "compatible",
+    "note_zh": "左端动态恒等式与右端静态计数互不矛盾；桥把右相读成左过程，左端第一定律/可微性由 `Process` 类型提供。",
+    "note_en": "The left dynamical identity and the right static count are not contradictory; the bridge reads a right phase as a left process, and the left first law/differentiability is supplied by the `Process` type."
+   },
+   {
+    "left": "A2 kernel 桥正性 $T,p,V>0$",
+    "right": "A2 每相组成归一化给 $C-1$ 个组成变量",
+    "status": "not_comparable",
+    "note_zh": "本关系不使用 kernel `ThermoState`，故左端正性不进入组合；右端归一化计数也不进入左端微分。两者只通过桥的相/组元对齐同时出现。",
+    "note_en": "This relation does not use the kernel `ThermoState`, so left positivity does not enter the composition; the right normalisation count does not enter the left differential either. They appear together only through the bridge's phase/component alignment."
+   },
+   {
+    "left": "A3 一维共轭/驻点条件与全局凸性不假设",
+    "right": "A3 热/力/化学约束的独立性与 $C(P-1)$ 计数",
+    "status": "compatible",
+    "note_zh": "两侧都只使用局部/条件性假设：左端不假设全局凸性，右端把约束独立性作为计数前提；桥只做一阶驻定分析（B6）。",
+    "note_en": "Both sides use only local/conditional assumptions: the left does not assume global convexity, and the right takes constraint independence as a counting premise; the bridge performs first-order stationarity analysis only (B6)."
+   },
+   {
+    "left": "A4 固定变量偏导数用导数为零的过程表示",
+    "right": "A4–A5 共存可行域与固定 $T,p$ 后 $F'=C-P$",
+    "status": "compatible",
+    "note_zh": "桥 B3 正好用 $T'=p'=0$ 表示固定 $T,p$，与左端的固定变量读法一致；右端的 $P\\leq C$ 另作为 `Result` 的显式假设。",
+    "note_en": "Bridge B3 represents fixed T,p exactly by T'=p'=0, consistent with the left fixed-variable reading; the right condition P <= C is a separate explicit hypothesis of `Result`."
+   },
+   {
+    "left": "A5 符号约定：压力功 $-p\\,dV$，$p=-\\partial U/\\partial V$",
+    "right": "A6 反应模型的 $N,r$ 与 `LinearIndependent`",
+    "status": "not_comparable",
+    "note_zh": "符号约定只影响左端 $H,G$ 的定义；右端反应模型在本关系中没有被组合，故二者不产生共同结论。",
+    "note_en": "The sign convention only affects the left definitions of H and G; the right reacting model is not composed in this relation, so the two do not produce a joint conclusion."
+   },
+   {
+    "left": "A6 广延/强度配对：$S,V,n_i$ 与 $T,p,\\mu_i$",
+    "right": "A7–A10 反应独立性、反应相律、额外约束逐项减一",
+    "status": "not_comparable",
+    "note_zh": "本关系只组合非反应相律；反应相律与额外约束部分原样保留为右端独立结果，未与左端化学势组合。",
+    "note_en": "This relation composes only the nonreacting phase rule; the reacting rule and the additional-constraint results are retained as independent right results and are not composed with the left chemical potentials."
+   },
+   {
+    "left": "左端 premise gaps：过程模型、可微性、固定变量条件（resolved/conditional）",
+    "right": "右端 premise gaps：计数前提、约束独立性、可行域、临界点（conditional/open）",
+    "status": "compatible",
+    "note_zh": "两侧缺口都是条件性模型假设；本工件把桥 B1–B6 的额外前提写入 `bridge_premises` 与 `premise_gaps`，不掩盖任何一侧的条件性。",
+    "note_en": "The gaps on both sides are conditional model assumptions; this artifact records the extra bridge premises B1-B6 in `bridge_premises` and `premise_gaps`, hiding no conditionality of either side."
+   },
+   {
+    "left": "左端不声称全局 Legendre 可逆性、凸性域或势的全局图",
+    "right": "A11 临界点与简并相描述另行处理",
+    "status": "compatible",
+    "note_zh": "两侧都避免全局/奇异声明：本关系只做局部一阶分析，不覆盖临界点或全局稳定性。",
+    "note_en": "Both sides avoid global/singular claims: this relation performs local first-order analysis only and does not cover critical points or global stability."
+   }
+  ]
+ },
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.PhaseBridge",
+    "ChemRelation.Result",
+    "ChemRelation.totalG_hasDerivAt"
+   ],
+   "description_zh": "桥 B1/B2：左端已接受工件只形式化单相可微过程，而右端相律是多相计数模型。本工件引入 `PhaseBridge`，把每个右相读成一条左端 `Process`，并要求它们在参考参数处共享 $T$ 与 $p$；这不是任何一张卡片的内容，而是显式桥前提。左端过程族的多相扩展因此只在该桥下成立。",
+   "description_en": "Bridges B1/B2: the accepted left artifact formalizes only a single-phase differentiable process, whereas the right phase rule is a multiphase counting model. This artifact introduces `PhaseBridge`, reading each right phase as a left `Process` and requiring a common T and p at the reference parameter; this is not asserted by either card but is an explicit bridge premise. The multiphase extension of the left process family therefore holds only under this bridge."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.ConservedTransfer",
+    "ChemRelation.totalG_hasDerivAt",
+    "ChemRelation.chemical_stationary_iff",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "桥 B3：转移方向 $\\xi$ 是切向（一阶）组元变化，$T'=p'=0$；`totalG_hasDerivAt` 与 `chemical_stationary_iff` 只给出总 Gibbs 能的一阶驻定性，不证明有限转移、全局极小或热力学稳定性。相律的化学约束被解释为一阶平衡条件，而非全局平衡判据。",
+   "description_en": "Bridge B3: the transfer direction xi is a tangent (first-order) composition change with T'=p'=0; `totalG_hasDerivAt` and `chemical_stationary_iff` give only first-order stationarity of the total Gibbs energy, not finite transfers, global minima or thermodynamic stability. The phase-rule chemical constraints are interpreted as first-order equilibrium conditions, not as a global equilibrium criterion."
+  },
+  {
+   "category": "definition",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.PhaseBridge.components_eq",
+    "ChemRelation.PhaseBridge.card_phases",
+    "ChemRelation.Result",
+    "ChemRelation.chemical_constraints_reference"
+   ],
+   "description_zh": "桥 B4/B5：`PhaseBridge.components_eq` 与 `card_phases` 只把左端组元数与相数与右端整数计数对齐；右端的计数方程（$C(P-1)$ 化学约束、$P-1$ 热/力约束、变量数）仍是右端模型的显式前提，本工件不从左端导出相律。`chemicalConstraints = C(P-1)` 是 `chemicalConstraints_eq` 的字段，`chemical_constraints_reference` 只把它改写为参考相形式。",
+   "description_en": "Bridges B4/B5: `PhaseBridge.components_eq` and `card_phases` only align the left component and phase numbers with the right integer counts; the right counting equations (C(P-1) chemical constraints, P-1 thermal/mechanical constraints, variable count) remain explicit premises of the right model, and this artifact does not derive the phase rule from the left side. `chemicalConstraints = C(P-1)` is the field `chemicalConstraints_eq`; `chemical_constraints_reference` only rewrites it in reference-phase form."
+  },
+  {
+   "category": "applicability",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Examples.witness_fixedTp"
+   ],
+   "description_zh": "右端 `fixed_temperature_pressure` 需要 $P\\leq C$（`_hPC`）以保证 $F'=C-P$ 非负；`Result` 把它作为显式假设。该条件不参与左端微分计算，但限制了组合的物理适用域。",
+   "description_en": "The right-hand `fixed_temperature_pressure` requires P <= C (`_hPC`) so that F' = C-P is nonnegative; `Result` takes it as an explicit hypothesis. The condition does not enter the left differential computation, but it restricts the physical applicability of the composition."
+  },
+  {
+   "category": "applicability",
+   "resolution": "open",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "GibbsPhaseRule.NonReactingEquilibrium"
+   ],
+   "description_zh": "右端已接受工件明确把临界点、简并相描述和约束秩下降排除在计数模型之外。本关系原样继承该排除；`Result` 不覆盖临界点或奇异相，也不形式化正则值/隐函数定理。",
+   "description_en": "The accepted right artifact explicitly excludes critical points, degenerate phase descriptions and constraint-rank loss from the counting model. This relation inherits that exclusion unchanged; `Result` does not cover critical points or singular phases and does not formalize regular-value or implicit-function theorems."
+  },
+  {
+   "category": "definition",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.totalG_hasDerivAt",
+    "ChemRelation.chemical_stationary_iff",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "左端 `Process.μ` 是独立函数字段；`hasDerivAt_G` 证明在固定 $T,p$ 时它是 $dG$ 中 $dn_i$ 的系数，但左端工件不构造 $G$ 作为 $(T,p,n)$ 的全局函数，也不证明 $\\mu_i$ 是某个全局偏导数。本关系只使用局部微分含义，与左端已接受的局部 Legendre 读法一致。",
+   "description_en": "The left-hand `Process.mu` is an independent function field; `hasDerivAt_G` proves that at fixed T,p it is the coefficient of dn_i in dG, but the left artifact neither constructs G as a global function of (T,p,n) nor proves that mu_i is a global partial derivative. This relation uses only the local differential meaning, consistent with the accepted local Legendre reading."
+  },
+  {
+   "category": "convention",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result"
+   ],
+   "description_zh": "组合只在裸实数域中进行：左端 $T,p,\\mu$ 等为实数函数，右端自由度是整数；本关系不做单位换算、量纲分析或把整数自由度解释为实数维数。",
+   "description_en": "The composition works in bare real numbers only: the left T, p, mu etc. are real-valued functions and the right degrees of freedom are integers; this relation performs no unit conversion, dimensional analysis or interpretation of integer degrees as real dimensions."
+  },
+  {
+   "category": "applicability",
+   "resolution": "open",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "GibbsPhaseRule.reacting_phase_rule"
+   ],
+   "description_zh": "右端反应相律 $F=N-r-P+2$ 使用 `ReactionStoichiometry` 与 `LinearIndependent`；把它与左端的化学势组合还需要反应亲和势 $\\sum_i\\nu_i\\mu_i$ 的显式桥和相应线性代数，本工件没有建立该组合，只记为未建立。",
+   "description_en": "The right reacting phase rule F = N-r-P+2 uses `ReactionStoichiometry` and `LinearIndependent`; composing it with the left chemical potentials would additionally require an explicit bridge for reaction affinities sum_i nu_i mu_i and the corresponding linear algebra. This artifact does not establish that composition and records it as not established."
+  }
+ ],
+ "kernel_compatibility": "same",
+ "kernel_compatibility_detail_zh": "两侧已接受工件均使用 kernel-1.0.0 与 leanprover/lean4:v4.36.0（mathlib v4.36.0）；左端接口 import `ChemLean.Kernel.Thermo`，右端接口 import `ChemLean.Kernel.Stoichiometry`，二者可同时编译。",
+ "kernel_compatibility_detail_en": "Both accepted artifacts use kernel-1.0.0 and leanprover/lean4:v4.36.0 (mathlib v4.36.0); the left interface imports `ChemLean.Kernel.Thermo` and the right interface imports `ChemLean.Kernel.Stoichiometry`; they compile together.",
+ "units_conventions_zh": "左端：$T,p,\\mu$ 与 $S,V,n,U,F,H,G$ 均为裸实数函数（同一任意单位制）。右端：组元数、相数、约束数与自由度均为整数。桥 B3：只做代数/微分组合，不做单位换算、量纲分析或整数维数解释。",
+ "units_conventions_en": "Left: T, p, mu, S, V, n, U, F, H and G are bare real-valued functions in one arbitrary unit system. Right: component, phase, constraint and degree counts are integers. Bridge B3: only algebraic and differential composition is performed, with no unit conversion, dimensional analysis or interpretation of integer dimensions.",
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.Result",
+  "supporting_declarations": [
+   "ChemRelation.PhaseBridge",
+   "ChemRelation.PhaseBridge.totalG",
+   "ChemRelation.PhaseBridge.muAt",
+   "ChemRelation.ConservedTransfer",
+   "ChemRelation.totalG_hasDerivAt",
+   "ChemRelation.conserved_stationary_iff_mu_eq",
+   "ChemRelation.mu_eq_iff_base",
+   "ChemRelation.chemical_stationary_iff",
+   "ChemRelation.chemical_constraints_reference",
+   "ChemRelation.chemical_equilibrium_composition",
+   "ChemRelation.Examples.witness_Result",
+   "GibbsPhaseRule.gibbs_phase_rule",
+   "GibbsPhaseRule.fixed_temperature_pressure",
+   "GibbsPhaseRule.NonReactingEquilibrium.chemicalConstraints_eq",
+   "Legendre.Process.hasDerivAt_G"
+  ],
+  "assumptions_used": [
+   "left endpoint: `Legendre.Process` fields `first_law`, `hasDeriv_T`, `hasDeriv_p`, `hasDeriv_S`, `hasDeriv_V`, `hasDeriv_n`; the identity `Legendre.Process.hasDerivAt_G`; the potential `G` and the chemical potentials `μ`",
+   "right endpoint: `GibbsPhaseRule.NonReactingEquilibrium` with `components_pos`, `phases_pos`, `coexistence_admissible`; `gibbs_phase_rule`; `fixed_temperature_pressure` with `M.phases <= M.components`; `chemicalConstraints_eq`",
+   "bridge B1: `PhaseBridge.phase` and `components_eq`",
+   "bridge B2: `PhaseBridge.commonT` and `commonP`",
+   "bridge B3: `ConservedTransfer xi` with `T'=0` and `p'=0`",
+   "bridge B4: `PhaseBridge.card_phases` and `PhaseBridge.nonempty`",
+   "bridge B5: the right counting equations are retained as explicit premises",
+   "bridge B6: only `HasDerivAt` first-order statements are used"
+  ],
+  "assumptions_zh": [
+   "左端：`Legendre.Process` 的 `first_law`、`hasDeriv_T`、`hasDeriv_p`、`hasDeriv_S`、`hasDeriv_V`、`hasDeriv_n` 字段；恒等式 `Legendre.Process.hasDerivAt_G`；势 `G` 与化学势 `mu`。",
+   "右端：`GibbsPhaseRule.NonReactingEquilibrium` 的 `components_pos`、`phases_pos`、`coexistence_admissible`；`gibbs_phase_rule`；在 $P\\leq C$ 下的 `fixed_temperature_pressure`；`chemicalConstraints_eq`。",
+   "桥 B1：`PhaseBridge.phase` 与 `components_eq`。",
+   "桥 B2：`PhaseBridge.commonT` 与 `commonP`。",
+   "桥 B3：`ConservedTransfer xi` 且 $T'=0$、$p'=0$。",
+   "桥 B4：`PhaseBridge.card_phases` 与 `PhaseBridge.nonempty`。",
+   "桥 B5：右端计数方程作为显式前提保留。",
+   "桥 B6：只使用 `HasDerivAt` 一阶陈述。"
+  ],
+  "assumptions_en": [
+   "Left: the `Legendre.Process` fields `first_law`, `hasDeriv_T`, `hasDeriv_p`, `hasDeriv_S`, `hasDeriv_V` and `hasDeriv_n`; the identity `Legendre.Process.hasDerivAt_G`; the potential `G` and the chemical potentials `mu`.",
+   "Right: `GibbsPhaseRule.NonReactingEquilibrium` with `components_pos`, `phases_pos` and `coexistence_admissible`; `gibbs_phase_rule`; `fixed_temperature_pressure` under P <= C; `chemicalConstraints_eq`.",
+   "Bridge B1: `PhaseBridge.phase` and `components_eq`.",
+   "Bridge B2: `PhaseBridge.commonT` and `commonP`.",
+   "Bridge B3: `ConservedTransfer xi` with T'=0 and p'=0.",
+   "Bridge B4: `PhaseBridge.card_phases` and `PhaseBridge.nonempty`.",
+   "Bridge B5: the right counting equations are retained as explicit premises.",
+   "Bridge B6: only `HasDerivAt` first-order statements are used."
+  ],
+  "summary_zh": "本关系是 `conditionalComposition`（条件组合），不是模型内等价或结果等价。在显式桥 `ChemRelation.PhaseBridge` 下，右端 `GibbsPhaseRule.NonReactingEquilibrium` 的每个相被读成一条左端 `Legendre.Process`，各相在参考参数处共享温度与压力，且组元数与相数分别与右端计数对齐。右端相律与固定 $T,p$ 计数原样使用（`gibbs_phase_rule`、`fixed_temperature_pressure`）；其化学势约束计数 $C(P-1)$ 由 `chemicalConstraints_eq` 给出。左端 `Legendre.Process.hasDerivAt_G` 在 $T'=0$、$p'=0$ 时约化为 $G'=\\sum_i\\mu_i n_i'$；对各相求和并使用组元守恒的转移方向 $\\xi$，得到总 Gibbs 能导数 $\\sum_a\\sum_i\\mu_{a,i}\\xi_{a,i}$（`totalG_hasDerivAt`）。`conserved_stationary_iff_mu_eq` 证明该导数对所有守恒转移为零当且仅当每种组元的化学势在各相相同；`chemical_constraints_reference` 进一步把它写成相对于一个参考相的 $C(P-1)$ 个等式。于是右端相律所计数的化学约束恰是左端总 Gibbs 能的一阶驻定条件（`Result`）。该组合不把相律从 Legendre 形式化中推导出来，不声称两个模型相同或结果可互换；若桥前提失效，两侧由具体反例区分：非平衡桥 `bridgeNonEq` 的化学势不同，其总 Gibbs 能导数等于 2 而非 0（`witness_nonstationary`），而平衡桥 `bridgeEq` 的导数为 0（`witness_stationary`）。",
+  "summary_en": "This relation is a `conditionalComposition`, not a model or result equivalence. Under the explicit bridge `ChemRelation.PhaseBridge`, every right-hand `GibbsPhaseRule.NonReactingEquilibrium` phase is read as a left-hand `Legendre.Process`, all phases share temperature and pressure at the reference parameter, and the component and phase counts are aligned with the right-hand counts. The right-hand phase rule and fixed-T,p count are used unchanged (`gibbs_phase_rule`, `fixed_temperature_pressure`); its chemical-constraint count C(P-1) is the field `chemicalConstraints_eq`. The left-hand `Legendre.Process.hasDerivAt_G` reduces at T'=0, p'=0 to G' = sum_i mu_i n_i'; summing over phases and using a component-conserving transfer direction xi gives the total Gibbs derivative sum_a sum_i mu_{a,i} xi_{a,i} (`totalG_hasDerivAt`). `conserved_stationary_iff_mu_eq` proves that this derivative vanishes for every conserving transfer if and only if every species has the same chemical potential in all phases; `chemical_constraints_reference` rewrites this as C(P-1) equalities relative to one reference phase. Hence the chemical constraints counted by the right-hand phase rule are exactly the first-order stationarity conditions of the left-hand total Gibbs energy (`Result`). The composition does not derive the phase rule from the Legendre formalism and does not claim that the two models are the same or that their results are interchangeable. If the bridge premises fail, the two sides are distinguished by concrete data: the non-equilibrium bridge `bridgeNonEq` has unequal chemical potentials and total Gibbs derivative 2, not 0 (`witness_nonstationary`), while the equilibrium bridge `bridgeEq` has derivative 0 (`witness_stationary`).",
+  "witness": {
+   "description_zh": "非空具体见证：右端 `witnessModel` 取 $C=2$、$P=2$，给出 $F=2$、$F'=0$、化学约束数 $2$。平衡桥 `bridgeEq` 在 $t=0$ 处连接两相 `phaseA`、`phaseB`，两者 $\\mu=(3,5)$、$T=2$、$p=5$，总 Gibbs 能恒为 $6$，导数 $0$（`witness_stationary`）。非平衡桥 `bridgeNonEq` 把第二相的 $\\mu_1$ 改为 $7$（并取 $U=4t$ 保持第一定律），总 Gibbs 能为 $2t+6$，导数 $2$（`witness_nonstationary`）。因此化学势相等时一阶驻定，不等时非驻定，主声明的见证非空且可区分。",
+   "description_en": "Concrete nonempty witness: the right model `witnessModel` has C=2 and P=2, giving F=2, F'=0 and chemical-constraint count 2. The equilibrium bridge `bridgeEq` at t=0 joins the phases `phaseA` and `phaseB`, both with mu=(3,5), T=2 and p=5; the total Gibbs energy is constant 6 with derivative 0 (`witness_stationary`). The non-equilibrium bridge `bridgeNonEq` changes the second phase's mu_1 to 7 (and sets U=4t so the first law still holds); the total Gibbs energy is 2t+6 with derivative 2 (`witness_nonstationary`). Thus equal chemical potentials give first-order stationarity and unequal ones do not, so the main statement has a nonempty and distinguishable witness.",
+   "declarations": [
+    "ChemRelation.Examples.witnessModel",
+    "ChemRelation.Examples.phaseA",
+    "ChemRelation.Examples.phaseB",
+    "ChemRelation.Examples.bridgeEq",
+    "ChemRelation.Examples.phaseBNonEq",
+    "ChemRelation.Examples.bridgeNonEq",
+    "ChemRelation.Examples.witness_degrees",
+    "ChemRelation.Examples.witness_fixedTp",
+    "ChemRelation.Examples.witness_chemicalConstraints",
+    "ChemRelation.Examples.witness_totalG_eq",
+    "ChemRelation.Examples.witness_stationary",
+    "ChemRelation.Examples.witness_nonstationary",
+    "ChemRelation.Examples.witness_mu_eq",
+    "ChemRelation.Examples.witness_mu_ne",
+    "ChemRelation.Examples.witness_Result"
+   ],
+   "values": {
+    "components": 2,
+    "phases": 2,
+    "degreesOfFreedom": 2,
+    "fixedTpDegreesOfFreedom": 0,
+    "chemicalConstraints": 2,
+    "bridgeEq_t": 0,
+    "bridgeEq_totalG": "6",
+    "bridgeEq_derivative": "0",
+    "bridgeNonEq_mu_species1": [
+     "5",
+     "7"
+    ],
+    "bridgeNonEq_totalG": "2*t + 6",
+    "bridgeNonEq_derivative": "2"
+   }
+  }
+ },
+ "not_established": [
+  {
+   "description_zh": "没有建立模型内等价或结果等价。右端是纯整数计数模型，左端是可微过程/势模型；两侧没有共享的模型类、状态空间或字面结果对应。唯一联系是显式桥 `PhaseBridge` 与组合定理，不能升级为等价。",
+   "description_en": "No model or result equivalence is established. The right side is a pure integer counting model and the left side a differentiable process/potential model; they share no model class, state space or literal result correspondence. The only link is the explicit `PhaseBridge` and the composition theorem, which cannot be upgraded to an equivalence.",
+   "evidence_zh": "候选空间的正向搜索覆盖全部左端 `Process` 与全部右端非反应计数模型；没有找到不依赖桥的赋值或恒等关系。`witness_nonstationary` 与 `witness_stationary` 显示桥下结论可区分，而桥外两侧对象类型不同。",
+   "evidence_en": "The forward search over all left `Process` values and all right nonreacting counting models found no bridge-independent assignment or identity. `witness_nonstationary` and `witness_stationary` show that the bridge conclusion is distinguishable, while outside the bridge the object types differ."
+  },
+  {
+   "description_zh": "没有从 Legendre 形式化推导出相律。右端的变量数、热/力/化学约束数与 $C(P-1)$ 仍是右端模型的显式计数前提；左端只提供化学势在 $dG$ 中的微分含义，不提供变量/约束计数。",
+   "description_en": "No derivation of the phase rule from the Legendre formalism is established. The right variable counts, thermal/mechanical/chemical constraint counts and C(P-1) remain explicit counting premises of the right model; the left side supplies only the differential meaning of the chemical potentials in dG, not variable or constraint counts.",
+   "evidence_zh": "`Result` 以 `gibbs_phase_rule`、`fixed_temperature_pressure` 与 `chemicalConstraints_eq` 为前提；`chemical_constraints_reference` 只改写右端计数，不推导它。",
+   "evidence_en": "`Result` takes `gibbs_phase_rule`, `fixed_temperature_pressure` and `chemicalConstraints_eq` as premises; `chemical_constraints_reference` only rewrites the right count, not derives it."
+  },
+  {
+   "description_zh": "没有建立反应相律 $F=N-r-P+2$ 与左端化学势的组合。该组合需要反应亲和势 $\\sum_i\\nu_i\\mu_i$ 的显式桥以及系数独立性到约束独立性的线性代数；本工件没有形式化，故不在主结论中。",
+   "description_en": "No composition of the reacting phase rule F = N-r-P+2 with the left chemical potentials is established. Such a composition would require an explicit bridge for reaction affinities sum_i nu_i mu_i and a linear-algebra argument from coefficient independence to constraint independence; this artifact does not formalize it, so it is not part of the main conclusion.",
+   "evidence_zh": "`GibbsPhaseRule.ReactingEquilibrium` 与 `reacting_phase_rule` 在接口副本中可用，但 `ChemRelation` 中没有把它们与 `Legendre.Process.mu` 组合的定理；`premise_gaps` 中记为 open。",
+   "evidence_en": "`GibbsPhaseRule.ReactingEquilibrium` and `reacting_phase_rule` are available in the interface copy, but there is no theorem in `ChemRelation` composing them with `Legendre.Process.mu`; this is recorded as open in `premise_gaps`."
+  },
+  {
+   "description_zh": "没有建立全局热力学稳定性、有限转移平衡或临界点/简并相的描述。主结论只涉及 `HasDerivAt` 一阶驻定性；右端已接受工件明确把临界点排除在外。",
+   "description_en": "No global thermodynamic stability, finite-transfer equilibrium or description of critical or degenerate phases is established. The main conclusion concerns only `HasDerivAt` first-order stationarity; the accepted right artifact explicitly excludes critical points.",
+   "evidence_zh": "`totalG_hasDerivAt` 与 `chemical_stationary_iff` 只陈述导数；没有极小值、凸性或全局存在性定理。",
+   "evidence_en": "`totalG_hasDerivAt` and `chemical_stationary_iff` state derivatives only; there is no minimum, convexity or global-existence theorem."
+  }
+ ],
+ "limitations_zh": "本关系是显式桥下的条件组合。左端仅单相过程，桥把每相读成一条过程并假设共同 $T,p$；右端计数方程原样保留；关系只给出一阶驻定性，不覆盖有限转移、全局稳定性、临界点或反应相律。没有单位换算或量纲分析。",
+ "limitations_en": "The relation is a conditional composition under an explicit bridge. The left side is single-phase only; the bridge reads each phase as a process and assumes common T and p; the right counting equations are retained unchanged; the relation gives first-order stationarity only and does not cover finite transfers, global stability, critical points or the reacting phase rule. No unit conversion or dimensional analysis is performed.",
+ "review_notes_zh": "关键判断：(1) 关系类型取 `conditionalComposition`，因为两侧通过桥组合出一个新的平衡刻画，但没有同一模型或同一结果；(2) 桥 `PhaseBridge` 的每个字段都是显式假设，右端计数未被伪装成左端定理；(3) `witness_nonstationary` 给出化学势不等时总 Gibbs 导数非零的具体见证，`witness_stationary` 给出相等时导数为零的见证，防止空前提假证明；(4) `chemical_constraints_reference` 把 $C(P-1)$ 写成参考相形式，直接对应右端 `chemicalConstraints_eq`；(5) 没有把 `reacting_phase_rule` 纳入结论，未建立的部分显式记录。",
+ "review_notes_en": "Key judgements: (1) the relation kind is `conditionalComposition` because the two sides compose into a new equilibrium characterization without being the same model or the same result; (2) every field of `PhaseBridge` is an explicit hypothesis, and the right counting equations are not disguised as left theorems; (3) `witness_nonstationary` gives a concrete witness that the total Gibbs derivative is nonzero when chemical potentials differ, while `witness_stationary` gives the zero-derivative witness at equality, preventing vacuous proofs; (4) `chemical_constraints_reference` writes C(P-1) in reference-phase form, directly matching the right `chemicalConstraints_eq`; (5) `reacting_phase_rule` is not included in the conclusion, and the unestablished part is recorded explicitly.",
+ "self_check": {
+  "no_sorry": true,
+  "no_umbrella_mathlib_import": true,
+  "interfaces_preserved": true,
+  "bridge_premises_explicit": true,
+  "concrete_witness_nonempty": true,
+  "bilingual_free_text": true,
+  "no_custom_foundational_declaration": true,
+  "axiom_audit": "[propext, Classical.choice, Quot.sound]",
+  "compile_modules": [
+   "Proofs.LeftInterface",
+   "Proofs.RightInterface",
+   "Definitions",
+   "Proofs",
+   "Statements",
+   "Theory"
+  ]
+ }
+}
