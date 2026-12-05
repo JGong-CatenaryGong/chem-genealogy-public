@@ -1,0 +1,163 @@
+{
+ "theory_no": "TH-000040",
+ "theory_version": 3,
+ "task_id": "job_2fb5c6fe3959b1f46035825e",
+ "language": "Lean 4",
+ "formalization_kind": "substantive",
+ "premise_gaps": [
+  {
+   "category": "definition",
+   "description_zh": "卡片没有把对称因子 $\\beta$ 与任何独立的导数定义（如 $\\partial\\Delta G^‡/\\partial\\Delta G$ 的 Brønsted 系数）联系起来，而是直接给出读数“$\\beta$ 度量过渡态沿反应坐标的位置”。形式化因此采用定义 `symmetryFactor M := M.tsCoordinate`。这不是从反应速率或能量差导数推导出的 $\\beta$；本工件只形式化卡片声明的读数及其代数后果，不声称该读数与所有文献中的 传递系数定义等价。",
+   "description_en": "The card does not connect the symmetry factor $\\beta$ to an independent derivative definition (such as the Brønsted coefficient $\\partial\\Delta G^‡/\\partial\\Delta G$); it directly states the reading \"$\\beta$ measures the position of the transition state along the reaction coordinate\". The formalization therefore adopts the definition `symmetryFactor M := M.tsCoordinate`. It does not derive $\\beta$ from reaction rates or from a derivative of an energy gap, and it does not claim that this reading is equivalent to every transfer-coefficient definition in the literature; only the card's stated reading and its algebraic consequences are formalized.",
+   "affected_results": [
+    "SymmetryFactor.TwoParabolaModel.symmetryFactor_eq_half_iff",
+    "SymmetryFactor.TwoParabolaModel.symmetryFactor_eq_half_iff_tsCoordinate_eq_half",
+    "SymmetryFactor.TwoParabolaModel.symmetryFactor_lt_half_iff"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片只给出正力常数与过渡态坐标公式 $q^‡=\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$，没有写出两条抛物线的显式能量函数。形式化把二抛物线模型实例化为 $E_r(q)=\\tfrac12 k_r q^2$（极小在 `q = 0`）与 $E_p(q)=\\tfrac12 k_p(q-1)^2$（极小在 `q = 1`），并用 `reactantEnergy_tsCoordinate_eq_productEnergy`、`isTransitionState_tsCoordinate`、`isTransitionState_unique` 证明卡片公式给出的 $q^‡$ 正是 $(0,1)$ 内唯一交点。该实例化是理解“二抛物线模型”所需、卡片未逐字写出的模型前提；主定理 `symmetryFactor_eq_half_iff` 只依赖卡片公式与正性，不依赖抛物线的显式函数。",
+   "description_en": "The card provides only the positive force constants and the transition-state coordinate formula $q^‡=\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$; it does not write the explicit energy functions of the two parabolas. The formalization instantiates the two-parabola model as $E_r(q)=\\tfrac12 k_r q^2$ (minimum at `q = 0`) and $E_p(q)=\\tfrac12 k_p(q-1)^2$ (minimum at `q = 1`), and proves with `reactantEnergy_tsCoordinate_eq_productEnergy`, `isTransitionState_tsCoordinate` and `isTransitionState_unique` that the card's formula is exactly the unique crossing point in $(0,1)$. This instantiation is a model premise needed to make sense of the \"two-parabola model\" but not written verbatim on the card; the primary theorem `symmetryFactor_eq_half_iff` depends only on the card's formula and positivity, not on the explicit parabola functions.",
+   "affected_results": [
+    "SymmetryFactor.TwoParabolaModel.reactantEnergy_tsCoordinate_eq_productEnergy",
+    "SymmetryFactor.TwoParabolaModel.isTransitionState_tsCoordinate",
+    "SymmetryFactor.TwoParabolaModel.isTransitionState_unique",
+    "SymmetryFactor.TwoParabolaModel.tsCoordinate_isTransitionState"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "convention",
+   "description_zh": "卡片公式预设了反应坐标的归一化：反应物极小取在 `q = 0`、产物极小取在 `q = 1`，反应坐标无量纲，并且两条抛物线的极小能量均取零（能量零点约定）。形式化把这些约定固定在 `reactantEnergy`、`productEnergy` 的定义中；改变归一化（例如把两个极小的距离改为 $\\lambda$）会以相应方式改变 $q^‡$ 的数值，但不改变“$q^‡=1/2$ 当且仅当 $k_r=k_p$”的代数结构。",
+   "description_en": "The card's formula presupposes a normalization of the reaction coordinate: the reactant minimum is at `q = 0`, the product minimum at `q = 1`, the coordinate is dimensionless, and both parabola minima have zero energy (energy-zero convention). The formalization fixes these conventions in the definitions of `reactantEnergy` and `productEnergy`; changing the normalization (for instance, taking the distance between the two minima to be $\\lambda$) changes the numerical value of $q^‡$ accordingly but not the algebraic structure \"$q^‡=1/2$ if and only if $k_r=k_p$\".",
+   "affected_results": [
+    "SymmetryFactor.TwoParabolaModel.reactantEnergy_tsCoordinate_eq_productEnergy",
+    "SymmetryFactor.TwoParabolaModel.tsCoordinate_isTransitionState",
+    "SymmetryFactor.TwoParabolaModel.isTransitionState_unique"
+   ],
+   "resolution": "resolved"
+  }
+ ],
+ "main_result": {
+  "declaration": "SymmetryFactor.TwoParabolaModel.symmetryFactor_eq_half_iff",
+  "kind": "theorem",
+  "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；使用 `field_simp`、`ring`、`Real.sq_sqrt`、`Real.sqrt_pos`、`linarith`；公理审计只含 `[propext, Classical.choice, Quot.sound]`）。",
+  "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses `field_simp`, `ring`, `Real.sq_sqrt`, `Real.sqrt_pos`, `linarith`; the axiom audit contains only `[propext, Classical.choice, Quot.sound]`).",
+  "assumptions_zh": [
+   "`M : TwoParabolaModel`：模型携带正力常数 `M.k_r > 0`、`M.k_p > 0`（结构字段 `k_r_pos`、`k_p_pos`），对应卡片的“正力常数”。",
+   "过渡态坐标定义：`M.tsCoordinate = Real.sqrt M.k_p / (Real.sqrt M.k_r + Real.sqrt M.k_p)`，即卡片公式 $q^‡=\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$。",
+   "对称因子读数：`M.symmetryFactor = M.tsCoordinate`，即卡片读数 $\\beta$ 等于过渡态沿反应坐标的位置 $q^‡$。",
+   "逻辑结构：结论是双向等价；正性只用于开方与分母非零，没有额外物理假设。"
+  ],
+  "assumptions_en": [
+   "`M : TwoParabolaModel`: the model carries positive force constants `M.k_r > 0`, `M.k_p > 0` (structure fields `k_r_pos`, `k_p_pos`), matching the card's \"positive force constants\".",
+   "Transition-state coordinate definition: `M.tsCoordinate = Real.sqrt M.k_p / (Real.sqrt M.k_r + Real.sqrt M.k_p)`, the card's formula $q^‡=\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$.",
+   "Symmetry-factor reading: `M.symmetryFactor = M.tsCoordinate`, i.e. the card's reading $\\beta$ equals the position $q^‡$ of the transition state along the reaction coordinate.",
+   "Logical structure: the conclusion is a two-way equivalence; positivity is used only for square roots and a nonzero denominator, with no extra physical assumption."
+  ],
+  "summary_zh": "对任意不对称二抛物线模型（正力常数 $k_r,k_p$），对称因子 $\\beta$（按卡片读数等于过渡态坐标 $q^‡=\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$）满足 $\\beta=1/2$ 当且仅当 $k_r=k_p$。证明：$\\beta=q^‡$ 按定义成立；$q^‡=1/2\\iff 2\\sqrt{k_p}=\\sqrt{k_r}+\\sqrt{k_p}\\iff\\sqrt{k_p}=\\sqrt{k_r}$，两边平方得 $k_p=k_r$；反向由 $k_r=k_p$ 时 $q^‡=\\sqrt{k_p}/(2\\sqrt{k_p})=1/2$。辅助定理还证明 $q^‡$ 是 $(0,1)$ 内两条抛物线的唯一交点，因此 $\\beta$ 确实度量过渡态沿反应坐标的位置；具体不对称模型 $k_r=1,k_p=4$ 给出 $\\beta=2/3\\ne1/2$，与卡片的范围限定一致。",
+  "summary_en": "For any asymmetric two-parabola model with positive force constants $k_r,k_p$, the symmetry factor $\\beta$ (equal to the transition-state coordinate $q^‡=\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$ in the card's reading) satisfies $\\beta=1/2$ if and only if $k_r=k_p$. Proof: $\\beta=q^‡$ by definition; $q^‡=1/2\\iff 2\\sqrt{k_p}=\\sqrt{k_r}+\\sqrt{k_p}\\iff\\sqrt{k_p}=\\sqrt{k_r}$, and squaring gives $k_p=k_r$; conversely $q^‡=\\sqrt{k_p}/(2\\sqrt{k_p})=1/2$ when $k_r=k_p$. Auxiliary theorems also prove that $q^‡$ is the unique crossing point of the two parabolas in $(0,1)$, so $\\beta$ indeed measures the transition-state position along the reaction coordinate; the concrete asymmetric model $k_r=1,k_p=4$ gives $\\beta=2/3\\ne1/2$, consistent with the card's scope restriction."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "对具有正力常数 $k_r$、$k_p$ 的不对称二抛物线模型，过渡态坐标为 $q^‡=\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$。",
+   "card_statement_en": "For the asymmetric two-parabola model with positive force constants $k_r$ and $k_p$, the transition-state coordinate is $q^‡=\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$.",
+   "lean_declaration": "SymmetryFactor.TwoParabolaModel.tsCoordinate_isTransitionState",
+   "mapping_zh": "`tsCoordinate` 直接按卡片公式定义；`tsCoordinate_isTransitionState` 证明该 $q^‡$ 位于 $(0,1)$ 内且两条抛物线能量相等，`tsCoordinate_unique` 进一步证明 $(0,1)$ 内的过渡态唯一，因此卡片公式确实给出唯一的过渡态坐标。抛物线能量按 `premise_gaps` 中的模型实例化取 $E_r(q)=k_r q^2/2$、$E_p(q)=k_p(q-1)^2/2$。",
+   "mapping_en": "`tsCoordinate` is defined directly by the card's formula; `tsCoordinate_isTransitionState` proves that this $q^‡$ lies in $(0,1)$ and that the two parabola energies agree there, and `tsCoordinate_unique` further proves that the transition state in $(0,1)$ is unique, so the card's formula indeed gives the unique transition-state coordinate. The parabola energies use the model instantiation recorded in `premise_gaps`: $E_r(q)=k_r q^2/2$ and $E_p(q)=k_p(q-1)^2/2$."
+  },
+  {
+   "card_statement_zh": "二抛物线电子转移模型中的对称因子度量过渡态沿反应坐标的位置。",
+   "card_statement_en": "The symmetry factor in a two-parabola electron-transfer model measures the position of the transition state along the reaction coordinate.",
+   "lean_declaration": "SymmetryFactor.TwoParabolaModel.symmetryFactor_eq_tsCoordinate",
+   "mapping_zh": "`symmetryFactor` 定义为 `M.tsCoordinate`；`symmetryFactor_eq_tsCoordinate` 是该定义的展开（`rfl`）。`tsCoordinate_unique` 说明该位置正是唯一的过渡态，因此卡片读数被忠实实现。该映射是定义接口，不是实质定理。",
+   "mapping_en": "`symmetryFactor` is defined as `M.tsCoordinate`; `symmetryFactor_eq_tsCoordinate` is the unfolding of this definition (`rfl`). `tsCoordinate_unique` shows that this position is exactly the unique transition state, so the card's reading is implemented faithfully. This mapping is a definitional interface, not a substantive theorem."
+  },
+  {
+   "card_statement_zh": "对称因子读数 $\\beta=1/2$ 等价于 $q^‡=1/2$。",
+   "card_statement_en": "The symmetry-factor reading $\\beta=1/2$ is equivalent to $q^‡=1/2$.",
+   "lean_declaration": "SymmetryFactor.TwoParabolaModel.symmetryFactor_eq_half_iff_tsCoordinate_eq_half",
+   "mapping_zh": "因为 $\\beta$ 按卡片读数定义为 $q^‡$，`symmetryFactor_eq_half_iff_tsCoordinate_eq_half` 是定义等价（`Iff.rfl`）：`M.symmetryFactor = 1 / 2 ↔ M.tsCoordinate = 1 / 2`。该等价只记录定义，不引入额外内容。",
+   "mapping_en": "Since $\\beta$ is defined as $q^‡$ in the card's reading, `symmetryFactor_eq_half_iff_tsCoordinate_eq_half` is a definitional equivalence (`Iff.rfl`): `M.symmetryFactor = 1 / 2 ↔ M.tsCoordinate = 1 / 2`. It records only the definition and introduces no extra content."
+  },
+  {
+   "card_statement_zh": "因此 $\\beta=1/2$ 当且仅当 $k_r=k_p$。",
+   "card_statement_en": "Hence $\\beta=1/2$ holds if and only if $k_r=k_p$.",
+   "lean_declaration": "SymmetryFactor.TwoParabolaModel.symmetryFactor_eq_half_iff",
+   "mapping_zh": "主定理 `symmetryFactor_eq_half_iff`：`M.symmetryFactor = 1 / 2 ↔ M.k_r = M.k_p`。证明经由核心代数定理 `tsCoordinate_eq_half_iff`：$q^‡=1/2\\iff 2\\sqrt{k_p}=\\sqrt{k_r}+\\sqrt{k_p}\\iff\\sqrt{k_p}=\\sqrt{k_r}$，两边平方得 $k_p=k_r$；反向由 $k_r=k_p$ 时 $q^‡=\\sqrt{k_p}/(2\\sqrt{k_p})=1/2$。结构无关形式为 `symmetryFactor_eq_half_iff_explicit`。",
+   "mapping_en": "Primary theorem `symmetryFactor_eq_half_iff`: `M.symmetryFactor = 1 / 2 ↔ M.k_r = M.k_p`. The proof goes through the core algebraic theorem `tsCoordinate_eq_half_iff`: $q^‡=1/2\\iff 2\\sqrt{k_p}=\\sqrt{k_r}+\\sqrt{k_p}\\iff\\sqrt{k_p}=\\sqrt{k_r}$, and squaring gives $k_p=k_r$; the converse follows from $q^‡=\\sqrt{k_p}/(2\\sqrt{k_p})=1/2$ when $k_r=k_p$. The structure-free form is `symmetryFactor_eq_half_iff_explicit`."
+  },
+  {
+   "card_statement_zh": "该陈述是对称特例的代数刻画，并不声称所有电子转移反应的 $\\beta$ 都等于 $1/2$。",
+   "card_statement_en": "The statement is an algebraic characterization of the symmetric special case; it does not assert $\\beta=1/2$ for all electron-transfer reactions.",
+   "lean_declaration": "SymmetryFactor.TwoParabolaModel.asymmetricModel_not_half",
+   "mapping_zh": "具体不对称模型 $k_r=1$、$k_p=4$ 的对称因子由 `asymmetricModel_symmetryFactor` 精确算出为 $\\beta=2/3$，而 `asymmetricModel_not_half` 证明 $\\beta\\ne1/2$。这见证卡片范围限定的实质性：$\\beta=1/2$ 只在 $k_r=k_p$ 的对称特例成立。",
+   "mapping_en": "For the concrete asymmetric model $k_r=1$, $k_p=4$, `asymmetricModel_symmetryFactor` computes the symmetry factor exactly as $\\beta=2/3$, and `asymmetricModel_not_half` proves $\\beta\\ne1/2$. This witnesses the substance of the card's scope restriction: $\\beta=1/2$ holds only in the symmetric special case $k_r=k_p$."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "SymmetryFactor.TwoParabolaModel.symmetryFactor_eq_half_iff",
+   "kind": "not_definitional",
+   "detail_zh": "主定理不是定义展开：证明先由 `tsCoordinate` 的定义把 $\\beta=1/2$ 化为 $\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})=1/2$，用 `field_simp` 清分母并由 `linarith` 得到 $\\sqrt{k_p}=\\sqrt{k_r}$，再用 `Real.sq_sqrt` 与 `Real.sqrt_pos` 平方得到 $k_p=k_r$；反向用 `field_simp` 与 `ring` 化简。结论 $k_r=k_p$ 没有出现在任何假设中，证明是非平凡的实数与平方根代数。",
+   "detail_en": "The primary theorem is not a definitional unfolding: the proof first rewrites $\\beta=1/2$, via the definition of `tsCoordinate`, as $\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})=1/2$, clears denominators with `field_simp` and uses `linarith` to get $\\sqrt{k_p}=\\sqrt{k_r}$, then applies `Real.sq_sqrt` and `Real.sqrt_pos` to square and obtain $k_p=k_r$; the converse is simplified with `field_simp` and `ring`. The conclusion $k_r=k_p$ appears in no hypothesis, and the proof is nontrivial real and square-root algebra."
+  },
+  {
+   "check": "SymmetryFactor.TwoParabolaModel.symmetricModel_symmetryFactor",
+   "kind": "concrete_evaluation",
+   "detail_zh": "对称模型 $k_r=k_p=1$ 的对称因子精确为 $1/2$：`symmetricModel_tsCoordinate` 通过 `Real.sqrt_one` 与 `norm_num` 计算 $q^‡=1/(1+1)=1/2$，`symmetricModel_symmetryFactor` 给出 $\\beta=1/2$。这是实际数值计算，不是 `rfl`。",
+   "detail_en": "The symmetric model $k_r=k_p=1$ has symmetry factor exactly $1/2$: `symmetricModel_tsCoordinate` uses `Real.sqrt_one` and `norm_num` to compute $q^‡=1/(1+1)=1/2$, and `symmetricModel_symmetryFactor` gives $\\beta=1/2$. This is an actual numerical computation, not `rfl`."
+  },
+  {
+   "check": "SymmetryFactor.TwoParabolaModel.asymmetricModel_symmetryFactor",
+   "kind": "concrete_evaluation",
+   "detail_zh": "不对称模型 $k_r=1$、$k_p=4$ 的对称因子精确为 $2/3$：`sqrt_four` 证明 $\\sqrt{4}=2$，`asymmetricModel_tsCoordinate` 由此计算 $q^‡=2/(1+2)=2/3$，`asymmetricModel_symmetryFactor` 给出 $\\beta=2/3$。这验证了 $k_r\\ne k_p$ 时 $\\beta\\ne1/2$ 并给出精确值。",
+   "detail_en": "The asymmetric model $k_r=1$, $k_p=4$ has symmetry factor exactly $2/3$: `sqrt_four` proves $\\sqrt{4}=2$, `asymmetricModel_tsCoordinate` then computes $q^‡=2/(1+2)=2/3$, and `asymmetricModel_symmetryFactor` gives $\\beta=2/3$. This verifies $\\beta\\ne1/2$ for $k_r\\ne k_p$ and provides the exact value."
+  },
+  {
+   "check": "SymmetryFactor.TwoParabolaModel.asymmetricModel_not_half",
+   "kind": "sharpness_witness",
+   "detail_zh": "`asymmetricModel_not_half` 证明 $k_r=1$、$k_p=4$ 的模型满足全部假设但 $\\beta\\ne1/2$。这说明主定理的“当且仅当”中 $k_r=k_p$ 条件不可去掉，也说明卡片“不声称所有电子转移反应 $\\beta=1/2$”的范围限定是必要的。",
+   "detail_en": "`asymmetricModel_not_half` proves that the model with $k_r=1$, $k_p=4$ satisfies all hypotheses but has $\\beta\\ne1/2$. This shows that the condition $k_r=k_p$ in the \"if and only if\" of the primary theorem cannot be dropped, and that the card's scope restriction \"does not assert $\\beta=1/2$ for all electron-transfer reactions\" is necessary."
+  },
+  {
+   "check": "SymmetryFactor.TwoParabolaModel.asymmetricModel_ts_isTransitionState",
+   "kind": "concrete_evaluation",
+   "detail_zh": "不对称模型的 $q=2/3$ 确实是过渡态：`asymmetricModel_ts_isTransitionState` 把 `isTransitionState_tsCoordinate` 与精确值 $q^‡=2/3$ 结合，得到 $0<2/3<1$ 且两条抛物线在 $q=2/3$ 处能量相等。这给出卡片公式的独立数值一致性检查。",
+   "detail_en": "For the asymmetric model, $q=2/3$ is indeed a transition state: `asymmetricModel_ts_isTransitionState` combines `isTransitionState_tsCoordinate` with the exact value $q^‡=2/3$, yielding $0<2/3<1$ and equality of the two parabola energies at $q=2/3$. This provides an independent numerical consistency check of the card's formula."
+  }
+ ],
+ "kernel_gaps": [],
+ "definition_decisions": [
+  {
+   "decision_zh": "对称因子按卡片读数定义为过渡态位置：`symmetryFactor M := M.tsCoordinate`。工件不引入独立的速率导数定义，也不把 $\\beta$ 设为额外结构字段，避免把结论藏进结构；`symmetryFactor_eq_tsCoordinate` 是定义展开接口。",
+   "decision_en": "The symmetry factor is defined as the transition-state position in the card's reading: `symmetryFactor M := M.tsCoordinate`. The artifact introduces no independent rate-derivative definition and does not make $\\beta$ an extra structure field, so the conclusion is not hidden in the structure; `symmetryFactor_eq_tsCoordinate` is the definitional interface."
+  },
+  {
+   "decision_zh": "过渡态坐标 `tsCoordinate` 直接取卡片公式 $\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$，而不是用“两条抛物线交点”隐式定义。抛物线的交点性质作为定理证明（`reactantEnergy_tsCoordinate_eq_productEnergy`、`isTransitionState_unique`），从而既忠实于卡片公式，又验证它是模型中的真实过渡态。",
+   "decision_en": "The transition-state coordinate `tsCoordinate` is taken directly as the card's formula $\\sqrt{k_p}/(\\sqrt{k_r}+\\sqrt{k_p})$, not implicitly defined as \"the crossing point of the two parabolas\". The crossing property is proved as a theorem (`reactantEnergy_tsCoordinate_eq_productEnergy`, `isTransitionState_unique`), which both follows the card's formula and verifies that it is the actual transition state in the model."
+  },
+  {
+   "decision_zh": "模型假设以结构字段显式携带：`TwoParabolaModel` 的 `k_r_pos`、`k_p_pos` 是正性证明；主定理对所有 `M : TwoParabolaModel` 成立，不隐藏额外前提。另提供结构无关形式 `symmetryFactor_eq_half_iff_explicit`，只假设 $k_r>0$、$k_p>0$。",
+   "decision_en": "Model assumptions are carried explicitly as structure fields: `k_r_pos` and `k_p_pos` of `TwoParabolaModel` are positivity proofs; the primary theorem holds for every `M : TwoParabolaModel` without hidden extra premises. A structure-free form `symmetryFactor_eq_half_iff_explicit` is also provided, assuming only $k_r>0$ and $k_p>0$."
+  },
+  {
+   "decision_zh": "“$q$ 是过渡态”用谓词 `IsTransitionState M q := 0 < q ∧ q < 1 ∧ M.reactantEnergy q = M.productEnergy q` 表示；`tsCoordinate_unique` 证明该谓词在 $(0,1)$ 内唯一确定 $q^‡$，为主定理中“$\\beta$ 度量过渡态位置”的解释提供依据。",
+   "decision_en": "The statement \"$q$ is a transition state\" is represented by the predicate `IsTransitionState M q := 0 < q ∧ q < 1 ∧ M.reactantEnergy q = M.productEnergy q`; `tsCoordinate_unique` proves that on $(0,1)$ this predicate determines $q^‡$ uniquely, supporting the interpretation in the primary theorem that \"$\\beta$ measures the transition-state position\"."
+  }
+ ],
+ "units_conventions_zh": "反应坐标 `q` 无量纲；反应物抛物线极小取在 `q = 0`、产物抛物线极小取在 `q = 1`，两者极小能量均取零（能量零点约定）。力常数 `k_r`、`k_p` 的单位为能量/(反应坐标)²；由于坐标无量纲，其数值依赖所选能量单位，形式化中所有量均为实数，不固定具体 SI 单位。过渡态坐标 `q‡` 与对称因子 `β` 无量纲。",
+ "units_conventions_en": "The reaction coordinate `q` is dimensionless; the reactant parabola minimum is at `q = 0` and the product parabola minimum at `q = 1`, both with zero minimum energy (energy-zero convention). The force constants `k_r` and `k_p` have units of energy/(reaction coordinate)²; since the coordinate is dimensionless, their numerical values depend on the chosen energy unit, and the formalization keeps all quantities as real numbers without fixing SI units. The transition-state coordinate `q‡` and the symmetry factor `β` are dimensionless.",
+ "limitations_zh": [
+  "模型限定为无量纲反应坐标上的两条抛物线，不含隧道效应、熵效应、溶剂重组动力学的显式处理。",
+  "对称因子按卡片读数取为过渡态位置 $q^‡$；工件不推导 Brønsted/Marcus 关系 $\\beta=\\partial\\Delta G^‡/\\partial\\Delta G$ 作为独立定义。",
+  "结论是代数刻画：$\\beta=1/2$ 只在 $k_r=k_p$ 的对称特例成立，不声称所有电子转移反应的 $\\beta$ 都等于 $1/2$。"
+ ],
+ "limitations_en": [
+  "The model is restricted to two parabolas on a dimensionless reaction coordinate; it does not explicitly treat tunneling, entropy effects or solvent-reorganization dynamics.",
+  "The symmetry factor is taken as the transition-state position $q^‡$ in the card's reading; the artifact does not derive the Brønsted/Marcus relation $\\beta=\\partial\\Delta G^‡/\\partial\\Delta G$ as an independent definition.",
+  "The conclusion is an algebraic characterization: $\\beta=1/2$ holds only in the symmetric special case $k_r=k_p$, and it is not asserted that all electron-transfer reactions have $\\beta=1/2$."
+ ]
+}
