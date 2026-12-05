@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `100d3ae958cab9efb97c9615ff786986e94658a1`
-- Generated from commit date: `2026-12-05T00:01:43+08:00`
-- Theories: 102
-- Accepted submissions: 56
+- Source commit: `d0d576a81b43b5554efcbe889ebfbe63cba57b99`
+- Generated from commit date: `2026-12-05T20:54:30+08:00`
+- Theories: 103
+- Accepted submissions: 57
 - Accepted relation packages: 16
 
 ## Trust and verification
@@ -181,6 +181,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_96e809fc3779ffd9750d852b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000027 · 荧光与磷光
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a6f1127edf21038bfaa2de7b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000029 · Goldschmidt 规则
 
