@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `81dcd6f20c4e48367be8852e85685406477b2a0a`
-- Generated from commit date: `2026-12-05T22:02:52+08:00`
-- Theories: 107
-- Accepted submissions: 61
+- Source commit: `1e3390ba22e8aad52abece79744d68a031448c5b`
+- Generated from commit date: `2026-12-05T22:07:22+08:00`
+- Theories: 108
+- Accepted submissions: 62
 - Accepted relation packages: 19
 
 ## Trust and verification
@@ -316,6 +316,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_6f891ed09b8aae5e30594e3b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000055 · Hückel分子轨道理论
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_486271f762cdc88390575969` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000057 · Koopmans定理
 
