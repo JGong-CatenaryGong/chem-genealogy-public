@@ -1,0 +1,174 @@
+{
+  "theory_no": "TH-000027",
+  "theory_version": 3,
+  "task_id": "job_f63f2da5909db5ac3f4ea75c",
+  "language": "zh-en",
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "卡片把 $\\Phi_F$ 与 $\\Phi_P$ 的表达式作为结论给出，但没有从含时速率方程（主方程）推导它们。本工件按卡片“量子产率由分支比决定”的语义，把通道分支比定义为 $k_i/K_{\\text{total}}$（`branchingRatio`），并把 $\\Phi_F$、$\\Phi_P$ 直接实现为相应分支比（$\\Phi_P$ 为 S₁→T₁ 系间窜越分支比与 T₁ 内磷光分支比的乘积）。因此卡片的两条产率公式在本工件中是定义而不是由更深动力学导出的定理；这是对卡片陈述的忠实实现，而不是额外假设。",
+      "description_en": "The card states the expressions for $\\Phi_F$ and $\\Phi_P$ as conclusions but does not derive them from a time-dependent rate equation (master equation). Following the card's semantics that quantum yields are determined by branching ratios, this artifact defines a channel branching ratio as $k_i/K_{\\text{total}}$ (`branchingRatio`) and implements $\\Phi_F$ and $\\Phi_P$ directly as the corresponding branching ratios ($\\Phi_P$ is the product of the S₁→T₁ intersystem-crossing branching ratio and the intra-T₁ phosphorescence branching fraction). The card's two yield formulas are therefore definitions in this artifact rather than theorems derived from deeper kinetics; this is a faithful implementation of the card statement, not an extra assumption.",
+      "affected_results": [
+        "FluorPhos.LevelScheme.fluorescenceYield_eq",
+        "FluorPhos.LevelScheme.phosphorescenceYield_eq",
+        "FluorPhos.LevelScheme.phosphorescenceYield_div_fluorescenceYield"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "两态顺序分支方案：假设每个 S₁→T₁ 系间窜越事件都布居 T₁，随后 T₁ 在磷光与三重态非辐射通道之间分支；忽略 T₁→S₁ 反向系间窜越、双分子猝灭、延迟荧光、光漂白等附加通道，并假设 $k_{IC}$ 代表 S₁ 的全部非辐射衰变、$k_{NR}$ 代表 T₁ 的全部非辐射衰变。卡片只说“declared level scheme”，没有逐项列出这些排除项；离开该方案时乘积形式与比值公式需要相应修改。",
+      "description_en": "Two-state sequential branching scheme: every S₁→T₁ intersystem-crossing event is assumed to populate T₁, which then branches between phosphorescence and triplet nonradiative decay; T₁→S₁ back intersystem crossing, bimolecular quenching, delayed fluorescence, photobleaching, and other channels are neglected, and $k_{IC}$ is assumed to represent all nonradiative decay of S₁ while $k_{NR}$ represents all nonradiative decay of T₁. The card only says \"declared level scheme\" without itemizing these exclusions; outside this scheme the product form and the ratio formula must be modified accordingly.",
+      "affected_results": [
+        "FluorPhos.LevelScheme.phosphorescenceYield_div_fluorescenceYield",
+        "FluorPhos.phosphorescence_div_fluorescence",
+        "FluorPhos.LevelScheme.phosphorescenceYield_nonneg",
+        "FluorPhos.LevelScheme.phosphorescenceYield_le_intersystemCrossingYield",
+        "FluorPhos.LevelScheme.yieldRatio_nonneg"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "速率常数被当作与时间无关的一级（准一级）速率常数，五个速率共享同一时间单位（约定为 s$^{-1}$），产率与比值为无量纲量，且不涉及热力学参考态。卡片没有声明单位、时间依赖性或以浓度表示的速率常数；若速率随时间变化或反应不是一级，$k_i/K_{\\text{total}}$ 的分支比解释与比值公式需要修正。",
+      "description_en": "The rate constants are treated as time-independent first-order (pseudo-first-order) rate constants sharing a common time unit (conventionally s$^{-1}$); yields and the ratio are dimensionless and involve no thermodynamic reference state. The card specifies neither units nor time dependence nor whether the rate constants are concentration-based; if the rates vary in time or the kinetics are not first order, the $k_i/K_{\\text{total}}$ branching interpretation and the ratio formula need modification.",
+      "affected_results": [
+        "FluorPhos.LevelScheme.phosphorescenceYield_div_fluorescenceYield",
+        "FluorPhos.phosphorescence_div_fluorescence",
+        "FluorPhos.phosphorescenceRatio_formula"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "FluorPhos.LevelScheme.phosphorescenceYield_div_fluorescenceYield",
+    "kind": "theorem",
+    "proof_type_zh": "定理（完整证明；展开 `branchingRatio` 与产率定义后，用 `field_simp` 在实域中消去 S₁ 总衰变率 $k_F+k_{ISC}+k_{IC}$，得到 $(k_{ISC}/k_F)(k_P/(k_P+k_{NR}))$）。无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；公理审计只含 `[propext, Classical.choice, Quot.sound]`。",
+    "proof_type_en": "theorem (closed proof; after unfolding `branchingRatio` and the yield definitions, `field_simp` cancels the S₁ total decay rate $k_F+k_{ISC}+k_{IC}$ in the real field, yielding $(k_{ISC}/k_F)(k_P/(k_P+k_{NR}))$). No `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; the axiom audit contains only `[propext, Classical.choice, Quot.sound]`.",
+    "assumptions_zh": [
+      "五个速率常数 $k_F$、$k_{ISC}$、$k_{IC}$、$k_P$、$k_{NR}$ 均为非负实数（`LevelScheme` 的五个 `_nonneg` 字段）。",
+      "荧光速率常数满足 $k_F>0$（`LevelScheme.kF_pos`）。",
+      "S₁ 总衰变率满足 $k_F+k_{ISC}+k_{IC}>0$（`LevelScheme.s1Total_pos`）。",
+      "T₁ 总衰变率满足 $k_P+k_{NR}>0$（`LevelScheme.t1Total_pos`）。",
+      "量子产率按分支比定义：$\\Phi_F=k_F/(k_F+k_{ISC}+k_{IC})$，$\\Phi_P=(k_{ISC}/(k_F+k_{ISC}+k_{IC}))(k_P/(k_P+k_{NR}))$（`fluorescenceYield`、`phosphorescenceYield`）。",
+      "两态顺序分支方案：S₁→T₁ 系间窜越布居 T₁，T₁ 再在磷光与非辐射通道间分支；无反向系间窜越、双分子猝灭或延迟荧光（`LevelScheme` 的建模范围）。",
+      "速率常数为与时间无关的一级（准一级）常数，五个速率共享同一时间单位；产率与比值无量纲。"
+    ],
+    "assumptions_en": [
+      "All five rate constants $k_F$, $k_{ISC}$, $k_{IC}$, $k_P$, $k_{NR}$ are nonnegative real numbers (the five `_nonneg` fields of `LevelScheme`).",
+      "The fluorescence rate constant satisfies $k_F>0$ (`LevelScheme.kF_pos`).",
+      "The S₁ total decay rate satisfies $k_F+k_{ISC}+k_{IC}>0$ (`LevelScheme.s1Total_pos`).",
+      "The T₁ total decay rate satisfies $k_P+k_{NR}>0$ (`LevelScheme.t1Total_pos`).",
+      "Quantum yields are defined by branching ratios: $\\Phi_F=k_F/(k_F+k_{ISC}+k_{IC})$ and $\\Phi_P=(k_{ISC}/(k_F+k_{ISC}+k_{IC}))(k_P/(k_P+k_{NR}))$ (`fluorescenceYield`, `phosphorescenceYield`).",
+      "Two-state sequential branching scheme: S₁→T₁ intersystem crossing populates T₁, which then branches between phosphorescence and nonradiative decay; there is no back intersystem crossing, bimolecular quenching, or delayed fluorescence (the modeling scope of `LevelScheme`).",
+      "The rate constants are time-independent first-order (pseudo-first-order) constants sharing a common time unit; yields and the ratio are dimensionless."
+    ],
+    "summary_zh": "主定理 `FluorPhos.LevelScheme.phosphorescenceYield_div_fluorescenceYield` 证明卡片的核心恒等式：在卡片的非负速率、正的总衰变率与 $k_F>0$ 假设下，磷光产率与荧光产率之比等于 $(k_{ISC}/k_F)(k_P/(k_P+k_{NR}))$。其中荧光产率是 S₁ 的荧光分支比，磷光产率是 S₁→T₁ 系间窜越分支比与 T₁ 内磷光分支比的乘积；证明只使用实域除法消去 S₁ 总速率。显式变量版本 `FluorPhos.phosphorescence_div_fluorescence` 与公开包装 `FluorPhos.phosphorescenceRatio_formula` 陈述同一结论。",
+    "summary_en": "The main theorem `FluorPhos.LevelScheme.phosphorescenceYield_div_fluorescenceYield` proves the card's core identity: under the card's nonnegative rates, positive total decay rates, and $k_F>0$, the ratio of the phosphorescence yield to the fluorescence yield equals $(k_{ISC}/k_F)(k_P/(k_P+k_{NR}))$. The fluorescence yield is the fluorescence branching ratio of S₁, and the phosphorescence yield is the product of the S₁→T₁ intersystem-crossing branching ratio and the intra-T₁ phosphorescence branching fraction; the proof only cancels the S₁ total rate by real-field division. The explicit-variable version `FluorPhos.phosphorescence_div_fluorescence` and the public wrapper `FluorPhos.phosphorescenceRatio_formula` state the same conclusion."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "荧光产率为 $\\Phi_F=k_F/(k_F+k_{ISC}+k_{IC})$。",
+      "card_statement_en": "The fluorescence yield is $\\Phi_F=k_F/(k_F+k_{ISC}+k_{IC})$.",
+      "lean_declaration": "FluorPhos.LevelScheme.fluorescenceYield_eq",
+      "mapping_zh": "`fluorescenceYield` 定义为 S₁ 荧光分支比 `branchingRatio L.kF L.s1Total`，`s1Total` 定义为 $k_F+k_{ISC}+k_{IC}$；定理 `fluorescenceYield_eq` 按定义给出卡片公式。",
+      "mapping_en": "`fluorescenceYield` is defined as the S₁ fluorescence branching ratio `branchingRatio L.kF L.s1Total`, with `s1Total` defined as $k_F+k_{ISC}+k_{IC}$; the theorem `fluorescenceYield_eq` gives the card formula by definition."
+    },
+    {
+      "card_statement_zh": "磷光产率为 $\\Phi_P=(k_{ISC}/(k_F+k_{ISC}+k_{IC}))(k_P/(k_P+k_{NR}))$。",
+      "card_statement_en": "The phosphorescence yield is $\\Phi_P=(k_{ISC}/(k_F+k_{ISC}+k_{IC}))(k_P/(k_P+k_{NR}))$.",
+      "lean_declaration": "FluorPhos.LevelScheme.phosphorescenceYield_eq",
+      "mapping_zh": "`phosphorescenceYield` 定义为 S₁→T₁ 系间窜越分支比 `intersystemCrossingYield` 与 T₁ 内磷光分支比 `tripletPhosphorescenceBranching` 的乘积；定理 `phosphorescenceYield_eq` 按定义给出卡片公式。",
+      "mapping_en": "`phosphorescenceYield` is defined as the product of the S₁→T₁ intersystem-crossing branching ratio `intersystemCrossingYield` and the intra-T₁ phosphorescence branching fraction `tripletPhosphorescenceBranching`; the theorem `phosphorescenceYield_eq` gives the card formula by definition."
+    },
+    {
+      "card_statement_zh": "磷光产率与荧光产率之比为 $\\Phi_P/\\Phi_F=(k_{ISC}/k_F)(k_P/(k_P+k_{NR}))$。",
+      "card_statement_en": "The ratio of phosphorescence to fluorescence yield is $\\Phi_P/\\Phi_F=(k_{ISC}/k_F)(k_P/(k_P+k_{NR}))$.",
+      "lean_declaration": "FluorPhos.LevelScheme.phosphorescenceYield_div_fluorescenceYield",
+      "mapping_zh": "主定理 `phosphorescenceYield_div_fluorescenceYield` 在 `LevelScheme` 的全部假设下证明该恒等式；显式变量版本 `phosphorescence_div_fluorescence` 与公开包装 `phosphorescenceRatio_formula` 陈述同一结论。",
+      "mapping_en": "The main theorem `phosphorescenceYield_div_fluorescenceYield` proves this identity under all assumptions of `LevelScheme`; the explicit-variable version `phosphorescence_div_fluorescence` and the public wrapper `phosphorescenceRatio_formula` state the same conclusion."
+    },
+    {
+      "card_statement_zh": "设五个速率常数非负；S₁ 总衰变率 $k_F+k_{ISC}+k_{IC}>0$、T₁ 总衰变率 $k_P+k_{NR}>0$，且 $k_F>0$。",
+      "card_statement_en": "The five rate constants are nonnegative; the S₁ total decay rate $k_F+k_{ISC}+k_{IC}>0$ and the T₁ total decay rate $k_P+k_{NR}>0$, and $k_F>0$.",
+      "lean_declaration": "FluorPhos.LevelScheme",
+      "mapping_zh": "这些假设逐字对应 `LevelScheme` 的字段：`kF_nonneg`、`kISC_nonneg`、`kIC_nonneg`、`kP_nonneg`、`kNR_nonneg`、`kF_pos`、`s1Total_pos`、`t1Total_pos`；显式变量版本 `phosphorescence_div_fluorescence` 把它们作为显式假设。",
+      "mapping_en": "These assumptions correspond verbatim to the fields of `LevelScheme`: `kF_nonneg`, `kISC_nonneg`, `kIC_nonneg`, `kP_nonneg`, `kNR_nonneg`, `kF_pos`, `s1Total_pos`, and `t1Total_pos`; the explicit-variable version `phosphorescence_div_fluorescence` carries them as explicit hypotheses."
+    },
+    {
+      "card_statement_zh": "量子产率由辐射、内转换、系间窜越和非辐射通道的分支比决定。",
+      "card_statement_en": "Quantum yields are determined by the branching ratios of the radiative, internal-conversion, intersystem-crossing, and nonradiative channels.",
+      "lean_declaration": "FluorPhos.LevelScheme.singletBranching_sum",
+      "mapping_zh": "`branchingRatio` 实现通道分支比 $k_i/K_{\\text{total}}$；`singletBranching_sum` 证明 S₁ 三分支（荧光、系间窜越、内转换）之和为 1，`tripletBranching_sum` 证明 T₁ 两分支（磷光、非辐射）之和为 1，落实“分支比决定产率”的语义。",
+      "mapping_en": "`branchingRatio` implements the channel branching ratio $k_i/K_{\\text{total}}$; `singletBranching_sum` proves that the three S₁ branching fractions (fluorescence, intersystem crossing, internal conversion) sum to one, and `tripletBranching_sum` proves that the two T₁ branching fractions (phosphorescence, nonradiative) sum to one, realizing the semantics that branching ratios determine yields."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "FluorPhos.Examples.modelA_yields",
+      "kind": "concrete_witness",
+      "detail_zh": "具体能级方案 `modelA`（$k_F=2$、$k_{ISC}=1$、$k_{IC}=1$、$k_P=3$、$k_{NR}=1$）满足 `LevelScheme` 的全部字段，并数值证明 $\\Phi_F=1/2$、$\\Phi_P=3/16$。数值非平凡（磷光产率既不是 0 也不是 1），说明模型非空。",
+      "detail_en": "The concrete level scheme `modelA` ($k_F=2$, $k_{ISC}=1$, $k_{IC}=1$, $k_P=3$, $k_{NR}=1$) satisfies every field of `LevelScheme` and numerically proves $\\Phi_F=1/2$ and $\\Phi_P=3/16$. The values are nontrivial (the phosphorescence yield is neither 0 nor 1), so the model is nonempty."
+    },
+    {
+      "check": "FluorPhos.Examples.modelA_ratio",
+      "kind": "numeric_check",
+      "detail_zh": "直接数值计算 `modelA`：$\\Phi_P/\\Phi_F=(3/16)/(1/2)=3/8$，与主定理右端 $(1/2)(3/4)=3/8$ 一致。",
+      "detail_en": "Direct numerical evaluation for `modelA`: $\\Phi_P/\\Phi_F=(3/16)/(1/2)=3/8$, matching the right-hand side $(1/2)(3/4)=3/8$ of the main theorem."
+    },
+    {
+      "check": "FluorPhos.Examples.modelB_ratio",
+      "kind": "numeric_check",
+      "detail_zh": "第二个具体方案 `modelB`（$k_F=1$、$k_{ISC}=3$、$k_{IC}=2$、$k_P=2$、$k_{NR}=5$）：$\\Phi_F=1/6$、$\\Phi_P=1/7$、$\\Phi_P/\\Phi_F=6/7$，与主定理右端 $(3/1)(2/7)=6/7$ 一致。",
+      "detail_en": "The second concrete scheme `modelB` ($k_F=1$, $k_{ISC}=3$, $k_{IC}=2$, $k_P=2$, $k_{NR}=5$): $\\Phi_F=1/6$, $\\Phi_P=1/7$, $\\Phi_P/\\Phi_F=6/7$, matching the right-hand side $(3/1)(2/7)=6/7$ of the main theorem."
+    },
+    {
+      "check": "FluorPhos.Examples.modelA_yieldRatio_via_main",
+      "kind": "theorem_application",
+      "detail_zh": "把主定理 `yieldRatio_eq` 实例化到 `modelA`，再用 `norm_num` 得到 `modelA.yieldRatio = 3/8`；这验证了主定理在具体模型上可执行，而不是仅由定义展开。",
+      "detail_en": "Instantiates the main theorem `yieldRatio_eq` at `modelA` and then uses `norm_num` to obtain `modelA.yieldRatio = 3/8`; this verifies that the main theorem is executable on a concrete model rather than merely a definitional unfolding."
+    },
+    {
+      "check": "FluorPhos.Examples.modelA_ratio_ne_modelB_ratio",
+      "kind": "parameter_dependence",
+      "detail_zh": "两个模型给出不同比值（$3/8\\ne 6/7$），说明结论确实依赖速率常数，主定理不是对所有取值都给出同一常数的空洞陈述。",
+      "detail_en": "The two models give different ratios ($3/8\\ne 6/7$), showing that the conclusion genuinely depends on the rate constants and that the main theorem is not a vacuous statement of one constant value for all parameters."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "把分支比实现为实数除法 `branchingRatio k K = k / K`，而不是单独的分支比结构；这与卡片的公式及“速率常数非负、总速率正”的假设直接对应。",
+      "decision_en": "The branching ratio is implemented as the real division `branchingRatio k K = k / K` rather than a separate structure; this corresponds directly to the card's formulas and to its assumptions of nonnegative rate constants and positive total rates."
+    },
+    {
+      "decision_zh": "把 $\\Phi_F$ 与 $\\Phi_P$ 实现为由分支比组合而成的定义（`fluorescenceYield`、`phosphorescenceYield`），因为卡片明确指出“量子产率由分支比决定”并直接给出这两条公式；主定理只对这些定义作非平凡的比值代数。",
+      "decision_en": "$\\Phi_F$ and $\\Phi_P$ are implemented as definitions composed from branching ratios (`fluorescenceYield`, `phosphorescenceYield`), because the card explicitly says that quantum yields are determined by branching ratios and gives these two formulas directly; the main theorem performs nontrivial ratio algebra on these definitions."
+    },
+    {
+      "decision_zh": "保留 `s1Total_pos` 作为显式字段，尽管由 $k_F>0$ 与其余速率非负可推出它；这样 `LevelScheme` 的假设与卡片逐字对应，避免把卡片未列出的条件藏进结构。",
+      "decision_en": "`s1Total_pos` is retained as an explicit field even though it follows from $k_F>0$ and nonnegativity of the other rates; this keeps the assumptions of `LevelScheme` verbatim aligned with the card and avoids hiding unlisted conditions inside the structure."
+    },
+    {
+      "decision_zh": "使用 `ℝ` 而不是 `ℝ≥0` 或 `NNReal` 表示速率常数，并显式携带非负性与正性假设；这与 kernel 的实数接口（`ChemLean.Kernel.*` 使用 `ℝ`）一致，也便于关系分析中的代数复用。",
+      "decision_en": "Rate constants are represented by `ℝ` rather than `ℝ≥0` or `NNReal`, with nonnegativity and positivity carried as explicit assumptions; this matches the kernel's real-number interfaces (`ChemLean.Kernel.*` uses `ℝ`) and facilitates algebraic reuse in relation analysis."
+    }
+  ],
+  "units_conventions_zh": "五个速率常数取同一时间单位下的一级（准一级）速率常数（约定 s$^{-1}$），在 Lean 中为实数且不做单位换算；$\\Phi_F$、$\\Phi_P$ 与 $\\Phi_P/\\Phi_F$ 为无量纲实数；本理论不涉及热力学参考态或标准态修正。",
+  "units_conventions_en": "The five rate constants are first-order (pseudo-first-order) rate constants in a common time unit (conventionally s$^{-1}$), represented as real numbers in Lean without unit conversion; $\\Phi_F$, $\\Phi_P$, and $\\Phi_P/\\Phi_F$ are dimensionless real numbers; the theory involves no thermodynamic reference state or standard-state correction.",
+  "limitations": [
+    {
+      "limitation_zh": "本工件只形式化卡片声明的两态（S₁/T₁）能级方案；不声称该方案覆盖真实分子的全部光物理过程，也不声称比值公式在存在反向系间窜越、双分子猝灭、延迟荧光或其它通道时仍成立。",
+      "limitation_en": "This artifact formalizes only the card's two-state (S₁/T₁) level scheme; it does not claim that this scheme covers all photophysical processes of a real molecule, nor that the ratio formula remains valid in the presence of back intersystem crossing, bimolecular quenching, delayed fluorescence, or other channels."
+    },
+    {
+      "limitation_zh": "正如卡片所声明，该计算不预测各速率常数本身：本工件不声称任何速率常数的大小、温度依赖、溶剂依赖或微观起源，也不声称对荧光/磷光产率作出定量预测。",
+      "limitation_en": "As the card states, the calculation does not predict the individual rate constants: this artifact makes no claim about the magnitude, temperature dependence, solvent dependence, or microscopic origin of any rate constant, and makes no quantitative prediction of fluorescence or phosphorescence yields."
+    },
+    {
+      "limitation_zh": "形式化是纯实数代数的：没有从量子力学跃迁偶极矩、自旋-轨道耦合或含时主方程推导速率常数或分支比；这些更深层的物理推导超出卡片范围。",
+      "limitation_en": "The formalization is purely real-algebraic: it does not derive the rate constants or branching ratios from quantum-mechanical transition dipole moments, spin–orbit coupling, or a time-dependent master equation; such deeper physical derivations are outside the card's scope."
+    }
+  ]
+}
