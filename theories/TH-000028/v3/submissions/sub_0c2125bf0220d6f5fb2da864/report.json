@@ -1,0 +1,226 @@
+{
+  "theory_no": "TH-000028",
+  "theory_version": 3,
+  "task_id": "job_e164e3d002f3afd9197d5abf",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "本工件形式化理论卡 TH-000028 的 Förster 效率规律：对正 Förster 半径 `R₀`，效率为 `E(R)=1/(1+(R/R₀)^6)`；在 `R=R₀` 时效率恰为 `1/2`，且在物理定义域 `R≥0` 上 `R₀` 是唯一 50% 转移距离。主定理 `Forster.forster_criterion` 还给出效率的 `(0,1]` 有界性与严格单调递减；辅助定理 `Forster.forster_rate_criterion` 与 `Forster.forster_rate_agreement` 把“转移与供体衰变等概率”的读法与弱耦合速率模型 `k_T=k_D(R₀/R)^6` 联系起来。距离用 `ChemLean.Kernel.Dimensions` 的 `Dimension.length` 量纲标注，效率为无量纲量；kernel-1.0.0 无 FRET 专用接口，故 FRET 函数为本地临时定义。",
+  "formalization_summary_en": "This artifact formalizes the Förster efficiency law of theory card TH-000028: for a positive Förster radius `R₀`, the efficiency is `E(R)=1/(1+(R/R₀)^6)`; at `R=R₀` it is exactly `1/2`, and on the physical domain `R≥0`, `R₀` is the unique 50 % transfer distance. The primary theorem `Forster.forster_criterion` also gives the `(0,1]` bounds and strict monotonic decrease of the efficiency; the auxiliary theorems `Forster.forster_rate_criterion` and `Forster.forster_rate_agreement` connect the reading that transfer and donor decay are equally probable with the weak-coupling rate model `k_T=k_D(R₀/R)^6`. Distances are tagged with `Dimension.length` from `ChemLean.Kernel.Dimensions`, and efficiencies are dimensionless. Kernel-1.0.0 has no FRET-specific interface, so the FRET functions are local provisional definitions.",
+  "main_result": {
+    "declaration": "Forster.forster_criterion",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`m : ForsterModel` 携带正 Förster 半径 `R₀`（`0 < m.R0.val`，A1、A4）",
+      "效率采用理论卡闭式 `E(R)=1/(1+(R/R₀)^6)`（A3）",
+      "唯一性、有界性与严格单调性只对物理距离 `0 ≤ R.val` 量化（A2）",
+      "弱偶极—偶极耦合、光谱重叠与取向因子已吸收进 `R₀`，不含相干或多发色团效应（A4、A5）"
+    ],
+    "assumptions_en": [
+      "`m : ForsterModel` carries a positive Förster radius `R₀` (`0 < m.R0.val`, A1, A4)",
+      "the efficiency is the card's closed form `E(R)=1/(1+(R/R₀)^6)` (A3)",
+      "uniqueness, bounds, and strict monotonicity quantify only over physical distances `0 ≤ R.val` (A2)",
+      "weak dipole–dipole coupling, spectral overlap, and the orientation factor are absorbed into `R₀`, with no coherent or multichromophore effects (A4, A5)"
+    ],
+    "summary_zh": "对具有正 Förster 半径的 Förster 模型，证明 `E(R₀)=1/2`、在 `R≥0` 上 `R₀` 是唯一 50% 转移距离、效率位于 `(0,1]` 且随距离严格递减。",
+    "summary_en": "For a Förster model with positive Förster radius, proves `E(R₀)=1/2`, that `R₀` is the unique 50 % transfer distance on `R≥0`, and that the efficiency lies in `(0,1]` and strictly decreases with distance."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对具有正 Förster 半径 `R₀` 的 Förster 模型，能量转移效率为 `E(R)=1/(1+(R/R₀)^6)`。",
+      "card_statement_en": "For the Förster model with positive Förster radius `R₀`, the energy-transfer efficiency is `E(R)=1/(1+(R/R₀)^6)`.",
+      "lean_declaration": "Forster.transferEfficiency",
+      "mapping_zh": "`Forster.transferEfficiency R R0` 按定义等于 `1 / (1 + (R / R0)^6)`；`Forster.forster_efficiency_sixth_power_law` 以定理形式重申该定义等式，`Forster.efficiency` 与 `Forster.modelEfficiency` 提供带 kernel 量纲的包装。",
+      "mapping_en": "`Forster.transferEfficiency R R0` is defined as `1 / (1 + (R / R0)^6)`; `Forster.forster_efficiency_sixth_power_law` restates that defining equality as a theorem, and `Forster.efficiency` and `Forster.modelEfficiency` provide kernel-dimension-tagged wrappers."
+    },
+    {
+      "card_statement_zh": "在 `R=R₀` 时效率恰为 `1/2`。",
+      "card_statement_en": "At `R=R₀` the efficiency is exactly `1/2`.",
+      "lean_declaration": "Forster.forster_criterion",
+      "mapping_zh": "主定理的第一个合取项是 `(Forster.modelEfficiency m m.R0).val = 1 / 2`，由 `Forster.modelEfficiency_at_R0` 证明；`Forster.transferEfficiency_at_R0` 给出实值版本。",
+      "mapping_en": "The first conjunct of the primary theorem is `(Forster.modelEfficiency m m.R0).val = 1 / 2`, proved by `Forster.modelEfficiency_at_R0`; `Forster.transferEfficiency_at_R0` gives the real-valued version."
+    },
+    {
+      "card_statement_zh": "`R₀` 就是 50% 转移距离。",
+      "card_statement_en": "`R₀` is the 50 % transfer distance.",
+      "lean_declaration": "Forster.forster_radius_is_half_transfer_distance",
+      "mapping_zh": "该定理断言 `E(R₀)=1/2` 且对所有 `0 ≤ R.val`，`E(R)=1/2 ↔ R=R₀`；后半部分由 `Forster.modelEfficiency_eq_half_iff` 证明，其中比值形式 `Forster.ratioEfficiency_eq_half_iff` 使用六次幂在非负比值上的单射性。",
+      "mapping_en": "The theorem asserts `E(R₀)=1/2` and, for every `0 ≤ R.val`, `E(R)=1/2 ↔ R=R₀`; the second part is proved by `Forster.modelEfficiency_eq_half_iff`, whose ratio form `Forster.ratioEfficiency_eq_half_iff` uses injectivity of the sixth power on non-negative ratios."
+    },
+    {
+      "card_statement_zh": "效率依赖供体—受体距离的六次方，并随距离增大而下降。",
+      "card_statement_en": "The efficiency depends on the sixth power of the donor–acceptor distance and decreases as the distance grows.",
+      "lean_declaration": "Forster.forster_efficiency_strictly_decreasing",
+      "mapping_zh": "`Forster.forster_efficiency_strictly_decreasing` 对 `0 ≤ R1.val < R2.val` 证明 `E(R2)<E(R1)`；证明通过 `q=R/R₀` 的六次幂严格单调性 `Forster.ratioEfficiency_strictAnti` 与倒数反序完成。",
+      "mapping_en": "`Forster.forster_efficiency_strictly_decreasing` proves `E(R2)<E(R1)` for `0 ≤ R1.val < R2.val`; the proof goes through strict monotonicity of the sixth power in `q=R/R₀` in `Forster.ratioEfficiency_strictAnti` and reversal of the reciprocal."
+    },
+    {
+      "card_statement_zh": "该陈述假设弱偶极—偶极耦合，并把光谱重叠积分和取向因子吸收进 `R₀`。",
+      "card_statement_en": "The statement assumes weak dipole–dipole coupling and absorbs the spectral overlap integral and orientation factor into `R₀`.",
+      "lean_declaration": "Forster.ForsterModel",
+      "mapping_zh": "`Forster.ForsterModel` 只携带正 `R₀` 字段（`R0`、`R0_pos`），不引入单独的光谱重叠或取向参数；这对应理论卡把这些因素吸收进 `R₀` 的约定。`Forster.forsterModel_R0_pos` 是正性字段的解包引理。",
+      "mapping_en": "`Forster.ForsterModel` carries only a positive `R₀` field (`R0`, `R0_pos`) and introduces no separate spectral-overlap or orientation parameters, matching the card's convention that these factors are absorbed into `R₀`. `Forster.forsterModel_R0_pos` is the unpacking lemma for the positivity field."
+    },
+    {
+      "card_statement_zh": "该陈述不包含相干或多发色团效应，也不意味着所有供体—受体对具有同一 `R₀`。",
+      "card_statement_en": "The statement contains no coherent or multichromophore effects and does not imply a universal `R₀` for all donor–acceptor pairs.",
+      "lean_declaration": "Forster.forster_criterion",
+      "mapping_zh": "Lean 工件把 `R₀` 作为 `ForsterModel` 的自由参数，因此不同模型可有不同 `R₀`；相干与多发色团效应没有对应模型，保持在理论卡的非声称范围内，未作为定理断言。",
+      "mapping_en": "The Lean artifact treats `R₀` as a free parameter of `ForsterModel`, so different models may have different `R₀`; coherent and multichromophore effects have no corresponding model and remain within the card's non-claims, not asserted as theorems."
+    },
+    {
+      "card_statement_zh": "Förster 半径是转移概率与供体衰变概率相等的特征距离。",
+      "card_statement_en": "The Förster radius is the characteristic distance at which transfer and donor decay are equally probable.",
+      "lean_declaration": "Forster.forster_rate_criterion",
+      "mapping_zh": "在弱耦合速率桥 `k_T=k_D(R₀/R)^6` 下，`Forster.forster_rate_criterion` 证明 `k_T(R₀)=k_D` 且 `k_T/(k_T+k_D)=1/2`；`Forster.forster_rate_agreement` 进一步证明该速率效率与理论卡闭式效率逐点一致。",
+      "mapping_en": "Under the weak-coupling rate bridge `k_T=k_D(R₀/R)^6`, `Forster.forster_rate_criterion` proves `k_T(R₀)=k_D` and `k_T/(k_T+k_D)=1/2`; `Forster.forster_rate_agreement` further proves pointwise agreement between this rate efficiency and the card's closed-form efficiency."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡直接给出闭式效率 `E(R)=1/(1+(R/R₀)^6)`，但没有从微观偶极—偶极耦合、Fermi 黄金规则或光谱重叠积分推导该闭式。本工件把该闭式作为 Förster 模型的定义，只验证其代数与序结论，不声称微观推导。",
+      "description_en": "The card states the closed-form efficiency `E(R)=1/(1+(R/R₀)^6)` directly but does not derive it from microscopic dipole–dipole coupling, the Fermi golden rule, or the spectral overlap integral. This artifact adopts the closed form as the definition of the Förster model and verifies only its algebraic and order consequences; it does not claim a microscopic derivation.",
+      "affected_results": [
+        "Forster.forster_criterion",
+        "Forster.forster_radius_is_half_transfer_distance",
+        "Forster.forster_efficiency_strictly_decreasing",
+        "Forster.forster_efficiency_bounds"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "为形式化“Förster 半径是转移与供体衰变等概率的距离”，本工件额外采用弱耦合速率桥 `k_T(R)=k_D(R₀/R)^6` 与效率定义 `E=k_T/(k_T+k_D)`。理论卡只直接陈述闭式效率，没有显式给出该速率桥；因此相关结论以 A6 为条件。",
+      "description_en": "To formalize the statement that the Förster radius is the distance where transfer and donor decay are equally probable, this artifact adds the weak-coupling rate bridge `k_T(R)=k_D(R₀/R)^6` and the efficiency definition `E=k_T/(k_T+k_D)`. The card states the closed-form efficiency directly but does not explicitly give this rate bridge, so the related results are conditional on A6.",
+      "affected_results": [
+        "Forster.forster_rate_criterion",
+        "Forster.forster_rate_agreement"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "理论卡把 `R` 称为距离但未显式写出定义域；唯一性只在 `R≥0` 上成立，因为负距离也满足 `(R/R₀)^6=1`，例如 `E(-R₀)=E(R₀)=1/2`。工件把 `R≥0` 作为显式假设 A2，并用 `Forster.witness_negative_distance` 展示定义域限制的必要性。",
+      "description_en": "The card calls `R` a distance but does not explicitly state its domain; uniqueness holds only on `R≥0`, because negative distances also satisfy `(R/R₀)^6=1`, e.g. `E(-R₀)=E(R₀)=1/2`. The artifact makes `R≥0` the explicit assumption A2 and uses `Forster.witness_negative_distance` to exhibit the necessity of the domain restriction.",
+      "affected_results": [
+        "Forster.forster_criterion",
+        "Forster.forster_radius_is_half_transfer_distance",
+        "Forster.forster_efficiency_strictly_decreasing"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "理论卡没有指定具体长度单位或参考态；工件把所有距离放在同一连贯 SI 长度单位下（kernel `Dimension.length`），效率为无量纲量，并明确不做单位换算或数值拟合。",
+      "description_en": "The card does not specify concrete length units or a reference state; the artifact places all distances in one coherent SI length unit (the kernel `Dimension.length`), treats efficiencies as dimensionless, and explicitly performs no unit conversion or numerical fitting.",
+      "affected_results": [
+        "Forster.efficiency",
+        "Forster.modelEfficiency",
+        "Forster.forster_criterion"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Forster.witness_unit_half",
+      "kind": "concrete_evaluation",
+      "detail_zh": "直接计算 `Forster.transferEfficiency 1 1 = 1/(1+1^6) = 1/2`，确认半效率值在具体参数下被取到，而不是空洞蕴含。",
+      "detail_en": "Direct evaluation `Forster.transferEfficiency 1 1 = 1/(1+1^6) = 1/2` confirms the half-efficiency value is attained for concrete parameters, not vacuously true."
+    },
+    {
+      "check": "Forster.witness_twice_radius",
+      "kind": "concrete_evaluation",
+      "detail_zh": "直接计算 `Forster.transferEfficiency 2 1 = 1/(1+2^6) = 1/65`，给出与 `1/2` 不同的具体效率值。",
+      "detail_en": "Direct evaluation `Forster.transferEfficiency 2 1 = 1/(1+2^6) = 1/65` gives a concrete efficiency value different from `1/2`."
+    },
+    {
+      "check": "Forster.witness_strict_decrease",
+      "kind": "strict_inequality_witness",
+      "detail_zh": "`Forster.witness_strict_decrease` 证明 `E(2R₀)<E(R₀)`（取 `R₀=1`，即 `1/65<1/2`），说明效率确实随距离严格下降，而非常数。",
+      "detail_en": "`Forster.witness_strict_decrease` proves `E(2R₀)<E(R₀)` (with `R₀=1`, i.e. `1/65<1/2`), showing that the efficiency really decreases strictly with distance rather than being constant."
+    },
+    {
+      "check": "Forster.witness_zero_separation",
+      "kind": "concrete_evaluation",
+      "detail_zh": "直接计算 `Forster.transferEfficiency 0 1 = 1`，说明效率在零间距处取到上界 1。",
+      "detail_en": "Direct evaluation `Forster.transferEfficiency 0 1 = 1` shows the efficiency attains its upper bound 1 at zero separation."
+    },
+    {
+      "check": "Forster.witness_negative_distance",
+      "kind": "domain_boundary_counterexample",
+      "detail_zh": "直接计算 `Forster.transferEfficiency (-1) 1 = 1/2`，说明若允许负距离，则 `E=1/2` 不再唯一对应 `R=R₀`；这正是唯一性陈述显式要求 `R≥0` 的原因。",
+      "detail_en": "Direct evaluation `Forster.transferEfficiency (-1) 1 = 1/2` shows that if negative distances were allowed, `E=1/2` would no longer uniquely correspond to `R=R₀`; this is precisely why the uniqueness statement explicitly requires `R≥0`."
+    },
+    {
+      "check": "Forster.witness_model_half",
+      "kind": "existence_witness",
+      "detail_zh": "`Forster.unitModel` 是字段完整的 `ForsterModel`（`R₀=1`，正性由 `norm_num` 证明），并且 `Forster.witness_model_half` 证明其自身半径处效率为 `1/2`，从而主定理的前提可满足、结论非空。",
+      "detail_en": "`Forster.unitModel` is a fully populated `ForsterModel` (`R₀=1`, with positivity proved by `norm_num`), and `Forster.witness_model_half` proves the efficiency at its own radius is `1/2`, so the primary theorem's hypotheses are satisfiable and its conclusion is non-vacuous."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "距离使用 kernel 的 `ChemLean.Kernel.Quantity ChemLean.Kernel.Dimension.length` 量纲标注，效率使用 `Dimension.dimensionless`；这复用 `ChemLean.Kernel.Dimensions` 的量纲接口，而不在本地重写量纲系统。",
+      "decision_en": "Distances are tagged with the kernel type `ChemLean.Kernel.Quantity ChemLean.Kernel.Dimension.length` and efficiencies with `Dimension.dimensionless`; this reuses the dimension interface of `ChemLean.Kernel.Dimensions` rather than rewriting a local dimension system."
+    },
+    {
+      "decision_zh": "理论卡的效率公式保留为实值函数 `Forster.transferEfficiency`，使代数证明直接、可审计；带量纲的 `Forster.efficiency` 与 `Forster.modelEfficiency` 只是包装，并通过 `Forster.modelEfficiency_val` 投影回实值公式。",
+      "decision_en": "The card's efficiency formula is kept as the real-valued function `Forster.transferEfficiency`, making the algebraic proofs direct and auditable; the tagged `Forster.efficiency` and `Forster.modelEfficiency` are wrappers that project back to the real formula via `Forster.modelEfficiency_val`."
+    },
+    {
+      "decision_zh": "`ForsterModel` 把正 Förster 半径作为结构字段携带，同时导出字段投影与解包引理 `Forster.forsterModel_R0_pos`，并为主要结论提供显式假设列表，避免把前提藏在结构中而不声明。",
+      "decision_en": "`ForsterModel` carries the positive Förster radius as a structure field, while exporting the field projection and the unpacking lemma `Forster.forsterModel_R0_pos`; the main results also list their explicit assumptions, so no premise is hidden in the structure without declaration."
+    },
+    {
+      "decision_zh": "速率读法 `k_T=k_D(R₀/R)^6` 与 `E=k_T/(k_T+k_D)` 作为本地临时定义登记，并在 `premise_gaps` 中标记为额外模型假设 A6；不把它们写成无条件的理论卡结论。",
+      "decision_en": "The rate reading `k_T=k_D(R₀/R)^6` and `E=k_T/(k_T+k_D)` is registered as local provisional definitions and marked in `premise_gaps` as the added model assumption A6; it is not presented as an unconditional consequence of the card."
+    },
+    {
+      "decision_zh": "理论卡没有 FRET 专用 kernel 接口，因此 FRET 函数全部列为 `provisional_definitions`；`kernel_gaps` 保持为空，因为该专用模型不宜硬塞进跨理论 kernel 缺口。",
+      "decision_en": "The kernel has no FRET-specific interface, so all FRET functions are listed in `provisional_definitions`; `kernel_gaps` is kept empty because this specialized model should not be forced into a cross-theory kernel gap."
+    }
+  ],
+  "units_conventions_zh": "距离 `R` 与 `R₀` 均以 kernel 的 `ChemLean.Kernel.Dimension.length` 量纲标注，取同一连贯 SI 长度单位，因此 `R/R₀` 无量纲；效率以 `ChemLean.Kernel.Dimension.dimensionless` 量纲标注。速率结果中 `k_D`、`k_T` 取同一速率单位。Lean 只做实数代数与序关系推导，不做单位换算、参考态修正或数值拟合。",
+  "units_conventions_en": "Both `R` and `R₀` are tagged with the kernel dimension `ChemLean.Kernel.Dimension.length` and use the same coherent SI length unit, so `R/R₀` is dimensionless; efficiencies are tagged with `ChemLean.Kernel.Dimension.dimensionless`. In the rate results, `k_D` and `k_T` use the same rate unit. Lean performs real algebra and order reasoning only, with no unit conversion, reference-state correction, or numerical fitting.",
+  "limitations": [
+    {
+      "limitation_zh": "工件只处理理论卡的闭式效率模型；不推导微观偶极—偶极耦合、光谱重叠积分或取向因子的具体形式，也不预测任何具体供体—受体对的 `R₀` 数值。",
+      "limitation_en": "The artifact treats only the card's closed-form efficiency model; it does not derive the microscopic dipole–dipole coupling, the spectral overlap integral, or the orientation factor, and it predicts no numerical `R₀` for any concrete donor–acceptor pair."
+    },
+    {
+      "limitation_zh": "工件不包含相干、多发色团、能量迁移或非弱耦合效应；这些效应保持在理论卡的非声称范围内。",
+      "limitation_en": "The artifact includes no coherent, multichromophore, energy-migration, or non-weak-coupling effects; these remain within the card's non-claims."
+    },
+    {
+      "limitation_zh": "速率模型 `k_T=k_D(R₀/R)^6` 是为了表达“等概率”读法而额外加入的桥假设；理论卡直接给出的只是闭式效率，因此速率相关结论以 A6 为条件。",
+      "limitation_en": "The rate model `k_T=k_D(R₀/R)^6` is an added bridge assumption used to express the equal-probability reading; the card directly states only the closed-form efficiency, so the rate-related results are conditional on A6."
+    },
+    {
+      "limitation_zh": "Lean 中所有量均为实数，未进行单位换算、参考态修正或数值拟合；结论是所声明连贯单位制下的代数与序关系定理。",
+      "limitation_en": "All quantities in Lean are real numbers; no unit conversion, reference-state correction, or numerical fitting is performed, and the conclusions are algebraic and order-theoretic theorems in the declared coherent unit system."
+    }
+  ],
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_zh": "主声明 `Forster.forster_criterion` 及所有公开结果经 `#print axioms` 审计仅依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "audit_result_en": "The primary declaration `Forster.forster_criterion` and all public results audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe.",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "pi",
+    "harness_version": "unknown"
+  }
+}
