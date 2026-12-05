@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `fb9dbf7378b77fbffb3375ea84abff81a82df3fd`
-- Generated from commit date: `2026-12-05T21:09:26+08:00`
-- Theories: 104
-- Accepted submissions: 58
+- Source commit: `26e4afad31d79c19c9fa72b1e68d01e6b51ff427`
+- Generated from commit date: `2026-12-05T21:09:50+08:00`
+- Theories: 105
+- Accepted submissions: 59
 - Accepted relation packages: 17
 
 ## Trust and verification
@@ -397,6 +397,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_cbab1bf4c504ccb61df4d3fc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
+
+### TH-000096 · 荧光寿命相量的普适半圆
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_96b5e50d1b3111b851bfe80b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000097 · 多指数衰减的寿命矩与次序关系
 
