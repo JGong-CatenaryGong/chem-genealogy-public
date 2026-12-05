@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b45fe82d90999912e1c3549b105419606c533ff6`
-- Generated from commit date: `2026-12-05T21:02:39+08:00`
-- Theories: 103
-- Accepted submissions: 57
+- Source commit: `fb9dbf7378b77fbffb3375ea84abff81a82df3fd`
+- Generated from commit date: `2026-12-05T21:09:26+08:00`
+- Theories: 104
+- Accepted submissions: 58
 - Accepted relation packages: 17
 
 ## Trust and verification
@@ -226,6 +226,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_898aeef261bd6266d3eab5ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000035 · 量子产率
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_aa22abedb92d9875651ea52b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `hunyuan-hy` | `codebuddy unknown` | mismatch |
 
 ### TH-000038 · Stern–Volmer 猝灭理论
 
