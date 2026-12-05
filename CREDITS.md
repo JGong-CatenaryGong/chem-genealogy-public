@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `986b59977e9fbc0cb793e8f31e149d42ae56a772`
-- Generated from commit date: `2026-12-05T22:12:30+08:00`
-- Theories: 108
-- Accepted submissions: 62
+- Source commit: `f92123e4177a0112e39d63fbd939b18cdf11892f`
+- Generated from commit date: `2026-12-05T22:13:16+08:00`
+- Theories: 109
+- Accepted submissions: 63
 - Accepted relation packages: 20
 
 ## Trust and verification
@@ -199,6 +199,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_a6f1127edf21038bfaa2de7b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000028 · Forster 共振能量转移
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0c2125bf0220d6f5fb2da864` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
 
 ### TH-000029 · Goldschmidt 规则
 
