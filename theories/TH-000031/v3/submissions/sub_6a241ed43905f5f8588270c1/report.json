@@ -1,0 +1,113 @@
+{
+ "theory_no": "TH-000031",
+ "theory_version": 3,
+ "task_id": "job_4c7c5f77deae01f1ed235d69",
+ "formalization_kind": "substantive",
+ "premise_gaps": [
+  {
+   "category": "convention",
+   "description_zh": "卡片原文写“势垒降低量 $B_I-B_S$ 小于 $(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$”，但按卡片自身给出的速率公式，该字面“当且仅当”为假：取 $A_I=A_S=1$、$\\lambda_I=2$、$\\lambda_S=1$、$k_B=T=1$、$\\mathrm{HSO}=1$、$x=0$，则 $k_{IC}=e^{-1/2}<e^{-1/4}=k_{ISC}$，而 $B_I-B_S=1/4>0=$ 阈值（机器检查反例 `ICvsISC.card_literal_form_fails`）。正确的等价关系是 $B_S-B_I<$ 阈值，等价地 $B_I-B_S>-$ 阈值。本工件形式化符号修正后的正确关系，并保留卡片阈值表达式 $(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$ 与全部定义不变；卡片阈值本身不需要修改。",
+   "description_en": "The card writes \"the barrier reduction $B_I-B_S$ is less than $(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$\", but under the card's own rate formulas that literal \"if and only if\" is false: with $A_I=A_S=1$, $\\lambda_I=2$, $\\lambda_S=1$, $k_B=T=1$, $\\mathrm{HSO}=1$, $x=0$, one has $k_{IC}=e^{-1/2}<e^{-1/4}=k_{ISC}$ while $B_I-B_S=1/4>0=$ the threshold (machine-checked counterexample `ICvsISC.card_literal_form_fails`). The correct equivalence is $B_S-B_I<$ threshold, equivalently $B_I-B_S>-$ threshold. This artifact formalizes the sign-corrected relation while keeping the card's threshold expression $(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$ and all definitions unchanged; the threshold itself needs no modification.",
+   "affected_results": [
+    "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff",
+    "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff_barrierReduction_gt",
+    "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff_logPrefactor",
+    "ICvsISC.card_literal_form_fails"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "convention",
+   "description_zh": "卡片以 $k_BT$ 作为热能标度，而 kernel 的 `ArrheniusInterface.rateConstant` 使用 $\\exp(-E_a/(RT))$。为复用 kernel 接口，形式化取 `PhysicalConstants.R := k_B`、`N_A := 1`（每分子能量约定），并用定理 `kIC_eq`、`kISC_eq` 证明所得表达式与卡片公式定义等价。该约定只涉及每摩尔/每分子的单位换算，不改变判据的无量纲比值结构，也不引入经验参数。",
+   "description_en": "The card uses $k_BT$ as the thermal energy scale, whereas the kernel's `ArrheniusInterface.rateConstant` uses $\\exp(-E_a/(RT))$. To reuse the kernel interface, the formalization sets `PhysicalConstants.R := k_B` and `N_A := 1` (per-molecule energy convention), and theorems `kIC_eq` and `kISC_eq` prove that the resulting expressions are definitionally the card's formulas. This convention is only the per-mole/per-molecule unit conversion; it does not change the dimensionless ratio structure of the criterion and introduces no empirical parameters.",
+   "affected_results": [
+    "ICvsISC.TwoChannelModel.kIC_eq",
+    "ICvsISC.TwoChannelModel.kISC_eq",
+    "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff"
+   ],
+   "resolution": "resolved"
+  }
+ ],
+ "main_result": {
+  "declaration": "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`M : TwoChannelModel`：$A_I,A_S,\\lambda_I,\\lambda_S,k_B,T>0$ 且 $\\mathrm{HSO}>0$（A1）。",
+   "势垒 $B_I(x)=(\\lambda_I-x)^2/(4\\lambda_I)$、$B_S(x)=(\\lambda_S-x)^2/(4\\lambda_S)$，两通道在同一 `x` 处比较（A2）。",
+   "速率 $k_{IC}=A_I\\exp(-B_I/(k_BT))$、$k_{ISC}=\\mathrm{HSO}^2A_S\\exp(-B_S/(k_BT))$，阈值 $(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$（A3）。",
+   "速率经由 kernel `ArrheniusInterface` 定义，取 $R:=k_B$、$N_A:=1$ 的每分子能量约定（A4，单位约定）。",
+   "卡片字面方向 $B_I-B_S<$ 阈值为假；主定理使用符号修正的正确关系 $B_S-B_I<$ 阈值（见 `premise_gaps` 与 `ICvsISC.card_literal_form_fails`）。"
+  ],
+  "assumptions_en": [
+   "`M : TwoChannelModel`: $A_I,A_S,\\lambda_I,\\lambda_S,k_B,T>0$ and $\\mathrm{HSO}>0$ (A1).",
+   "The barriers are $B_I(x)=(\\lambda_I-x)^2/(4\\lambda_I)$ and $B_S(x)=(\\lambda_S-x)^2/(4\\lambda_S)$, with both channels compared at the same `x` (A2).",
+   "The rates are $k_{IC}=A_I\\exp(-B_I/(k_BT))$ and $k_{ISC}=\\mathrm{HSO}^2A_S\\exp(-B_S/(k_BT))$, and the threshold is $(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$ (A3).",
+   "The rates are defined through the kernel `ArrheniusInterface` with the per-molecule energy convention $R:=k_B$, $N_A:=1$ (A4, a unit convention).",
+   "The card's literal orientation $B_I-B_S<$ threshold is false; the primary theorem uses the sign-corrected relation $B_S-B_I<$ threshold (see `premise_gaps` and `ICvsISC.card_literal_form_fails`)."
+  ],
+  "summary_zh": "主定理是卡片双通道模型的精确速率比较判据：在全部参数为正的声明模型内，$k_{IC}<k_{ISC}$ 当且仅当 $B_S(x)-B_I(x)<(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$。证明把速率比化为单一指数并利用实对数严格单调性，结论对任意共享坐标 `x` 成立；它不从第一性原理预测 $\\mathrm{HSO}$ 或两个重组能，只是所声明模型的动力学不等式。",
+  "summary_en": "The primary theorem is the exact rate-comparison criterion of the card's two-channel model: within the declared model with positive parameters, $k_{IC}<k_{ISC}$ if and only if $B_S(x)-B_I(x)<(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$. The proof reduces the rate ratio to a single exponential and uses strict monotonicity of the real logarithm; the conclusion holds for every shared coordinate `x`. It does not predict $\\mathrm{HSO}$ or the two reorganization energies from first principles; it is only a kinetic inequality of the declared model."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "设 $A_I,A_S,\\lambda_I,\\lambda_S,k_B,T$ 均为正，令 $B_I(x)=(\\lambda_I-x)^2/(4\\lambda_I)$、$B_S(x)=(\\lambda_S-x)^2/(4\\lambda_S)$、$k_{IC}=A_I\\exp(-B_I/(k_BT))$、$k_{ISC}=\\mathrm{HSO}^2A_S\\exp(-B_S/(k_BT))$，其中 $\\mathrm{HSO}>0$。则 $k_{IC}<k_{ISC}$ 当且仅当势垒降低量 $B_I-B_S$ 小于 $(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$。",
+   "card_statement_en": "Let $A_I,A_S,\\lambda_I,\\lambda_S,k_B,T$ be positive, and let $B_I(x)=(\\lambda_I-x)^2/(4\\lambda_I)$, $B_S(x)=(\\lambda_S-x)^2/(4\\lambda_S)$, $k_{IC}=A_I\\exp(-B_I/(k_BT))$, and $k_{ISC}=\\mathrm{HSO}^2A_S\\exp(-B_S/(k_BT))$ with $\\mathrm{HSO}>0$. Then $k_{IC}<k_{ISC}$ if and only if the barrier reduction $B_I-B_S$ is less than $(k_BT)[2\\ln(\\mathrm{HSO})+\\ln(A_S/A_I)]$.",
+   "lean_declaration": "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff",
+   "mapping_zh": "`TwoChannelModel` 逐字承载卡片的正性假设；`barrierIC`、`barrierISC` 按卡片公式定义；`kIC`、`kISC` 经 kernel `ArrheniusInterface` 复用定义，并由 `kIC_eq`、`kISC_eq` 展开为卡片速率公式；`threshold` 按卡片阈值定义。主定理 `kIC_lt_kISC_iff` 的右端是 $B_S(x)-B_I(x)<$ `threshold`，即 $B_I-B_S>$ 阈值的相反数；这是对卡片字面方向 $B_I-B_S<$ 阈值的符号修正。修正的必要性由 `ICvsISC.card_literal_form_fails` 机器检查：在 $A_I=A_S=1$、$\\lambda_I=2$、$\\lambda_S=1$、$k_B=T=1$、$\\mathrm{HSO}=1$、$x=0$ 上 $k_{IC}<k_{ISC}$ 成立而 $B_I-B_S<$ 阈值不成立。",
+   "mapping_en": "`TwoChannelModel` carries the card's positivity assumptions verbatim; `barrierIC` and `barrierISC` are the card's barrier formulas; `kIC` and `kISC` are defined by reusing the kernel `ArrheniusInterface` and are unfolded to the card's rate formulas by `kIC_eq` and `kISC_eq`; `threshold` is the card's threshold. The right-hand side of the primary theorem `kIC_lt_kISC_iff` is $B_S(x)-B_I(x)<$ `threshold`, i.e. $B_I-B_S>$ the negative of the threshold; this is the sign correction of the card's literal orientation $B_I-B_S<$ threshold. The necessity of the correction is machine-checked by `ICvsISC.card_literal_form_fails`: with $A_I=A_S=1$, $\\lambda_I=2$, $\\lambda_S=1$, $k_B=T=1$, $\\mathrm{HSO}=1$, $x=0$, one has $k_{IC}<k_{ISC}$ while $B_I-B_S<$ threshold fails."
+  },
+  {
+   "card_statement_zh": "卡片使用势垒降低量 $B_I-B_S$ 表述条件。",
+   "card_statement_en": "The card phrases the condition in terms of the barrier reduction $B_I-B_S$.",
+   "lean_declaration": "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff_barrierReduction_gt",
+   "mapping_zh": "`barrierReduction` 按卡片定义取 $B_I-B_S$；该等价定理把主判据改写为 $-\\,$`threshold` $<$ `barrierReduction x`，即势垒降低量大于阈值的相反数。结合 `kIC_lt_kISC_iff_logPrefactor`，这给出卡片“条件”的物理读数：势垒降低量必须超过前因子惩罚 $(k_BT)\\ln(A_I/(\\mathrm{HSO}^2A_S))$。",
+   "mapping_en": "`barrierReduction` is the card's $B_I-B_S$; this equivalent theorem rewrites the primary criterion as $-\\,$`threshold` $<$ `barrierReduction x`, i.e. the barrier reduction exceeds the negative of the threshold. Together with `kIC_lt_kISC_iff_logPrefactor`, this gives the physical reading of the card's condition: the barrier reduction must exceed the prefactor penalty $(k_BT)\\ln(A_I/(\\mathrm{HSO}^2A_S))$."
+  },
+  {
+   "card_statement_zh": "两个速率常数由 $k_{IC}=A_I\\exp(-B_I/(k_BT))$ 与 $k_{ISC}=\\mathrm{HSO}^2A_S\\exp(-B_S/(k_BT))$ 给出，比较 $k_{IC}<k_{ISC}$。",
+   "card_statement_en": "The two rate constants are $k_{IC}=A_I\\exp(-B_I/(k_BT))$ and $k_{ISC}=\\mathrm{HSO}^2A_S\\exp(-B_S/(k_BT))$, and one compares $k_{IC}<k_{ISC}$.",
+   "lean_declaration": "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff_logRatio",
+   "mapping_zh": "`kIC_eq`、`kISC_eq` 把两个速率展开为卡片公式；`kIC_lt_kISC_iff_logRatio` 用实指数/对数严格单调性证明 $k_{IC}<k_{ISC}$ 等价于 $B_S(x)-B_I(x)<(k_BT)\\ln(\\mathrm{HSO}^2A_S/A_I)$。再由 `log_threshold_eq` 得到卡片阈值表达式，即主定理 `kIC_lt_kISC_iff`。",
+   "mapping_en": "`kIC_eq` and `kISC_eq` unfold the two rates to the card's formulas; `kIC_lt_kISC_iff_logRatio` uses strict monotonicity of the real exponential/logarithm to prove that $k_{IC}<k_{ISC}$ is equivalent to $B_S(x)-B_I(x)<(k_BT)\\ln(\\mathrm{HSO}^2A_S/A_I)$. The identity `log_threshold_eq` then gives the card's threshold expression, i.e. the primary theorem `kIC_lt_kISC_iff`."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "ICvsISC.TwoChannelModel.kIC_lt_kISC_iff",
+   "kind": "not_definitional",
+   "detail_zh": "主定理不是定义展开：证明先把两个速率之比化为 $\\exp((B_S-B_I)/(k_BT))$，再用 `Real.log_lt_log_iff` 取对数、用 `Real.log_mul`/`Real.log_div`/`Real.log_pow` 化简，并用 `div_lt_iff₀` 乘以正数 $k_BT$。结论 $B_S-B_I<(k_BT)[\\cdots]$ 没有出现在任何假设中，是实质的指数/对数代数定理。",
+   "detail_en": "The primary theorem is not a definitional unfolding: the proof reduces the ratio of the two rates to $\\exp((B_S-B_I)/(k_BT))$, takes logarithms with `Real.log_lt_log_iff`, simplifies with `Real.log_mul`/`Real.log_div`/`Real.log_pow`, and multiplies by the positive $k_BT$ using `div_lt_iff₀`. The conclusion $B_S-B_I<(k_BT)[\\cdots]$ appears in no hypothesis and is a substantive exponential/logarithmic theorem."
+  },
+  {
+   "check": "ICvsISC.barrierWitness_kIC_lt_kISC",
+   "kind": "witness",
+   "detail_zh": "具体见证（满足判据）：$A_I=A_S=1$、$\\lambda_I=2$、$\\lambda_S=1$、$k_B=T=1$、$\\mathrm{HSO}=1$、$x=0$。此时 $B_I(0)=1/2$、$B_S(0)=1/4$、$k_{IC}(0)=e^{-1/2}<e^{-1/4}=k_{ISC}(0)$，且 $B_S-B_I=-1/4<0=$ 阈值（`barrierWitness_condition`）。",
+   "detail_en": "Concrete witness satisfying the criterion: $A_I=A_S=1$, $\\lambda_I=2$, $\\lambda_S=1$, $k_B=T=1$, $\\mathrm{HSO}=1$, $x=0$. Then $B_I(0)=1/2$, $B_S(0)=1/4$, $k_{IC}(0)=e^{-1/2}<e^{-1/4}=k_{ISC}(0)$, and $B_S-B_I=-1/4<0=$ the threshold (`barrierWitness_condition`)."
+  },
+  {
+   "check": "ICvsISC.hsoWitness_kIC_lt_kISC",
+   "kind": "witness",
+   "detail_zh": "前因子见证：$\\lambda_I=\\lambda_S=1$（两个势垒相等）、$\\mathrm{HSO}=2$、其余为 1。此时 $\\mathrm{HSO}^2A_S=4>A_I$ 使 $k_{IC}(0)<k_{ISC}(0)$，而判据右端 $0<2\\ln2$ 成立（`hsoWitness_condition`）。说明即使势垒降低量为零，系间窜越也可因前因子而更快。",
+   "detail_en": "Prefactor witness: $\\lambda_I=\\lambda_S=1$ (equal barriers), $\\mathrm{HSO}=2$, all others 1. Then $\\mathrm{HSO}^2A_S=4>A_I$ makes $k_{IC}(0)<k_{ISC}(0)$, and the right-hand side of the criterion, $0<2\\ln2$, holds (`hsoWitness_condition`). Thus intersystem crossing can be faster through the prefactor even with zero barrier reduction."
+  },
+  {
+   "check": "ICvsISC.penaltyWitness_not_lt",
+   "kind": "counterexample",
+   "detail_zh": "失败见证（非空性）：$A_I=4$、$A_S=\\mathrm{HSO}=1$、$\\lambda_I=\\lambda_S=1$。两个势垒相等，但 $k_{IC}(0)=4e^{-1/4}>e^{-1/4}=k_{ISC}(0)$，且判据右端 $0<\\ln(1/4)<0$ 不成立（`penaltyWitness_condition_false`）。说明主判据不是恒真命题，前因子惩罚确实可以阻止系间窜越占优。",
+   "detail_en": "Failure witness (non-vacuity): $A_I=4$, $A_S=\\mathrm{HSO}=1$, $\\lambda_I=\\lambda_S=1$. The barriers are equal, but $k_{IC}(0)=4e^{-1/4}>e^{-1/4}=k_{ISC}(0)$, and the right-hand side of the criterion, $0<\\ln(1/4)<0$, fails (`penaltyWitness_condition_false`). Thus the primary criterion is not a tautology; the prefactor penalty can indeed prevent intersystem crossing from dominating."
+  },
+  {
+   "check": "ICvsISC.card_literal_form_fails",
+   "kind": "counterexample",
+   "detail_zh": "符号缺口见证：在 `barrierWitness` 上，$k_{IC}<k_{ISC}$ 成立，而卡片字面形式 $B_I-B_S<$ 阈值不成立（$B_I-B_S=1/4>0=$ 阈值）。这机器检查了卡片字面方向为假，并支持 `premise_gaps` 中记录的符号约定修正。",
+   "detail_en": "Sign-gap witness: on `barrierWitness`, $k_{IC}<k_{ISC}$ holds while the card's literal form $B_I-B_S<$ threshold fails ($B_I-B_S=1/4>0=$ the threshold). This machine-checks that the card's literal orientation is false and supports the sign-convention correction recorded in `premise_gaps`."
+  }
+ ],
+ "kernel_gaps": [],
+ "definition_decisions_zh": "内转换与系间窜越的速率常数按卡片公式定义，但实现上复用 kernel 已有的 `ChemLean.Kernel.ArrheniusInterface`：每个通道构造一个 Arrhenius 接口（前因子、势垒、正性证明），速率由 `rateConstant` 给出，因此没有本地重写 Arrhenius 速率概念。系间窜越的 $\\mathrm{HSO}^2A_S$ 作为该通道的前因子并入接口。为把 kernel 的 $R$ 与卡片 $k_B$ 对齐，取 `PhysicalConstants.R := k_B`、`N_A := 1`，其余常数字段取 1 仅为满足接口。两通道在同一坐标 $x$ 处比较（卡片定义 B_I(x)、B_S(x) 的自然读法）。",
+ "definition_decisions_en": "The internal-conversion and intersystem-crossing rate constants follow the card's formulas, but the implementation reuses the kernel's existing `ChemLean.Kernel.ArrheniusInterface`: each channel is an Arrhenius interface (prefactor, barrier, positivity proof) whose rate is given by `rateConstant`, so the Arrhenius rate concept is not rewritten locally. The intersystem-crossing factor $\\mathrm{HSO}^2A_S$ is absorbed as that channel's prefactor. To align the kernel's $R$ with the card's $k_B$, we set `PhysicalConstants.R := k_B` and `N_A := 1`; the remaining constant fields are set to 1 only to fill the interface. Both channels are compared at the same coordinate $x$ (the natural reading of the card's $B_I(x)$, $B_S(x)$).",
+ "units_conventions_zh": "所有量在形式化中都是实数，采用“每分子”能量约定：$\\lambda_I,\\lambda_S,B_I,B_S$ 与 $k_BT$ 为能量，$k_B$ 为能量/温度，$T$ 为温度，$x$ 与 $\\lambda$ 同单位（能量/驱动力）；$A_I,A_S$ 具有速率常数单位，$\\mathrm{HSO}$ 无量纲，因此 $\\mathrm{HSO}^2A_S$ 仍为速率常数单位。判据只涉及无量纲比值 $\\mathrm{HSO}^2A_S/A_I$ 的对数以及能量差与 $k_BT$ 的比较，故与每摩尔/每分子的整体单位换算无关。复用 kernel 的 `ArrheniusInterface` 时取 `PhysicalConstants.R := k_B`、`N_A := 1`（其余常数字段取 1，仅为满足接口），即把 $k_BT$ 作为热能标度；该约定记录在 `premise_gaps`（A4）。",
+ "units_conventions_en": "All quantities are real numbers in the formalization, in the per-molecule energy convention: $\\lambda_I,\\lambda_S,B_I,B_S$ and $k_BT$ are energies, $k_B$ is energy/temperature, $T$ is a temperature, and $x$ has the same unit as the $\\lambda$'s (energy/driving force); $A_I,A_S$ carry rate-constant units, $\\mathrm{HSO}$ is dimensionless, so $\\mathrm{HSO}^2A_S$ still carries rate-constant units. The criterion involves only the logarithm of the dimensionless ratio $\\mathrm{HSO}^2A_S/A_I$ and the comparison of an energy difference with $k_BT$, so it is independent of an overall per-mole/per-molecule unit conversion. When reusing the kernel's `ArrheniusInterface`, we set `PhysicalConstants.R := k_B` and `N_A := 1` (the remaining constant fields are set to 1 only to fill the interface), i.e. $k_BT$ is the thermal energy scale; this convention is recorded as A4 in `premise_gaps`.",
+ "limitations_zh": "本工件只形式化卡片声明的双通道 Arrhenius 型动力学判据：它不预测 $\\mathrm{HSO}$、前因子或两个重组能，不包含量子隧穿、非绝热效应、振动耦合或其它衰减通道，也不声称卡片阈值以外的条件。判据对任意 $\\mathrm{HSO}>0$ 成立，不要求 $\\mathrm{HSO}<1$；两通道在共享坐标 $x$ 处比较。卡片字面方向与正确方向相差一个符号，需按 `premise_gaps` 的说明阅读。",
+ "limitations_en": "This artifact formalizes only the card's declared two-channel Arrhenius-type kinetic criterion: it does not predict $\\mathrm{HSO}$, the prefactors or the two reorganization energies, and it includes no quantum tunnelling, nonadiabatic effects, vibrational coupling or other decay channels, nor does it assert conditions beyond the card's threshold. The criterion holds for every $\\mathrm{HSO}>0$ and does not require $\\mathrm{HSO}<1$; the two channels are compared at a shared coordinate $x$. The card's literal orientation differs from the correct one by a sign and should be read together with `premise_gaps`."
+}
