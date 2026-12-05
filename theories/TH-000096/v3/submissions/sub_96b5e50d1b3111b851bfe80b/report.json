@@ -1,0 +1,158 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡只声明 `τ>0`，未显式声明强度幅度 `I0` 的符号。`g,s` 的定义是归一化比值 `∫.../∫I`；若 `I0=0`，归一化积分 `I0 τ` 为零，Lean 的除法约定会给出 `0` 而不是卡片公式 `1/(1+(ωτ)²)`。工件把 `0 < I0` 作为显式假设 `hI0`，未藏入结构。",
+      "description_en": "The card only states `τ>0` and does not explicitly state the sign of the intensity amplitude `I0`. The definitions of `g,s` are normalized ratios `∫.../∫I`; if `I0=0`, the normalizing integral `I0 τ` vanishes and Lean's division convention gives `0`, not the card's formula `1/(1+(ωτ)²)`. The artifact carries `0 < I0` as the explicit hypothesis `hI0`, not hidden in a structure.",
+      "affected_results": [
+        "PHASOR.single_exponential_phasor_eq",
+        "PHASOR.single_exponential_phasor_on_semicircle",
+        "PHASOR.nontriviality_unit_phasor_values"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片声称 `s ≥ 0`。由 `s = ωτ/(1+(ωτ)²)` 可知，`s` 的符号与 `ω` 相同；若允许负的角频率，则 `s<0`。物理上角频率取非负，工件把 `0 ≤ ω` 作为显式符号约定/假设 `hω`，未隐藏。",
+      "description_en": "The card claims `s ≥ 0`. From `s = ωτ/(1+(ωτ)²)`, the sign of `s` is the sign of `ω`; a negative angular frequency would give `s<0`. Physically the angular frequency is nonnegative, and the artifact carries `0 ≤ ω` as the explicit sign convention/hypothesis `hω`, not hidden.",
+      "affected_results": [
+        "PHASOR.single_exponential_phasor_on_semicircle",
+        "PHASOR.singlePhasor_semicircle",
+        "PHASOR.singlePhasor_mem_disk",
+        "PHASOR.mixture_of_single_exponentials_mem_disk",
+        "PHASOR.nontriviality_unit_phasor_values"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片说“任意有限非负混合”，但混合权重作为强度分数或凸组合系数必须归一：`∑ i, w i = 1`。工件把非负与归一化拆成显式假设 `hw` 与 `hsum`；没有把归一化藏进 `mixturePhasor` 的定义（`Finset.centerMass` 本身允许任意非零总权重）。",
+      "description_en": "The card says “any finite nonnegative mixture”, but mixture weights used as intensity fractions or convex-combination coefficients must be normalized: `∑ i, w i = 1`. The artifact splits nonnegativity and normalization into the explicit hypotheses `hw` and `hsum`; normalization is not hidden in the definition of `mixturePhasor` (`Finset.centerMass` itself allows any nonzero total weight).",
+      "affected_results": [
+        "PHASOR.mixture_phasor_mem_convexHull",
+        "PHASOR.mixture_phasor_mem_disk",
+        "PHASOR.mixture_of_single_exponentials_mem_convexHull",
+        "PHASOR.mixture_of_single_exponentials_mem_disk"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确要求在应用理想衰减结论前扣除仪器响应和背景。工件不建模仪器响应函数或背景信号，只对理想的 `I(t)=I0 exp(-t/τ)` 作声称，并在 kernel 约定 `fluorescenceConvention` 中记录该适用条件。因此这些结论不能直接用于未校正的测量数据。",
+      "description_en": "The card explicitly requires instrument response and background to be removed before applying the ideal-decay conclusions. The artifact does not model the instrument response function or background signal; it only makes claims for the ideal `I(t)=I0 exp(-t/τ)` and records the applicability condition in the kernel convention `fluorescenceConvention`. The conclusions therefore do not apply directly to uncorrected measured data.",
+      "affected_results": [
+        "PHASOR.measuredPhasor",
+        "PHASOR.single_exponential_phasor_on_semicircle",
+        "PHASOR.mixture_of_single_exponentials_mem_disk"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片说单指数相量“位于普适半圆上”，混合相量“位于同一圆盘内”。工件把“半圆”形式化为上半圆弧上的点（`s≥0` 且圆方程），把“同一圆盘”形式化为以 `(1/2,0)` 为圆心、半径 `1/2` 的闭圆盘 `phasorDisk`。不额外声称混合相量仍落在上半圆弧本身；只声称落在圆盘内。",
+      "description_en": "The card says the single-exponential phasor lies “on the universal semicircle” and a mixture lies “inside the same circular disk”. The artifact formalizes the semicircle as points on the upper arc (`s≥0` plus the circle equation) and the disk as the closed disk `phasorDisk` centered at `(1/2,0)` with radius `1/2`. It does not additionally claim that a mixture stays on the upper arc itself; only disk membership is claimed.",
+      "affected_results": [
+        "PHASOR.single_exponential_phasor_on_semicircle",
+        "PHASOR.mixture_phasor_mem_disk",
+        "PHASOR.mixture_of_single_exponentials_mem_disk"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "PHASOR.single_exponential_phasor_on_semicircle",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`I0 : ℝ` 且 `0 < I0`（A2，保证归一化积分非零）",
+      "`τ : ℝ` 且 `0 < τ`（A1，寿命为正）",
+      "`ω : ℝ` 且 `0 ≤ ω`（A3，角频率非负以保证 `s ≥ 0`）",
+      "衰减为理想单指数 `I(t)=I0 exp(-t/τ)`；仪器响应与背景已按 `fluorescenceConvention` 扣除（A6）"
+    ],
+    "assumptions_en": [
+      "`I0 : ℝ` with `0 < I0` (A2, ensuring the normalizing integral is nonzero)",
+      "`τ : ℝ` with `0 < τ` (A1, positive lifetime)",
+      "`ω : ℝ` with `0 ≤ ω` (A3, nonnegative angular frequency ensuring `s ≥ 0`)",
+      "The decay is the ideal single exponential `I(t)=I0 exp(-t/τ)`; instrument response and background are removed according to `fluorescenceConvention` (A6)"
+    ],
+    "summary_zh": "对正幅度、正寿命的单指数荧光衰减，测量相量的两个归一化矩满足 `g = 1/(1+(ωτ)²)` 与 `s = ωτ/(1+(ωτ)²)`，从而 `(g-1/2)²+s² = 1/4`、`0 < g ≤ 1`、`s ≥ 0`；该半圆与寿命和调制频率无关。",
+    "summary_en": "For a single-exponential fluorescence decay with positive amplitude and positive lifetime, the two normalized moments of the measured phasor satisfy `g = 1/(1+(ωτ)²)` and `s = ωτ/(1+(ωτ)²)`, hence `(g-1/2)²+s² = 1/4`, `0 < g ≤ 1`, and `s ≥ 0`; this semicircle is independent of lifetime and modulation frequency."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对 `I(t)=I0 exp(-t/τ)`（`τ>0`）定义 `g=∫I cos(ωt)dt/∫I dt` 与 `s=∫I sin(ωt)dt/∫I dt`。",
+      "card_statement_en": "For `I(t)=I0 exp(-t/τ)` with `τ>0`, define `g=∫I cos(ωt)dt/∫I dt` and `s=∫I sin(ωt)dt/∫I dt`.",
+      "lean_declaration": "PHASOR.measuredPhasor",
+      "mapping_zh": "`measuredPhasor I0 τ ω = mkPhasor (cosInt I0 τ ω / normInt I0 τ) (sinInt I0 τ ω / normInt I0 τ)`，其中 `cosInt`、`sinInt`、`normInt` 分别是三个 `Ioi 0` 上的 Lebesgue 积分。",
+      "mapping_en": "`measuredPhasor I0 τ ω = mkPhasor (cosInt I0 τ ω / normInt I0 τ) (sinInt I0 τ ω / normInt I0 τ)`, where `cosInt`, `sinInt`, `normInt` are the three Lebesgue integrals over `Ioi 0`."
+    },
+    {
+      "card_statement_zh": "则 `g=1/[1+(ωτ)²]`、`s=ωτ/[1+(ωτ)²]`。",
+      "card_statement_en": "Then `g=1/[1+(ωτ)²]` and `s=ωτ/[1+(ωτ)²]`.",
+      "lean_declaration": "PHASOR.single_exponential_phasor_eq",
+      "mapping_zh": "先计算复积分 `∫₀^∞ I0 exp((-1/τ+iω)t)dt = I0 * (-1/(-1/τ+iω))`，再取实部与虚部得到 `cosInt = I0 τ/(1+(ωτ)²)`、`sinInt = I0 τ (ωτ)/(1+(ωτ)²)`；除以 `normInt=I0 τ` 得两个公式。",
+      "mapping_en": "First evaluate the complex integral `∫₀^∞ I0 exp((-1/τ+iω)t)dt = I0 * (-1/(-1/τ+iω))`, then take real and imaginary parts to get `cosInt = I0 τ/(1+(ωτ)²)` and `sinInt = I0 τ (ωτ)/(1+(ωτ)²)`; dividing by `normInt=I0 τ` gives the two formulas."
+    },
+    {
+      "card_statement_zh": "且 `(g-1/2)²+s²=1/4`，其中 `0<g≤1`、`s≥0`。",
+      "card_statement_en": "And `(g-1/2)²+s²=1/4`, with `0<g≤1` and `s≥0`.",
+      "lean_declaration": "PHASOR.single_exponential_phasor_on_semicircle",
+      "mapping_zh": "主定理的第三个合取项给出圆方程；随后三项分别给出 `0 < g`、`g ≤ 1`、`0 ≤ s`。证明使用 `single_exponential_phasor_eq` 与纯代数估计 `singlePhasor_semicircle`。",
+      "mapping_en": "The third conjunct of the main theorem gives the circle equation; the following three conjuncts give `0 < g`, `g ≤ 1`, and `0 ≤ s`. The proof uses `single_exponential_phasor_eq` and the purely algebraic estimate `singlePhasor_semicircle`."
+    },
+    {
+      "card_statement_zh": "任意有限非负多指数混合的相量属于相应半圆点的凸包。",
+      "card_statement_en": "Every finite nonnegative mixture of such decays has a phasor in the convex hull of the corresponding semicircle points.",
+      "lean_declaration": "PHASOR.mixture_of_single_exponentials_mem_convexHull",
+      "mapping_zh": "对有限指标集 `ι`、非负归一化权重 `w` 与每个分量半圆点 `singlePhasor (τ i) (ω i)`，`mixturePhasor w ...` 是 `Finset.univ.centerMass`，由 `Finset.centerMass_mem_convexHull` 得它属于 `convexHull ℝ (Set.range ...)`。",
+      "mapping_en": "For a finite index type `ι`, nonnegative normalized weights `w`, and component semicircle points `singlePhasor (τ i) (ω i)`, `mixturePhasor w ...` is `Finset.univ.centerMass`; `Finset.centerMass_mem_convexHull` yields membership in `convexHull ℝ (Set.range ...)`."
+    },
+    {
+      "card_statement_zh": "因而混合相量位于同一圆盘内。",
+      "card_statement_en": "Therefore the mixture lies inside the same circular disk.",
+      "lean_declaration": "PHASOR.mixture_of_single_exponentials_mem_disk",
+      "mapping_zh": "对每个分量使用 `singlePhasor_mem_disk`，再对闭圆盘 `phasorDisk = Metric.closedBall semicircleCenter (1/2)` 使用 `convex_closedBall` 与 `Convex.centerMass_mem`。",
+      "mapping_en": "Apply `singlePhasor_mem_disk` to each component, then use `convex_closedBall` and `Convex.centerMass_mem` for the closed disk `phasorDisk = Metric.closedBall semicircleCenter (1/2)`."
+    },
+    {
+      "card_statement_zh": "应用这些理想衰减结论前，必须扣除仪器响应和背景。",
+      "card_statement_en": "Instrument response and background must be removed before applying these ideal-decay conclusions.",
+      "lean_declaration": "PHASOR.fluorescenceConvention",
+      "mapping_zh": "`fluorescenceConvention : ChemLean.Kernel.QuantityConvention` 的 `reference` 字段写明“ideal single-exponential decay after instrument-response and background removal”；工件不形式化仪器响应卷积或背景扣除算法，只在适用域上作理想衰减声称。",
+      "mapping_en": "The `reference` field of `fluorescenceConvention : ChemLean.Kernel.QuantityConvention` states “ideal single-exponential decay after instrument-response and background removal”; the artifact does not formalize instrument-response convolution or background-subtraction algorithms and only claims ideal decay within that scope."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "PHASOR.nontriviality_unit_phasor_values",
+      "kind": "value_witness",
+      "detail_zh": "取 `I0=τ=ω=1`，定理 `single_exponential_phasor_eq` 给出 `measuredPhasor 1 1 1 = singlePhasor 1 1`，并进一步计算出 `phasorG = 1/2`、`phasorS = 1/2`。这说明主定理的积分公式确实给出非端点的半圆点，而不是仅由定义展开或所有点都退化为 `(1,0)`。",
+      "detail_en": "Taking `I0=τ=ω=1`, the theorem `single_exponential_phasor_eq` gives `measuredPhasor 1 1 1 = singlePhasor 1 1`, and direct computation yields `phasorG = 1/2` and `phasorS = 1/2`. This shows the main integral formula really produces a non-endpoint semicircle point, rather than being a mere definitional unfolding or a degenerate case where all points are `(1,0)`."
+    },
+    {
+      "check": "PHASOR.nontriviality_two_point_mixture",
+      "kind": "strict_inequality_witness",
+      "detail_zh": "对两个半圆点 `singlePhasor 1 0 = (1,0)` 与 `singlePhasor 1 1 = (1/2,1/2)` 取权重 `(1/2,1/2)`，计算得混合相量 `(3/4,1/4)`；其圆盘松弛量为 `(1/4)²+(1/4)²=1/8<1/4`。这说明混合确实进入圆盘内部，且圆盘成员性不是所有点都落在边界上的退化陈述。",
+      "detail_en": "For the two semicircle points `singlePhasor 1 0 = (1,0)` and `singlePhasor 1 1 = (1/2,1/2)` with weights `(1/2,1/2)`, the mixture is computed to be `(3/4,1/4)`; its disk slack is `(1/4)²+(1/4)²=1/8<1/4`. This shows the mixture genuinely enters the interior of the disk and that disk membership is not the degenerate statement that all points stay on the boundary."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "复用 Mathlib 的 `EuclideanSpace ℝ (Fin 2)` 作为相量平面，而不是自定义二维范数，这样普适半圆所在圆盘就是标准 Euclid 闭圆盘，可直接使用 `convex_closedBall` 与 `Convex.centerMass_mem`。",
+      "decision_en": "Reuse Mathlib's `EuclideanSpace ℝ (Fin 2)` as the phasor plane instead of defining a custom two-dimensional norm, so the universal-semicircle disk is the standard Euclidean closed disk and `convex_closedBall` and `Convex.centerMass_mem` apply directly."
+    },
+    {
+      "decision_zh": "把复积分写成 `cf I0 τ ω t = I0 * exp((α τ ω) * t)`，其中 `α = -1/τ + iω`；这样 `integral_exp_mul_complex_Ioi` 直接给出闭式，再用 `integral_re`、`integral_im` 取得两个实矩。",
+      "decision_en": "Write the complex integral as `cf I0 τ ω t = I0 * exp((α τ ω) * t)` with `α = -1/τ + iω`; then `integral_exp_mul_complex_Ioi` gives the closed form directly, and `integral_re`/`integral_im` extract the two real moments."
+    },
+    {
+      "decision_zh": "混合相量用 `Finset.centerMass` 定义，而不是直接定义成 `∑ w_i p_i`；这样凸包与圆盘的凸性引理可直接使用。另以 `mixturePhasor_eq_sum` 证明当 `∑w_i=1` 时它确实等于卡片所要求的凸组合。",
+      "decision_en": "Define the mixture phasor using `Finset.centerMass` rather than directly as `∑ w_i p_i`, so convex-hull and disk-convexity lemmas apply directly. The lemma `mixturePhasor_eq_sum` then proves that it indeed equals the card's convex combination when `∑w_i=1`."
+    }
+  ],
+  "units_conventions_zh": "相量 `(g,s)` 为无量纲量；`g` 与 `s` 都是归一化强度矩（分别除以 `∫ I(t)dt`）。时间 `t` 与寿命 `τ` 使用同一时间单位，角频率 `ω` 使用与该时间单位互逆的弧度角频率；`I0` 与 `I(t)` 使用同一强度单位。理论公式与单位制无关，工件在相干 SI 下解释。",
+  "units_conventions_en": "The phasor `(g,s)` is dimensionless; both `g` and `s` are intensity moments normalized by `∫ I(t)dt`. Time `t` and lifetime `τ` use the same time unit, and `ω` is the angular frequency in inverse of that unit (radians per unit time); `I0` and `I(t)` use the same intensity unit. The formulas are unit-system independent and are interpreted in coherent SI here.",
+  "limitations_zh": "工件只处理理想单指数衰减与其有限非负归一化混合；不建模仪器响应卷积、背景扣除、多指数拟合算法、噪声或测量不确定度。混合只声称落在闭圆盘内，不声称仍落在上半圆弧上。",
+  "limitations_en": "The artifact only treats ideal single-exponential decays and their finite nonnegative normalized mixtures; it does not model instrument-response convolution, background subtraction, multi-exponential fitting algorithms, noise, or measurement uncertainty. The mixture is only claimed to lie in the closed disk, not on the upper semicircle arc itself."
+}

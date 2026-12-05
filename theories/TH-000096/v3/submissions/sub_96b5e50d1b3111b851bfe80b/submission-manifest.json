@@ -1,0 +1,557 @@
+{
+  "abbreviation": "PHASOR",
+  "agent_disclosure": {
+    "harness": "pi",
+    "harness_version": "1.8.0",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "All main theorems and public checks audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe.",
+    "audit_result_zh": "所有主定理与公开检查经 `#print axioms` 审计仅依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "PHASOR.alpha_re",
+      "PHASOR.alpha_re_neg",
+      "PHASOR.alpha_ne_zero",
+      "PHASOR.decay_integral",
+      "PHASOR.cf_integrable",
+      "PHASOR.cosInt_eq_re",
+      "PHASOR.sinInt_eq_im",
+      "PHASOR.complexMoment_eq",
+      "PHASOR.invalpha_re",
+      "PHASOR.invalpha_im",
+      "PHASOR.cosInt_formula",
+      "PHASOR.sinInt_formula",
+      "PHASOR.singleG_pos",
+      "PHASOR.singleG_le_one",
+      "PHASOR.singleS_nonneg",
+      "PHASOR.singlePhasor_semicircle",
+      "PHASOR.mkPhasor_mem_disk",
+      "PHASOR.singlePhasor_mem_disk",
+      "PHASOR.mixturePhasor_eq_sum"
+    ],
+    "definitions": [
+      "PHASOR.Phasor",
+      "PHASOR.mkPhasor",
+      "PHASOR.phasorG",
+      "PHASOR.phasorS",
+      "PHASOR.semicircleCenter",
+      "PHASOR.phasorDisk",
+      "PHASOR.alpha",
+      "PHASOR.decay",
+      "PHASOR.normInt",
+      "PHASOR.cosInt",
+      "PHASOR.sinInt",
+      "PHASOR.cf",
+      "PHASOR.measuredPhasor",
+      "PHASOR.singleG",
+      "PHASOR.singleS",
+      "PHASOR.singlePhasor",
+      "PHASOR.mixturePhasor",
+      "PHASOR.fluorescenceConvention"
+    ],
+    "main_theorems": [
+      "PHASOR.single_exponential_phasor_eq",
+      "PHASOR.single_exponential_phasor_on_semicircle",
+      "PHASOR.mixture_phasor_mem_convexHull",
+      "PHASOR.mixture_phasor_mem_disk",
+      "PHASOR.mixture_of_single_exponentials_mem_convexHull",
+      "PHASOR.mixture_of_single_exponentials_mem_disk"
+    ],
+    "nontriviality_checks": [
+      "PHASOR.nontriviality_unit_phasor_values",
+      "PHASOR.nontriviality_two_point_mixture"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Positive lifetime: `τ > 0`.",
+        "statement_zh": "寿命为正：`τ > 0`。"
+      },
+      {
+        "id": "A2",
+        "source": "gap",
+        "statement_en": "Positive decay amplitude: `I0 > 0`. The card only writes `I(t)=I0 exp(-t/τ)`; the ratio definition needs the normalizing integral `I0 τ` to be nonzero, so the artifact carries `0 < I0` as an explicit hypothesis.",
+        "statement_zh": "衰减幅度为正：`I0 > 0`。理论卡只写 `I(t)=I0 exp(-t/τ)`；比值定义需要归一化积分 `I0 τ` 非零，故工件把 `0 < I0` 写成显式假设。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "Nonnegative modulation angular frequency: `0 ≤ ω`. The card claims `s ≥ 0`, while `s = ωτ/(1+(ωτ)²)` shows this needs `ω ≥ 0`; the artifact carries this sign convention as an explicit hypothesis.",
+        "statement_zh": "调制角频率非负：`0 ≤ ω`。卡片声称 `s ≥ 0`，而由 `s = ωτ/(1+(ωτ)²)` 可知这需要 `ω ≥ 0`；工件把该符号约定写成显式假设。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "Finite nonnegative mixture: the index type `ι` is finite (`[Fintype ι]`) and the weights are pointwise nonnegative, `∀ i, 0 ≤ w i`.",
+        "statement_zh": "有限非负混合：指标集 `ι` 有限（`[Fintype ι]`），权重逐点非负 `∀ i, 0 ≤ w i`。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "Normalized mixture weights: `∑ i, w i = 1`. The card says “nonnegative mixture”, but the standard convex-combination/intensity-fraction reading requires the weights to sum to one; the artifact makes normalization explicit.",
+        "statement_zh": "混合权重归一：`∑ i, w i = 1`。卡片说“非负混合”，但凸组合/强度分数的标准解释要求权重和为 1；工件把归一化作为显式假设。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "Applicability condition for ideal decay: instrument response and background must be removed before using the conclusions; the artifact does not model them, records the convention in `fluorescenceConvention`, and only makes claims for ideal decay.",
+        "statement_zh": "理想衰减适用条件：仪器响应和背景必须在使用上述结论前扣除；工件不建模它们，只在 `fluorescenceConvention` 中记录该约定并对理想衰减作声称。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [],
+        "name": "PHASOR.Phasor",
+        "role_en": "The phasor plane `ℝ²` with the Euclidean (`L²`) norm, so the universal-semicircle disk is the usual geometric disk.",
+        "role_zh": "相量平面 `ℝ²`，取 Euclid（`L²`）范数，使普适半圆的圆盘与通常几何圆盘一致。",
+        "signature": "abbrev Phasor : Type := EuclideanSpace ℝ (Fin 2)",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PHASOR.mkPhasor",
+        "role_en": "Builds the phasor point `(g,s)` from its in-phase component `g` and quadrature component `s`.",
+        "role_zh": "由同相分量 `g` 与正交分量 `s` 构造相量点 `(g,s)`。",
+        "signature": "(g s : ℝ) : Phasor",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PHASOR.phasorG",
+        "role_en": "The `g` (real, in-phase) component of a phasor.",
+        "role_zh": "相量的 `g`（实部、同相）分量。",
+        "signature": "(p : Phasor) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PHASOR.phasorS",
+        "role_en": "The `s` (imaginary, quadrature) component of a phasor.",
+        "role_zh": "相量的 `s`（虚部、正交）分量。",
+        "signature": "(p : Phasor) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PHASOR.semicircleCenter",
+        "role_en": "Center `(1/2, 0)` of the universal semicircle.",
+        "role_zh": "普适半圆的圆心 `(1/2, 0)`。",
+        "signature": ": Phasor",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PHASOR.phasorDisk",
+        "role_en": "Closed disk of radius `1/2` centered at `(1/2,0)`, the disk containing the universal semicircle.",
+        "role_zh": "以 `(1/2,0)` 为圆心、半径 `1/2` 的闭圆盘，即普适半圆所在的圆盘。",
+        "signature": ": Set Phasor",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "PHASOR.alpha",
+        "role_en": "Complex frequency variable `α = -1/τ + iω` used in the Fourier–Laplace integral of the single exponential.",
+        "role_zh": "复频率变量 `α = -1/τ + iω`，用于单指数衰减的 Fourier–Laplace 积分。",
+        "signature": "(τ ω : ℝ) : ℂ",
+        "units_en": "Frequency units (`τ` is time and `ω` angular frequency, in coherent SI).",
+        "units_zh": "频率单位（`τ` 为时间，`ω` 为角频率；以相干 SI 计）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "PHASOR.decay",
+        "role_en": "Single-exponential fluorescence decay `I(t) = I0 * exp(-t/τ)`.",
+        "role_zh": "单指数荧光衰减 `I(t) = I0 * exp(-t/τ)`。",
+        "signature": "(I0 τ : ℝ) : ℝ → ℝ",
+        "units_en": "Intensity units; time `t` and lifetime `τ` use the same unit.",
+        "units_zh": "强度单位；时间 `t` 与寿命 `τ` 同单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "PHASOR.normInt",
+        "role_en": "Normalizing integral `∫₀^∞ I(t) dt`.",
+        "role_zh": "归一化积分 `∫₀^∞ I(t) dt`。",
+        "signature": "(I0 τ : ℝ) : ℝ",
+        "units_en": "Intensity times time.",
+        "units_zh": "强度乘时间。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "PHASOR.cosInt",
+        "role_en": "In-phase moment `∫₀^∞ I(t) cos(ωt) dt`.",
+        "role_zh": "同相矩 `∫₀^∞ I(t) cos(ωt) dt`。",
+        "signature": "(I0 τ ω : ℝ) : ℝ",
+        "units_en": "Intensity times time.",
+        "units_zh": "强度乘时间。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "PHASOR.sinInt",
+        "role_en": "Quadrature moment `∫₀^∞ I(t) sin(ωt) dt`.",
+        "role_zh": "正交矩 `∫₀^∞ I(t) sin(ωt) dt`。",
+        "signature": "(I0 τ ω : ℝ) : ℝ",
+        "units_en": "Intensity times time.",
+        "units_zh": "强度乘时间。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "PHASOR.cf",
+        "role_en": "Complex integrand `I0 * exp((ατ,ω) t)` whose real and imaginary parts give the integrands of `cosInt` and `sinInt`.",
+        "role_zh": "复被积函数 `I0 * exp((ατ,ω) t)`，其 Re 与 Im 分别给出 `cosInt` 与 `sinInt` 的被积函数。",
+        "signature": "(I0 τ ω : ℝ) : ℝ → ℂ",
+        "units_en": "Intensity times time (complex-valued).",
+        "units_zh": "强度乘时间（复值）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "PHASOR.measuredPhasor",
+        "role_en": "Measured phasor `(cosInt/normInt, sinInt/normInt)` defined by the normalized moments.",
+        "role_zh": "由归一化矩定义的测量相量 `(cosInt/normInt, sinInt/normInt)`。",
+        "signature": "(I0 τ ω : ℝ) : Phasor",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "PHASOR.singleG",
+        "role_en": "In-phase component `1/(1+(ωτ)²)` of the ideal single-exponential phasor.",
+        "role_zh": "理想单指数相量的同相分量 `1/(1+(ωτ)²)`。",
+        "signature": "(τ ω : ℝ) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "PHASOR.singleS",
+        "role_en": "Quadrature component `ωτ/(1+(ωτ)²)` of the ideal single-exponential phasor.",
+        "role_zh": "理想单指数相量的正交分量 `ωτ/(1+(ωτ)²)`。",
+        "signature": "(τ ω : ℝ) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "PHASOR.singlePhasor",
+        "role_en": "Ideal single-exponential phasor point `(singleG, singleS)`.",
+        "role_zh": "理想单指数相量点 `(singleG, singleS)`。",
+        "signature": "(τ ω : ℝ) : Phasor",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "name": "PHASOR.mixturePhasor",
+        "role_en": "Phasor of a finite nonnegative mixture, defined as the `Finset.centerMass` of `p i` with weights `w i`; when the weights sum to one it equals the convex combination `∑ w_i p_i`.",
+        "role_zh": "有限非负混合的相量，定义为 `p i` 以权重 `w i` 的 `Finset.centerMass`；当权重和为 1 时等于凸组合 `∑ w_i p_i`。",
+        "signature": "{ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → ℝ) (p : ι → Phasor) : Phasor",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "name": "PHASOR.fluorescenceConvention",
+        "role_en": "Reuses the kernel convention structure to record that phasors are dimensionless and that instrument response and background must be removed before applying ideal-decay conclusions.",
+        "role_zh": "复用 kernel 的约定结构，记录相量为无量纲量且仪器响应与背景必须在应用理想衰减结论前扣除。",
+        "signature": ": ChemLean.Kernel.QuantityConvention",
+        "units_en": "Dimensionless; reference state is ideal single-exponential decay after instrument-response and background removal.",
+        "units_zh": "无量纲；参考态为扣除仪器响应与背景后的理想单指数衰减。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "`I0 : ℝ`, `0 < I0` (A2)",
+          "`τ : ℝ`, `0 < τ` (A1)",
+          "`ω : ℝ` (A3 is only needed later for `s ≥ 0`; this equality does not need `ω ≥ 0`)"
+        ],
+        "explicit_assumptions_zh": [
+          "`I0 : ℝ`，`0 < I0`（A2）",
+          "`τ : ℝ`，`0 < τ`（A1）",
+          "`ω : ℝ`（A3 只用于后续 `s ≥ 0`，此等式不需要 `ω ≥ 0`）"
+        ],
+        "name": "PHASOR.single_exponential_phasor_eq",
+        "proof_type_en": "Theorem; computes both normalized moments through a complex Fourier–Laplace integral.",
+        "proof_type_zh": "定理；通过复 Fourier–Laplace 积分同时计算两个归一化矩。",
+        "relation_relevant": true,
+        "signature": "(I0 τ ω : ℝ) (hI0 : 0 < I0) (hτ : 0 < τ) : measuredPhasor I0 τ ω = singlePhasor τ ω",
+        "summary_en": "The measured phasor equals the ideal single-exponential phasor: the integral computation gives `g = 1/(1+(ωτ)²)` and `s = ωτ/(1+(ωτ)²)`.",
+        "summary_zh": "测量相量与理想单指数相量完全相等：积分计算给出 `g = 1/(1+(ωτ)²)`、`s = ωτ/(1+(ωτ)²)`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`I0 : ℝ`, `0 < I0` (A2, ensures the normalizing integral is nonzero)",
+          "`τ : ℝ`, `0 < τ` (A1)",
+          "`ω : ℝ`, `0 ≤ ω` (A3)"
+        ],
+        "explicit_assumptions_zh": [
+          "`I0 : ℝ`，`0 < I0`（A2，保证归一化积分非零）",
+          "`τ : ℝ`，`0 < τ`（A1）",
+          "`ω : ℝ`，`0 ≤ ω`（A3）"
+        ],
+        "name": "PHASOR.single_exponential_phasor_on_semicircle",
+        "proof_type_en": "Theorem; combines the integral formulas with the semicircle algebraic identity and sign estimates.",
+        "proof_type_zh": "定理；积分公式加半圆代数恒等式与符号估计。",
+        "relation_relevant": true,
+        "signature": "(I0 τ ω : ℝ) (hI0 : 0 < I0) (hτ : 0 < τ) (hω : 0 ≤ ω) : phasorG (measuredPhasor I0 τ ω) = singleG τ ω ∧ phasorS (measuredPhasor I0 τ ω) = singleS τ ω ∧ (phasorG (measuredPhasor I0 τ ω) - 1/2)^2 + (phasorS (measuredPhasor I0 τ ω))^2 = 1/4 ∧ 0 < phasorG (measuredPhasor I0 τ ω) ∧ phasorG (measuredPhasor I0 τ ω) ≤ 1 ∧ 0 ≤ phasorS (measuredPhasor I0 τ ω)",
+        "summary_en": "The frequency-domain phasor of a single exponential satisfies `g = 1/(1+(ωτ)²)` and `s = ωτ/(1+(ωτ)²)`, hence `(g-1/2)²+s² = 1/4`, `0 < g ≤ 1`, and `s ≥ 0`: it lies on the universal semicircle independent of lifetime and modulation frequency.",
+        "summary_zh": "单指数衰减的频率域相量满足 `g = 1/(1+(ωτ)²)`、`s = ωτ/(1+(ωτ)²)`，故 `(g-1/2)²+s² = 1/4`、`0 < g ≤ 1`、`s ≥ 0`：相量位于与寿命和调制频率无关的普适半圆上。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`[Fintype ι] [DecidableEq ι]`: finite mixture (A4)",
+          "`∀ i, 0 ≤ w i` (A4)",
+          "`∑ i, w i = 1` (A5, normalization)"
+        ],
+        "explicit_assumptions_zh": [
+          "`[Fintype ι] [DecidableEq ι]`：有限混合（A4）",
+          "`∀ i, 0 ≤ w i`（A4）",
+          "`∑ i, w i = 1`（A5，归一化）"
+        ],
+        "name": "PHASOR.mixture_phasor_mem_convexHull",
+        "proof_type_en": "Theorem; applies convex-hull membership of `Finset.centerMass` to nonnegative normalized weights.",
+        "proof_type_zh": "定理；把 `Finset.centerMass` 的凸包成员性用于非负归一化权重。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → ℝ) (p : ι → Phasor) (hw : ∀ i, 0 ≤ w i) (hsum : ∑ i, w i = 1) : mixturePhasor w p ∈ convexHull ℝ (Set.range p)",
+        "summary_en": "The phasor of any finite nonnegative normalized mixture lies in the convex hull of the component phasor points.",
+        "summary_zh": "任意有限非负归一化混合的相量都位于各分量相量点的凸包内。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`[Fintype ι] [DecidableEq ι]`: finite mixture (A4)",
+          "`∀ i, 0 ≤ w i` (A4)",
+          "`∑ i, w i = 1` (A5)",
+          "Every component `p i` lies in `phasorDisk`"
+        ],
+        "explicit_assumptions_zh": [
+          "`[Fintype ι] [DecidableEq ι]`：有限混合（A4）",
+          "`∀ i, 0 ≤ w i`（A4）",
+          "`∑ i, w i = 1`（A5）",
+          "每个分量 `p i` 位于 `phasorDisk` 内"
+        ],
+        "name": "PHASOR.mixture_phasor_mem_disk",
+        "proof_type_en": "Theorem; uses convexity of the closed disk and `Convex.centerMass_mem`.",
+        "proof_type_zh": "定理；利用闭圆盘的凸性与 `Convex.centerMass_mem`。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] [DecidableEq ι] (w : ι → ℝ) (p : ι → Phasor) (hw : ∀ i, 0 ≤ w i) (hsum : ∑ i, w i = 1) (hdisk : ∀ i, p i ∈ phasorDisk) : mixturePhasor w p ∈ phasorDisk",
+        "summary_en": "If every component phasor lies in the closed disk containing the universal semicircle, then the phasor of any finite nonnegative normalized mixture lies in the same disk.",
+        "summary_zh": "若每个分量相量都在普适半圆所在闭圆盘内，则任意有限非负归一化混合的相量也在同一圆盘内。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`[Fintype ι] [DecidableEq ι]` (A4)",
+          "`∀ i, 0 ≤ w i` (A4)",
+          "`∑ i, w i = 1` (A5)"
+        ],
+        "explicit_assumptions_zh": [
+          "`[Fintype ι] [DecidableEq ι]`（A4）",
+          "`∀ i, 0 ≤ w i`（A4）",
+          "`∑ i, w i = 1`（A5）"
+        ],
+        "name": "PHASOR.mixture_of_single_exponentials_mem_convexHull",
+        "proof_type_en": "Theorem; instantiates the convex-hull result to the family of single-exponential semicircle points.",
+        "proof_type_zh": "定理；将凸包结果实例化到单指数半圆点族。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] [DecidableEq ι] (w τ ω : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hsum : ∑ i, w i = 1) : mixturePhasor w (fun i => singlePhasor (τ i) (ω i)) ∈ convexHull ℝ (Set.range fun i => singlePhasor (τ i) (ω i))",
+        "summary_en": "A finite nonnegative normalized mixture of single-exponential component phasors lies in the convex hull of those semicircle points.",
+        "summary_zh": "单指数分量相量的有限非负归一化混合位于这些半圆点的凸包内。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`[Fintype ι] [DecidableEq ι]` (A4)",
+          "`∀ i, 0 ≤ w i` (A4)",
+          "`∑ i, w i = 1` (A5)",
+          "`∀ i, 0 < τ i` (A1)",
+          "`∀ i, 0 ≤ ω i` (A3)"
+        ],
+        "explicit_assumptions_zh": [
+          "`[Fintype ι] [DecidableEq ι]`（A4）",
+          "`∀ i, 0 ≤ w i`（A4）",
+          "`∑ i, w i = 1`（A5）",
+          "`∀ i, 0 < τ i`（A1）",
+          "`∀ i, 0 ≤ ω i`（A3）"
+        ],
+        "name": "PHASOR.mixture_of_single_exponentials_mem_disk",
+        "proof_type_en": "Theorem; applies semicircle membership componentwise and then convexity of the disk to the mixture.",
+        "proof_type_zh": "定理；对每个分量应用半圆成员性，再用圆盘凸性取混合。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] [DecidableEq ι] (w τ ω : ι → ℝ) (hw : ∀ i, 0 ≤ w i) (hsum : ∑ i, w i = 1) (hτ : ∀ i, 0 < τ i) (hω : ∀ i, 0 ≤ ω i) : mixturePhasor w (fun i => singlePhasor (τ i) (ω i)) ∈ phasorDisk",
+        "summary_en": "The phasor of any finite nonnegative normalized mixture of single exponentials lies in the same closed disk as the universal semicircle, yielding the geometric consistency condition for lifetime analysis.",
+        "summary_zh": "任意有限非负归一化单指数混合的相量位于普适半圆所在的同一闭圆盘内，给出寿命分析的几何一致性条件。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Intensity amplitude, `0 < I0` (A2); its numerical value does not affect the normalized phasor.",
+        "constraint_zh": "强度幅度，`0 < I0`（A2）；具体数值不影响归一化相量。",
+        "name": "I0",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Fluorescence lifetime, `0 < τ` (A1); every single-exponential component must have positive lifetime.",
+        "constraint_zh": "荧光寿命，`0 < τ`（A1）；所有单指数分量都必须为正。",
+        "name": "τ",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Modulation angular frequency, `0 ≤ ω` (A3); used to ensure `s ≥ 0`.",
+        "constraint_zh": "调制角频率，`0 ≤ ω`（A3）；用于确保 `s ≥ 0`。",
+        "name": "ω",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Finite mixture weights: `∀ i, 0 ≤ w i` and `∑ i, w i = 1` (A4, A5).",
+        "constraint_zh": "有限混合权重：`∀ i, 0 ≤ w i` 且 `∑ i, w i = 1`（A4、A5）。",
+        "name": "w",
+        "type": "ι → ℝ"
+      },
+      {
+        "constraint_en": "Lifetime and angular frequency of each component, `∀ i, 0 < τ i` and `∀ i, 0 ≤ ω i` (A1, A3).",
+        "constraint_zh": "每个分量的寿命与角频率，`∀ i, 0 < τ i`、`∀ i, 0 ≤ ω i`（A1、A3）。",
+        "name": "τ_i, ω_i",
+        "type": "ι → ℝ × ι → ℝ"
+      }
+    ],
+    "units_conventions_en": "The phasor `(g,s)` is dimensionless; both `g` and `s` are intensity moments normalized by `∫ I(t)dt`. Time `t` and lifetime `τ` use the same time unit, and `ω` is the angular frequency in inverse of that unit (radians per unit time); `I0` and `I(t)` use the same intensity unit. The formulas are unit-system independent and are interpreted in coherent SI here.",
+    "units_conventions_zh": "相量 `(g,s)` 为无量纲量；`g` 与 `s` 都是归一化强度矩（分别除以 `∫ I(t)dt`）。时间 `t` 与寿命 `τ` 使用同一时间单位，角频率 `ω` 使用与该时间单位互逆的弧度角频率；`I0` 与 `I(t)` 使用同一强度单位。理论公式与单位制无关，工件在相干 SI 下解释。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Fluorescence Phasor Universal Semicircle",
+  "name_en": "Fluorescence Phasor Universal Semicircle",
+  "name_zh": "荧光寿命相量的普适半圆",
+  "primary_declaration": "PHASOR.single_exponential_phasor_on_semicircle",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "PHASOR.Phasor",
+    "PHASOR.mkPhasor",
+    "PHASOR.phasorG",
+    "PHASOR.phasorS",
+    "PHASOR.semicircleCenter",
+    "PHASOR.phasorDisk",
+    "PHASOR.alpha",
+    "PHASOR.decay",
+    "PHASOR.normInt",
+    "PHASOR.cosInt",
+    "PHASOR.sinInt",
+    "PHASOR.cf",
+    "PHASOR.measuredPhasor",
+    "PHASOR.singleG",
+    "PHASOR.singleS",
+    "PHASOR.singlePhasor",
+    "PHASOR.mixturePhasor",
+    "PHASOR.fluorescenceConvention"
+  ],
+  "relation_relevant_results": [
+    "PHASOR.single_exponential_phasor_on_semicircle",
+    "PHASOR.mixture_phasor_mem_convexHull",
+    "PHASOR.mixture_phasor_mem_disk",
+    "PHASOR.mixture_of_single_exponentials_mem_convexHull",
+    "PHASOR.mixture_of_single_exponentials_mem_disk"
+  ],
+  "self_check": {
+    "commands": [
+      "./selfcheck.sh"
+    ],
+    "environment": {
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "log_file": "self_check.log",
+    "result_en": "PASS: all modules compile with exit 0; forbidden-token and umbrella-import scans are clean; the axiom audit shows only [propext, Classical.choice, Quot.sound].",
+    "result_zh": "PASS：所有模块编译成功（exit 0）；禁止构造与全量 Mathlib 导入扫描均干净；公理审计仅显示 [propext, Classical.choice, Quot.sound]。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "f6eb6ee294354d6f8253c38f6c5080f6a47efbb598fff7b36ea857af46c3934d",
+  "task_id": "job_942fe404e7199875cd348613",
+  "theory_no": "TH-000096",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
