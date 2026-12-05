@@ -1,0 +1,183 @@
+{
+  "theory_no": "TH-000035",
+  "theory_version": 3,
+  "statement_hash": "5575385d1b8c627eb58baaffd40122cd32aa7a2310a98c2f71a79051bb1386da",
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "convention",
+      "description_zh": "卡片未指定速率单位、量子产率符号约定或参考态。工件把 k_i 与 Σ_i k_i 固定为同一相干一阶速率单位（如 s⁻¹）下的实数，Φ_i 无量纲；半衰期时间单位与速率单位互为倒数；不固定温度、压力或标准态。约定写入 `yieldConvention` 与 `interface.units_conventions`，全部为实数，不做单位换算。",
+      "description_en": "The card specifies no rate unit, yield symbol convention or reference state. k_i and Σ_i k_i are fixed as bare reals in one coherent first-order rate unit (e.g. s⁻¹), Φ_i is dimensionless, the half-life time unit is the inverse of the rate unit, and no temperature, pressure or standard state is fixed. The convention is written into `yieldConvention` and `interface.units_conventions`; everything is a real number without unit conversion.",
+      "affected_results": [
+        "QuantumYield.quantum_yield_theorem",
+        "QuantumYield.sum_quantumYield_eq_one",
+        "QuantumYield.totalHalfLife_pos"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "G2",
+      "category": "definition",
+      "description_zh": "卡片描述部分把量子产率解释为吸收光子或激发态中进入指定辐射／光化学通道的比例，但正式陈述只给出速率比 Φ_i = k_i / Σ_j k_j。要把 Φ_i 与光子数比或激发态布居数比等同起来，需要额外的一阶动力学与激发态布居模型；卡片未给出，工件也没有引入光子通量、浓度或布居变量，因此只形式化陈述中的速率比定义，不声称比例解释已被推导。",
+      "description_en": "The card's description interprets quantum yield as a fraction of absorbed photons or excited states entering a specified radiative or photochemical channel, but its formal statement only gives the rate ratio Φ_i = k_i / Σ_j k_j. Identifying Φ_i with a photon-count ratio or an excited-state population ratio would require an extra first-order kinetic and excited-state population model not supplied by the card; the artifact introduces no photon flux, concentration or population variable and therefore formalizes only the rate-ratio definition in the statement, without claiming that the fraction interpretation has been derived.",
+      "affected_results": [
+        "QuantumYield.quantum_yield_theorem",
+        "QuantumYield.sum_quantumYield_eq_one",
+        "QuantumYield.quantumYield_pos_iff"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "description_zh": "卡片的“有限个并联一阶衰变通道”在 Lean 中落实为 `[Fintype ι]` 的通道索引类型与显式结构 `ParallelDecayNetwork`；没有假设 ι 非空、有序或有固定通道数。非空性由 `index_nonempty` 从总速率严格为正推出，是定理而非新增前提。解包定理 `sum_yields_eq_one_of_rates` 保证结构未隐藏额外假设。",
+      "description_en": "The card's finitely many parallel first-order decay channels are realized as a channel index type `[Fintype ι]` with the explicit structure `ParallelDecayNetwork`; ι is not assumed nonempty, ordered or of fixed cardinality. Nonemptiness is derived by `index_nonempty` from strict positivity of the total rate, so it is a theorem rather than a new premise. The unpacking theorem `sum_yields_eq_one_of_rates` ensures the structure hides no extra hypothesis.",
+      "affected_results": [
+        "QuantumYield.quantum_yield_theorem",
+        "QuantumYield.sum_yields_eq_one_of_rates",
+        "QuantumYield.index_nonempty"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "G4",
+      "category": "model_assumption",
+      "description_zh": "可选的共享 kernel 桥要求全部通道速率严格为正（`hpos : ∀ i, 0 < N.rate i`），因为 `ChemLean.Kernel.DiscreteEnsemble` 的 `degeneracy_pos` 字段要求正退化度；构造取 energy=0、degeneracy=rate、beta=1。这个前提强于卡片的非负性，仅作为 `toEnsemble`、`quantumYield_eq_ensemble_prob`、`sum_quantumYield_eq_one_via_kernel` 等桥结果的显式假设，不进入主定理；`twoChannel_rate_pos` 证明该前提非空虚。",
+      "description_en": "The optional shared-kernel bridge requires every channel rate to be strictly positive (`hpos : ∀ i, 0 < N.rate i`) because the `degeneracy_pos` field of `ChemLean.Kernel.DiscreteEnsemble` requires positive degeneracies; the construction uses energy=0, degeneracy=rate and beta=1. This premise is stronger than the card's nonnegativity and is an explicit hypothesis only of the bridge results `toEnsemble`, `quantumYield_eq_ensemble_prob` and `sum_quantumYield_eq_one_via_kernel`; it does not enter the main theorem. `twoChannel_rate_pos` shows the premise is non-vacuous.",
+      "affected_results": [
+        "QuantumYield.sum_quantumYield_eq_one_via_kernel",
+        "QuantumYield.quantumYield_eq_ensemble_prob",
+        "QuantumYield.witness_kernel_bridge"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G5",
+      "category": "applicability",
+      "description_zh": "卡片明确声明该守恒恒等式不能原样应用于含可逆步骤、双分子猝灭或浓度依赖路径的分支。工件只覆盖所声明的并联一阶网络的代数恒等式及其直接推论，不含光子吸收、猝灭动力学、可逆步骤或浓度变量；`conservation_requires_positive_total` 还说明总速率严格为正这一适用条件不可删除。",
+      "description_en": "The card explicitly states that the conservation identity does not apply unchanged to branching with reversible steps, bimolecular quenching or concentration-dependent pathways. The artifact covers only the algebraic identity of the declared parallel first-order network and its immediate consequences; no photon absorption, quenching kinetics, reversible step or concentration variable is modelled. `conservation_requires_positive_total` additionally shows that the strict positivity condition on the total rate cannot be dropped.",
+      "affected_results": [
+        "QuantumYield.quantum_yield_theorem",
+        "QuantumYield.sum_quantumYield_eq_one",
+        "QuantumYield.conservation_requires_positive_total"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "main_result": {
+    "declaration": "QuantumYield.quantum_yield_theorem",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "有限个通道：索引类型 `ι : Type*` 带 `[Fintype ι]` 实例（卡片 A1、缺口 G3）。",
+      "各通道速率非负：`ParallelDecayNetwork.rate_nonneg`（卡片 A2）。",
+      "总衰变速率严格为正：`ParallelDecayNetwork.total_pos`，即 `0 < ∑ i, rate i`（卡片 A3），并由 `totalRate_pos` 导出。",
+      "量子产率按卡片定义为 `quantumYield N i = rate i / totalRate N`（卡片 A4、缺口 G2）。",
+      "单位与参考态约定：速率取同一相干一阶速率单位下的实数，Φ_i 无量纲，不固定温度、压力或标准态（缺口 G1）。",
+      "适用域边界：只覆盖所声明的并联一阶网络，不覆盖可逆步骤、双分子猝灭或浓度依赖路径（卡片 A6、缺口 G5）。",
+      "主定理不依赖桥前提 `hpos`；该前提只出现在 kernel 桥结果中（缺口 G4）。"
+    ],
+    "assumptions_en": [
+      "Finitely many channels: an index type `ι : Type*` with a `[Fintype ι]` instance (card A1, gap G3).",
+      "Nonnegative channel rates: `ParallelDecayNetwork.rate_nonneg` (card A2).",
+      "Strictly positive total decay rate: `ParallelDecayNetwork.total_pos`, i.e. `0 < ∑ i, rate i` (card A3), exported by `totalRate_pos`.",
+      "Quantum yield is defined by the card as `quantumYield N i = rate i / totalRate N` (card A4, gap G2).",
+      "Units and reference-state convention: rates are bare reals in one coherent first-order rate unit, Φ_i is dimensionless, and no temperature, pressure or standard state is fixed (gap G1).",
+      "Scope boundary: only the declared parallel first-order network; reversible steps, bimolecular quenching and concentration-dependent pathways are excluded (card A6, gap G5).",
+      "The main theorem does not depend on the bridge premise `hpos`; that premise appears only in the kernel-bridge results (gap G4)."
+    ],
+    "summary_zh": "主定理把卡片陈述证明为一个合取：对任意有限并联一阶网络，Σ_i Φ_i = 1；每个 Φ_i 满足 0 ≤ Φ_i ≤ 1；且 0 < Φ_i ↔ 0 < k_i。证明不是定义展开：守恒部分用 `simp_rw [div_eq_mul_inv]`、`← Finset.sum_mul` 与 `mul_inv_cancel₀` 在严格正的总速率上消去分母；区间界用 `Finset.single_le_sum` 从 `rate_nonneg` 得到 `rate_le_totalRate`，再用 `div_le_div_of_nonneg_right` 与 `div_self`；严格正性刻画用 `div_pos_iff_of_pos_right`。`sum_yields_eq_one_of_rates` 提供无结构的解包形式，`sum_quantumYield_eq_one_via_kernel` 在显式桥前提下复用共享 kernel 的归一化概率定理。",
+    "summary_en": "The main theorem proves the card statement as a conjunction: for any finite parallel first-order network, Σ_i Φ_i = 1; every Φ_i satisfies 0 ≤ Φ_i ≤ 1; and 0 < Φ_i ↔ 0 < k_i. The proof is not a definitional unfolding: conservation uses `simp_rw [div_eq_mul_inv]`, `← Finset.sum_mul` and `mul_inv_cancel₀` to cancel the strictly positive total rate; the interval bound uses `Finset.single_le_sum` on `rate_nonneg` to obtain `rate_le_totalRate`, then `div_le_div_of_nonneg_right` and `div_self`; the strict-positivity characterisation uses `div_pos_iff_of_pos_right`. `sum_yields_eq_one_of_rates` gives a structure-free unpacking, and `sum_quantumYield_eq_one_via_kernel` reuses the shared kernel's normalisation theorem under an explicit bridge premise."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对有限个并联一阶衰变通道，设各通道速率 k_i 非负且总速率 Σ_i k_i>0。",
+      "card_statement_en": "For finitely many parallel first-order decay channels with nonnegative rates k_i and total rate Σ_i k_i>0.",
+      "lean_declaration": "QuantumYield.ParallelDecayNetwork",
+      "mapping_zh": "有限通道由 `[Fintype ι]` 表达；`rate : ι → ℝ`、`rate_nonneg`、`total_pos` 是结构的可导出投影，`totalRate_pos` 把 `total_pos` 转写到定义 `totalRate` 上；`index_nonempty` 由正总速率推出索引类型非空。",
+      "mapping_en": "Finiteness is expressed by `[Fintype ι]`; `rate : ι → ℝ`, `rate_nonneg` and `total_pos` are exportable structure projections, `totalRate_pos` transfers `total_pos` to the definition `totalRate`, and `index_nonempty` derives nonemptiness of the index type from the positive total rate."
+    },
+    {
+      "card_statement_zh": "第 i 个通道的量子产率定义为 k_i/Σ_j k_j。",
+      "card_statement_en": "The quantum yield of channel i is defined as k_i/Σ_j k_j.",
+      "lean_declaration": "QuantumYield.quantumYield",
+      "mapping_zh": "`quantumYield N i = N.rate i / totalRate N`，其中 `totalRate N = ∑ i, N.rate i`；没有引入光子通量、浓度或激发态布居数（见缺口 G2）。区间界与严格正性刻画分别是 `quantumYield_le_one`、`quantumYield_pos_iff`。",
+      "mapping_en": "`quantumYield N i = N.rate i / totalRate N` with `totalRate N = ∑ i, N.rate i`; no photon flux, concentration or excited-state population is introduced (gap G2). The interval bound and strict-positivity characterisation are `quantumYield_le_one` and `quantumYield_pos_iff`."
+    },
+    {
+      "card_statement_zh": "则严格有 Σ_i Φ_i=1。",
+      "card_statement_en": "Then Σ_i Φ_i=1 strictly.",
+      "lean_declaration": "QuantumYield.sum_quantumYield_eq_one",
+      "mapping_zh": "把公共分母提出有限和后，用 `mul_inv_cancel₀` 与 `totalRate_pos` 消去分母，得到严格等式；`sum_yields_eq_one_of_rates` 给出无结构解包形式，`yieldConservationStatement` 给出命题级接口，`quantum_yield_theorem` 把它作为卡片级合取的第一项。",
+      "mapping_en": "Pulling the common denominator out of the finite sum and cancelling it via `mul_inv_cancel₀` and `totalRate_pos` yields a strict equality; `sum_yields_eq_one_of_rates` gives the structure-free unpacking, `yieldConservationStatement` the proposition-level interface, and `quantum_yield_theorem` includes it as the first conjunct of the card-level statement."
+    },
+    {
+      "card_statement_zh": "该陈述是所声明并联一阶网络的守恒恒等式，不能原样应用于含可逆步骤、双分子猝灭或浓度依赖路径的分支。",
+      "card_statement_en": "The statement is a conservation identity for the declared parallel first-order network; it does not apply unchanged to branching with reversible steps, bimolecular quenching, or concentration-dependent pathways.",
+      "lean_declaration": "QuantumYield.conservation_requires_positive_total",
+      "mapping_zh": "适用域边界写入 A6 与缺口 G5，并由 `conservation_requires_positive_total` 给出具体反例：去掉总速率严格为正这一条件后，同一代数表达式在零速率网络上不成立。工件中不出现可逆步骤、双分子猝灭或浓度依赖路径的任何定义。",
+      "mapping_en": "The scope boundary is recorded as A6 and gap G5, and `conservation_requires_positive_total` supplies a concrete counterexample: dropping the strict positivity of the total rate makes the same algebraic expression fail on an all-zero-rate network. No reversible step, bimolecular quenching or concentration-dependent pathway is defined anywhere in the artifact."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "QuantumYield.witness_two_channels",
+      "kind": "numerical_witness",
+      "detail_zh": "具体两通道网络 `twoChannel`（k₀=1、k₁=2、总速率 3）上用 `norm_num` 与 `Fin.sum_univ_two` 求值，得 Φ₀=1/3、Φ₁=2/3，且二者不相等。证明模型参数非空、产率不恒为零也不恒等，且使用有限求和求值而非单纯定义展开。",
+      "detail_en": "On the concrete two-channel network `twoChannel` (k₀=1, k₁=2, total rate 3), `norm_num` with `Fin.sum_univ_two` evaluates Φ₀=1/3, Φ₁=2/3 and shows they differ. This proves the model parameters are inhabited and the yields are neither identically zero nor all equal, using finite-sum evaluation rather than mere definitional unfolding."
+    },
+    {
+      "check": "QuantumYield.witness_conservation_concrete",
+      "kind": "numerical_check_of_main_identity",
+      "detail_zh": "独立地用 `rw [Fin.sum_univ_two]` 与 `norm_num` 计算具体网络上的 Σ_i Φ_i = 1，不调用主定理 `quantum_yield_theorem` 或 `sum_quantumYield_eq_one`；说明守恒等式在具体实例上有可验证的数值内容。",
+      "detail_en": "Computes Σ_i Φ_i = 1 on the concrete network independently via `rw [Fin.sum_univ_two]` and `norm_num`, without invoking the main theorem `quantum_yield_theorem` or `sum_quantumYield_eq_one`; shows the conservation identity has verifiable numerical content in a concrete instance."
+    },
+    {
+      "check": "QuantumYield.witness_yield_interior",
+      "kind": "strict_inequality",
+      "detail_zh": "证明具体网络中两个产率都严格落在 (0,1) 内；与 `quantumYield_le_one` 合读，说明卡片的非负性假设确实承重且结论非退化，而非由除以零等退化情形得到。",
+      "detail_en": "Proves that both yields of the concrete network lie strictly inside (0,1); read together with `quantumYield_le_one`, this shows the card's nonnegativity hypothesis is load-bearing and the conclusion is non-degenerate rather than arising from a degenerate division-by-zero case."
+    },
+    {
+      "check": "QuantumYield.conservation_requires_positive_total",
+      "kind": "hypothesis_load_bearing_counterexample",
+      "detail_zh": "构造性反例：若把守恒恒等式写成对所有非负速率向量都成立（不加总速率正性），取 ι=Fin 1 与恒零速率，则 `∑ i, k_i / (∑ j, k_j)` 的值为 0 而非 1；由 `norm_num [Fin.sum_univ_one]` 否定该全称命题。这直接说明 A3 是必要前提。",
+      "detail_en": "Constructive counterexample: if conservation were asserted for every nonnegative rate vector without the positive-total hypothesis, taking ι=Fin 1 with identically zero rates makes `∑ i, k_i / (∑ j, k_j)` equal to 0 instead of 1; `norm_num [Fin.sum_univ_one]` refutes that universal claim. This directly shows A3 is a necessary premise."
+    },
+    {
+      "check": "QuantumYield.witness_kernel_bridge",
+      "kind": "bridge_satisfiability_check",
+      "detail_zh": "证明显式桥前提并非空虚：`twoChannel_rate_pos` 给出全部速率严格为正，因而 `toEnsemble twoChannel twoChannel_rate_pos` 可构造，且 `quantumYield_eq_ensemble_prob` 与 `sum_quantumYield_eq_one_via_kernel`（复用 kernel `sum_prob_eq_one`）在该实例上同时成立。",
+      "detail_en": "Shows the explicit bridge premise is not vacuous: `twoChannel_rate_pos` provides strictly positive rates, so `toEnsemble twoChannel twoChannel_rate_pos` can be constructed and both `quantumYield_eq_ensemble_prob` and `sum_quantumYield_eq_one_via_kernel` (reusing the kernel `sum_prob_eq_one`) hold on this instance."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "复用 kernel `ChemLean.Kernel.Units.QuantityConvention` 记录约定、`ChemLean.Kernel.ArrheniusInterface.firstOrderHalfLife` 表达总速率的一阶半衰期、`ChemLean.Kernel.DiscreteEnsemble` 提供归一化概率接口；kernel 没有量子产率或分支比概念，故 `ParallelDecayNetwork`、`totalRate`、`quantumYield` 记为本地 `provisional_definitions`，不本地重写任何 kernel 概念。",
+      "decision_en": "The kernel's `ChemLean.Kernel.Units.QuantityConvention` records conventions, `ChemLean.Kernel.ArrheniusInterface.firstOrderHalfLife` expresses the first-order half-life of the total rate, and `ChemLean.Kernel.DiscreteEnsemble` supplies the normalised-probability interface; the kernel has no quantum-yield or branching-ratio concept, so `ParallelDecayNetwork`, `totalRate` and `quantumYield` are listed as local `provisional_definitions`, and no kernel concept is locally redefined."
+    },
+    {
+      "decision_zh": "卡片的两条数学假设放在显式结构字段并由 `totalRate_pos` 与 `sum_yields_eq_one_of_rates` 解包，而不是藏进 typeclass 或固定通道数模型；桥前提 `hpos` 则保持为定理参数，绝不并入结构。",
+      "decision_en": "The card's two mathematical hypotheses are placed in explicit structure fields and unpacked by `totalRate_pos` and `sum_yields_eq_one_of_rates`, rather than hidden in a typeclass or a fixed-cardinality model; the bridge premise `hpos` remains a theorem parameter and is never folded into the structure."
+    },
+    {
+      "decision_zh": "面向人阅读的公式统一使用 Unicode 字符（Φ、Σ、≤、⁻¹、₀、₁）而非 KaTeX 转义序列，以避免 JSON 与 Lean 注释之间的转义歧义；所有数学内容在 Lean 定义与定理签名中均有精确对应。",
+      "decision_en": "Human-readable formulas uniformly use Unicode characters (Φ, Σ, ≤, ⁻¹, subscripts) rather than KaTeX escape sequences, to avoid escaping ambiguities between JSON and Lean comments; every mathematical item has an exact counterpart in the Lean definitions and theorem signatures."
+    },
+    {
+      "decision_zh": "`kernel_gaps` 写为空数组：当前 kernel 已由 `ChemLean.Kernel.StatMech` 提供有限归一化概率结构，本次专用模型属于单条理论的临时定义，不构成跨理论复用的基础概念缺口。",
+      "decision_en": "`kernel_gaps` is empty: the current kernel already supplies the finite normalised-probability structure through `ChemLean.Kernel.StatMech`, and the theory-specific model here is a single-theory provisional definition, not a reusable foundational concept gap."
+    }
+  ],
+  "units_conventions_zh": "卡片未指定单位或参考态。工件把各通道速率 k_i 与总速率 Σ_i k_i 都作为同一相干一阶速率单位（例如 s⁻¹）下的实数；Φ_i = k_i / Σ_j k_j 为同单位之比，故无量纲；`firstOrderHalfLife` 的时间单位与速率单位互为倒数。所有结论在一致的单位缩放下齐次成立，不引入换算因子，也不固定温度、压力或标准态。约定记录在 `yieldConvention`（复用 kernel `QuantityConvention`）。",
+  "units_conventions_en": "The card fixes no unit or reference state. Each channel rate k_i and the total rate Σ_i k_i are bare reals in one coherent first-order rate unit (e.g. s⁻¹); Φ_i = k_i / Σ_j k_j is a ratio of like units and therefore dimensionless; the time unit of `firstOrderHalfLife` is the inverse of the rate unit. All conclusions are homogeneous under a consistent unit rescaling, so no conversion factor is introduced and no temperature, pressure or standard state is fixed. The convention is recorded in `yieldConvention` (reusing the kernel `QuantityConvention`).",
+  "limitations_zh": "只形式化卡片正式陈述中的并联一阶衰变网络的速率比守恒恒等式及其直接推论。不把 Φ_i 推导为光子数比或激发态布居数比（缺口 G2），不含可逆步骤、双分子猝灭、浓度依赖路径、光子吸收或温度依赖动力学（缺口 G5），不固定温度、压力或标准态（缺口 G1）。kernel 桥结论还需额外的严格正速率前提 `hpos`（缺口 G4），该前提不影响主定理。",
+  "limitations_en": "Only the rate-ratio conservation identity of the parallel first-order network in the card's formal statement and its immediate consequences are formalized. Φ_i is not derived as a photon-count ratio or an excited-state population ratio (gap G2); reversible steps, bimolecular quenching, concentration-dependent pathways, photon absorption and temperature-dependent kinetics are absent (gap G5); no temperature, pressure or standard state is fixed (gap G1). The kernel-bridge conclusions additionally require the strict positivity premise `hpos` (gap G4), which does not affect the main theorem.",
+  "bridge_targets": [
+    {
+      "target_zh": "kernel-1.0.0 的 `ChemLean.Kernel.StatMech.DiscreteEnsemble` 归一化概率结构（尤其 `sum_prob_eq_one`）；仅在显式桥前提 `hpos` 下可连接。",
+      "target_en": "The normalised-probability structure `ChemLean.Kernel.StatMech.DiscreteEnsemble` of kernel-1.0.0 (in particular `sum_prob_eq_one`); connectable only under the explicit bridge premise `hpos`."
+    }
+  ]
+}
