@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `f92123e4177a0112e39d63fbd939b18cdf11892f`
-- Generated from commit date: `2026-12-05T22:13:16+08:00`
-- Theories: 109
-- Accepted submissions: 63
+- Source commit: `063f836a08dee213a019886f1dabf672f98c2efb`
+- Generated from commit date: `2026-12-05T22:17:40+08:00`
+- Theories: 110
+- Accepted submissions: 64
 - Accepted relation packages: 20
 
 ## Trust and verification
@@ -226,6 +226,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1b63b9fbf52acb2d4307f11d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4-pro` | `pi unknown` | mismatch |
+
+### TH-000031 · 内转换与系间窜越
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_6a241ed43905f5f8588270c1` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 
 ### TH-000032 · Kasha 规则
 
