@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `1f274d21edef8a1584ef7c7308cefbe2002e1876`
-- Generated from commit date: `2026-12-07T21:36:45+08:00`
-- Theories: 111
-- Accepted submissions: 65
+- Source commit: `cc7a2e2c40049d718abbff73d9d5d9a531bc1602`
+- Generated from commit date: `2026-12-07T21:37:32+08:00`
+- Theories: 112
+- Accepted submissions: 66
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -37,6 +37,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c0fddfebb75a0cfd6ee10afa` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000003 · Eyring 过渡态理论
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_26488709e8f146fb6caa111d` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000005 · Jahn–Teller 效应
 
