@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b7b8bbb0a2d8d9daad5e8eb339ada28d07ef8eb7`
-- Generated from commit date: `2026-12-07T21:40:03+08:00`
-- Theories: 120
-- Accepted submissions: 74
+- Source commit: `33ac75b28acb74a887711ab750b44b808d1991f0`
+- Generated from commit date: `2026-12-07T21:40:19+08:00`
+- Theories: 121
+- Accepted submissions: 75
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -424,6 +424,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_6f891ed09b8aae5e30594e3b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000054 · LCAO分子轨道理论与键级
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_cc40a018ed4c4a8b0e17fe64` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000055 · Hückel分子轨道理论
 
