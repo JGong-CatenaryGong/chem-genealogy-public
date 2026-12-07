@@ -1,0 +1,129 @@
+{
+  "theory_no": "TH-000003",
+  "theory_version": 3,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片以 Eyring 公式 $k=\\kappa(k_B T/h)\\exp(-\\Delta G^\\ddagger/(k_B T))$ 为起点，未推导“活化络合物”的配分函数比 $(k_B T/h)/k^{\\ddagger}$ 与准平衡假设。本形式化把该表达式作为 `EyringModel` 的模型公设（`rate` 的定义），不声称它是从统计力学第一原理派生的结论。",
+      "description_en": "The card takes the Eyring formula $k=\\kappa(k_B T/h)\\exp(-\\Delta G^\\ddagger/(k_B T))$ as given and does not derive the activated-complex partition-function ratio $(k_B T/h)/k^{\\ddagger}$ or the quasi-equilibrium hypothesis. This formalization treats the expression as a model postulate of `EyringModel` (the definition of `rate`); it does not claim it is derived from first-principles statistical mechanics.",
+      "affected_results": ["ChemLean.Theory.Eyring.eyring_main", "ChemLean.Theory.Eyring.rate_sign_relation"],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确声明“并不声称所有反应都服从理想过渡态理论”，$\\kappa$ 必须吸收再穿越/隧穿等修正。本形式化不检验实际化学反应是否属于该活化络合物模型，也不声称 $\\kappa$ 的某具体物理值。",
+      "description_en": "The card explicitly states that it does not claim every reaction obeys ideal TST and that $\\kappa$ must absorb recrossing/tunneling corrections. This formalization does not test whether any real reaction belongs to the activated-complex model, nor does it claim any specific physical value of $\\kappa$.",
+      "affected_results": ["ChemLean.Theory.Eyring.eyring_main", "ChemLean.Theory.Eyring.rate_eq_ideal_of_kappa_one"],
+      "resolution": "open"
+    },
+    {
+      "category": "convention",
+      "description_zh": "速率常数 $k$ 的单位与反应级数相关；此处按卡片“普适频率因子 × 指数因子”的形式取一阶（s⁻¹）约定。",
+      "description_en": "The unit of the rate constant $k$ depends on reaction order; here the card's 'universal frequency factor × exponential factor' form is taken with a first-order (s⁻¹) convention.",
+      "affected_results": ["ChemLean.Theory.Eyring.eyring_main"],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "ChemLean.Theory.Eyring.eyring_main",
+    "kind": "conjunction of closed form, factorization, ideal special case, division, and positivity",
+    "assumptions_zh": [
+      "`M : EyringModel`，其中 `M.T_pos : 0 < M.T`",
+      "`M.constants.kB_pos : 0 < M.constants.kB`、`M.constants.h_pos : 0 < M.constants.h`（kernel `PhysicalConstants`）",
+      "`M.kappa_pos : 0 < M.kappa`",
+      "`M.deltaG : ℝ` 为任意实数（无符号约束）"
+    ],
+    "assumptions_en": [
+      "`M : EyringModel` with `M.T_pos : 0 < M.T`",
+      "`M.constants.kB_pos : 0 < M.constants.kB`, `M.constants.h_pos : 0 < M.constants.h` (kernel `PhysicalConstants`)",
+      "`M.kappa_pos : 0 < M.kappa`",
+      "`M.deltaG : ℝ` is an arbitrary real (no sign constraint)"
+    ],
+    "summary_zh": "在 $T>0$、$k_B>0$、$h>0$、$\\kappa>0$ 与任意 $\\Delta G^\\ddagger$ 下，Eyring 实际速率满足 (i) 逐项闭式 $k=\\kappa(k_B T/h)\\exp(-\\Delta G^\\ddagger/(k_B T))$；(ii) 因子分解 $k=\\kappa\\,k_{\\mathrm{ideal}}$；(iii) 当 $\\kappa=1$ 时 $k=k_{\\mathrm{ideal}}$；(iv) $k/\\kappa=k_{\\mathrm{ideal}}$；(v) $k>0$。",
+    "summary_en": "For $T>0$, $k_B>0$, $h>0$, $\\kappa>0$ and any $\\Delta G^\\ddagger$: the Eyring actual rate satisfies (i) the term-by-term closed form $k=\\kappa(k_B T/h)\\exp(-\\Delta G^\\ddagger/(k_B T))$; (ii) the factorization $k=\\kappa\\,k_{\\mathrm{ideal}}$; (iii) $k=k_{\\mathrm{ideal}}$ when $\\kappa=1$; (iv) $k/\\kappa=k_{\\mathrm{ideal}}$; (v) $k>0$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "$k = \\kappa (k_B T/h)\\exp(-\\Delta G^\\ddagger/(k_B T))$",
+      "card_statement_en": "$k = \\kappa (k_B T/h)\\exp(-\\Delta G^\\ddagger/(k_B T))$",
+      "lean_declaration": "ChemLean.Theory.Eyring.eyring_main",
+      "mapping_zh": "主定理的首个合取项 `M.rate = M.kappa * (M.constants.kB * M.T / M.constants.h) * Real.exp (-(M.deltaG / (M.constants.kB * M.T)))`，与卡片公式逐项一致。",
+      "mapping_en": "The first conjunct of the main theorem, `M.rate = M.kappa * (M.constants.kB * M.T / M.constants.h) * Real.exp (-(M.deltaG / (M.constants.kB * M.T)))`, matches the card formula term by term."
+    },
+    {
+      "card_statement_zh": "$k = \\kappa \\cdot k_{\\mathrm{ideal}}$（因子分解）",
+      "card_statement_en": "$k = \\kappa \\cdot k_{\\mathrm{ideal}}$ (factorization)",
+      "lean_declaration": "ChemLean.Theory.Eyring.rate_eq_kappa_mul_ideal",
+      "mapping_zh": "`M.rate = M.kappa * M.idealRate`，其中 `M.idealRate = (k_B T/h)exp(-ΔG‡/(k_B T))`；证明为算术重排（`ring`），非定义展开。",
+      "mapping_en": "`M.rate = M.kappa * M.idealRate` where `M.idealRate = (k_B T/h)exp(-ΔG‡/(k_B T))`; the proof is an arithmetic rearrangement (`ring`), not a definitional unfolding."
+    },
+    {
+      "card_statement_zh": "$\\kappa=1$ 时 $k = k_{\\mathrm{ideal}} = (k_B T/h)\\exp(-\\Delta G^\\ddagger/(k_B T))$（理想 TST 特例）",
+      "card_statement_en": "At $\\kappa=1$, $k = k_{\\mathrm{ideal}} = (k_B T/h)\\exp(-\\Delta G^\\ddagger/(k_B T))$ (ideal-TST special case)",
+      "lean_declaration": "ChemLean.Theory.Eyring.rate_eq_ideal_of_kappa_one",
+      "mapping_zh": "`M.kappa = 1 → M.rate = M.idealRate`，由因子分解代入 $\\kappa=1$ 得到。",
+      "mapping_en": "`M.kappa = 1 → M.rate = M.idealRate`, obtained by substituting $\\kappa=1$ into the factorization."
+    },
+    {
+      "card_statement_zh": "$\\kappa>0$ 为透射系数，$k/\\kappa = k_{\\mathrm{ideal}}$；速率始终为正",
+      "card_statement_en": "$\\kappa>0$ is the transmission coefficient, $k/\\kappa = k_{\\mathrm{ideal}}$; the rate is always positive",
+      "lean_declaration": "ChemLean.Theory.Eyring.rate_sign_relation",
+      "mapping_zh": "`M.rate = M.kappa * M.idealRate ∧ M.rate / M.kappa = M.idealRate ∧ 0 < M.idealRate ∧ 0 < M.rate`，说明 $\\kappa>0$ 只做正缩放。",
+      "mapping_en": "`M.rate = M.kappa * M.idealRate ∧ M.rate / M.kappa = M.idealRate ∧ 0 < M.idealRate ∧ 0 < M.rate`, showing $\\kappa>0$ only rescales positively."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.Theory.Eyring.nontrivial_referenceModel",
+      "kind": "concrete instance with unequal rates",
+      "detail_zh": "在 `referenceModel`（$k_B=h=T=1$，$\\Delta G^\\ddagger=0$，$\\kappa=1/2$）上计算得 $k_{\\mathrm{ideal}}=1$、$k=1/2$，且 $k\\ne k_{\\mathrm{ideal}}$、$k>0$；表明 $k=\\kappa k_{\\mathrm{ideal}}$ 并非 $k=k_{\\mathrm{ideal}}$ 的定义展开。",
+      "detail_en": "On `referenceModel` ($k_B=h=T=1$, $\\Delta G^\\ddagger=0$, $\\kappa=1/2$) one gets $k_{\\mathrm{ideal}}=1$, $k=1/2$, with $k\\ne k_{\\mathrm{ideal}}$ and $k>0$; so $k=\\kappa k_{\\mathrm{ideal}}$ is not an unfolding of $k=k_{\\mathrm{ideal}}$."
+    },
+    {
+      "check": "ChemLean.Theory.Eyring.nontrivial_activation_dependence",
+      "kind": "monotonic dependence in ΔG‡",
+      "detail_zh": "$\\Delta G^\\ddagger=1>0$ 时 $k_{\\mathrm{ideal}}=e^{-1}<1$；$\\Delta G^\\ddagger=-1<0$ 时 $k_{\\mathrm{ideal}}=e>1$。说明理想速率对 $\\Delta G^\\ddagger$ 严格递减，结论依赖参数而非平凡恒等式。",
+      "detail_en": "For $\\Delta G^\\ddagger=1>0$, $k_{\\mathrm{ideal}}=e^{-1}<1$; for $\\Delta G^\\ddagger=-1<0$, $k_{\\mathrm{ideal}}=e>1$. The ideal rate is strictly decreasing in $\\Delta G^\\ddagger$, so the results depend on parameters rather than being tautologies."
+    },
+    {
+      "check": "ChemLean.Theory.Eyring.rate_eq_kappa_mul_ideal",
+      "kind": "non-definitional algebraic identity",
+      "detail_zh": "该等式把 $\\kappa(k_BT/h)\\exp(\\cdot)$ 与 $\\kappa\\cdot[(k_BT/h)\\exp(\\cdot)]$ 联系起来，需用 `ring` 完成结合律重排，无法用 `rfl` 关闭。",
+      "detail_en": "The identity relates $\\kappa(k_BT/h)\\exp(\\cdot)$ to $\\kappa\\cdot[(k_BT/h)\\exp(\\cdot)]$ and requires `ring` for the associative rearrangement; it cannot be closed by `rfl`."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "topic_zh": "物理常数来源",
+      "topic_en": "Source of physical constants",
+      "decision_zh": "$k_B$ 与 $h$ 直接复用 kernel `ChemLean.Kernel.PhysicalConstants` 的 `kB`、`h` 字段及其 `kB_pos`/`h_pos`，未本地重写常量。",
+      "decision_en": "$k_B$ and $h$ are taken directly from the kernel `ChemLean.Kernel.PhysicalConstants` fields `kB`, `h` and their proofs `kB_pos`/`h_pos`; no local constant is rewritten."
+    },
+    {
+      "topic_zh": "活化自由能符号",
+      "topic_en": "Sign of the activation free energy",
+      "decision_zh": "$\\Delta G^\\ddagger$ 取任意实数；由于 $\\exp>0$ 且 $\\kappa>0$，速率恒为正，卡片未对 $\\Delta G^\\ddagger$ 的符号作结论，形式化亦不添加。",
+      "decision_en": "$\\Delta G^\\ddagger$ is an arbitrary real; since $\\exp>0$ and $\\kappa>0$, the rate is always positive. The card draws no sign conclusion on $\\Delta G^\\ddagger$, and none is added."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "一贯 SI：$T$ 用 K，$\\Delta G^\\ddagger$ 用 J，$k_B$ 用 J/K，$h$ 用 J·s；$k_B T/h$ 与 $k$ 用 s⁻¹（一阶），$\\kappa$ 量纲一。",
+    "units_conventions_en": "Coherent SI: $T$ in K, $\\Delta G^\\ddagger$ in J, $k_B$ in J/K, $h$ in J·s; $k_B T/h$ and $k$ in s⁻¹ (first order), $\\kappa$ dimensionless."
+  },
+  "bridge_targets": [
+    {
+      "target": "ChemLean.Kernel.EquilibriumInterface",
+      "declaration": "ChemLean.Theory.Eyring.equilibrium_bridge",
+      "note_zh": "令 $K=\\exp(-\\Delta G^\\ddagger/(k_B T))>0$，则 $k_{\\mathrm{ideal}}=(k_B T/h)K$ 且 $\\log K=-\\Delta G^\\ddagger/(k_B T)$，即 $\\Delta G^\\ddagger=-k_B T\\log K$，与 kernel 中 $\\Delta G^\\circ=-RT\\log K$ 的结构一致。",
+      "note_en": "With $K=\\exp(-\\Delta G^\\ddagger/(k_B T))>0$: $k_{\\mathrm{ideal}}=(k_B T/h)K$ and $\\log K=-\\Delta G^\\ddagger/(k_B T)$, i.e. $\\Delta G^\\ddagger=-k_B T\\log K$, structurally consistent with the kernel relation $\\Delta G^\\circ=-RT\\log K$."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "未形式化从统计力学配分函数导出 $(k_B T/h)$ 的过程，亦未给出 $\\kappa$ 的微观表达式；这些超出卡片范围。",
+      "limitation_en": "The derivation of $(k_B T/h)$ from statistical-mechanical partition functions is not formalized, and no microscopic expression for $\\kappa$ is given; both are outside the card's scope."
+    }
+  ]
+}
