@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `e4e8284763a704eb0655730843e475d250385d42`
-- Generated from commit date: `2026-12-07T21:38:02+08:00`
-- Theories: 113
-- Accepted submissions: 67
+- Source commit: `6897e99ee17a6370c987438e585459a99b1115d7`
+- Generated from commit date: `2026-12-07T21:38:25+08:00`
+- Theories: 114
+- Accepted submissions: 68
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -145,6 +145,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_fc52ffc8e40e14482cce4316` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000017 · Flory–Huggins 理论
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_e24fe9c16bf46bb166dccff7` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000018 · 混合抑制
 
