@@ -1,0 +1,290 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "statement_en": "Every main declaration was audited with `#print axioms` and depends only on `propext`, `Classical.choice`, `Quot.sound`; the sources contain no `sorry`, `admit`, custom `axiom`, `native_decide` or `unsafe`.",
+    "statement_zh": "全部主声明均经 `#print axioms` 审计，仅依赖 `propext`、`Classical.choice`、`Quot.sound`；源码不含 `sorry`、`admit`、自定义 `axiom`、`native_decide` 或 `unsafe`。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ChemLean.Theory.SCFBasisExtrapolation.ratio_identity",
+      "ChemLean.Theory.SCFBasisExtrapolation.exp_succ",
+      "ChemLean.Theory.SCFBasisExtrapolation.exp_neg_mem",
+      "ChemLean.Theory.SCFBasisExtrapolation.energy_sub_hmid",
+      "ChemLean.Theory.SCFBasisExtrapolation.energy_succ_sub_eq_ratio",
+      "ChemLean.Theory.SCFBasisExtrapolation.denom_ne_zero",
+      "ChemLean.Theory.SCFBasisExtrapolation.threePointRatio_sub_one_eq_exp",
+      "ChemLean.Theory.SCFBasisExtrapolation.energy_succ_sub",
+      "ChemLean.Theory.SCFBasisExtrapolation.energy_geom",
+      "ChemLean.Theory.SCFBasisExtrapolation.ratio_eq_geometric",
+      "ChemLean.Theory.SCFBasisExtrapolation.ratio_condition_of_model",
+      "ChemLean.Theory.SCFBasisExtrapolation.limitEstimate_eq_limit_of_model"
+    ],
+    "definitions": [
+      "ChemLean.Theory.SCFBasisExtrapolation.defConv",
+      "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel",
+      "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.energy",
+      "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.energyQuantity",
+      "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.TendsToLimit",
+      "ChemLean.Theory.SCFBasisExtrapolation.EnergyTriple",
+      "ChemLean.Theory.SCFBasisExtrapolation.threePointRatio",
+      "ChemLean.Theory.SCFBasisExtrapolation.fittedExponent",
+      "ChemLean.Theory.SCFBasisExtrapolation.limitEstimate",
+      "ChemLean.Theory.SCFBasisExtrapolation.exponential_fit_statement",
+      "ChemLean.Theory.SCFBasisExtrapolation.ratio_condition_statement",
+      "ChemLean.Theory.SCFBasisExtrapolation.numerical_statement"
+    ],
+    "main_theorems": [
+      "ChemLean.Theory.SCFBasisExtrapolation.exponential_fit_main",
+      "ChemLean.Theory.SCFBasisExtrapolation.fittedExponent_eq",
+      "ChemLean.Theory.SCFBasisExtrapolation.energy_tendsToLimit"
+    ],
+    "nontriviality_checks": [
+      "ChemLean.Theory.SCFBasisExtrapolation.sampleModel_ratio",
+      "ChemLean.Theory.SCFBasisExtrapolation.sampleModel_fittedExponent",
+      "ChemLean.Theory.SCFBasisExtrapolation.sampleModel_tendsToLimit"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Basic.lean",
+    "Proofs/Main.lean",
+    "Audit/Nontrivial.lean"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Basis-set energies satisfy the three-parameter exponential model $E_{\\mathrm{SCF}}(n)=E_{\\infty}+A e^{-Bn}$ with $B>0$ (field `exponent_pos`); the card states this as an assumption, it is not derived.",
+        "statement_zh": "基组能量满足三参数指数模型 $E_{\\mathrm{SCF}}(n)=E_{\\infty}+A e^{-Bn}$ 且 $B>0$（结构字段 `exponent_pos`）；卡片以“假设”形式给出，未推导。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The three-point ratio has nonzero denominator $E_n-E_{n-1}$; inside the model this follows from $A\\ne0$ and $e^{-B}\\ne1$.",
+        "statement_zh": "三点比值定义中分母 $E_n-E_{n-1}\\ne0$；在模型内由 $A\\ne0$ 与 $e^{-B}\\ne1$ 自动保证。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The limit-estimate formula uses the difference $E_{n+1}-E_n$ with denominator $1-e^{B}$; this mismatches the asymptotic ratio $e^{-B}$ of the model (see premise_gaps).",
+        "statement_zh": "极限估计公式以 $E_{n+1}-E_n$ 作差分、分母为 $1-e^{B}$；与模型的渐近指数 $e^{-B}$ 存在阶数错配（见 premise_gaps）。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel",
+        "role_en": "Data of the three-parameter exponential SCF basis-set model $E_{\\mathrm{SCF}}(n)=E_{\\infty}+A e^{-Bn}$: complete-basis-set limit, prefactor, exponent $B>0$ and the unit/symbol convention. $B>0$ is the explicit field `exponent_pos`.",
+        "role_zh": "三参数指数 SCF 基组模型 $E_{\\mathrm{SCF}}(n)=E_{\\infty}+A e^{-Bn}$ 的数据：完全基组极限 $E_\\infty$、前因子 $A$、指数参数 $B>0$ 及单位/符号约定。$B>0$ 为显式结构字段 `exponent_pos`。",
+        "signature": "structure SCFExponentialModel where limit : ℝ; amplitude : ℝ; exponent : ℝ; exponent_pos : 0 < exponent; convention : QuantityConvention",
+        "units_en": "Energies use coherent-SI values (J); cardinal number $n$ and $B$ are dimensionless.",
+        "units_zh": "能量采用一贯 SI 数值（J）；基数 $n$ 与 $B$ 为量纲一的纯数。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.energy",
+        "role_en": "Model SCF energy of basis set $n$: $E_{\\mathrm{SCF}}(n)=E_\\infty+A e^{-Bn}$.",
+        "role_zh": "第 $n$ 个基组的模型 SCF 能量 $E_{\\mathrm{SCF}}(n)=E_\\infty+A e^{-Bn}$。",
+        "signature": "SCFExponentialModel.energy (W : SCFExponentialModel) (n : ℕ) : ℝ := W.limit + W.amplitude * Real.exp (-(W.exponent * (n : ℝ)))",
+        "units_en": "J (coherent SI).",
+        "units_zh": "J（一贯 SI）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.energyQuantity",
+        "role_en": "Wraps the model energy as the kernel quantity `Quantity Dimension.energy`.",
+        "role_zh": "把模型能量包装为 kernel 能量量 `Quantity Dimension.energy`。",
+        "signature": "SCFExponentialModel.energyQuantity (W : SCFExponentialModel) (n : ℕ) : Quantity Dimension.energy := ⟨W.energy n⟩",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.TendsToLimit",
+        "role_en": "Equality-level $\\varepsilon$-$N$ limit definition used to state that the model energies converge to the complete-basis-set limit.",
+        "role_zh": "等号级 $\\varepsilon$-$N$ 极限定义，用于陈述模型能量序列趋于完全基组极限。",
+        "signature": "SCFExponentialModel.TendsToLimit (f : ℕ → ℝ) (L : ℝ) : Prop := ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m : ℕ, N ≤ m → |f m - L| < ε",
+        "units_en": "Dimensionless (for real sequences).",
+        "units_zh": "无量纲（针对实值序列）。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.threePointRatio",
+        "role_en": "Card three-point ratio $r=(E_{n+1}-E_{n-1})/(E_n-E_{n-1})$.",
+        "role_zh": "卡片三点比值 $r=(E_{n+1}-E_{n-1})/(E_n-E_{n-1})$。",
+        "signature": "threePointRatio (Eprev En Enext : ℝ) : ℝ := (Enext - Eprev) / (En - Eprev)",
+        "units_en": "Dimensionless (ratio of energies).",
+        "units_zh": "量纲一（能量比）。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.fittedExponent",
+        "role_en": "Card fitted exponent $B=-\\ln(r-1)$.",
+        "role_zh": "卡片拟合指数 $B=-\\ln(r-1)$。",
+        "signature": "fittedExponent (r : ℝ) : ℝ := -Real.log (r - 1)",
+        "units_en": "Dimensionless.",
+        "units_zh": "量纲一。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.limitEstimate",
+        "role_en": "Card complete-basis-set-limit estimate $E_{\\infty}=E_{n+1}-(E_{n+1}-E_n)/(1-e^{B})$.",
+        "role_zh": "卡片完全基组极限估计 $E_{\\infty}=E_{n+1}-(E_{n+1}-E_n)/(1-e^{B})$。",
+        "signature": "limitEstimate (En Enext B : ℝ) : ℝ := Enext - (Enext - En) / (1 - Real.exp B)",
+        "units_en": "J.",
+        "units_zh": "J。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "W.exponent_pos : 0 < W.exponent",
+          "W.amplitude ≠ 0",
+          "1 ≤ n"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.exponential_fit_main",
+        "proof_kind": "algebraic derivation from the geometric structure of three successive model energies; conjunction of fitted-exponent equality, limit-estimate equality, and the ratio condition",
+        "relation_relevant": true,
+        "signature": "exponential_fit_main (W : SCFExponentialModel) (n : ℕ) (hn : 1 ≤ n) (hA : W.amplitude ≠ 0) : exponential_fit_statement W n ∧ ratio_condition_statement W n"
+      },
+      {
+        "explicit_assumptions": [
+          "W.exponent_pos : 0 < W.exponent",
+          "W.amplitude ≠ 0",
+          "1 ≤ n"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.fittedExponent_eq",
+        "proof_kind": "geometric-ratio identity plus `Real.log_exp`",
+        "relation_relevant": true,
+        "signature": "fittedExponent_eq (W) {n} (hn : 1 ≤ n) (hA : W.amplitude ≠ 0) : -Real.log (threePointRatio (W.energy (n-1)) (W.energy n) (W.energy (n+1)) - 1) = W.exponent"
+      },
+      {
+        "explicit_assumptions": [
+          "W.exponent_pos : 0 < W.exponent"
+        ],
+        "name": "ChemLean.Theory.SCFBasisExtrapolation.energy_tendsToLimit",
+        "proof_kind": "ε-N estimate using monotonicity of exp and the Archimedean property",
+        "relation_relevant": true,
+        "signature": "energy_tendsToLimit (W : SCFExponentialModel) : TendsToLimit W.energy W.limit"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Complete-basis-set limit $E_\\infty$, an arbitrary real (J).",
+        "constraint_zh": "完全基组极限 $E_\\infty$，任意实数（J）。",
+        "name": "W.limit",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Prefactor $A$, an arbitrary real; the main theorem requires $A\\ne0$ (otherwise the three-point ratio degenerates).",
+        "constraint_zh": "前因子 $A$，任意实数；主定理要求 $A\\ne0$（否则三点比值退化）。",
+        "name": "W.amplitude",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Exponent $B$ with $0<B$ (field `exponent_pos`).",
+        "constraint_zh": "指数参数 $B$，满足 $0<B$（字段 `exponent_pos`）。",
+        "name": "W.exponent",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Consecutive index $n\\ge1$ for the three basis sets $n-1,n,n+1$.",
+        "constraint_zh": "连续性指标 $n\\ge1$，对应三个连续基组 $n-1,n,n+1$。",
+        "name": "n",
+        "type": "ℕ"
+      }
+    ],
+    "units_conventions_en": "Energies are coherent-SI values (J); the cardinal number $n$, ratio $r$ and parameter $B$ are dimensionless; the symbol convention is recorded in `QuantityConvention`.",
+    "units_conventions_zh": "能量以一贯 SI 数值（J）表示；基数 $n$、比值 $r$、参数 $B$ 均为量纲一的纯数；符号约定见 `QuantityConvention`。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units",
+    "ChemLean.Kernel.Dimensions"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "ChemLean.Theory.SCFBasisExtrapolation.exponential_fit_main",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "ChemLean.Theory.SCFBasisExtrapolation.defConv",
+    "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel",
+    "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.energy",
+    "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.energyQuantity",
+    "ChemLean.Theory.SCFBasisExtrapolation.SCFExponentialModel.TendsToLimit",
+    "ChemLean.Theory.SCFBasisExtrapolation.EnergyTriple",
+    "ChemLean.Theory.SCFBasisExtrapolation.threePointRatio",
+    "ChemLean.Theory.SCFBasisExtrapolation.fittedExponent",
+    "ChemLean.Theory.SCFBasisExtrapolation.limitEstimate",
+    "ChemLean.Theory.SCFBasisExtrapolation.exponential_fit_statement",
+    "ChemLean.Theory.SCFBasisExtrapolation.ratio_condition_statement",
+    "ChemLean.Theory.SCFBasisExtrapolation.numerical_statement"
+  ],
+  "relation_relevant_results": [
+    "ChemLean.Theory.SCFBasisExtrapolation.exponential_fit_main",
+    "ChemLean.Theory.SCFBasisExtrapolation.fittedExponent_eq",
+    "ChemLean.Theory.SCFBasisExtrapolation.energy_tendsToLimit",
+    "ChemLean.Theory.SCFBasisExtrapolation.ratio_eq_geometric",
+    "ChemLean.Theory.SCFBasisExtrapolation.limitEstimate_eq_limit_of_model",
+    "ChemLean.Theory.SCFBasisExtrapolation.ratio_condition_of_model"
+  ],
+  "self_check": {
+    "commands": [
+      "lake build (leanprover/lean4:v4.36.0 + mathlib v4.36.0 + kernel-1.0.0 sources)",
+      "grep -rn 'sorry\\|admit\\|native_decide\\|unsafe\\|^axiom' *.lean Proofs/*.lean Audit/*.lean",
+      "lake env lean /tmp/audit2.lean（对主定理、辅助定理与样例打印 `#print axioms`）"
+    ],
+    "log_en": "Compiled locally against leanprover/lean4:v4.36.0 + mathlib v4.36.0 + kernel-1.0.0 sources (`lake build` succeeded, 4173 jobs); the forbidden-construct scan found nothing; the axiom audit leaves only the three standard axioms.",
+    "log_zh": "本地以 leanprover/lean4:v4.36.0 + mathlib v4.36.0 + kernel-1.0.0 源编译通过（`lake build` 成功，4173 jobs）；禁用构造扫描无命中；公理审计仅剩三个标准公理。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Yunpeng Guo",
+    "github_login": null,
+    "github_url": null,
+    "orcid_id": "0009-0004-5956-0640",
+    "orcid_url": "https://orcid.org/0009-0004-5956-0640",
+    "username": "gyp",
+    "visibility": "public"
+  },
+  "statement_hash": "2d3537f6a870bb90e1a72010a537983b03fe23f4dfe0f13077c9064e6c1d5b2e",
+  "theory_no": "TH-000064",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
