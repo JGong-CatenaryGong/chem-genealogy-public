@@ -1,0 +1,140 @@
+{
+  "theory_no": "TH-000042",
+  "theory_version": 3,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只陈述表达式与单调/渐近性质，未显式声明电极反应界面处反应物/产物浓度恒定（$c_O=c_R=c^\\circ$ 或活度比 $Q=1$）。形式上 $j_0$ 被当作给定常数，因此浓度依赖（含传质受限区）不在范围内。",
+      "description_en": "The card states the expression and its monotonic/asymptotic properties but does not explicitly declare constant reactant/product concentrations (or unit activity ratio) at the electrode interface. Formally $j_0$ is treated as a given constant, so concentration dependence (including the mass-transport-limited regime) is out of scope.",
+      "affected_results": ["ChemLean.Theory.BV.butler_volmer_main", "ChemLean.Theory.BV.current_tafel_anodic", "ChemLean.Theory.BV.current_tafel_cathodic"],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片的“Tafel 指数极限”仅指 $\\eta\\to\\pm\\infty$ 时对应指数项支配；真实的 Tafel 对数线性需 $\\eta\\to\\pm\\infty$ 的大过电位渐近，形式化为比值趋于 1 与 $\\log j-a\\eta\\to\\log j_0$。不声称有限过电位范围的对数线性。",
+      "description_en": "The card's “Tafel exponential limit” only means that the corresponding exponential term dominates as $\\eta\\to\\pm\\infty$; a true logarithmic-linear Tafel plot refers to the large-overpotential asymptotic. This is formalized as the ratio tending to 1 and $\\log j-a\\eta\\to\\log j_0$, and no log-linearity on a finite overpotential range is claimed.",
+      "affected_results": ["ChemLean.Theory.BV.current_tafel_anodic", "ChemLean.Theory.BV.current_tafel_cathodic"],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "传递系数约束：现实模型中常取 $\\alpha_a+\\alpha_c=1$，但卡片只要求各自为正，未声明该和约束；本形式化同样只使用 $\\alpha_a,\\alpha_c>0$，线性化斜率取 $j_0(\\alpha_a+\\alpha_c)nF/(RT)$。",
+      "description_en": "Transfer-coefficient constraint: real models often take $\\alpha_a+\\alpha_c=1$, but the card only requires each to be positive and does not declare the sum constraint; this formalization likewise uses only $\\alpha_a,\\alpha_c>0$, with linearized slope $j_0(\\alpha_a+\\alpha_c)nF/(RT)$.",
+      "affected_results": ["ChemLean.Theory.BV.linearSlope_eq", "ChemLean.Theory.BV.current_linearization"],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "符号与过电位方向：本形式化采用阳极过电位约定 $\\eta=E-E_{\\mathrm{eq}}$，正 $\\eta$ 对应阳极电流为正。卡片未显式固定电流符号方向，此处按主流约定取 $j>0$ 为阳极。",
+      "description_en": "Sign and overpotential orientation: this formalization uses the anodic convention $\\eta=E-E_{\\mathrm{eq}}$, with positive $\\eta$ giving positive anodic current. The card does not explicitly fix the current sign orientation; the mainstream convention ($j>0$ anodic) is adopted.",
+      "affected_results": ["ChemLean.Theory.BV.current_zero", "ChemLean.Theory.BV.currentAtPotential_strictMono"],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "ChemLean.Theory.BV.butler_volmer_main",
+    "kind": "conjunction_theorem",
+    "assumptions_zh": [
+      "`j0 > 0`、`alphaA > 0`、`alphaC > 0`、`n > 0`、`T > 0`（`ButlerVolmer` 字段），`F > 0`、`R > 0`（kernel `PhysicalConstants`）。",
+      "$j(\\eta)=j_0[\\exp(\\alpha_a nF\\eta/(RT))-\\exp(-\\alpha_c nF\\eta/(RT))]$，过电位 $\\eta=E-E_{\\mathrm{eq}}$。"
+    ],
+    "assumptions_en": [
+      "`j0 > 0`, `alphaA > 0`, `alphaC > 0`, `n > 0`, `T > 0` (`ButlerVolmer` fields), `F > 0`, `R > 0` (kernel `PhysicalConstants`).",
+      "$j(\\eta)=j_0[\\exp(\\alpha_a nF\\eta/(RT))-\\exp(-\\alpha_c nF\\eta/(RT))]$, with overpotential $\\eta=E-E_{\\mathrm{eq}}$."
+    ],
+    "summary_zh": "在全部参数为正的条件下，$j(0)=0$、$j$ 严格递增、$j(\\eta)-j_0(\\alpha_a+\\alpha_c)nF\\eta/(RT)=o(\\eta)$（小过电位线性化），且 $\\eta\\to+\\infty$ 时 $j/(j_0e^{a\\eta})\\to1$、$\\eta\\to-\\infty$ 时 $-j/(j_0e^{-c\\eta})\\to1$（Tafel 指数支配）。",
+    "summary_en": "With all parameters positive: $j(0)=0$, $j$ is strictly increasing, $j(\\eta)-j_0(\\alpha_a+\\alpha_c)nF\\eta/(RT)=o(\\eta)$ (small-overpotential linearization), and $j/(j_0e^{a\\eta})\\to1$ as $\\eta\\to+\\infty$ while $-j/(j_0e^{-c\\eta})\\to1$ as $\\eta\\to-\\infty$ (Tafel exponential domination)."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "电流密度与过电位满足 $j(\\eta)=j_0[\\exp(\\alpha_a nF\\eta/(RT))-\\exp(-\\alpha_c nF\\eta/(RT))]$。",
+      "card_statement_en": "The current density as a function of overpotential is $j(\\eta)=j_0[\\exp(\\alpha_a nF\\eta/(RT))-\\exp(-\\alpha_c nF\\eta/(RT))]$.",
+      "lean_declaration": "ChemLean.Theory.BV.ButlerVolmer.current",
+      "mapping_zh": "定义 `current` 为 `anodicCurrent - cathodicCurrent`，其中系数 `anodicRate = alphaA*n*F/(R*T)`、`cathodicRate = alphaC*n*F/(R*T)`。",
+      "mapping_en": "`current` is defined as `anodicCurrent - cathodicCurrent` with coefficients `anodicRate = alphaA*n*F/(R*T)` and `cathodicRate = alphaC*n*F/(R*T)`."
+    },
+    {
+      "card_statement_zh": "平衡点：$j(0)=0$。",
+      "card_statement_en": "Equilibrium point: $j(0)=0$.",
+      "lean_declaration": "ChemLean.Theory.BV.current_zero",
+      "mapping_zh": "`current_zero` 给出 $j(0)=0$ 及在平衡电势处 $J(E_{\\mathrm{eq}})=0$。",
+      "mapping_en": "`current_zero` yields $j(0)=0$ and $J(E_{\\mathrm{eq}})=0$ at the equilibrium potential."
+    },
+    {
+      "card_statement_zh": "$j(\\eta)$ 关于 $\\eta$ 严格递增。",
+      "card_statement_en": "$j(\\eta)$ is strictly increasing in $\\eta$.",
+      "lean_declaration": "ChemLean.Theory.BV.current_strictMono",
+      "mapping_zh": "`current_strictMono` 给出 `StrictMono M.current` 与单射性，经导数正性证明。",
+      "mapping_en": "`current_strictMono` gives `StrictMono M.current` and injectivity, proved via derivative positivity."
+    },
+    {
+      "card_statement_zh": "小过电位下线性化 $j(\\eta)\\approx j_0(\\alpha_a+\\alpha_c)nF\\eta/(RT)$。",
+      "card_statement_en": "For small overpotential, the linear approximation $j(\\eta)\\approx j_0(\\alpha_a+\\alpha_c)nF\\eta/(RT)$ holds.",
+      "lean_declaration": "ChemLean.Theory.BV.current_linearization",
+      "mapping_zh": "`current_linearization` 给出残差 $=o(\\eta)$，且差商趋于 $j_0(\\alpha_a+\\alpha_c)nF/(RT)$（`linearSlope_eq` 确认斜率）。",
+      "mapping_en": "`current_linearization` gives residual $=o(\\eta)$ and the difference quotient tending to $j_0(\\alpha_a+\\alpha_c)nF/(RT)$ (`linearSlope_eq` confirms the slope)."
+    },
+    {
+      "card_statement_zh": "大 $|\\eta|$ 时对应指数项支配（Tafel 区）。",
+      "card_statement_en": "For large $|\\eta|$ one exponential dominates (Tafel regime).",
+      "lean_declaration": "ChemLean.Theory.BV.current_tafel_anodic",
+      "mapping_zh": "`current_tafel_anodic` 给出阳极分支 $j/(j_0e^{a\\eta})\\to1$ 与 $\\log j-a\\eta\\to\\log j_0$；`current_tafel_cathodic` 给出阴极分支对应结论。",
+      "mapping_en": "`current_tafel_anodic` gives the anodic branch $j/(j_0e^{a\\eta})\\to1$ and $\\log j-a\\eta\\to\\log j_0$; `current_tafel_cathodic` gives the cathodic-branch counterpart."
+    },
+    {
+      "card_statement_zh": "不声称传质受限区。",
+      "card_statement_en": "Mass-transport-limited regimes are not claimed.",
+      "lean_declaration": "ChemLean.Theory.BV.butler_volmer_main",
+      "mapping_zh": "所有定理均以给定常数 $j_0$ 为参数、不引入浓度/扩散变量，故不涉及传质限制；见 `premise_gaps` 第 1 项。",
+      "mapping_en": "All theorems take $j_0$ as a given constant and introduce no concentration/diffusion variables, so mass-transport limitation is not touched; see `premise_gaps` item 1."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.Theory.BV.current_strictMono",
+      "kind": "derivative_positivity",
+      "detail_zh": "先证 $j'(\\eta)=j_0(ae^{a\\eta}+ce^{-c\\eta})$（`hasDerivAt_current`），再用 $a>0,c>0$ 得导数严格为正（`deriv_pos_of_exp_combination`），最后用 Weierstrass 导数判据得严格单调；不是定义展开。",
+      "detail_en": "First prove $j'(\\eta)=j_0(ae^{a\\eta}+ce^{-c\\eta})$ (`hasDerivAt_current`), then use $a>0,c>0$ for strict derivative positivity (`deriv_pos_of_exp_combination`), and finally the Weierstrass derivative criterion for strict monotonicity; not a definitional unfolding."
+    },
+    {
+      "check": "ChemLean.Theory.BV.linearSlope_eq",
+      "kind": "algebraic_nondefinition",
+      "detail_zh": "$j_0(a+c)=j_0(\\alpha_a+\\alpha_c)nF/(RT)$ 需要把 $(\\alpha_a+\\alpha_c)nF/(RT)$ 分解到 $a+c$ 上，证明含非平凡代数重排。",
+      "detail_en": "$j_0(a+c)=j_0(\\alpha_a+\\alpha_c)nF/(RT)$ requires decomposing $(\\alpha_a+\\alpha_c)nF/(RT)$ over $a+c$, a nontrivial algebraic rearrangement."
+    },
+    {
+      "check": "ChemLean.Theory.BV.current_tafel_anodic",
+      "kind": "limit",
+      "detail_zh": "证明比值 $j/(j_0e^{a\\eta})\\to1$ 与 $\\log$ 形式极限，涉及因子分解与 $e^{-x}\\to0$ 的复合，非定义展开。",
+      "detail_en": "Proves the limit $j/(j_0e^{a\\eta})\\to1$ and the $\\log$ limit, using the factorization and $e^{-x}\\to0$ composition; not a definitional unfolding."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "id": "P1",
+      "decision_zh": "指数系数 $a,c$ 与电流 $j$ 作为独立定义暴露，便于关系分析识别 $a=\\alpha_a nF/(RT)$ 等结构。",
+      "decision_en": "The exponential coefficients $a,c$ and the current $j$ are exposed as separate definitions so relation analysis can identify structures like $a=\\alpha_a nF/(RT)$.",
+      "rationale_zh": "卡片公式直接给出 $j_0[\\exp(a\\eta)-\\exp(-c\\eta)]$，独立系数使线性化与 Tafel 结论可复用。",
+      "rationale_en": "The card formula directly gives $j_0[\\exp(a\\eta)-\\exp(-c\\eta)]$; separate coefficients make the linearization and Tafel results reusable."
+    },
+    {
+      "id": "P2",
+      "decision_zh": "过电位复用 kernel `OverpotentialInterface.overpotential`（$\\eta=E-E_{\\mathrm{eq}}$）；因其 `transferCoeff` 字段是要求 $0<c<1$ 的占位符，用 $c=1/2$ 的平凡实例只取投影，且 `transferCoeff` 不参与任何定理。",
+      "decision_en": "The overpotential reuses kernel `OverpotentialInterface.overpotential` ($\\eta=E-E_{\\mathrm{eq}}$); because its `transferCoeff` field is a placeholder constrained to $0<c<1$, a trivial instance with $c=1/2$ is used only to reach the projection, and `transferCoeff` enters no theorem.",
+      "rationale_zh": "遵守“已有 kernel 定义不得本地重写”的纪律；kernel 的 `transferCoeff` 与卡片的 $\\alpha_a,\\alpha_c$ 语义不同。",
+      "rationale_en": "Complies with the rule that existing kernel definitions must not be locally rewritten; the kernel `transferCoeff` differs semantically from the card's $\\alpha_a,\\alpha_c$."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "不形式化传质限制区（扩散控制电流、极限电流），也不形式化浓度对 $j_0$ 的依赖。",
+      "limitation_en": "Does not formalize the mass-transport-limited regime (diffusion-controlled/limiting currents), nor concentration dependence of $j_0$."
+    },
+    {
+      "limitation_zh": "不形式化“单步”机制的微观推导（活化自由能随电位线性变化的动力学理论），只以给定函数形式为前提。",
+      "limitation_en": "Does not formalize the microscopic derivation of the single-step mechanism (activated free energy varying linearly with potential); the given functional form is taken as a premise."
+    }
+  ]
+}
