@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `2b8d0fe12509b0f64c3811729255ab4c39c4213e`
-- Generated from commit date: `2026-12-07T21:41:00+08:00`
-- Theories: 124
-- Accepted submissions: 78
+- Source commit: `0ca6bc12b9ad2099dd5d05701bf86d7e4a02c6ba`
+- Generated from commit date: `2026-12-07T21:41:16+08:00`
+- Theories: 125
+- Accepted submissions: 79
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -523,6 +523,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_aac0360bb00b1d4ef427b7ef` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+
+### TH-000071 · 电子密度与静电(Feynman)定理
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_54119ab407eec6c9e2c55080` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000075 · 势能面驻点分类
 
