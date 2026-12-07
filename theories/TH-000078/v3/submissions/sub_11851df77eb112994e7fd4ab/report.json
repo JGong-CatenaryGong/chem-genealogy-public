@@ -1,0 +1,265 @@
+{
+  "theory_no": "TH-000078",
+  "theory_version": 3,
+  "task_id": "job_71767ca1d4d1bf8e2b453ae8",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "本工件形式化理论卡 TH-000078 的 Fletcher–Reeves 共轭梯度几何优化递推：在有限维欧氏构型空间上，以 `g_k = ∇U(q_k)`、`d₁ = -g₁`、`β_k = (g_kᵀg_k)/(g_{k-1}ᵀg_{k-1})`、`d_k = -g_k + β_k d_{k-1}`、直线极小化 `α_k = argmin_{α≥0} U(q_k+αd_k)` 与更新 `q_{k+1} = q_k + α_k d_k` 为形式对象。主定理 `FRCG.frcg_iteration_summary` 证明单步更新不增大势能、`β_k ≥ 0`，并在精确直线搜索正交性 `g_kᵀd_{k-1}=0` 下证明 `g_kᵀd_k = -‖g_k‖² ≤ 0`（非零梯度时严格为负）。辅助结果给出 `d₁=-g₁` 的下降性、连续两次更新势能不增、相邻梯度相同时 `β_k=1`、`β_k=0 ↔ g_k=0` 以及驻定梯度处方向消失。工件不声称任意非凸势能收敛，也不形式化实际终止阈值，这些都记录为限制。",
+  "formalization_summary_en": "This artifact formalizes the Fletcher–Reeves conjugate-gradient geometry-optimization recursion of theory card TH-000078 on a finite-dimensional Euclidean configuration space, with formal objects `g_k = ∇U(q_k)`, `d₁ = -g₁`, `β_k = (g_kᵀg_k)/(g_{k-1}ᵀg_{k-1})`, `d_k = -g_k + β_k d_{k-1}`, line minimization `α_k = argmin_{α≥0} U(q_k+αd_k)`, and update `q_{k+1} = q_k + α_k d_k`. The primary theorem `FRCG.frcg_iteration_summary` proves that one update does not increase the potential, that `β_k ≥ 0`, and that under the exact line-search orthogonality `g_kᵀd_{k-1}=0` one has `g_kᵀd_k = -‖g_k‖² ≤ 0`, strictly negative for a non-zero gradient. Companion results give the descent property of `d₁=-g₁`, non-increase over two consecutive updates, the value `β_k=1` for coincident consecutive gradients, the equivalence `β_k=0 ↔ g_k=0`, and the vanishing of the direction at a stationary gradient. The artifact does not claim convergence for an arbitrary non-convex potential and does not formalize practical termination thresholds; these are recorded as limitations.",
+  "main_result": {
+    "declaration": "FRCG.frcg_iteration_summary",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`M : PotentialModel n` 携带势能 `M.U` 与梯度场 `M.grad`（A1、A8）",
+      "`hgprev : 0 < normSq (M.grad qprev)`，对应 `g_{k-1}ᵀg_{k-1} ≠ 0`（A2）",
+      "`horth : dot (M.grad q) dprev = 0`，即精确直线搜索正交性（A7，额外假设）",
+      "`s : StepChoice M.U q d_k` 携带 `0 ≤ s.step` 与在 `α ≥ 0` 上的极小性（A5、A6）",
+      "`d_k = frDir (M.grad qprev) (M.grad q) dprev` 采用理论卡的 `β` 与方向公式（A3、A4）"
+    ],
+    "assumptions_en": [
+      "`M : PotentialModel n` carries the potential `M.U` and the gradient field `M.grad` (A1, A8)",
+      "`hgprev : 0 < normSq (M.grad qprev)`, corresponding to `g_{k-1}ᵀg_{k-1} ≠ 0` (A2)",
+      "`horth : dot (M.grad q) dprev = 0`, the exact line-search orthogonality (A7, an added hypothesis)",
+      "`s : StepChoice M.U q d_k` carries `0 ≤ s.step` and minimality over `α ≥ 0` (A5, A6)",
+      "`d_k = frDir (M.grad qprev) (M.grad q) dprev` uses the card's `β` and direction formulas (A3, A4)"
+    ],
+    "summary_zh": "证明单步 Fletcher–Reeves 更新不增大势能、`β_k ≥ 0`，并在 `g_kᵀd_{k-1}=0` 下给出 `g_kᵀd_k = -‖g_k‖² ≤ 0` 及非零梯度时的严格下降。",
+    "summary_en": "Proves that one Fletcher–Reeves update does not increase the potential, that `β_k ≥ 0`, and that under `g_kᵀd_{k-1}=0` one has `g_kᵀd_k = -‖g_k‖² ≤ 0`, with strict descent for a non-zero gradient."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对可微势能 `U(q)`，令 `g_k = ∇U(q_k)`。",
+      "card_statement_en": "For a differentiable potential `U(q)`, set `g_k = ∇U(q_k)`.",
+      "lean_declaration": "FRCG.PotentialModel",
+      "mapping_zh": "`FRCG.PotentialModel n` 携带实势能字段 `U : Vec n → ℝ` 与梯度场字段 `grad : Vec n → Vec n`，后者表示 `q ↦ ∇U(q)`。可微性本身不作为 Lean 谓词验证，而是由梯度场数据表示（缺口 A8）。",
+      "mapping_en": "`FRCG.PotentialModel n` carries the real potential field `U : Vec n → ℝ` and the gradient field `grad : Vec n → Vec n`, the latter representing `q ↦ ∇U(q)`. Differentiability itself is not verified as a Lean predicate but is represented by the gradient-field data (gap A8)."
+    },
+    {
+      "card_statement_zh": "初始方向为 `d₁ = -g₁`。",
+      "card_statement_en": "The initial direction is `d₁ = -g₁`.",
+      "lean_declaration": "FRCG.frcg_initial_direction_descent",
+      "mapping_zh": "`FRCG.frcg_initial_direction_formula` 以定义等式给出 `initialDir g = -g`；`FRCG.frcg_initial_direction_descent` 进一步证明 `g₁ᵀd₁ = -‖g₁‖² ≤ 0`，且 `g₁ ≠ 0` 时严格为负。",
+      "mapping_en": "`FRCG.frcg_initial_direction_formula` gives the defining equality `initialDir g = -g`; `FRCG.frcg_initial_direction_descent` further proves `g₁ᵀd₁ = -‖g₁‖² ≤ 0`, strictly negative for `g₁ ≠ 0`."
+    },
+    {
+      "card_statement_zh": "在 `k ≥ 2` 且 `g_{k-1}^{T}g_{k-1} ≠ 0` 时，取 `β_k = (g_k^{T}g_k)/(g_{k-1}^{T}g_{k-1})`。",
+      "card_statement_en": "At iteration `k ≥ 2`, provided `g_{k-1}^{T}g_{k-1} ≠ 0`, use `β_k = (g_k^{T}g_k)/(g_{k-1}^{T}g_{k-1})`.",
+      "lean_declaration": "FRCG.frBeta",
+      "mapping_zh": "`FRCG.frBeta gprev g = normSq g / normSq gprev` 精确实现该比值；`FRCG.frcg_beta_formula` 以定义等式重申它。非零分母条件由主定理的 `hgprev : 0 < normSq (M.grad qprev)` 显式携带。",
+      "mapping_en": "`FRCG.frBeta gprev g = normSq g / normSq gprev` implements the ratio exactly; `FRCG.frcg_beta_formula` restates it as a defining equality. The non-zero denominator condition is carried explicitly by the primary theorem's `hgprev : 0 < normSq (M.grad qprev)`."
+    },
+    {
+      "card_statement_zh": "取搜索方向 `d_k = -g_k + β_k d_{k-1}`。",
+      "card_statement_en": "Use the search direction `d_k = -g_k + β_k d_{k-1}`.",
+      "lean_declaration": "FRCG.frDir",
+      "mapping_zh": "`FRCG.frDir gprev g dprev = -g + frBeta gprev g • dprev` 精确实现该方向；`FRCG.frcg_direction_formula` 以定义等式重申它。",
+      "mapping_en": "`FRCG.frDir gprev g dprev = -g + frBeta gprev g • dprev` implements the direction exactly; `FRCG.frcg_direction_formula` restates it as a defining equality."
+    },
+    {
+      "card_statement_zh": "通过直线极小化 `α_k = argmin_{α ≥ 0} U(q_k + α d_k)` 选取步长。",
+      "card_statement_en": "Choose the step by line minimization `α_k = argmin_{α ≥ 0} U(q_k + α d_k)`.",
+      "lean_declaration": "FRCG.StepChoice",
+      "mapping_zh": "`FRCG.StepChoice U q d` 携带字段 `step`、`nonneg : 0 ≤ step` 与 `minimal : ∀ t ≥ 0, U(q + step • d) ≤ U(q + t • d)`，正是 `argmin_{α≥0}` 的数据化读法；`FRCG.stepChoice_energyAlong_min` 把它改写为一维能量剖面的最小值性质。极小点存在性不由理论卡保证，见缺口 A6。",
+      "mapping_en": "`FRCG.StepChoice U q d` carries fields `step`, `nonneg : 0 ≤ step`, and `minimal : ∀ t ≥ 0, U(q + step • d) ≤ U(q + t • d)`, exactly the data reading of `argmin_{α≥0}`; `FRCG.stepChoice_energyAlong_min` rewrites it as a minimum property of the one-dimensional energy profile. Existence of a minimizer is not guaranteed by the card, see gap A6."
+    },
+    {
+      "card_statement_zh": "按 `q_{k+1} = q_k + α_k d_k` 更新构型。",
+      "card_statement_en": "Update the configuration by `q_{k+1} = q_k + α_k d_k`.",
+      "lean_declaration": "FRCG.frcg_update_formula",
+      "mapping_zh": "`FRCG.update q α d = q + α • d` 精确实现更新；`FRCG.frcg_update_formula` 以定义等式重申它，主定理的结论使用 `update q s.step d_k`。",
+      "mapping_en": "`FRCG.update q α d = q + α • d` implements the update exactly; `FRCG.frcg_update_formula` restates it as a defining equality, and the primary theorem's conclusion uses `update q s.step d_k`."
+    },
+    {
+      "card_statement_zh": "沿 Fletcher–Reeves 递推连续迭代时，分子势能不会上升。",
+      "card_statement_en": "Along consecutive iterations of the Fletcher–Reeves recursion, the molecular potential energy does not increase.",
+      "lean_declaration": "FRCG.frcg_two_step_nonincrease",
+      "mapping_zh": "`FRCG.frcg_two_step_nonincrease` 对任意两个连续直线极小化步长证明 `U(q₂ + α₂ d₂) ≤ U(q₁)`，其中 `q₂ = q₁ + α₁ d₁`；这形式化了单步不增性沿算法迭代的复合。",
+      "mapping_en": "`FRCG.frcg_two_step_nonincrease` proves `U(q₂ + α₂ d₂) ≤ U(q₁)` for any two consecutive line-minimizing steps, where `q₂ = q₁ + α₁ d₁`; this formalizes the composition of single-step non-increase along the algorithm iteration."
+    },
+    {
+      "card_statement_zh": "该递推定义 Fletcher–Reeves 算法；公式本身不保证任意非凸势能均收敛，实际终止还需梯度或位移判据。",
+      "card_statement_en": "The recurrence defines the Fletcher–Reeves algorithm; the formulas alone do not guarantee convergence for an arbitrary nonconvex potential, and practical termination additionally requires gradient or displacement criteria.",
+      "lean_declaration": "FRCG.frcg_iteration_summary",
+      "mapping_zh": "主定理形式化递推的单步代数与下降内容：势能不增、`β_k ≥ 0`、`g_kᵀd_k ≤ 0` 及非零梯度时的严格下降。工件不把收敛性、收敛速率或具体梯度/位移阈值作为定理断言；这些属于理论卡的非声称，记录在 `limitations` 中。`FRCG.frcg_stationary_direction_vanishes` 仅给出零梯度时方向消失的代数片段。",
+      "mapping_en": "The primary theorem formalizes the single-step algebra and descent content of the recurrence: non-increase of the potential, `β_k ≥ 0`, `g_kᵀd_k ≤ 0`, and strict descent for a non-zero gradient. The artifact asserts neither convergence, convergence rates, nor concrete gradient/displacement thresholds; these are non-claims of the card and are recorded in `limitations`. `FRCG.frcg_stationary_direction_vanishes` only gives the algebraic fragment that the direction vanishes at a zero gradient."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "applicability",
+      "description_zh": "理论卡写出 `α_k = argmin_{α≥0} U(q_k+αd_k)`，但没有给出保证极小点存在且被取到的条件（例如连续性与强制性的适当组合）。工件把所选步长、非负性与极小性放入 `StepChoice` 结构作为显式数据，不证明存在性。",
+      "description_en": "The card writes `α_k = argmin_{α≥0} U(q_k+αd_k)` but gives no conditions guaranteeing that a minimizer exists and is attained (for example a suitable combination of continuity and coercivity). The artifact places the chosen step, non-negativity, and minimality into the `StepChoice` structure as explicit data and does not prove existence.",
+      "affected_results": [
+        "FRCG.frcg_iteration_summary",
+        "FRCG.frcg_step_positive_of_improves",
+        "FRCG.stepChoice_nonincrease",
+        "FRCG.stepChoice_energyAlong_min"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "主定理中方向下降性使用精确直线搜索正交性 `g_kᵀ d_{k-1} = 0`。理论卡只写“直线极小化”，没有显式陈述该正交关系；对于可微 `U` 与内点极小步长，它可由一阶条件推出。工件把它作为显式假设 `horth`，相关结论以此为前提。",
+      "description_en": "The direction-descent part of the primary theorem uses the exact line-search orthogonality `g_kᵀ d_{k-1} = 0`. The card only says 'line minimization' and does not state this orthogonality explicitly; for differentiable `U` and an interior minimizing step it follows from the first-order condition. The artifact carries it as the explicit hypothesis `horth`, and the related results are conditional on it.",
+      "affected_results": [
+        "FRCG.frcg_iteration_summary",
+        "FRCG.dot_frDir_eq",
+        "FRCG.dot_frDir_nonpos",
+        "FRCG.dot_frDir_neg"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "理论卡的 `g_k = ∇U(q_k)` 以梯度记号书写，但未规定可微性的 Lean 形式。工件用 `PotentialModel.grad` 作为给定梯度场，不从 `U` 的 Fréchet 导数构造它，也不验证二者一致；所有含梯度的结论都显式使用该字段。",
+      "description_en": "The card writes `g_k = ∇U(q_k)` using gradient notation but does not prescribe a Lean formalization of differentiability. The artifact uses `PotentialModel.grad` as a given gradient field, does not construct it from a Fréchet derivative of `U`, and does not verify their agreement; every gradient-dependent result uses this field explicitly.",
+      "affected_results": [
+        "FRCG.frcg_iteration_summary",
+        "FRCG.frcg_initial_direction_descent",
+        "FRCG.frcg_beta_self",
+        "FRCG.frcg_beta_eq_zero_iff",
+        "FRCG.frcg_stationary_direction_vanishes"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "理论卡把 `q` 称为分子几何坐标，但没有指定质量加权坐标或非欧度规。工件采用有限维欧氏空间 `Vec n = Fin n → ℝ` 与普通欧氏点积 `xᵀy = ∑ i, x i * y i`，因此 `gᵀg`、`gᵀd` 与 `‖g‖²` 都按欧氏度规解释。",
+      "description_en": "The card calls `q` a molecular geometry coordinate but does not specify mass-weighted coordinates or a non-Euclidean metric. The artifact uses the finite-dimensional Euclidean space `Vec n = Fin n → ℝ` with the ordinary Euclidean dot product `xᵀy = ∑ i, x i * y i`, so `gᵀg`, `gᵀd`, and `‖g‖²` are all interpreted in the Euclidean metric.",
+      "affected_results": [
+        "FRCG.frcg_iteration_summary",
+        "FRCG.frcg_initial_direction_descent",
+        "FRCG.frcg_beta_self",
+        "FRCG.frcg_beta_eq_zero_iff"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "理论卡没有固定构型维数；工件把 `n : ℕ` 作为模型参数，所有定理对任意有限 `n` 成立。分子几何的有限自由度由该参数表示，不涉及无限维函数空间。",
+      "description_en": "The card does not fix the configuration dimension; the artifact treats `n : ℕ` as a model parameter, and all theorems hold for every finite `n`. The finitely many molecular degrees of freedom are represented by this parameter, with no infinite-dimensional function space involved.",
+      "affected_results": [
+        "FRCG.frcg_iteration_summary",
+        "FRCG.frcg_step_positive_of_improves",
+        "FRCG.frcg_initial_direction_descent"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "FRCG.witness_parabola_at_one",
+      "kind": "concrete_evaluation",
+      "detail_zh": "直接计算 `FRCG.parabola1 (update (v1 0) 1 (v1 1)) = 0`，确认具体二次势能 `(x-1)²` 在 `α=1` 处的取值，而不是空洞等式。",
+      "detail_en": "Directly evaluates `FRCG.parabola1 (update (v1 0) 1 (v1 1)) = 0`, confirming the value of the concrete quadratic potential `(x-1)²` at `α=1` rather than a vacuous equality."
+    },
+    {
+      "check": "FRCG.witness_parabola_at_zero",
+      "kind": "concrete_evaluation",
+      "detail_zh": "直接计算 `FRCG.parabola1 (v1 0) = 1`，给出与极小值不同的起点值，说明直线极小化确实降低了势能。",
+      "detail_en": "Directly evaluates `FRCG.parabola1 (v1 0) = 1`, a starting value different from the minimum, showing that line minimization really lowers the potential."
+    },
+    {
+      "check": "FRCG.witness_step_strict",
+      "kind": "strict_inequality_witness",
+      "detail_zh": "`FRCG.witness_step_strict` 证明 `parabola1 (update (v1 0) witnessStep.step (v1 1)) < parabola1 (v1 0)`，即 `0 < 1`，说明非空性检验中的直线极小化步长严格改进势能。",
+      "detail_en": "`FRCG.witness_step_strict` proves `parabola1 (update (v1 0) witnessStep.step (v1 1)) < parabola1 (v1 0)`, i.e. `0 < 1`, showing that the line-minimizing step in the non-vacuity check strictly improves the potential."
+    },
+    {
+      "check": "FRCG.witness_beta_ratio",
+      "kind": "concrete_evaluation",
+      "detail_zh": "直接计算 `FRCG.frBeta (v1 1) (v1 2) = 4`，验证 `β = ‖g‖²/‖g_{k-1}‖²` 在具体数值下取到非平凡值 4，而不是恒为 0 或 1。",
+      "detail_en": "Directly evaluates `FRCG.frBeta (v1 1) (v1 2) = 4`, verifying that `β = ‖g‖²/‖g_{k-1}‖²` takes the non-trivial value 4 rather than being identically 0 or 1."
+    },
+    {
+      "check": "FRCG.witness_initial_descent",
+      "kind": "concrete_evaluation",
+      "detail_zh": "直接计算 `FRCG.dot (v1 3) (FRCG.initialDir (v1 3)) = -9`，给出 `g₁ᵀd₁ = -‖g₁‖²` 的具体负值，说明初始方向确实是下降方向。",
+      "detail_en": "Directly evaluates `FRCG.dot (v1 3) (FRCG.initialDir (v1 3)) = -9`, a concrete negative value of `g₁ᵀd₁ = -‖g₁‖²`, showing that the initial direction really is a descent direction."
+    },
+    {
+      "check": "FRCG.witness_direction_descent",
+      "kind": "concrete_evaluation",
+      "detail_zh": "对 `g_{k-1}=g_k=1`、`d_{k-1}=0` 直接计算 `FRCG.dot (v1 1) (FRCG.frDir (v1 1) (v1 1) (v1 0)) = -1`，给出主定理下降结论的非零见证。",
+      "detail_en": "For `g_{k-1}=g_k=1` and `d_{k-1}=0`, directly evaluates `FRCG.dot (v1 1) (FRCG.frDir (v1 1) (v1 1) (v1 0)) = -1`, a non-zero witness of the primary theorem's descent conclusion."
+    },
+    {
+      "check": "FRCG.witness_stationary_direction",
+      "kind": "existence_witness",
+      "detail_zh": "在 `g_k=0`、`g_{k-1}=1`、`d_{k-1}=1` 的具体实例中证明 `frDir (v1 1) (v1 0) (v1 1) = 0`，说明驻定梯度处方向确实消失；`FRCG.witnessStep` 同时给出 `StepChoice` 的完整具体实例，使主定理前提可满足。",
+      "detail_en": "In the concrete instance `g_k=0`, `g_{k-1}=1`, `d_{k-1}=1`, proves `frDir (v1 1) (v1 0) (v1 1) = 0`, showing that the direction really vanishes at a stationary gradient; `FRCG.witnessStep` also supplies a fully populated `StepChoice` instance, making the primary theorem's hypotheses satisfiable."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "构型空间用 `Vec n = Fin n → ℝ` 表示，点积与平方范数用显式有限和定义，以便代数证明直接、可审计。",
+      "decision_en": "The configuration space is represented as `Vec n = Fin n → ℝ`, and the dot product and squared norm are defined by explicit finite sums so that the algebraic proofs are direct and auditable."
+    },
+    {
+      "decision_zh": "理论卡的 `α_k = argmin_{α≥0}` 用 `StepChoice` 结构数据化，导出字段 `step`、`nonneg`、`minimal`，并提供 `stepChoice_energyAlong_min` 作为一维能量剖面最小值性质的解包引理。",
+      "decision_en": "The card's `α_k = argmin_{α≥0}` is datafied in the `StepChoice` structure with fields `step`, `nonneg`, and `minimal`, and `stepChoice_energyAlong_min` is provided as an unpacking lemma for the minimum property of the one-dimensional energy profile."
+    },
+    {
+      "decision_zh": "梯度场作为 `PotentialModel.grad` 字段携带；不使用 Fréchet 导数接口，以避免把未声明的可微性桥接隐藏起来，并在 `premise_gaps` 的 A8 中显式记录。",
+      "decision_en": "The gradient field is carried as the field `PotentialModel.grad`; no Fréchet-derivative interface is used, so that no undeclared differentiability bridge is hidden, and this is recorded explicitly as A8 in `premise_gaps`."
+    },
+    {
+      "decision_zh": "位置、势能与梯度分量分别用 kernel 的 `Dimension.length`、`Dimension.energy` 与 `Dimension.energy - Dimension.length` 标注；核心代数仍在实代表值上进行。",
+      "decision_en": "Positions, potentials, and gradient components are tagged with the kernel dimensions `Dimension.length`, `Dimension.energy`, and `Dimension.energy - Dimension.length` respectively; the core algebra still acts on real representatives."
+    },
+    {
+      "decision_zh": "kernel-1.0.0 没有 Fletcher–Reeves 专用接口，因此所有算法函数与模型结构均为本地临时定义；`kernel_gaps` 保持为空，因为该专用优化算法不宜登记为跨理论基础缺口。",
+      "decision_en": "Kernel-1.0.0 has no Fletcher–Reeves-specific interface, so every algorithm function and model structure is a local provisional definition; `kernel_gaps` is kept empty because this specialized optimization algorithm should not be registered as a cross-theory foundational gap."
+    }
+  ],
+  "units_conventions_zh": "构型坐标以 kernel 的 `ChemLean.Kernel.Dimension.length` 标注，势能以 `Dimension.energy` 标注，梯度分量以 `Dimension.energy - Dimension.length` 标注。点积与平方范数在实代表值上进行：梯度点积与梯度平方范数的量纲为能量²/长度²，`β` 无量纲，步长 `α` 的量纲为长度²/能量，更新后的坐标仍为长度。所有结论都在同一连贯 SI 单位制下表述，不做单位换算、参考态修正或数值拟合。",
+  "units_conventions_en": "Configuration coordinates are tagged with the kernel dimension `ChemLean.Kernel.Dimension.length`, potentials with `Dimension.energy`, and gradient components with `Dimension.energy - Dimension.length`. The dot product and squared norm act on real representatives: gradient dot products and gradient squared norms have dimension energy² / length², `β` is dimensionless, the step `α` has dimension length² / energy, and updated coordinates remain lengths. All conclusions are stated in one coherent SI unit system, with no unit conversion, reference-state correction, or numerical fitting.",
+  "limitations": [
+    {
+      "limitation_zh": "工件只形式化 Fletcher–Reeves 递推的单步代数与下降性质，不证明任意非凸势能上的收敛性，也不给出收敛速率或全局极小性。",
+      "limitation_en": "The artifact formalizes only the single-step algebra and descent properties of the Fletcher–Reeves recurrence; it proves neither convergence for an arbitrary non-convex potential nor convergence rates or global minimality."
+    },
+    {
+      "limitation_zh": "工件不形式化实际终止阈值（梯度范数容差、位移容差、最大迭代次数等），只给出零梯度时方向消失的代数片段 `FRCG.frcg_stationary_direction_vanishes`。",
+      "limitation_en": "The artifact does not formalize practical termination thresholds (gradient-norm tolerance, displacement tolerance, maximum iteration count, and so on); it only gives the algebraic fragment `FRCG.frcg_stationary_direction_vanishes` for vanishing direction at a zero gradient."
+    },
+    {
+      "limitation_zh": "直线极小点的存在性没有被证明，而是作为 `StepChoice` 数据携带；因此依赖极小化步长的结论以该结构的存在为前提（缺口 A6）。",
+      "limitation_en": "Existence of a line minimizer is not proved but carried as `StepChoice` data; conclusions depending on the minimizing step are therefore conditional on the existence of such a structure (gap A6)."
+    },
+    {
+      "limitation_zh": "方向下降性依赖精确直线搜索正交性 `g_kᵀd_{k-1}=0`；非精确直线搜索或不满足该正交性的步长不在本工件的下降性结论覆盖范围内（缺口 A7）。",
+      "limitation_en": "Direction descent relies on the exact line-search orthogonality `g_kᵀd_{k-1}=0`; inexact line searches or steps failing this orthogonality lie outside the artifact's descent conclusions (gap A7)."
+    },
+    {
+      "limitation_zh": "势能及其梯度是抽象实值数据，不构造具体分子力场、量子化学势能面或质量加权坐标；因此结论是算法代数层面的，而不是对具体分子的数值预测。",
+      "limitation_en": "The potential and its gradient are abstract real-valued data; no concrete molecular force field, quantum-chemical potential-energy surface, or mass-weighted coordinate is constructed. The conclusions are therefore at the level of algorithm algebra, not numerical predictions for specific molecules."
+    },
+    {
+      "limitation_zh": "理论卡为陈述性的算法描述，没有给出公式的收敛性证明或误差界；工件因此不把理论卡的教科书出处当作可形式化的数学前提。",
+      "limitation_en": "The card is a declarative algorithm description and provides neither a convergence proof nor error bounds for the formulas; the artifact therefore does not treat the card's textbook reference as a formalizable mathematical premise."
+    }
+  ],
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_zh": "主声明 `FRCG.frcg_iteration_summary` 及所有公开主要结果经 `#print axioms` 审计仅依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "audit_result_en": "The primary declaration `FRCG.frcg_iteration_summary` and all public main results audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe.",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "pi",
+    "harness_version": "unknown"
+  }
+}

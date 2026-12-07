@@ -1,0 +1,609 @@
+{
+  "abbreviation": "FRCG",
+  "agent_disclosure": {
+    "harness": "pi",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "The primary declaration `FRCG.frcg_iteration_summary` and all public main results audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe.",
+    "audit_result_zh": "主声明 `FRCG.frcg_iteration_summary` 及所有公开主要结果经 `#print axioms` 审计仅依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "FRCG.dot_comm",
+      "FRCG.dot_add_left",
+      "FRCG.dot_smul_left",
+      "FRCG.dot_add_right",
+      "FRCG.dot_smul_right",
+      "FRCG.dot_neg_left",
+      "FRCG.dot_neg_right",
+      "FRCG.normSq_nonneg",
+      "FRCG.normSq_eq_zero_iff",
+      "FRCG.normSq_pos",
+      "FRCG.normSq_zero",
+      "FRCG.dot_initialDir",
+      "FRCG.dot_initialDir_neg",
+      "FRCG.frBeta_nonneg",
+      "FRCG.frBeta_self",
+      "FRCG.frBeta_eq_zero_iff",
+      "FRCG.dot_frDir_eq",
+      "FRCG.dot_frDir_nonpos",
+      "FRCG.dot_frDir_neg",
+      "FRCG.frDir_eq_zero_of_grad_zero",
+      "FRCG.stepChoice_nonincrease",
+      "FRCG.stepChoice_energyAlong_min",
+      "FRCG.stepChoice_positive_of_improves",
+      "FRCG.frcg_initial_direction_formula",
+      "FRCG.frcg_beta_formula",
+      "FRCG.frcg_direction_formula",
+      "FRCG.frcg_update_formula",
+      "FRCG.witness_parabola_at_one",
+      "FRCG.witness_parabola_at_zero"
+    ],
+    "definitions": [
+      "FRCG.Vec",
+      "FRCG.configuration",
+      "FRCG.potentialEnergy",
+      "FRCG.gradientComponent",
+      "FRCG.dot",
+      "FRCG.normSq",
+      "FRCG.initialDir",
+      "FRCG.frBeta",
+      "FRCG.frDir",
+      "FRCG.update",
+      "FRCG.energyAlong",
+      "FRCG.PotentialModel",
+      "FRCG.StepChoice",
+      "FRCG.v1",
+      "FRCG.parabola1",
+      "FRCG.witnessStep"
+    ],
+    "main_theorems": [
+      "FRCG.frcg_iteration_summary",
+      "FRCG.frcg_two_step_nonincrease",
+      "FRCG.frcg_step_positive_of_improves",
+      "FRCG.frcg_initial_direction_descent",
+      "FRCG.frcg_beta_self",
+      "FRCG.frcg_beta_eq_zero_iff",
+      "FRCG.frcg_stationary_direction_vanishes"
+    ],
+    "nontriviality_checks": [
+      "FRCG.witness_parabola_at_one",
+      "FRCG.witness_parabola_at_zero",
+      "FRCG.witness_step_strict",
+      "FRCG.witness_beta_ratio",
+      "FRCG.witness_initial_descent",
+      "FRCG.witness_direction_descent",
+      "FRCG.witness_stationary_direction"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Core.lean",
+    "Proofs/Checks.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The potential `U : Vec n → ℝ` is differentiable, the field `grad` represents `q ↦ ∇U(q)`, and at step `k` one takes `g_k = ∇U(q_k)`.",
+        "statement_zh": "势能 `U : Vec n → ℝ` 可微，梯度场 `grad` 表示 `q ↦ ∇U(q)`；第 `k` 步取 `g_k = ∇U(q_k)`。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The recursion is initialized by `d₁ = -g₁`; for `k ≥ 2` the previous squared gradient satisfies `g_{k-1}ᵀ g_{k-1} ≠ 0`, making the denominator of `β_k` non-zero.",
+        "statement_zh": "初始化为 `d₁ = -g₁`；对 `k ≥ 2`，前一平方梯度满足 `g_{k-1}ᵀ g_{k-1} ≠ 0`，使 `β_k` 的分母非零。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The Fletcher–Reeves coefficient is `β_k = (g_kᵀ g_k)/(g_{k-1}ᵀ g_{k-1})`.",
+        "statement_zh": "Fletcher–Reeves 系数为 `β_k = (g_kᵀ g_k)/(g_{k-1}ᵀ g_{k-1})`。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "The search direction is `d_k = -g_k + β_k d_{k-1}`.",
+        "statement_zh": "搜索方向为 `d_k = -g_k + β_k d_{k-1}`。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The step is chosen by line minimization `α_k = argmin_{α ≥ 0} U(q_k + α d_k)`, and the update is `q_{k+1} = q_k + α_k d_k`.",
+        "statement_zh": "步长由直线极小化 `α_k = argmin_{α ≥ 0} U(q_k + α d_k)` 选取，并按 `q_{k+1} = q_k + α_k d_k` 更新。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "The card writes `α_k = argmin` without conditions guaranteeing that a minimizer exists and is attained; the artifact carries the chosen step `s.step`, non-negativity `s.nonneg`, and minimality `s.minimal` explicitly in the `StepChoice` structure, and does not prove existence of a minimizer.",
+        "statement_zh": "理论卡只写出 `α_k = argmin`，未给出保证极小点存在且被取到的条件；工件用 `StepChoice` 结构显式携带所选步长 `s.step`、非负性 `s.nonneg` 与极小性 `s.minimal`，不证明极小点存在。"
+      },
+      {
+        "id": "A7",
+        "source": "gap",
+        "statement_en": "The direction-descent result additionally assumes the exact line-search orthogonality `g_kᵀ d_{k-1} = 0`; the card does not state this identity explicitly, and it is a standard consequence of an interior exact line minimum for differentiable `U`. The related results are conditional on this hypothesis.",
+        "statement_zh": "方向下降性结果额外假设精确直线搜索正交性 `g_kᵀ d_{k-1} = 0`；理论卡未显式陈述该等式，它是可微 `U` 在内点精确直线极小处的标准推论。相关结论以该假设为条件。"
+      },
+      {
+        "id": "A8",
+        "source": "gap",
+        "statement_en": "The gradient field is supplied as the data `PotentialModel.grad` rather than constructed from the Fréchet derivative of `U`; the artifact does not verify `grad q = ∇U(q)`. Every result involving gradients uses this data explicitly.",
+        "statement_zh": "梯度场作为 `PotentialModel.grad` 数据给出，而不是从 `U` 的 Fréchet 导数构造；工件不验证 `grad q = ∇U(q)`。所有含梯度的结论都显式使用该数据。"
+      },
+      {
+        "id": "A9",
+        "source": "gap",
+        "statement_en": "The configuration space is the finite-dimensional Euclidean space `Vec n = Fin n → ℝ` with the ordinary Euclidean dot product `xᵀy = ∑ i, x i * y i`; the card does not specify mass-weighted coordinates or another metric.",
+        "statement_zh": "构型空间取有限维欧氏空间 `Vec n = Fin n → ℝ`，点积为普通欧氏点积 `xᵀy = ∑ i, x i * y i`；理论卡未指定质量加权坐标或其他度规。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A9"
+        ],
+        "name": "FRCG.Vec",
+        "role_en": "Finite-dimensional configuration space; each coordinate is a real molecular-geometry degree of freedom.",
+        "role_zh": "有限维构型空间；每个坐标是实数的分子几何自由度。",
+        "signature": "(n : ℕ) : Type := Fin n → ℝ",
+        "units_en": "The physical dimension of coordinates is tagged separately as length by `FRCG.configuration`.",
+        "units_zh": "坐标的物理量纲由 `FRCG.configuration` 另行标注为长度。"
+      },
+      {
+        "assumption_ids": [
+          "A9"
+        ],
+        "name": "FRCG.configuration",
+        "role_en": "Tags every component of a real configuration vector with the kernel length dimension.",
+        "role_zh": "把实构型向量的每个分量标注为 kernel 的长度量纲。",
+        "signature": "(x : Vec n) : Fin n → Quantity Dimension.length",
+        "units_en": "Every component has dimension `Dimension.length`.",
+        "units_zh": "每个分量均为 `Dimension.length`。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "FRCG.potentialEnergy",
+        "role_en": "Tags a real potential value with the kernel energy dimension.",
+        "role_zh": "把实势能值标注为 kernel 的能量量纲。",
+        "signature": "(U : Vec n → ℝ) (x : Vec n) : Quantity Dimension.energy",
+        "units_en": "The returned value has dimension `Dimension.energy`.",
+        "units_zh": "返回值量纲为 `Dimension.energy`。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A8"
+        ],
+        "name": "FRCG.gradientComponent",
+        "role_en": "Tags a real gradient component with the energy / length dimension.",
+        "role_zh": "把实梯度分量标注为能量/长度量纲。",
+        "signature": "(g : Vec n) (i : Fin n) : Quantity (Dimension.energy - Dimension.length)",
+        "units_en": "The dimension is `Dimension.energy - Dimension.length`.",
+        "units_zh": "量纲为 `Dimension.energy - Dimension.length`。"
+      },
+      {
+        "assumption_ids": [
+          "A9"
+        ],
+        "name": "FRCG.dot",
+        "role_en": "The Euclidean dot product used for `gᵀ g` and `gᵀ d` in the card.",
+        "role_zh": "理论卡中 `gᵀ g` 与 `gᵀ d` 所用的欧氏点积。",
+        "signature": "(x y : Vec n) : ℝ := ∑ i, x i * y i",
+        "units_en": "If `x` and `y` have the same dimension `D`, the dot product has dimension `D + D`; for gradients this is energy² / length².",
+        "units_zh": "若 `x` 与 `y` 同量纲 `D`，则点积量纲为 `D + D`；在梯度上为能量²/长度²。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A9"
+        ],
+        "name": "FRCG.normSq",
+        "role_en": "Squared Euclidean norm `‖x‖²`, carrying the numerator and denominator of `β` and the `-‖g‖²` in descent.",
+        "role_zh": "平方欧氏范数 `‖x‖²`，承载 `β` 分子与分母以及下降性中的 `-‖g‖²`。",
+        "signature": "(x : Vec n) : ℝ := dot x x",
+        "units_en": "The squared norm of a gradient has dimension energy² / length².",
+        "units_zh": "梯度平方范数的量纲为能量²/长度²。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "FRCG.initialDir",
+        "role_en": "Initial search direction `d₁ = -g₁`.",
+        "role_zh": "初始搜索方向 `d₁ = -g₁`。",
+        "signature": "(g : Vec n) : Vec n := -g",
+        "units_en": "Same dimension as the gradient, namely energy / length.",
+        "units_zh": "与梯度同量纲，即能量/长度。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "FRCG.frBeta",
+        "role_en": "Fletcher–Reeves coefficient `β_k`.",
+        "role_zh": "Fletcher–Reeves 系数 `β_k`。",
+        "signature": "(gprev g : Vec n) : ℝ := normSq g / normSq gprev",
+        "units_en": "Dimensionless (length and energy dimensions cancel).",
+        "units_zh": "无量纲（长度与能量量纲相消）。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4"
+        ],
+        "name": "FRCG.frDir",
+        "role_en": "Fletcher–Reeves search direction `d_k = -g_k + β_k d_{k-1}`.",
+        "role_zh": "Fletcher–Reeves 搜索方向 `d_k = -g_k + β_k d_{k-1}`。",
+        "signature": "(gprev g dprev : Vec n) : Vec n := -g + frBeta gprev g • dprev",
+        "units_en": "Same dimension as the gradient, namely energy / length.",
+        "units_zh": "与梯度同量纲，即能量/长度。"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "name": "FRCG.update",
+        "role_en": "Geometry update `q_{k+1} = q_k + α_k d_k`.",
+        "role_zh": "几何更新 `q_{k+1} = q_k + α_k d_k`。",
+        "signature": "(q : Vec n) (α : ℝ) (d : Vec n) : Vec n := q + α • d",
+        "units_en": "`q` and `d` are length and energy / length respectively, `α` is length² / energy, and the result is again length.",
+        "units_zh": "`q` 与 `d` 分别为长度与能量/长度，`α` 为长度²/能量，结果仍为长度。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A5"
+        ],
+        "name": "FRCG.energyAlong",
+        "role_en": "One-dimensional energy profile `α ↦ U(q + α d)` for the line search.",
+        "role_zh": "直线搜索的一维能量剖面 `α ↦ U(q + α d)`。",
+        "signature": "(U : Vec n → ℝ) (q d : Vec n) : ℝ → ℝ := fun α => U (update q α d)",
+        "units_en": "The argument `α` has dimension length² / energy and the value has dimension energy.",
+        "units_zh": "自变量 `α` 取长度²/能量，返回值取能量。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A8"
+        ],
+        "name": "FRCG.PotentialModel",
+        "role_en": "Potential model: the real potential `U` and the gradient field `grad`; `grad` represents `∇U` but is not constructed from a Fréchet derivative.",
+        "role_zh": "势能模型：实势能 `U` 与梯度场 `grad`；`grad` 表示 `∇U` 但不由 Fréchet 导数构造。",
+        "signature": "structure with fields U : Vec n → ℝ and grad : Vec n → Vec n",
+        "units_en": "`U` is energy; components of `grad` are energy / length.",
+        "units_zh": "`U` 为能量；`grad` 的分量为能量/长度。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "FRCG.StepChoice",
+        "role_en": "Explicit data for the card's `α_k = argmin_{α ≥ 0} U(q_k + α d_k)`: the chosen step, non-negativity, and minimality over `α ≥ 0`.",
+        "role_zh": "理论卡 `α_k = argmin_{α ≥ 0} U(q_k + α d_k)` 的显式数据：所选步长、非负性与在 `α ≥ 0` 上的极小性。",
+        "signature": "structure with fields step : ℝ, nonneg : 0 ≤ step, minimal : ∀ t, 0 ≤ t → U (update q step d) ≤ U (update q t d)",
+        "units_en": "`step` has dimension length² / energy.",
+        "units_zh": "`step` 取长度²/能量。"
+      },
+      {
+        "assumption_ids": [
+          "A9"
+        ],
+        "name": "FRCG.v1",
+        "role_en": "One-dimensional constant vector used for non-vacuity checks.",
+        "role_zh": "非空性检验用的一维常值向量。",
+        "signature": "(a : ℝ) : Vec 1",
+        "units_en": "Real representative; its dimension is interpreted as length in context.",
+        "units_zh": "实数代表值；量纲由上下文按长度解释。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A9"
+        ],
+        "name": "FRCG.parabola1",
+        "role_en": "Concrete quadratic potential `U(x) = (x - 1)²` used for non-vacuity checks.",
+        "role_zh": "非空性检验用的具体二次势能 `U(x) = (x - 1)²`。",
+        "signature": "(x : Vec 1) : ℝ := (x 0 - 1) ^ 2",
+        "units_en": "Real potential representative.",
+        "units_zh": "实数势能代表值。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "FRCG.witnessStep",
+        "role_en": "Line-minimizing step data with `α = 1` in the non-vacuity check.",
+        "role_zh": "非空性检验中 `α = 1` 的直线极小化步长数据。",
+        "signature": "StepChoice parabola1 (v1 0) (v1 1)",
+        "units_en": "The step is the real representative value 1.",
+        "units_zh": "步长取实数代表值 1。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "`M : PotentialModel n` carries the potential `M.U` and the gradient field `M.grad` (A1, A8)",
+          "`hgprev : 0 < normSq (M.grad qprev)`, i.e. `g_{k-1}ᵀ g_{k-1} ≠ 0` (A2)",
+          "`horth : dot (M.grad q) dprev = 0`, the exact line-search orthogonality (A7, an added hypothesis)",
+          "`s : StepChoice M.U q d_k` carries `0 ≤ s.step` and minimality over `α ≥ 0` (A5, A6)"
+        ],
+        "explicit_assumptions_zh": [
+          "`M : PotentialModel n` 携带势能 `M.U` 与梯度场 `M.grad`（A1、A8）",
+          "`hgprev : 0 < normSq (M.grad qprev)`，即 `g_{k-1}ᵀ g_{k-1} ≠ 0`（A2）",
+          "`horth : dot (M.grad q) dprev = 0`，即精确直线搜索正交性（A7，额外假设）",
+          "`s : StepChoice M.U q d_k` 携带 `0 ≤ s.step` 与在 `α ≥ 0` 上的极小性（A5、A6）"
+        ],
+        "name": "FRCG.frcg_iteration_summary",
+        "proof_type_en": "Theorem; non-increase follows from line minimality at `α = 0`, `β ≥ 0` from non-negativity of the squared norm, and the sign of `gᵀd_k = -‖g_k‖²` from dot-product algebra under `gᵀd_{k-1}=0`.",
+        "proof_type_zh": "定理；由直线极小性在 `α = 0` 处取值得到势能不增，由平方范数非负得到 `β ≥ 0`，并由 `gᵀd_{k-1}=0` 下的点积代数得到 `gᵀd_k = -‖g_k‖²` 的符号。",
+        "relation_relevant": true,
+        "signature": "(M : PotentialModel n) (q qprev dprev : Vec n) (hgprev : 0 < normSq (M.grad qprev)) (horth : dot (M.grad q) dprev = 0) (s : StepChoice M.U q (frDir (M.grad qprev) (M.grad q) dprev)) : M.U (update q s.step (frDir (M.grad qprev) (M.grad q) dprev)) ≤ M.U q ∧ 0 ≤ frBeta (M.grad qprev) (M.grad q) ∧ dot (M.grad q) (frDir (M.grad qprev) (M.grad q) dprev) ≤ 0 ∧ (M.grad q ≠ 0 → dot (M.grad q) (frDir (M.grad qprev) (M.grad q) dprev) < 0)",
+        "summary_en": "Proves that one Fletcher–Reeves update does not increase the potential, that `β_k ≥ 0`, and that under `g_kᵀd_{k-1}=0` one has `g_kᵀd_k = -‖g_k‖² ≤ 0`, with strict descent for a non-zero gradient.",
+        "summary_zh": "证明单步 Fletcher–Reeves 更新不增大势能、`β_k ≥ 0`，并在 `g_kᵀd_{k-1}=0` 下给出 `g_kᵀd_k = -‖g_k‖² ≤ 0` 及非零梯度时的严格下降。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`s1 : StepChoice U q1 d1` and `s2 : StepChoice U (update q1 s1.step d1) d2` carry non-negativity and minimality (A5, A6)",
+          "the base point of the second step is `q₂ = q₁ + α₁ d₁` by the update formula (A5)"
+        ],
+        "explicit_assumptions_zh": [
+          "`s1 : StepChoice U q1 d1` 与 `s2 : StepChoice U (update q1 s1.step d1) d2` 分别携带非负性与极小性（A5、A6）",
+          "第二步的基点按更新式取为 `q₂ = q₁ + α₁ d₁`（A5）"
+        ],
+        "name": "FRCG.frcg_two_step_nonincrease",
+        "proof_type_en": "Theorem; applies the line-minimization non-increase property to the first and second steps and composes them by transitivity, obtaining non-increase over two consecutive updates.",
+        "proof_type_zh": "定理；对第一步与第二步分别应用直线极小化不增性，再用传递性组合，得到连续两次更新的势能不增。",
+        "relation_relevant": true,
+        "signature": "(s1 : StepChoice U q1 d1) (s2 : StepChoice U (update q1 s1.step d1) d2) : U (update (update q1 s1.step d1) s2.step d2) ≤ U q1",
+        "summary_en": "Two consecutive Fletcher–Reeves updates do not increase the potential, showing that the single-step descent property composes along the algorithm iteration.",
+        "summary_zh": "连续两次 Fletcher–Reeves 更新的势能不增，显示单步下降性质可沿算法迭代复合。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`s : StepChoice U q d` carries `0 ≤ s.step` and minimality over `α ≥ 0` (A5, A6)",
+          "there exists `t > 0` with `U(q + t d) < U(q)` (a strict-improvement witness)"
+        ],
+        "explicit_assumptions_zh": [
+          "`s : StepChoice U q d` 携带 `0 ≤ s.step` 与在 `α ≥ 0` 上的极小性（A5、A6）",
+          "存在 `t > 0` 使 `U(q + t d) < U(q)`（严格改进见证）"
+        ],
+        "name": "FRCG.frcg_step_positive_of_improves",
+        "proof_type_en": "Theorem; if some positive step strictly improves the potential, the minimizing step cannot be zero, hence is strictly positive, and the updated configuration cannot equal the original one.",
+        "proof_type_zh": "定理；若存在严格改进的正步长，则极小步长不可能为 0，从而严格为正，且更新后的构型不能等于原构型。",
+        "relation_relevant": true,
+        "signature": "(s : StepChoice U q d) (h : ∃ t, 0 < t ∧ U (update q t d) < U q) : 0 < s.step ∧ update q s.step d ≠ q",
+        "summary_en": "A strictly improving search direction forces the line-minimizing step to be strictly positive and actually changes the geometry.",
+        "summary_zh": "严格改进的搜索方向迫使直线极小化步长严格为正，并实际改变几何构型。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`g : Vec n` is the current gradient (A1, A8)",
+          "the initial direction is `d₁ = -g₁` as stated by the card (A2)",
+          "the dot product is the Euclidean one (A9)"
+        ],
+        "explicit_assumptions_zh": [
+          "`g : Vec n` 为当前梯度（A1、A8）",
+          "初始方向按理论卡取 `d₁ = -g₁`（A2）",
+          "点积为欧氏点积（A9）"
+        ],
+        "name": "FRCG.frcg_initial_direction_descent",
+        "proof_type_en": "Theorem; `d₁ = -g₁` and `g₁ᵀg₁ = ‖g₁‖² ≥ 0` give weak descent, and positivity of the squared norm at a non-zero gradient gives strict descent.",
+        "proof_type_zh": "定理；由 `d₁ = -g₁` 与 `g₁ᵀg₁ = ‖g₁‖² ≥ 0` 直接得到弱下降，非零梯度时由平方范数正性得到严格下降。",
+        "relation_relevant": true,
+        "signature": "(g : Vec n) : dot g (initialDir g) = - normSq g ∧ dot g (initialDir g) ≤ 0 ∧ (g ≠ 0 → dot g (initialDir g) < 0)",
+        "summary_en": "The initial Fletcher–Reeves direction `d₁ = -g₁` is a descent direction, strictly descending for a non-zero gradient.",
+        "summary_zh": "初始 Fletcher–Reeves 方向 `d₁ = -g₁` 是下降方向，且非零梯度时严格下降。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`M.grad q` is the current gradient (A1, A8)",
+          "`hg : normSq (M.grad q) ≠ 0` (A2)",
+          "`β` is the card's ratio (A3)"
+        ],
+        "explicit_assumptions_zh": [
+          "`M.grad q` 为当前梯度（A1、A8）",
+          "`hg : normSq (M.grad q) ≠ 0`（A2）",
+          "`β` 按理论卡比值定义（A3）"
+        ],
+        "name": "FRCG.frcg_beta_self",
+        "proof_type_en": "Theorem; when consecutive gradients coincide with non-zero squared norm, the ratio `‖g‖²/‖g‖²` equals 1.",
+        "proof_type_zh": "定理；当相邻梯度相同且平方范数非零时，比值 `‖g‖²/‖g‖²` 等于 1。",
+        "relation_relevant": true,
+        "signature": "(M : PotentialModel n) (q : Vec n) (hg : normSq (M.grad q) ≠ 0) : frBeta (M.grad q) (M.grad q) = 1",
+        "summary_en": "When consecutive gradients coincide, `β_k = 1`, giving an exact checkable value of the coefficient.",
+        "summary_zh": "相邻梯度相同时 `β_k = 1`，给出该系数的一个精确可检验取值。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hgprev : normSq (M.grad qprev) ≠ 0` (A2)",
+          "`β` is the card's ratio (A3)",
+          "the squared norm vanishes exactly at the zero vector (squared-norm algebra)"
+        ],
+        "explicit_assumptions_zh": [
+          "`hgprev : normSq (M.grad qprev) ≠ 0`（A2）",
+          "`β` 按理论卡比值定义（A3）",
+          "平方范数在零向量处恰为零（平方范数代数）"
+        ],
+        "name": "FRCG.frcg_beta_eq_zero_iff",
+        "proof_type_en": "Theorem; with non-zero denominator, a real quotient is zero iff its numerator is zero, and the squared norm is zero iff the gradient vector is zero.",
+        "proof_type_zh": "定理；在分母非零时，实除法商为零当且仅当分子为零，而平方范数零当且仅当梯度向量为零。",
+        "relation_relevant": true,
+        "signature": "(M : PotentialModel n) (q qprev : Vec n) (hgprev : normSq (M.grad qprev) ≠ 0) : frBeta (M.grad qprev) (M.grad q) = 0 ↔ M.grad q = 0",
+        "summary_en": "`β_k = 0` is equivalent to the current gradient being zero, `g_k = 0`, linking a zero coefficient to a stationary point.",
+        "summary_zh": "`β_k = 0` 恰等价于当前梯度 `g_k = 0`，把系数零值与驻定点联系起来。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hstat : M.grad q = 0`, i.e. the current gradient is stationary (A1)",
+          "`hgprev : normSq (M.grad qprev) ≠ 0` (A2)",
+          "the direction is `d_k = -g_k + β_k d_{k-1}` (A4)"
+        ],
+        "explicit_assumptions_zh": [
+          "`hstat : M.grad q = 0`，即当前梯度驻定（A1）",
+          "`hgprev : normSq (M.grad qprev) ≠ 0`（A2）",
+          "方向按 `d_k = -g_k + β_k d_{k-1}` 定义（A4）"
+        ],
+        "name": "FRCG.frcg_stationary_direction_vanishes",
+        "proof_type_en": "Theorem; when `g_k = 0` and the previous squared gradient is non-zero, `β_k = 0`, hence `d_k = -0 + 0 · d_{k-1} = 0`.",
+        "proof_type_zh": "定理；在 `g_k = 0` 且前一平方梯度非零时，`β_k = 0`，于是 `d_k = -0 + 0 · d_{k-1} = 0`。",
+        "relation_relevant": true,
+        "signature": "(M : PotentialModel n) (q qprev dprev : Vec n) (hgprev : normSq (M.grad qprev) ≠ 0) (hstat : M.grad q = 0) : frDir (M.grad qprev) (M.grad q) dprev = 0",
+        "summary_en": "At a zero current gradient the Fletcher–Reeves direction vanishes, the algebraic content of the gradient termination criterion mentioned by the card.",
+        "summary_zh": "在当前梯度为零时 Fletcher–Reeves 方向消失，这是理论卡所述梯度终止判据的代数内容。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Finite dimension of the configuration space, `n : ℕ`; molecular geometry has finitely many degrees of freedom.",
+        "constraint_zh": "构型空间的有限维数，`n : ℕ`；分子几何取有限自由度。",
+        "name": "n",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Real-valued molecular potential; the card assumes it differentiable, but the artifact represents differentiability through the gradient-field data (A8) and does not verify it separately.",
+        "constraint_zh": "实值分子势能；理论卡假设其可微，但工件把可微性交由梯度场数据表示（A8），不另行验证。",
+        "name": "M.U",
+        "type": "Vec n → ℝ"
+      },
+      {
+        "constraint_en": "Gradient field representing `q ↦ ∇U(q)` (A1, A8); the artifact does not construct it from the Fréchet derivative of `U`.",
+        "constraint_zh": "梯度场，表示 `q ↦ ∇U(q)`（A1、A8）；工件不从 `U` 的 Fréchet 导数构造它。",
+        "name": "M.grad",
+        "type": "Vec n → Vec n"
+      },
+      {
+        "constraint_en": "Previous configuration `q_{k-1}`; the primary theorem requires `0 < normSq (M.grad qprev)` (A2).",
+        "constraint_zh": "前一构型 `q_{k-1}`；主定理要求 `0 < normSq (M.grad qprev)`（A2）。",
+        "name": "qprev",
+        "type": "Vec n"
+      },
+      {
+        "constraint_en": "Current configuration `q_k`, the base point of the direction and line search.",
+        "constraint_zh": "当前构型 `q_k`，方向与直线搜索的基点。",
+        "name": "q",
+        "type": "Vec n"
+      },
+      {
+        "constraint_en": "Previous search direction `d_{k-1}`; the primary theorem requires the exact line-search orthogonality `dot (M.grad q) dprev = 0` (A7).",
+        "constraint_zh": "前一搜索方向 `d_{k-1}`；主定理要求精确直线搜索正交性 `dot (M.grad q) dprev = 0`（A7）。",
+        "name": "dprev",
+        "type": "Vec n"
+      },
+      {
+        "constraint_en": "Line-minimizing step data, containing `0 ≤ s.step` and `U(q + s.step • d_k) ≤ U(q + t • d_k)` for all `t ≥ 0` (A5, A6).",
+        "constraint_zh": "直线极小化步长数据，包含 `0 ≤ s.step` 与对所有 `t ≥ 0` 的 `U(q + s.step • d_k) ≤ U(q + t • d_k)`（A5、A6）。",
+        "name": "s",
+        "type": "StepChoice M.U q d_k"
+      }
+    ],
+    "units_conventions_en": "Configuration coordinates are tagged with the kernel dimension `ChemLean.Kernel.Dimension.length`, potentials with `Dimension.energy`, and gradient components with `Dimension.energy - Dimension.length`. The dot product `dot` and squared norm `normSq` act on real representatives: gradient dot products and gradient squared norms have dimension energy² / length², `β` is dimensionless, the step `α` has dimension length² / energy, and updated coordinates remain lengths. All conclusions are stated in one coherent SI unit system, with no unit conversion, reference-state correction, or numerical fitting.",
+    "units_conventions_zh": "构型坐标以 kernel 的 `ChemLean.Kernel.Dimension.length` 标注，势能以 `Dimension.energy` 标注，梯度分量以 `Dimension.energy - Dimension.length` 标注。点积 `dot` 与平方范数 `normSq` 在实代表值上进行：梯度点积与梯度平方范数的量纲为能量²/长度²，`β` 无量纲，步长 `α` 的量纲为长度²/能量，更新后的坐标仍为长度。所有结论都在同一连贯 SI 单位制下表述，不做单位换算、参考态修正或数值拟合。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Fletcher–Reeves Conjugate-Gradient Geometry Optimization",
+  "name_en": "Fletcher–Reeves Conjugate-Gradient Geometry Optimization",
+  "name_zh": "Fletcher–Reeves共轭梯度几何优化",
+  "primary_declaration": "FRCG.frcg_iteration_summary",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "FRCG.Vec",
+    "FRCG.configuration",
+    "FRCG.potentialEnergy",
+    "FRCG.gradientComponent",
+    "FRCG.dot",
+    "FRCG.normSq",
+    "FRCG.initialDir",
+    "FRCG.frBeta",
+    "FRCG.frDir",
+    "FRCG.update",
+    "FRCG.energyAlong",
+    "FRCG.PotentialModel",
+    "FRCG.StepChoice",
+    "FRCG.v1",
+    "FRCG.parabola1",
+    "FRCG.witnessStep"
+  ],
+  "relation_relevant_results": [
+    "FRCG.frcg_iteration_summary",
+    "FRCG.frcg_two_step_nonincrease",
+    "FRCG.frcg_step_positive_of_improves",
+    "FRCG.frcg_initial_direction_descent",
+    "FRCG.frcg_beta_self",
+    "FRCG.frcg_beta_eq_zero_iff",
+    "FRCG.frcg_stationary_direction_vanishes"
+  ],
+  "self_check": {
+    "commands": [
+      "./selfcheck.sh",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs/Core.olean Proofs/Core.lean",
+      "lean -o .build/lib/lean/Proofs/Checks.olean Proofs/Checks.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean -o .build/lib/lean/Audit.olean Audit.lean"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "log_file": "self_check.log",
+    "result_en": "PASS: all modules compile with exit 0; forbidden-token and umbrella-import scans are clean; the axiom audit shows only [propext, Classical.choice, Quot.sound].",
+    "result_zh": "PASS：所有模块编译成功；禁止构造与全量 Mathlib 导入扫描干净；公理审计仅显示 [propext, Classical.choice, Quot.sound]。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "e615cef830541d3adcc2570cb34b7012ccbd893c68396dcb8b39e11a0b239eec",
+  "task_id": "job_71767ca1d4d1bf8e2b453ae8",
+  "theory_no": "TH-000078",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
