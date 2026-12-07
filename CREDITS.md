@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `8cb90f6323a4fd0f4d94a467cdf248f092f31af8`
-- Generated from commit date: `2026-12-07T21:39:25+08:00`
-- Theories: 118
-- Accepted submissions: 72
+- Source commit: `5362f66dc0a7208952cc015722cf8f7af7fe78c4`
+- Generated from commit date: `2026-12-07T21:39:43+08:00`
+- Theories: 119
+- Accepted submissions: 73
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -388,6 +388,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_493615faa6f5ccd3497172ec` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `kimi-code unknown` | mismatch |
+
+### TH-000047 · Mark–Houwink 方程
+
+- Version: 3
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_68e186eb31e9c871dcd232fb` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000048 · Hill 配体结合方程
 
