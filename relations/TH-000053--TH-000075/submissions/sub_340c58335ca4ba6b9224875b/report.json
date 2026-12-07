@@ -1,0 +1,294 @@
+{
+  "relation_kind": "implication",
+  "kernel_compatibility": "same",
+  "kernel_compatibility_note_zh": "左右两侧使用同一 kernel 发布（`kernel-1.0.0`，模块根 `ChemLean.Kernel`）与同一工具链 `lean-4.36.0-mathlib-v4.36.0`，因此无需跨版本 bridge，`kernel_compatibility = same`。",
+  "kernel_compatibility_note_en": "Both sides use the same kernel release (`kernel-1.0.0`, module root `ChemLean.Kernel`) and the same toolchain `lean-4.36.0-mathlib-v4.36.0`, so no cross-version bridge is needed and `kernel_compatibility = same`.",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "桥前提 `ChemRelation.OrbitalSurfaceBridge` 未被任何一侧理论卡给出：左侧只给出单一 Slater 行列式的能量泛函 `detEnergy` 与 Fock 方程，右侧只给出驻点几何附近的二次势能面与 Hessian 本征值；「沿位移轨道族的行列式能量 = 势能面在 $q_0+v$ 处的能量」这一认同既不是 Fock 方程的推论，也不是 Hessian 谱定理的推论。本工件把它作为显式结构保留，主声明 `ChemRelation.Result` 以它为显式假设 `B`，未引入任何无来源的物理前提来替代它；其非空性由 `ChemRelation.maxBridge` 与 `ChemRelation.minBridge` 两个具体实例见证。",
+      "description_en": "The bridge premise `ChemRelation.OrbitalSurfaceBridge` is supplied by neither theory card: the left card gives only the single-Slater-determinant energy functional `detEnergy` and the Fock equations, the right card gives only the quadratic surface near a stationary geometry and the Hessian eigenvalues; the identification \"determinant energy along a family of displaced orbitals = surface value at $q_0+v$\" is neither a consequence of the Fock equations nor of the spectral theorem for the Hessian. This artifact keeps it as an explicit structure; the primary declaration `ChemRelation.Result` takes it as the explicit hypothesis `B` and introduces no unsourced physical premise in its place. Its non-vacuity is witnessed by the two concrete instances `ChemRelation.maxBridge` and `ChemRelation.minBridge`.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.level_le_potential_of_hfOptimal",
+        "ChemRelation.directionalCurvature_nonneg_of_hfOptimal",
+        "ChemRelation.curvature_nonneg_of_hfOptimal",
+        "ChemRelation.negativeModeCount_eq_zero_of_hfOptimal",
+        "ChemRelation.not_isFirstOrderSaddle_of_hfOptimal",
+        "ChemRelation.not_hasTransitionStateSpectrum_of_hfOptimal",
+        "ChemRelation.not_isLocalMaximum_of_hfOptimal",
+        "ChemRelation.positiveDefinite_of_hfOptimal",
+        "ChemRelation.isLocalMinimum_of_hfOptimal",
+        "ChemRelation.scf_solution_isLocalMinimum",
+        "ChemRelation.flatMode_boundary_of_hfOptimal",
+        "ChemRelation.fockStationarity_insufficient",
+        "ChemRelation.exampleModel_pairedSurface_isLocalMinimum"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "左侧桥前提 `HFSCF.VariationalFockBridge`（「HF 行列式的变分最优性蕴含 Fock 方程」）由左侧工件保留为显式结构，卡片未给出证明。本工件仅在 `ChemRelation.scf_solution_isLocalMinimum` 中使用它，主声明 `ChemRelation.Result` 不依赖它，因此主结论不受该缺口影响。",
+      "description_en": "The left bridge premise `HFSCF.VariationalFockBridge` (\"variational optimality of the HF determinant implies the Fock equations\") is kept as an explicit structure by the left artifact and is not proved by the card. This artifact uses it only in `ChemRelation.scf_solution_isLocalMinimum`; the primary declaration `ChemRelation.Result` does not depend on it, so the primary conclusion is unaffected by this gap.",
+      "affected_results": ["ChemRelation.scf_solution_isLocalMinimum"],
+      "resolution": "conditional",
+      "source": "left_theory"
+    },
+    {
+      "category": "definition",
+      "description_zh": "左侧 `HFSCF.HFModel.IsHFOptimal` 被形式化为对**全部**轨道组 `orb' : ι → χ` 的全局最小（`∀ orb', M.detEnergy M.orbital ≤ M.detEnergy orb'`），而不是局部最优。右侧的 `IsLocalMinimum` 是局部概念。因此本关系的方向只能是「全局最优 ⟹ 局部结论」，反向（局部最优 ⟹ 左侧结论）不在候选空间内。",
+      "description_en": "The left `HFSCF.HFModel.IsHFOptimal` is formalized as a global minimum over **all** orbital tuples `orb' : ι → χ` (`∀ orb', M.detEnergy M.orbital ≤ M.detEnergy orb'`), not as a local optimum, whereas the right `IsLocalMinimum` is a local notion. Hence the relation can only run in the direction \"global optimality ⟹ local conclusion\"; the converse (local optimality ⟹ left conclusion) is outside the candidate space.",
+      "affected_results": ["ChemRelation.Result", "ChemRelation.level_le_potential_of_hfOptimal"],
+      "resolution": "resolved",
+      "source": "left_theory"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "两侧同名但不同义的「驻点」概念没有建立同一性：左侧 `HFSCF.HFModel.IsStationaryAt` 是 SCF 迭代的不动点（`seq (n+1) = seq n`），右侧 `PESStat.StationaryModel.IsStationaryAt` 是梯度为零（`∀ i, M.gradient q i = 0`）。本工件**不**声称 Fock 方程/自洽解等价于右侧的梯度驻点条件；`ChemRelation.Result` 中出现的驻点性完全由右侧自身的 `PESStat.stationaryPointClassification` 提供。",
+      "description_en": "No identity is established between the two differently-meaning \"stationary\" notions: the left `HFSCF.HFModel.IsStationaryAt` is a fixed point of the SCF iteration (`seq (n+1) = seq n`), while the right `PESStat.StationaryModel.IsStationaryAt` is the vanishing of the gradient (`∀ i, M.gradient q i = 0`). This artifact does **not** claim that the Fock equations / a self-consistent solution are equivalent to the right gradient stationarity condition; the stationarity appearing in `ChemRelation.Result` is supplied entirely by the right side's own `PESStat.stationaryPointClassification`.",
+      "affected_results": ["ChemRelation.Result", "ChemRelation.fockStationarity_insufficient"],
+      "resolution": "open",
+      "source": "agent"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "左侧自旋轨道空间取一般实向量空间 `χ`（`AddCommGroup` + `Module ℝ`），算符取实线性自同态，复值波函数、内积结构与自旋变量都未形式化；右侧把 Hessian 本征值列表作为原始数据，未形式化正交对角化（谱定理）与质量加权简正坐标变换。本关系的全部结论都条件于这两项建模选择。",
+      "description_en": "The left spin-orbital space is a general real vector space `χ` (`AddCommGroup` + `Module ℝ`) with operators as real linear endomorphisms, so complex-valued wavefunctions, inner-product structure and spin variables are not formalized; the right artifact takes the Hessian eigenvalue list as primitive data and formalizes neither the orthonormal diagonalisation (spectral theorem) nor the mass-weighted normal-coordinate transformation. All conclusions of this relation are conditional on both modeling choices.",
+      "affected_results": ["ChemRelation.Result", "ChemRelation.fockStationarity_insufficient", "ChemRelation.exampleModel_pairedSurface_isLocalMinimum"],
+      "resolution": "conditional",
+      "source": "both"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "右侧模型类是二次（谐振）势能面，故极小点/鞍点结论只在二次截断内严格成立；左侧的适用域边界（相对论效应、Born–Oppenheimer 之外的核运动、有限基组截断误差、溶剂效应、多参考态波函数）与右侧的适用域边界同样未被覆盖。此外左侧的 SCF 收敛性、不动点存在性与自洽解唯一性都不在左侧声明范围内，本工件也未声称。",
+      "description_en": "The right model class is the quadratic (harmonic) potential-energy surface, so the minimum / saddle conclusions hold strictly only within the quadratic truncation; the applicability boundaries of the left side (relativistic effects, nuclear motion beyond Born–Oppenheimer, finite-basis truncation error, solvent effects, multireference wavefunctions) and of the right side are likewise not covered. Moreover SCF convergence, existence of a fixed point and uniqueness of the self-consistent solution are outside the left card's declared scope and are not claimed here.",
+      "affected_results": ["ChemRelation.Result", "ChemRelation.isLocalMinimum_of_hfOptimal"],
+      "resolution": "open",
+      "source": "both"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "主声明 `ChemRelation.Result` 额外要求 `i₀ : Fin n`，即内坐标空间非空。当 $n = 0$ 时右侧 `IsLocalMinimum` 与 `IsLocalMaximum` 都真空成立，「排除局部极大点」一支会失效，因此该假设是必要的显式边界条件，不是可省略的技术细节。",
+      "description_en": "The primary declaration `ChemRelation.Result` additionally requires `i₀ : Fin n`, i.e. a nonempty internal-coordinate space. For $n = 0$ both the right `IsLocalMinimum` and `IsLocalMaximum` hold vacuously, so the \"excludes a local maximum\" clause would fail; the hypothesis is therefore a necessary explicit boundary condition rather than an omissible technicality.",
+      "affected_results": ["ChemRelation.Result", "ChemRelation.not_isLocalMaximum_of_hfOptimal"],
+      "resolution": "conditional",
+      "source": "agent"
+    }
+  ],
+  "candidate_space": {
+    "description": "候选空间由左侧 `HFSCF.HFModel χ ι`（实向量空间上的单电子部分、库仑/交换算符、占据集、占据自旋轨道、行列式能量泛函）与右侧 `PESStat.StationaryModel n`（能级、驻点几何、Hessian 本征值列表）经显式桥前提 `ChemRelation.OrbitalSurfaceBridge` 张成；搜索目标是蕴含、模型内等价、结果等价、条件组合、极限退化、观测等价、可区分性与反驳。搜索结果：找到一条单向蕴含（`ChemRelation.Result`）并给出其反向的具体反例（`ChemRelation.fockStationarity_insufficient`）；模型内等价、结果等价、观测等价与极限退化在候选空间内均未成立或未被建立。",
+    "description_zh": "候选空间由左侧 `HFSCF.HFModel χ ι`（实向量空间上的单电子部分、库仑/交换算符、占据集、占据自旋轨道、行列式能量泛函）与右侧 `PESStat.StationaryModel n`（能级、驻点几何、Hessian 本征值列表）经显式桥前提 `ChemRelation.OrbitalSurfaceBridge` 张成；搜索目标是蕴含、模型内等价、结果等价、条件组合、极限退化、观测等价、可区分性与反驳。搜索结果：找到一条单向蕴含（`ChemRelation.Result`）并给出其反向的具体反例（`ChemRelation.fockStationarity_insufficient`）；模型内等价、结果等价、观测等价与极限退化在候选空间内均未成立或未被建立。",
+    "description_en": "The candidate space is spanned by the left `HFSCF.HFModel χ ι` (one-electron part, Coulomb/exchange operators, occupied set, occupied spin-orbitals and the determinant energy functional on a real vector space) and the right `PESStat.StationaryModel n` (level, stationary geometry, Hessian eigenvalue list) through the explicit bridge premise `ChemRelation.OrbitalSurfaceBridge`; the search targets were implication, in-model equivalence, result equivalence, conditional composition, regime limits, observational equivalence, distinguishability and refutation. Search outcome: one one-directional implication was found (`ChemRelation.Result`) together with a concrete counterexample to its converse (`ChemRelation.fockStationarity_insufficient`); in-model equivalence, result equivalence, observational equivalence and regime limits do not hold or were not established within the candidate space.",
+    "assumptions": [
+      "左侧 `HFSCF.HFModel.IsHFOptimal`（HF 行列式在行列式类中变分最优）。",
+      "桥前提 `ChemRelation.OrbitalSurfaceBridge`（位移轨道族、零位移回到占据轨道、能级与势能面取值逐点认同）。",
+      "右侧 `PESStat.StationaryModel.IsNonsingular`（仅用于局部极小点一支）。",
+      "内坐标空间非空（`i₀ : Fin n`）。",
+      "同一 kernel 与同一工具链（`kernel-1.0.0` / `leanprover/lean4:v4.36.0`）。"
+    ],
+    "assumptions_zh": [
+      "左侧 `HFSCF.HFModel.IsHFOptimal`（HF 行列式在行列式类中变分最优）。",
+      "桥前提 `ChemRelation.OrbitalSurfaceBridge`（位移轨道族、零位移回到占据轨道、能级与势能面取值逐点认同）。",
+      "右侧 `PESStat.StationaryModel.IsNonsingular`（仅用于局部极小点一支）。",
+      "内坐标空间非空（`i₀ : Fin n`）。",
+      "同一 kernel 与同一工具链（`kernel-1.0.0` / `leanprover/lean4:v4.36.0`）。"
+    ],
+    "assumptions_en": [
+      "Left `HFSCF.HFModel.IsHFOptimal` (the HF determinant is variationally optimal in the determinant class).",
+      "Bridge premise `ChemRelation.OrbitalSurfaceBridge` (a family of displaced orbitals, zero displacement returning the occupied orbitals, and pointwise identification of level and surface values).",
+      "Right `PESStat.StationaryModel.IsNonsingular` (used only for the local-minimum clause).",
+      "Nonempty internal-coordinate space (`i₀ : Fin n`).",
+      "Same kernel and same toolchain (`kernel-1.0.0` / `leanprover/lean4:v4.36.0`)."
+    ],
+    "exclusions": [
+      "不建立左侧 Fock 本征值 `ε_i` 与右侧 Hessian 本征值 `λ_i` 的数值对应（not_established）。",
+      "不建立左侧 SCF 不动点驻点概念与右侧梯度驻点概念的同一性。",
+      "不形式化复值波函数、内积结构与自旋变量。",
+      "不覆盖右侧势能面的三次及更高阶项与非谐性修正。",
+      "不构造内坐标投影算子，也不形式化对称 Hessian 的谱定理。",
+      "不覆盖相对论效应、核运动、有限基组截断误差、溶剂效应与多参考态波函数。",
+      "不使用左侧 `HFSCF.HFRayleigh` 的能量上界与相关能结论。"
+    ],
+    "exclusions_zh": [
+      "不建立左侧 Fock 本征值 `ε_i` 与右侧 Hessian 本征值 `λ_i` 的数值对应（not_established）。",
+      "不建立左侧 SCF 不动点驻点概念与右侧梯度驻点概念的同一性。",
+      "不形式化复值波函数、内积结构与自旋变量。",
+      "不覆盖右侧势能面的三次及更高阶项与非谐性修正。",
+      "不构造内坐标投影算子，也不形式化对称 Hessian 的谱定理。",
+      "不覆盖相对论效应、核运动、有限基组截断误差、溶剂效应与多参考态波函数。",
+      "不使用左侧 `HFSCF.HFRayleigh` 的能量上界与相关能结论。"
+    ],
+    "exclusions_en": [
+      "No numerical correspondence between the left Fock eigenvalues `ε_i` and the right Hessian eigenvalues `λ_i` is established (not_established).",
+      "No identity between the left SCF-fixed-point notion of stationarity and the right gradient notion of stationarity is established.",
+      "Complex-valued wavefunctions, inner-product structure and spin variables are not formalized.",
+      "Cubic and higher-order terms and anharmonic corrections of the right surface are not covered.",
+      "Neither the internal-coordinate projector nor the spectral theorem for symmetric Hessians is formalized.",
+      "Relativistic effects, nuclear motion, finite-basis truncation error, solvent effects and multireference wavefunctions are not covered.",
+      "The energy upper bound and correlation-energy results of the left `HFSCF.HFRayleigh` are not used."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "HFSCF.HFModel.detEnergy",
+      "right": "PESStat.StationaryModel.potential",
+      "mapping_zh": "左侧单一 Slater 行列式的能量泛函 `detEnergy` 对应右侧二次势能面 `potential`：桥前提要求对每个位移 `v` 有 `S.potential (S.geometry + v) = M.detEnergy (displace v)`。这是本关系唯一被形式化使用的映射。",
+      "mapping_en": "The left single-Slater-determinant energy functional `detEnergy` corresponds to the right quadratic surface `potential`: the bridge premise requires `S.potential (S.geometry + v) = M.detEnergy (displace v)` for every displacement `v`. This is the only mapping that is formally used in this relation."
+    },
+    {
+      "left": "HFSCF.HFModel.orbital",
+      "right": "PESStat.StationaryModel.geometry",
+      "mapping_zh": "左侧 HF 占据自旋轨道 `M.orbital` 对应右侧驻点核几何 `S.geometry`：桥前提的 `displace_zero` 要求零位移回到 `M.orbital`，而 `level_eq` 要求 `S.level = M.detEnergy M.orbital`，即 `S.level` 对应 `ChemRelation.mappedLevel M`。",
+      "mapping_en": "The left HF occupied spin-orbitals `M.orbital` correspond to the right stationary nuclear geometry `S.geometry`: the bridge premise's `displace_zero` requires the zero displacement to return `M.orbital`, and `level_eq` requires `S.level = M.detEnergy M.orbital`, i.e. `S.level` corresponds to `ChemRelation.mappedLevel M`."
+    },
+    {
+      "left": "HFSCF.HFModel.IsHFOptimal",
+      "right": "PESStat.StationaryModel.IsLocalMinimum",
+      "mapping_zh": "左侧「HF 行列式在行列式类中变分最优」（全局最小）对应右侧「驻点几何是局部极小点」。本工件证明的是前者经桥前提蕴含后者的谱条件（半正定、非奇异时正定），而不是两者等价：左侧是全局条件，右侧是局部结论。",
+      "mapping_en": "The left \"the HF determinant is variationally optimal in the determinant class\" (a global minimum) corresponds to the right \"the stationary geometry is a local minimum\". What this artifact proves is that the former implies, through the bridge premise, the spectral condition for the latter (positive semidefinite, positive definite when nonsingular) — not that the two are equivalent: the left condition is global, the right conclusion is local."
+    },
+    {
+      "left": "HFSCF.HFModel.fock 的本征值 ε_i",
+      "right": "PESStat.StationaryModel.curvature 的本征值 λ_i",
+      "mapping_zh": "not_established：两侧本征值在物理上分别属于单电子 Fock 算符与核运动 Hessian，本工件**没有**建立 `ε_i` 与 `λ_i` 的任何数值或结构对应，也没有使用它；主声明只用到能量泛函层面的对齐。",
+      "mapping_en": "not_established: the eigenvalues on the two sides belong respectively to the one-electron Fock operator and to the nuclear-motion Hessian; this artifact establishes **no** numerical or structural correspondence between `ε_i` and `λ_i` and does not use one; the primary declaration uses only the alignment at the level of energy functionals."
+    },
+    {
+      "left": "HFSCF.HFModel.IsStationaryAt",
+      "right": "PESStat.StationaryModel.IsStationaryAt",
+      "mapping_zh": "not_established：同名但不同义——左侧是 SCF 迭代的不动点 `seq (n+1) = seq n`，右侧是梯度为零。本工件不主张两者同一，也不把 Fock 方程当作右侧的梯度驻点条件。",
+      "mapping_en": "not_established: the names coincide but the meanings differ — the left one is a fixed point `seq (n+1) = seq n` of the SCF iteration, the right one is the vanishing of the gradient. This artifact does not claim their identity and does not treat the Fock equations as the right gradient stationarity condition."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement_zh": "`ChemRelation.OrbitalSurfaceBridge`：存在位移轨道族 `displace : (Fin n → ℝ) → (ι → χ)`，使 `displace 0 = M.orbital`、`S.level = M.detEnergy M.orbital`，且对每个位移 `v` 有 `S.potential (S.geometry + v) = M.detEnergy (displace v)`。",
+      "statement_en": "`ChemRelation.OrbitalSurfaceBridge`: there is a family of displaced orbitals `displace : (Fin n → ℝ) → (ι → χ)` with `displace 0 = M.orbital`, `S.level = M.detEnergy M.orbital`, and `S.potential (S.geometry + v) = M.detEnergy (displace v)` for every displacement `v`.",
+      "source": "agent",
+      "status": "explicit_hypothesis",
+      "discharged_by": "ChemRelation.maxBridge、ChemRelation.minBridge（两个非空具体实例）；在主声明中作为显式假设 `B` 保留，未被消去。"
+    },
+    {
+      "id": "BP2",
+      "statement_zh": "`HFSCF.VariationalFockBridge`（HF 行列式的变分最优性蕴含 Fock 方程），由左侧工件保留为显式结构。",
+      "statement_en": "`HFSCF.VariationalFockBridge` (variational optimality of the HF determinant implies the Fock equations), kept as an explicit structure by the left artifact.",
+      "source": "left_theory",
+      "status": "explicit_hypothesis",
+      "discharged_by": "HFSCF.exampleBridge（左侧具体实例）；本工件只在 `ChemRelation.scf_solution_isLocalMinimum` 中使用。"
+    },
+    {
+      "id": "BP3",
+      "statement_zh": "`PESStat.StationaryModel.IsNonsingular`（右侧 Hessian 无零本征值），用于把半正定升级为正定的条件组合。",
+      "statement_en": "`PESStat.StationaryModel.IsNonsingular` (the right Hessian has no zero eigenvalue), used by the conditional composition that upgrades positive semidefiniteness to positive definiteness.",
+      "source": "right_theory",
+      "status": "explicit_hypothesis",
+      "discharged_by": "ChemRelation.minWitnessSurface_isNonsingular"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "变分最优性 `HFSCF.HFModel.IsHFOptimal`（全局最小，A3）",
+        "right": "二次势能面模型类（`scope.model_class`）",
+        "status": "compatible",
+        "note_zh": "左侧的全局最小经桥前提逐点传递为「任意位移不降低能量」，与右侧的二次模型完全相容：二次截断下 Hessian 二次型非负即为半正定。",
+        "note_en": "The left global minimum transfers pointwise through the bridge premise into \"no displacement lowers the energy\", which is fully compatible with the right quadratic model: within the quadratic truncation, nonnegativity of the Hessian quadratic form is exactly positive semidefiniteness."
+      },
+      {
+        "left": "桥前提 `HFSCF.VariationalFockBridge`（左侧 premise_gap，conditional）",
+        "right": "Hessian 本征值作为原始数据（右侧 premise_gap，conditional）",
+        "status": "compatible",
+        "note_zh": "两侧的 conditional 缺口互不冲突：本工件的主声明不使用 `VariationalFockBridge`，右侧的谱定理缺口只影响「本征值列表是否真来自某个对称 Hessian」，不影响本工件在给定本征值列表上的结论。",
+        "note_en": "The conditional gaps of the two sides do not conflict: the primary declaration does not use `VariationalFockBridge`, and the right spectral-theorem gap only affects whether the eigenvalue list really comes from a symmetric Hessian, not the conclusions drawn on a given eigenvalue list."
+      },
+      {
+        "left": "自旋轨道空间取一般实向量空间（无内积、无复值、无自旋）",
+        "right": "内坐标空间 `Fin n → ℝ` 与二次型 `directionalCurvature`",
+        "status": "compatible",
+        "note_zh": "两侧都是实线性结构，桥前提只用到 `detEnergy` 的实值与位移轨道族的取值，不需要内积；因此左侧的建模简化不阻碍本关系，但也意味着本关系不能声称任何谱正交性结论。",
+        "note_en": "Both sides are real linear structures and the bridge premise uses only the real values of `detEnergy` and of the displaced-orbital family, with no inner product needed; hence the left modeling simplification does not obstruct this relation, but it also means no spectral-orthogonality conclusion may be claimed."
+      },
+      {
+        "left": "SCF 不动点驻点概念 `HFSCF.HFModel.IsStationaryAt`",
+        "right": "梯度驻点概念 `PESStat.StationaryModel.IsStationaryAt`",
+        "status": "incompatible_for_identification",
+        "note_zh": "同名不同义，本工件**不**建立二者的同一性。右侧的驻点性由右侧自身的 `stationaryPointClassification` 提供，左侧的 SCF 不动点只出现在 `scf_solution_isLocalMinimum` 的左侧合取项中。",
+        "note_en": "Same name, different meaning; this artifact does **not** establish their identity. The right stationarity is supplied by the right side's own `stationaryPointClassification`, while the left SCF fixed point appears only in the left conjunct of `scf_solution_isLocalMinimum`."
+      },
+      {
+        "left": "Fock 本征值 ε_i（单电子算符谱）",
+        "right": "Hessian 本征值 λ_i（核运动谱）",
+        "status": "not_established",
+        "note_zh": "两侧本征值分属不同算符，候选空间内未建立任何对应；本工件的主声明与具体见证都不使用这一对应。",
+        "note_en": "The eigenvalues on the two sides belong to different operators and no correspondence is established within the candidate space; neither the primary declaration nor the concrete witnesses use such a correspondence."
+      },
+      {
+        "left": "适用域：非相对论、单 Slater 行列式、无限基组",
+        "right": "适用域：二次（谐振）截断、非冗余内坐标",
+        "status": "compatible_within_intersection",
+        "note_zh": "关系只在两侧适用域的交集内成立：非相对论电子能量泛函 + 二次势能面。相对论效应、核运动、有限基组误差、溶剂效应、多参考态与高阶非谐项都不在交集内。",
+        "note_en": "The relation holds only within the intersection of the two applicability domains: a nonrelativistic electronic energy functional plus a quadratic potential-energy surface. Relativistic effects, nuclear motion, finite-basis error, solvent effects, multireference states and higher-order anharmonic terms are outside the intersection."
+      }
+    ]
+  },
+  "result": {
+    "status": "proved",
+    "relation_kind": "implication",
+    "declaration": "ChemRelation.Result",
+    "summary_zh": "在显式桥前提 `ChemRelation.OrbitalSurfaceBridge`（左侧行列式能量泛函沿位移轨道族的取值 = 右侧二次势能面在 $q_0+v$ 处的取值）之下，左侧 Hartree–Fock 理论对单一 Slater 行列式的变分最优性 `HFSCF.HFModel.IsHFOptimal` 蕴含右侧势能面驻点分类的一条实质约束：Hessian 二次型半正定（`∀ v, 0 ≤ S.directionalCurvature v`）、每个本征值非负、Morse 指数 `negativeModeCount = 0`、驻点不是一阶鞍点、不具有过渡态谱、不是局部极大点；若再假设右侧 Hessian 非奇异，则它正定，由右侧 `PESStat.positiveDefinite_isLocalMinimum` 得驻点几何是局部极小点。反向不成立：`ChemRelation.fockStationarity_insufficient` 给出非空具体见证——`ChemRelation.maxWitnessModel` 与左侧 `HFSCF.exampleModel` 用同一单电子部分、同一库仑算符与同一占据轨道 $(1,1)$，同样满足 Fock 方程（$\\varepsilon=3$）且自洽，但它的行列式能量泛函在占据轨道处是极大而不是极小，其配对的右侧 `PESStat.StationaryModel.maximumExample`（曲率 `(-1,-2)`）既不是局部极小点也不是一阶鞍点、更不具有过渡态谱。因此「Fock 方程/自洽解」这一左侧输出不足以判定右侧分类，只有更强的变分最优性前提才能；`ChemRelation.exampleModel_pairedSurface_isLocalMinimum` 则给出正向的非空见证。前提失效时两者如何区分：桥前提 `BP1` 是唯一的能量泛函层面认同，一旦撤掉它，两侧对象之间不存在任何被形式化的联系，本结论与反例都不再适用；而在同一桥前提之下，是否变分最优是区分两种情形的唯一判据（`maxWitnessModel_not_isHFOptimal` 与 `exampleModel_isHFOptimal`）。",
+    "summary_en": "Under the explicit bridge premise `ChemRelation.OrbitalSurfaceBridge` (the value of the left determinant-energy functional along a family of displaced orbitals equals the value of the right quadratic surface at $q_0+v$), the variational optimality `HFSCF.HFModel.IsHFOptimal` of the left Hartree–Fock theory over single Slater determinants implies a substantive constraint in the right stationary-point classification: the Hessian quadratic form is positive semidefinite (`∀ v, 0 ≤ S.directionalCurvature v`), every eigenvalue is nonnegative, the Morse index satisfies `negativeModeCount = 0`, and the stationary point is neither a first-order saddle point, nor has a transition-state spectrum, nor is a local maximum; if the right Hessian is additionally assumed nonsingular then it is positive definite, and the right `PESStat.positiveDefinite_isLocalMinimum` gives that the stationary geometry is a local minimum. The converse fails: `ChemRelation.fockStationarity_insufficient` gives a non-empty concrete witness — `ChemRelation.maxWitnessModel` uses the same one-electron part, the same Coulomb operator and the same occupied orbital $(1,1)$ as the left `HFSCF.exampleModel` and likewise satisfies the Fock equations ($\\varepsilon=3$) and is self-consistent, yet its determinant-energy functional is a maximum rather than a minimum at the occupied orbital, and its paired right `PESStat.StationaryModel.maximumExample` (curvatures `(-1,-2)`) is neither a local minimum nor a first-order saddle point and has no transition-state spectrum. Hence the left output \"Fock equations / self-consistent solution\" does not suffice to decide the right classification; only the stronger premise of variational optimality does, while `ChemRelation.exampleModel_pairedSurface_isLocalMinimum` gives the positive non-empty witness. How the two sides become distinguishable when a premise fails: the bridge premise `BP1` is the only identification at the level of energy functionals, and once it is removed there is no formalized link between the two objects at all, so neither the conclusion nor the counterexample applies; under the same bridge premise, variational optimality is the only criterion separating the two situations (`maxWitnessModel_not_isHFOptimal` versus `exampleModel_isHFOptimal`).",
+    "assumptions_used": [
+      "HFSCF.HFModel.IsHFOptimal",
+      "ChemRelation.OrbitalSurfaceBridge",
+      "PESStat.StationaryModel.IsNonsingular",
+      "i₀ : Fin n"
+    ],
+    "assumptions_zh": [
+      "左侧 `HFSCF.HFModel.IsHFOptimal`：HF 行列式在单一 Slater 行列式类中变分最优（全局最小）。",
+      "桥前提 `ChemRelation.OrbitalSurfaceBridge`（`BP1`）：行列式能量泛函沿位移轨道族的取值与二次势能面在 $q_0+v$ 处的取值逐点认同。",
+      "右侧 `PESStat.StationaryModel.IsNonsingular`：Hessian 无零本征值（仅用于局部极小点一支）。",
+      "内坐标空间非空：`i₀ : Fin n`。"
+    ],
+    "assumptions_en": [
+      "Left `HFSCF.HFModel.IsHFOptimal`: the HF determinant is variationally optimal (a global minimum) within the class of single Slater determinants.",
+      "Bridge premise `ChemRelation.OrbitalSurfaceBridge` (`BP1`): the determinant-energy functional along the family of displaced orbitals agrees pointwise with the quadratic surface at $q_0+v$.",
+      "Right `PESStat.StationaryModel.IsNonsingular`: the Hessian has no zero eigenvalue (used only for the local-minimum clause).",
+      "Nonempty internal-coordinate space: `i₀ : Fin n`."
+    ],
+    "witness": {
+      "declaration": "ChemRelation.fockStationarity_insufficient",
+      "description_zh": "非空具体见证（反向不成立）：`ChemRelation.maxWitnessModel` 满足 Fock 方程（$\\varepsilon=3$）且自洽，桥前提对它成立（`ChemRelation.maxBridge`），但它不变分最优；配对的右侧 `PESStat.StationaryModel.maximumExample` 是驻点却既非局部极小点也非一阶鞍点、且无过渡态谱。",
+      "description_en": "Non-empty concrete witness (the converse fails): `ChemRelation.maxWitnessModel` satisfies the Fock equations ($\\varepsilon=3$) and is self-consistent, and the bridge premise holds for it (`ChemRelation.maxBridge`), yet it is not variationally optimal; its paired right `PESStat.StationaryModel.maximumExample` is a stationary point that is neither a local minimum nor a first-order saddle point and has no transition-state spectrum."
+    },
+    "positive_witness": {
+      "declaration": "ChemRelation.exampleModel_pairedSurface_isLocalMinimum",
+      "description_zh": "正向非空见证：左侧 `HFSCF.exampleModel` 变分最优且 Fock 方程以 $\\varepsilon=3$ 非平凡成立，桥前提 `ChemRelation.minBridge` 把它的行列式能量泛函认同为右侧单模势能面 `ChemRelation.minWitnessSurface`；由主声明得该势能面正定、为局部极小点、无过渡态谱、非一阶鞍点。",
+      "description_en": "Positive non-empty witness: the left `HFSCF.exampleModel` is variationally optimal and its Fock equations hold nontrivially with $\\varepsilon=3$; the bridge premise `ChemRelation.minBridge` identifies its determinant-energy functional with the right one-mode surface `ChemRelation.minWitnessSurface`; by the primary declaration that surface is positive definite, is a local minimum, has no transition-state spectrum and is not a first-order saddle point."
+    },
+    "boundary_lemma": {
+      "declaration": "ChemRelation.flatMode_boundary_of_hfOptimal",
+      "description_zh": "相容性边界：变分最优性不能把右侧驻点推进卡片的两类中的任何一类，除非额外给出非奇异性；否则只能落在右侧 `flatOrMulti_not_classified` 刻画的「零模需另行分类」情形。",
+      "description_en": "Compatibility boundary: variational optimality cannot push the right stationary point into either of the two card classes unless nonsingularity is supplied additionally; otherwise it can only fall into the \"zero modes require a different classification\" case described by the right `flatOrMulti_not_classified`."
+    }
+  },
+  "limitations": {
+    "zh": [
+      "本关系只在能量泛函层面建立两侧联系；Fock 本征值与 Hessian 本征值之间没有任何被形式化的对应。",
+      "桥前提 `BP1` 不是任何一侧理论卡的推论，必须由使用者显式提供；它把「电子能量随轨道参数的变化」与「势能面随内坐标的变化」认同起来，这一认同在物理上只在选定的参数化下成立。",
+      "右侧二次截断下「半正定 + 非奇异 = 正定」是平凡的代数步骤，一般势能面需要高阶项与退化处理。",
+      "未建立左侧 SCF 不动点与右侧梯度驻点的同一性，因此不能把「自洽解」直接读成「势能面驻点」。"
+    ],
+    "en": [
+      "The relation links the two sides only at the level of energy functionals; no formalized correspondence exists between Fock eigenvalues and Hessian eigenvalues.",
+      "The bridge premise `BP1` is not a consequence of either theory card and must be supplied explicitly by the user; it identifies \"electronic energy as a function of orbital parameters\" with \"potential energy as a function of internal coordinates\", an identification that holds physically only under a chosen parametrization.",
+      "Within the right quadratic truncation, \"positive semidefinite + nonsingular = positive definite\" is a trivial algebraic step; a general potential-energy surface would require higher-order terms and the handling of degenerate cases.",
+      "No identity is established between the left SCF fixed point and the right gradient stationary point, so a \"self-consistent solution\" cannot be read directly as a \"stationary point of the surface\"."
+    ]
+  },
+  "review_notes": {
+    "zh": "机器验收只检查 schema、编译、公理与端点声明引用；本文件的关系结论仍需人工/策展审查后才能成为 certified。特别地，判定为 `implication` 而非任何等价类：两侧对象不同（电子能量泛函 vs 核运动势能面），只在显式桥前提下存在单向蕴含，且其反向有具体反例。",
+    "en": "Machine acceptance checks only the schema, compilation, axioms and endpoint declaration references; the relation conclusion in this file still requires human/curatorial review before becoming certified. In particular, it is judged `implication` rather than any equivalence class: the two objects differ (an electronic energy functional versus a nuclear-motion potential-energy surface), only a one-directional implication exists under the explicit bridge premise, and its converse has a concrete counterexample."
+  }
+}

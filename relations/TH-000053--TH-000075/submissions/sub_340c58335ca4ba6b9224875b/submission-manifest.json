@@ -1,0 +1,272 @@
+{
+  "agent_disclosure": {
+    "harness": "codebuddy",
+    "harness_version": "unknown",
+    "model_id": "MiniMax-M4",
+    "model_provider": "minimax"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom_axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "note_en": "No project-specific axiom is introduced; the primary declaration, the boundary lemma and all concrete witnesses were audited by `#print axioms` in `Proofs/Audit.lean`, showing only the three standard axioms.",
+    "note_zh": "未引入项目自定义公理；主声明、边界引理与全部具体见证经 `Proofs/Audit.lean` 的 `#print axioms` 审计，仅出现三个标准公理。"
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "ChemRelation.maxBridge / ChemRelation.minBridge（两个非空具体实例）；在主声明 `ChemRelation.Result` 中作为显式假设 `B` 出现，未被消去。",
+      "id": "BP1",
+      "source": "agent",
+      "statement_en": "Bridge premise `ChemRelation.OrbitalSurfaceBridge`: there is a family of displaced orbitals `displace : (Fin n → ℝ) → (ι → χ)` with `displace 0 = M.orbital`, `S.level = M.detEnergy M.orbital`, and `S.potential (S.geometry + v) = M.detEnergy (displace v)` for every displacement `v`; that is, the left single-Slater-determinant energy functional near the HF occupied orbitals is exactly the right quadratic potential-energy surface near the stationary geometry.",
+      "statement_zh": "桥前提 `ChemRelation.OrbitalSurfaceBridge`：存在位移轨道族 `displace : (Fin n → ℝ) → (ι → χ)`，使 `displace 0 = M.orbital`、`S.level = M.detEnergy M.orbital`，且对每个位移 `v` 有 `S.potential (S.geometry + v) = M.detEnergy (displace v)`。即左侧单一 Slater 行列式的能量泛函在 HF 占据轨道附近就是右侧驻点几何附近的二次势能面。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "HFSCF.exampleBridge（左侧工件给出的具体实例）；本工件未消去该前提。",
+      "id": "BP2",
+      "source": "left_theory",
+      "statement_en": "The left bridge premise `HFSCF.VariationalFockBridge` (variational optimality of the HF determinant implies the Fock equations): kept as an explicit structure by the left artifact; this artifact uses it only in `ChemRelation.scf_solution_isLocalMinimum` and **not** in the primary declaration `ChemRelation.Result`.",
+      "statement_zh": "左侧桥前提 `HFSCF.VariationalFockBridge`（HF 行列式的变分最优性蕴含 Fock 方程）：由左侧工件保留为显式结构，本工件仅在 `ChemRelation.scf_solution_isLocalMinimum` 中使用，**不**用于主声明 `ChemRelation.Result`。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "ChemRelation.minWitnessSurface_isNonsingular（具体见证）",
+      "id": "BP3",
+      "source": "right_theory",
+      "statement_en": "The right nonsingularity premise `PESStat.StationaryModel.IsNonsingular` (the Hessian has no zero eigenvalue): a definitional predicate of the right model class, used as the explicit additional premise of the conditional composition that upgrades positive semidefiniteness to positive definiteness.",
+      "statement_zh": "右侧非奇异性前提 `PESStat.StationaryModel.IsNonsingular`（Hessian 无零本征值）：这是右侧模型类的定义性谓词，作为「由半正定升级为正定」这一条件组合的显式附加前提。",
+      "status": "explicit_hypothesis"
+    }
+  ],
+  "candidate_space": {
+    "assumptions": [
+      "左侧 `HFSCF.HFModel.IsHFOptimal`：HF 行列式在单一 Slater 行列式类中变分最优（能量最小）。",
+      "桥前提 `ChemRelation.OrbitalSurfaceBridge`：存在位移轨道族 `displace`，零位移回到 `M.orbital`，`S.level = M.detEnergy M.orbital`，且对每个位移 `v` 有 `S.potential (S.geometry + v) = M.detEnergy (displace v)`。",
+      "右侧 `PESStat.StationaryModel.IsNonsingular`（仅用于局部极小点一支）：Hessian 没有零本征值。",
+      "内坐标空间非空：主声明以 `i₀ : Fin n` 显式要求，用于排除 `n = 0` 时局部极大点/极小点谓词的真空情形。",
+      "双方共享同一 kernel（`kernel-1.0.0`）与同一工具链（`leanprover/lean4:v4.36.0`，Mathlib `v4.36.0`）。"
+    ],
+    "assumptions_en": [
+      "Left `HFSCF.HFModel.IsHFOptimal`: the HF determinant is variationally optimal (energy minimizing) within the class of single Slater determinants.",
+      "Bridge premise `ChemRelation.OrbitalSurfaceBridge`: there is a family of displaced orbitals `displace` with zero displacement returning `M.orbital`, `S.level = M.detEnergy M.orbital`, and `S.potential (S.geometry + v) = M.detEnergy (displace v)` for every displacement `v`.",
+      "Right `PESStat.StationaryModel.IsNonsingular` (used only for the local-minimum clause): the Hessian has no zero eigenvalue.",
+      "Nonempty internal-coordinate space: the primary declaration explicitly requires `i₀ : Fin n`, excluding the vacuous $n=0$ case of the local-maximum / local-minimum predicates.",
+      "Both sides share the same kernel (`kernel-1.0.0`) and the same toolchain (`leanprover/lean4:v4.36.0`, Mathlib `v4.36.0`)."
+    ],
+    "assumptions_zh": [
+      "左侧 `HFSCF.HFModel.IsHFOptimal`：HF 行列式在单一 Slater 行列式类中变分最优（能量最小）。",
+      "桥前提 `ChemRelation.OrbitalSurfaceBridge`：存在位移轨道族 `displace`，零位移回到 `M.orbital`，`S.level = M.detEnergy M.orbital`，且对每个位移 `v` 有 `S.potential (S.geometry + v) = M.detEnergy (displace v)`。",
+      "右侧 `PESStat.StationaryModel.IsNonsingular`（仅用于局部极小点一支）：Hessian 没有零本征值。",
+      "内坐标空间非空：主声明以 `i₀ : Fin n` 显式要求，用于排除 $n=0$ 时局部极大点/极小点谓词的真空情形。",
+      "双方共享同一 kernel（`kernel-1.0.0`）与同一工具链（`leanprover/lean4:v4.36.0`，Mathlib `v4.36.0`）。"
+    ],
+    "description": "候选空间：左侧 `HFSCF.HFModel`（实向量空间 `χ` 上的单电子部分、库仑/交换算符、占据集、占据自旋轨道与单一 Slater 行列式能量泛函 `detEnergy`）与右侧 `PESStat.StationaryModel n`（二次（谐振）势能面，能级、驻点几何与 Hessian 本征值列表）之间，由显式桥前提 `ChemRelation.OrbitalSurfaceBridge` 给出的「沿位移轨道族的行列式能量 = 势能面在 q₀+v 处的能量」这一认同所张成的候选空间；在此空间内搜索蕴含、模型内等价、结果等价、极限退化、观测等价、可区分性与反驳。",
+    "description_en": "Candidate space: the space spanned, between the left `HFSCF.HFModel` (one-electron part, Coulomb/exchange operators, occupied set, occupied spin-orbitals and the single-Slater-determinant energy functional `detEnergy` on a real vector space `χ`) and the right `PESStat.StationaryModel n` (quadratic / harmonic potential-energy surface with level, stationary geometry and Hessian eigenvalue list), by the explicit bridge premise `ChemRelation.OrbitalSurfaceBridge`, which identifies the determinant energy along a family of displaced orbitals with the surface value at $q_0+v$; within this space implication, in-model equivalence, result equivalence, regime limits, observational equivalence, distinguishability and refutation were searched.",
+    "description_zh": "候选空间：左侧 `HFSCF.HFModel`（实向量空间 `χ` 上的单电子部分、库仑/交换算符、占据集、占据自旋轨道与单一 Slater 行列式能量泛函 `detEnergy`）与右侧 `PESStat.StationaryModel n`（二次（谐振）势能面，能级、驻点几何与 Hessian 本征值列表）之间，由显式桥前提 `ChemRelation.OrbitalSurfaceBridge` 给出的「沿位移轨道族的行列式能量 = 势能面在 $q_0+v$ 处的能量」这一认同所张成的候选空间；在此空间内搜索蕴含、模型内等价、结果等价、极限退化、观测等价、可区分性与反驳。",
+    "exclusions": [
+      "不建立左侧 Fock 本征值 `ε_i` 与右侧 Hessian 本征值 `λ_i` 的数值对应（记为 not_established）。",
+      "不建立左侧 `HFSCF.HFModel.IsStationaryAt`（SCF 迭代不动点）与右侧 `PESStat.StationaryModel.IsStationaryAt`（梯度为零）之间的同一性：二者同名但含义不同。",
+      "不形式化左侧的复值波函数、内积结构与自旋变量（左侧工件取一般实向量空间）。",
+      "不覆盖右侧势能面的三次及更高阶项、Taylor 余项与非谐性修正（右侧模型类为二次截断）。",
+      "不构造从 3N 个 Cartesian 坐标到非冗余内坐标的投影，也不形式化对称 Hessian 的谱定理（右侧把本征值列表作为原始数据）。",
+      "不覆盖相对论效应、Born–Oppenheimer 近似之外的核运动、有限基组截断误差、溶剂效应与多参考态波函数。",
+      "不使用左侧变分原理一半（`HFSCF.HFRayleigh`）的能量上界与相关能结论；本关系只用到 `HFSCF.HFModel.IsHFOptimal`。"
+    ],
+    "exclusions_en": [
+      "No numerical correspondence between the left Fock eigenvalues `ε_i` and the right Hessian eigenvalues `λ_i` is established (recorded as not_established).",
+      "No identity between the left `HFSCF.HFModel.IsStationaryAt` (a fixed point of the SCF iteration) and the right `PESStat.StationaryModel.IsStationaryAt` (vanishing gradient) is established: the names coincide but the meanings differ.",
+      "Complex-valued wavefunctions, inner-product structure and spin variables of the left side are not formalized (the left artifact takes a general real vector space).",
+      "Cubic and higher-order terms, Taylor remainders and anharmonic corrections of the right surface are not covered (the right model class is the quadratic truncation).",
+      "Neither the projection from 3N Cartesian coordinates to nonredundant internal coordinates nor the spectral theorem for symmetric Hessians is formalized (the right artifact takes the eigenvalue list as primitive data).",
+      "Relativistic effects, nuclear motion beyond the Born–Oppenheimer approximation, finite-basis truncation error, solvent effects and multireference wavefunctions are not covered.",
+      "The variational-principle half of the left theory (`HFSCF.HFRayleigh`, energy upper bound and correlation energy) is not used; this relation uses only `HFSCF.HFModel.IsHFOptimal`."
+    ],
+    "exclusions_zh": [
+      "不建立左侧 Fock 本征值 `ε_i` 与右侧 Hessian 本征值 `λ_i` 的数值对应（记为 not_established）。",
+      "不建立左侧 `HFSCF.HFModel.IsStationaryAt`（SCF 迭代不动点）与右侧 `PESStat.StationaryModel.IsStationaryAt`（梯度为零）之间的同一性：二者同名但含义不同。",
+      "不形式化左侧的复值波函数、内积结构与自旋变量（左侧工件取一般实向量空间）。",
+      "不覆盖右侧势能面的三次及更高阶项、Taylor 余项与非谐性修正（右侧模型类为二次截断）。",
+      "不构造从 3N 个 Cartesian 坐标到非冗余内坐标的投影，也不形式化对称 Hessian 的谱定理（右侧把本征值列表作为原始数据）。",
+      "不覆盖相对论效应、Born–Oppenheimer 近似之外的核运动、有限基组截断误差、溶剂效应与多参考态波函数。",
+      "不使用左侧变分原理一半（`HFSCF.HFRayleigh`）的能量上界与相关能结论；本关系只用到 `HFSCF.HFModel.IsHFOptimal`。"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ChemRelation.potential_geometry_of_bridge",
+      "ChemRelation.level_eq_of_bridge",
+      "ChemRelation.level_le_potential_of_hfOptimal",
+      "ChemRelation.directionalCurvature_nonneg_of_hfOptimal",
+      "ChemRelation.curvature_nonneg_of_hfOptimal",
+      "ChemRelation.negativeModeCount_eq_zero_of_hfOptimal",
+      "ChemRelation.not_isFirstOrderSaddle_of_hfOptimal",
+      "ChemRelation.not_hasTransitionStateSpectrum_of_hfOptimal",
+      "ChemRelation.not_isLocalMaximum_of_hfOptimal",
+      "ChemRelation.positiveDefinite_of_hfOptimal",
+      "ChemRelation.isLocalMinimum_of_hfOptimal",
+      "ChemRelation.scf_solution_isLocalMinimum",
+      "ChemRelation.maxWitnessModel_fock_apply",
+      "ChemRelation.maxWitnessModel_isFockSolution",
+      "ChemRelation.maxWitnessModel_selfConsistent",
+      "ChemRelation.maxWitnessModel_not_isHFOptimal",
+      "ChemRelation.minWitnessSurface_isNonsingular",
+      "ChemRelation.minWitnessSurface_isPositiveDefinite"
+    ],
+    "definitions": [
+      "ChemRelation.mappedLevel",
+      "ChemRelation.mappedEnergy",
+      "ChemRelation.mappedSurfaceLevel",
+      "ChemRelation.mappedCurvatureForm",
+      "ChemRelation.OrbitalSurfaceBridge",
+      "ChemRelation.maxWitnessModel",
+      "ChemRelation.maxBridge",
+      "ChemRelation.minWitnessSurface",
+      "ChemRelation.minBridge"
+    ],
+    "main_theorems": [
+      "ChemRelation.Result",
+      "ChemRelation.flatMode_boundary_of_hfOptimal",
+      "ChemRelation.fockStationarity_insufficient",
+      "ChemRelation.exampleModel_pairedSurface_isLocalMinimum"
+    ],
+    "nontriviality_checks": [
+      "ChemRelation.fockStationarity_insufficient",
+      "ChemRelation.exampleModel_pairedSurface_isLocalMinimum",
+      "ChemRelation.maxWitnessModel_not_isHFOptimal",
+      "ChemRelation.minWitnessSurface_isPositiveDefinite"
+    ]
+  },
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "declarations_used": [
+        "HFSCF.HFModel",
+        "HFSCF.HFModel.detEnergy",
+        "HFSCF.HFModel.orbital",
+        "HFSCF.HFModel.fock",
+        "HFSCF.HFModel.fock_apply",
+        "HFSCF.HFModel.IsHFOptimal",
+        "HFSCF.HFModel.IsFockSolution",
+        "HFSCF.HFModel.IsSelfConsistent",
+        "HFSCF.HFModel.isFockSolution_iff_selfConsistent",
+        "HFSCF.VariationalFockBridge",
+        "HFSCF.exampleH",
+        "HFSCF.exampleJ",
+        "HFSCF.exampleModel",
+        "HFSCF.exampleModel_isFockSolution",
+        "HFSCF.exampleModel_isHFOptimal"
+      ],
+      "module": "HFSCF",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "theory_no": "TH-000053",
+      "version": 3
+    },
+    "right": {
+      "declarations_used": [
+        "PESStat.StationaryModel",
+        "PESStat.StationaryModel.level",
+        "PESStat.StationaryModel.geometry",
+        "PESStat.StationaryModel.curvature",
+        "PESStat.StationaryModel.potential",
+        "PESStat.StationaryModel.directionalCurvature",
+        "PESStat.StationaryModel.modeDisplacement",
+        "PESStat.StationaryModel.InBox",
+        "PESStat.StationaryModel.IsStationaryAt",
+        "PESStat.StationaryModel.IsLocalMinimum",
+        "PESStat.StationaryModel.IsLocalMaximum",
+        "PESStat.StationaryModel.IsPositiveDefinite",
+        "PESStat.StationaryModel.IsNonsingular",
+        "PESStat.StationaryModel.negativeModeCount",
+        "PESStat.StationaryModel.HasTransitionStateSpectrum",
+        "PESStat.StationaryModel.IsFirstOrderSaddle",
+        "PESStat.StationaryModel.potential_add",
+        "PESStat.StationaryModel.directionalCurvature_modeDisplacement",
+        "PESStat.StationaryModel.maximumExample",
+        "PESStat.StationaryModel.maximumExample_not_isLocalMinimum",
+        "PESStat.StationaryModel.maximumExample_not_firstOrderSaddle",
+        "PESStat.stationaryPointClassification",
+        "PESStat.positiveDefinite_isLocalMinimum",
+        "PESStat.transitionStateSpectrum_isFirstOrderSaddle",
+        "PESStat.flatOrMulti_not_classified"
+      ],
+      "module": "PESStat",
+      "submission_id": "sub_6c2d3cf97c81ca9a1a007757",
+      "theory_no": "TH-000075",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "Proofs/Audit.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    "Proofs.LeftInterface",
+    "Proofs.RightInterface",
+    "ChemLean.Kernel.Units",
+    "ChemLean.Kernel.Spectral",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.Module.LinearMap.Basic",
+    "Mathlib.Algebra.Module.Prod",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.Deriv.Mul",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring"
+  ],
+  "kernel_compatibility": "same",
+  "kernel_imports": [
+    "ChemLean.Kernel.Units",
+    "ChemLean.Kernel.Spectral"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "relation_kind": "implication",
+  "self_check": {
+    "axioms_audit": "Proofs/Audit.lean",
+    "compiled": true,
+    "note_en": "Compiled module by module locally with leanprover/lean4:v4.36.0, with zero errors and zero warnings; `Proofs/LeftInterface.lean` and `Proofs/RightInterface.lean` are verbatim interface copies of both sides with declaration names and signatures unchanged.",
+    "note_zh": "本地以 leanprover/lean4:v4.36.0 逐模块编译，零错误零警告；`Proofs/LeftInterface.lean` 与 `Proofs/RightInterface.lean` 为双方接口原样副本，声明名与签名未改动。",
+    "sorry_count": 0,
+    "warnings": 0
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "f0734ef1478a6aa75d6c8f121db40f85afaa4d2e2ac173483f7e3179f42505a5",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
