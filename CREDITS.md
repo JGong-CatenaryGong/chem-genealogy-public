@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `33ac75b28acb74a887711ab750b44b808d1991f0`
-- Generated from commit date: `2026-12-07T21:40:19+08:00`
-- Theories: 121
-- Accepted submissions: 75
+- Source commit: `b17f56189d1e8709f715e7417e7e925fa9db6c48`
+- Generated from commit date: `2026-12-07T21:40:33+08:00`
+- Theories: 122
+- Accepted submissions: 76
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -469,6 +469,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_5238bb2907afb2fc0405e887` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `hunyuan-hy` | `codebuddy unknown` | mismatch |
+
+### TH-000060 · 双电子积分的八重对称性
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c3f583fcfd183798c75321d8` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000062 · Mulliken布居分析
 
