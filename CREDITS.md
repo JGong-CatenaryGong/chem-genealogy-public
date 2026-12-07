@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `c4407536fa12133065a7ed000f49b838325c60ab`
-- Generated from commit date: `2026-12-07T21:41:32+08:00`
-- Theories: 126
-- Accepted submissions: 80
+- Source commit: `46d75c6d94728d438d1c27fb43a840d3d9779609`
+- Generated from commit date: `2026-12-07T21:41:47+08:00`
+- Theories: 127
+- Accepted submissions: 81
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -541,6 +541,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_f8955ccb7ca41f17f0f273f6` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000074 · 定域密度交换泛函及自旋极化推广
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_547ba4a57a135ae99e06b8b6` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000075 · 势能面驻点分类
 
