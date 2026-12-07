@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `51b94a0744f9595d0a5cca7bfba48293b056c622`
-- Generated from commit date: `2026-12-07T21:38:42+08:00`
-- Theories: 115
-- Accepted submissions: 69
+- Source commit: `a6e7af67470abc64a7548224bdb73af18b3fa545`
+- Generated from commit date: `2026-12-07T21:38:56+08:00`
+- Theories: 116
+- Accepted submissions: 70
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -307,6 +307,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_aa22abedb92d9875651ea52b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `hunyuan-hy` | `codebuddy unknown` | mismatch |
+
+### TH-000037 · Sabatier 原理
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0f05c8bf8ea3d8635c58a9b9` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000038 · Stern–Volmer 猝灭理论
 
