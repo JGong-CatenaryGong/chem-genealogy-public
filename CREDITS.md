@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `15bbfe922158890b65e1b6ae24a11e4ed6f03a10`
-- Generated from commit date: `2026-12-07T21:42:54+08:00`
-- Theories: 131
-- Accepted submissions: 85
+- Source commit: `15c1c72dd0575b3eece8b6b41370cf66060ca8a0`
+- Generated from commit date: `2026-12-07T21:43:07+08:00`
+- Theories: 132
+- Accepted submissions: 86
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -694,6 +694,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_2471961fa79fec96bc903571` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000113 · 热力学稳定性与响应凸性
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a95cf7b1566dca19559aeb68` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000114 · Gibbs相律
 
