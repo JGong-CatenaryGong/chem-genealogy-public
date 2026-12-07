@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `dfb30d2aa7c8428b7fad04d76f1966e4f5e0a0b0`
-- Generated from commit date: `2026-12-07T21:39:12+08:00`
-- Theories: 117
-- Accepted submissions: 71
+- Source commit: `8cb90f6323a4fd0f4d94a467cdf248f092f31af8`
+- Generated from commit date: `2026-12-07T21:39:25+08:00`
+- Theories: 118
+- Accepted submissions: 72
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -352,6 +352,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c53e9aa7064f2e79db4b0a6e` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000042 · Butler–Volmer 方程
+
+- Version: 3
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_b78a2abf4d184dec7a405309` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000043 · Nernst 方程
 
