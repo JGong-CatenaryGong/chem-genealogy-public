@@ -1,0 +1,506 @@
+{
+  "agent_disclosure": {
+    "harness": "codex",
+    "harness_version": "0.169.0-alpha.11.1",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "LDAX.spin_half_density",
+      "LDAX.dirac_deriv",
+      "LDAX.xcDensity_deriv",
+      "LDAX.localEnergy_variation",
+      "LDAX.dirac_variation",
+      "LDAX.xc_variation",
+      "LDAX.lda_formula",
+      "LDAX.lsda_formula"
+    ],
+    "definitions": [
+      "LDAX.Space",
+      "LDAX.localEnergy",
+      "LDAX.dirac",
+      "LDAX.potential",
+      "LDAX.xcDensity",
+      "LDAX.spinDensity",
+      "LDAX.spinEnergy",
+      "LDAX.typedEnergy"
+    ],
+    "main_theorems": [
+      "LDAX.spin_reduction"
+    ],
+    "nontriviality_checks": [
+      "LDAX.finite_exchange_witness",
+      "LDAX.finite_variation_witness",
+      "LDAX.dirac_deriv_one_neg"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Proofs/Spin.lean",
+    "Proofs/Variation.lean",
+    "Proofs/Witness.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Use atomic units and evaluate the local exchange at each point with the uniform-electron-gas expression.",
+        "statement_zh": "采用原子单位，在每一点用均匀电子气的交换表达式计算局域交换。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Set the two spin densities pointwise to $\\rho_\\alpha=\\rho_\\beta=\\rho/2$.",
+        "statement_zh": "两种自旋密度逐点取相同值 $\\rho_\\alpha=\\rho_\\beta=\\rho/2$。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The exchange–correlation energy per electron depends on the density alone, giving the energy per volume $s\\epsilon(s)$.",
+        "statement_zh": "每电子交换相关能只依赖该点的密度，体积能量密度为 $s\\epsilon(s)$。"
+      },
+      {
+        "id": "G1",
+        "source": "gap",
+        "statement_en": "Physical electron and spin densities are nonnegative. The equal-spin reduction explicitly requires a nonnegative total density.",
+        "statement_zh": "物理电子密度与自旋密度取非负值。等自旋退化证明显式要求总密度非负。"
+      },
+      {
+        "id": "G2",
+        "source": "gap",
+        "statement_en": "Differentiate along $\\rho+t\\eta$ at zero. The unperturbed integrand is integrable, and the integrands for parameters near zero and the first-variation integrand at zero are almost everywhere strongly measurable.",
+        "statement_zh": "沿 $\\rho+t\\eta$ 在零点求方向导数。未扰动时的被积函数可积，零点附近的被积函数及零点的一阶变分被积函数均几乎处处强可测。"
+      },
+      {
+        "id": "G6",
+        "source": "gap",
+        "statement_en": "Interpreting an integral as finite physical energy requires integrability of the energy density. Factoring a constant and the equal-spin integral identity themselves hold without this condition.",
+        "statement_zh": "将积分解释为有限物理能量时，要求相应的能量密度可积。提取常系数及等自旋退化的积分恒等式本身无需此条件。"
+      },
+      {
+        "id": "G3",
+        "source": "gap",
+        "statement_en": "For almost every spatial point the perturbed energy density is Lipschitz in the parameter on a common neighborhood of zero, with an integrable spatial bound.",
+        "statement_zh": "对几乎所有空间点，扰动后的能量密度对参数在零点的某个共同邻域内满足利普希茨估计，估计常数由空间上可积的函数给出。"
+      },
+      {
+        "id": "G4",
+        "source": "gap",
+        "statement_en": "The per-electron energy $\\epsilon$ has the supplied derivative at the density value under consideration, almost everywhere for the integral result.",
+        "statement_zh": "在所考察的密度值处，每电子能量函数 $\\epsilon$ 具有给定导数；积分命题只要求在几乎所有空间点成立。"
+      },
+      {
+        "id": "G5",
+        "source": "gap",
+        "statement_en": "The generic local integrand is differentiable in scalar density at almost every reference density value, with derivative given by the supplied potential.",
+        "statement_zh": "一般局域积分的被积函数对标量密度在几乎所有参考密度值处可微，且其导数由给定势函数表示。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [],
+        "name": "LDAX.Space",
+        "reference_state_en": "Local exchange uses the uniform electron gas at the local density, with zero Dirac exchange energy density in vacuum.",
+        "reference_state_zh": "交换取局域均匀电子气为参照，真空密度的 Dirac 交换能量密度为零。",
+        "role_en": "Three Cartesian spatial coordinates.",
+        "role_zh": "三维笛卡尔坐标空间。",
+        "signature": ": Type",
+        "units_en": "Coordinates in bohr.",
+        "units_zh": "坐标以玻尔半径计。"
+      },
+      {
+        "assumption_ids": [
+          "G6"
+        ],
+        "name": "LDAX.localEnergy",
+        "reference_state_en": "Local exchange uses the uniform electron gas at the local density, with zero Dirac exchange energy density in vacuum.",
+        "reference_state_zh": "交换取局域均匀电子气为参照，真空密度的 Dirac 交换能量密度为零。",
+        "role_en": "Integrate a local energy density.",
+        "role_zh": "积分局域能量密度。",
+        "signature": "(f : ℝ → ℝ) (ρ : LDAX.Space → ℝ) : ℝ",
+        "units_en": "Energy in hartree.",
+        "units_zh": "能量以哈特里计。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "LDAX.dirac",
+        "reference_state_en": "Local exchange uses the uniform electron gas at the local density, with zero Dirac exchange energy density in vacuum.",
+        "reference_state_zh": "交换取局域均匀电子气为参照，真空密度的 Dirac 交换能量密度为零。",
+        "role_en": "Unpolarized Dirac exchange energy per volume.",
+        "role_zh": "非自旋极化 Dirac 交换能量密度。",
+        "signature": "(s : ℝ) : ℝ",
+        "units_en": "Hartree per cubic bohr.",
+        "units_zh": "哈特里每立方玻尔半径。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "LDAX.potential",
+        "reference_state_en": "Local exchange uses the uniform electron gas at the local density, with zero Dirac exchange energy density in vacuum.",
+        "reference_state_zh": "交换取局域均匀电子气为参照，真空密度的 Dirac 交换能量密度为零。",
+        "role_en": "Unpolarized exchange potential.",
+        "role_zh": "非自旋极化交换势。",
+        "signature": "(s : ℝ) : ℝ",
+        "units_en": "Hartree.",
+        "units_zh": "哈特里。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "LDAX.xcDensity",
+        "reference_state_en": "Local exchange uses the uniform electron gas at the local density, with zero Dirac exchange energy density in vacuum.",
+        "reference_state_zh": "交换取局域均匀电子气为参照，真空密度的 Dirac 交换能量密度为零。",
+        "role_en": "Convert energy per electron to energy per volume.",
+        "role_zh": "从每电子能量构造每单位体积的能量。",
+        "signature": "(ε : ℝ → ℝ) (s : ℝ) : ℝ",
+        "units_en": "Hartree per cubic bohr.",
+        "units_zh": "哈特里每立方玻尔半径。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "LDAX.spinDensity",
+        "reference_state_en": "Local exchange uses the uniform electron gas at the local density, with zero Dirac exchange energy density in vacuum.",
+        "reference_state_zh": "交换取局域均匀电子气为参照，真空密度的 Dirac 交换能量密度为零。",
+        "role_en": "Sum exchange energy densities for the two spin channels.",
+        "role_zh": "对两个自旋通道分别求交换能量密度并相加。",
+        "signature": "(a b : ℝ) : ℝ",
+        "units_en": "Hartree per cubic bohr.",
+        "units_zh": "哈特里每立方玻尔半径。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "G6"
+        ],
+        "name": "LDAX.spinEnergy",
+        "reference_state_en": "Local exchange uses the uniform electron gas at the local density, with zero Dirac exchange energy density in vacuum.",
+        "reference_state_zh": "交换取局域均匀电子气为参照，真空密度的 Dirac 交换能量密度为零。",
+        "role_en": "Integrated exchange energy of the two spin channels.",
+        "role_zh": "两个自旋通道的总交换能。",
+        "signature": "(a b : LDAX.Space → ℝ) : ℝ",
+        "units_en": "Hartree.",
+        "units_zh": "哈特里。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "LDAX.typedEnergy",
+        "reference_state_en": "Local exchange uses the uniform electron gas at the local density, with zero Dirac exchange energy density in vacuum.",
+        "reference_state_zh": "交换取局域均匀电子气为参照，真空密度的 Dirac 交换能量密度为零。",
+        "role_en": "Attach the shared kernel energy dimension to a value in hartree.",
+        "role_zh": "将哈特里数值标上共享 kernel 的能量量纲。",
+        "signature": "(hartrees : ℝ) : ChemLean.Kernel.Quantity ChemLean.Kernel.Dimension.energy",
+        "units_en": "Hartree.",
+        "units_zh": "哈特里。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "G1"
+        ],
+        "explicit_assumptions_en": [
+          "Use atomic units and evaluate the local exchange at each point with the uniform-electron-gas expression.",
+          "Set the two spin densities pointwise to $\\rho_\\alpha=\\rho_\\beta=\\rho/2$.",
+          "Physical electron and spin densities are nonnegative. The equal-spin reduction explicitly requires a nonnegative total density."
+        ],
+        "explicit_assumptions_zh": [
+          "采用原子单位，在每一点用均匀电子气的交换表达式计算局域交换。",
+          "两种自旋密度逐点取相同值 $\\rho_\\alpha=\\rho_\\beta=\\rho/2$。",
+          "物理电子密度与自旋密度取非负值。等自旋退化证明显式要求总密度非负。"
+        ],
+        "name": "LDAX.spin_reduction",
+        "proof_type_en": "Simplify the equal-spin energy density by real-power scaling and substitute under the spatial integral.",
+        "proof_type_zh": "用实数幂的缩放律化简等自旋的局域能量密度，再代入空间积分。",
+        "relation_relevant": true,
+        "signature": "(ρ : LDAX.Space → ℝ) (hρ : ∀ (x : LDAX.Space), 0 ≤ ρ x) : (LDAX.spinEnergy (fun x => ρ x / 2) fun x => ρ x / 2) = LDAX.localEnergy LDAX.dirac ρ"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "G6"
+        ],
+        "explicit_assumptions_en": [
+          "Use atomic units and evaluate the local exchange at each point with the uniform-electron-gas expression.",
+          "Interpreting an integral as finite physical energy requires integrability of the energy density. Factoring a constant and the equal-spin integral identity themselves hold without this condition."
+        ],
+        "explicit_assumptions_zh": [
+          "采用原子单位，在每一点用均匀电子气的交换表达式计算局域交换。",
+          "将积分解释为有限物理能量时，要求相应的能量密度可积。提取常系数及等自旋退化的积分恒等式本身无需此条件。"
+        ],
+        "name": "LDAX.lda_formula",
+        "proof_type_en": "Factor the Dirac coefficient out of the integral.",
+        "proof_type_zh": "应用积分的常数乘法公式，提取 Dirac 系数。",
+        "relation_relevant": true,
+        "signature": "(ρ : LDAX.Space → ℝ) : (LDAX.typedEnergy (LDAX.localEnergy LDAX.dirac ρ)).val = -(3 / 4) * (3 / Real.pi) ^ (1 / 3) * ∫ (x : LDAX.Space), ρ x ^ (4 / 3)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "G6"
+        ],
+        "explicit_assumptions_en": [
+          "Use atomic units and evaluate the local exchange at each point with the uniform-electron-gas expression.",
+          "Interpreting an integral as finite physical energy requires integrability of the energy density. Factoring a constant and the equal-spin integral identity themselves hold without this condition."
+        ],
+        "explicit_assumptions_zh": [
+          "采用原子单位，在每一点用均匀电子气的交换表达式计算局域交换。",
+          "将积分解释为有限物理能量时，要求相应的能量密度可积。提取常系数及等自旋退化的积分恒等式本身无需此条件。"
+        ],
+        "name": "LDAX.lsda_formula",
+        "proof_type_en": "Factor the polarized exchange coefficient out of the integral of the channel sum.",
+        "proof_type_zh": "对自旋通道之和的积分提取极化交换系数。",
+        "relation_relevant": true,
+        "signature": "(a b : LDAX.Space → ℝ) : (LDAX.typedEnergy (LDAX.spinEnergy a b)).val = -(3 / 4) * (6 / Real.pi) ^ (1 / 3) * ∫ (x : LDAX.Space), a x ^ (4 / 3) + b x ^ (4 / 3)"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "Use atomic units and evaluate the local exchange at each point with the uniform-electron-gas expression."
+        ],
+        "explicit_assumptions_zh": [
+          "采用原子单位，在每一点用均匀电子气的交换表达式计算局域交换。"
+        ],
+        "name": "LDAX.dirac_deriv",
+        "proof_type_en": "Apply the derivative of a real power in scalar density and simplify the coefficient.",
+        "proof_type_zh": "对标量密度的实数幂使用求导法则并化简系数。",
+        "relation_relevant": true,
+        "signature": "(s : ℝ) : HasDerivAt LDAX.dirac (LDAX.potential s) s"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "G4"
+        ],
+        "explicit_assumptions_en": [
+          "The exchange–correlation energy per electron depends on the density alone, giving the energy per volume $s\\epsilon(s)$.",
+          "The per-electron energy $\\epsilon$ has the supplied derivative at the density value under consideration, almost everywhere for the integral result."
+        ],
+        "explicit_assumptions_zh": [
+          "每电子交换相关能只依赖该点的密度，体积能量密度为 $s\\epsilon(s)$。",
+          "在所考察的密度值处，每电子能量函数 $\\epsilon$ 具有给定导数；积分命题只要求在几乎所有空间点成立。"
+        ],
+        "name": "LDAX.xcDensity_deriv",
+        "proof_type_en": "Apply the scalar product rule to density times energy per electron.",
+        "proof_type_zh": "对密度乘以每电子能量的标量函数应用乘积法则。",
+        "relation_relevant": true,
+        "signature": "{ε ε' : ℝ → ℝ} {s : ℝ} (hε : HasDerivAt ε (ε' s) s) : HasDerivAt (LDAX.xcDensity ε) (ε s + s * ε' s) s"
+      },
+      {
+        "assumption_ids": [
+          "G2",
+          "G3",
+          "G5"
+        ],
+        "explicit_assumptions_en": [
+          "Differentiate along $\\rho+t\\eta$ at zero. The unperturbed integrand is integrable, and the integrands for parameters near zero and the first-variation integrand at zero are almost everywhere strongly measurable.",
+          "For almost every spatial point the perturbed energy density is Lipschitz in the parameter on a common neighborhood of zero, with an integrable spatial bound.",
+          "The generic local integrand is differentiable in scalar density at almost every reference density value, with derivative given by the supplied potential."
+        ],
+        "explicit_assumptions_zh": [
+          "沿 $\\rho+t\\eta$ 在零点求方向导数。未扰动时的被积函数可积，零点附近的被积函数及零点的一阶变分被积函数均几乎处处强可测。",
+          "对几乎所有空间点，扰动后的能量密度对参数在零点的某个共同邻域内满足利普希茨估计，估计常数由空间上可积的函数给出。",
+          "一般局域积分的被积函数对标量密度在几乎所有参考密度值处可微，且其导数由给定势函数表示。"
+        ],
+        "name": "LDAX.localEnergy_variation",
+        "proof_type_en": "Use the chain rule along a density perturbation and differentiate under the integral with an integrable bound.",
+        "proof_type_zh": "沿密度扰动使用链式法则，在可积控制下将导数移入空间积分。",
+        "relation_relevant": true,
+        "signature": "{f v : ℝ → ℝ} {ρ η : LDAX.Space → ℝ} {U : Set ℝ} {B : LDAX.Space → ℝ} (hU : U ∈ nhds 0) (hm : ∀ᶠ (t : ℝ) in nhds 0, MeasureTheory.AEStronglyMeasurable (fun x => f (ρ x + t * η x)) MeasureTheory.volume) (hi : MeasureTheory.Integrable (fun x => f (ρ x)) MeasureTheory.volume) (hv : MeasureTheory.AEStronglyMeasurable (fun x => v (ρ x) * η x) MeasureTheory.volume) (hL : ∀ᵐ (x : LDAX.Space), LipschitzOnWith (Real.nnabs (B x)) (fun t => f (ρ x + t * η x)) U) (hB : MeasureTheory.Integrable B MeasureTheory.volume) (hd : ∀ᵐ (x : LDAX.Space), HasDerivAt f (v (ρ x)) (ρ x)) : HasDerivAt (fun t => LDAX.localEnergy f fun x => ρ x + t * η x) (∫ (x : LDAX.Space), v (ρ x) * η x) 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "G2",
+          "G3"
+        ],
+        "explicit_assumptions_en": [
+          "Use atomic units and evaluate the local exchange at each point with the uniform-electron-gas expression.",
+          "Differentiate along $\\rho+t\\eta$ at zero. The unperturbed integrand is integrable, and the integrands for parameters near zero and the first-variation integrand at zero are almost everywhere strongly measurable.",
+          "For almost every spatial point the perturbed energy density is Lipschitz in the parameter on a common neighborhood of zero, with an integrable spatial bound."
+        ],
+        "explicit_assumptions_zh": [
+          "采用原子单位，在每一点用均匀电子气的交换表达式计算局域交换。",
+          "沿 $\\rho+t\\eta$ 在零点求方向导数。未扰动时的被积函数可积，零点附近的被积函数及零点的一阶变分被积函数均几乎处处强可测。",
+          "对几乎所有空间点，扰动后的能量密度对参数在零点的某个共同邻域内满足利普希茨估计，估计常数由空间上可积的函数给出。"
+        ],
+        "name": "LDAX.dirac_variation",
+        "proof_type_en": "Insert the proved Dirac density derivative into the directional derivative of the local integral.",
+        "proof_type_zh": "将已证的 Dirac 密度导数代入局域积分的方向导数。",
+        "relation_relevant": true,
+        "signature": "{ρ η : LDAX.Space → ℝ} {U : Set ℝ} {B : LDAX.Space → ℝ} (hU : U ∈ nhds 0) (hm : ∀ᶠ (t : ℝ) in nhds 0, MeasureTheory.AEStronglyMeasurable (fun x => LDAX.dirac (ρ x + t * η x)) MeasureTheory.volume) (hi : MeasureTheory.Integrable (fun x => LDAX.dirac (ρ x)) MeasureTheory.volume) (hv : MeasureTheory.AEStronglyMeasurable (fun x => LDAX.potential (ρ x) * η x) MeasureTheory.volume) (hL : ∀ᵐ (x : LDAX.Space), LipschitzOnWith (Real.nnabs (B x)) (fun t => LDAX.dirac (ρ x + t * η x)) U) (hB : MeasureTheory.Integrable B MeasureTheory.volume) : HasDerivAt (fun t => LDAX.localEnergy LDAX.dirac fun x => ρ x + t * η x) (∫ (x : LDAX.Space), LDAX.potential (ρ x) * η x) 0"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "G2",
+          "G3",
+          "G4"
+        ],
+        "explicit_assumptions_en": [
+          "The exchange–correlation energy per electron depends on the density alone, giving the energy per volume $s\\epsilon(s)$.",
+          "Differentiate along $\\rho+t\\eta$ at zero. The unperturbed integrand is integrable, and the integrands for parameters near zero and the first-variation integrand at zero are almost everywhere strongly measurable.",
+          "For almost every spatial point the perturbed energy density is Lipschitz in the parameter on a common neighborhood of zero, with an integrable spatial bound.",
+          "The per-electron energy $\\epsilon$ has the supplied derivative at the density value under consideration, almost everywhere for the integral result."
+        ],
+        "explicit_assumptions_zh": [
+          "每电子交换相关能只依赖该点的密度，体积能量密度为 $s\\epsilon(s)$。",
+          "沿 $\\rho+t\\eta$ 在零点求方向导数。未扰动时的被积函数可积，零点附近的被积函数及零点的一阶变分被积函数均几乎处处强可测。",
+          "对几乎所有空间点，扰动后的能量密度对参数在零点的某个共同邻域内满足利普希茨估计，估计常数由空间上可积的函数给出。",
+          "在所考察的密度值处，每电子能量函数 $\\epsilon$ 具有给定导数；积分命题只要求在几乎所有空间点成立。"
+        ],
+        "name": "LDAX.xc_variation",
+        "proof_type_en": "Insert the per-electron product rule into the directional derivative of the local integral.",
+        "proof_type_zh": "将每电子能量的乘积法则代入局域积分的方向导数。",
+        "relation_relevant": true,
+        "signature": "{ε ε' : ℝ → ℝ} {ρ η : LDAX.Space → ℝ} {U : Set ℝ} {B : LDAX.Space → ℝ} (hU : U ∈ nhds 0) (hm : ∀ᶠ (t : ℝ) in nhds 0, MeasureTheory.AEStronglyMeasurable (fun x => LDAX.xcDensity ε (ρ x + t * η x)) MeasureTheory.volume) (hi : MeasureTheory.Integrable (fun x => LDAX.xcDensity ε (ρ x)) MeasureTheory.volume) (hv : MeasureTheory.AEStronglyMeasurable (fun x => (ε (ρ x) + ρ x * ε' (ρ x)) * η x) MeasureTheory.volume) (hL : ∀ᵐ (x : LDAX.Space), LipschitzOnWith (Real.nnabs (B x)) (fun t => LDAX.xcDensity ε (ρ x + t * η x)) U) (hB : MeasureTheory.Integrable B MeasureTheory.volume) (hε : ∀ᵐ (x : LDAX.Space), HasDerivAt ε (ε' (ρ x)) (ρ x)) : HasDerivAt (fun t => LDAX.localEnergy (LDAX.xcDensity ε) fun x => ρ x + t * η x) (∫ (x : LDAX.Space), (ε (ρ x) + ρ x * ε' (ρ x)) * η x) 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "G1"
+        ],
+        "explicit_assumptions_en": [
+          "Use atomic units and evaluate the local exchange at each point with the uniform-electron-gas expression.",
+          "Set the two spin densities pointwise to $\\rho_\\alpha=\\rho_\\beta=\\rho/2$.",
+          "Physical electron and spin densities are nonnegative. The equal-spin reduction explicitly requires a nonnegative total density."
+        ],
+        "explicit_assumptions_zh": [
+          "采用原子单位，在每一点用均匀电子气的交换表达式计算局域交换。",
+          "两种自旋密度逐点取相同值 $\\rho_\\alpha=\\rho_\\beta=\\rho/2$。",
+          "物理电子密度与自旋密度取非负值。等自旋退化证明显式要求总密度非负。"
+        ],
+        "name": "LDAX.spin_half_density",
+        "proof_type_en": "Cancel the spin scaling factors using real-power product and quotient identities on nonnegative inputs.",
+        "proof_type_zh": "用非负实数幂的积商公式抵消自旋缩放系数。",
+        "relation_relevant": true,
+        "signature": "(s : ℝ) (hs : 0 ≤ s) : LDAX.spinDensity (s / 2) (s / 2) = LDAX.dirac s"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Total electron density, explicitly pointwise nonnegative in the spin reduction theorem.",
+        "constraint_zh": "总电子密度；等自旋退化定理显式要求逐点非负。",
+        "name": "ρ",
+        "type": "LDAX.Space → ℝ"
+      },
+      {
+        "constraint_en": "Densities of the two spin channels, physically nonnegative.",
+        "constraint_zh": "两个自旋通道的密度；模型解释要求均为非负。",
+        "name": "a, b",
+        "type": "LDAX.Space → ℝ"
+      },
+      {
+        "constraint_en": "Per-electron exchange–correlation energy and its supplied derivative, with differentiation verified at the evaluated densities.",
+        "constraint_zh": "每电子交换相关能及其给定导数，在所考察的密度处验证导数关系。",
+        "name": "ε, ε'",
+        "type": "ℝ → ℝ"
+      },
+      {
+        "constraint_en": "First-order density perturbation subject to the hypotheses of the relevant integral differentiation theorem.",
+        "constraint_zh": "一阶密度扰动，须满足相应积分求导定理中的条件。",
+        "name": "η",
+        "type": "LDAX.Space → ℝ"
+      },
+      {
+        "constraint_en": "Common parameter neighborhood containing an open neighborhood of zero.",
+        "constraint_zh": "控制扰动参数的共同邻域，包含零点的一个开邻域。",
+        "name": "U",
+        "type": "Set ℝ"
+      },
+      {
+        "constraint_en": "Spatially integrable function whose absolute value controls the parameter Lipschitz constant of the perturbed energy density.",
+        "constraint_zh": "空间可积函数；其绝对值控制扰动能量密度对参数的利普希茨常数。",
+        "name": "B",
+        "type": "LDAX.Space → ℝ"
+      }
+    ],
+    "units_conventions_en": "Use atomic units. Coordinates are in bohr, number densities in electrons per cubic bohr, and energies and energies per electron in hartree. Spatial integration uses three-dimensional Lebesgue volume.",
+    "units_conventions_zh": "采用原子单位。坐标用玻尔半径，粒子数密度用每立方玻尔半径的电子数，能量和每电子能量用哈特里，空间积分使用三维勒贝格体积。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "LDAX.spin_reduction",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "LDAX.Space",
+    "LDAX.localEnergy",
+    "LDAX.dirac",
+    "LDAX.potential",
+    "LDAX.xcDensity",
+    "LDAX.spinDensity",
+    "LDAX.spinEnergy",
+    "LDAX.typedEnergy"
+  ],
+  "relation_relevant_results": [
+    "LDAX.spin_reduction",
+    "LDAX.lda_formula",
+    "LDAX.lsda_formula",
+    "LDAX.dirac_deriv",
+    "LDAX.xcDensity_deriv",
+    "LDAX.localEnergy_variation",
+    "LDAX.dirac_variation",
+    "LDAX.xc_variation",
+    "LDAX.spin_half_density"
+  ],
+  "self_check": {
+    "commands": [
+      "pwsh -NoProfile -File .tmp/ldax/build.ps1",
+      "python -X utf8 .tmp/ldax/meta.py --check"
+    ],
+    "environment_en": "Run from the CTR project root using the compiler, mathlib and kernel versions pinned by the task.",
+    "environment_zh": "从 CTR 项目根目录运行。编译器、mathlib 和 kernel 使用任务固定的版本。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "chen ting ruei",
+    "github_login": "emo314",
+    "github_url": "https://github.com/emo314",
+    "orcid_id": "0009-0004-3345-1171",
+    "orcid_url": "https://orcid.org/0009-0004-3345-1171",
+    "username": "emo314",
+    "visibility": "public"
+  },
+  "statement_hash": "59f6afef462e624aa71a99a5aca4d469921789a6a938ad7eaf7139071d05a80c",
+  "task_id": "job_dd0174759607f227f14cc386",
+  "theory_no": "TH-000074",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
