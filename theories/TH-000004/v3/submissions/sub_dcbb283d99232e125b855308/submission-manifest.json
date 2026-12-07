@@ -1,0 +1,263 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs_en": "No sorry/admit/custom axiom/native_decide/unsafe; no full `import Mathlib`.",
+    "forbidden_constructs_zh": "无 sorry/admit/自定义 axiom/native_decide/unsafe；未全量 import Mathlib。",
+    "observed_en": "`#print axioms` shows the main theorem depends only on propext, Classical.choice, Quot.sound.",
+    "observed_zh": "`#print axioms` 显示主定理只依赖 propext、Classical.choice、Quot.sound。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ChemLean.Theory.FDT.CorrelationSequence.beta_pos_of",
+      "ChemLean.Theory.FDT.CorrelationSequence.C0_pos_of",
+      "ChemLean.Theory.FDT.CorrelationSequence.temperature_pos_of",
+      "ChemLean.Theory.FDT.CorrelationSequence.toEnsemble_beta",
+      "ChemLean.Theory.FDT.fdt_iff_statement_holds"
+    ],
+    "definitions": [
+      "ChemLean.Theory.FDT.CorrelationSequence",
+      "ChemLean.Theory.FDT.CorrelationSequence.response",
+      "ChemLean.Theory.FDT.CorrelationSequence.partialSum",
+      "ChemLean.Theory.FDT.CorrelationSequence.plateau",
+      "ChemLean.Theory.FDT.CorrelationSequence.scaledTail",
+      "ChemLean.Theory.FDT.CorrelationSequence.temperature",
+      "ChemLean.Theory.FDT.CorrelationSequence.PartSumsConverge",
+      "ChemLean.Theory.FDT.CorrelationSequence.ScaledTailVanishes",
+      "ChemLean.Theory.FDT.CorrelationSequence.toEnsemble",
+      "ChemLean.Theory.FDT.partialSum_eq_plateau_sub_tail_statement",
+      "ChemLean.Theory.FDT.fdt_iff_statement"
+    ],
+    "main_theorems": [
+      "ChemLean.Theory.FDT.partialSum_eq_plateau_sub_tail",
+      "ChemLean.Theory.FDT.fdt_iff"
+    ],
+    "nontriviality_checks": [
+      "ChemLean.Theory.FDT.exponential_tail_vanishes",
+      "ChemLean.Theory.FDT.exponential_partial_sum_converges",
+      "ChemLean.Theory.FDT.exponential_plateau",
+      "ChemLean.Theory.FDT.constant_tail_not_vanishes",
+      "ChemLean.Theory.FDT.constant_partial_sum_not_converges"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Main.lean",
+    "Proofs/Nontriviality.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "β is real with β > 0.",
+        "statement_zh": "β 为实数且 β>0。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Stationarity condition C(0) > 0.",
+        "statement_zh": "静止条件 C(0)>0。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "C is a real-valued stationary correlation sequence C : ℕ → ℝ on the naturals; it is the time-translation-invariant equilibrium correlation in this discrete model (no quantum symmetrization, no continuum time).",
+        "statement_zh": "C 为定义在自然数上的实值平稳关联序列 C : ℕ → ℝ，且 C 为时间平移不变的平衡关联（离散模型，不含量子对称化与连续时间）。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence",
+        "role_en": "Discrete stationary-correlation model: correlation sequence, inverse temperature, positivity/stationarity assumptions.",
+        "role_zh": "离散平稳关联模型：关联序列、逆温度与正性/静止假设。",
+        "signature": "structure CorrelationSequence where C : ℕ → ℝ; beta : ℝ; beta_pos : 0 < beta; C0_pos : 0 < C 0; convention : QuantityConvention",
+        "units_en": "Correlation values are real numbers in coherent units; beta is a positive dimensionless real.",
+        "units_zh": "关联值为一致性单位下的实数值；beta 为无量纲正实数。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence.response",
+        "role_en": "Per-step linear response −β(C(n+1)−C(n)).",
+        "role_zh": "第 n 步线性响应 −β(C(n+1)−C(n))。",
+        "signature": "response (M : CorrelationSequence) (n : ℕ) : ℝ := -(M.beta * (M.C (n + 1) - M.C n))",
+        "units_en": "Same units as beta times the correlation value.",
+        "units_zh": "与 beta 乘以关联值同量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence.partialSum",
+        "role_en": "Green–Kubo partial sum S_N = sum of the first N responses.",
+        "role_zh": "Green–Kubo 部分和 S_N = 前 N 项响应之和。",
+        "signature": "partialSum (M : CorrelationSequence) (N : ℕ) : ℝ := ∑ n ∈ Finset.range N, M.response n",
+        "units_en": "Same units as the response.",
+        "units_zh": "与响应同量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence.plateau",
+        "role_en": "Plateau value βC(0).",
+        "role_zh": "平台值 βC(0)。",
+        "signature": "plateau (M : CorrelationSequence) : ℝ := M.beta * M.C 0",
+        "units_en": "Same units as the response.",
+        "units_zh": "与响应同量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence.scaledTail",
+        "role_en": "Scaled correlation tail βC(N).",
+        "role_zh": "缩放后的关联尾项 βC(N)。",
+        "signature": "scaledTail (M : CorrelationSequence) (N : ℕ) : ℝ := M.beta * M.C N",
+        "units_en": "Same units as the response.",
+        "units_zh": "与响应同量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence.PartSumsConverge",
+        "role_en": "S_N converges to the plateau value in the ε–N₀ sense.",
+        "role_zh": "S_N 按 ε–N₀ 意义收敛到平台值。",
+        "signature": "PartSumsConverge (M : CorrelationSequence) : Prop := Filter.Tendsto M.partialSum Filter.atTop (nhds M.plateau)",
+        "units_en": "Usual topology on the reals.",
+        "units_zh": "拓扑为实数的通常拓扑。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence.ScaledTailVanishes",
+        "role_en": "Scaled tail βC(N) tends to zero.",
+        "role_zh": "缩放尾项 βC(N) 趋于零。",
+        "signature": "ScaledTailVanishes (M : CorrelationSequence) : Prop := Filter.Tendsto M.scaledTail Filter.atTop (nhds 0)",
+        "units_en": "Usual topology on the reals.",
+        "units_zh": "实数的通常拓扑。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence.temperature",
+        "role_en": "Numerical temperature T = 1/β (for bridging only).",
+        "role_zh": "数值温度 T = 1/β（仅供桥接）。",
+        "signature": "temperature (M : CorrelationSequence) : ℝ := M.beta⁻¹",
+        "units_en": "Dimensionless (reciprocal of beta).",
+        "units_zh": "无量纲（与 beta 互逆）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.Theory.FDT.CorrelationSequence.toEnsemble",
+        "role_en": "Builds a kernel `DiscreteEnsemble` whose inverse temperature is the model's β.",
+        "role_zh": "把模型的 β 作为 kernel 正则系综的逆温度构建 `DiscreteEnsemble`。",
+        "signature": "toEnsemble (M : CorrelationSequence) (energy degeneracy : ι → ℝ) (dpos : ∀ i, 0 < degeneracy i) (ne : Nonempty ι) : ChemLean.Kernel.DiscreteEnsemble ι",
+        "units_en": "Energies/degeneracies follow the kernel `DiscreteEnsemble` conventions.",
+        "units_zh": "能量/简并度采用 kernel `DiscreteEnsemble` 的约定。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "ChemLean.Theory.FDT.partialSum_eq_plateau_sub_tail",
+        "proof_type_en": "Structural induction (Finset telescoping sum), not a definitional unfolding.",
+        "proof_type_zh": "结构性归纳（Finset 望远镜求和），非定义展开。",
+        "relation_relevant": true,
+        "signature": "theorem partialSum_eq_plateau_sub_tail (M : CorrelationSequence) : partialSum_eq_plateau_sub_tail_statement M"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "ChemLean.Theory.FDT.fdt_iff",
+        "proof_type_en": "Algebraic/topological argument from the telescoping identity plus convergence of a constant sequence.",
+        "proof_type_zh": "由望远镜恒等式加常序列收敛的代数/拓扑论证。",
+        "relation_relevant": true,
+        "signature": "theorem fdt_iff (M : CorrelationSequence) : fdt_iff_statement M"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Strictly positive: `0 < beta` (structure field `beta_pos`).",
+        "constraint_zh": "严格正：`0 < beta`（结构字段 `beta_pos`）。",
+        "name": "beta",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "An arbitrary real-valued sequence plus C(0) > 0 (structure field `C0_pos`); no further regularity is required.",
+        "constraint_zh": "任意实值序列，附加 C(0)>0（结构字段 `C0_pos`）；无其他正则性要求。",
+        "name": "C",
+        "type": "ℕ → ℝ"
+      }
+    ],
+    "units_conventions_en": "Time is counted in discrete steps n∈ℕ; correlations C(n) and scaled tails βC(n) are real numerical values in coherent units; β is treated as a positive dimensionless real (inverse-temperature parameter). Convergence uses the usual real topology and the ε–N₀ definition on the naturals. No reference state (e.g. 298.15 K / 1 bar) is involved.",
+    "units_conventions_zh": "时间以离散步数 n∈ℕ 计；关联值 C(n) 与 βC(n) 取一致性单位（相干单位制）下的实数值；β 视为无量纲正实数（逆温度参数）。收敛采用实数通常拓扑与自然数上的 ε–N₀ 定义。不涉及参考态（如 298.15 K / 1 bar）。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.StatMech"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "ChemLean.Theory.FDT.fdt_iff",
+  "protocol_version": 1,
+  "provisional_definitions": [],
+  "relation_relevant_results": [
+    "ChemLean.Theory.FDT.fdt_iff",
+    "ChemLean.Theory.FDT.partialSum_eq_plateau_sub_tail"
+  ],
+  "self_check": {
+    "commands": [
+      "lake build",
+      "lake env lean (scratch file) with `#print axioms ChemLean.Theory.FDT.fdt_iff`"
+    ],
+    "result_en": "Local `lake build` succeeds (4425 jobs); axiom audit shows only the three standard axioms.",
+    "result_zh": "本地 `lake build` 成功（4425 jobs），公理审计仅见三个标准公理。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Yunpeng Guo",
+    "github_login": null,
+    "github_url": null,
+    "orcid_id": "0009-0004-5956-0640",
+    "orcid_url": "https://orcid.org/0009-0004-5956-0640",
+    "username": "gyp",
+    "visibility": "public"
+  },
+  "statement_hash": "824ccac4c4b26e56506feb1bf11e311d9af32af8f247c1b6d86afdb5645cf596",
+  "theory_no": "TH-000004",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

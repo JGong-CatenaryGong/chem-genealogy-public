@@ -1,0 +1,107 @@
+{
+  "theory_no": "TH-000004",
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只对离散序列 C : ℕ → ℝ 陈述结论，未给出“平稳性”与“平衡关联函数”的具体物理定义（例如 <δA(0)δA(n)> 的系综平均），也未要求 C 有界、单调或可和；这些物理背景在 Lean 中仅体现为结构字段的命名与约定，未作为数学前提使用。",
+      "description_en": "The card states the result only for a discrete sequence C : ℕ → ℝ and does not define 'stationarity' or 'equilibrium correlation' physically (e.g. an ensemble average <δA(0)δA(n)>), nor require C to be bounded, monotone or summable; this physical background appears in Lean only as naming/convention, not as a mathematical premise.",
+      "affected_results": ["ChemLean.Theory.FDT.fdt_iff"],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "β 被当作无量纲正实数参数；卡片不要求它与温度 T 的关系 β=1/(k_B T) 或与 kernel 正则系综的 β 一致。本工件提供的 `toEnsemble` 仅在使用者显式提供能量/简并度时才把 β 送入 kernel 系综。",
+      "description_en": "β is treated as a positive dimensionless real parameter; the card does not require the relation β=1/(k_B T) or coincidence with the kernel canonical-ensemble β. The provided `toEnsemble` only routes β into the kernel ensemble when the user explicitly supplies energies/degeneracies.",
+      "affected_results": ["ChemLean.Theory.FDT.fdt_iff"],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "结论仅为离散时间的代数陈述，不等同于连续时间 Kubo 公式，也不覆盖量子对称化关联函数；连续时间极限与量子情形未在此形式化。",
+      "description_en": "The result is a discrete-time algebraic statement only; it is not the continuous-time Kubo formula and does not cover quantum symmetrized correlation functions; the continuum limit and quantum cases are not formalized here.",
+      "affected_results": ["ChemLean.Theory.FDT.fdt_iff", "ChemLean.Theory.FDT.partialSum_eq_plateau_sub_tail"],
+      "resolution": "open"
+    },
+    {
+      "category": "convention",
+      "description_zh": "“第 n 步响应”取为 −β(C(n+1)−C(n))，即离散导数 −βΔC；卡片未规定符号方向来源（外扰方向与响应方向），Lean 中按卡片原文固定该符号。",
+      "description_en": "The 'response at step n' is taken as −β(C(n+1)−C(n)), i.e. the discrete derivative −βΔC; the card does not derive the sign orientation, and Lean fixes the sign exactly as stated in the card.",
+      "affected_results": ["ChemLean.Theory.FDT.partialSum_eq_plateau_sub_tail"],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "ChemLean.Theory.FDT.fdt_iff",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "存在关联序列 `C : ℕ → ℝ`、实数 `β`，且 `0 < β`（`CorrelationSequence.beta_pos`）。",
+      "静止条件 `0 < C 0`（`CorrelationSequence.C0_pos`）。",
+      "响应定义为 `-(β * (C (n+1) - C n))`，部分和为前 N 项之和。"
+    ],
+    "assumptions_en": [
+      "There is a correlation sequence `C : ℕ → ℝ`, a real `β` with `0 < β` (`CorrelationSequence.beta_pos`).",
+      "Stationarity condition `0 < C 0` (`CorrelationSequence.C0_pos`).",
+      "Response is defined as `-(β * (C (n+1) - C n))` and the partial sum is the sum of the first N terms."
+    ],
+    "summary_zh": "对任何满足 `0 < β`、`0 < C 0` 的离散平稳关联序列，Green–Kubo 部分和 `S_N` 收敛到平台值 `βC(0)` 当且仅当缩放尾项 `βC(N)` 趋于零。",
+    "summary_en": "For every discrete stationary correlation sequence with `0 < β` and `0 < C 0`, the Green–Kubo partial sum `S_N` converges to the plateau `βC(0)` if and only if the scaled tail `βC(N)` tends to zero."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "定义第 n 步响应为 −β(C(n+1)−C(n))，令 S_N 为前 N 项响应之和。",
+      "card_statement_en": "Define the response at step n by −β(C(n+1)−C(n)) and let S_N be the sum of the first N responses.",
+      "lean_declaration": "ChemLean.Theory.FDT.CorrelationSequence.response / ChemLean.Theory.FDT.CorrelationSequence.partialSum",
+      "mapping_zh": "`response M n` 即 −β(C(n+1)−C(n))；`partialSum M N` 为 `∑ n ∈ Finset.range N, response n`，即前 N 项之和。",
+      "mapping_en": "`response M n` is −β(C(n+1)−C(n)); `partialSum M N` is `∑ n ∈ Finset.range N, response n`, the sum of the first N terms."
+    },
+    {
+      "card_statement_zh": "则 S_N 收敛到平台值 βC(0)，当且仅当缩放后的关联尾项 βC(N) 趋于零。",
+      "card_statement_en": "Then S_N converges to the plateau βC(0) if and only if the scaled correlation tail βC(N) tends to zero.",
+      "lean_declaration": "ChemLean.Theory.FDT.fdt_iff",
+      "mapping_zh": "`fdt_iff M : PartSumsConverge M ↔ ScaledTailVanishes M`，其中 `PartSumsConverge` 是 `Tendsto M.partialSum atTop (nhds M.plateau)`，`scaledTail N = β * C N`。",
+      "mapping_en": "`fdt_iff M : PartSumsConverge M ↔ ScaledTailVanishes M`, where `PartSumsConverge` is `Tendsto M.partialSum atTop (nhds M.plateau)` and `scaledTail N = β * C N`."
+    },
+    {
+      "card_statement_zh": "收敛按自然数上的 ε–N₀ 定义。",
+      "card_statement_en": "Convergence is interpreted with the usual ε–N₀ definition in the natural numbers.",
+      "lean_declaration": "ChemLean.Theory.FDT.partialSum_eq_plateau_sub_tail",
+      "mapping_zh": "`Tendsto ⋯ atTop (nhds ·)` 在 `ℕ` 上等价于 ε–N₀；核心恒等式 `partialSum M N = plateau M - scaledTail M N` 使收敛性完全转化为尾项行为。",
+      "mapping_en": "`Tendsto ⋯ atTop (nhds ·)` on `ℕ` is the ε–N₀ definition; the key identity `partialSum M N = plateau M - scaledTail M N` reduces convergence entirely to tail behaviour."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.Theory.FDT.exponential_partial_sum_converges",
+      "kind": "instance",
+      "detail_zh": "指数关联 C(n)=e^{−n}、β=1 满足正性与静止假设；证明其缩放尾项趋于零，并由主定理得到部分和收敛到平台值 1（`exponential_plateau`）。",
+      "detail_en": "The exponential correlation C(n)=e^{−n}, β=1 satisfies the positivity and stationarity assumptions; its scaled tail is proved to vanish and the main theorem yields convergence of partial sums to the plateau 1 (`exponential_plateau`)."
+    },
+    {
+      "check": "ChemLean.Theory.FDT.constant_partial_sum_not_converges",
+      "kind": "counterexample",
+      "detail_zh": "常数关联 C≡1、β=1 的尾项恒为 1 不趋于零，由主定理其部分和不收敛；说明当且仅式确有内容，而非恒真。",
+      "detail_en": "For the constant correlation C≡1, β=1 the tail is identically 1 and does not vanish; by the main theorem its partial sums do not converge, showing the iff has real content and is not vacuously true."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "离散关联模型、响应与 Green–Kubo 部分和为本理论专用概念，kernel 中无对应定义，因此在 `Definitions.lean` 本地定义为 `CorrelationSequence`，不登记 kernel_gap。",
+      "decision_en": "The discrete correlation model, response and Green–Kubo partial sums are theory-specific; the kernel has no counterpart, so they are locally defined as `CorrelationSequence` in `Definitions.lean` and are not registered as a kernel gap."
+    },
+    {
+      "decision_zh": "逆温度 β 复用 kernel `ChemLean.Kernel.StatMech` 的 `DiscreteEnsemble` 约定（β>0），并通过 `toEnsemble` 与 `toEnsemble_beta` 建立显式接口。",
+      "decision_en": "The inverse temperature β follows the kernel `ChemLean.Kernel.StatMech` `DiscreteEnsemble` convention (β>0), with an explicit interface via `toEnsemble` and `toEnsemble_beta`."
+    }
+  ],
+  "limitations": {
+    "limitations_zh": "未形式化连续时间 Kubo 公式、量子对称化关联函数、涨落耗散与耗散/输运系数（如扩散系数）的字典对应。",
+    "limitations_en": "The continuous-time Kubo formula, quantum symmetrized correlations, and the dictionary between fluctuation-dissipation and transport/dissipation coefficients (e.g. diffusion coefficient) are not formalized."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "opencode",
+    "harness_version": "unknown"
+  }
+}
