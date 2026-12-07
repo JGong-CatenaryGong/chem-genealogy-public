@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `085d040a875559693c41dba8716890018e0b502f`
-- Generated from commit date: `2026-12-07T21:43:35+08:00`
-- Theories: 134
-- Accepted submissions: 88
+- Source commit: `de9250a76181f674c0af5d75926e828610e7077e`
+- Generated from commit date: `2026-12-07T22:14:29+08:00`
+- Theories: 135
+- Accepted submissions: 89
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -64,6 +64,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_32ed42128a09311171bf39dd` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000006 · Jarzynski 等式
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a3c823adb1f8608468502ca4` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000007 · Kramers 速率理论
 
