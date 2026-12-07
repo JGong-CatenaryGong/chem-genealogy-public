@@ -1,0 +1,282 @@
+{
+  "agent_disclosure": {
+    "harness": "codex",
+    "harness_version": "0.169.0-alpha.11.1",
+    "model_id": "gpt-6",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "EQUIL.log_quotient",
+      "EQUIL.kernel_equilibrium_iff",
+      "EQUIL.corrected_quotient",
+      "EQUIL.ideal_quotient"
+    ],
+    "definitions": [
+      "EQUIL.quotient",
+      "EQUIL.reactionG",
+      "EQUIL.scaledActivity"
+    ],
+    "main_theorems": [
+      "EQUIL.mass_action"
+    ],
+    "nontriviality_checks": [
+      "EQUIL.two_species_equilibrium"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Proofs/Activities.lean",
+    "Proofs/Example.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "finite",
+        "source": "gap",
+        "statement_en": "A finite species set supports the stoichiometric sums and the activity product.",
+        "statement_zh": "有限物种集用于定义化学计量和与活度乘积。"
+      },
+      {
+        "id": "signed",
+        "source": "card",
+        "statement_en": "Stoichiometric coefficients are positive for products and negative for reactants. All reaction quantities use the same reaction direction and normalization.",
+        "statement_zh": "生成物化学计量系数为正，反应物为负；每一反应量均按同一反应方向与归一化计量。"
+      },
+      {
+        "id": "activities",
+        "source": "card",
+        "statement_en": "Activities are dimensionless and referenced to fixed species standard states.",
+        "statement_zh": "活度为按照各物种固定标准态给出的无量纲数。"
+      },
+      {
+        "id": "positive",
+        "source": "gap",
+        "statement_en": "All indexed species have strictly positive activity, allowing natural logarithms and real stoichiometric powers.",
+        "statement_zh": "对每一被索引物种取严格正的活度，从而能使用自然对数及任意实化学计量系数的幂。"
+      },
+      {
+        "id": "chemical_potential",
+        "source": "gap",
+        "statement_en": "Species chemical potentials satisfy $\\mu_i=\\mu_i^\\circ+RT\\ln a_i$, and the standard reaction energy weights the standard chemical potentials by the same coefficients.",
+        "statement_zh": "各物种满足活度形式的化学势关系 $\\mu_i=\\mu_i^\\circ+RT\\ln a_i$，标准反应能由同一系数对标准化学势加权。"
+      },
+      {
+        "id": "rt",
+        "source": "gap",
+        "statement_en": "Absolute temperature and the gas constant are strictly positive, so division by $RT$ is defined.",
+        "statement_zh": "绝对温度与气体常数严格为正，平衡常数表达式中 $RT$ 可除。"
+      },
+      {
+        "id": "equilibrium",
+        "source": "card",
+        "statement_en": "At fixed temperature and pressure, the composition criterion for equilibrium with respect to this reaction is vanishing reaction Gibbs energy.",
+        "statement_zh": "固定温压下，以所考察反应的反应 Gibbs 能为零作为平衡组成条件。"
+      },
+      {
+        "id": "activity_model",
+        "source": "card",
+        "statement_en": "Each activity scale uses the corresponding physical model. An ideal gas uses normalized partial pressure, ideal solutions use the appropriate normalized concentration or mole fraction, and nonideal models use fugacity or an activity coefficient.",
+        "statement_zh": "各活度标度使用相应的物理模型。理想气体取标准化分压，理想溶液取相应标准化浓度或摩尔分数；非理想模型使用逸度或活度系数。"
+      },
+      {
+        "id": "positive_scale",
+        "source": "gap",
+        "statement_en": "The standardized cases take positive reference levels, measured levels and correction factors, with the levels and references in compatible units. The mole-fraction scale has unit reference.",
+        "statement_zh": "标准化特例取正的参考量、待标准化水平及校正因子，并要求水平与参考量量纲一致。摩尔分数标度取参考值一。"
+      },
+      {
+        "id": "kernel_matching",
+        "source": "gap",
+        "statement_en": "Using the shared equilibrium constant requires identifying the species-based standard reaction Gibbs energy with the shared interface value at matching temperature, constants and standard states.",
+        "statement_zh": "复用共享平衡常数时，需把同一温度、常数和标准态下按物种计算的标准反应 Gibbs 能与共享接口的标准反应 Gibbs 能识别。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "finite",
+          "signed",
+          "activities",
+          "positive"
+        ],
+        "name": "EQUIL.quotient",
+        "reference_state_en": "Use the same fixed species standard states for standard chemical potentials and the matching activities. The reference pressure, concentration or mole-fraction convention depends on the activity scale.",
+        "reference_state_zh": "物种标准化学势与相应活度须采用同一组固定标准态。标准压力、标准浓度或摩尔分数约定依所用活度标度而定。",
+        "role_en": "Instantiate the shared positive reaction quotient with the activity product raised to signed real stoichiometric powers.",
+        "role_zh": "用有符号化学计量实幂的活度乘积实例化共享的正反应商。",
+        "signature": "{ι : Type*} [Fintype ι] (r : ReactionStoichiometry ι)\n    (a : ι → Set.Ioi (0 : ℝ)) : ReactionQuotient",
+        "units_en": "Activities, the reaction quotient and the equilibrium constant are dimensionless. Logarithms are natural. The gas constant times absolute temperature, chemical potentials and stoichiometric reaction Gibbs energies use compatible molar energy units.",
+        "units_zh": "活度、反应商和平衡常数均无量纲，对数取自然对数。气体常数与绝对温度的乘积、化学势及按化学计量求和的反应 Gibbs 能量使用相容的摩尔能量单位。"
+      },
+      {
+        "assumption_ids": [
+          "finite",
+          "signed"
+        ],
+        "name": "EQUIL.reactionG",
+        "reference_state_en": "Use the same fixed species standard states for standard chemical potentials and the matching activities. The reference pressure, concentration or mole-fraction convention depends on the activity scale.",
+        "reference_state_zh": "物种标准化学势与相应活度须采用同一组固定标准态。标准压力、标准浓度或摩尔分数约定依所用活度标度而定。",
+        "role_en": "Weight a table of species chemical potentials by reaction coefficients and sum to obtain either actual or standard reaction Gibbs energy.",
+        "role_zh": "对一个物种化学势表按反应系数加权求和，分别可用于实际和标准反应 Gibbs 能。",
+        "signature": "{ι : Type*} [Fintype ι] (r : ReactionStoichiometry ι)\n    (μ : ι → ℝ) : ℝ",
+        "units_en": "Activities, the reaction quotient and the equilibrium constant are dimensionless. Logarithms are natural. The gas constant times absolute temperature, chemical potentials and stoichiometric reaction Gibbs energies use compatible molar energy units.",
+        "units_zh": "活度、反应商和平衡常数均无量纲，对数取自然对数。气体常数与绝对温度的乘积、化学势及按化学计量求和的反应 Gibbs 能量使用相容的摩尔能量单位。"
+      },
+      {
+        "assumption_ids": [
+          "activities",
+          "positive_scale",
+          "activity_model"
+        ],
+        "name": "EQUIL.scaledActivity",
+        "reference_state_en": "Use the same fixed species standard states for standard chemical potentials and the matching activities. The reference pressure, concentration or mole-fraction convention depends on the activity scale.",
+        "reference_state_zh": "物种标准化学势与相应活度须采用同一组固定标准态。标准压力、标准浓度或摩尔分数约定依所用活度标度而定。",
+        "role_en": "Construct positive activity as a positive correction factor times the ratio of a level to its fixed reference.",
+        "role_zh": "以正校正因子乘水平与固定参考量之比，构造正活度。",
+        "signature": "(correction level standard : Set.Ioi (0 : ℝ)) :\n    Set.Ioi (0 : ℝ)",
+        "units_en": "Activities, the reaction quotient and the equilibrium constant are dimensionless. Logarithms are natural. The gas constant times absolute temperature, chemical potentials and stoichiometric reaction Gibbs energies use compatible molar energy units.",
+        "units_zh": "活度、反应商和平衡常数均无量纲，对数取自然对数。气体常数与绝对温度的乘积、化学势及按化学计量求和的反应 Gibbs 能量使用相容的摩尔能量单位。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "finite",
+          "signed",
+          "activities",
+          "positive",
+          "chemical_potential",
+          "rt",
+          "equilibrium"
+        ],
+        "explicit_assumptions_en": [
+          "A finite species set supports the stoichiometric sums and the activity product.",
+          "Stoichiometric coefficients are positive for products and negative for reactants. All reaction quantities use the same reaction direction and normalization.",
+          "Activities are dimensionless and referenced to fixed species standard states.",
+          "All indexed species have strictly positive activity, allowing natural logarithms and real stoichiometric powers.",
+          "Species chemical potentials satisfy $\\mu_i=\\mu_i^\\circ+RT\\ln a_i$, and the standard reaction energy weights the standard chemical potentials by the same coefficients.",
+          "Absolute temperature and the gas constant are strictly positive, so division by $RT$ is defined.",
+          "At fixed temperature and pressure, the composition criterion for equilibrium with respect to this reaction is vanishing reaction Gibbs energy."
+        ],
+        "explicit_assumptions_zh": [
+          "有限物种集用于定义化学计量和与活度乘积。",
+          "生成物化学计量系数为正，反应物为负；每一反应量均按同一反应方向与归一化计量。",
+          "活度为按照各物种固定标准态给出的无量纲数。",
+          "对每一被索引物种取严格正的活度，从而能使用自然对数及任意实化学计量系数的幂。",
+          "各物种满足活度形式的化学势关系 $\\mu_i=\\mu_i^\\circ+RT\\ln a_i$，标准反应能由同一系数对标准化学势加权。",
+          "绝对温度与气体常数严格为正，平衡常数表达式中 $RT$ 可除。",
+          "固定温压下，以所考察反应的反应 Gibbs 能为零作为平衡组成条件。"
+        ],
+        "name": "EQUIL.mass_action",
+        "proof_type_en": "Expand the stoichiometric sum and separate the standard and logarithmic terms. Use logarithms of products and real powers of positive reals to combine the logarithmic sum into the logarithm of the quotient. Solve the equilibrium condition using positivity of $RT$ and the exponential–logarithm inverse laws.",
+        "proof_type_zh": "展开化学计量加权和，将标准部分与对数部分分开。利用正实数的乘积与实幂对数公式，把对数和写为反应商的对数，再用指数与对数互逆和正的 $RT$ 解平衡条件。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (r : ReactionStoichiometry ι)\n    (a : ι → Set.Ioi (0 : ℝ)) (μ μ₀ : ι → ℝ) (R T : ℝ)\n    (hR : 0 < R) (hT : 0 < T)\n    (activity_law : ∀ i, μ i = μ₀ i + R * T * Real.log (a i : ℝ)) :\n    reactionG r μ = reactionG r μ₀ + R * T * Real.log (quotient r a).Q ∧\n    (reactionG r μ = 0 ↔ (quotient r a).Q = Real.exp (-reactionG r μ₀ / (R*T)))"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Signed real coefficients for the specified reaction direction.",
+        "constraint_zh": "指定反应方向下的有符号实系数。",
+        "name": "r",
+        "type": "ReactionStoichiometry ι"
+      },
+      {
+        "constraint_en": "Strictly positive dimensionless activity for each species.",
+        "constraint_zh": "按物种给出严格正的无量纲活度。",
+        "name": "a",
+        "type": "ι → Set.Ioi (0 : ℝ)"
+      },
+      {
+        "constraint_en": "Actual and standard chemical potentials on the same activity convention satisfying the species activity law.",
+        "constraint_zh": "实际化学势及同一活度约定下的标准化学势，满足逐物种活度关系。",
+        "name": "μ, μ₀",
+        "type": "ι → ℝ"
+      },
+      {
+        "constraint_en": "The gas constant and fixed absolute temperature are strictly positive.",
+        "constraint_zh": "气体常数及固定绝对温度均严格为正。",
+        "name": "R, T",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "The shared interface fixes temperature, a positive gas constant and a positive equilibrium constant, determining its standard reaction Gibbs energy.",
+        "constraint_zh": "共享实例固定温度、正的气体常数和平衡常数，并给出相应标准反应 Gibbs 能。",
+        "name": "E",
+        "type": "EquilibriumInterface"
+      },
+      {
+        "constraint_en": "Positive correction factor, species level and fixed reference, with the reference expressed in the units of the level.",
+        "constraint_zh": "正的校正因子、物种水平和固定参考量。参考量按水平所用量纲给出。",
+        "name": "g, y, s",
+        "type": "ι → Set.Ioi (0 : ℝ)"
+      }
+    ],
+    "units_conventions_en": "Activities, the reaction quotient and the equilibrium constant are dimensionless. Logarithms are natural. The gas constant times absolute temperature, chemical potentials and stoichiometric reaction Gibbs energies use compatible molar energy units.",
+    "units_conventions_zh": "活度、反应商和平衡常数均无量纲，对数取自然对数。气体常数与绝对温度的乘积、化学势及按化学计量求和的反应 Gibbs 能量使用相容的摩尔能量单位。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Thermo"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "EQUIL.mass_action",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "EQUIL.quotient",
+    "EQUIL.reactionG",
+    "EQUIL.scaledActivity"
+  ],
+  "relation_relevant_results": [
+    "EQUIL.log_quotient",
+    "EQUIL.mass_action",
+    "EQUIL.kernel_equilibrium_iff",
+    "EQUIL.corrected_quotient",
+    "EQUIL.ideal_quotient",
+    "EQUIL.two_species_equilibrium"
+  ],
+  "self_check": {
+    "commands": [
+      "pwsh -NoProfile -File .tmp/eq-build.ps1",
+      "python -X utf8 .tmp/eq-meta.py --check"
+    ],
+    "environment_en": "Run from the project root with the pinned Lean, mathlib and shared kernel.",
+    "environment_zh": "从项目根目录运行固定版本的 Lean、mathlib 与共享 kernel。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "chen ting ruei",
+    "github_login": "emo314",
+    "github_url": "https://github.com/emo314",
+    "orcid_id": "0009-0004-3345-1171",
+    "orcid_url": "https://orcid.org/0009-0004-3345-1171",
+    "username": "emo314",
+    "visibility": "public"
+  },
+  "statement_hash": "8a14eaa1f9643c59a5e3c2dd4430bdc5074006a8254293286897c53a485a2b6c",
+  "task_id": "job_556a8627b166f8235f647584",
+  "theory_no": "TH-000115",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
