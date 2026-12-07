@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `15c1c72dd0575b3eece8b6b41370cf66060ca8a0`
-- Generated from commit date: `2026-12-07T21:43:07+08:00`
-- Theories: 132
-- Accepted submissions: 86
+- Source commit: `214c14766f792b54414c55aecc474f23e2a6ebc7`
+- Generated from commit date: `2026-12-07T21:43:21+08:00`
+- Theories: 133
+- Accepted submissions: 87
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -712,6 +712,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_39fc7a663cb0dbe243d59c6b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `kimi-code unknown` | mismatch |
+
+### TH-000115 · 化学平衡与热力学质量作用定律
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_fa830f754fbdd9d4d4e13695` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000116 · 平衡常数的van't Hoff温度依赖
 
