@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5362f66dc0a7208952cc015722cf8f7af7fe78c4`
-- Generated from commit date: `2026-12-07T21:39:43+08:00`
-- Theories: 119
-- Accepted submissions: 73
+- Source commit: `b7b8bbb0a2d8d9daad5e8eb339ada28d07ef8eb7`
+- Generated from commit date: `2026-12-07T21:40:03+08:00`
+- Theories: 120
+- Accepted submissions: 74
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -406,6 +406,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_a9678c2622b73dbd4b1fc00f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000052 · Slater行列式
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_3f6f66142ce99d9c568fea72` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000053 · Hartree–Fock自洽场理论
 
