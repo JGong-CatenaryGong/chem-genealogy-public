@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5b791ceec3d77b38ed632b12ce3db9a7f446814d`
-- Generated from commit date: `2026-12-07T20:32:39+08:00`
-- Theories: 110
-- Accepted submissions: 64
+- Source commit: `1f274d21edef8a1584ef7c7308cefbe2002e1876`
+- Generated from commit date: `2026-12-07T21:36:45+08:00`
+- Theories: 111
+- Accepted submissions: 65
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -19,6 +19,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 - Anonymous contributors are not linked to a platform user ID in this repository.
 
 ## Theory credits
+
+### TH-000001 · Born–Oppenheimer 近似
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1266695b8eaa37e931d89363` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000002 · 锥形交叉
 
