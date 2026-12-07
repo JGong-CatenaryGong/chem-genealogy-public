@@ -1,0 +1,329 @@
+{
+  "agent_disclosure": {
+    "harness": "codex",
+    "harness_version": "0.169.0-alpha.11.1",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "HMOSPEC.ladder_range",
+      "HMOSPEC.chain_eigen",
+      "HMOSPEC.chain_hasEigenvector",
+      "HMOSPEC.chain_independent",
+      "HMOSPEC.chain_spans",
+      "HMOSPEC.ringCoeff_formula",
+      "HMOSPEC.ring_eigen",
+      "HMOSPEC.ring_reflection",
+      "HMOSPEC.ringCoeff_norm",
+      "HMOSPEC.ring_resolution",
+      "HMOSPEC.ring_complete",
+      "HMOSPEC.kernel_spectral_ranges"
+    ],
+    "definitions": [
+      "HMOSPEC.finiteLadder",
+      "HMOSPEC.chainAngle",
+      "HMOSPEC.chainEnergy",
+      "HMOSPEC.chainCoeff",
+      "HMOSPEC.chainH",
+      "HMOSPEC.chainOperator",
+      "HMOSPEC.ringHamiltonian",
+      "HMOSPEC.ringEnergy",
+      "HMOSPEC.ringCoeff"
+    ],
+    "main_theorems": [
+      "HMOSPEC.huckel_spectra"
+    ],
+    "nontriviality_checks": [
+      "HMOSPEC.paired_modes_triangle",
+      "HMOSPEC.chain_nonzero",
+      "HMOSPEC.ringCoeff_ne_zero",
+      "HMOSPEC.chain_normalized",
+      "HMOSPEC.ring_normalized"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Proofs/Chain.lean",
+    "Proofs/Ring.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "uniform",
+        "source": "card",
+        "statement_en": "All carbon sites have the same real site integral $\\alpha$, every nearest-neighbor bond has the same real resonance integral $\\beta$, and longer-range couplings vanish.",
+        "statement_zh": "所有碳位点使用同一实位点积分 $\\alpha$，每一最近邻键使用同一实共振积分 $\\beta$，更远位点间的耦合为零。"
+      },
+      {
+        "id": "overlap",
+        "source": "card",
+        "statement_en": "Site orbitals have unit norm and zero intersite overlap, so the overlap matrix is the identity.",
+        "statement_zh": "位点轨道单位归一且不同位点间的重叠为零，即重叠矩阵为单位阵。"
+      },
+      {
+        "id": "boundaries",
+        "source": "card",
+        "statement_en": "The path retains only neighbors inside its endpoints. The ring closes periodically using the same resonance integral.",
+        "statement_zh": "开链端点只保留链内最近邻；环两端以同一共振积分周期连接。"
+      },
+      {
+        "id": "simple_cycle",
+        "source": "gap",
+        "statement_en": "An ordinary simple cycle requires $N\\geq3$, making the two neighbors of each site distinct.",
+        "statement_zh": "普通简单环图要求 $N\\geq3$，使每个位点的两个最近邻互异。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [],
+        "name": "HMOSPEC.finiteLadder",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "Embed a nonempty finite list of energies in the shared spectral model with a minimum at index zero.",
+        "role_zh": "将非空有限能级表接入共享谱模型，在序号零处放置最低能量。",
+        "signature": "{n : ℕ} (hn : 0 < n) (e : Fin n → ℝ) : ChemLean.Kernel.SpectralModel",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      },
+      {
+        "assumption_ids": [
+          "boundaries"
+        ],
+        "name": "HMOSPEC.chainAngle",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "Open-chain mode angle $j\\pi/(N+1)$ for one-based $j$.",
+        "role_zh": "开链从一开始编号的模角 $j\\pi/(N+1)$。",
+        "signature": "{N : ℕ} (j : Fin N) : ℝ",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      },
+      {
+        "assumption_ids": [
+          "boundaries"
+        ],
+        "name": "HMOSPEC.chainEnergy",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "Open-chain mode energy $\\alpha+2\\beta\\cos[j\\pi/(N+1)]$.",
+        "role_zh": "开链模能量 $\\alpha+2\\beta\\cos[j\\pi/(N+1)]$。",
+        "signature": "(α β : ℝ) {N : ℕ} (j : Fin N) : ℝ",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      },
+      {
+        "assumption_ids": [
+          "boundaries"
+        ],
+        "name": "HMOSPEC.chainCoeff",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "Coefficient $\\sqrt{2/(N+1)}\\sin[rj\\pi/(N+1)]$ of open-chain mode $j$ at site $r$.",
+        "role_zh": "开链第 $j$ 个轨道在位点 $r$ 的系数 $\\sqrt{2/(N+1)}\\sin[rj\\pi/(N+1)]$。",
+        "signature": "{N : ℕ} (j r : Fin N) : ℝ",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      },
+      {
+        "assumption_ids": [
+          "uniform",
+          "overlap",
+          "boundaries"
+        ],
+        "name": "HMOSPEC.chainH",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "Sitewise action of the path Hamiltonian, with zero contribution from missing neighbors.",
+        "role_zh": "开链最近邻哈密顿量对系数向量的逐位点作用，缺失邻居的贡献取零。",
+        "signature": "(α β : ℝ) {N : ℕ} (c : Fin N → ℝ) (r : Fin N) : ℝ",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      },
+      {
+        "assumption_ids": [
+          "uniform",
+          "overlap",
+          "boundaries"
+        ],
+        "name": "HMOSPEC.chainOperator",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "The open-chain Hamiltonian as a real-linear endomorphism of the site-vector space.",
+        "role_zh": "以位点向量空间的实线性自映射表示开链哈密顿量。",
+        "signature": "(α β : ℝ) (N : ℕ) : Module.End ℝ (Fin N → ℝ)",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      },
+      {
+        "assumption_ids": [
+          "uniform",
+          "overlap",
+          "boundaries"
+        ],
+        "name": "HMOSPEC.ringHamiltonian",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "The periodic Hamiltonian acts at site $r$ by $\\alpha c_r+\\beta(c_{r+1}+c_{r-1})$ with indices modulo $N$.",
+        "role_zh": "周期哈密顿量在位点 $r$ 的作用为 $\\alpha c_r+\\beta(c_{r+1}+c_{r-1})$，下标按模 $N$ 运算。",
+        "signature": "{N : ℕ} (α β : ℝ) (v : ZMod N → ℂ) (r : ZMod N) : ℂ",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      },
+      {
+        "assumption_ids": [
+          "boundaries"
+        ],
+        "name": "HMOSPEC.ringEnergy",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "Ring-mode energy $\\alpha+2\\beta\\cos(2\\pi k/N)$.",
+        "role_zh": "环模能量 $\\alpha+2\\beta\\cos(2\\pi k/N)$。",
+        "signature": "{N : ℕ} (α β : ℝ) (k : ZMod N) : ℝ",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      },
+      {
+        "assumption_ids": [
+          "boundaries"
+        ],
+        "name": "HMOSPEC.ringCoeff",
+        "reference_state_en": "A uniform shift of the energy origin is allowed. An isolated site has energy $\\alpha$.",
+        "reference_state_zh": "能量原点可统一平移。孤立位点的能量为 $\\alpha$。",
+        "role_en": "Complex plane-wave orbital coefficient on the ring.",
+        "role_zh": "环上轨道的复平面波系数。",
+        "signature": "{N : ℕ} [NeZero N] (k r : ZMod N) : ℂ",
+        "units_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+        "units_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "uniform",
+          "overlap",
+          "boundaries",
+          "simple_cycle"
+        ],
+        "explicit_assumptions_en": [
+          "All carbon sites have the same real site integral $\\alpha$, every nearest-neighbor bond has the same real resonance integral $\\beta$, and longer-range couplings vanish.",
+          "Site orbitals have unit norm and zero intersite overlap, so the overlap matrix is the identity.",
+          "The path retains only neighbors inside its endpoints. The ring closes periodically using the same resonance integral.",
+          "An ordinary simple cycle requires $N\\geq3$, making the two neighbors of each site distinct."
+        ],
+        "explicit_assumptions_zh": [
+          "所有碳位点使用同一实位点积分 $\\alpha$，每一最近邻键使用同一实共振积分 $\\beta$，更远位点间的耦合为零。",
+          "位点轨道单位归一且不同位点间的重叠为零，即重叠矩阵为单位阵。",
+          "开链端点只保留链内最近邻；环两端以同一共振积分周期连接。",
+          "普通简单环图要求 $N\\geq3$，使每个位点的两个最近邻互异。"
+        ],
+        "name": "HMOSPEC.huckel_spectra",
+        "proof_type_en": "Apply sine identities at the path boundaries and complex-exponential shift identities on the ring, then pair opposite wave numbers.",
+        "proof_type_zh": "将端点正弦恒等式与周期复指数平移恒等式分别用于两个最近邻算子，再配对反向波数。",
+        "relation_relevant": true,
+        "signature": "(n m : ℕ) (α β : ℝ) : (∀ j : Fin (n + 1), (chainOperator α β (n + 1)).HasEigenvector (chainEnergy α β j) (chainCoeff j) ∧ ∑ r, (chainCoeff j r) ^ 2 = 1) ∧ Submodule.span ℝ (Set.range (chainCoeff (N := n + 1))) = ⊤ ∧ (∀ k : ZMod (m + 3), (∀ r, ringHamiltonian α β (ringCoeff k) r = ringEnergy α β k * ringCoeff k r) ∧ (∑ r, ‖ringCoeff k r‖ ^ 2 = 1) ∧ ringEnergy α β (-k) = ringEnergy α β k) ∧ (∀ (v : ZMod (m + 3) → ℂ) r, ∑ k, ringCoeff k r * (∑ s, ringCoeff k (-s) * v s) = v r)"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Arbitrary real values common to all sites and bonds.",
+        "constraint_zh": "任意实数，所有位点和键共享。",
+        "name": "α, β",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "The main theorem uses $N=n+1$ for the chain and $N=m+3$ for the ring. Open-chain modes satisfy $1\\leq j\\leq N$; the ordinary simple cycle has $N\\geq3$.",
+        "constraint_zh": "主定理以 $N=n+1$ 表示开链、以 $N=m+3$ 表示环。开链模取 $1\\leq j\\leq N$；普通简单环取 $N\\geq3$。",
+        "name": "N, n, m",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "The card uses sites and path modes $1,\\ldots,N$ and ring wave numbers $0,\\ldots,N-1$.",
+        "constraint_zh": "卡片以 $1,\\ldots,N$ 编号位点及开链模，以 $0,\\ldots,N-1$ 编号环波数。",
+        "name": "j, r, k",
+        "type": "Fin N / ZMod N"
+      }
+    ],
+    "units_conventions_en": "Energies $E$, site integrals $\\alpha$ and resonance integrals $\\beta$ share one energy unit. Orbital coefficients are dimensionless and phases are in radians.",
+    "units_conventions_zh": "能量 $E$、位点积分 $\\alpha$ 和共振积分 $\\beta$ 采用同一能量单位。波函数系数无量纲，相位以弧度表示。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Spectral"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "HMOSPEC.huckel_spectra",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "HMOSPEC.finiteLadder",
+    "HMOSPEC.chainAngle",
+    "HMOSPEC.chainEnergy",
+    "HMOSPEC.chainCoeff",
+    "HMOSPEC.chainH",
+    "HMOSPEC.chainOperator",
+    "HMOSPEC.ringHamiltonian",
+    "HMOSPEC.ringEnergy",
+    "HMOSPEC.ringCoeff"
+  ],
+  "relation_relevant_results": [
+    "HMOSPEC.huckel_spectra",
+    "HMOSPEC.ladder_range",
+    "HMOSPEC.chain_eigen",
+    "HMOSPEC.chain_hasEigenvector",
+    "HMOSPEC.chain_independent",
+    "HMOSPEC.chain_spans",
+    "HMOSPEC.ringCoeff_formula",
+    "HMOSPEC.ring_eigen",
+    "HMOSPEC.ring_reflection",
+    "HMOSPEC.ringCoeff_norm",
+    "HMOSPEC.ring_resolution",
+    "HMOSPEC.ring_complete",
+    "HMOSPEC.kernel_spectral_ranges",
+    "HMOSPEC.paired_modes_triangle",
+    "HMOSPEC.chain_normalized",
+    "HMOSPEC.ring_normalized"
+  ],
+  "self_check": {
+    "commands": [
+      "pwsh -NoProfile -File .tmp/hmo-build.ps1",
+      "python -X utf8 .tmp/hmo-meta.py --check"
+    ],
+    "environment_en": "Run from the project root. The scripts use the pinned Lean, mathlib and shared spectral module, audit the axiom closures of all exported theorems, and check the task contracts.",
+    "environment_zh": "从项目根目录运行。脚本使用固定版本的 Lean、mathlib 与共享谱模块，审计所有导出定理的公理闭包，再核对任务契约。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "chen ting ruei",
+    "github_login": "emo314",
+    "github_url": "https://github.com/emo314",
+    "orcid_id": "0009-0004-3345-1171",
+    "orcid_url": "https://orcid.org/0009-0004-3345-1171",
+    "username": "emo314",
+    "visibility": "public"
+  },
+  "statement_hash": "9490ab1dc0a422da4dd85a17339abc2e04e6f642d3136f64b3af32c0edb21f0a",
+  "task_id": "job_d778c49efa6bf7b6e1e67815",
+  "theory_no": "TH-000079",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
