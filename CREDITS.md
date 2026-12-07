@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a6e7af67470abc64a7548224bdb73af18b3fa545`
-- Generated from commit date: `2026-12-07T21:38:56+08:00`
-- Theories: 116
-- Accepted submissions: 70
+- Source commit: `dfb30d2aa7c8428b7fad04d76f1966e4f5e0a0b0`
+- Generated from commit date: `2026-12-07T21:39:12+08:00`
+- Theories: 117
+- Accepted submissions: 71
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -343,6 +343,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_645935e2602a0bc1335a1161` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000041 · Rehm–Weller 方程
+
+- Version: 4
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c53e9aa7064f2e79db4b0a6e` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000043 · Nernst 方程
 
