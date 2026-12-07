@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `976b68746399f9513cd4d783e76ffb602d48c575`
-- Generated from commit date: `2026-12-08T06:21:29+08:00`
-- Theories: 137
-- Accepted submissions: 91
+- Source commit: `c8e24e8dcd929bf87b8cf549897df064517c77e2`
+- Generated from commit date: `2026-12-08T06:21:50+08:00`
+- Theories: 138
+- Accepted submissions: 92
 - Accepted relation packages: 28
 
 ## Trust and verification
@@ -802,6 +802,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8c19a1a8dae1a44a2b628640` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000126 · 经典成核理论的临界半径与势垒
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_07b2b1f08f891d8e4456bf63` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
