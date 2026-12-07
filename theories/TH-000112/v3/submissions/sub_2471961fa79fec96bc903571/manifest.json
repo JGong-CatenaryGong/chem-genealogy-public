@@ -1,0 +1,261 @@
+{
+  "module": "Theory",
+  "primary_declaration": "Clausius.entropy_balance_consequences",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Thermo"
+  ],
+  "provisional_definitions": [
+    "Clausius.entropyFlow",
+    "Clausius.deltaS",
+    "Clausius.production"
+  ],
+  "statement_hash": "a06d2e14154562ee9e986c16716b11e782c4039f28a6603c0f3193453c5e780c",
+  "agent_disclosure": {
+    "model_id": "gpt-6",
+    "harness": "codex",
+    "harness_version": "0.169.0-alpha.11.1"
+  },
+  "protocol_version": 1,
+  "task_id": "job_96cd9d5faca07131a8d48ebd",
+  "theory_no": "TH-000112",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "entry_file": "Theory.lean",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Proofs/Example.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "discipline_version": "v2",
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "formalization_kind": "substantive",
+  "declarations": {
+    "definitions": [
+      "Clausius.entropyFlow",
+      "Clausius.deltaS",
+      "Clausius.production"
+    ],
+    "main_theorems": [
+      "Clausius.entropy_balance_consequences"
+    ],
+    "auxiliary_theorems": [
+      "Clausius.entropyFlow_zero"
+    ],
+    "nontriviality_checks": [
+      "Clausius.strict_cycle_example"
+    ]
+  },
+  "relation_relevant_results": [
+    "Clausius.entropyFlow_zero",
+    "Clausius.entropy_balance_consequences",
+    "Clausius.strict_cycle_example"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "Clausius.entropyFlow",
+        "signature": "{X : Type*} [MeasurableSpace X] (m : Measure X)\n    (q : X → ℝ) (T : X → Set.Ioi (0 : ℝ)) : ℝ",
+        "assumption_ids": [
+          "heat_sign",
+          "measured_heat",
+          "positive_temperature",
+          "integrable_flux"
+        ],
+        "role_zh": "逐笔用热量密度除以对应边界温度，在交换测度上积分。",
+        "role_en": "Integrate heat density divided by the local boundary temperature against the exchange measure.",
+        "units_zh": "热量流入体系取正。温度取绝对温标。采用相容单位时，熵、熵产生和热熵流具有相同单位，例如 J/K。",
+        "units_en": "Heat entering the system is positive. Temperature is absolute. In coherent units, entropy, entropy production and entropy transfer by heat share a unit such as J/K.",
+        "reference_state_zh": "两端态采用相同的熵参考，状态熵只以差值出现。",
+        "reference_state_en": "The two endpoints use the same entropy reference, and state entropy enters only through a difference."
+      },
+      {
+        "name": "Clausius.deltaS",
+        "signature": "(A B : ThermoState) : ℝ",
+        "assumption_ids": [
+          "endpoints"
+        ],
+        "role_zh": "取末态熵与初态熵之差。",
+        "role_en": "Subtract the initial state entropy from the final state entropy.",
+        "units_zh": "热量流入体系取正。温度取绝对温标。采用相容单位时，熵、熵产生和热熵流具有相同单位，例如 J/K。",
+        "units_en": "Heat entering the system is positive. Temperature is absolute. In coherent units, entropy, entropy production and entropy transfer by heat share a unit such as J/K.",
+        "reference_state_zh": "两端态采用相同的熵参考，状态熵只以差值出现。",
+        "reference_state_en": "The two endpoints use the same entropy reference, and state entropy enters only through a difference."
+      },
+      {
+        "name": "Clausius.production",
+        "signature": "(A B : ThermoState) (flow : ℝ) : ℝ",
+        "assumption_ids": [
+          "endpoints"
+        ],
+        "role_zh": "从两平衡态的熵差中减去给定的热熵流。",
+        "role_en": "Subtract the specified entropy transfer by heat from the entropy difference of the equilibrium endpoints.",
+        "units_zh": "热量流入体系取正。温度取绝对温标。采用相容单位时，熵、熵产生和热熵流具有相同单位，例如 J/K。",
+        "units_en": "Heat entering the system is positive. Temperature is absolute. In coherent units, entropy, entropy production and entropy transfer by heat share a unit such as J/K.",
+        "reference_state_zh": "两端态采用相同的熵参考，状态熵只以差值出现。",
+        "reference_state_en": "The two endpoints use the same entropy reference, and state entropy enters only through a difference."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "Clausius.entropy_balance_consequences",
+        "signature": "{X : Type*} [MeasurableSpace X]\n    (m : Measure X) (q : X → ℝ) (T : X → Set.Ioi (0 : ℝ)) (A B : ThermoState)\n    (_hInt : Integrable (fun x => q x / (T x : ℝ)) m)\n    (g : ℝ) (reversible : Prop)\n    (balance : deltaS A B = entropyFlow m q T + g) (nonneg : 0 ≤ g)\n    (rev_zero : reversible → g = 0) :\n    let F := entropyFlow m q T\n    let G := production A B F\n    G = g ∧ 0 ≤ G ∧ F ≤ deltaS A B ∧\n    (F < deltaS A B ↔ 0 < G) ∧\n    (A = B → F ≤ 0) ∧ (A = B → reversible → F = 0) ∧\n    ((∀ x, q x = 0) → deltaS A B = G ∧ 0 ≤ deltaS A B) ∧\n    ((∀ x, q x = 0) → reversible → deltaS A B = 0 ∧ G = 0)",
+        "relation_relevant": true,
+        "assumption_ids": [
+          "heat_sign",
+          "measured_heat",
+          "positive_temperature",
+          "integrable_flux",
+          "endpoints",
+          "balance",
+          "reversibility",
+          "closed_cycle",
+          "no_heat"
+        ],
+        "explicit_assumptions_zh": [
+          "每笔热量以流入体系为正，并与该笔交换对应的热源或边界温度配对。",
+          "以可测交换事件空间上的正测度作积分基准，将有符号热量写为该测度的密度。",
+          "每一交换事件的边界绝对温度严格大于零。",
+          "热量密度与边界温度之比可积，使热熵流为有限的实数积分。",
+          "两平衡端态采用共享的 `ThermoState`，它要求温度、压力和体积均为正。本推导只读取熵字段。",
+          "热力学第二定律以熵平衡与非负产生量给出，即 $\\Delta S=F+g$ 且 $g\\ge0$。",
+          "可逆过程的熵产生为零。",
+          "仅对循环分支，要求末态与初态相同。",
+          "仅对孤立体系或绝热分支，使用每一交换事件均无热交换这一条件。"
+        ],
+        "explicit_assumptions_en": [
+          "Each heat transfer is positive into the system and paired with the reservoir or boundary temperature for that exchange.",
+          "Use a positive measure on a measurable space of exchange events and represent signed heat transfer by a density with respect to that measure.",
+          "The absolute boundary temperature is strictly positive at each exchange event.",
+          "The heat density divided by the boundary temperature is integrable so that the entropy transfer by heat is a finite real integral.",
+          "The equilibrium endpoints use the shared `ThermoState`, which requires positive temperature, pressure and volume. This derivation reads only the entropy field.",
+          "The second law is supplied as the entropy balance with nonnegative generation, $\\Delta S=F+g$ and $g\\ge0$.",
+          "A reversible process has zero entropy generation.",
+          "Only the cycle conclusions require equal endpoints.",
+          "Only the isolated-system or adiabatic conclusions invoke zero heat at every exchange event."
+        ],
+        "proof_type_zh": "用平衡式消去产生量，按端态相同或各笔热量为零分别化简，再应用实数序关系。",
+        "proof_type_en": "Eliminate generation using the balance. Simplify under equal endpoints or zero heat at each event, then apply order properties of the reals."
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "heat_sign",
+        "source": "card",
+        "statement_zh": "每笔热量以流入体系为正，并与该笔交换对应的热源或边界温度配对。",
+        "statement_en": "Each heat transfer is positive into the system and paired with the reservoir or boundary temperature for that exchange."
+      },
+      {
+        "id": "measured_heat",
+        "source": "gap",
+        "statement_zh": "以可测交换事件空间上的正测度作积分基准，将有符号热量写为该测度的密度。",
+        "statement_en": "Use a positive measure on a measurable space of exchange events and represent signed heat transfer by a density with respect to that measure."
+      },
+      {
+        "id": "positive_temperature",
+        "source": "gap",
+        "statement_zh": "每一交换事件的边界绝对温度严格大于零。",
+        "statement_en": "The absolute boundary temperature is strictly positive at each exchange event."
+      },
+      {
+        "id": "integrable_flux",
+        "source": "gap",
+        "statement_zh": "热量密度与边界温度之比可积，使热熵流为有限的实数积分。",
+        "statement_en": "The heat density divided by the boundary temperature is integrable so that the entropy transfer by heat is a finite real integral."
+      },
+      {
+        "id": "endpoints",
+        "source": "gap",
+        "statement_zh": "两平衡端态采用共享的 `ThermoState`，它要求温度、压力和体积均为正。本推导只读取熵字段。",
+        "statement_en": "The equilibrium endpoints use the shared `ThermoState`, which requires positive temperature, pressure and volume. This derivation reads only the entropy field."
+      },
+      {
+        "id": "balance",
+        "source": "card",
+        "statement_zh": "热力学第二定律以熵平衡与非负产生量给出，即 $\\Delta S=F+g$ 且 $g\\ge0$。",
+        "statement_en": "The second law is supplied as the entropy balance with nonnegative generation, $\\Delta S=F+g$ and $g\\ge0$."
+      },
+      {
+        "id": "reversibility",
+        "source": "card",
+        "statement_zh": "可逆过程的熵产生为零。",
+        "statement_en": "A reversible process has zero entropy generation."
+      },
+      {
+        "id": "closed_cycle",
+        "source": "card",
+        "statement_zh": "仅对循环分支，要求末态与初态相同。",
+        "statement_en": "Only the cycle conclusions require equal endpoints."
+      },
+      {
+        "id": "no_heat",
+        "source": "card",
+        "statement_zh": "仅对孤立体系或绝热分支，使用每一交换事件均无热交换这一条件。",
+        "statement_en": "Only the isolated-system or adiabatic conclusions invoke zero heat at every exchange event."
+      }
+    ],
+    "units_conventions_zh": "热量流入体系取正。温度取绝对温标。采用相容单位时，熵、熵产生和热熵流具有相同单位，例如 J/K。",
+    "units_conventions_en": "Heat entering the system is positive. Temperature is absolute. In coherent units, entropy, entropy production and entropy transfer by heat share a unit such as J/K.",
+    "model_parameters": [
+      {
+        "name": "m",
+        "type": "Measure X",
+        "constraint_zh": "用于记录热交换的基准测度。",
+        "constraint_en": "Reference measure for heat exchange."
+      },
+      {
+        "name": "q",
+        "type": "X → ℝ",
+        "constraint_zh": "相对于交换测度的有符号热量密度。",
+        "constraint_en": "Signed heat density with respect to the exchange measure."
+      },
+      {
+        "name": "T",
+        "type": "X → Set.Ioi (0 : ℝ)",
+        "constraint_zh": "给出每笔热交换的正边界温度。",
+        "constraint_en": "Supplies the positive boundary temperature for each heat exchange."
+      },
+      {
+        "name": "A, B",
+        "type": "ThermoState",
+        "constraint_zh": "同一体系两平衡端态，熵采用相同参考。",
+        "constraint_en": "Equilibrium endpoints of the same system with a common entropy reference."
+      },
+      {
+        "name": "g",
+        "type": "ℝ",
+        "constraint_zh": "满足熵平衡的非负熵产生量。",
+        "constraint_en": "Nonnegative entropy generation satisfying the entropy balance."
+      },
+      {
+        "name": "reversible",
+        "type": "Prop",
+        "constraint_zh": "由物理模型提供可逆性命题。命题成立时要求熵产生为零。",
+        "constraint_en": "The physical model supplies a reversibility predicate. Its truth requires zero entropy generation."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "self_check": {
+    "commands": [
+      "pwsh -NoProfile -File .tmp/cl-build.ps1",
+      "python -X utf8 .tmp/cl-meta.py --check"
+    ],
+    "environment_zh": "从项目根目录运行固定版本的 Lean、mathlib 与共享 kernel。",
+    "environment_en": "Run from the project root with the pinned Lean, mathlib and shared kernel."
+  }
+}
