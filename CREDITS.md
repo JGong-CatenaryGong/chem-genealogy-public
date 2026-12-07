@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `cc7a2e2c40049d718abbff73d9d5d9a531bc1602`
-- Generated from commit date: `2026-12-07T21:37:32+08:00`
-- Theories: 112
-- Accepted submissions: 66
+- Source commit: `e4e8284763a704eb0655730843e475d250385d42`
+- Generated from commit date: `2026-12-07T21:38:02+08:00`
+- Theories: 113
+- Accepted submissions: 67
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -46,6 +46,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_26488709e8f146fb6caa111d` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
+
+### TH-000004 · 涨落耗散定理
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_dcbb283d99232e125b855308` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000005 · Jahn–Teller 效应
 
