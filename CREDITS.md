@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `e49f0807868039b255b9cdee6fb6777b177a6154`
-- Generated from commit date: `2026-12-07T21:42:27+08:00`
-- Theories: 129
-- Accepted submissions: 83
+- Source commit: `a0a0e61f0c23cae5c847a0242f874b68e8ae4983`
+- Generated from commit date: `2026-12-07T21:42:41+08:00`
+- Theories: 130
+- Accepted submissions: 84
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -649,6 +649,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e1aa5cc317e3da144baede88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000106 · Marcus–Levich–Jortner振动态分辨振动电子速率
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ec6b453d306103d654ee3066` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000107 · 热力学基本关系
 
