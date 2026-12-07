@@ -1,0 +1,75 @@
+{
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把有效势垒直接规定为两段向量线性分支的 pointwise 最大值；这是所声明的双分支现象学模型，未从微观吸附/脱附热力学导出。形式化忠实于这一声明，但不为其推导提供依据。",
+      "description_en": "The card stipulates the effective barrier as the pointwise maximum of two affine branches; this is the declared two-branch phenomenological model and is not derived from microscopic adsorption/desorption thermodynamics. The formalization is faithful to this stipulation but supplies no derivation.",
+      "affected_results": ["ChemLean.Theory.Sabatier.sabatier_volcano"],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片未对截距 β_A、β_B 加符号约束，形式化亦不作约束；若实际催化体系中要求 β_B>β_A（使得 ΔE*>0），属于卡片未声明的额外适用域前提。",
+      "description_en": "The card imposes no sign constraints on the intercepts β_A, β_B and the formalization does not either; any physical requirement such as β_B>β_A (so that ΔE*>0) is an additional domain premise not stated by the card.",
+      "affected_results": ["ChemLean.Theory.Sabatier.sabatier_volcano"],
+      "resolution": "open"
+    }
+  ],
+  "main_result": {
+    "declaration": "ChemLean.Theory.Sabatier.sabatier_volcano",
+    "kind": "theorem",
+    "assumptions_zh": ["`SabatierModel.alphaA_pos`：上升分支斜率 α_A>0", "`SabatierModel.alphaB_pos`：下降分支斜率大小 α_B>0", "有效势垒定义为两分支的 pointwise 最大值（卡片声明的模型）"],
+    "assumptions_en": ["`SabatierModel.alphaA_pos`: rising-branch slope α_A>0", "`SabatierModel.alphaB_pos`: falling-branch slope magnitude α_B>0", "the effective barrier is the pointwise maximum of the two branches (the card's declared model)"],
+    "summary_zh": "对任意双分支模型，交点处两分支相等，ΔE*=(β_B−β_A)/(α_A+α_B) 是有效势垒的全局最小点且唯一。",
+    "summary_en": "For any two-branch model, the branches are equal at the intersection and ΔE*=(β_B−β_A)/(α_A+α_B) is the unique global minimizer of the effective barrier."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "它的唯一全局最小值在 ΔE*=(β_B−β_A)/(α_A+α_B) 处取得，此时两分支相等。",
+      "card_statement_en": "Its unique global minimum occurs at ΔE*=(β_B−β_A)/(α_A+α_B), where the two branches are equal.",
+      "lean_declaration": "ChemLean.Theory.Sabatier.sabatier_volcano",
+      "mapping_zh": "主定理的三元组合式精确对应：第一分量 `branches_meet` 是交点等式，第二分量 `volcano_global_min` 是全局最小性，第三分量 `optimum_unique` 是唯一性。",
+      "mapping_en": "The triple of the main theorem corresponds exactly: the first conjunct `branches_meet` is the intersection identity, the second `volcano_global_min` the global minimality, and the third `optimum_unique` the uniqueness."
+    },
+    {
+      "card_statement_zh": "设上升分支为 α_A·ΔE+β_A、下降分支为 β_B−α_B·ΔE。",
+      "card_statement_en": "Let the rising branch be α_A ΔE+β_A and the falling branch be β_B−α_B ΔE.",
+      "lean_declaration": "ChemLean.Theory.Sabatier.SabatierModel.risingBranch",
+      "mapping_zh": "`risingBranch` 与 `fallingBranch` 给出两个分支；α_A>0、α_B>0 为结构字段。",
+      "mapping_en": "`risingBranch` and `fallingBranch` give the two branches; α_A>0, α_B>0 are structure fields."
+    },
+    {
+      "card_statement_zh": "有效势垒取二者较大者。",
+      "card_statement_en": "The effective barrier is their maximum.",
+      "lean_declaration": "ChemLean.Theory.Sabatier.SabatierModel.effectiveBarrier",
+      "mapping_zh": "`effectiveBarrier` 定义为 `max (risingBranch x) (fallingBranch x)`。",
+      "mapping_en": "`effectiveBarrier` is defined as `max (risingBranch x) (fallingBranch x)`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.Theory.Sabatier.exampleModel_descriptor",
+      "kind": "concrete_evaluation",
+      "detail_zh": "对 α_A=1, β_A=0, α_B=1, β_B=2 的实例，`volcanoDescriptor` 经计算等于 1，非定义展开的数值证据。",
+      "detail_en": "For the instance α_A=1, β_A=0, α_B=1, β_B=2, `volcanoDescriptor` evaluates to 1, a numerical (not merely definitional) witness."
+    },
+    {
+      "check": "ChemLean.Theory.Sabatier.exampleModel_vertex_value",
+      "kind": "concrete_evaluation",
+      "detail_zh": "同一实例的顶点值 `effectiveBarrier 1 = 1`，说明主结论在具体参数下非空。",
+      "detail_en": "The vertex value of the same instance is `effectiveBarrier 1 = 1`, showing the main conclusion is non-vacuous on concrete parameters."
+    },
+    {
+      "check": "ChemLean.Theory.Sabatier.branchSum_pos",
+      "kind": "constraint_consistency",
+      "detail_zh": "从 α_A>0、α_B>0 推出分母 α_A+α_B>0，验证描述符定义域非空（未除零）。",
+      "detail_en": "From α_A>0 and α_B>0 the denominator α_A+α_B>0 follows, confirming the descriptor is well defined (no division by zero)."
+    }
+  ],
+  "kernel_gaps": [],
+  "units_conventions_zh": "变量 x=ΔE（吸附结合能）以相干 SI 焦耳数值表示；分支系数与截距同单位；单位与符号以 `SabatierModel.convention`（kernel `QuantityConvention`）记录。",
+  "units_conventions_en": "The variable x=ΔE (adsorption binding energy) is a coherent-SI joule numerical value; coefficients and intercepts share the unit; units and symbols are recorded in `SabatierModel.convention` (kernel `QuantityConvention`).",
+  "limitations_zh": "本工件只对声明的双分支线性模型证明代数结论；不证明所有催化剂存在统一 Sabatier 最优点，也不把 ΔE 唯一等同于某个实验描述符。",
+  "limitations_en": "This artifact proves the algebraic result only for the declared two-branch affine model; it does not establish a universal Sabatier optimum for all catalysts nor identify ΔE with a unique experimental descriptor."
+}
