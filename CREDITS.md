@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `565def5c450297c1f8e40dd5e2672714e9161351`
-- Generated from commit date: `2026-12-07T21:42:04+08:00`
-- Theories: 128
-- Accepted submissions: 82
+- Source commit: `e49f0807868039b255b9cdee6fb6777b177a6154`
+- Generated from commit date: `2026-12-07T21:42:27+08:00`
+- Theories: 129
+- Accepted submissions: 83
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -586,6 +586,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ee9a99fb4b2682073880545d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000082 · 扩展Hückel Wolfsberg–Helmholtz方法
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_cb017cfe5c39773f978b3cc8` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000085 · 分子力学力场
 
