@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `de9250a76181f674c0af5d75926e828610e7077e`
-- Generated from commit date: `2026-12-07T22:14:29+08:00`
+- Source commit: `833215b1df5e6a5a6039a57848e9b766e3c51dc5`
+- Generated from commit date: `2026-12-08T04:39:51+08:00`
 - Theories: 135
 - Accepted submissions: 89
-- Accepted relation packages: 27
+- Accepted relation packages: 28
 
 ## Trust and verification
 
@@ -1217,6 +1217,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_99ce12c6f16ab22319e6dc21` | `TH-000032` ↔ `TH-000038` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M3.1-Flash` | `minimax-code unknown` | mismatch |
 | `sub_5695db7b8a721d50adceb0af` | `TH-000032` ↔ `TH-000103` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness unknown` | mismatch |
 | `sub_74486593b7a53db8867cf987` | `TH-000033` ↔ `TH-000032` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode unknown` | mismatch |
+| `sub_2d60d9d123502035104db846` | `TH-000033` ↔ `TH-000038` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 | `sub_a57f0b2375893e666044206d` | `TH-000033` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 | `sub_ea3463f034643c8bfd2753c0` | `TH-000038` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_eab5948d09dc000d6c23e915` | `TH-000063` ↔ `TH-000085` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
