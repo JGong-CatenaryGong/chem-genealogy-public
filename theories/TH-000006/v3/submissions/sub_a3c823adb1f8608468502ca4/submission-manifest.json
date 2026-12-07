@@ -1,0 +1,278 @@
+{
+  "agent_disclosure": {
+    "harness": "codex",
+    "harness_version": "0.169.0-alpha.11.1",
+    "model_id": "gpt-6",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "Jarzynski.partition_values",
+      "Jarzynski.probability_values",
+      "Jarzynski.work_average_ratio"
+    ],
+    "definitions": [
+      "Jarzynski.ensemble",
+      "Jarzynski.initial",
+      "Jarzynski.final",
+      "Jarzynski.work",
+      "Jarzynski.deltaF",
+      "Jarzynski.expWork"
+    ],
+    "main_theorems": [
+      "Jarzynski.two_state_equality"
+    ],
+    "nontriviality_checks": [
+      "Jarzynski.nontrivial_ratio"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Proofs/Check.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "two_state",
+        "source": "card",
+        "statement_en": "The example has two initial states counted once each, at fixed inverse temperature $\\beta=1$.",
+        "statement_zh": "所考察实例有两个初态，各以一个微观态计数，固定逆温度为 $\\beta=1$。"
+      },
+      {
+        "id": "initial",
+        "source": "card",
+        "statement_en": "The initial normalizing partition function is $Z_i=1+e^{-1}$ and the populations are $1/Z_i$ and $e^{-1}/Z_i$.",
+        "statement_zh": "初态归一化配分函数为 $Z_i=1+e^{-1}$，布居为 $1/Z_i$ 和 $e^{-1}/Z_i$。"
+      },
+      {
+        "id": "final",
+        "source": "card",
+        "statement_en": "The final partition function is $Z_f=1+e^{-2}$.",
+        "statement_zh": "末态配分函数为 $Z_f=1+e^{-2}$。"
+      },
+      {
+        "id": "work_values",
+        "source": "card",
+        "statement_en": "The two initial states in the stated order have work values $2$ and $-1$. Their negative exponentials are weighted using the initial populations.",
+        "statement_zh": "上列两个初态对应功值依次为 $2$ 和 $-1$，取负指数后用初态布居加权。"
+      },
+      {
+        "id": "reduced",
+        "source": "gap",
+        "statement_en": "The card’s difference of log partition functions $-\\ln Z_f+\\ln Z_i$ gives a reduced free-energy difference. At a general positive inverse temperature the physical free-energy difference is this quantity divided by $\\beta$. The choice $\\beta=1$ removes the numerical ambiguity in the example.",
+        "statement_zh": "卡片的对数配分函数差 $-\\ln Z_f+\\ln Z_i$ 给出约化自由能差。对一般正逆温度，物理自由能差为该量除以 $\\beta$；本例通过 $\\beta=1$ 消除这一数值歧义。"
+      },
+      {
+        "id": "ordering",
+        "source": "gap",
+        "statement_en": "Label the initial levels $(0,1)$ and final levels $(2,0)$, so their same-label differences equal the given work values. This choice realizes the specified partitions. The final partition alone does not determine the labeling.",
+        "statement_zh": "将两个初态按能量 $(0,1)$ 标记，末态按 $(2,0)$ 标记，使逐标签能差为给定功值。该选择实现指定的配分函数；单凭配分函数不能确定末态标签。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "two_state"
+        ],
+        "name": "Jarzynski.ensemble",
+        "reference_state_en": "Endpoint energies and signed branch work use compatible references. The average uses initial canonical populations, and the final partition function uses the final energy levels.",
+        "reference_state_zh": "两个端点的能量及各分支的带符号功使用相容的参考。平均始终采用初始正则布居，末态配分函数来自末态能级。",
+        "role_en": "Construct the shared canonical ensemble from two Boolean state labels, unit degeneracies, supplied energies and unit inverse temperature.",
+        "role_zh": "用二值态标签、单位简并度、给定能级及单位逆温度构造共享正则系综。",
+        "signature": "(e : Bool → ℝ) : DiscreteEnsemble Bool",
+        "units_en": "Energy and work are measured in thermal-energy units with numerical inverse temperature $\\beta=1$. Partition functions and the arguments of exponentials and logarithms are dimensionless. Here the reduced free-energy difference has the same numerical value as the free-energy difference in those energy units.",
+        "units_zh": "能量和功采用热能单位，使逆温度的数值为 $\\beta=1$。配分函数、指数与对数的自变量均无量纲。在本例中，约化自由能差的数值等于以该能量单位表示的自由能差。"
+      },
+      {
+        "assumption_ids": [
+          "two_state",
+          "initial"
+        ],
+        "name": "Jarzynski.initial",
+        "reference_state_en": "Endpoint energies and signed branch work use compatible references. The average uses initial canonical populations, and the final partition function uses the final energy levels.",
+        "reference_state_zh": "两个端点的能量及各分支的带符号功使用相容的参考。平均始终采用初始正则布居，末态配分函数来自末态能级。",
+        "role_en": "Assign initial energies zero and one to the two labels.",
+        "role_zh": "给两个标签分配初始能量零和一。",
+        "signature": ": DiscreteEnsemble Bool",
+        "units_en": "Energy and work are measured in thermal-energy units with numerical inverse temperature $\\beta=1$. Partition functions and the arguments of exponentials and logarithms are dimensionless. Here the reduced free-energy difference has the same numerical value as the free-energy difference in those energy units.",
+        "units_zh": "能量和功采用热能单位，使逆温度的数值为 $\\beta=1$。配分函数、指数与对数的自变量均无量纲。在本例中，约化自由能差的数值等于以该能量单位表示的自由能差。"
+      },
+      {
+        "assumption_ids": [
+          "two_state",
+          "final",
+          "ordering"
+        ],
+        "name": "Jarzynski.final",
+        "reference_state_en": "Endpoint energies and signed branch work use compatible references. The average uses initial canonical populations, and the final partition function uses the final energy levels.",
+        "reference_state_zh": "两个端点的能量及各分支的带符号功使用相容的参考。平均始终采用初始正则布居，末态配分函数来自末态能级。",
+        "role_en": "Choose final energies two and zero for the two labels, realizing the given final partition function.",
+        "role_zh": "为两个标签选择末态能量二和零，实现给定末态配分函数。",
+        "signature": ": DiscreteEnsemble Bool",
+        "units_en": "Energy and work are measured in thermal-energy units with numerical inverse temperature $\\beta=1$. Partition functions and the arguments of exponentials and logarithms are dimensionless. Here the reduced free-energy difference has the same numerical value as the free-energy difference in those energy units.",
+        "units_zh": "能量和功采用热能单位，使逆温度的数值为 $\\beta=1$。配分函数、指数与对数的自变量均无量纲。在本例中，约化自由能差的数值等于以该能量单位表示的自由能差。"
+      },
+      {
+        "assumption_ids": [
+          "work_values"
+        ],
+        "name": "Jarzynski.work",
+        "reference_state_en": "Endpoint energies and signed branch work use compatible references. The average uses initial canonical populations, and the final partition function uses the final energy levels.",
+        "reference_state_zh": "两个端点的能量及各分支的带符号功使用相容的参考。平均始终采用初始正则布居，末态配分函数来自末态能级。",
+        "role_en": "Assign signed work two and minus one to the initial labels in order.",
+        "role_zh": "给初态标签依次分配带符号功二和负一。",
+        "signature": "(i : Bool) : ℝ",
+        "units_en": "Energy and work are measured in thermal-energy units with numerical inverse temperature $\\beta=1$. Partition functions and the arguments of exponentials and logarithms are dimensionless. Here the reduced free-energy difference has the same numerical value as the free-energy difference in those energy units.",
+        "units_zh": "能量和功采用热能单位，使逆温度的数值为 $\\beta=1$。配分函数、指数与对数的自变量均无量纲。在本例中，约化自由能差的数值等于以该能量单位表示的自由能差。"
+      },
+      {
+        "assumption_ids": [
+          "two_state",
+          "reduced"
+        ],
+        "name": "Jarzynski.deltaF",
+        "reference_state_en": "Endpoint energies and signed branch work use compatible references. The average uses initial canonical populations, and the final partition function uses the final energy levels.",
+        "reference_state_zh": "两个端点的能量及各分支的带符号功使用相容的参考。平均始终采用初始正则布居，末态配分函数来自末态能级。",
+        "role_en": "Subtract the final log partition function from the initial log partition function to obtain the reduced free-energy difference.",
+        "role_zh": "以初态的对数配分函数减去末态的对数配分函数给出约化自由能差。",
+        "signature": ": ℝ",
+        "units_en": "Energy and work are measured in thermal-energy units with numerical inverse temperature $\\beta=1$. Partition functions and the arguments of exponentials and logarithms are dimensionless. Here the reduced free-energy difference has the same numerical value as the free-energy difference in those energy units.",
+        "units_zh": "能量和功采用热能单位，使逆温度的数值为 $\\beta=1$。配分函数、指数与对数的自变量均无量纲。在本例中，约化自由能差的数值等于以该能量单位表示的自由能差。"
+      },
+      {
+        "assumption_ids": [
+          "initial",
+          "work_values"
+        ],
+        "name": "Jarzynski.expWork",
+        "reference_state_en": "Endpoint energies and signed branch work use compatible references. The average uses initial canonical populations, and the final partition function uses the final energy levels.",
+        "reference_state_zh": "两个端点的能量及各分支的带符号功使用相容的参考。平均始终采用初始正则布居，末态配分函数来自末态能级。",
+        "role_en": "Average the negative exponential of the branch work over the initial ensemble.",
+        "role_zh": "以初始系综平均给定分支功的负指数。",
+        "signature": ": ℝ",
+        "units_en": "Energy and work are measured in thermal-energy units with numerical inverse temperature $\\beta=1$. Partition functions and the arguments of exponentials and logarithms are dimensionless. Here the reduced free-energy difference has the same numerical value as the free-energy difference in those energy units.",
+        "units_zh": "能量和功采用热能单位，使逆温度的数值为 $\\beta=1$。配分函数、指数与对数的自变量均无量纲。在本例中，约化自由能差的数值等于以该能量单位表示的自由能差。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "two_state",
+          "initial",
+          "final",
+          "work_values",
+          "reduced",
+          "ordering"
+        ],
+        "explicit_assumptions_en": [
+          "The example has two initial states counted once each, at fixed inverse temperature $\\beta=1$.",
+          "The initial normalizing partition function is $Z_i=1+e^{-1}$ and the populations are $1/Z_i$ and $e^{-1}/Z_i$.",
+          "The final partition function is $Z_f=1+e^{-2}$.",
+          "The two initial states in the stated order have work values $2$ and $-1$. Their negative exponentials are weighted using the initial populations.",
+          "The card’s difference of log partition functions $-\\ln Z_f+\\ln Z_i$ gives a reduced free-energy difference. At a general positive inverse temperature the physical free-energy difference is this quantity divided by $\\beta$. The choice $\\beta=1$ removes the numerical ambiguity in the example.",
+          "Label the initial levels $(0,1)$ and final levels $(2,0)$, so their same-label differences equal the given work values. This choice realizes the specified partitions. The final partition alone does not determine the labeling."
+        ],
+        "explicit_assumptions_zh": [
+          "所考察实例有两个初态，各以一个微观态计数，固定逆温度为 $\\beta=1$。",
+          "初态归一化配分函数为 $Z_i=1+e^{-1}$，布居为 $1/Z_i$ 和 $e^{-1}/Z_i$。",
+          "末态配分函数为 $Z_f=1+e^{-2}$。",
+          "上列两个初态对应功值依次为 $2$ 和 $-1$，取负指数后用初态布居加权。",
+          "卡片的对数配分函数差 $-\\ln Z_f+\\ln Z_i$ 给出约化自由能差。对一般正逆温度，物理自由能差为该量除以 $\\beta$；本例通过 $\\beta=1$ 消除这一数值歧义。",
+          "将两个初态按能量 $(0,1)$ 标记，末态按 $(2,0)$ 标记，使逐标签能差为给定功值。该选择实现指定的配分函数；单凭配分函数不能确定末态标签。"
+        ],
+        "name": "Jarzynski.two_state_equality",
+        "proof_type_en": "Expand the shared canonical partitions and exponential-work average state by state. The second work branch gives $e^{-1}e^1=1$, yielding the partition ratio. Simplify the free-energy side using positivity of the partition functions and the exponential–logarithm inverse laws.",
+        "proof_type_zh": "逐态展开共享正则系综的配分函数与功指数平均。第二个功分支给出 $e^{-1}e^1=1$，把平均写成配分函数之比；利用配分函数的正性及指数与对数互逆化简自由能一侧。",
+        "relation_relevant": true,
+        "signature": ":\n    Real.exp (-initial.beta * deltaF) = expWork ∧\n    expWork = (1 + Real.exp (-2)) / (1 + Real.exp (-1))"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Two-state energy table. The main instance fixes initial levels $(0,1)$ and final levels $(2,0)$.",
+        "constraint_zh": "两态能级表。主实例固定初态能级为 $(0,1)$，末态为 $(2,0)$。",
+        "name": "e",
+        "type": "Bool → ℝ"
+      },
+      {
+        "constraint_en": "Fixed at one.",
+        "constraint_zh": "固定为一。",
+        "name": "β",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "The two branch work values are fixed at $2,-1$.",
+        "constraint_zh": "两个功分支固定为 $2,-1$。",
+        "name": "W",
+        "type": "Bool → ℝ"
+      }
+    ],
+    "units_conventions_en": "Energy and work are measured in thermal-energy units with numerical inverse temperature $\\beta=1$. Partition functions and the arguments of exponentials and logarithms are dimensionless. Here the reduced free-energy difference has the same numerical value as the free-energy difference in those energy units.",
+    "units_conventions_zh": "能量和功采用热能单位，使逆温度的数值为 $\\beta=1$。配分函数、指数与对数的自变量均无量纲。在本例中，约化自由能差的数值等于以该能量单位表示的自由能差。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.StatMech"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "Jarzynski.two_state_equality",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "Jarzynski.ensemble",
+    "Jarzynski.initial",
+    "Jarzynski.final",
+    "Jarzynski.work",
+    "Jarzynski.deltaF",
+    "Jarzynski.expWork"
+  ],
+  "relation_relevant_results": [
+    "Jarzynski.partition_values",
+    "Jarzynski.probability_values",
+    "Jarzynski.work_average_ratio",
+    "Jarzynski.two_state_equality",
+    "Jarzynski.nontrivial_ratio"
+  ],
+  "self_check": {
+    "commands": [
+      "pwsh -NoProfile -File .tmp/je-build.ps1",
+      "python -X utf8 .tmp/je-meta.py --check"
+    ],
+    "environment_en": "Run from the project root with the pinned Lean, mathlib and shared kernel.",
+    "environment_zh": "从项目根目录运行固定版本的 Lean、mathlib 与共享 kernel。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "chen ting ruei",
+    "github_login": "emo314",
+    "github_url": "https://github.com/emo314",
+    "orcid_id": "0009-0004-3345-1171",
+    "orcid_url": "https://orcid.org/0009-0004-3345-1171",
+    "username": "emo314",
+    "visibility": "public"
+  },
+  "statement_hash": "548532807a8e53225cf9878a14ca03967d5ed4bc872a9dd21ad1cf235ae64b3c",
+  "task_id": "job_d05e913d0690aa5d090c18f3",
+  "theory_no": "TH-000006",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
