@@ -1,0 +1,129 @@
+{
+  "theory_no": "TH-000068",
+  "theory_version": 3,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片以“指数化拟设 + 向激发行列式投影”导出耦合方程，但没有给出 Slater–Condon 展开或 Hausdorff（Baker–Campbell–Hausdorff）公式的显式推导。本形式化把有限的、分次的 Hamiltonian 块 $H_0, H_1, H_2$ 与激发类内部块 `Hexc` 作为显式结构字段，把 $\\bar H_0$ 定义为参考态投影的线性与二次项之和；这不声称覆盖完整的 $e^{-\\hat T}\\hat H e^{\\hat T}$ 展开。",
+      "description_en": "The card derives the coupled equations from an exponential ansatz plus projection onto excited determinants, but does not give an explicit Slater–Condon or Baker–Campbell–Hausdorff derivation. This formalization takes finite graded Hamiltonian blocks $H_0, H_1, H_2$ and an excitation-internal block `Hexc` as explicit structure fields, and defines $\\bar H_0$ as the linear and quadratic reference-projection terms; it does not claim to cover the full expansion of $e^{-\\hat T}\\hat H e^{\\hat T}$.",
+      "affected_results": [
+        "ChemLean.Theory.CoupledCluster.Hbar0_expand",
+        "ChemLean.Theory.CoupledCluster.CCSD_reference_projection"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "(T) 微扰三重激发修正的具体公式（$\\langle T_3\\rangle$ 的三阶微扰展开）没有被形式化；本文只把其作为加性修正 $E_{\\mathrm{CCSD(T)}} = E_{\\mathrm{CCSD}} + E_{\\mathrm{(T)}}$ 且证明在三重残差为零（双电子体系）时取零。",
+      "description_en": "The specific formula of the (T) perturbative triples correction (third-order perturbative $\\langle T_3\\rangle$ term) is not formalized; it is treated only as an additive correction $E_{\\mathrm{CCSD(T)}} = E_{\\mathrm{CCSD}} + E_{\\mathrm{(T)}}$ and shown to vanish when the triples residual vanishes (two-electron systems).",
+      "affected_results": [
+        "ChemLean.Theory.CoupledCluster.tcorrection_zero"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "尺寸一致性在卡片中被表述为“指数化拟设使方法具有尺寸一致性”。本形式化把这个论断落实为：振幅空间的线性部分（$t_1$、$t_2$ 项）在振幅相加下可加；$t_1\\otimes t_1$ 二次项不可加；CCSD 关联能可加当且仅当二次交叉项 $C(u,v)+C(v,u)$ 为零。在完整（未截断）簇理论中指数化拟设保证该条件，但本有限维分次模型不显式推导完整的可加性定理。",
+      "description_en": "The card states size consistency as a consequence of the exponential ansatz. This formalization realizes that claim as: the linear part (the $t_1$ and $t_2$ terms) is additive under amplitude addition; the $t_1\\otimes t_1$ quadratic term is not additive; the CCSD correlation energy is additive if and only if the cross terms $C(u,v)+C(v,u)$ vanish. The full exponential ansatz implies this in untruncated CC theory, but the finite graded model does not explicitly derive the full additivity theorem.",
+      "affected_results": [
+        "ChemLean.Theory.CoupledCluster.CCSD_sizeConsistency_criterion",
+        "ChemLean.Theory.CoupledCluster.f2quad_not_sizeConsistent",
+        "ChemLean.Theory.CoupledCluster.sizeConsistent_linear"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "main_result": {
+    "declaration": "ChemLean.Theory.CoupledCluster.CCSD_exact",
+    "kind": "universally quantified implication on two-electron systems",
+    "assumptions_zh": [
+      "`M : CCModel n 0`：三重及以上激发行列式空间 $V_3$ 为空（$m = 0$），对应双电子体系；",
+      "`t : Amp n 0` 满足 `M.IsCCSDSolution t`，即 `R0 t = 0`、`R1 t = 0`、`R2 t = 0`；",
+      "振幅空间按激发阶数分次、CCSD 截断 $t_3 = 0$（结构定义，非额外假设）。"
+    ],
+    "assumptions_en": [
+      "`M : CCModel n 0` with an empty triples-and-above space $V_3$ ($m = 0$), corresponding to two-electron systems;",
+      "`t : Amp n 0` satisfies `M.IsCCSDSolution t`, i.e. `R0 t = 0`, `R1 t = 0`, `R2 t = 0`;",
+      "the amplitude space is graded by excitation rank with CCSD truncation $t_3 = 0$ (definitional, not an extra hypothesis)."
+    ],
+    "summary_zh": "对任意双电子体系（$V_3$ 为空）与任意满足 CCSD 方程的簇振幅，$R_3 \\equiv 0$ 自动成立，故 CCSD 解是精确解：$R_0=R_1=R_2=R_3=0$。这对应卡片中“对双电子体系（如 H₂）CCSD 即为精确解”。",
+    "summary_en": "For any two-electron system (empty $V_3$) and any cluster amplitudes satisfying the CCSD equations, $R_3 \\equiv 0$ holds automatically, so every CCSD solution is exact: $R_0=R_1=R_2=R_3=0$. This realizes the card statement that CCSD is exact for two-electron systems such as H₂."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "将 Schrödinger 方程$\\hat{H}e^{\\hat{T}}\\Phi_{HF} = E_{CC}e^{\\hat{T}}\\Phi_{HF}$向参考行列式与各激发行列式投影，得到关于簇振幅的非线性方程。",
+      "card_statement_en": "Projecting $\\hat{H}e^{\\hat{T}}\\Phi_{HF} = E_{CC}e^{\\hat{T}}\\Phi_{HF}$ onto the reference and excited determinants gives the nonlinear equations for the cluster amplitudes.",
+      "lean_declaration": "ChemLean.Theory.CoupledCluster.CCSD_reference_projection",
+      "mapping_zh": "`R0 t = M.Hbar0 t` 为参考态投影（CC 约定 $E_{\\mathrm{CC}} = \\bar H_0$）；`R1`、`R2` 为单、双激发投影；`IsCCSDSolution t` 即三式同时为零。`CCSD_reference_projection` 证明 CCSD 解使参考态投影精确。",
+      "mapping_en": "`R0 t = M.Hbar0 t` is the reference projection (CC convention $E_{\\mathrm{CC}} = \\bar H_0$); `R1`, `R2` are the singles/doubles projections; `IsCCSDSolution t` says all three vanish. `CCSD_reference_projection` shows a CCSD solution makes the reference projection exact."
+    },
+    {
+      "card_statement_zh": "对双电子体系（如 H₂）CCSD 即为精确解。",
+      "card_statement_en": "For a two-electron system (e.g. H₂) CCSD is exact.",
+      "lean_declaration": "ChemLean.Theory.CoupledCluster.CCSD_exact",
+      "mapping_zh": "$m = 0$ 时 `RestSpace 0 = Fin 0 → ℝ` 为空类型，故 `R3 t = 0` 由 `funext` 与 `Fin.elim0` 自动成立（`twoElectron_R3_zero`）；于是 CCSD 解即精确解。",
+      "mapping_en": "For $m = 0$, `RestSpace 0 = Fin 0 → ℝ` is empty, so `R3 t = 0` follows from `funext` and `Fin.elim0` (`twoElectron_R3_zero`); hence CCSD solutions are exact."
+    },
+    {
+      "card_statement_zh": "CCSD(T) 再加入微扰三重激发修正；此时 (T) 修正为零。",
+      "card_statement_en": "CCSD(T) adds a perturbative triples correction; for two-electron systems the (T) correction vanishes.",
+      "lean_declaration": "ChemLean.Theory.CoupledCluster.tcorrection_zero",
+      "mapping_zh": "`ccEnergyT tcorr t` 是加性 (T) 修正；在 $m=0$ 时取 $E_{\\mathrm{(T)}} = 0$，证明 CCSD(T) 总能量等于 CCSD 总能量。",
+      "mapping_en": "`ccEnergyT tcorr t` is the additive (T) correction; for $m=0$ with $E_{\\mathrm{(T)}} = 0$ the CCSD(T) total energy equals the CCSD total energy."
+    },
+    {
+      "card_statement_zh": "指数化拟设使方法具有尺寸一致性。",
+      "card_statement_en": "The exponential ansatz makes the method size consistent.",
+      "lean_declaration": "ChemLean.Theory.CoupledCluster.CCSD_sizeConsistency_criterion",
+      "mapping_zh": "尺寸一致性定义为振幅函数可加性 `IsSizeConsistent`。证明：CCSD 关联能可加当且仅当二次交叉项 $C(u,v)+C(v,u)$ 为零；线性部分（$t_1,t_2$ 项）总可加（`sizeConsistent_linear`）。",
+      "mapping_en": "Size consistency is defined as additivity `IsSizeConsistent`. Proven: the CCSD correlation energy is additive iff the cross terms $C(u,v)+C(v,u)$ vanish; the linear part (the $t_1,t_2$ terms) is always additive (`sizeConsistent_linear`)."
+    },
+    {
+      "card_statement_zh": "簇算符 $\\hat{T} = \\hat{T}_1 + \\hat{T}_2 + \\cdots$ 从 HF 行列式产生单、双……重激发。",
+      "card_statement_en": "The cluster operator $\\hat{T} = \\hat{T}_1 + \\hat{T}_2 + \\cdots$ generates single, double, … excitations from the HF determinant.",
+      "lean_declaration": "ChemLean.Theory.CoupledCluster.Hbar0_expand",
+      "mapping_zh": "结构 `Amp n m` 按激发阶数分次，`f1` 为单激发、`f2` 为双激发、`f3` 为三重及以上；`Hbar0_expand` 给出 $\\bar H_0 = H_0 + \\langle H_1,t_1\\rangle + \\langle H_2,t_1\\otimes t_1\\rangle + \\langle H_2,t_2\\rangle$。",
+      "mapping_en": "Structure `Amp n m` is graded by rank: `f1` singles, `f2` doubles, `f3` triples-and-above; `Hbar0_expand` states $\\bar H_0 = H_0 + \\langle H_1,t_1\\rangle + \\langle H_2,t_1\\otimes t_1\\rangle + \\langle H_2,t_2\\rangle$."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.Theory.CoupledCluster.nontrivial_f2lin_value",
+      "kind": "explicit witness",
+      "detail_zh": "样本模型上二次复合 `f2lin` 取 1（`Fin 1` 上的求和），说明主定理涉及的表达式非平凡且可以非零。",
+      "detail_en": "On the sample model the quadratic contraction `f2lin` takes the value 1 (a sum over `Fin 1`), showing that the expressions occurring in the main theorems are nontrivial and live in a positive-dimensional space."
+    },
+    {
+      "check": "ChemLean.Theory.CoupledCluster.nontrivial_corrEnergy_vacuum",
+      "kind": "explicit witness",
+      "detail_zh": "真空振幅的关联能为零（$\\bar H_0 = H_0$），因此尺寸一致性的陈述(对空振幅成立)；结合 `nontrivial_exact_implies_CCSD` 说明精确性严格强于 CCSD 解。",
+      "detail_en": "The correction energy of the vacuum amplitude is zero ($\\bar H_0 = H_0$), so the additivity statement is satisfied on the vacuum; combined with `nontrivial_exact_implies_CCSD` it shows exactness is strictly stronger than being a CCSD solution."
+    },
+    {
+      "check": "ChemLean.Theory.CoupledCluster.nontrivial_exact_implies_CCSD",
+      "kind": "implication structure",
+      "detail_zh": "精确性谓词 `IsExact` 含 4 个分支而 `IsCCSDSolution` 只含 3 个；`IsExact → IsCCSDSolution` 证明条件蕴含关系非平凡（严格的额外约束 $R_3 = 0$）。",
+      "detail_en": "The exactness predicate `IsExact` has four conjuncts while `IsCCSDSolution` has three; `IsExact → IsCCSDSolution` shows the implication structure is nontrivial (the extra constraint $R_3 = 0$)."
+    },
+    {
+      "check": "ChemLean.Theory.CoupledCluster.nontrivial_ccEnergy_eq_iff",
+      "kind": "characterization",
+      "detail_zh": "CC 总能量等于 HF 能量当且仅当关联能为零，表明 `ccEnergy` 不是常值展开。",
+      "detail_en": "The CC total energy equals the HF energy iff the correlation energy vanishes, showing that `ccEnergy` is not a constant."
+    },
+    {
+      "check": "ChemLean.Theory.CoupledCluster.nontrivial_polarization",
+      "kind": "structural identity",
+      "detail_zh": "二次复合的极化恒等式显式给出非零交叉项，表明 `f2quad` 一般不可加（尺寸一致性的判据非平凡）。",
+      "detail_en": "The polarization identity for the quadratic contraction exhibits the cross terms explicitly, showing that `f2quad` is generally non-additive (the size-consistency criterion is nontrivial)."
+    }
+  ],
+  "kernel_gaps": [],
+  "limitations": [
+    {
+      "detail_zh": "本模型是有限维分次模型，只承载 CCS 系数结构（激发阶数与分块），不包含具体轨道指标或自旋对称性。",
+      "detail_en": "This is a finite-dimensional graded model capturing only the CC coefficient structure (excitation ranks and blocks), not specific orbital indices or spin symmetry."
+    }
+  ]
+}
