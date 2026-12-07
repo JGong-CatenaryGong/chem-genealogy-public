@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `ebc7658f7931899d0579f9fd5c488df1121aacb6`
-- Generated from commit date: `2026-12-08T06:52:32+08:00`
-- Theories: 139
-- Accepted submissions: 93
+- Source commit: `31858d1fe1d82b234fcb74f9ab68aa8bb80d27dd`
+- Generated from commit date: `2026-12-08T06:53:33+08:00`
+- Theories: 140
+- Accepted submissions: 94
 - Accepted relation packages: 29
 
 ## Trust and verification
@@ -811,6 +811,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8c19a1a8dae1a44a2b628640` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000125 · Nernst热定理与热力学第三定律
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_d4d68f1c3e6643e4eda3a4a9` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000126 · 经典成核理论的临界半径与势垒
 
