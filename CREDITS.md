@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b17f56189d1e8709f715e7417e7e925fa9db6c48`
-- Generated from commit date: `2026-12-07T21:40:33+08:00`
-- Theories: 122
-- Accepted submissions: 76
+- Source commit: `b6f593e94837760fdf137fac771bc0f524291845`
+- Generated from commit date: `2026-12-07T21:40:45+08:00`
+- Theories: 123
+- Accepted submissions: 77
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -496,6 +496,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_10bb7d397e2cc6b4526fc642` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000064 · SCF能量的指数基组外推
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_febc036103b6284a354178ca` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000070 · 相关能的三次反幂基组外推
 
