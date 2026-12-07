@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b3ca223e82a06eb0da7caa07f37f7dbb266d7467`
-- Generated from commit date: `2026-12-08T06:21:12+08:00`
-- Theories: 136
-- Accepted submissions: 90
+- Source commit: `976b68746399f9513cd4d783e76ffb602d48c575`
+- Generated from commit date: `2026-12-08T06:21:29+08:00`
+- Theories: 137
+- Accepted submissions: 91
 - Accepted relation packages: 28
 
 ## Trust and verification
@@ -532,6 +532,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_b1d813788cebaeafb890cc4a` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000068 · 耦合簇理论
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_91a0d0e4faf2509c1b4beb6f` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000070 · 相关能的三次反幂基组外推
 
