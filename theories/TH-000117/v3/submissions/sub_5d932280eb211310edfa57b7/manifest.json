@@ -1,0 +1,226 @@
+{
+  "module": "Theory",
+  "primary_declaration": "GHelm.gibbs_helmholtz",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Stoichiometry",
+    "ChemLean.Kernel.Thermo"
+  ],
+  "provisional_definitions": [
+    "GHelm.temperatureSlice"
+  ],
+  "statement_hash": "1d634c000786a1ff27d9c80ec179fc7a2cb6c598d63acba7bda11b1347f971a8",
+  "agent_disclosure": {
+    "model_id": "gpt-6",
+    "harness": "codex",
+    "harness_version": "0.169.0-alpha.11.1"
+  },
+  "protocol_version": 1,
+  "task_id": "job_395c8388ac6da30a980f0e7c",
+  "theory_no": "TH-000117",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "entry_file": "Theory.lean",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Proofs/Difference.lean",
+    "Proofs/Example.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "discipline_version": "v2",
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "formalization_kind": "substantive",
+  "declarations": {
+    "definitions": [
+      "GHelm.temperatureSlice"
+    ],
+    "main_theorems": [
+      "GHelm.gibbs_helmholtz"
+    ],
+    "auxiliary_theorems": [
+      "GHelm.quotient_relation",
+      "GHelm.reaction_difference"
+    ],
+    "nontriviality_checks": [
+      "GHelm.nonzero_example"
+    ]
+  },
+  "relation_relevant_results": [
+    "GHelm.quotient_relation",
+    "GHelm.gibbs_helmholtz",
+    "GHelm.reaction_difference",
+    "GHelm.nonzero_example"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "GHelm.temperatureSlice",
+        "signature": "{N : Type*} (potential : ℝ → N → ℝ → ℝ) (control : ℝ) (n : N) :\n    ℝ → ℝ",
+        "assumption_ids": [
+          "constraints"
+        ],
+        "role_zh": "固定一个控制量和组成后，留下单变量温度函数。控制量在 Gibbs 支取压力，在 Helmholtz 支取体积。",
+        "role_en": "Fix one control and the composition to obtain a univariate temperature function. The control is pressure on the Gibbs branch and volume on the Helmholtz branch.",
+        "units_zh": "自由能、焓和内能采用相同能量单位，温度用绝对温标。自由能的温度导数和熵的单位相同，商 $G/T$ 或 $F/T$ 的温度导数单位为能量除以温度平方。",
+        "units_en": "Free energies, enthalpy and internal energy share an energy unit, and temperature is absolute. A free-energy temperature derivative has entropy units. A temperature derivative of $G/T$ or $F/T$ has units of energy per temperature squared.",
+        "reference_state_zh": "比较的各项采用一致的能量零点、组成约定及适用的标准态，并在求导时固定这些约定。",
+        "reference_state_en": "Use compatible energy references, composition conventions and any applicable standard state for the terms being compared, and hold these conventions fixed during differentiation."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "GHelm.gibbs_helmholtz",
+        "signature": "{N : Type*} (z : ThermoState) (n : N)\n    (G F : ℝ → N → ℝ → ℝ) (pot : ThermodynamicPotentials z)\n    (g_value : temperatureSlice G z.P n z.T = z.G)\n    (f_value : temperatureSlice F z.V n z.T = z.A)\n    (g_slope : HasDerivAt (temperatureSlice G z.P n) (-z.S) z.T)\n    (f_slope : HasDerivAt (temperatureSlice F z.V n) (-z.S) z.T) :\n    let g := temperatureSlice G z.P n\n    let f := temperatureSlice F z.V n\n    z.H = g z.T - z.T * deriv g z.T ∧\n    HasDerivAt (fun t => g t / t) (-z.H / z.T^2) z.T ∧\n    z.U = f z.T - z.T * deriv f z.T ∧\n    HasDerivAt (fun t => f t / t) (-z.U / z.T^2) z.T",
+        "relation_relevant": true,
+        "assumption_ids": [
+          "constraints",
+          "slices",
+          "gibbs_slope",
+          "helmholtz_slope",
+          "legendre",
+          "domain",
+          "bundled_potential"
+        ],
+        "explicit_assumptions_zh": [
+          "在 Gibbs 支上固定压力与组成，在 Helmholtz 支上固定体积与组成，只对温度求导。",
+          "两个自由能温度截面在同一平衡态的温度处，须分别等于该状态记录的 Gibbs 和 Helmholtz 自由能。",
+          "固定压力和组成的 Gibbs 自由能在所考察温度处可微，导数为负熵。",
+          "Helmholtz 支使用与 Gibbs 支相应的热力学识别，即固定体积与组成的温度导数等于负熵。",
+          "由 $G=H-TS$ 及 $F=U-TS$ 联系自由能与能量。仅靠温度导数和熵的关系无法确定两种能量。",
+          "共享状态类型要求正绝对温度、正压力及正体积。商法则只用温度非零；压力、体积的正性来自表示选择。",
+          "共享 `ThermodynamicPotentials` 另外要求 $H=U+pV$。两个温度恒等式的证明只调用其中的 Gibbs 与 Helmholtz 等式。"
+        ],
+        "explicit_assumptions_en": [
+          "Differentiate in temperature alone, holding pressure and composition fixed on the Gibbs branch, and volume and composition fixed on the Helmholtz branch.",
+          "At the temperature of the same equilibrium state, the two free-energy slices must agree with its Gibbs and Helmholtz energy fields, respectively.",
+          "At fixed pressure and composition the Gibbs energy is differentiable at the temperature of interest with derivative equal to negative entropy.",
+          "The analogous Helmholtz branch requires identifying the temperature derivative at fixed volume and composition with negative entropy.",
+          "The identities $G=H-TS$ and $F=U-TS$ identify the free energies with their respective energies. The slope–entropy identities alone do not determine those energies.",
+          "The shared state type requires positive absolute temperature, pressure and volume. The quotient rule needs a nonzero temperature, and positivity of pressure and volume comes from the representation.",
+          "The shared `ThermodynamicPotentials` bundle additionally requires $H=U+pV$. The temperature identities use only its Gibbs and Helmholtz equations."
+        ],
+        "proof_type_zh": "先以给定截面值与温度斜率重写两个 Legendre 等式，再对自由能除以温度应用商法则。在正温度处化简分子得到负焓或负内能。",
+        "proof_type_en": "Rewrite the two Legendre identities using the slice values and slopes, then apply the quotient rule to free energy divided by temperature. At positive temperature the numerator simplifies to negative enthalpy or negative internal energy."
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "constraints",
+        "source": "card",
+        "statement_zh": "在 Gibbs 支上固定压力与组成，在 Helmholtz 支上固定体积与组成，只对温度求导。",
+        "statement_en": "Differentiate in temperature alone, holding pressure and composition fixed on the Gibbs branch, and volume and composition fixed on the Helmholtz branch."
+      },
+      {
+        "id": "slices",
+        "source": "gap",
+        "statement_zh": "两个自由能温度截面在同一平衡态的温度处，须分别等于该状态记录的 Gibbs 和 Helmholtz 自由能。",
+        "statement_en": "At the temperature of the same equilibrium state, the two free-energy slices must agree with its Gibbs and Helmholtz energy fields, respectively."
+      },
+      {
+        "id": "gibbs_slope",
+        "source": "card",
+        "statement_zh": "固定压力和组成的 Gibbs 自由能在所考察温度处可微，导数为负熵。",
+        "statement_en": "At fixed pressure and composition the Gibbs energy is differentiable at the temperature of interest with derivative equal to negative entropy."
+      },
+      {
+        "id": "helmholtz_slope",
+        "source": "gap",
+        "statement_zh": "Helmholtz 支使用与 Gibbs 支相应的热力学识别，即固定体积与组成的温度导数等于负熵。",
+        "statement_en": "The analogous Helmholtz branch requires identifying the temperature derivative at fixed volume and composition with negative entropy."
+      },
+      {
+        "id": "legendre",
+        "source": "gap",
+        "statement_zh": "由 $G=H-TS$ 及 $F=U-TS$ 联系自由能与能量。仅靠温度导数和熵的关系无法确定两种能量。",
+        "statement_en": "The identities $G=H-TS$ and $F=U-TS$ identify the free energies with their respective energies. The slope–entropy identities alone do not determine those energies."
+      },
+      {
+        "id": "domain",
+        "source": "gap",
+        "statement_zh": "共享状态类型要求正绝对温度、正压力及正体积。商法则只用温度非零；压力、体积的正性来自表示选择。",
+        "statement_en": "The shared state type requires positive absolute temperature, pressure and volume. The quotient rule needs a nonzero temperature, and positivity of pressure and volume comes from the representation."
+      },
+      {
+        "id": "weights",
+        "source": "gap",
+        "statement_zh": "广延差量或反应差量取同一温度下的有限有符号线性组合，其权重随温度固定。",
+        "statement_en": "An extensive or reaction difference is a finite signed linear combination at a common temperature with temperature-independent weights."
+      },
+      {
+        "id": "references",
+        "source": "card",
+        "statement_zh": "应用于热力学表时，沿各截面保证可微，且保持标准态或组成约定一致。",
+        "statement_en": "Applications to tabulated functions require differentiability along the slices and consistent standard-state or composition conventions."
+      },
+      {
+        "id": "bundled_potential",
+        "source": "gap",
+        "statement_zh": "共享 `ThermodynamicPotentials` 另外要求 $H=U+pV$。两个温度恒等式的证明只调用其中的 Gibbs 与 Helmholtz 等式。",
+        "statement_en": "The shared `ThermodynamicPotentials` bundle additionally requires $H=U+pV$. The temperature identities use only its Gibbs and Helmholtz equations."
+      },
+      {
+        "id": "difference_terms",
+        "source": "card",
+        "statement_zh": "差量中的每项沿同样的固定条件取温度导数，并各自满足能量恢复式。",
+        "statement_en": "Each term in the difference is differentiated under the corresponding fixed constraints and individually obeys the energy-recovery identity."
+      }
+    ],
+    "units_conventions_zh": "自由能、焓和内能采用相同能量单位，温度用绝对温标。自由能的温度导数和熵的单位相同，商 $G/T$ 或 $F/T$ 的温度导数单位为能量除以温度平方。",
+    "units_conventions_en": "Free energies, enthalpy and internal energy share an energy unit, and temperature is absolute. A free-energy temperature derivative has entropy units. A temperature derivative of $G/T$ or $F/T$ has units of energy per temperature squared.",
+    "model_parameters": [
+      {
+        "name": "z",
+        "type": "ThermoState",
+        "constraint_zh": "固定的平衡态；两条截面在此态相交。",
+        "constraint_en": "A fixed equilibrium state through which both slices pass."
+      },
+      {
+        "name": "n",
+        "type": "N",
+        "constraint_zh": "固定的组成标签；标签类型任意。",
+        "constraint_en": "A fixed composition label of arbitrary type."
+      },
+      {
+        "name": "G, F",
+        "type": "ℝ → N → ℝ → ℝ",
+        "constraint_zh": "依次输入控制量、组成及温度，在相应截面满足值与导数识别。",
+        "constraint_en": "Take the control variable, composition and temperature in that order, with the specified values and derivatives on the corresponding slices."
+      },
+      {
+        "name": "r",
+        "type": "ReactionStoichiometry ι",
+        "constraint_zh": "有限种物项上的固定实系数。反应物系数为负，生成物系数为正。",
+        "constraint_en": "Fixed real coefficients on finitely many terms. Reactant coefficients are negative and product coefficients positive."
+      },
+      {
+        "name": "f, d, e",
+        "type": "(ι → ℝ → ℝ), (ι → ℝ), (ι → ℝ)",
+        "constraint_zh": "差量定理的逐项温度截面、指定斜率和相应能量。每项在共同温度满足导数和能量恢复条件。",
+        "constraint_en": "Termwise slices, specified slopes and corresponding energies in the difference theorem. Each term satisfies the slope and recovery hypotheses at the common temperature."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "self_check": {
+    "commands": [
+      "pwsh -NoProfile -File .tmp/gh-build.ps1",
+      "python -X utf8 .tmp/gh-meta.py --check"
+    ],
+    "environment_zh": "从项目根目录运行固定版本的 Lean、mathlib 与共享 kernel。",
+    "environment_en": "Run from the project root with the pinned Lean, mathlib and shared kernel."
+  }
+}
