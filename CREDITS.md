@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `833215b1df5e6a5a6039a57848e9b766e3c51dc5`
-- Generated from commit date: `2026-12-08T04:39:51+08:00`
-- Theories: 135
-- Accepted submissions: 89
+- Source commit: `b3ca223e82a06eb0da7caa07f37f7dbb266d7467`
+- Generated from commit date: `2026-12-08T06:21:12+08:00`
+- Theories: 136
+- Accepted submissions: 90
 - Accepted relation packages: 28
 
 ## Trust and verification
@@ -397,6 +397,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_493615faa6f5ccd3497172ec` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `kimi-code unknown` | mismatch |
+
+### TH-000046 · Avrami 相变动力学方程
+
+- Version: 3
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_887769e287e9cc770dcc409b` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000047 · Mark–Houwink 方程
 
