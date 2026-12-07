@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `6897e99ee17a6370c987438e585459a99b1115d7`
-- Generated from commit date: `2026-12-07T21:38:25+08:00`
-- Theories: 114
-- Accepted submissions: 68
+- Source commit: `51b94a0744f9595d0a5cca7bfba48293b056c622`
+- Generated from commit date: `2026-12-07T21:38:42+08:00`
+- Theories: 115
+- Accepted submissions: 69
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -289,6 +289,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_898aeef261bd6266d3eab5ae` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000034 · Marcus 电子转移理论
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_89ea8a45ba53a9d15f9c46e4` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000035 · 量子产率
 
