@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `214c14766f792b54414c55aecc474f23e2a6ebc7`
-- Generated from commit date: `2026-12-07T21:43:21+08:00`
-- Theories: 133
-- Accepted submissions: 87
+- Source commit: `085d040a875559693c41dba8716890018e0b502f`
+- Generated from commit date: `2026-12-07T21:43:35+08:00`
+- Theories: 134
+- Accepted submissions: 88
 - Accepted relation packages: 27
 
 ## Trust and verification
@@ -730,6 +730,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_40c18d0e9346746783d95f6f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000117 · Gibbs–Helmholtz温度导数关系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_5d932280eb211310edfa57b7` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000119 · Clausius–Clapeyron相共存方程
 
