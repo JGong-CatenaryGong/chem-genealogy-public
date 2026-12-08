@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `31858d1fe1d82b234fcb74f9ab68aa8bb80d27dd`
-- Generated from commit date: `2026-12-08T06:53:33+08:00`
-- Theories: 140
-- Accepted submissions: 94
+- Source commit: `a89a07d3dea131237175c602646b6ddc5a4a3694`
+- Generated from commit date: `2026-12-08T08:27:28+08:00`
+- Theories: 141
+- Accepted submissions: 95
 - Accepted relation packages: 29
 
 ## Trust and verification
@@ -226,6 +226,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_28e1219ada77665f873c74b3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000025 · Einstein 系数细平衡关系
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_fdd11855e9da51582acc5542` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000026 · 能隙定律（经典强耦合/Marcus 极限）
 
