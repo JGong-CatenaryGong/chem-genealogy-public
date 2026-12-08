@@ -1,0 +1,110 @@
+{
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "affected_results": [
+    "ChemLean.Theory.HellmannFeynman.ChemLean.Theory.HellmannFeynman.hellmann_feynman",
+    "ChemLean.Theory.HellmannFeynman.ChemLean.Theory.HellmannFeynman.hellmann_feynman_deriv",
+    "ChemLean.Theory.HellmannFeynman.ChemLean.Theory.HellmannFeynman.hellmann_feynman_nuclear_force",
+    "ChemLean.Theory.HellmannFeynman.ChemLean.Theory.HellmannFeynman.hellmann_feynman_charge_density",
+    "ChemLean.Theory.HellmannFeynman.ChemLean.Theory.HellmannFeynman.hellmann_feynman_variational"
+   ],
+   "source": "agent",
+   "description_zh": "Card 的 `premises` 与 `scope.premises` 均为空，但把 `dE/dλ = ⟨ψ|∂Ĥ/∂λψ⟩` 从本征对严格推出，需要“本征向量沿参数可导/完全对角化”这一标准 Hellmann–Feynman 条件。本形式化把它显式化为 `BridgeConditionLocal`（期望值曲线在 `λ` 邻域内与 `E n` 重合），作为主定理的显式假设，并在 `report.json` 中登记为 premise gap。",
+   "description_en": "The Card's `premises` and `scope.premises` are empty, but deriving `dE/dλ = ⟨ψ|∂Ĥ/∂λψ⟩` from the eigenpair alone requires the standard Hellmann–Feynman condition (differentiability of the eigenvector in the parameter / complete diagonalization). This formalization makes it explicit as `BridgeConditionLocal` (the expectation curve equals `E n` near `lam`) and records it as a premise gap."
+  },
+  {
+   "category": "applicability",
+   "resolution": "conditional",
+   "affected_results": [
+    "ChemLean.Theory.HellmannFeynman.hellmann_feynman_variational"
+   ],
+   "source": "agent",
+   "description_zh": "Card 指出变分 / Hartree–Fock 情形“附加条件下”成立。本形式化采用归一化条件 `⟪ψ_n, ∂ψ_n/∂λ⟫ = 0` 作为显式假设，并同样要求桥接条件；不含 Hartree–Fock 交换/库仑算符的具体构造。",
+   "description_en": "The Card states the variational / Hartree–Fock case holds 'under extra conditions'. This formalization uses the normalisation condition `⟪ψ_n, ∂ψ_n/∂λ⟫ = 0` as the explicit hypothesis (plus the bridge condition) and does not construct the Hartree–Fock exchange/Coulomb operators."
+  }
+ ],
+ "formalization_kind": "substantive",
+ "main_result": {
+  "declaration": "ChemLean.Theory.HellmannFeynman.hellmann_feynman",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`Ĥ(λ)` 自伴",
+   "`ψ_n(λ)` 是单位范数本征向量，`E_n(λ)` 为本征值",
+   "`A` 在 `λ` 处有 Fréchet 导数 `dA`",
+   "`E_n` 在 `λ` 处有导数 `dE`",
+   "桥接条件 `BridgeConditionLocal`（见 premise_gaps）"
+  ],
+  "assumptions_en": [
+   "`Ĥ(λ)` is self-adjoint",
+   "`ψ_n(λ)` is a unit-norm eigenvector with eigenvalue `E_n(λ)`",
+   "`A` has Fréchet derivative `dA` at `λ`",
+   "`E_n` has derivative `dE` at `λ`",
+   "bridge condition `BridgeConditionLocal` (see premise_gaps)"
+  ],
+  "summary_zh": "精确本征态下，能量对参数的导数等于算符导数在态上的期望值 `∂E_n/∂λ = ⟨ψ_n|∂Ĥ/∂λ|ψ_n⟩`。",
+  "summary_en": "For exact eigenstates, the parameter derivative of the energy equals the expectation value of the operator derivative: `∂E_n/∂λ = ⟨ψ_n|∂Ĥ/∂λ|ψ_n⟩`."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "`∂E_n/∂λ = ⟨ψ_n|∂Ĥ/∂λ|ψ_n⟩`（ψ_n 为归一化本征函数，E_n 为本征值）",
+   "card_statement_en": "`∂E_n/∂λ = ⟨ψ_n|∂Ĥ/∂λ|ψ_n⟩` for normalized eigenfunctions",
+   "lean_declaration": "ChemLean.Theory.HellmannFeynman.hellmann_feynman",
+   "mapping_zh": "把 `ψ_n(λ)` 与 `E_n(λ)` 对应到 `HellmannFeynmanConfiguration` 的字段 `ψ`/`E`，`∂Ĥ/∂λ` 对应 `IsParameterDerivative`，`∂E_n/∂λ` 对应 `IsEnergyDerivative`；桥接条件作为显式假设。",
+   "mapping_en": "`ψ_n(λ)`, `E_n(λ)` map to the record fields `ψ`/`E`, `∂Ĥ/∂λ` to `IsParameterDerivative`, and `∂E_n/∂λ` to `IsEnergyDerivative`; the bridge condition is an explicit hypothesis."
+  },
+  {
+   "card_statement_zh": "取 λ 为核坐标即得该核所受作用力（静电定理）",
+   "card_statement_en": "Taking λ as a nuclear coordinate gives the force on that nucleus (electrostatic theorem)",
+   "lean_declaration": "ChemLean.Theory.HellmannFeynman.hellmann_feynman_nuclear_force",
+   "mapping_zh": "`F = -∂E/∂R = -Z⟨ψ|∂V_c/∂R ψ⟩`，其中 `A` 对 `R` 的导数分解为 `Z • dVc`。",
+   "mapping_en": "`F = -∂E/∂R = -Z⟨ψ|∂V_c/∂R ψ⟩`, with the `R`-derivative of `A` factoring as `Z • dVc`."
+  },
+  {
+   "card_statement_zh": "取 λ 为核电荷则把能量导数与核处电子密度联系起来",
+   "card_statement_en": "Taking λ as a nuclear charge relates the energy derivative to the electron density at the nucleus",
+   "lean_declaration": "ChemLean.Theory.HellmannFeynman.hellmann_feynman_charge_density",
+   "mapping_zh": "`∂E/∂Z = ⟨ψ|∂Ĥ/∂Z ψ⟩`，在接触密度解释下等于 `ρ(0)`。",
+   "mapping_en": "`∂E/∂Z = ⟨ψ|∂Ĥ/∂Z ψ⟩`, equal to `ρ(0)` under the contact-density reading."
+  },
+  {
+   "card_statement_zh": "附加条件下也适用于变分与 Hartree–Fock 态",
+   "card_statement_en": "With extra conditions it also applies to variational and Hartree–Fock states",
+   "lean_declaration": "ChemLean.Theory.HellmannFeynman.hellmann_feynman_variational",
+   "mapping_zh": "以 `⟪ψ_n, ∂ψ_n/∂λ⟫ = 0` 与桥接条件作为显式附加条件。",
+   "mapping_en": "Explicit extra hypotheses: `⟪ψ_n, ∂ψ_n/∂λ⟫ = 0` plus the bridge condition."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "ChemLean.Theory.HellmannFeynman.witness_parameter_derivative",
+   "kind": "witness",
+   "detail_zh": "在 `ℝ` 上的一维配置 `A t = t • 1`、`ψ ≡ 1` 中，参数线的导数为 1；因此主定理在该配置下对 `dE = 1` 成立、对 `dE ≠ 1` 不成立 —— 主定理不是恒真命题。",
+   "detail_en": "In the one-dimensional configuration `A t = t • 1`, `ψ ≡ 1` on `ℝ`, the parameter-line derivative is 1, so the theorem holds exactly for `dE = 1` (and fails otherwise); it is not vacuous."
+  },
+  {
+   "check": "ChemLean.Theory.HellmannFeynman.witness_value",
+   "kind": "witness",
+   "detail_zh": "同一配置在 `t = 0` 处的期望值为 `0`，与 `E n 0 = 0` 一致。",
+   "detail_en": "The same configuration has expectation value `0` at `t = 0`, matching `E n 0 = 0`."
+  }
+ ],
+ "kernel_gaps": [],
+ "definition_decisions": [
+  {
+   "decision_zh": "用 `HasFDerivAt` 表示算符族的参数导数、`HasDerivAt` 表示能量导数，从而可复用 Mathlib 的 `HasDerivAt.clm_apply` 与 `HasFDerivAt.comp_hasDerivAt`。",
+   "decision_en": "Operator and energy derivatives are represented by `HasFDerivAt` and `HasDerivAt` so that Mathlib's `HasDerivAt.clm_apply` and `HasFDerivAt.comp_hasDerivAt` can be reused."
+  },
+  {
+   "decision_zh": "`IsSelfAdjoint` 以 `⟪A ψ, φ⟫ = ⟪ψ, A φ⟫` 定义（实内积空间中的对称性），与 Mathlib 的 `IsSelfAdjoint` 名词一致。",
+   "decision_en": "`IsSelfAdjoint` is defined by the symmetry identity `⟪A ψ, φ⟫ = ⟪ψ, A φ⟫` on a real inner-product space."
+  }
+ ],
+ "limitations": [
+  {
+   "limitation_zh": "本形式化不包含具体的电子多体 Hamiltonian、核排斥能或 Hartree–Fock 算符构造；能量单位换算由 `QuantityConvention` 记录。",
+   "limitation_en": "The formalization does not construct a concrete many-electron Hamiltonian, nuclear repulsion or Hartree–Fock operators; unit conversion is recorded in `QuantityConvention`."
+  }
+ ]
+}
