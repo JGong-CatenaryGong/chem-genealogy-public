@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `dba83d8b63d11cae235dc513f78c5a78745b4790`
-- Generated from commit date: `2026-12-08T08:51:53+08:00`
-- Theories: 143
-- Accepted submissions: 97
+- Source commit: `3eade1cd27523f68c2e423704f9b723f287b5855`
+- Generated from commit date: `2026-12-08T08:52:32+08:00`
+- Theories: 144
+- Accepted submissions: 98
 - Accepted relation packages: 30
 
 ## Trust and verification
@@ -433,6 +433,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_a9678c2622b73dbd4b1fc00f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000049 · 变分定理
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_b25d84f1db3acb2d6d059d42` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
 
 ### TH-000052 · Slater行列式
 
