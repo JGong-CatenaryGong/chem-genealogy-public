@@ -1,0 +1,166 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只说试探函数“well-behaved”，没有给出 $\\sum_n|c_n|^2E_n$ 收敛的条件。要把 $E_\\phi=\\langle\\phi|\\hat H|\\phi\\rangle$ 写成级数并对级数逐项估计，必须先有该级数的可和性。本工件把它保留为 `ExpansionModel` 的显式字段 `expectation_summable`，并在见证模型中由 `wellBehaved` 直接实现。",
+      "description_en": "The card only says the trial function is 'well-behaved' and gives no condition for the convergence of $\\sum_n|c_n|^2E_n$. Writing $E_\\phi=\\langle\\phi|\\hat H|\\phi\\rangle$ as a series and estimating it termwise requires summability of that series. This artefact keeps it as the explicit field `expectation_summable` of `ExpansionModel`, and the witness model realises it directly through `wellBehaved`.",
+      "affected_results": [
+        "VAR.variational_upper_bound",
+        "VAR.variational_eq_iff_ground_eigenspace",
+        "VAR.ground_eigenstate_attains",
+        "VAR.variational_eq_iff_ground_eigenstate_of_nondegenerate"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片写“等号成立当且仅当 φ 是精确基态本征函数”。当基态能级简并时该字面表述不成立：任何落在基态本征子空间内的叠加态都取到 $E_0$。本工件给出无条件的正确形式 `variational_eq_iff_ground_eigenspace`（等号当且仅当 φ 只占据与基态简并的能级），并在显式非简并假设下另给字面版本 `variational_eq_iff_ground_eigenstate_of_nondegenerate`。",
+      "description_en": "The card states 'equality holds iff φ is the exact ground-state eigenfunction'. This literal statement fails when the ground level is degenerate: any superposition inside the ground-state eigenspace attains $E_0$. This artefact gives the unconditional correct form `variational_eq_iff_ground_eigenspace` (equality iff φ occupies only levels degenerate with the ground level) and, under an explicit non-degeneracy hypothesis, the literal version `variational_eq_iff_ground_eigenstate_of_nondegenerate`.",
+      "affected_results": [
+        "VAR.variational_eq_iff_ground_eigenspace",
+        "VAR.ground_eigenstate_attains",
+        "VAR.variational_eq_iff_ground_eigenstate_of_nondegenerate"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "“精确本征函数”需要结构刻画才能进入证明：精确第 `n` 本征函数只占据第 `n` 个能级（`eigenstate_support`），并且只占据第 0 能级的态就是精确基态本征函数（`eigenstate_of_ground_support`）。卡片未给出这两条桥接前提，它们作为 `ExpansionModel` 的显式字段保留。",
+      "description_en": "'Exact eigenfunction' needs a structural characterisation before it can enter a proof: the exact `n`-th eigenfunction occupies only level `n` (`eigenstate_support`), and a state occupying only level 0 is the exact ground-state eigenfunction (`eigenstate_of_ground_support`). The card gives neither bridging premise; both are kept as explicit fields of `ExpansionModel`.",
+      "affected_results": [
+        "VAR.ground_eigenstate_attains",
+        "VAR.variational_eq_iff_ground_eigenstate_of_nondegenerate"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "基态能级非简并（`NonDegenerateGround`）是卡片字面“当且仅当”成立所需的适用域条件。无条件主定理 `variational_upper_bound` 不需要它，因此它只出现在字面版本定理的显式假设中。",
+      "description_en": "Non-degeneracy of the ground level (`NonDegenerateGround`) is the applicability condition under which the card's literal 'if and only if' holds. The unconditional main theorem `variational_upper_bound` does not need it, so it appears only as an explicit hypothesis of the literal version.",
+      "affected_results": [
+        "VAR.variational_eq_iff_ground_eigenstate_of_nondegenerate",
+        "VAR.witness_eq_iff_ground_eigenstate"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "VAR.variational_upper_bound",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "试探态按 $\\hat H$ 的本征函数完备集展开，展开系数为 `ExpansionModel.coeff`（卡片证明步骤 A1）。",
+      "试探态归一化且满足边界条件，即 `M.Admissible φ`；归一化具体为 $\\sum_n|c_n|^2=1$（字段 `norm_hasSum`）。",
+      "变分积分等于展开和，$E_\\phi=\\sum_n|c_n|^2E_n$（字段 `expectation_eq`）。",
+      "对一切 `n` 有 `energy 0 ≤ energy n`，直接复用 kernel `SpectralModel.ground_le`。",
+      "级数 $\\sum_n|c_n|^2E_n$ 可和（字段 `expectation_summable`）。"
+    ],
+    "assumptions_en": [
+      "The trial state is expanded in the complete eigenfunction set of $\\hat H$, with coefficients given by `ExpansionModel.coeff` (card proof step A1).",
+      "The trial state is normalised and satisfies the boundary conditions, i.e. `M.Admissible φ`; normalisation is $\\sum_n|c_n|^2=1$ (field `norm_hasSum`).",
+      "The variational integral equals the expansion sum, $E_\\phi=\\sum_n|c_n|^2E_n$ (field `expectation_eq`).",
+      "`energy 0 ≤ energy n` for all `n`, reusing the kernel's `SpectralModel.ground_le`.",
+      "The series $\\sum_n|c_n|^2E_n$ is summable (field `expectation_summable`)."
+    ],
+    "summary_zh": "变分定理：对任意满足问题边界条件的归一化许可试探函数 $\\phi$，变分积分 $E_\\phi=\\langle\\phi|\\hat H|\\phi\\rangle=\\int\\phi^*\\hat H\\phi\\,d\\tau$ 满足 $E_\\phi\\ge E_0$。证明即卡片自身的论证：把 $\\phi$ 按本征函数完备集展开得 $E_\\phi=\\sum_n|c_n|^2E_n$，再用 $E_n\\ge E_0$ 与 $\\sum_n|c_n|^2=1$。等号条件另由 `variational_eq_iff_ground_eigenspace`（无条件）与 `variational_eq_iff_ground_eigenstate_of_nondegenerate`（基态非简并）给出。",
+    "summary_en": "Variational theorem: for any normalised, well-behaved trial function $\\phi$ satisfying the boundary conditions, the variational integral $E_\\phi=\\langle\\phi|\\hat H|\\phi\\rangle=\\int\\phi^*\\hat H\\phi\\,d\\tau$ obeys $E_\\phi\\ge E_0$. The proof is the card's own argument: expand $\\phi$ in the complete eigenfunction set to get $E_\\phi=\\sum_n|c_n|^2E_n$, then use $E_n\\ge E_0$ and $\\sum_n|c_n|^2=1$. The equality clause is given separately by `variational_eq_iff_ground_eigenspace` (unconditional) and `variational_eq_iff_ground_eigenstate_of_nondegenerate` (non-degenerate ground level)."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对任意满足问题边界条件的归一化许可试探函数φ，变分积分 $E_{\\phi}=\\langle\\phi|\\hat{H}|\\phi\\rangle=\\int\\phi^{*}\\hat{H}\\phi d\\tau$ 满足 $E_{\\phi}\\ge E_{0}$，其中 $E_0$ 为真实基态能量。",
+      "card_statement_en": "For any normalized, well-behaved trial function φ satisfying the boundary conditions of the problem, the variational integral $E_{\\phi}=\\langle\\phi|\\hat{H}|\\phi\\rangle=\\int\\phi^{*}\\hat{H}\\phi\\,d\\tau$ obeys $E_{\\phi}\\ge E_{0}$, where $E_0$ is the true ground-state energy.",
+      "lean_declaration": "VAR.variational_upper_bound",
+      "mapping_zh": "`E_0` 映射为 `M.energy 0`，`E_φ` 映射为 `M.energyExpectation φ`（由字段 `expectation_eq` 与 $\\sum_n|c_n|^2E_n$ 绑定），“归一化许可试探函数”映射为 `M.Admissible φ`。量词范围与卡片完全一致，未加强也未削弱。",
+      "mapping_en": "`E_0` maps to `M.energy 0`, `E_φ` maps to `M.energyExpectation φ` (tied to $\\sum_n|c_n|^2E_n$ by the field `expectation_eq`), and 'normalized, well-behaved trial function' maps to `M.Admissible φ`. The quantifier range is exactly the card's, neither strengthened nor weakened."
+    },
+    {
+      "card_statement_zh": "等号成立当且仅当φ是精确基态本征函数。",
+      "card_statement_en": "Equality holds if and only if φ is the exact ground-state eigenfunction.",
+      "lean_declaration": "VAR.variational_eq_iff_ground_eigenstate_of_nondegenerate",
+      "mapping_zh": "字面映射在显式假设 `M.NonDegenerateGround` 下成立；无条件对应物是 `VAR.variational_eq_iff_ground_eigenspace`，“精确基态本征函数”由 `M.IsGroundEigenstate φ` 表达。两者都保留为可引用的定理，差异记入 `premise_gaps`。",
+      "mapping_en": "The literal mapping holds under the explicit hypothesis `M.NonDegenerateGround`; its unconditional counterpart is `VAR.variational_eq_iff_ground_eigenspace`, with 'exact ground-state eigenfunction' expressed by `M.IsGroundEigenstate φ`. Both are kept as referenceable theorems and the difference is recorded in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "证明将φ按Ĥ的本征函数完备集展开并利用一切n均有 $E_n\\ge E_0$。",
+      "card_statement_en": "The proof expands φ in the complete set of eigenfunctions of Ĥ and uses $E_n\\ge E_0$ for all n.",
+      "lean_declaration": "VAR.ExpansionModel.gap_tsum_eq",
+      "mapping_zh": "该证明步骤被形式化为恒等式 $\\sum_n|c_n|^2(E_n-E_0)=E_\\phi-E_0$；主定理即由它的右端非负推出。",
+      "mapping_en": "This proof step is formalised as the identity $\\sum_n|c_n|^2(E_n-E_0)=E_\\phi-E_0$; the main theorem follows from the nonnegativity of its right-hand side."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "VAR.witness_mixedState_strict",
+      "kind": "strict_inequality_witness",
+      "detail_zh": "在具体模型 $E_n=n+1$ 中，归一化叠加态 $c_0=3/5$、$c_1=4/5$ 给出 $E_\\phi=41/25$，而 $E_0=1$，因此 $E_0<E_\\phi$ 严格成立。主定理不是恒等式，也不是定义展开。",
+      "detail_en": "In the concrete model $E_n=n+1$, the normalised superposition $c_0=3/5$, $c_1=4/5$ gives $E_\\phi=41/25$ while $E_0=1$, so $E_0<E_\\phi$ holds strictly. The main theorem is neither an identity nor a definitional unfolding."
+    },
+    {
+      "check": "VAR.witness_groundState_attains",
+      "kind": "attainment_witness",
+      "detail_zh": "精确基态 $c_0=1$ 给出 $E_\\phi=1=E_0$，证明界是可以取到的，不是空真命题。",
+      "detail_en": "The exact ground state $c_0=1$ gives $E_\\phi=1=E_0$, showing the bound is attained and the statement is not vacuously true."
+    },
+    {
+      "check": "VAR.witness_normalization_load_bearing",
+      "kind": "hypothesis_necessity_witness",
+      "detail_zh": "态 $c_0=1/2$ 满足 `wellBehaved` 但 $\\sum_n|c_n|^2=1/4\\neq1$，此时 $E_\\phi=1/4<E_0=1$，界的结论失败。因此归一化假设确实是承重的，不能被省略。",
+      "detail_en": "The state $c_0=1/2$ is `wellBehaved` but has $\\sum_n|c_n|^2=1/4\\neq1$, and then $E_\\phi=1/4<E_0=1$, so the bound fails. The normalisation hypothesis is genuinely load-bearing and cannot be dropped."
+    },
+    {
+      "check": "VAR.witness_groundState_isGroundEigenstate",
+      "kind": "predicate_inhabitation",
+      "detail_zh": "`M.IsGroundEigenstate` 不是空谓词：`groundState` 满足它，从而 `ground_eigenstate_attains` 的前提可被实例化。",
+      "detail_en": "`M.IsGroundEigenstate` is not an empty predicate: `groundState` satisfies it, so the hypothesis of `ground_eigenstate_attains` can be instantiated."
+    },
+    {
+      "check": "VAR.witness_eq_iff_ground_eigenstate",
+      "kind": "instantiation_of_main_result",
+      "detail_zh": "字面“当且仅当”版本在具体的非简并模型上被实例化，主定理与等号刻画均非空转。",
+      "detail_en": "The literal 'if and only if' version is instantiated on the concrete non-degenerate model, so neither the main theorem nor the equality characterisation is vacuous."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "复用 kernel 的 `ChemLean.Kernel.VariationalInterface` 与 `SpectralModel`（`energy`、`ground_le`、`isGroundLevel`、`energyExpectation`、`normalized`、`wellBehaved`），本地不重写任何已有 kernel 概念；本工件只在 kernel 之上补充“本征展开”这一层。",
+      "decision_en": "Reuses the kernel's `ChemLean.Kernel.VariationalInterface` and `SpectralModel` (`energy`, `ground_le`, `isGroundLevel`, `energyExpectation`, `normalized`, `wellBehaved`) and rewrites no existing kernel concept; this artefact only adds the eigenfunction-expansion layer on top."
+    },
+    {
+      "decision_zh": "展开系数取复数 `ℂ`，占据权重用 `Complex.normSq`（$|c_n|^2$），以便与卡片中 $\\phi^*$ 的复共轭一致，同时保持权重为实非负数。",
+      "decision_en": "Expansion coefficients are complex (`ℂ`) and the occupation weight uses `Complex.normSq` ($|c_n|^2$), matching the complex conjugate $\\phi^*$ of the card while keeping the weights real and nonnegative."
+    },
+    {
+      "decision_zh": "级数一律用 `tsum`（`∑'`）与 `HasSum`/`Summable` 表达，不引入有限截断，也不假设能谱有限，从而与“本征函数完备集”的一般表述一致。",
+      "decision_en": "All series are expressed with `tsum` (`∑'`) and `HasSum`/`Summable`; no finite truncation is introduced and the spectrum is not assumed finite, matching the general wording 'complete set of eigenfunctions'."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "`energy`（$E_n$）与 `energyExpectation`（$E_\\phi$）使用同一相干能量单位（如 Hartree 或 SI 焦耳），本工件不固定换算；展开系数与占据权重无量纲。能量零点即 `energy 0`（卡片的 $E_0$），不引入标准态或温度压力参考。见证模型中取 $E_n=n+1$，故 $E_0=1$。",
+    "units_conventions_en": "`energy` ($E_n$) and `energyExpectation` ($E_\\phi$) share one coherent energy unit (e.g. hartree or SI joule) without a fixed conversion; coefficients and weights are dimensionless. The energy zero is `energy 0` (the card's $E_0$), and no standard state or temperature/pressure reference is introduced. The witness model takes $E_n=n+1$, so $E_0=1$."
+  },
+  "bridge_targets": [
+    {
+      "target_zh": "Hartree–Fock 与线性变分法：把 `ExpansionModel` 中的 `coeff` 换成有限基组系数、把 `energyExpectation` 换成矩阵元后，`variational_upper_bound` 即给出这些方法的能量上界。",
+      "target_en": "Hartree–Fock and the linear variation method: replacing `coeff` by finite-basis coefficients and `energyExpectation` by matrix elements turns `variational_upper_bound` into the energy upper bound for those methods."
+    },
+    {
+      "target_zh": "Rayleigh–Schrödinger 微扰论：`NonDegenerateGround` 与 kernel 的 `PerturbationInterface` 共享同一非简并前提，可直接对接。",
+      "target_en": "Rayleigh–Schrödinger perturbation theory: `NonDegenerateGround` shares the non-degeneracy premise with the kernel's `PerturbationInterface` and can be connected directly."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "本工件不形式化算符 $\\hat H$、Hilbert 空间内积或积分测度；卡片中的 $\\int\\phi^*\\hat H\\phi\\,d\\tau$ 通过 `energyExpectation` 与展开式 `expectation_eq` 表达，积分本身未被构造。",
+      "limitation_en": "This artefact does not formalise the operator $\\hat H$, the Hilbert-space inner product or the integration measure; the card's $\\int\\phi^*\\hat H\\phi\\,d\\tau$ is expressed through `energyExpectation` and the expansion identity `expectation_eq`, and the integral itself is not constructed."
+    },
+    {
+      "limitation_zh": "“well-behaved”与边界条件未被展开为具体的函数空间条件；它们由 kernel 谓词 `wellBehaved` 承载，其内容由具体模型决定（见证中为加权级数可和）。",
+      "limitation_en": "'Well-behaved' and the boundary conditions are not spelled out as conditions on a concrete function space; they are carried by the kernel predicate `wellBehaved`, whose content is fixed by the concrete model (in the witness, summability of the weighted series)."
+    },
+    {
+      "limitation_zh": "基态简并时，卡片字面的“当且仅当”不成立；本工件以 `variational_eq_iff_ground_eigenspace` 取代之，并把字面版本置于显式非简并假设之下。",
+      "limitation_en": "When the ground level is degenerate the card's literal 'if and only if' fails; this artefact replaces it with `variational_eq_iff_ground_eigenspace` and places the literal version under an explicit non-degeneracy hypothesis."
+    }
+  ]
+}
