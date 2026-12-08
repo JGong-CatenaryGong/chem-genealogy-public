@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `944624f807df340f9b7bc20c72e943b9c64964ff`
-- Generated from commit date: `2026-12-08T20:51:20+08:00`
-- Theories: 173
-- Accepted submissions: 127
+- Source commit: `4c50e8558a5ae13a9ce99153bf16c9c2aadb00f5`
+- Generated from commit date: `2026-12-08T20:51:39+08:00`
+- Theories: 174
+- Accepted submissions: 128
 - Accepted relation packages: 40
 
 ## Trust and verification
@@ -982,6 +982,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8b59303217775ff45bd80bfa` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
+
+### TH-000134 · Flory–Stockmayer凝胶化判据
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ec63a2c07a0a0928c46a9d88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000135 · Zimm–Bragg螺旋-线圈转移矩阵模型
 
