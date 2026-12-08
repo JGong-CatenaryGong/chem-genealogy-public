@@ -1,0 +1,702 @@
+{
+  "abbreviation": "OBSS",
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "2.4.5",
+    "model_id": "deepseek-v4.1-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_log": "logs/axioms_audit.log",
+    "audit_result_en": "All 26 audited declarations (including the primary theorem, auxiliary lemmas, and non-vacuity witnesses) depend only on `[propext, Classical.choice, Quot.sound]`; no project-defined axiom occurs.",
+    "audit_result_zh": "全部 26 个被审计声明（含主定理、辅助引理与非空性见证）只依赖 `[propext, Classical.choice, Quot.sound]`；未出现项目自定义公理。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ],
+    "scan_log": "logs/forbidden_scan.log"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "OBSS.steady_state_population_core",
+      "OBSS.explicitState_isSteadyState",
+      "OBSS.steady_state_exists_nonzero",
+      "OBSS.steady_state_exists_core",
+      "OBSS.excitedPopulation_den_pos",
+      "OBSS.excitedPopulation_nonneg_core",
+      "OBSS.excitedPopulation_lt_half_core",
+      "OBSS.excitedPopulation_le_half_core",
+      "OBSS.excitedPopulation_zero_core",
+      "OBSS.resonantPopulation_eq_sq_core",
+      "OBSS.resonantPopulationSq_mono_core",
+      "OBSS.resonantPopulationSq_strictMono_core",
+      "OBSS.resonantPopulationSq_tendsto_half_core",
+      "OBSS.excitedPopulation_lorentzian_core",
+      "OBSS.excitedPopulation_detuning_le_core",
+      "OBSS.excitedPopulation_detuning_eq_iff_core",
+      "OBSS.power_broadening_core",
+      "OBSS.halfWidthHalfMaximum_sq_core",
+      "OBSS.detuning_half_maximum_iff_core",
+      "OBSS.halfWidthHalfMaximum_mono_core",
+      "OBSS.resonantPopulation_eq_saturation_core",
+      "OBSS.excitedPopulation_eq_saturation_core",
+      "OBSS.resonant_population_monotone_in_rabi_sq",
+      "OBSS.halfWidthHalfMaximum_sq",
+      "OBSS.halfWidthHalfMaximum_mono"
+    ],
+    "definitions": [
+      "OBSS.BlochState",
+      "OBSS.IsSteadyState",
+      "OBSS.excitedPopulation",
+      "OBSS.resonantPopulation",
+      "OBSS.resonantPopulationSq",
+      "OBSS.saturationParameter",
+      "OBSS.halfWidthHalfMaximum",
+      "OBSS.explicitState"
+    ],
+    "main_theorems": [
+      "OBSS.steady_state_population",
+      "OBSS.steady_state_exists",
+      "OBSS.excited_population_nonneg",
+      "OBSS.excited_population_le_half",
+      "OBSS.excited_population_lt_half",
+      "OBSS.excited_population_resonance",
+      "OBSS.resonant_population_monotone",
+      "OBSS.resonant_population_strictMono",
+      "OBSS.resonant_population_tendsto_half",
+      "OBSS.excited_population_lorentzian",
+      "OBSS.detuning_max",
+      "OBSS.detuning_max_eq_iff",
+      "OBSS.power_broadening",
+      "OBSS.detuning_half_maximum",
+      "OBSS.resonant_population_eq_saturation",
+      "OBSS.excited_population_eq_saturation"
+    ],
+    "nontriviality_checks": [
+      "OBSS.steady_state_witness",
+      "OBSS.steady_state_exists_witness",
+      "OBSS.excited_population_bounds_witness",
+      "OBSS.power_broadening_witness",
+      "OBSS.detuning_max_witness",
+      "OBSS.resonant_monotone_witness",
+      "OBSS.resonant_approach_witness"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Basic.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The population decay rate is strictly positive: `0 < Γ`. This is the card's explicit condition `Γ > 0`.",
+        "statement_zh": "布居衰减率严格为正：`0 < Γ`。这是卡片明确要求的 `Γ > 0`。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The coherence decay rate is exactly `Γ/2`, i.e. radiative damping only, with no pure dephasing.",
+        "statement_zh": "相干衰减率恰为 `Γ/2`，即只含辐射阻尼，无纯退相。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "No incoherent pumping, and the two-level populations have unit trace: the ground-state population is `1 - rhoEE`.",
+        "statement_zh": "无不相干泵浦，且二能级布居取单位迹：基态布居为 `1 - rhoEE`。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "Standard radiative Bloch convention: Rabi coupling `Ω/2`, detuning `Δ`, rotating-wave approximation; the sign convention makes the drive term in the population equation `-Ω v`, so that the steady-state solution reproduces the card's formula.",
+        "statement_zh": "采用标准辐射 Bloch 约定：Rabi 耦合为 `Ω/2`，失谐为 `Δ`，旋转波近似；符号约定使布居方程的驱动项为 `-Ω v`，从而使稳态解复现卡片公式。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The state under consideration is an algebraic steady state: the right-hand sides of the three real optical Bloch equations vanish simultaneously.",
+        "statement_zh": "所考虑的状态是代数稳态：三个实光学 Bloch 方程的右端同时为零。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "`Ω` and `Δ` are finite real parameters; `Ω` is read as an angular frequency and may be negative or zero, and the card's monotonicity and limit use `Ω²` as the variable.",
+        "statement_zh": "`Ω` 与 `Δ` 为有限实参数；`Ω` 按角频率解读并可为负或零，卡片中的单调性与极限以 `Ω²` 为变量。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A3",
+          "A4"
+        ],
+        "name": "OBSS.BlochState",
+        "reference_state_en": "Rotating frame; the ground-state population is `1 - rhoEE`, i.e. unit trace.",
+        "reference_state_zh": "旋转坐标系；基态布居取 `1 - rhoEE`，即单位迹。",
+        "role_en": "Real two-level Bloch state in the rotating frame: `rhoEE` is the excited-state population, while `coherenceRe` and `coherenceIm` are the real and imaginary parts of the rotating-frame coherence.",
+        "role_zh": "旋转坐标系中的实二能级 Bloch 态：`rhoEE` 是激发态布居，`coherenceRe` 与 `coherenceIm` 是旋转坐标系相干量的实部与虚部。",
+        "signature": "structure BlochState where rhoEE : ℝ; coherenceRe : ℝ; coherenceIm : ℝ",
+        "units_en": "All three fields are dimensionless reals; the physical reading requires `0 ≤ rhoEE ≤ 1`, but this bound is not a structure field and is derived from the steady-state equations together with `Γ > 0`.",
+        "units_zh": "三个字段都是无量纲实数；物理读法要求 `0 ≤ rhoEE ≤ 1`，但该界不作为结构字段，而由稳态方程与 `Γ > 0` 推出。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "name": "OBSS.IsSteadyState",
+        "reference_state_en": "Rotating frame; `Δ = 0` is resonance.",
+        "reference_state_zh": "旋转坐标系；`Δ = 0` 为共振。",
+        "role_en": "Algebraic condition that the three real optical Bloch equations vanish in the standard radiative convention: population equation, coherence real-part equation and imaginary-part equation; coherence decay is `Γ/2`, Rabi coupling is `Ω/2`, with no pure dephasing, no incoherent pumping and unit trace.",
+        "role_zh": "标准辐射约定下三个实光学 Bloch 方程右端为零的代数条件：布居方程、相干量实部方程与虚部方程；相干衰减率为 `Γ/2`，Rabi 耦合为 `Ω/2`，无纯退相、无不相干泵浦、单位迹。",
+        "signature": "def IsSteadyState (Γ Ω Δ : ℝ) (s : BlochState) : Prop",
+        "units_en": "`Γ`, `Ω`, `Δ` are read as angular frequencies (rad/s); the three fields of `s` are dimensionless.",
+        "units_zh": "`Γ`、`Ω`、`Δ` 按角频率（rad/s）解读；`s` 的三个字段无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A5",
+          "A6"
+        ],
+        "name": "OBSS.excitedPopulation",
+        "reference_state_en": "`Δ = 0` is resonance; at `Ω = 0` the population is zero.",
+        "reference_state_zh": "`Δ = 0` 为共振；`Ω = 0` 时布居为零。",
+        "role_en": "Card's closed-form steady-state excited population `ρ_ee = Ω²/(Γ² + 4Δ² + 2Ω²)`.",
+        "role_zh": "卡片给出的稳态激发态布居闭式 `ρ_ee = Ω²/(Γ² + 4Δ² + 2Ω²)`。",
+        "signature": "def excitedPopulation (Γ Ω Δ : ℝ) : ℝ",
+        "units_en": "`Γ`, `Ω`, `Δ` in angular frequency (rad/s); the result is dimensionless. Since numerator and denominator are frequency-squared, no `ħ` appears in the formula.",
+        "units_zh": "`Γ`、`Ω`、`Δ` 用角频率（rad/s）；返回值无量纲。因为分子与分母都是频率平方，公式中不出现 `ħ`。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "OBSS.resonantPopulation",
+        "reference_state_en": "Zero-detuning resonance.",
+        "reference_state_zh": "零失谐共振。",
+        "role_en": "Resonant value `Ω²/(Γ² + 2Ω²)`, the closed form of `excitedPopulation Γ Ω 0`.",
+        "role_zh": "共振值 `Ω²/(Γ² + 2Ω²)`，即 `excitedPopulation Γ Ω 0` 的闭式。",
+        "signature": "def resonantPopulation (Γ Ω : ℝ) : ℝ",
+        "units_en": "`Γ`, `Ω` in angular frequency (rad/s); the result is dimensionless.",
+        "units_zh": "`Γ`、`Ω` 用角频率（rad/s）；返回值无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "OBSS.resonantPopulationSq",
+        "reference_state_en": "`x = Ω² ≥ 0`; `x = 0` corresponds to zero drive.",
+        "reference_state_zh": "`x = Ω² ≥ 0`；`x = 0` 对应零驱动。",
+        "role_en": "Resonant population as a function of squared Rabi frequency `x = Ω²`: `x/(Γ² + 2x)`; the card's monotonicity and limit in `Ω²` act directly on this function.",
+        "role_zh": "把共振布居写成平方 Rabi 频率 `x = Ω²` 的函数 `x/(Γ² + 2x)`；卡片关于 `Ω²` 的单调性与极限直接作用于此函数。",
+        "signature": "def resonantPopulationSq (Γ x : ℝ) : ℝ",
+        "units_en": "`Γ` and `√x` in angular frequency (rad/s); the result is dimensionless.",
+        "units_zh": "`Γ` 与 `√x` 用角频率（rad/s）；返回值无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "OBSS.saturationParameter",
+        "reference_state_en": "`s = 0` corresponds to zero drive; `s → ∞` corresponds to strong-drive saturation.",
+        "reference_state_zh": "`s = 0` 对应零驱动；`s → ∞` 对应强驱动饱和。",
+        "role_en": "Standard radiative saturation parameter `s = 2Ω²/Γ²`; used to write the closed forms as `ρ_res = s/(2(1+s))` and `ρ_ee = (s/2)/(1 + s + 4Δ²/Γ²)`.",
+        "role_zh": "标准辐射饱和参数 `s = 2Ω²/Γ²`；用于把闭式写成 `ρ_res = s/(2(1+s))` 与 `ρ_ee = (s/2)/(1 + s + 4Δ²/Γ²)`。",
+        "signature": "def saturationParameter (Γ Ω : ℝ) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "OBSS.halfWidthHalfMaximum",
+        "reference_state_en": "Half-maximum position relative to the resonant peak `Δ = 0`.",
+        "reference_state_zh": "相对于共振峰 `Δ = 0` 的半高位置。",
+        "role_en": "Detuning half-width at half maximum `√(Γ² + 2Ω²)/2`; the `2Ω²` term in the denominator is the power-broadening contribution.",
+        "role_zh": "失谐半高半宽 `√(Γ² + 2Ω²)/2`；分母中的 `2Ω²` 项即功率展宽贡献。",
+        "signature": "def halfWidthHalfMaximum (Γ Ω : ℝ) : ℝ",
+        "units_en": "Same angular-frequency unit (rad/s) as `Γ` and `Ω`.",
+        "units_zh": "与 `Γ`、`Ω` 相同的角频率单位（rad/s）。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "name": "OBSS.explicitState",
+        "reference_state_en": "Requires `Ω ≠ 0`; the `Ω = 0` case is handled by the ground state `⟨0,0,0⟩` in `steady_state_exists`.",
+        "reference_state_zh": "要求 `Ω ≠ 0`；`Ω = 0` 的情形由 `steady_state_exists` 中的基态 `⟨0,0,0⟩` 处理。",
+        "role_en": "Explicit steady-state coherence for nonzero drive: `rhoEE = excitedPopulation Γ Ω Δ`, `u = 2Δ rhoEE/Ω`, `v = -Γ rhoEE/Ω`; used to prove existence and rule out a vacuous reading.",
+        "role_zh": "非零驱动下的显式稳态相干量构造：`rhoEE = excitedPopulation Γ Ω Δ`，`u = 2Δ rhoEE/Ω`，`v = -Γ rhoEE/Ω`；用于证明存在性并排除空陈述。",
+        "signature": "noncomputable def explicitState (Γ Ω Δ : ℝ) : BlochState",
+        "units_en": "Same as `BlochState`: all three fields are dimensionless.",
+        "units_zh": "与 `BlochState` 相同：三个字段无量纲。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`s` satisfies the standard radiative steady optical Bloch equations (assumptions A2–A5).",
+          "`Ω`, `Δ` are real parameters (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`s` 满足标准辐射稳态光学 Bloch 方程（假设 A2–A5）。",
+          "`Ω`、`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.steady_state_population",
+        "proof_type_en": "Theorem (closed proof); eliminates the coherence components `u`, `v` from the three steady-state equations, derives `ρ_ee(Γ² + 4Δ² + 2Ω²) = Ω²`, and divides by the positive denominator. Not a definitional unfolding.",
+        "proof_type_zh": "定理（完整证明）；从三个稳态方程中消去相干分量 `u`、`v`，推出 `ρ_ee(Γ² + 4Δ² + 2Ω²) = Ω²`，再除以正分母。不是定义展开。",
+        "relation_relevant": true,
+        "role_en": "Primary result: identifies the excited population of any steady optical Bloch state with the card's closed form.",
+        "role_zh": "主结果：把稳态光学 Bloch 方程的解与卡片闭式布居等同起来。",
+        "signature": "(Γ Ω Δ : ℝ) → 0 < Γ → (s : BlochState) → IsSteadyState Γ Ω Δ s → s.rhoEE = excitedPopulation Γ Ω Δ",
+        "summary_en": "For `Γ > 0` and any steady state `s`, `s.rhoEE = Ω²/(Γ² + 4Δ² + 2Ω²)`.",
+        "summary_zh": "对 `Γ > 0` 与任意稳态 `s`，`s.rhoEE = Ω²/(Γ² + 4Δ² + 2Ω²)`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "Standard radiative steady-state equations (assumptions A2–A5).",
+          "`Ω`, `Δ` are real parameters (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "标准辐射稳态方程（假设 A2–A5）。",
+          "`Ω`、`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.steady_state_exists",
+        "proof_type_en": "Theorem (closed proof); for `Ω ≠ 0` uses the explicit construction `explicitState`, and for `Ω = 0` takes the ground state `⟨0,0,0⟩` and simplifies.",
+        "proof_type_zh": "定理（完整证明）；`Ω ≠ 0` 时由 `explicitState` 显式构造，`Ω = 0` 时取基态 `⟨0,0,0⟩` 并化简。",
+        "relation_relevant": true,
+        "role_en": "Non-vacuity result: for every positive decay rate and all real drive/detuning, at least one steady state with the card's population exists.",
+        "role_zh": "非空性结果：对每个正衰减率和所有实驱动/失谐，至少存在一个具有卡片布居的稳态。",
+        "signature": "(Γ Ω Δ : ℝ) → 0 < Γ → ∃ s : BlochState, IsSteadyState Γ Ω Δ s ∧ s.rhoEE = excitedPopulation Γ Ω Δ",
+        "summary_en": "For `Γ > 0` and all real `Ω, Δ`, there is a `BlochState` satisfying the steady-state equations with `rhoEE = Ω²/(Γ² + 4Δ² + 2Ω²)`.",
+        "summary_zh": "对 `Γ > 0` 与所有实 `Ω, Δ`，存在满足稳态方程且 `rhoEE = Ω²/(Γ² + 4Δ² + 2Ω²)` 的 `BlochState`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω`, `Δ` are real parameters (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω`、`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.excited_population_nonneg",
+        "proof_type_en": "Theorem (closed proof); the numerator `Ω² ≥ 0` and the denominator is proved positive by `positivity`.",
+        "proof_type_zh": "定理（完整证明）；分子 `Ω² ≥ 0`，分母由 `positivity` 证明为正。",
+        "relation_relevant": true,
+        "role_en": "Nonnegativity of the population.",
+        "role_zh": "布居非负性。",
+        "signature": "(Γ Ω Δ : ℝ) → 0 < Γ → 0 ≤ excitedPopulation Γ Ω Δ",
+        "summary_en": "The closed-form population is nonnegative.",
+        "summary_zh": "闭式布居非负。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω`, `Δ` are real parameters (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω`、`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.excited_population_le_half",
+        "proof_type_en": "Theorem (closed proof); follows directly from the strict bound `ρ < 1/2`.",
+        "proof_type_zh": "定理（完整证明）；由严格界 `ρ < 1/2` 直接得到。",
+        "relation_relevant": true,
+        "role_en": "Literal `≤` version of the card's statement that the population never exceeds `1/2` for finite drive.",
+        "role_zh": "卡片“有限驱动下永不超过 `1/2`”的字面 `≤` 版本。",
+        "signature": "(Γ Ω Δ : ℝ) → 0 < Γ → excitedPopulation Γ Ω Δ ≤ 1 / 2",
+        "summary_en": "For `Γ > 0`, `ρ_ee ≤ 1/2`.",
+        "summary_zh": "对 `Γ > 0`，`ρ_ee ≤ 1/2`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω`, `Δ` are real parameters (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω`、`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.excited_population_lt_half",
+        "proof_type_en": "Theorem (closed proof); reduces `Ω²/(D) < 1/2` to `2Ω² < D` and uses `Γ² > 0` and `Δ² ≥ 0`.",
+        "proof_type_zh": "定理（完整证明）；将 `Ω²/(D) < 1/2` 化为 `2Ω² < D`，并用 `Γ² > 0` 与 `Δ² ≥ 0` 证明。",
+        "relation_relevant": true,
+        "role_en": "Strict upper bound for finite drive; the saturation limit is approached only asymptotically.",
+        "role_zh": "有限驱动的严格上界；饱和极限只能渐近达到 `1/2`。",
+        "signature": "(Γ Ω Δ : ℝ) → 0 < Γ → excitedPopulation Γ Ω Δ < 1 / 2",
+        "summary_en": "For `Γ > 0` and all real `Ω, Δ`, `ρ_ee < 1/2`.",
+        "summary_zh": "对 `Γ > 0` 与所有实 `Ω, Δ`，`ρ_ee < 1/2`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ`, `Ω` are real parameters (`Γ > 0` is used in the subsequent quantitative results)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ`、`Ω` 为实参数（`Γ > 0` 在后续定量结果中使用）。"
+        ],
+        "name": "OBSS.excited_population_resonance",
+        "proof_type_en": "Theorem (closed proof); unfolds the definitions and simplifies `4·0² = 0` by `ring_nf`.",
+        "proof_type_zh": "定理（完整证明）；展开定义并用 `ring_nf` 化简 `4·0² = 0`。",
+        "relation_relevant": true,
+        "role_en": "Resonant-value formula `Ω²/(Γ² + 2Ω²)`.",
+        "role_zh": "共振值公式 `Ω²/(Γ² + 2Ω²)`。",
+        "signature": "(Γ Ω : ℝ) → excitedPopulation Γ Ω 0 = resonantPopulation Γ Ω",
+        "summary_en": "At `Δ = 0`, the closed form reduces to `Ω²/(Γ² + 2Ω²)`.",
+        "summary_zh": "在 `Δ = 0` 处，闭式化为 `Ω²/(Γ² + 2Ω²)`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "The variable is `x = Ω² ≥ 0` (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "自变量为 `x = Ω² ≥ 0`（假设 A6）。"
+        ],
+        "name": "OBSS.resonant_population_monotone",
+        "proof_type_en": "Theorem (closed proof); cross-multiplies to `x ≤ y` and uses positive denominators with `nlinarith`.",
+        "proof_type_zh": "定理（完整证明）；交叉相乘后化为 `x ≤ y`，用正分母与 `nlinarith` 证明。",
+        "relation_relevant": true,
+        "role_en": "Order-theoretic form of the card's monotone increase in `Ω²`.",
+        "role_zh": "卡片“随 `Ω²` 单调增加”的序关系形式。",
+        "signature": "(Γ : ℝ) → 0 < Γ → MonotoneOn (resonantPopulationSq Γ) (Set.Ici 0)",
+        "summary_en": "`resonantPopulationSq Γ` is monotone on `[0, ∞)`.",
+        "summary_zh": "`resonantPopulationSq Γ` 在 `[0, ∞)` 上单调。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "The variable is `x = Ω² ≥ 0` (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "自变量为 `x = Ω² ≥ 0`（假设 A6）。"
+        ],
+        "name": "OBSS.resonant_population_strictMono",
+        "proof_type_en": "Theorem (closed proof); after cross-multiplication it needs `Γ² > 0`, obtained from `Γ > 0`, and then `nlinarith`.",
+        "proof_type_zh": "定理（完整证明）；交叉相乘后需要 `Γ² > 0`，由 `Γ > 0` 得到，再用 `nlinarith`。",
+        "relation_relevant": true,
+        "role_en": "Strict monotonicity: larger `Ω²` gives a strictly larger resonant population.",
+        "role_zh": "严格单调性：更大的 `Ω²` 给出严格更大的共振布居。",
+        "signature": "(Γ : ℝ) → 0 < Γ → StrictMonoOn (resonantPopulationSq Γ) (Set.Ici 0)",
+        "summary_en": "`resonantPopulationSq Γ` is strictly monotone on `[0, ∞)`.",
+        "summary_zh": "`resonantPopulationSq Γ` 在 `[0, ∞)` 上严格单调。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "The limit variable is `x = Ω² → ∞` (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "极限变量为 `x = Ω² → ∞`（假设 A6）。"
+        ],
+        "name": "OBSS.resonant_population_tendsto_half",
+        "proof_type_en": "Theorem (closed proof); rewrites the function as `1/2 - (Γ²/2)/(Γ² + 2x)`; the denominator tends to `atTop`, so the difference tends to zero.",
+        "proof_type_zh": "定理（完整证明）；把函数改写为 `1/2 - (Γ²/2)/(Γ² + 2x)`，分母趋于 `atTop`，故差趋于零。",
+        "relation_relevant": true,
+        "role_en": "Saturation limit: as `Ω² → ∞` the population tends to `1/2`.",
+        "role_zh": "饱和极限：`Ω² → ∞` 时布居趋于 `1/2`。",
+        "signature": "(Γ : ℝ) → 0 < Γ → Tendsto (resonantPopulationSq Γ) atTop (nhds (1/2))",
+        "summary_en": "`Tendsto (resonantPopulationSq Γ) atTop (nhds (1/2))`.",
+        "summary_zh": "`Tendsto (resonantPopulationSq Γ) atTop (nhds (1/2))`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω`, `Δ` are real parameters (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω`、`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.excited_population_lorentzian",
+        "proof_type_en": "Theorem (closed proof); unfolds the definitions and proves the identity with `field_simp` and `ring`.",
+        "proof_type_zh": "定理（完整证明）；展开定义并用 `field_simp`、`ring` 证明恒等式。",
+        "relation_relevant": true,
+        "role_en": "Lorentzian line shape: the detuning dependence is `1/(Γ² + 2Ω² + 4Δ²)`.",
+        "role_zh": "Lorentz 线型：失谐依赖为 `1/(Γ² + 2Ω² + 4Δ²)`。",
+        "signature": "(Γ Ω Δ : ℝ) → 0 < Γ → excitedPopulation Γ Ω Δ = excitedPopulation Γ Ω 0 * (Γ² + 2Ω²) / (Γ² + 2Ω² + 4Δ²)",
+        "summary_en": "`ρ(Δ) = ρ(0) · (Γ² + 2Ω²)/(Γ² + 2Ω² + 4Δ²)`.",
+        "summary_zh": "`ρ(Δ) = ρ(0) · (Γ² + 2Ω²)/(Γ² + 2Ω² + 4Δ²)`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω`, `Δ` are real parameters (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω`、`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.detuning_max",
+        "proof_type_en": "Theorem (closed proof); compares positive denominators with the same numerator and uses `Δ² ≥ 0`.",
+        "proof_type_zh": "定理（完整证明）；同分子下比较正分母，使用 `Δ² ≥ 0`。",
+        "relation_relevant": true,
+        "role_en": "At fixed drive the maximum over real detuning is at `Δ = 0`.",
+        "role_zh": "固定驱动下实失谐上的最大值在 `Δ = 0`。",
+        "signature": "(Γ Ω : ℝ) → 0 < Γ → (Δ : ℝ) → excitedPopulation Γ Ω Δ ≤ excitedPopulation Γ Ω 0",
+        "summary_en": "For all real `Δ`, `ρ(Δ) ≤ ρ(0)`.",
+        "summary_zh": "对所有实 `Δ`，`ρ(Δ) ≤ ρ(0)`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω ≠ 0` (nonzero drive; for `Ω = 0` the whole detuning axis is maximal).",
+          "`Δ` is a real parameter (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω ≠ 0`（非零驱动；`Ω = 0` 时整个失谐轴都是最大值）。",
+          "`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.detuning_max_eq_iff",
+        "proof_type_en": "Theorem (closed proof); cross-multiplies with `div_eq_div_iff`, cancels `Ω² ≠ 0`, and obtains `Δ² = 0`.",
+        "proof_type_zh": "定理（完整证明）；用 `div_eq_div_iff` 交叉相乘并消去 `Ω² ≠ 0`，得到 `Δ² = 0`。",
+        "relation_relevant": true,
+        "role_en": "Uniqueness of the maximizer for nonzero drive.",
+        "role_zh": "非零驱动下最大值的唯一性。",
+        "signature": "(Γ Ω : ℝ) → 0 < Γ → Ω ≠ 0 → (Δ : ℝ) → (excitedPopulation Γ Ω Δ = excitedPopulation Γ Ω 0 ↔ Δ = 0)",
+        "summary_en": "For `Ω ≠ 0`, `ρ(Δ) = ρ(0)` if and only if `Δ = 0`.",
+        "summary_zh": "当 `Ω ≠ 0` 时，`ρ(Δ) = ρ(0)` 当且仅当 `Δ = 0`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω ≠ 0` (the half-maximum condition involves `Ω²`).",
+          "`Δ` is a real parameter (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω ≠ 0`（半高条件的分母含有 `Ω²`）。",
+          "`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.power_broadening",
+        "proof_type_en": "Theorem (closed proof); cross-multiplies the half-maximum equality, cancels `Ω² ≠ 0`, and obtains `4Δ² = Γ² + 2Ω²`.",
+        "proof_type_zh": "定理（完整证明）；把半高等式交叉相乘并消去 `Ω² ≠ 0`，得到 `4Δ² = Γ² + 2Ω²`。",
+        "relation_relevant": true,
+        "role_en": "Power broadening: the half-maximum detuning satisfies `4Δ² = Γ² + 2Ω²`, where `2Ω²` is the power-broadening term.",
+        "role_zh": "功率展宽：半高失谐满足 `4Δ² = Γ² + 2Ω²`，其中 `2Ω²` 是功率展宽项。",
+        "signature": "(Γ Ω : ℝ) → 0 < Γ → Ω ≠ 0 → (Δ : ℝ) → (excitedPopulation Γ Ω Δ = resonantPopulation Γ Ω / 2 ↔ 4Δ² = Γ² + 2Ω²)",
+        "summary_en": "`ρ(Δ) = ρ_res/2 ↔ 4Δ² = Γ² + 2Ω²`.",
+        "summary_zh": "`ρ(Δ) = ρ_res/2 ↔ 4Δ² = Γ² + 2Ω²`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω ≠ 0` (the half-maximum positions are nondegenerate).",
+          "`Δ` is a real parameter (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω ≠ 0`（半高位置非退化）。",
+          "`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.detuning_half_maximum",
+        "proof_type_en": "Theorem (closed proof); combines the half-maximum condition with `halfWidthHalfMaximum² = (Γ² + 2Ω²)/4` to get `Δ² = HWHM²`, then splits the square equality.",
+        "proof_type_zh": "定理（完整证明）；由半高条件与 `halfWidthHalfMaximum² = (Γ² + 2Ω²)/4` 得到 `Δ² = HWHM²`，再用平方相等分解。",
+        "relation_relevant": true,
+        "role_en": "The half-maximum positions are exactly `±√(Γ² + 2Ω²)/2`.",
+        "role_zh": "半高位置恰为 `±√(Γ² + 2Ω²)/2`。",
+        "signature": "(Γ Ω : ℝ) → 0 < Γ → Ω ≠ 0 → (Δ : ℝ) → (excitedPopulation Γ Ω Δ = resonantPopulation Γ Ω / 2 ↔ Δ = halfWidthHalfMaximum Γ Ω ∨ Δ = -halfWidthHalfMaximum Γ Ω)",
+        "summary_en": "`ρ(Δ) = ρ_res/2 ↔ Δ = ±√(Γ² + 2Ω²)/2`.",
+        "summary_zh": "`ρ(Δ) = ρ_res/2 ↔ Δ = ±√(Γ² + 2Ω²)/2`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω` is a real parameter (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.resonant_population_eq_saturation",
+        "proof_type_en": "Theorem (closed proof); unfolds `s = 2Ω²/Γ²` and simplifies with `field_simp`.",
+        "proof_type_zh": "定理（完整证明）；展开 `s = 2Ω²/Γ²` 并用 `field_simp` 化简。",
+        "relation_relevant": true,
+        "role_en": "Resonant population in terms of the saturation parameter: `ρ_res = s/(2(1+s))`.",
+        "role_zh": "用饱和参数表示共振布居：`ρ_res = s/(2(1+s))`。",
+        "signature": "(Γ Ω : ℝ) → 0 < Γ → resonantPopulation Γ Ω = saturationParameter Γ Ω / (2 * (1 + saturationParameter Γ Ω))",
+        "summary_en": "`ρ_res = s/(2(1+s))`, where `s = 2Ω²/Γ²`.",
+        "summary_zh": "`ρ_res = s/(2(1+s))`，其中 `s = 2Ω²/Γ²`。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Γ > 0` (assumption A1).",
+          "`Ω`, `Δ` are real parameters (assumption A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ > 0`（假设 A1）。",
+          "`Ω`、`Δ` 为实参数（假设 A6）。"
+        ],
+        "name": "OBSS.excited_population_eq_saturation",
+        "proof_type_en": "Theorem (closed proof); unfolds `s` and simplifies by cross-multiplication; positivity of the denominator follows from `Γ > 0`.",
+        "proof_type_zh": "定理（完整证明）；展开 `s` 并交叉化简，分母正性由 `Γ > 0` 保证。",
+        "relation_relevant": true,
+        "role_en": "Full closed form in terms of the saturation parameter: `ρ = (s/2)/(1 + s + 4Δ²/Γ²)`.",
+        "role_zh": "用饱和参数表示完整闭式：`ρ = (s/2)/(1 + s + 4Δ²/Γ²)`。",
+        "signature": "(Γ Ω Δ : ℝ) → 0 < Γ → excitedPopulation Γ Ω Δ = (saturationParameter Γ Ω / 2) / (1 + saturationParameter Γ Ω + 4Δ²/Γ²)",
+        "summary_en": "`ρ_ee = (s/2)/(1 + s + 4Δ²/Γ²)`, where `s = 2Ω²/Γ²`.",
+        "summary_zh": "`ρ_ee = (s/2)/(1 + s + 4Δ²/Γ²)`，其中 `s = 2Ω²/Γ²`。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Population decay rate with `0 < Γ`; angular frequency (rad/s).",
+        "constraint_zh": "布居衰减率，满足 `0 < Γ`；角频率（rad/s）。",
+        "name": "Γ",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Rabi frequency, a finite real number that may be negative or zero; angular frequency (rad/s). Monotonicity and the limit use `Ω²` as the variable.",
+        "constraint_zh": "Rabi 频率，有限实数，可为负或零；角频率（rad/s）。单调性与极限以 `Ω²` 为变量。",
+        "name": "Ω",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Detuning, any finite real number, possibly negative; angular frequency (rad/s). `Δ = 0` denotes resonance.",
+        "constraint_zh": "失谐，任意有限实数，可为负；角频率（rad/s）。`Δ = 0` 表示共振。",
+        "name": "Δ",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "An arbitrary steady state in the primary theorem, satisfying `IsSteadyState Γ Ω Δ s`; its three fields are dimensionless.",
+        "constraint_zh": "主定理中的任意稳态，满足 `IsSteadyState Γ Ω Δ s`；其三个字段无量纲。",
+        "name": "s",
+        "type": "OBSS.BlochState"
+      }
+    ],
+    "units_conventions_en": "`Γ`, `Ω`, `Δ` are read as angular frequencies (rad/s or equivalently s⁻¹); `ρ_ee`, `u`, `v`, the saturation parameter `s`, and all probabilities/ratios are dimensionless. No `ħ` appears because numerator and denominator are ratios of frequency-squared quantities. No numerical parameters are fixed and no non-SI unit conversion is performed.",
+    "units_conventions_zh": "`Γ`、`Ω`、`Δ` 均按角频率（rad/s 或等价的 s⁻¹）解读；`ρ_ee`、`u`、`v`、饱和参数 `s` 与所有概率/比值无量纲。公式中不出现 `ħ`，因为分子与分母都是频率平方之比。不使用数值参数，也不做非 SI 单位换算。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Optical Bloch Steady-State Saturation",
+  "name_en": "Optical Bloch Steady-State Saturation",
+  "name_zh": "光学Bloch方程的稳态饱和",
+  "primary_declaration": "OBSS.steady_state_population",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "OBSS.BlochState",
+    "OBSS.IsSteadyState",
+    "OBSS.excitedPopulation",
+    "OBSS.resonantPopulation",
+    "OBSS.resonantPopulationSq",
+    "OBSS.saturationParameter",
+    "OBSS.halfWidthHalfMaximum",
+    "OBSS.explicitState"
+  ],
+  "relation_relevant_results": [
+    "OBSS.steady_state_population",
+    "OBSS.steady_state_exists",
+    "OBSS.excited_population_lorentzian",
+    "OBSS.excited_population_le_half",
+    "OBSS.excited_population_lt_half",
+    "OBSS.resonant_population_monotone",
+    "OBSS.resonant_population_strictMono",
+    "OBSS.resonant_population_tendsto_half",
+    "OBSS.detuning_max",
+    "OBSS.power_broadening",
+    "OBSS.detuning_half_maximum",
+    "OBSS.resonant_population_eq_saturation"
+  ],
+  "self_check": {
+    "commands": [
+      "./self_check.sh",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs/Basic.olean Proofs/Basic.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean CheckAxioms.lean",
+      "grep -nE forbidden-construct pattern Definitions.lean Statements.lean Proofs.lean Proofs/Basic.lean Theory.lean"
+    ],
+    "environment": {
+      "kernel_release": "kernel-1.0.0 (ChemLean.Kernel oleans under .lake/build/lib/lean)",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (prebuilt oleans, kernel package directory /home/jgong/study/mdlean/platform/kernels/kernel-1.0.0)",
+      "note_en": "The artifact imports no shared kernel module (the current kernel has no optical Bloch steady-state interface) and imports only `Mathlib.Analysis.Real.Sqrt`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, and `Mathlib.Topology.Algebra.Order.Field` as needed; it compiles locally under the pinned toolchain.",
+      "note_zh": "工件未导入共享 kernel 模块（当前 kernel 没有光学 Bloch 稳态接口），只按需导入 `Mathlib.Analysis.Real.Sqrt`、`Mathlib.Analysis.SpecialFunctions.Pow.Real` 与 `Mathlib.Topology.Algebra.Order.Field`，并在固定工具链下本地编译通过。"
+    },
+    "expected_en": {
+      "axiom_audit": "Every audited declaration prints only `[propext, Classical.choice, Quot.sound]`.",
+      "compile": "Exit code 0 with no diagnostics.",
+      "forbidden_scan": "No matches (grep exit code 1)."
+    },
+    "expected_zh": {
+      "axiom_audit": "每个被审计声明只打印 `[propext, Classical.choice, Quot.sound]`。",
+      "compile": "退出码 0，无诊断信息。",
+      "forbidden_scan": "无匹配（grep 退出码 1）。"
+    },
+    "logs": [
+      "logs/self_check_run.log",
+      "logs/Definitions.lean.log",
+      "logs/Proofs_Basic.lean.log",
+      "logs/Proofs.lean.log",
+      "logs/Statements.lean.log",
+      "logs/Theory.lean.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log"
+    ],
+    "result": {
+      "axiom_audit_en": "26/26 audited declarations depend only on `[propext, Classical.choice, Quot.sound]`.",
+      "axiom_audit_zh": "26/26 个被审计声明只依赖 `[propext, Classical.choice, Quot.sound]`。",
+      "compile_en": "All modules compile under Lean 4.36.0 / mathlib v4.36.0 (exit 0, no diagnostics).",
+      "compile_zh": "全部模块在 Lean 4.36.0 / mathlib v4.36.0 下编译通过（退出码 0，无诊断）。",
+      "forbidden_scan_en": "No `sorry` / `admit` / `native_decide` / `unsafe` / custom axiom found.",
+      "forbidden_scan_zh": "未发现 `sorry` / `admit` / `native_decide` / `unsafe` / 自定义公理。",
+      "status": "pass"
+    }
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "28e24304b28eecfb19c507b64e416f62cf6f5b21cd4a2fd236d6fda241a84af7",
+  "theory_no": "TH-000092",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
