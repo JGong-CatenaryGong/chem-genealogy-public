@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `7e596f7be50b853a2f7ebba30e19bb3faaadc3cc`
-- Generated from commit date: `2026-12-08T08:27:50+08:00`
-- Theories: 142
-- Accepted submissions: 96
+- Source commit: `7349f4d6451a59fe8d078135c49715d7d3485b4e`
+- Generated from commit date: `2026-12-08T08:43:45+08:00`
+- Theories: 143
+- Accepted submissions: 97
 - Accepted relation packages: 29
 
 ## Trust and verification
@@ -784,6 +784,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_5d932280eb211310edfa57b7` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000118 · 反应焓与反应熵的Kirchhoff温度定律
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_68e5b24fd9e1837eab7e4029` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000119 · Clausius–Clapeyron相共存方程
 
