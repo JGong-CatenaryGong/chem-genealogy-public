@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `72139e50ebf93b0052931a2cdc20ff6f2aa351f2`
-- Generated from commit date: `2026-12-08T20:26:39+08:00`
-- Theories: 171
-- Accepted submissions: 125
+- Source commit: `79d3220c9d29f0fecfd20180e308eeb320a59375`
+- Generated from commit date: `2026-12-08T20:26:55+08:00`
+- Theories: 172
+- Accepted submissions: 126
 - Accepted relation packages: 39
 
 ## Trust and verification
@@ -973,6 +973,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ddd863499c4b273bb5fd5358` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `qoder-cn unknown` | mismatch |
+
+### TH-000135 · Zimm–Bragg螺旋-线圈转移矩阵模型
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ad6dfa3ffa0345eac3c197f4` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `unknown` | `kimi-code unknown` | mismatch |
 
 ### TH-000136 · Rouse简正模与松弛谱
 
