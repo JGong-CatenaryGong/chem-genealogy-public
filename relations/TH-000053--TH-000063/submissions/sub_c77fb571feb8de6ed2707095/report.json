@@ -1,0 +1,600 @@
+{
+  "premise_gaps": [
+    {
+      "id": "L-VAR",
+      "source": "left",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact",
+        "ChemRelation.witness_left_main",
+        "ChemRelation.witness_full"
+      ],
+      "description_zh": "左端卡片的前提缺口 A6（变分原理 `HFSCF.HFRayleigh.exact_le`）在本关系中保持条件性。主声明 `ChemRelation.Result` 不涉及能量，只使用 Fock 方程与自洽性，因此不受该缺口影响；`ChemRelation.witness_left_main` 在见证上实例化左端主定理 `HFSCF.hf_scf_main` 时，用显式记录 `ChemRelation.witnessRayleigh` 对占位行列式能量逐点证明 `exact_le`，这不是对真实 HF 能量的变分原理证明。",
+      "description_en": "Left card premise gap A6 (variational principle `HFSCF.HFRayleigh.exact_le`) stays conditional in this relation. The main declaration `ChemRelation.Result` does not involve energies; it uses only the Fock equations and self-consistency, so it is unaffected by this gap. When `ChemRelation.witness_left_main` instantiates the left endpoint's main theorem `HFSCF.hf_scf_main` on the witness, the explicit record `ChemRelation.witnessRayleigh` proves `exact_le` pointwise for a placeholder determinant energy; this is not a proof of the variational principle for a real Hartree-Fock energy."
+    },
+    {
+      "id": "L-DET",
+      "source": "left",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "HFSCF.HFRayleigh.hf_energy_ge_exact",
+        "HFSCF.HFRayleigh.hf_upper_bound_chain",
+        "ChemRelation.witness_left_main",
+        "ChemRelation.witness_full"
+      ],
+      "description_zh": "左端卡片的前提缺口 A7（单一 Slater 行列式是容许试探态 `HFSCF.HFRayleigh.det_admissible`）同样只影响能量部分。`ChemRelation.Result` 不依赖它；见证的 `ChemRelation.witnessRayleigh` 把容许性与行列式成员资格都取为恒真，只为使左端变分记录可满足，并不形式化 Pauli 反对称性。",
+      "description_en": "Left card premise gap A7 (a single Slater determinant is an admissible trial state, `HFSCF.HFRayleigh.det_admissible`), likewise affects only the energy part. `ChemRelation.Result` does not depend on it; in the witness, `ChemRelation.witnessRayleigh` takes admissibility and determinant membership to be constantly true only to make the left endpoint's variational record satisfiable. Pauli antisymmetry is not formalized."
+    },
+    {
+      "id": "L-BRIDGE",
+      "source": "left",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.HFModel.fock_equations_of_bridge",
+        "ChemRelation.Result",
+        "ChemRelation.witness"
+      ],
+      "description_zh": "左端卡片的桥前提 A8（变分最优性蕴含 Fock 方程，`HFSCF.VariationalFockBridge`）是 `ChemRelation.Result` 的显式假设 `Bv`（连同 `hopt`），对应桥前提 B4。本关系不推导它，只用左端定理 `HFSCF.HFModel.fock_equations_of_bridge` 把它转成 Fock 方程；在见证上由 `ChemRelation.witnessVariationalBridge` 与 `ChemRelation.witnessModel_isHFOptimal` 实例化。",
+      "description_en": "Left card bridge premise A8 (variational optimality implies the Fock equations, `HFSCF.VariationalFockBridge`) is the explicit hypothesis `Bv` (together with `hopt`) of `ChemRelation.Result`, bridge premise B4. This relation does not derive it; it only applies the left endpoint's theorem `HFSCF.HFModel.fock_equations_of_bridge` to turn it into the Fock equations. On the witness it is instantiated by `ChemRelation.witnessVariationalBridge` and `ChemRelation.witnessModel_isHFOptimal`."
+    },
+    {
+      "id": "L-NONZERO",
+      "source": "left",
+      "category": "definition",
+      "resolution": "resolved",
+      "affected_results": [
+        "HFSCF.HFModel.IsFockSolution",
+        "ChemRelation.roothaanHall_of_fock",
+        "ChemRelation.coeffs_ne_zero"
+      ],
+      "description_zh": "左端已消解的缺口 A9（占据轨道非零）在本关系中被直接沿用：Fock 方程 `HFSCF.HFModel.IsFockSolution` 显式要求 `χ_i ≠ 0`，`ChemRelation.coeffs_ne_zero` 把它传给系数向量，`ChemRelation.roothaanHall_of_fock` 由此得到非平凡的 Roothaan–Hall 广义本征对（`c ≠ 0`）。本关系没有引入新的归一化假设。",
+      "description_en": "The left endpoint's resolved gap A9 (occupied orbitals are nonzero) is used as is: the Fock equations `HFSCF.HFModel.IsFockSolution` explicitly require `χ_i ≠ 0`, `ChemRelation.coeffs_ne_zero` transfers this to the coefficient vector, and `ChemRelation.roothaanHall_of_fock` thus obtains a nontrivial Roothaan-Hall generalized eigenpair (`c ≠ 0`). No new normalization assumption is introduced by this relation."
+    },
+    {
+      "id": "L-REAL",
+      "source": "left",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "HFSCF.HFModel.fock_apply",
+        "ChemRelation.SCFSymmetryBridge",
+        "ChemRelation.fock_invariant_iff",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "左端的建模缺口 A10（一般实向量空间 `χ`、实线性自同态）在本关系中被特化：取 `χ = ChemRelation.SpinOrb κ = ∀ s, κ s → ℝ`，即有限个实对称块的直和，并在其上使用右端的实表示 `ρ`。因此结论只覆盖实表示（如只含一维实不可约表示的点群）与实 Fock 矩阵；复值自旋轨道、复不可约表示与内积结构仍然没有形式化。",
+      "description_en": "The left endpoint's modeling gap A10 (a general real vector space `χ`, real linear endomorphisms) is specialised in this relation: `χ = ChemRelation.SpinOrb κ = ∀ s, κ s → ℝ`, a finite direct sum of real symmetry blocks, on which the right endpoint's real representations `ρ` act. The conclusions therefore cover only real representations (for instance point groups all of whose irreducible representations are one-dimensional and real) and real Fock matrices; complex-valued spin-orbitals, complex irreducible representations and the inner-product structure remain unformalized."
+    },
+    {
+      "id": "L-SUM",
+      "source": "left",
+      "category": "convention",
+      "resolution": "resolved",
+      "affected_results": [
+        "HFSCF.HFModel.fock",
+        "ChemRelation.SymmetryComplete",
+        "ChemRelation.fock_invariant_iff"
+      ],
+      "description_zh": "左端已消解的约定缺口 A11（求和包含 $j=i$）被原样沿用：`ChemRelation.SymmetryComplete` 对 `HFSCF.HFModel.occ M` 上的全部占据轨道求和，`ChemRelation.fock_invariant_iff` 的等变性论证对该求和约定不敏感（$j=i$ 项与其他项同样等变）。",
+      "description_en": "The left endpoint's resolved convention gap A11 (the sum includes $j=i$) is used unchanged: `ChemRelation.SymmetryComplete` sums over all occupied orbitals in `HFSCF.HFModel.occ M`, and the equivariance argument of `ChemRelation.fock_invariant_iff` is insensitive to this summation convention (the $j=i$ term is equivariant like every other term)."
+    },
+    {
+      "id": "L-SCF",
+      "source": "left",
+      "category": "applicability",
+      "resolution": "open",
+      "affected_results": [
+        "HFSCF.scf_iteration_to_self_consistency",
+        "ChemRelation.scf_step_symmetrize",
+        "ChemRelation.scf_step_block_eigen"
+      ],
+      "description_zh": "左端的未决缺口 A12（SCF 收敛性未形式化）在本关系中保持未决：`ChemRelation.Result` 不声称 SCF 迭代收敛、不动点存在或自洽解唯一。`scfSymmetrize` 只断言：从对称完整的轨道组出发的每一次 SCF 步（`HFSCF.HFModel.SCFStep`）都有对称性匹配的输出轨道组。",
+      "description_en": "The left endpoint's open gap A12 (SCF convergence is not formalized) remains open in this relation: `ChemRelation.Result` claims neither convergence of the SCF iteration, nor existence of a fixed point, nor uniqueness of a self-consistent solution. `scfSymmetrize` only asserts that every SCF step (`HFSCF.HFModel.SCFStep`) starting from a symmetry-complete orbital set has a symmetry-adapted output orbital set."
+    },
+    {
+      "id": "L-SCOPE",
+      "source": "left",
+      "category": "applicability",
+      "resolution": "open",
+      "affected_results": [
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.correlationEnergy_nonpos"
+      ],
+      "description_zh": "左端的未决适用域缺口（相对论效应、Born–Oppenheimer 之外的核运动、基组截断误差、多参考态等均未覆盖）与本关系正交：对称性分块对角化既不修复也不恶化这些缺口。本关系只把对称性结论加到左端已有的 Fock 方程与自洽概念上，不扩展左端的适用域。",
+      "description_en": "The left endpoint's open applicability gap (relativistic effects, nuclear motion beyond the Born-Oppenheimer approximation, basis-set truncation error, multireference wavefunctions, etc. are not covered) is orthogonal to this relation: symmetry-adapted block diagonalization neither repairs nor worsens these gaps. The relation only adds symmetry conclusions to the left endpoint's existing Fock equations and self-consistency notions; it does not extend the left endpoint's domain of applicability."
+    },
+    {
+      "id": "R-OVERLAP",
+      "source": "right",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "SYMBLK.secular_block_decoupling",
+        "SYMBLK.block_component_definite_symmetry",
+        "SYMBLK.basis_change_spectrum_invariant",
+        "ChemRelation.Result",
+        "ChemRelation.one_blockDiagonal"
+      ],
+      "description_zh": "右端卡片的前提缺口 A4（重叠矩阵分块对角 `SYMBLK.IsBlockDiagonal b S`）在本关系中保留为显式假设 `hS`，对应桥前提 B5。右端的久期分块解耦、确定对称标号与基变换谱不变性在 `ChemRelation.Result` 中都条件于它。正交归一对称性匹配基 `S = 1` 时由 `ChemRelation.one_blockDiagonal` 证明，见证即取此情形；一般的非正交重叠矩阵没有推导，右端陈述中的 $\\langle\\chi_{\\mu}^{\\Gamma}|\\chi_{\\nu}^{\\Gamma'}\\rangle=0$ 仍是前提。",
+      "description_en": "Right card premise gap A4 (block-diagonal overlap matrix `SYMBLK.IsBlockDiagonal b S`) is kept as the explicit hypothesis `hS` of this relation, bridge premise B5. The right endpoint's secular block decoupling, definite symmetry labels and basis-change spectrum invariance are all conditional on it inside `ChemRelation.Result`. For an orthonormal symmetry-adapted basis `S = 1` it is proved by `ChemRelation.one_blockDiagonal`, and the witness takes exactly this case. No derivation for a general non-orthogonal overlap matrix is given; the $\\langle\\chi_{\\mu}^{\\Gamma}|\\chi_{\\nu}^{\\Gamma'}\\rangle=0$ of the right endpoint's statement remains a premise."
+    },
+    {
+      "id": "R-IRREP",
+      "source": "right",
+      "category": "applicability",
+      "resolution": "conditional",
+      "affected_results": [
+        "SYMBLK.selection_rule_no_cross_matrix_elements",
+        "SYMBLK.hamiltonian_block_diagonal",
+        "ChemRelation.blockComponent_eigen",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "右端的适用性限制 A1/A2：每个块必须携带不可约表示（`hirr`），不同块的表示必须两两不等价（`hineq`）。`ChemRelation.Result` 把二者作为显式假设，因此不覆盖同一不可约表示出现多次的块结构；本征轨道的块分量分解 `occupiedBlockEigen` 也依赖它们（Schur 引理）。见证只用到两个一维的互不等价实表示。",
+      "description_en": "Applicability restriction A1/A2 of the right endpoint: every block must carry an irreducible representation (`hirr`) and the representations of distinct blocks must be pairwise inequivalent (`hineq`). `ChemRelation.Result` takes both as explicit hypotheses, so block structures in which the same irreducible representation occurs more than once are not covered; the block-component decomposition of the eigen-orbitals `occupiedBlockEigen` also relies on them (Schur's lemma). The witness uses only two one-dimensional inequivalent real representations."
+    },
+    {
+      "id": "B-HINV",
+      "source": "bridge",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.fock_invariant_iff",
+        "ChemRelation.witnessBridge"
+      ],
+      "description_zh": "桥前提 B1（单电子部分的点群不变性 `ChemRelation.SCFSymmetryBridge.h_invariant`）是两张卡片都没有作为定理陈述的物理前提。它在 Lean 中是 `ChemRelation.Result` 的显式假设，只在见证模型上被证明（`ChemRelation.wH_invariant`）。若 B1 失效（例如核骨架本身不具该对称性），即使占据集对称完整，Fock 算子也未必不变，本关系的结论不成立。",
+      "description_en": "Bridge premise B1 (point-group invariance of the one-electron part, `ChemRelation.SCFSymmetryBridge.h_invariant`) is a physical premise that neither card states as a theorem. In Lean it is an explicit hypothesis of `ChemRelation.Result` and is proved only on the witness model (`ChemRelation.wH_invariant`). If B1 fails (for instance because the nuclear framework itself lacks the symmetry), the Fock operator need not be invariant even for a symmetry-complete occupation, and the conclusions of this relation do not hold."
+    },
+    {
+      "id": "B-EQUIV",
+      "source": "bridge",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.fock_invariant_iff",
+        "ChemRelation.equivariant_apply",
+        "ChemRelation.witnessBridge"
+      ],
+      "description_zh": "桥前提 B2（库仑减交换贡献的等变性 `ChemRelation.SCFSymmetryBridge.meanField_equivariant`）同样是两张卡片都没有陈述的物理前提，在 Lean 中是 `ChemRelation.Result` 的显式假设。`ChemRelation.fock_invariant_iff` 的双向论证（Fock 不变性 ⇔ 对称完整）依赖它；见证模型上由 `ChemRelation.wModel_equivariant` 证明。注意左端只要求 `Ĵ_j`、`K̂_j` 是把轨道映为线性算子的任意映射，并不蕴含等变性。",
+      "description_en": "Bridge premise B2 (equivariance of the Coulomb-minus-exchange contribution, `ChemRelation.SCFSymmetryBridge.meanField_equivariant`) is likewise a physical premise that neither card states; in Lean it is an explicit hypothesis of `ChemRelation.Result`. Both directions of `ChemRelation.fock_invariant_iff` (Fock invariance if and only if symmetry completeness) rely on it; on the witness models it is proved by `ChemRelation.wModel_equivariant`. Note that the left endpoint only requires `Ĵ_j`, `K̂_j` to be arbitrary maps from an orbital to a linear operator, which does not imply equivariance."
+    },
+    {
+      "id": "B-SYMMC",
+      "source": "bridge",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.fock_invariant_iff",
+        "ChemRelation.compatibility_boundary"
+      ],
+      "description_zh": "桥前提 B3（对称完整占据 `ChemRelation.SymmetryComplete`）是本关系识别出的关键前提，两张卡片都没有陈述。在 B1、B2 下它与 Fock 算子的点群不变性逻辑等价（`ChemRelation.fock_invariant_iff`），因此不是多余假设：`ChemRelation.compatibility_boundary` 给出 `ChemRelation.brokenModel`，其中 B1、B2 成立而 B3 失效，Fock 算子不点群不变，其对称性匹配矩阵不是分块对角，跨块矩阵元为 $-1$（`ChemRelation.broken_crossElement`）。故关系只在假设兼容的交集内成立。",
+      "description_en": "Bridge premise B3 (symmetry-complete occupation, `ChemRelation.SymmetryComplete`) is the key premise identified by this relation; neither card states it. Given B1 and B2 it is logically equivalent to point-group invariance of the Fock operator (`ChemRelation.fock_invariant_iff`), so it is not a redundant hypothesis: `ChemRelation.compatibility_boundary` exhibits `ChemRelation.brokenModel`, in which B1 and B2 hold but B3 fails, the Fock operator is not point-group invariant, its symmetry-adapted matrix is not block diagonal, and a cross-block matrix element equals $-1$ (`ChemRelation.broken_crossElement`). The relation therefore holds only inside the intersection of compatible assumptions."
+    },
+    {
+      "id": "B-FINITE",
+      "source": "bridge",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.fockMatrix",
+        "ChemRelation.matrix_eigen_iff",
+        "ChemRelation.roothaanHall_of_fock",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "矩阵层面的识别桥：左端的 Fock 方程是算子方程，右端的广义本征问题是有限矩阵方程。本关系把自旋轨道空间等同于有限对称块的直和，并把 Fock 算子在对称块的单位基（`SYMBLK.adaptedBasisVec`）下写成 Fock 矩阵 `ChemRelation.fockMatrix`，从而把 Fock 方程等同于 Roothaan–Hall 方程 $F C = S C \\varepsilon$（`ChemRelation.matrix_eigen_iff`）。这预设 HF 问题已在有限的对称性匹配基中离散化且不作进一步截断；基组截断误差不在候选空间内。",
+      "description_en": "Matrix-level identification bridge: the left endpoint's Fock equations are operator equations, the right endpoint's generalized eigenproblem is a finite matrix equation. This relation identifies the spin-orbital space with a finite direct sum of symmetry blocks and writes the Fock operator in the unit basis of the blocks (`SYMBLK.adaptedBasisVec`) as the Fock matrix `ChemRelation.fockMatrix`, thereby identifying the Fock equations with the Roothaan-Hall equations $F C = S C \\varepsilon$ (`ChemRelation.matrix_eigen_iff`). This presupposes that the Hartree-Fock problem is already discretized in a finite symmetry-adapted basis with no further truncation; basis-set truncation error is outside the candidate space."
+    },
+    {
+      "id": "B-TOY",
+      "source": "bridge",
+      "category": "model_assumption",
+      "resolution": "open",
+      "affected_results": [
+        "ChemRelation.witness",
+        "ChemRelation.witnessBridge",
+        "ChemRelation.witnessVariationalBridge"
+      ],
+      "description_zh": "具体见证的非空性是用玩具模型给出的：`ChemRelation.witnessModel` 的库仑算子与交换算子（$\\hat J_\\varphi=(\\varphi_0^2+\\varphi_1^2)\\,\\mathrm{id}$，$\\hat K_\\varphi\\psi=(\\varphi_0\\psi_0+\\varphi_1\\psi_1)\\,\\varphi$）满足桥前提要求的结构性质（对轨道二次、等变），但不是由双电子排斥积分构造出来的；行列式能量 `ChemRelation.wDetEnergy` 只是占位泛函。由真实电子排斥积分导出并满足 B2 的 Lean 实例尚未构造，这是本关系的未决缺口。",
+      "description_en": "Nonemptiness of the concrete witness is shown with a toy model: the Coulomb and exchange operators of `ChemRelation.witnessModel` ($\\hat J_\\varphi=(\\varphi_0^2+\\varphi_1^2)\\,\\mathrm{id}$, $\\hat K_\\varphi\\psi=(\\varphi_0\\psi_0+\\varphi_1\\psi_1)\\,\\varphi$) satisfy the structural properties required by the bridge premises (quadratic in the orbital, equivariant) but are not built from an electron-repulsion integral, and the determinant energy `ChemRelation.wDetEnergy` is only a placeholder functional. A Lean instance derived from a genuine electron-repulsion integral and satisfying B2 has not been constructed; this is an open gap of the relation."
+    }
+  ],
+  "candidate_space": {
+    "description": "Candidate space: Hartree-Fock models `HFSCF.HFModel (SpinOrb κ) ι` whose spin-orbital space is a finite direct sum of real symmetry blocks `κ s → ℝ` carrying real representations of a finite point group; occupied sets, symmetry-adapted Fock matrices and block-diagonal overlap matrices; and the operator-level bridges (invariant one-electron part, equivariant Coulomb-minus-exchange part, symmetry-complete occupation) that make the self-consistent Fock operator a point-group invariant operator to which the right endpoint's theorems apply.",
+    "description_zh": "候选空间由三部分组成。(i) 左端（TH-000053）：`HFSCF.HFModel (SpinOrb κ) ι` 型的 Hartree–Fock 模型，其自旋轨道空间取为有限个实对称块的直和 `ChemRelation.SpinOrb κ = ∀ s : σ, κ s → ℝ`（`σ` 与各 `κ s` 有限）；占据标号集 `HFSCF.HFModel.occ M`、占据轨道 `HFSCF.HFModel.orbital M`、Fock 方程 `HFSCF.HFModel.IsFockSolution`、自洽性 `HFSCF.HFModel.IsSelfConsistent`，以及左端自身的变分–Fock 桥前提 `HFSCF.VariationalFockBridge`。(ii) 右端（TH-000063）：有限点群 `G` 在各块上的实表示族 `ρ : ∀ s, Representation ℝ G (κ s → ℝ)`、点群不变性 `SYMBLK.IsPointGroupInvariant`、对称性匹配基矩阵 `SYMBLK.matrixOfOperator`、分块对角 `SYMBLK.IsBlockDiagonal`、广义本征对 `SYMBLK.IsGenEigenpair` 及其五条主定理。(iii) 桥：`ChemRelation.SCFSymmetryBridge`（单电子部分的点群不变性、库仑减交换贡献的等变性）、`ChemRelation.SymmetryComplete`（占据集的对称完整性），以及把自洽 Fock 算子取为右端的不变算子 $\\hat H$、把 Roothaan–Hall 方程 $F C = S C \\varepsilon$ 取为右端广义本征问题 $HC=SCE$ 的显式映射。",
+    "description_en": "The candidate space has three parts. (i) Left (TH-000053): Hartree-Fock models `HFSCF.HFModel (SpinOrb κ) ι` whose spin-orbital space is a finite direct sum of real symmetry blocks `ChemRelation.SpinOrb κ = ∀ s : σ, κ s → ℝ` (`σ` and every `κ s` finite); occupied labels `HFSCF.HFModel.occ M`, occupied orbitals `HFSCF.HFModel.orbital M`, the Fock equations `HFSCF.HFModel.IsFockSolution`, self-consistency `HFSCF.HFModel.IsSelfConsistent`, and the left endpoint's own variational-to-Fock bridge premise `HFSCF.VariationalFockBridge`. (ii) Right (TH-000063): a finite point group `G`, a family of real representations `ρ : ∀ s, Representation ℝ G (κ s → ℝ)` on the blocks, point-group invariance `SYMBLK.IsPointGroupInvariant`, symmetry-adapted matrices `SYMBLK.matrixOfOperator`, block diagonality `SYMBLK.IsBlockDiagonal`, generalized eigenpairs `SYMBLK.IsGenEigenpair` and the five main theorems. (iii) Bridges: `ChemRelation.SCFSymmetryBridge` (point-group invariance of the one-electron part, equivariance of the Coulomb-minus-exchange part), `ChemRelation.SymmetryComplete` (symmetry-complete occupation), and the explicit mapping that takes the self-consistent Fock operator as the invariant operator $\\hat H$ of the right endpoint and the Roothaan-Hall equations $F C = S C \\varepsilon$ as its generalized eigenproblem $HC = SCE$.",
+    "assumptions_zh": [
+      "左端：Fock 算子形如 $\\hat f=\\hat h+\\sum_{j\\in occ}(\\hat J_j-\\hat K_j)$（含 $j=i$ 项）；占据轨道非零；自旋轨道空间为实向量空间、算符为实线性自同态；变分最优性蕴含 Fock 方程（`HFSCF.VariationalFockBridge` 与 `HFSCF.HFModel.IsHFOptimal`，作为显式假设保留）。",
+      "右端：有限点群 `G`；每个对称块携带不可约表示 `ρ s`（`hirr`），不同块的表示两两不等价（`hineq`）；重叠矩阵分块对角 `SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S`；基变换可逆、不作截断。",
+      "桥 B1：单电子部分 `HFSCF.HFModel.h M` 点群不变；桥 B2：`HFSCF.HFModel.meanField M φ = Ĵ_φ − K̂_φ` 满足 $U_g(\\hat J_\\varphi-\\hat K_\\varphi)U_g^{-1}=\\hat J_{U_g\\varphi}-\\hat K_{U_g\\varphi}$；桥 B3：占据集对称完整（`ChemRelation.SymmetryComplete`）。",
+      "建模：左端的一般实向量空间 `χ` 被特化为有限实对称块的直和 `ChemRelation.SpinOrb κ`，即 HF 问题已在有限的对称性匹配基中离散化（Roothaan–Hall 形式）；只涉及实表示。"
+    ],
+    "assumptions_en": [
+      "Left: the Fock operator has the form $\\hat f=\\hat h+\\sum_{j\\in occ}(\\hat J_j-\\hat K_j)$ (including the $j=i$ term); occupied orbitals are nonzero; the spin-orbital space is a real vector space and the operators are real linear endomorphisms; variational optimality implies the Fock equations (`HFSCF.VariationalFockBridge` and `HFSCF.HFModel.IsHFOptimal`, kept as explicit hypotheses).",
+      "Right: a finite point group `G`; each symmetry block carries an irreducible representation `ρ s` (`hirr`) and the representations of distinct blocks are pairwise inequivalent (`hineq`); the overlap matrix is block diagonal, `SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S`; basis changes are invertible (no truncation).",
+      "Bridge B1: the one-electron part `HFSCF.HFModel.h M` is point-group invariant; bridge B2: `HFSCF.HFModel.meanField M φ = Ĵ_φ − K̂_φ` satisfies $U_g(\\hat J_\\varphi-\\hat K_\\varphi)U_g^{-1}=\\hat J_{U_g\\varphi}-\\hat K_{U_g\\varphi}$; bridge B3: the occupied set is symmetry-complete (`ChemRelation.SymmetryComplete`).",
+      "Modeling: the left endpoint's general real vector space `χ` is specialised to a finite direct sum of real symmetry blocks `ChemRelation.SpinOrb κ`, i.e. the Hartree-Fock problem is already discretized in a finite symmetry-adapted basis (Roothaan-Hall form); only real representations are covered."
+    ],
+    "exclusions_zh": [
+      "不声称定义恒等、模型等价、结果等价，也不声称由其中一条理论推导另一条；`conditionalComposition` 只断言在桥前提之下右端定理适用于左端的 Fock 算子。",
+      "不涉及复值自旋轨道与复的或二维以上的不可约表示：左右两端都在实数域上形式化，见证只用两个一维实表示。",
+      "不涉及同一不可约表示出现多次（多重度）的块结构：右端要求不同块的表示两两不等价（`hineq`）。",
+      "不涉及非对称完整的占据（开壳层、对称破缺 SCF 解）、分数占据或 SCF 收敛性；`ChemRelation.compatibility_boundary` 表明 B3 失效时右端的前提不成立。",
+      "不涉及左端的能量上界、相关能与对称性之间的关系；`ChemRelation.witness_left_main` 只表明左端主定理的前提与本关系的桥前提在见证上可以同时满足。",
+      "不涉及非正交（重叠矩阵非块对角）的基组、基组截断误差或双电子排斥积分的具体构造；见证中的 $\\hat J,\\hat K$ 是玩具算子。"
+    ],
+    "exclusions_en": [
+      "No definitional identity, model equivalence or result equivalence is claimed, nor is a derivation of one theory from the other; `conditionalComposition` only asserts that, under the bridge premises, the right endpoint's theorems apply to the left endpoint's Fock operator.",
+      "Complex-valued spin-orbitals and complex or higher-dimensional irreducible representations are not covered: both endpoints are formalized over the reals and the witness uses two one-dimensional real representations.",
+      "Block structures in which the same irreducible representation occurs with multiplicity are not covered: the right endpoint requires the representations of distinct blocks to be pairwise inequivalent (`hineq`).",
+      "Occupations that are not symmetry-complete (open shells, symmetry-broken SCF solutions), fractional occupation and SCF convergence are not covered; `ChemRelation.compatibility_boundary` shows that the right endpoint's premise fails when B3 fails.",
+      "No relation between the left endpoint's energy upper bound or correlation energy and symmetry is claimed; `ChemRelation.witness_left_main` only shows that the premises of the left endpoint's main theorem and the bridge premises of this relation are simultaneously satisfiable on the witness.",
+      "Non-orthogonal bases (overlap matrix not block diagonal), basis-set truncation error and an explicit construction of the electron-repulsion integral are not covered; the witness operators $\\hat J,\\hat K$ are toy operators."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "`HFSCF.HFModel.fock M orb`（Fock 算子 $\\hat f=\\hat h+\\sum_{j\\in occ}(\\hat J_j-\\hat K_j)$）",
+      "right": "`SYMBLK.IsPointGroupInvariant ρ A`（在点群每个操作下不变的算子 $\\hat H$）",
+      "mapping_zh": "右端陈述中「在有限点群每个操作下不变的 $\\hat H$」被实例化为左端自洽的 Fock 算子。这一识别不是自动的：它恰好需要桥前提 B1、B2 与对称完整占据 B3，`ChemRelation.fock_invariant_iff` 证明在 B1、B2 下该识别成立当且仅当占据集对称完整。",
+      "mapping_en": "The operator $\\hat H$ 'invariant under every operation of a finite point group' of the right endpoint's statement is instantiated by the left endpoint's self-consistent Fock operator. This identification is not automatic: it needs exactly the bridge premises B1, B2 and the symmetry-complete occupation B3, and `ChemRelation.fock_invariant_iff` proves that, given B1 and B2, it holds if and only if the occupied set is symmetry-complete."
+    },
+    {
+      "left": "`HFSCF.HFModel.h M`（单电子部分 $\\hat h$）",
+      "right": "点群不变性（只对算子 $\\hat H$ 整体陈述）",
+      "mapping_zh": "左端把单电子部分单独形式化，右端没有对应分量。桥前提 B1 要求 $\\hat h$ 本身点群不变（`ChemRelation.SCFSymmetryBridge.h_invariant`），这是两条理论之间必须补充的信息。",
+      "mapping_en": "The left endpoint formalizes the one-electron part separately; the right endpoint has no corresponding component. Bridge premise B1 requires $\\hat h$ itself to be point-group invariant (`ChemRelation.SCFSymmetryBridge.h_invariant`), information that must be supplied between the two theories."
+    },
+    {
+      "left": "`HFSCF.HFModel.meanField M φ`（$\\hat J_\\varphi-\\hat K_\\varphi$）",
+      "right": "`SYMBLK.pointGroupAction ρ g`（块表示给出的点群作用 $U_g$）",
+      "mapping_zh": "桥前提 B2：平均场算子与构造它的轨道一起协变，$\\hat J_{U_g\\varphi}-\\hat K_{U_g\\varphi}=U_g(\\hat J_\\varphi-\\hat K_\\varphi)U_g^{-1}$（`ChemRelation.SCFSymmetryBridge.meanField_equivariant`）。它是把左端的算子代数与右端的群作用联系起来的唯一通道。",
+      "mapping_en": "Bridge premise B2: the mean-field operator is covariant with the orbital it is built from, $\\hat J_{U_g\\varphi}-\\hat K_{U_g\\varphi}=U_g(\\hat J_\\varphi-\\hat K_\\varphi)U_g^{-1}$ (`ChemRelation.SCFSymmetryBridge.meanField_equivariant`). It is the only channel connecting the left endpoint's operator algebra with the right endpoint's group action."
+    },
+    {
+      "left": "占据集 `HFSCF.HFModel.occ M` 与占据轨道 `HFSCF.HFModel.orbital M`",
+      "right": "对称块 `κ s`、块支撑 `SYMBLK.SupportedIn`、不可约表示标号 `ChemRelation.irrepLabel`",
+      "mapping_zh": "桥前提 B3（`ChemRelation.SymmetryComplete`）：占据轨道组在点群作用下生成相同的平均场，即占据集是「对称完整」的——物理上对应闭壳层或闭子壳层占据，等价于（B1、B2 下）Fock 算子不变。对称性匹配的轨道即块支撑的轨道（`SYMBLK.SupportedIn s (orb i)`）。",
+      "mapping_en": "Bridge premise B3 (`ChemRelation.SymmetryComplete`): the occupied orbitals generate the same mean field under every point-group operation, i.e. the occupied set is symmetry-complete, physically a closed-shell or closed-subshell occupation, equivalent (given B1, B2) to invariance of the Fock operator. Symmetry-adapted orbitals are block-supported orbitals (`SYMBLK.SupportedIn s (orb i)`)."
+    },
+    {
+      "left": "Fock 方程 `HFSCF.HFModel.IsFockSolution`（$\\hat f\\chi_i=\\varepsilon_i\\chi_i$，$\\chi_i\\neq 0$）",
+      "right": "`SYMBLK.IsGenEigenpair H S c μ`（广义本征问题 $HC=SCE$）",
+      "mapping_zh": "Roothaan–Hall 字典：取 $H$ 为 Fock 矩阵 `ChemRelation.fockMatrix M`、$S$ 为重叠矩阵、$C$ 的列为轨道系数 `ChemRelation.coeffs`，则 $F c=\\mu S c$ 且 $c\\neq 0$ 等价于 $\\hat f(\\sum_\\mu c_\\mu\\chi_\\mu)=\\mu\\sum_\\mu c_\\mu\\chi_\\mu$ 且 $c\\neq 0$（正交归一情形，`ChemRelation.matrix_eigen_iff`）。`ChemRelation.roothaanHall_of_fock` 把每个 Fock 方程转成 Roothaan–Hall 本征对。",
+      "mapping_en": "Roothaan-Hall dictionary: with $H$ the Fock matrix `ChemRelation.fockMatrix M`, $S$ the overlap matrix and the columns of $C$ the orbital coefficients `ChemRelation.coeffs`, $F c=\\mu S c$ with $c\\neq 0$ is equivalent to $\\hat f(\\sum_\\mu c_\\mu\\chi_\\mu)=\\mu\\sum_\\mu c_\\mu\\chi_\\mu$ with $c\\neq 0$ (orthonormal case, `ChemRelation.matrix_eigen_iff`). `ChemRelation.roothaanHall_of_fock` turns each Fock equation into a Roothaan-Hall eigenpair."
+    },
+    {
+      "left": "自旋轨道 $\\chi_i$（一般实向量空间 `χ` 的元素）",
+      "right": "对称性匹配函数 $\\chi_{\\mu}^{\\Gamma}$（`SYMBLK.adaptedBasisVec`，按不可约表示 $\\Gamma$ 变换）",
+      "mapping_zh": "记号上两边都用 $\\chi$，但含义不同。本关系用 `ChemRelation.SpinOrb κ = ∀ s, κ s → ℝ` 把左端的自旋轨道空间取为对称块的直和，于是每个自旋轨道是各块分量的和（右端的 `SYMBLK.blockComponent`），而右端的对称性匹配基函数是块的单位向量；`ChemRelation.expansion` 与 `ChemRelation.coeffs` 互为逆（`ChemRelation.expansion_coeffs`）。这只是记号重合，不构成关系。",
+      "mapping_en": "Both sides use the letter $\\chi$ with different meanings. This relation takes the left endpoint's spin-orbital space as a direct sum of symmetry blocks, `ChemRelation.SpinOrb κ = ∀ s, κ s → ℝ`, so that every spin-orbital is a sum of block components (the right endpoint's `SYMBLK.blockComponent`) while the right endpoint's symmetry-adapted basis functions are the unit vectors of the blocks; `ChemRelation.expansion` and `ChemRelation.coeffs` are inverse to each other (`ChemRelation.expansion_coeffs`). The shared notation is a coincidence of symbols and constitutes no relation by itself."
+    },
+    {
+      "left": "Fock 算子 $\\hat f$ 的矩阵（Fock 矩阵 $F$）",
+      "right": "`SYMBLK.IsBlockDiagonal b H` 与 `SYMBLK.hamiltonian_block_diagonal`",
+      "mapping_zh": "右端的哈密顿矩阵 $H$ 在本关系中是 `ChemRelation.fockMatrix M = SYMBLK.matrixOfOperator f̂`，标号映射 $b$ 是 `ChemRelation.irrepLabel`。右端定理 `SYMBLK.hamiltonian_block_diagonal` 给出 Fock 矩阵的分块对角（`fockMatrixBlockDiagonal`），`SYMBLK.selection_rule_no_cross_matrix_elements` 给出算子形式的选择定则（`crossBlockZero`）。",
+      "mapping_en": "The right endpoint's Hamiltonian matrix $H$ is here `ChemRelation.fockMatrix M = SYMBLK.matrixOfOperator f̂` and the label map $b$ is `ChemRelation.irrepLabel`. The right endpoint's theorem `SYMBLK.hamiltonian_block_diagonal` gives the block diagonality of the Fock matrix (`fockMatrixBlockDiagonal`), and `SYMBLK.selection_rule_no_cross_matrix_elements` gives the operator form of the selection rule (`crossBlockZero`)."
+    },
+    {
+      "left": "轨道能 $\\varepsilon_i$（Fock 本征值）",
+      "right": "广义本征值 $\\mu$（能量）与谱的基变换不变性 `SYMBLK.basis_change_spectrum_invariant`",
+      "mapping_zh": "在识别 $F\\leftrightarrow H$、$S\\leftrightarrow S$ 下，右端的「本征值与能量不变」就是轨道能在对称性匹配基变换下不变（`spectrumBasisChange`）。见证上 `ChemRelation.witness_basis_change_statement` 给出具体实例：基变换 `ChemRelation.T0` 下轨道能 `3` 仍被取得。",
+      "mapping_en": "Under the identification $F\\leftrightarrow H$, $S\\leftrightarrow S$, the right endpoint's 'eigenvalues and energies are unchanged' means that the orbital energies are invariant under a symmetry-adapted basis change (`spectrumBasisChange`). On the witness, `ChemRelation.witness_basis_change_statement` gives a concrete instance: after the basis change `ChemRelation.T0` the orbital energy `3` is still attained."
+    },
+    {
+      "left": "一次 SCF 宏迭代 `HFSCF.HFModel.SCFStep`",
+      "right": "确定对称标号 `SYMBLK.block_component_definite_symmetry`",
+      "mapping_zh": "若当前轨道组对称完整，则其 Fock 算子不变，新轨道的每个非零块分量都是同一 Fock 算子的本征轨道（`ChemRelation.scf_step_block_eigen`），因此可以取对称性匹配的输出（`scfSymmetrize`）。这是把右端的确定对称标号结论迁移到左端的迭代结构上。",
+      "mapping_en": "If the current orbital set is symmetry-complete, its Fock operator is invariant and every nonzero block component of a new orbital is an eigen-orbital of the same Fock operator (`ChemRelation.scf_step_block_eigen`), so a symmetry-adapted output can be chosen (`scfSymmetrize`). This transfers the right endpoint's definite-symmetry-label conclusion to the left endpoint's iteration structure."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_zh": "**单电子部分的点群不变性**：左端 Fock 算符的单电子部分 $\\hat h$（`HFSCF.HFModel.h M`）在有限点群的每个操作下不变，即 `SYMBLK.IsPointGroupInvariant ρ (HFSCF.HFModel.h M)`。这是 `ChemRelation.SCFSymmetryBridge.h_invariant` 字段，在主声明 `ChemRelation.Result` 中作为显式假设 `B` 的一部分保留。",
+      "statement_en": "**Point-group invariance of the one-electron part**: the one-electron part $\\hat h$ (`HFSCF.HFModel.h M`) of the left endpoint's Fock operator is invariant under every operation of the finite point group, `SYMBLK.IsPointGroupInvariant ρ (HFSCF.HFModel.h M)`. This is the field `ChemRelation.SCFSymmetryBridge.h_invariant`, kept as part of the explicit hypothesis `B` of the main declaration `ChemRelation.Result`.",
+      "source": "TH-000063 card statement ('Let Ĥ be invariant under every operation of a finite point group') supplies the invariance concept; TH-000053 card statement ('the one-electron part ĥ') supplies the operator. That the one-electron operator of a symmetric molecule commutes with the point group is textbook quantum chemistry (Levine, Quantum Chemistry, 7th ed., the reference listed on both cards; Roothaan, Rev. Mod. Phys. 23, 69 (1951)). It is NOT stated as a theorem in either card, so it is kept as an explicit hypothesis and never assumed silently.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "explicit hypothesis `ChemRelation.SCFSymmetryBridge.h_invariant` of `ChemRelation.Result`; proved for the concrete witness by `ChemRelation.wH_invariant`"
+    },
+    {
+      "id": "B2",
+      "statement_zh": "**库仑减交换贡献的等变性**：对任意自旋轨道 `φ` 与群元 `g`，由 `φ` 构造的平均场算子 `HFSCF.HFModel.meanField M φ = Ĵ_φ − K̂_φ` 满足 $U_g(\\hat J_\\varphi-\\hat K_\\varphi)U_g^{-1}=\\hat J_{U_g\\varphi}-\\hat K_{U_g\\varphi}$，其中 `U_g = SYMBLK.pointGroupAction ρ g`。这是 `ChemRelation.SCFSymmetryBridge.meanField_equivariant` 字段。",
+      "statement_en": "**Equivariance of the Coulomb-minus-exchange contribution**: for every spin-orbital `φ` and every group element `g`, the mean-field operator `HFSCF.HFModel.meanField M φ = Ĵ_φ − K̂_φ` built from `φ` satisfies $U_g(\\hat J_\\varphi-\\hat K_\\varphi)U_g^{-1}=\\hat J_{U_g\\varphi}-\\hat K_{U_g\\varphi}$ with `U_g = SYMBLK.pointGroupAction ρ g`. This is the field `ChemRelation.SCFSymmetryBridge.meanField_equivariant`.",
+      "source": "Textbook quantum chemistry: the Coulomb and exchange operators built from a symmetry-transformed orbital are the transforms of the original ones (the electron repulsion is symmetric under the molecular point group); Roothaan, Rev. Mod. Phys. 23, 69 (1951); Levine, Quantum Chemistry, 7th ed. NOT stated in either theory card: TH-000053 defines `Ĵ_j`, `K̂_j` without any symmetry property, TH-000063 says nothing about orbitals building an operator. Kept as an explicit hypothesis.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "explicit hypothesis `ChemRelation.SCFSymmetryBridge.meanField_equivariant` of `ChemRelation.Result`; proved for the witness models by `ChemRelation.wModel_equivariant`"
+    },
+    {
+      "id": "B3",
+      "statement_zh": "**对称完整（闭壳层 / 闭子壳层）占据**：占据轨道组 `orb` 在点群作用下生成相同的平均场，即对每个 `g` 有 $\\sum_{j\\in occ}(\\hat J_{U_g\\,\\mathrm{orb}\\,j}-\\hat K_{U_g\\,\\mathrm{orb}\\,j})=\\sum_{j\\in occ}(\\hat J_{\\mathrm{orb}\\,j}-\\hat K_{\\mathrm{orb}\\,j})$（`ChemRelation.SymmetryComplete M ρ orb`）。在 B1、B2 之下，它等价于由该轨道组构造的 Fock 算子的点群不变性（`ChemRelation.fock_invariant_iff`）。",
+      "statement_en": "**Symmetry-complete (closed-shell / closed-subshell) occupation**: the occupied orbitals `orb` generate the same mean field after every point-group operation, i.e. for every `g`, $\\sum_{j\\in occ}(\\hat J_{U_g\\,\\mathrm{orb}\\,j}-\\hat K_{U_g\\,\\mathrm{orb}\\,j})=\\sum_{j\\in occ}(\\hat J_{\\mathrm{orb}\\,j}-\\hat K_{\\mathrm{orb}\\,j})$ (`ChemRelation.SymmetryComplete M ρ orb`). Given B1 and B2 this is equivalent to point-group invariance of the Fock operator built from that orbital set (`ChemRelation.fock_invariant_iff`).",
+      "source": "Standard symmetry argument of self-consistent-field theory: a closed-shell or closed-subshell occupation gives a totally symmetric Fock operator, while open-shell symmetry breaking is the counterpoint (Roothaan, Rev. Mod. Phys. 23, 69 (1951); Levine, Quantum Chemistry, 7th ed.). Neither card states it; it was identified by the relation analysis and proved equivalent to Fock-operator invariance.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "explicit hypothesis `hsc : ChemRelation.SymmetryComplete M ρ (HFSCF.HFModel.orbital M)` of `ChemRelation.Result`; equivalence `ChemRelation.fock_invariant_iff`; proved for the witness by `ChemRelation.witnessModel_symmetryComplete`; shown to be essential by `ChemRelation.compatibility_boundary`"
+    },
+    {
+      "id": "B4",
+      "statement_zh": "**变分最优性蕴含 Fock 方程**（左端点自身的前提 A8）：`HFSCF.VariationalFockBridge M` 与 `HFSCF.HFModel.IsHFOptimal M` 是 `ChemRelation.Result` 的显式假设 `Bv`、`hopt`，经 `HFSCF.HFModel.fock_equations_of_bridge` 给出 Fock 方程。本关系不推导该前提。",
+      "statement_en": "**Variational optimality implies the Fock equations** (the left endpoint's own premise A8): `HFSCF.VariationalFockBridge M` and `HFSCF.HFModel.IsHFOptimal M` are the explicit hypotheses `Bv`, `hopt` of `ChemRelation.Result`; `HFSCF.HFModel.fock_equations_of_bridge` turns them into the Fock equations. This relation does not derive that premise.",
+      "source": "TH-000053 card statement ('variationally optimizes ... the resulting occupied spin-orbitals satisfy the Fock equations'); kept as the explicit structure `HFSCF.VariationalFockBridge` by the left endpoint's accepted artifact.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "explicit hypotheses `Bv`, `hopt` of `ChemRelation.Result`, applied through `HFSCF.HFModel.fock_equations_of_bridge`; instantiated on the witness by `ChemRelation.witnessVariationalBridge` and `ChemRelation.witnessModel_isHFOptimal`"
+    },
+    {
+      "id": "B5",
+      "statement_zh": "**分块对角的重叠矩阵**（右端点的前提缺口 A4）：`SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S`，在 `ChemRelation.Result` 中作为显式假设 `hS` 保留；正交归一的对称性匹配基 `S = 1` 时由 `ChemRelation.one_blockDiagonal` 证明，见证即取 `S = 1`。",
+      "statement_en": "**Block-diagonal overlap matrix** (the right endpoint's premise gap A4): `SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S` is kept as the explicit hypothesis `hS` of `ChemRelation.Result`; for an orthonormal symmetry-adapted basis `S = 1` it is proved by `ChemRelation.one_blockDiagonal`, and the witness takes `S = 1`.",
+      "source": "TH-000063 card statement ('⟨χ_μ^Γ | χ_ν^Γ'⟩ = 0 for Γ ≠ Γ''); kept as the explicit hypothesis `IsBlockDiagonal b S` by the right endpoint's accepted artifact.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "explicit hypothesis `hS` of `ChemRelation.Result`; proved for `S = 1` by `ChemRelation.one_blockDiagonal` (the case used by `ChemRelation.witness`); not derived for a general overlap matrix"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "TH-000053 A1：Fock 算符形式 $\\hat f=\\hat h+\\sum_j(\\hat J_j-\\hat K_j)$",
+        "right": "TH-000063 A3：哈密顿量在点群下不变 `SYMBLK.IsPointGroupInvariant ρ A`",
+        "status": "compatible",
+        "note_zh": "左端只给出 Fock 算子的构成，不给出它的对称性；右端要求算子点群不变。二者在桥前提 B1、B2 与对称完整占据 B3 下衔接：`ChemRelation.fock_invariant_iff` 证明 Fock 算子不变当且仅当占据集对称完整。`ChemRelation.compatibility_boundary` 表明该衔接不是自动的。",
+        "note_en": "The left endpoint only gives the composition of the Fock operator, not its symmetry; the right endpoint requires a point-group invariant operator. They connect under the bridge premises B1, B2 and the symmetry-complete occupation B3: `ChemRelation.fock_invariant_iff` proves that the Fock operator is invariant if and only if the occupied set is symmetry-complete. `ChemRelation.compatibility_boundary` shows that the connection is not automatic."
+      },
+      {
+        "left": "TH-000053 A2：Fock 方程 $\\hat f\\chi_i=\\varepsilon_i\\chi_i$",
+        "right": "TH-000063 的广义本征问题 $HC=SCE$（`SYMBLK.IsGenEigenpair`）",
+        "status": "compatible",
+        "note_zh": "通过 Roothaan–Hall 字典兼容：`ChemRelation.matrix_eigen_iff` 把矩阵广义本征对等同于算子本征方程，`ChemRelation.roothaanHall_of_fock` 把每个占据轨道的 Fock 方程转成 Fock 矩阵的广义本征对；随后右端的分块解耦与确定对称标号定理适用于它。",
+        "note_en": "Compatible through the Roothaan-Hall dictionary: `ChemRelation.matrix_eigen_iff` identifies matrix generalized eigenpairs with operator eigen-equations, and `ChemRelation.roothaanHall_of_fock` turns the Fock equation of every occupied orbital into a generalized eigenpair of the Fock matrix; the right endpoint's block decoupling and definite-symmetry-label theorems then apply to it."
+      },
+      {
+        "left": "TH-000053 A3：单一 Slater 行列式的变分优化",
+        "right": "TH-000063 A5：对称性匹配基变换可逆、不作截断",
+        "status": "not_comparable",
+        "note_zh": "左端的变分概念在右端没有对应物，右端的可逆基变换在左端也没有变分含义。两者可以同时成立但互不蕴含；本关系不使用左端的变分优化来得出任何对称性结论。",
+        "note_en": "The left endpoint's variational concept has no counterpart on the right, and the right endpoint's invertible basis change has no variational meaning on the left. Both can hold simultaneously but neither implies the other; this relation does not use the left endpoint's variational optimization to derive any symmetry conclusion."
+      },
+      {
+        "left": "TH-000053 A4：迭代求解至自洽（SCF）",
+        "right": "TH-000063：久期问题分块解耦与谱的基变换不变性",
+        "status": "compatible",
+        "note_zh": "从对称完整的轨道组出发，每一步 SCF 迭代的 Fock 算子都是不变的，因而每一步的 Roothaan–Hall 问题都按对称块解耦；`scfSymmetrize` 保证可以始终保持对称性匹配的轨道组。本关系对 SCF 是否收敛不作任何声明，与左端「不声称收敛」的立场一致。",
+        "note_en": "Starting from a symmetry-complete orbital set, the Fock operator of every SCF iteration is invariant, so the Roothaan-Hall problem decouples into symmetry blocks at every step; `scfSymmetrize` guarantees that a symmetry-adapted orbital set can be maintained throughout. This relation makes no claim about whether the SCF iteration converges, consistent with the left endpoint's position of claiming no convergence."
+      },
+      {
+        "left": "TH-000053 A5：HF 能量是精确能量的上界，差额为相关能",
+        "right": "TH-000063（无对应假设；A6 只涉及实矩阵与实本征值）",
+        "status": "not_comparable",
+        "note_zh": "右端对能量的变分界不作任何陈述，左端的能量界与对称性分块之间没有推理联系。`ChemRelation.witness_left_main` 只表明左端主定理的前提与本关系的桥前提在见证上同时可满足，不建立能量与对称性之间的关系。",
+        "note_en": "The right endpoint says nothing about variational bounds on energies, and there is no inferential link between the left endpoint's energy bounds and symmetry blocking. `ChemRelation.witness_left_main` only shows that the premises of the left endpoint's main theorem and the bridge premises of this relation are simultaneously satisfiable on the witness; it establishes no relation between energies and symmetry."
+      },
+      {
+        "left": "TH-000053 A6/A7：变分原理与行列式容许性（`HFSCF.HFRayleigh` 字段）",
+        "right": "TH-000063（无对应假设）",
+        "status": "not_comparable",
+        "note_zh": "这两条左端前提只进入左端的能量部分；右端没有能量泛函。`ChemRelation.Result` 不依赖它们，因此它们的条件性不影响本关系的主结论。",
+        "note_en": "These two left-endpoint premises enter only the energy part of the left endpoint; the right endpoint has no energy functional. `ChemRelation.Result` does not depend on them, so their conditional status does not affect the main conclusion of this relation."
+      },
+      {
+        "left": "TH-000053 A8：变分最优性蕴含 Fock 方程（`HFSCF.VariationalFockBridge`）",
+        "right": "TH-000063 A3：算子点群不变",
+        "status": "compatible",
+        "note_zh": "两条都是 `ChemRelation.Result` 的显式假设（`Bv`、`hopt` 与 `B`、`hsc`），并且相互独立：前者给出 Fock 方程，后者给出 Fock 算子的对称性；二者合起来才使右端定理作用于左端自洽的 Fock 算子。",
+        "note_en": "Both are explicit hypotheses of `ChemRelation.Result` (`Bv`, `hopt` and `B`, `hsc`) and they are independent of each other: the former yields the Fock equations, the latter the symmetry of the Fock operator; only together do they let the right endpoint's theorems act on the left endpoint's self-consistent Fock operator."
+      },
+      {
+        "left": "TH-000053 A9：占据轨道非零 $\\chi_i\\neq 0$",
+        "right": "TH-000063 A6：有限实基与实本征值 $\\mu : \\mathbb{R}$",
+        "status": "compatible",
+        "note_zh": "`ChemRelation.coeffs_ne_zero` 把 $\\chi_i\\neq 0$ 传给系数向量，使 `ChemRelation.roothaanHall_of_fock` 得到的广义本征对满足 `IsGenEigenpair` 的 `c ≠ 0` 条件；两端都在实数域上，轨道能与 $\\mu$ 同为实数。",
+        "note_en": "`ChemRelation.coeffs_ne_zero` transfers $\\chi_i\\neq 0$ to the coefficient vector so that the generalized eigenpair obtained by `ChemRelation.roothaanHall_of_fock` satisfies the `c ≠ 0` condition of `IsGenEigenpair`; both endpoints are over the reals, and the orbital energies and $\\mu$ are both real numbers."
+      },
+      {
+        "left": "TH-000053 A10：一般实向量空间建模（`AddCommGroup χ` + `Module ℝ χ`）",
+        "right": "TH-000063 A1/A6：有限实对称块与实表示 `ρ`",
+        "status": "compatible",
+        "note_zh": "本关系取 `χ = ChemRelation.SpinOrb κ`，即有限个实对称块的直和，恰好同时满足两端：左端需要的一般实向量空间与右端需要的分块实向量空间。代价是只覆盖有限维与实表示。",
+        "note_en": "This relation takes `χ = ChemRelation.SpinOrb κ`, a finite direct sum of real symmetry blocks, which satisfies both endpoints at once: the general real vector space needed on the left and the block real vector space needed on the right. The price is that only finite dimension and real representations are covered."
+      },
+      {
+        "left": "TH-000053 A11：求和范围含 $j=i$",
+        "right": "TH-000063 A1：对称块携带不可约表示",
+        "status": "compatible",
+        "note_zh": "`ChemRelation.SymmetryComplete` 与左端的 `HFSCF.HFModel.fock` 使用同一个对 `HFSCF.HFModel.occ M` 的求和，不剔除 $j=i$ 项；等变性与不变性论证逐项进行，与求和范围约定无关。",
+        "note_en": "`ChemRelation.SymmetryComplete` uses the same sum over `HFSCF.HFModel.occ M` as the left endpoint's `HFSCF.HFModel.fock`, without removing the $j=i$ term; the equivariance and invariance arguments proceed term by term and are independent of the summation-range convention."
+      },
+      {
+        "left": "TH-000053 A12：不声称 SCF 收敛、不动点存在或自洽解唯一",
+        "right": "TH-000063 A5：基变换可逆、不作截断",
+        "status": "compatible",
+        "note_zh": "本关系同样不作收敛声明：`scfSymmetrize` 是对单个 SCF 步的逐断言。右端的「不作截断」对应本关系把自旋轨道空间取为完整的有限块直和。",
+        "note_en": "This relation likewise makes no convergence claim: `scfSymmetrize` is a per-step statement about a single SCF step. The right endpoint's 'no truncation' corresponds to taking the spin-orbital space as the complete finite direct sum of blocks."
+      },
+      {
+        "left": "TH-000053（无对应假设：不涉及点群作用）",
+        "right": "TH-000063 A1：每个对称块携带不可约表示（`hirr`）",
+        "status": "compatible",
+        "note_zh": "`hirr` 是 `ChemRelation.Result` 的显式假设。左端对轨道空间不加对称性结构，因此不与之冲突；`ChemRelation.blockComponent_eigen` 用它（Schur 引理）得到本征轨道的块分量分解。",
+        "note_en": "`hirr` is an explicit hypothesis of `ChemRelation.Result`. The left endpoint puts no symmetry structure on the orbital space, so there is no conflict; `ChemRelation.blockComponent_eigen` uses it (Schur's lemma) to obtain the block-component decomposition of the eigen-orbitals."
+      },
+      {
+        "left": "TH-000053（无对应假设：占据集的对称性未形式化）",
+        "right": "TH-000063 A2：不同块的表示两两不等价（`hineq`）",
+        "status": "compatible",
+        "note_zh": "`hineq` 是 `ChemRelation.Result` 的显式假设，与左端不冲突，但限制了适用范围：同一不可约表示的多重块结构不在候选空间内。`ChemRelation.rho_inequiv` 在见证上证明它。",
+        "note_en": "`hineq` is an explicit hypothesis of `ChemRelation.Result`, does not conflict with the left endpoint, but restricts the scope: block structures with repeated copies of one irreducible representation lie outside the candidate space. `ChemRelation.rho_inequiv` proves it on the witness."
+      },
+      {
+        "left": "TH-000053（无对应假设：无重叠矩阵）",
+        "right": "TH-000063 A4：重叠矩阵分块对角 `SYMBLK.IsBlockDiagonal b S`（缺口）",
+        "status": "discharged",
+        "note_zh": "在正交归一的对称性匹配基 `S = 1` 下该前提被 `ChemRelation.one_blockDiagonal` 直接证明，见证取此情形；对一般的 `S` 它仍作为 `ChemRelation.Result` 的显式假设 `hS` 保留。",
+        "note_en": "For an orthonormal symmetry-adapted basis `S = 1` the premise is proved directly by `ChemRelation.one_blockDiagonal`, the case taken by the witness; for a general `S` it remains the explicit hypothesis `hS` of `ChemRelation.Result`."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_zh": "两端已接受工件均使用 kernel-1.0.0 与 leanprover/lean4:v4.36.0（mathlib v4.36.0），工具链标识 `lean-4.36.0-mathlib-v4.36.0`。左端接口副本 import `ChemLean.Kernel.Units` 与 `ChemLean.Kernel.Spectral`，右端接口副本 import `ChemLean.Kernel.Symmetry`；两端接口副本与本关系包在同一 LEAN_PATH 下按导入拓扑序编译通过，主声明的公理审计只含三个标准公理。",
+  "kernel_compatibility_detail_en": "Both accepted artifacts use kernel-1.0.0 with leanprover/lean4:v4.36.0 (mathlib v4.36.0), toolchain id `lean-4.36.0-mathlib-v4.36.0`. The left interface copy imports `ChemLean.Kernel.Units` and `ChemLean.Kernel.Spectral`, the right interface copy imports `ChemLean.Kernel.Symmetry`; both interface copies and this relation package compile together in import-topological order under the same LEAN_PATH, and the axiom audit of the main declaration contains only the three standard axioms.",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "statement": {
+      "zh": "对有限点群 `G`、有限块指标 `σ`、实对称块 `κ` 与左端模型 `M : HFSCF.HFModel (ChemRelation.SpinOrb κ) ι`，在 `B : ChemRelation.SCFSymmetryBridge M ρ`、`Bv : HFSCF.VariationalFockBridge M`、`hopt : HFSCF.HFModel.IsHFOptimal M`、`hsc : ChemRelation.SymmetryComplete M ρ (HFSCF.HFModel.orbital M)`、`hirr`、`hineq` 与 `hS : SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S` 下，`ChemRelation.RelationResult M ρ S` 成立。",
+      "en": "For a finite point group `G`, a finite block index type `σ`, real symmetry blocks `κ` and a left-endpoint model `M : HFSCF.HFModel (ChemRelation.SpinOrb κ) ι`, under `B : ChemRelation.SCFSymmetryBridge M ρ`, `Bv : HFSCF.VariationalFockBridge M`, `hopt : HFSCF.HFModel.IsHFOptimal M`, `hsc : ChemRelation.SymmetryComplete M ρ (HFSCF.HFModel.orbital M)`, `hirr`, `hineq` and `hS : SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S`, `ChemRelation.RelationResult M ρ S` holds."
+    },
+    "supporting_declarations": [
+      "ChemRelation.RelationResult",
+      "ChemRelation.fock_invariant_iff",
+      "ChemRelation.fock_apply'",
+      "ChemRelation.equivariant_apply",
+      "ChemRelation.blockComponent_eigen",
+      "ChemRelation.invariant_preserves_block",
+      "ChemRelation.scf_step_block_eigen",
+      "ChemRelation.scf_step_symmetrize",
+      "ChemRelation.matrix_eigen_iff",
+      "ChemRelation.mulVec_matrixOfOperator'",
+      "ChemRelation.mulVec_matrixOfOperator",
+      "ChemRelation.roothaanHall_of_fock",
+      "ChemRelation.coeffs_ne_zero",
+      "ChemRelation.one_blockDiagonal",
+      "ChemRelation.SCFSymmetryBridge",
+      "ChemRelation.SymmetryComplete",
+      "ChemRelation.fockMatrix",
+      "ChemRelation.witness",
+      "ChemRelation.witness_full",
+      "ChemRelation.witness_left_main",
+      "ChemRelation.witnessBridge",
+      "ChemRelation.witnessModel_symmetryComplete",
+      "ChemRelation.witnessVariationalBridge",
+      "ChemRelation.witnessModel_isHFOptimal",
+      "ChemRelation.rho_irreducible",
+      "ChemRelation.rho_inequiv",
+      "ChemRelation.wH_invariant",
+      "ChemRelation.wModel_equivariant",
+      "ChemRelation.witness_orbitalEnergies",
+      "ChemRelation.witness_fockMatrix_diag",
+      "ChemRelation.witness_basis_change_statement",
+      "ChemRelation.compatibility_boundary",
+      "ChemRelation.broken_crossElement"
+    ],
+    "assumptions_used": [
+      "Left interface: `HFSCF.HFModel` (`h`, `J`, `K`, `occ`, `orbital`, `detEnergy`), `HFSCF.HFModel.fock`, `HFSCF.HFModel.meanField`, `HFSCF.HFModel.IsFockSolution`, `HFSCF.HFModel.IsSelfConsistent`, `HFSCF.HFModel.SCFStep`, `HFSCF.VariationalFockBridge`, `HFSCF.HFRayleigh`, `HFSCF.HFSelfConsistentFieldStatement`; theorems `HFSCF.HFModel.fock_apply`, `HFSCF.HFModel.meanField_apply`, `HFSCF.HFModel.fock_equations_of_bridge`, `HFSCF.HFModel.isFockSolution_iff_selfConsistent`, `HFSCF.hf_scf_main`.",
+      "Right interface: `SYMBLK.pointGroupAction`, `SYMBLK.IsPointGroupInvariant`, `SYMBLK.SupportedIn`, `SYMBLK.IsBlockDiagonal`, `SYMBLK.IsGenEigenpair`, `SYMBLK.adaptedBasisVec`, `SYMBLK.matrixOfOperator`, `SYMBLK.blockSub`; theorems `SYMBLK.selection_rule_no_cross_matrix_elements`, `SYMBLK.hamiltonian_block_diagonal`, `SYMBLK.secular_block_decoupling`, `SYMBLK.block_component_definite_symmetry`, `SYMBLK.basis_change_spectrum_invariant`.",
+      "Explicit hypotheses of `ChemRelation.Result`: `B : ChemRelation.SCFSymmetryBridge M ρ` (B1, B2); `Bv : HFSCF.VariationalFockBridge M` and `hopt : HFSCF.HFModel.IsHFOptimal M` (B4); `hsc : ChemRelation.SymmetryComplete M ρ (HFSCF.HFModel.orbital M)` (B3); `hirr` (every block representation is irreducible) and `hineq` (representations of distinct blocks are pairwise inequivalent); `hS : SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S` (B5).",
+      "Scope variables: a finite point group `G`, finite block index type `σ`, finite-dimensional real blocks `κ s`, a left-endpoint model `HFSCF.HFModel (ChemRelation.SpinOrb κ) ι`.",
+      "Additionally satisfied on the witness: `S = 1` (`ChemRelation.one_blockDiagonal`) and two one-dimensional inequivalent real representations (`ChemRelation.rho_irreducible`, `ChemRelation.rho_inequiv`)."
+    ],
+    "assumptions_zh": [
+      "左端接口：`HFSCF.HFModel`（`h`、`J`、`K`、`occ`、`orbital`、`detEnergy`）、`HFSCF.HFModel.fock`、`HFSCF.HFModel.meanField`、`HFSCF.HFModel.IsFockSolution`、`HFSCF.HFModel.IsSelfConsistent`、`HFSCF.HFModel.SCFStep`、`HFSCF.VariationalFockBridge`、`HFSCF.HFRayleigh`、`HFSCF.HFSelfConsistentFieldStatement`；定理 `HFSCF.HFModel.fock_apply`、`HFSCF.HFModel.meanField_apply`、`HFSCF.HFModel.fock_equations_of_bridge`、`HFSCF.HFModel.isFockSolution_iff_selfConsistent`、`HFSCF.hf_scf_main`。",
+      "右端接口：`SYMBLK.pointGroupAction`、`SYMBLK.IsPointGroupInvariant`、`SYMBLK.SupportedIn`、`SYMBLK.IsBlockDiagonal`、`SYMBLK.IsGenEigenpair`、`SYMBLK.adaptedBasisVec`、`SYMBLK.matrixOfOperator`、`SYMBLK.blockSub`；定理 `SYMBLK.selection_rule_no_cross_matrix_elements`、`SYMBLK.hamiltonian_block_diagonal`、`SYMBLK.secular_block_decoupling`、`SYMBLK.block_component_definite_symmetry`、`SYMBLK.basis_change_spectrum_invariant`。",
+      "`ChemRelation.Result` 的显式假设：`B : ChemRelation.SCFSymmetryBridge M ρ`（B1、B2）；`Bv : HFSCF.VariationalFockBridge M` 与 `hopt : HFSCF.HFModel.IsHFOptimal M`（B4）；`hsc : ChemRelation.SymmetryComplete M ρ (HFSCF.HFModel.orbital M)`（B3）；`hirr`（各块表示不可约）与 `hineq`（不同块表示两两不等价）；`hS : SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S`（B5）。",
+      "范围变量：有限点群 `G`、有限块指标 `σ`、有限维实块 `κ s`、左端模型 `HFSCF.HFModel (ChemRelation.SpinOrb κ) ι`。",
+      "见证额外满足：`S = 1`（`ChemRelation.one_blockDiagonal`）、两个一维互不等价实表示（`ChemRelation.rho_irreducible`、`ChemRelation.rho_inequiv`）。"
+    ],
+    "assumptions_en": [
+      "Left interface: `HFSCF.HFModel` (`h`, `J`, `K`, `occ`, `orbital`, `detEnergy`), `HFSCF.HFModel.fock`, `HFSCF.HFModel.meanField`, `HFSCF.HFModel.IsFockSolution`, `HFSCF.HFModel.IsSelfConsistent`, `HFSCF.HFModel.SCFStep`, `HFSCF.VariationalFockBridge`, `HFSCF.HFRayleigh`, `HFSCF.HFSelfConsistentFieldStatement`; theorems `HFSCF.HFModel.fock_apply`, `HFSCF.HFModel.meanField_apply`, `HFSCF.HFModel.fock_equations_of_bridge`, `HFSCF.HFModel.isFockSolution_iff_selfConsistent`, `HFSCF.hf_scf_main`.",
+      "Right interface: `SYMBLK.pointGroupAction`, `SYMBLK.IsPointGroupInvariant`, `SYMBLK.SupportedIn`, `SYMBLK.IsBlockDiagonal`, `SYMBLK.IsGenEigenpair`, `SYMBLK.adaptedBasisVec`, `SYMBLK.matrixOfOperator`, `SYMBLK.blockSub`; theorems `SYMBLK.selection_rule_no_cross_matrix_elements`, `SYMBLK.hamiltonian_block_diagonal`, `SYMBLK.secular_block_decoupling`, `SYMBLK.block_component_definite_symmetry`, `SYMBLK.basis_change_spectrum_invariant`.",
+      "Explicit hypotheses of `ChemRelation.Result`: `B : ChemRelation.SCFSymmetryBridge M ρ` (B1, B2); `Bv : HFSCF.VariationalFockBridge M` and `hopt : HFSCF.HFModel.IsHFOptimal M` (B4); `hsc : ChemRelation.SymmetryComplete M ρ (HFSCF.HFModel.orbital M)` (B3); `hirr` (every block representation is irreducible) and `hineq` (representations of distinct blocks are pairwise inequivalent); `hS : SYMBLK.IsBlockDiagonal (ChemRelation.irrepLabel κ) S` (B5).",
+      "Scope variables: a finite point group `G`, finite block index type `σ`, finite-dimensional real blocks `κ s`, a left-endpoint model `HFSCF.HFModel (ChemRelation.SpinOrb κ) ι`.",
+      "Additionally satisfied on the witness: `S = 1` (`ChemRelation.one_blockDiagonal`) and two one-dimensional inequivalent real representations (`ChemRelation.rho_irreducible`, `ChemRelation.rho_inequiv`)."
+    ],
+    "summary_zh": "**结论：TH-000053（Hartree–Fock 自洽场理论）与 TH-000063（对称性匹配基的分块对角化）之间存在严格可证明的条件组合（`conditionalComposition`，`proved`，主声明 `ChemRelation.Result`）。** 左端从占据自旋轨道构造 Fock 算子 $\\hat f=\\hat h+\\sum_{j\\in occ}(\\hat J_j-\\hat K_j)$，其本征轨道即占据轨道；右端证明点群不变算子在不等价不可约表示之间没有矩阵元，久期问题 $HC=SCE$ 按对称块解耦。两者之间没有定义恒等、模型等价、结果等价或无条件蕴含：左端不给出 Fock 算子的对称性，右端不涉及自洽。\n\n本关系引入三条显式桥前提并证明它们的衔接：B1 单电子部分 $\\hat h$ 点群不变；B2 库仑减交换贡献等变 $U_g(\\hat J_\\varphi-\\hat K_\\varphi)U_g^{-1}=\\hat J_{U_g\\varphi}-\\hat K_{U_g\\varphi}$；B3 占据集对称完整。在 B1、B2 下，`ChemRelation.fock_invariant_iff` 证明 **Fock 算子点群不变 ⇔ 占据集对称完整**。于是把自洽 Fock 算子取为右端的不变算子 $\\hat H$、把 Roothaan–Hall 方程取为右端的广义本征问题，`ChemRelation.Result` 同时给出：左端的 Fock 方程与自洽性；选择定则（跨块矩阵元为零）；Fock 矩阵分块对角；久期问题分块解耦；本征向量具有确定对称标号；对称性匹配基变换下轨道能谱不变；每个占据轨道分解为块支撑的 Fock 本征轨道（`occupiedBlockEigen`）；占据轨道的 Roothaan–Hall 形式及其块分量形式；从对称完整轨道组出发的每个 SCF 步都有对称性匹配的输出（`scfSymmetrize`）。\n\n**非空具体见证**：`ChemRelation.witness : ChemRelation.RelationResult witnessModel rho 1`——二阶点群、两个一维互不等价的不可约表示（平凡与符号表示）、玩具 HF 模型；轨道能为 $2$ 与 $3$，Fock 矩阵为 $\\mathrm{diag}(2,3)$（非标量）；`ChemRelation.witness_full` 表明左端主定理 `HFSCF.hf_scf_main` 与本关系的全部结论同时成立。\n\n**相容性边界**：`ChemRelation.compatibility_boundary` 给出同一组 $\\hat h,\\hat J,\\hat K$ 下的非对称性匹配占据（B1、B2 仍成立，仅 B3 失效），此时 Fock 算子不点群不变、其矩阵不是分块对角，跨块矩阵元为 $-1$。因此该关系只在假设兼容的交集内成立：它不是两条理论的等价，也不由其中一条推导另一条。",
+    "summary_en": "**Conclusion: between TH-000053 (Hartree-Fock self-consistent-field theory) and TH-000063 (symmetry-adapted basis block diagonalization) there is a rigorously provable conditional composition (`conditionalComposition`, `proved`, main declaration `ChemRelation.Result`).** The left endpoint builds the Fock operator $\\hat f=\\hat h+\\sum_{j\\in occ}(\\hat J_j-\\hat K_j)$ from the occupied spin-orbitals, and its eigen-orbitals are the occupied orbitals; the right endpoint proves that a point-group invariant operator has no matrix elements between inequivalent irreducible representations, so the secular problem $HC=SCE$ decouples into symmetry blocks. There is no definitional identity, model equivalence, result equivalence or unconditional implication between the two: the left endpoint does not provide the symmetry of the Fock operator and the right endpoint does not involve self-consistency.\n\nThis relation introduces three explicit bridge premises and proves how they connect: B1, the one-electron part $\\hat h$ is point-group invariant; B2, the Coulomb-minus-exchange contribution is equivariant, $U_g(\\hat J_\\varphi-\\hat K_\\varphi)U_g^{-1}=\\hat J_{U_g\\varphi}-\\hat K_{U_g\\varphi}$; B3, the occupied set is symmetry-complete. Given B1 and B2, `ChemRelation.fock_invariant_iff` proves that **the Fock operator is point-group invariant if and only if the occupied set is symmetry-complete**. Taking the self-consistent Fock operator as the invariant operator $\\hat H$ of the right endpoint and the Roothaan-Hall equations as its generalized eigenproblem, `ChemRelation.Result` yields at once: the left endpoint's Fock equations and self-consistency; the selection rule (vanishing cross-block matrix elements); a block-diagonal Fock matrix; decoupling of the secular problem into symmetry blocks; eigenvectors with definite symmetry labels; invariance of the orbital-energy spectrum under symmetry-adapted basis changes; the decomposition of every occupied orbital into block-supported Fock eigen-orbitals (`occupiedBlockEigen`); the Roothaan-Hall form of the occupied orbitals and of their block components; and symmetry-adapted outputs for every SCF step starting from a symmetry-complete orbital set (`scfSymmetrize`).\n\n**Nonempty concrete witness**: `ChemRelation.witness : ChemRelation.RelationResult witnessModel rho 1`, a two-element point group, two one-dimensional inequivalent irreducible representations (trivial and sign) and a toy Hartree-Fock model; the orbital energies are $2$ and $3$, the Fock matrix is $\\mathrm{diag}(2,3)$ (not a scalar); `ChemRelation.witness_full` shows that the left endpoint's main theorem `HFSCF.hf_scf_main` and all conclusions of this relation hold together.\n\n**Compatibility boundary**: `ChemRelation.compatibility_boundary` exhibits an occupation that is not symmetry-adapted under the same $\\hat h,\\hat J,\\hat K$ (B1 and B2 still hold, only B3 fails); there the Fock operator is not point-group invariant, its matrix is not block diagonal, and a cross-block matrix element equals $-1$. The relation therefore holds only inside the intersection of compatible assumptions: it is not an equivalence of the two theories, nor a derivation of one from the other.",
+    "witness": {
+      "declaration": "ChemRelation.witness",
+      "additional_declarations": [
+        "ChemRelation.witness_full",
+        "ChemRelation.witness_left_main"
+      ],
+      "instantiation_zh": "`ChemRelation.witness : ChemRelation.RelationResult witnessModel rho 1`，其中 `ChemRelation.witnessModel = ChemRelation.wModel Finset.univ e`：点群 `ChemRelation.G2 = {e, r}`，块 `ChemRelation.Blk = Fin 2`，每块一维；`ChemRelation.rho 0` 为平凡表示、`ChemRelation.rho 1` 为符号表示（`ChemRelation.rho_irreducible`、`ChemRelation.rho_inequiv`）；单电子部分 $\\hat h(x)_0=x_0$、$\\hat h(x)_1=2x_1$；$\\hat J_\\varphi=(\\varphi_0^2+\\varphi_1^2)\\,\\mathrm{id}$，$\\hat K_\\varphi\\psi=(\\varphi_0\\psi_0+\\varphi_1\\psi_1)\\,\\varphi$；占据轨道 `ChemRelation.e 0`、`ChemRelation.e 1`，重叠矩阵 `S = 1`。`ChemRelation.Result` 的全部前提逐条证明：`ChemRelation.witnessBridge`（B1、B2）、`ChemRelation.witnessModel_symmetryComplete`（B3）、`ChemRelation.witnessVariationalBridge` 与 `ChemRelation.witnessModel_isHFOptimal`（左端前提 B4）、`ChemRelation.one_blockDiagonal`（B5）。计算结果：$\\hat f(e_0)=2e_0$、$\\hat f(e_1)=3e_1$（`ChemRelation.witness_orbitalEnergies`），Fock 矩阵为 $\\mathrm{diag}(2,3)$（`ChemRelation.witness_fockMatrix_diag`），基变换 `ChemRelation.T0` 下轨道能 `3` 仍被取得（`ChemRelation.witness_basis_change_statement`）。见证中的 $\\hat J,\\hat K$ 是满足结构性质的玩具算子，并非由双电子排斥积分构造；`ChemRelation.wDetEnergy` 是占位行列式能量。",
+      "instantiation_en": "`ChemRelation.witness : ChemRelation.RelationResult witnessModel rho 1`, where `ChemRelation.witnessModel = ChemRelation.wModel Finset.univ e`: the point group `ChemRelation.G2 = {e, r}`, blocks `ChemRelation.Blk = Fin 2`, each one-dimensional; `ChemRelation.rho 0` is the trivial representation and `ChemRelation.rho 1` the sign representation (`ChemRelation.rho_irreducible`, `ChemRelation.rho_inequiv`); the one-electron part is $\\hat h(x)_0=x_0$, $\\hat h(x)_1=2x_1$; $\\hat J_\\varphi=(\\varphi_0^2+\\varphi_1^2)\\,\\mathrm{id}$ and $\\hat K_\\varphi\\psi=(\\varphi_0\\psi_0+\\varphi_1\\psi_1)\\,\\varphi$; the occupied orbitals are `ChemRelation.e 0` and `ChemRelation.e 1`, and the overlap matrix is `S = 1`. Every premise of `ChemRelation.Result` is proved: `ChemRelation.witnessBridge` (B1, B2), `ChemRelation.witnessModel_symmetryComplete` (B3), `ChemRelation.witnessVariationalBridge` and `ChemRelation.witnessModel_isHFOptimal` (left-endpoint premise B4), `ChemRelation.one_blockDiagonal` (B5). Computed facts: $\\hat f(e_0)=2e_0$ and $\\hat f(e_1)=3e_1$ (`ChemRelation.witness_orbitalEnergies`), the Fock matrix is $\\mathrm{diag}(2,3)$ (`ChemRelation.witness_fockMatrix_diag`), and after the basis change `ChemRelation.T0` the orbital energy `3` is still attained (`ChemRelation.witness_basis_change_statement`). The operators $\\hat J,\\hat K$ of the witness are toy operators with the required structural properties, not built from an electron-repulsion integral, and `ChemRelation.wDetEnergy` is a placeholder determinant energy."
+    },
+    "compatibility_boundary": {
+      "declaration": "ChemRelation.compatibility_boundary",
+      "description_zh": "`ChemRelation.brokenModel` 与见证共用同一组 $\\hat h,\\hat J,\\hat K$，B1、B2 成立（`ChemRelation.brokenBridge`），但唯一的占据轨道 `ChemRelation.e 0 + ChemRelation.e 1` 不是对称性匹配的，占据集不对称完整。此时 Fock 算子不点群不变，其对称性匹配矩阵不是分块对角：$\\hat f(e_0)=2e_0-e_1$，跨块矩阵元 $\\langle\\chi_1|\\hat f|\\chi_0\\rangle=-1$（`ChemRelation.broken_crossElement`）。这说明对称完整前提 B3 是必需的，而不是多余的。",
+      "description_en": "`ChemRelation.brokenModel` shares the same $\\hat h,\\hat J,\\hat K$ as the witness and satisfies B1 and B2 (`ChemRelation.brokenBridge`), but its single occupied orbital `ChemRelation.e 0 + ChemRelation.e 1` is not symmetry-adapted, so the occupied set is not symmetry-complete. There the Fock operator is not point-group invariant and its symmetry-adapted matrix is not block diagonal: $\\hat f(e_0)=2e_0-e_1$ and the cross-block matrix element $\\langle\\chi_1|\\hat f|\\chi_0\\rangle=-1$ (`ChemRelation.broken_crossElement`). This shows that the symmetry-completeness premise B3 is essential rather than redundant."
+    },
+    "relation_kinds_examined": [
+      {
+        "kind": "definitionalIdentity",
+        "verdict": "rejected",
+        "reason_zh": "左端的对象是一般实向量空间上的 Fock 算子与 Fock 方程，右端的对象是对称块直和上的点群作用、不变算子与分块对角矩阵；没有可以展开定义而互等的声明。",
+        "reason_en": "The left endpoint's objects are the Fock operator and Fock equations on a general real vector space; the right endpoint's objects are a point-group action on a direct sum of blocks, invariant operators and block-diagonal matrices. No pair of declarations becomes equal by unfolding definitions."
+      },
+      {
+        "kind": "modelEquivalence",
+        "verdict": "rejected",
+        "reason_zh": "左端是带 `Ĵ`、`K̂`、行列式能量泛函与变分记录的平均场模型，右端是群论的有限基约化；二者没有共享的模型类，只有在显式桥前提下才把左端的 Fock 算子送入右端的算子位置。",
+        "reason_en": "The left endpoint is a mean-field model with Coulomb and exchange operators, a determinant energy functional and a variational record; the right endpoint is a group-theoretic finite-basis reduction. They share no model class; only under explicit bridge premises does the left endpoint's Fock operator occupy the operator slot of the right endpoint."
+      },
+      {
+        "kind": "resultEquivalence",
+        "verdict": "rejected",
+        "reason_zh": "左端的结果是 Fock 方程、自洽性与能量界，右端的结果是广义本征问题的分块解耦；两者不对同一个量给出结果。Roothaan–Hall 方程与右端广义本征问题的对应是字典式的识别，需要有限对称性匹配基这一建模前提。",
+        "reason_en": "The left endpoint's results are the Fock equations, self-consistency and energy bounds; the right endpoint's results are the block decoupling of a generalized eigenproblem. They do not give results about the same quantity. The correspondence between the Roothaan-Hall equations and the right endpoint's generalized eigenproblem is a dictionary-style identification that needs the modeling premise of a finite symmetry-adapted basis."
+      },
+      {
+        "kind": "implication",
+        "verdict": "rejected",
+        "reason_zh": "右端定理需要算子点群不变，而左端不提供 Fock 算子的对称性：`ChemRelation.compatibility_boundary` 给出满足左端算子结构、B1 与 B2 但 Fock 算子并非点群不变、其矩阵不分块对角的具体模型，所以左端并不无条件蕴含右端结论；反过来右端也不蕴含 Fock 方程或能量界。",
+        "reason_en": "The right endpoint's theorems need a point-group invariant operator, and the left endpoint does not provide the symmetry of the Fock operator: `ChemRelation.compatibility_boundary` gives a concrete model satisfying the left endpoint's operator structure, B1 and B2, in which the Fock operator is not invariant and its matrix is not block diagonal, so the left endpoint does not unconditionally imply the right endpoint's conclusions; conversely the right endpoint implies neither the Fock equations nor the energy bounds."
+      },
+      {
+        "kind": "premiseDependency",
+        "verdict": "subsumed",
+        "reason_zh": "右端的前提 A3（算子不变）正是左端只在对称完整占据下才提供的那条性质，因此存在前提依赖；但依赖之外本关系还证明了前提的等价刻画与若干新的组合产物，故记为条件组合。",
+        "reason_en": "The right endpoint's premise A3 (invariance of the operator) is exactly the property the left endpoint supplies only under symmetry-complete occupation, so there is a premise dependency; but beyond the dependency this relation also proves an equivalent characterization of the premise and several new composition products, hence it is recorded as a conditional composition."
+      },
+      {
+        "kind": "regimeLimit",
+        "verdict": "rejected",
+        "reason_zh": "两张卡片之间没有可取极限的参数（没有 $\\hbar\\to 0$、无量纲小参数或群阶数极限）把一条理论化为另一条。",
+        "reason_en": "There is no parameter in which a limit could be taken (no $\\hbar\\to 0$, no dimensionless small parameter, no limit of the group order) that would turn one theory into the other."
+      },
+      {
+        "kind": "observationalEquivalence",
+        "verdict": "rejected",
+        "reason_zh": "两端没有共同的观测量：左端的轨道能与 HF 能量在右端没有定义。",
+        "reason_en": "The two endpoints have no common observable: the orbital energies and Hartree-Fock energy of the left endpoint are not defined on the right."
+      },
+      {
+        "kind": "distinguishability",
+        "verdict": "rejected",
+        "reason_zh": "两条理论不是对同一现象的竞争解释，而是算子构造与表示论约化，无法通过观测量区分；相容性边界见证是逻辑边界而非物理可区分性的论证。",
+        "reason_en": "The two theories are not competing explanations of one phenomenon but an operator construction and a representation-theoretic reduction; they cannot be told apart by observations. The compatibility-boundary witness marks a logical boundary, not an argument of physical distinguishability."
+      },
+      {
+        "kind": "refutation",
+        "verdict": "rejected",
+        "reason_zh": "`ChemRelation.compatibility_boundary` 不是对任一端点的反驳：该模型不满足右端的前提（算子不变），右端定理本身没有被违反；左端的 Fock 方程结构在该模型上仍然有意义。",
+        "reason_en": "`ChemRelation.compatibility_boundary` is not a refutation of either endpoint: the model does not satisfy the right endpoint's premise (operator invariance), so the right endpoint's theorem is not violated, and the left endpoint's Fock-equation structure remains meaningful on that model."
+      },
+      {
+        "kind": "mathematicalCoincidence",
+        "verdict": "rejected",
+        "reason_zh": "衔接不是巧合：Fock 算子的不变性由平均场的等变性与对称完整占据逐项推出，并有等价定理 `ChemRelation.fock_invariant_iff`。",
+        "reason_en": "The connection is not a coincidence: invariance of the Fock operator follows term by term from equivariance of the mean field and the symmetry-complete occupation, with the equivalence theorem `ChemRelation.fock_invariant_iff`."
+      },
+      {
+        "kind": "syntactic",
+        "verdict": "rejected",
+        "reason_zh": "两端恰好都用记号 $\\chi$（自旋轨道与对称性匹配函数）和 $\\hat H$ / $\\hat h$，这只是记号重合，不构成关系。",
+        "reason_en": "Both endpoints happen to use the symbols $\\chi$ (spin-orbitals and symmetry-adapted functions) and $\\hat H$ / $\\hat h$; this is a coincidence of notation and constitutes no relation."
+      },
+      {
+        "kind": "conditionalComposition",
+        "verdict": "established",
+        "reason_zh": "在 B1–B5 下右端定理适用于左端自洽的 Fock 算子，主声明 `ChemRelation.Result`，见证 `ChemRelation.witness`。",
+        "reason_en": "Under B1-B5 the right endpoint's theorems apply to the left endpoint's self-consistent Fock operator; main declaration `ChemRelation.Result`, witness `ChemRelation.witness`."
+      }
+    ],
+    "limitations_zh": "（1）关系是条件组合，不是等价或推导；三条桥前提 B1、B2、B3 都不是两张卡片的定理，其中 B1、B2 只在玩具见证模型上被证明。（2）见证的库仑与交换算子是玩具算子，行列式能量是占位泛函，并非真实双电子排斥积分构造；左端变分记录的行列式容许性与变分原理在见证中平凡成立。（3）只在实数域、有限维、一维或实不可约表示且不同块两两不等价的范围内成立；复表示、同一不可约表示的多重块、连续群不在范围内。（4）重叠矩阵分块对角只在 `S = 1` 时被证明，一般情形是显式假设。（5）不涉及开壳层或对称破缺的 SCF 解、分数占据、SCF 收敛性，也不涉及能量上界、相关能与对称性的关系。（6）机器验收通过只是必要条件，关系结论仍需人工 / 策展审查。",
+    "limitations_en": "(1) The relation is a conditional composition, not an equivalence or a derivation; the three bridge premises B1, B2, B3 are not theorems of either card, and B1, B2 are proved only on the toy witness model. (2) The Coulomb and exchange operators of the witness are toy operators and the determinant energy is a placeholder functional, not built from a genuine electron-repulsion integral; determinant admissibility and the variational principle of the left endpoint's variational record hold trivially on the witness. (3) The results hold only over the reals, in finite dimension, for real irreducible representations with pairwise inequivalent blocks; complex representations, repeated copies of one irreducible representation and continuous groups are out of scope. (4) Block diagonality of the overlap matrix is proved only for `S = 1`; in general it is an explicit hypothesis. (5) Open-shell or symmetry-broken SCF solutions, fractional occupation, SCF convergence, and any relation between energy bounds, correlation energy and symmetry are not covered. (6) Passing machine acceptance is only a necessary condition; the relation still requires human or curatorial review."
+  }
+}
