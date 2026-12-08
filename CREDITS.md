@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `0113e93f7c93b81edbf816447feb9079a91c7fad`
-- Generated from commit date: `2026-12-08T19:36:33+08:00`
-- Theories: 167
-- Accepted submissions: 121
+- Source commit: `8ff347a425b24dfb500f05275b2440ee3a884112`
+- Generated from commit date: `2026-12-08T19:44:10+08:00`
+- Theories: 168
+- Accepted submissions: 122
 - Accepted relation packages: 38
 
 ## Trust and verification
@@ -748,6 +748,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_750224b48ef20fea4fc9a82f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
+
+### TH-000102 · Manley–Rowe光子通量关系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_9198cf0d1d8264eb96773367` | Nemo19951 · @nemo · GitHub @Nemo19951 | `claude-sonnet-4.5` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000103 · 二次谐波产生的相位匹配
 
