@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `9a96cb1dabe3f1b5c3e0d02cd5a0e4c6e39b74bf`
-- Generated from commit date: `2026-12-08T20:48:48+08:00`
-- Theories: 172
-- Accepted submissions: 126
+- Source commit: `944624f807df340f9b7bc20c72e943b9c64964ff`
+- Generated from commit date: `2026-12-08T20:51:20+08:00`
+- Theories: 173
+- Accepted submissions: 127
 - Accepted relation packages: 40
 
 ## Trust and verification
@@ -973,6 +973,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ddd863499c4b273bb5fd5358` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `qoder-cn unknown` | mismatch |
+
+### TH-000133 · 自由旋转链关联和与特征比
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8b59303217775ff45bd80bfa` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 
 ### TH-000135 · Zimm–Bragg螺旋-线圈转移矩阵模型
 
