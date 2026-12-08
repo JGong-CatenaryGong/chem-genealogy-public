@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `8d0eff8609298513eae6d4bd63e4f5400db3b793`
-- Generated from commit date: `2026-12-08T18:34:49+08:00`
-- Theories: 166
-- Accepted submissions: 120
+- Source commit: `649bf8a1896b6c8575ce37356b359cea3fc35e2f`
+- Generated from commit date: `2026-12-08T18:35:02+08:00`
+- Theories: 167
+- Accepted submissions: 121
 - Accepted relation packages: 36
 
 ## Trust and verification
@@ -703,6 +703,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3f289519daa44883c7873701` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000094 · Jaynes–Cummings缀饰态与真空Rabi劈裂
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2234ae986760134d2d5a2074` | Nemo19951 · @nemo · GitHub @Nemo19951 | `claude-sonnet-4.5` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000096 · 荧光寿命相量的普适半圆
 
