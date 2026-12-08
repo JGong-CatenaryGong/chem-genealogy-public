@@ -1,0 +1,220 @@
+{
+  "theory_no": "TH-000171",
+  "theory_version": 1,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "model_assumption",
+      "description_zh": "`X_n` 的计数推导需要“成键账本”假设：每个键恰好消耗一个不足官能团与一个过量官能团，并把分子数恰好减少 1。由此排除副反应、分子内环化（成环不改变分子数）与支化到网络（一个分子可含多个链节）。卡片末句以“无分子内环化”提及该条件，但未给出把它写成方程的依据；工件把该假设编码为 `condensationStoichiometry`（两类系数均为 -1）与 `chainCount = N_A+N_B-ξ`，并只在编码成立时断言结论。",
+      "description_en": "The counting derivation of `X_n` needs a bond-ledger assumption: each bond consumes exactly one deficient and one excess functional group and reduces the molecule count by exactly one. This excludes side reactions, intramolecular cyclization (ring closure does not change the molecule count), and branching into a network (one molecule may carry several junctions). The card's final sentence mentions “no intramolecular cyclization” but gives no basis for writing it as an equation; the artifact encodes the assumption in `condensationStoichiometry` (both coefficients -1) and `chainCount = N_A+N_B-ξ`, and asserts the conclusion only under that encoding.",
+      "affected_results": [
+        "Carothers.xn_from_counts",
+        "Carothers.carothers_equation",
+        "Carothers.witness_counts"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "description_zh": "“理想”二字承载等活性假设：单一转化率 `p` 适用于全部不足官能团，故已反应数为 `2N_A p`，与链长及链所在环境无关。卡片把它列为适用条件（“假设官能团反应活性相同”）但未给出其一级原理推导（例如官能团等价的动力学论证）。工件以单一参数 `p` 与 `extentOfConversion` 编码该假设；若活性不等，则须按官能团类型分别记录转化率，`X_n` 不再是单变量函数。",
+      "description_en": "The word “ideal” carries the equal-reactivity assumption: one conversion `p` applies to every deficient group, so the reacted count is `2N_A p`, independent of chain length and local environment. The card lists this as a scope condition (“assumes equal functional-group reactivity”) without a first-principles derivation (e.g. a kinetic argument for equivalent groups). The artifact encodes the assumption by the single parameter `p` and `extentOfConversion`; with unequal reactivity, conversions would have to be tracked per group type and `X_n` would no longer be a one-variable function.",
+      "affected_results": [
+        "Carothers.xn_from_counts",
+        "Carothers.carothers_equation"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "description_zh": "分散度结论 `X_w/X_n=1+p` 依赖 Flory–Schulz 链长分布：数均分数 `(1-p)p^n`、重量分数与链长成正比。卡片只写“理想分散度保持有限”“`X_w/X_n=1+p`”，没有给出分布形式，也没有给出 `X_w` 的定义。工件把该分布作为模型内容补入（`floryNumberFraction`、`floryWeightFraction`），并由级数矩独立算出 `X_n=1/(1-p)`、`X_w=(1+p)/(1-p)`；若换用其他链长分布，`X_w/X_n` 不再是 `1+p`。",
+      "description_en": "The dispersity result `X_w/X_n=1+p` depends on the Flory–Schulz chain-length distribution: number fraction `(1-p)p^n` with weight fraction proportional to chain length. The card states only that “ideal dispersity remains finite” and that “`X_w/X_n=1+p`”, without giving the distribution or a definition of `X_w`. The artifact adds the distribution as model content (`floryNumberFraction`, `floryWeightFraction`) and computes `X_n=1/(1-p)` and `X_w=(1+p)/(1-p)` independently from series moments; with any other chain-length distribution, `X_w/X_n` is no longer `1+p`.",
+      "affected_results": [
+        "Carothers.dispersity_eq",
+        "Carothers.tendsto_dispersity",
+        "Carothers.witness_moments",
+        "Carothers.witness_dispersity"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G4",
+      "category": "applicability",
+      "description_zh": "卡片在“化学计量平衡时退化为 `1/(1-p)`”之后接“因此 `p→1^-` 时 `X_n→∞`”，该“因此”只在 `r=1` 成立：`r<1` 时 `1+r-2rp → 1-r > 0`，`X_n` 趋于有限值 `(1+r)/(1-r)`。工件据此把发散结论严格陈述在 `r=1`（`tendsto_xn_atTop`），并另设 `tendsto_xn_finite` 证明失衡时的有限极限，使卡片结论的适用边界可机械检查，而不是悄悄把 `r<1` 也包含进去。",
+      "description_en": "The card places “hence `X_n→∞` as `p→1^-`” right after the balanced reduction to `1/(1-p)`, and that “hence” holds only at `r=1`: for `r<1` one has `1+r-2rp → 1-r > 0`, so `X_n` tends to the finite value `(1+r)/(1-r)`. The artifact therefore states the divergence strictly at `r=1` (`tendsto_xn_atTop`) and proves the finite imbalanced limit separately in `tendsto_xn_finite`, making the boundary of the card's claim machine-checkable instead of silently extending it to `r<1`.",
+      "affected_results": [
+        "Carothers.tendsto_xn_atTop",
+        "Carothers.tendsto_xn_finite",
+        "Carothers.carothers_limits"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "G5",
+      "category": "convention",
+      "description_zh": "聚合度按“每条链的重复单元个数”计，而实验上常以摩尔质量表示。工件统一按计数约定：`X_n=(N_A+N_B)/(N_A+N_B-ξ)`、`X_w` 为重量分布的一阶矩；`X_w/X_n` 是聚合度之比，改用摩尔质量表示时重复单元质量在比值中约去，故 `1+p` 不变。此外 AA/BB 各带两个同类官能团这一结构约定（`initialGroups`）也是卡片公式隐含的前置事实，卡片未单独声明。",
+      "description_en": "The degree of polymerization is counted as repeat units per chain, whereas experiments usually report molar masses. The artifact adopts the counting convention uniformly: `X_n=(N_A+N_B)/(N_A+N_B-ξ)` and `X_w` as the first moment of the weight distribution; `X_w/X_n` is a ratio of degrees of polymerization, and expressing both moments as molar masses cancels the repeat-unit mass, so `1+p` is unchanged. The structural convention that AA and BB monomers each carry two groups of one kind (`initialGroups`) is likewise a presupposed fact of the card's formula that the card does not state separately.",
+      "affected_results": [
+        "Carothers.xn_from_counts",
+        "Carothers.floryNumberAverage_eq",
+        "Carothers.floryWeightAverage_eq",
+        "Carothers.dispersity_eq"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "Carothers.carothers_equation",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "限量官能团转化率满足 `0 ≤ p < 1`（`p=1` 处链数为零，模型失效）。",
+      "初始不足与过量官能团之比满足 `0 < r ≤ 1`，且 `NA = r * NB`、`0 < NB`。",
+      "成键账本：每个键消耗一个不足官能团与一个过量官能团，分子数减 1；不含副反应、环化与支化（编码于 `condensationStoichiometry`、`chainCount`）。",
+      "等活性：单一转化率 `p` 适用于全部不足官能团（编码为单一参数 `p`）。",
+      "分散度由 Flory–Schulz 分布计算：数均分数 `(1-p)p^n`、重量分数正比于链长。"
+    ],
+    "assumptions_en": [
+      "The limiting-group conversion satisfies `0 ≤ p < 1` (at `p=1` the chain count vanishes and the model fails).",
+      "The initial deficient-to-excess group ratio satisfies `0 < r ≤ 1`, with `NA = r * NB` and `0 < NB`.",
+      "Bond ledger: each bond consumes one deficient and one excess group and lowers the molecule count by one; no side reactions, cyclization, or branching (encoded in `condensationStoichiometry` and `chainCount`).",
+      "Equal reactivity: one conversion `p` applies to every deficient group (encoded as the single parameter `p`).",
+      "Dispersity is computed from the Flory–Schulz distribution: number fraction `(1-p)p^n` with weight fraction proportional to chain length."
+    ],
+    "summary_zh": "主声明把卡片三项内容打包为一条可机械检查的定理：由链数计数得到的 `numberAverageDP`（总单元数除以链数 `N_A+N_B-2N_Ap`）等于 Carothers 方程 `(1+r)/(1+r-2rp)`；`r=1` 时退化为 `1/(1-p)`；由 Flory 分布两个矩得到的分散度等于 `1+p`。三项分别由 `xn_from_counts`、`carothers_balanced`、`dispersity_eq` 提供，其中 `xn_from_counts` 是实质代数推导（需分母正性 `carothers_denom_pos`），`dispersity_eq` 依赖两条级数矩 `∑(n+1)p^n=1/(1-p)^2` 与 `∑(n+1)^2p^n=(1+p)/(1-p)^3`。极限部分另由 `carothers_limits` 打包：`r=1`、`p→1^-` 时 `X_n→∞`（真正的滤子发散），`0<p<1` 内 `p→1^-` 时 `X_w/X_n→2`。非平凡性由 5 个具体点见证（如 `p=1/2` 给出 `X_n=2`、`X_w=3`、`X_w/X_n=3/2`）保证，公理审计只出现 propext、Classical.choice、Quot.sound。",
+    "summary_en": "The primary declaration packages the three parts of the card into one machine-checkable theorem: the `numberAverageDP` obtained from chain counting (total repeat units over the chain count `N_A+N_B-2N_Ap`) equals the Carothers equation `(1+r)/(1+r-2rp)`; at `r=1` it reduces to `1/(1-p)`; and the dispersity computed from the two Flory moments equals `1+p`. The three parts come from `xn_from_counts`, `carothers_balanced`, and `dispersity_eq`, where `xn_from_counts` is substantive algebra (requiring the denominator positivity `carothers_denom_pos`) and `dispersity_eq` relies on the two series moments `∑(n+1)p^n=1/(1-p)^2` and `∑(n+1)^2p^n=(1+p)/(1-p)^3`. The limit part is packaged separately in `carothers_limits`: `X_n→∞` at `r=1` as `p→1^-` (a genuine filter divergence) and `X_w/X_n→2` as `p→1^-` within `0<p<1`. Non-vacuity is guaranteed by five concrete witnesses (e.g. `p=1/2` gives `X_n=2`, `X_w=3`, `X_w/X_n=3/2`), and the axiom audit lists only propext, Classical.choice, and Quot.sound."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对理想逐步聚合，设 $0<r\\le1$ 且 $0\\le p<1$，则 $X_n=\\frac{1+r}{1+r-2rp}$，其中 $X_n$ 为数均聚合度、$r$ 为初始不足与过量官能团之比。",
+      "card_statement_en": "For ideal step-growth polymerization with $0<r\\le1$ and $0\\le p<1$, $X_n=\\frac{1+r}{1+r-2rp}$, where $X_n$ is the number-average degree of polymerization and $r$ the initial ratio of deficient to excess functional groups.",
+      "lean_declaration": "Carothers.xn_from_counts",
+      "mapping_zh": "`numberAverageDP NA NB (extentOfConversion NA p)` 是计数得到的 `X_n`：分子为总重复单元数 `N_A+N_B`，分母为链数 `N_A+N_B-2N_Ap`；在 `NA = r*NB`、`0<NB`、`0<r≤1`、`0≤p<1` 下用 `field_simp`、`ring` 化为 `carothersDP r p = (1+r)/(1+r-2rp)`。分母非零由 `carothers_denom_pos` 给出。",
+      "mapping_en": "`numberAverageDP NA NB (extentOfConversion NA p)` is the counted `X_n`: numerator the total repeat-unit count `N_A+N_B`, denominator the chain count `N_A+N_B-2N_Ap`. Under `NA = r*NB`, `0<NB`, `0<r≤1`, `0≤p<1`, `field_simp` and `ring` reduce it to `carothersDP r p = (1+r)/(1+r-2rp)`, with nonvanishing of the denominator supplied by `carothers_denom_pos`."
+    },
+    {
+      "card_statement_zh": "化学计量平衡 $r=1$ 时，$X_n$ 退化为 $\\frac{1}{1-p}$。",
+      "card_statement_en": "With stoichiometric balance $r=1$, $X_n$ reduces to $\\frac{1}{1-p}$.",
+      "lean_declaration": "Carothers.carothers_balanced",
+      "mapping_zh": "`carothersDP 1 p` 的分母 `1+1-2p` 改写为 `2(1-p)`、分子 `1+1` 化为 2，公因子 2 在 `1-p≠0` 下约去，得到 `1/(1-p)`；`1-p≠0` 来自 `p<1`。",
+      "mapping_en": "The denominator `1+1-2p` of `carothersDP 1 p` is rewritten as `2(1-p)`, the numerator `1+1` normalized to 2, and the common factor 2 is cancelled under `1-p≠0`, which follows from `p<1`, giving `1/(1-p)`."
+    },
+    {
+      "card_statement_zh": "理想分散度为 $X_w/X_n=1+p$。",
+      "card_statement_en": "The ideal dispersity is $X_w/X_n=1+p$.",
+      "lean_declaration": "Carothers.dispersity_eq",
+      "mapping_zh": "`dispersity p` 定义为 `floryWeightAverage p / floryNumberAverage p`。两条矩由级数独立算出：`floryNumberAverage_eq` 给 `1/(1-p)`，`floryWeightAverage_eq` 给 `(1+p)/(1-p)`（二者分别由 `∑(n+1)p^n=1/(1-p)^2` 与 `∑(n+1)^2p^n=(1+p)/(1-p)^3` 乘上分布权重得到），相除即 `1+p`。",
+      "mapping_en": "`dispersity p` is defined as `floryWeightAverage p / floryNumberAverage p`. Both moments are computed independently from series: `floryNumberAverage_eq` gives `1/(1-p)` and `floryWeightAverage_eq` gives `(1+p)/(1-p)` (obtained from `∑(n+1)p^n=1/(1-p)^2` and `∑(n+1)^2p^n=(1+p)/(1-p)^3` multiplied by the distribution weights), whose quotient is `1+p`."
+    },
+    {
+      "card_statement_zh": "因此在该模型内，$p\\to1^-$ 时 $X_n\\to\\infty$。",
+      "card_statement_en": "Hence, within the model, $X_n\\to\\infty$ as $p\\to1^-$.",
+      "lean_declaration": "Carothers.tendsto_xn_atTop",
+      "mapping_zh": "陈述为 `Tendsto (fun p => carothersDP 1 p) (nhdsWithin 1 (Set.Iio 1)) atTop`，即沿 `p<1` 趋近 1 时滤子发散到 `atTop`。证明在 `p<1` 附近把函数换为 `(1-p)⁻¹`（`carothers_balanced`），再与 `tendsto_inv_nhdsGT_zero` 复合。离散化的 `r<1` 情形见 `tendsto_xn_finite`：极限为有限值 `(1+r)/(1-r)`。",
+      "mapping_en": "Stated as `Tendsto (fun p => carothersDP 1 p) (nhdsWithin 1 (Set.Iio 1)) atTop`, i.e. the function diverges to `atTop` along `p<1` approaching 1. The proof replaces it by `(1-p)⁻¹` near `p<1` (via `carothers_balanced`) and composes with `tendsto_inv_nhdsGT_zero`. The imbalanced `r<1` case is treated separately in `tendsto_xn_finite`, where the limit is the finite value `(1+r)/(1-r)`."
+    },
+    {
+      "card_statement_zh": "而 $X_w/X_n\\to2$（当 $p\\to1^-$）。",
+      "card_statement_en": "while $X_w/X_n\\to2$ as $p\\to1^-$.",
+      "lean_declaration": "Carothers.tendsto_dispersity",
+      "mapping_zh": "陈述为 `Tendsto (fun p => dispersity p) (nhdsWithin 1 (Set.Ioo 0 1)) (nhds 2)`。在 `0<p<1` 上 `dispersity p = 1+p`（`dispersity_eq`），而 `p↦1+p` 连续且在 1 处取值 2，故极限为 2。区间限制来自 `dispersity_eq` 对 `0≤p` 的要求。",
+      "mapping_en": "Stated as `Tendsto (fun p => dispersity p) (nhdsWithin 1 (Set.Ioo 0 1)) (nhds 2)`. On `0<p<1` one has `dispersity p = 1+p` by `dispersity_eq`, and `p↦1+p` is continuous with value 2 at 1, so the limit is 2. The interval restriction comes from the `0≤p` requirement of `dispersity_eq`."
+    },
+    {
+      "card_statement_zh": "这些结果假设官能团反应活性相同、无分子内环化且无运动受限。真实网络、非等活性和扩散限制需要修正模型。",
+      "card_statement_en": "These results assume equal functional-group reactivity, no intramolecular cyclization, and no mobility restrictions. Real networks, unequal reactivities, and diffusion limitations require modified models.",
+      "lean_declaration": "Carothers.chainCount",
+      "mapping_zh": "该限定句不是定理而是模型的成立条件：工件把“无环化、无支化、无副反应”编码为 `chainCount = N_A+N_B-ξ` 与 `condensationStoichiometry`（两者各耗一个官能团、分子数减 1），把“等活性”编码为单一参数 `p`，并在 `premise_gaps` 的 G1、G2 中登记；“无运动受限/扩散限制”与“真实网络需修正模型”属于该模型不覆盖的适用域，记入 `limitations`，本工件不形式化修正模型。",
+      "mapping_en": "This qualifier is a condition of the model rather than a theorem: the artifact encodes “no cyclization, no branching, no side reactions” as `chainCount = N_A+N_B-ξ` together with `condensationStoichiometry` (one group of each kind consumed, molecule count reduced by one) and encodes “equal reactivity” as the single parameter `p`, recording both in `premise_gaps` G1 and G2. “No mobility restrictions / diffusion limitations” and “real networks require modified models” lie outside the model's scope and are recorded in `limitations`; the artifact does not formalize the modified models."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Carothers.witness_balanced",
+      "kind": "concrete_values",
+      "detail_zh": "`carothersDP 1 (1/2) = 2` 且 `carothersDP 1 (9/10) = 10`（`norm_num` 直接判定）。两个值均非零且随 `p` 增大，排除右端恒为零或恒为常数的退化。",
+      "detail_en": "`carothersDP 1 (1/2) = 2` and `carothersDP 1 (9/10) = 10`, both decided directly by `norm_num`. Neither value is zero and both grow with `p`, ruling out a right-hand side that is identically zero or constant."
+    },
+    {
+      "check": "Carothers.witness_counts",
+      "kind": "concrete_counting",
+      "detail_zh": "取 `N_A=N_B=1`、`p=1/2`：总单元数 2、已成键 1、链数 1，故 `numberAverageDP 1 1 (extentOfConversion 1 (1/2)) = 2`。该值由主定理 `xn_from_counts` 实例化后再归约得到，说明计数一侧不是空真。",
+      "detail_en": "With `N_A=N_B=1` and `p=1/2`: two repeat units, one bond formed, one chain, hence `numberAverageDP 1 1 (extentOfConversion 1 (1/2)) = 2`. The value is obtained by instantiating the main theorem `xn_from_counts` and then reducing, showing that the counting side is not vacuous."
+    },
+    {
+      "check": "Carothers.witness_imbalance",
+      "kind": "parameter_sensitivity",
+      "detail_zh": "`carothersDP (1/2) (1/2) = 3/2` 而 `carothersDP 1 (1/2) = 2`：同一转化率下失衡进料给出更短的链，说明 `r` 不是冗余参数，卡片包含化学计量失衡的内容确实进入了形式化。",
+      "detail_en": "`carothersDP (1/2) (1/2) = 3/2` while `carothersDP 1 (1/2) = 2`: at the same conversion the imbalanced feed gives shorter chains, so `r` is not a redundant parameter and the card's stoichiometric-imbalance content is genuinely present."
+    },
+    {
+      "check": "Carothers.witness_moments",
+      "kind": "concrete_moments",
+      "detail_zh": "由 `floryNumberAverage_eq` 与 `floryWeightAverage_eq` 得到 `floryNumberAverage (1/2) = 2`、`floryWeightAverage (1/2) = 3`：两个矩都是有限非零值，且 `X_w > X_n`（重量平均重于数均），与分布定义一致。",
+      "detail_en": "From `floryNumberAverage_eq` and `floryWeightAverage_eq`, `floryNumberAverage (1/2) = 2` and `floryWeightAverage (1/2) = 3`: both moments are finite and nonzero, and `X_w > X_n` (weight average exceeds number average), consistent with the distribution."
+    },
+    {
+      "check": "Carothers.witness_dispersity",
+      "kind": "concrete_ratio",
+      "detail_zh": "`dispersity (1/2) = 3/2 = 1 + 1/2`，与 `X_w/X_n = 3/2` 一致，排除比值恒为 1 的退化（若恒为 1，则量纲分析无法区分单分散与多分散）。",
+      "detail_en": "`dispersity (1/2) = 3/2 = 1 + 1/2`, consistent with `X_w/X_n = 3/2` and ruling out the degeneracy of a ratio identically equal to one (which would make monodisperse and polydisperse cases indistinguishable)."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "name": "Carothers.groupsLeft",
+      "decision_zh": "用 kernel 的 `ReactionStoichiometry.amountAt` 表达“进度 `ξ` 下剩余官能团”，而不是本地重写反应进度；`groupsLeft_deficient`、`groupsLeft_excess` 导出 `2N_A-ξ`、`2N_B-ξ`，`conversionOfExtent_extent` 证明 `p↔ξ` 互逆，使 kernel 接口真正参与推导而不只是装饰。",
+      "decision_en": "Uses the kernel operation `ReactionStoichiometry.amountAt` for “groups left at extent `ξ`” instead of a local extent formalism; `groupsLeft_deficient` and `groupsLeft_excess` export `2N_A-ξ` and `2N_B-ξ`, and `conversionOfExtent_extent` proves that `p↔ξ` are mutually inverse, so the kernel interface participates in the derivation rather than decorating it."
+    },
+    {
+      "name": "Carothers.chainCount",
+      "decision_zh": "链数取“初始分子数减成键数”。另一种写法是由成键概率的独立性假设推出期望链数（组合计数），但卡片未给出独立性前提，故采用与卡片“无环化”限定一致的账本式定义，并把该选择记入 G1。",
+      "decision_en": "The chain count is taken as “initial molecule count minus the number of bonds”. An alternative is to derive the expected chain count from an independence assumption on bond formation (combinatorial counting), but the card supplies no independence premise, so the ledger form consistent with the card's “no cyclization” qualifier is used and the choice is recorded in G1."
+    },
+    {
+      "name": "Carothers.floryWeightAverage",
+      "decision_zh": "把 `X_w` 定义为重量分布对链长的求和 `∑(n+1)(n+1)(1-p)²p^n`，索引 `n : ℕ` 对应链长 `n+1`，避免 `p^(n-1)` 在 `n=0` 处的 `0^0` 约定问题。",
+      "decision_en": "`X_w` is defined as the weight distribution summed against chain length, `∑(n+1)(n+1)(1-p)²p^n`, with index `n : ℕ` corresponding to chain length `n+1`, avoiding the `0^0` convention issue of `p^(n-1)` at `n=0`."
+    },
+    {
+      "name": "Carothers.dispersity",
+      "decision_zh": "分散度定义为两个已独立定义的矩之比，而不是新增一个自由参数或直接把 `1+p` 写进定义。这样 `dispersity_eq` 是必须证明的结论而非定义展开，`tendsto_dispersity` 也才有内容。",
+      "decision_en": "Dispersity is defined as the ratio of the two independently defined moments, not as a new free parameter and not by writing `1+p` into the definition. This keeps `dispersity_eq` a theorem to be proved rather than definition unfolding, and gives `tendsto_dispersity` real content."
+    },
+    {
+      "name": "Carothers.tendsto_dispersity",
+      "decision_zh": "极限沿 `nhdsWithin 1 (Set.Ioo 0 1)` 而非 `nhdsWithin 1 (Set.Iio 1)` 取，因为 `dispersity_eq` 需要 `0 ≤ p`，而 `p→1^-` 的邻域本身不保证 `p ≥ 0`；这一限制使陈述与卡片定义域 `0 ≤ p < 1` 一致。",
+      "decision_en": "The limit is taken along `nhdsWithin 1 (Set.Ioo 0 1)` rather than `nhdsWithin 1 (Set.Iio 1)` because `dispersity_eq` requires `0 ≤ p`, which a left-neighbourhood of 1 does not guarantee; the restriction keeps the statement aligned with the card's domain `0 ≤ p < 1`."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "`p`、`r`、`X_n`、`X_w`、`X_w/X_n` 无量纲；`N_A`、`N_B`、`ξ` 取物质的量单位（mol），在比值与求和中约去。Lean 中全为实数，不做单位换算，不设摩尔质量标准态；`X_w/X_n` 是聚合度之比，若把两个矩写成摩尔质量，重复单元质量在比值中约去，`1+p` 不变。",
+    "units_conventions_en": "`p`, `r`, `X_n`, `X_w`, and `X_w/X_n` are dimensionless; `N_A`, `N_B`, and `ξ` use the amount-of-substance unit (mol) and cancel in ratios and sums. Everything is a real number in Lean, with no unit conversion and no molar-mass standard state; `X_w/X_n` is a ratio of degrees of polymerization, and writing both moments as molar masses cancels the repeat-unit mass, leaving `1+p` unchanged."
+  },
+  "limitations": [
+    {
+      "description_zh": "未从动力学或统计力学的一级原理推出等活性与链长分布：本工件只把“理想模型”的两项内容（单一转化率、Flory–Schulz 分布）作为模型输入，并在此之上证明 `X_n`、`X_w`、`X_w/X_n` 的封闭形式。经典文献（De Keer 等 2021 的 Eqs. 1–6）把这些作为模型前提而非定理。",
+      "description_en": "No first-principles derivation of equal reactivity or of the chain-length distribution is formalized: the artifact takes the two ingredients of the “ideal model” (a single conversion and the Flory–Schulz distribution) as model inputs and proves the closed forms of `X_n`, `X_w`, and `X_w/X_n` on top of them. The classical reference (De Keer et al. 2021, Eqs. 1–6) likewise treats them as model premises rather than theorems."
+    },
+    {
+      "description_zh": "发散结论只在 `r=1` 陈述；`r<1` 的有限极限 `(1+r)/(1-r)` 由 `tendsto_xn_finite` 单独给出。未形式化失衡情形下的分散度（其值不再是 `1+p`，且同样依赖失衡链长分布），故对 `r<1` 的分散度不作任何断言。",
+      "description_en": "The divergence statement is given only at `r=1`; the finite imbalanced limit `(1+r)/(1-r)` is supplied separately by `tendsto_xn_finite`. The dispersity in the imbalanced case is not formalized (its value is no longer `1+p` and likewise depends on an imbalanced chain-length distribution), so no claim about dispersity at `r<1` is made."
+    },
+    {
+      "description_zh": "未处理卡片明确排除的情形：非等活性、分子内环化、扩散/运动受限、真实交联网络，以及“需要修正模型”的各种扩展。这些是模型的适用域之外，工件不声称覆盖，也不形式化其修正形式（如 De Keer 等的环化与迁移率约束扩展）。",
+      "description_en": "Cases the card explicitly excludes are not treated: unequal reactivity, intramolecular cyclization, diffusion/mobility restrictions, real cross-linked networks, and the various extensions that “require modified models”. They lie outside the model's scope; the artifact neither claims to cover them nor formalizes the modified forms (e.g. the cyclization and mobility-constraint extensions of De Keer et al.)."
+    },
+    {
+      "description_zh": "未形式化由 Flory 分布到摩尔质量分布的换算（`M_n = X_n M_0`、GPC 曲线、多分散指数的实验拟合），也未处理有限转化率区间截断与实验误差；`X_w/X_n` 只作为聚合度之比被证明。",
+      "description_en": "The conversion from the Flory distribution to a molar-mass distribution (`M_n = X_n M_0`, GPC traces, experimental fitting of the polydispersity index) is not formalized, nor are finite-conversion truncation and experimental error; `X_w/X_n` is proved only as a ratio of degrees of polymerization."
+    }
+  ],
+  "self_check": {
+    "log_file": "selfcheck.log",
+    "result": "passed",
+    "detail_zh": "在 Lean 4.36.0（提交 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9）与 mathlib v4.36.0 下，kernel 的 `Dimensions`、`Units`、`Stoichiometry` 与本工件六个 Lean 模块全部零错误、零警告编译成功；`Proofs/Audit.lean` 的 24 条 `#print axioms` 全部仅列 propext、Classical.choice、Quot.sound；本地契约自检（文件、双语字段、声明接口、禁用构造扫描、statement hash）全部通过。",
+    "detail_en": "Under Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) and mathlib v4.36.0, the kernel modules `Dimensions`, `Units`, and `Stoichiometry` and all six artifact Lean modules compile with zero errors and zero warnings. All 24 `#print axioms` lines in `Proofs/Audit.lean` list only propext, Classical.choice, and Quot.sound. The local contract self-check (files, bilingual fields, declaration interface, forbidden-construct scan, statement hash) passes."
+  }
+}
