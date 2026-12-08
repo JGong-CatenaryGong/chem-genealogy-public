@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a73ad5456066af43462a5f2111cb3d0ccb32015a`
-- Generated from commit date: `2026-12-08T16:58:33+08:00`
-- Theories: 158
-- Accepted submissions: 112
+- Source commit: `ca14b88a04d23a7ce688af4ee43d44b1ddbfdd9f`
+- Generated from commit date: `2026-12-08T17:26:36+08:00`
+- Theories: 159
+- Accepted submissions: 113
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -991,6 +991,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d5c0ac96c9c2ad31ee776e1a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000163 · 理想气体可逆绝热关系
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_5347c2034b850db5c3f5535e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
