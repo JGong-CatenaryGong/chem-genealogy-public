@@ -1,0 +1,303 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "model_assumption",
+      "description_zh": "卡片把 $P_{\\rm dia}=\\exp(-\\Xi)$、$\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$ 陈述为线性扫掠的渐近结果，但该律本身没有在此被推导：它来自线性扫掠二能级哈密顿量的含时薛定谔方程在 $t\\to\\pm\\infty$ 的解（抛物柱函数 / Dykhne–Davis–Pechukas 型渐近分析），Mathlib 中没有相应的常微分方程渐近理论，本工件也不构造希尔伯特空间时间演化。因此该律被记录为 `LZ.LandauZenerModel.diabaticSurvival` 的定义律（假设 A5），所有概率结论都是在“透热留存概率取该形式”的显式前提下成立，不构成从薛定谔方程到 Landau–Zener 公式的定理。",
+      "description_en": "The card states $P_{\\rm dia}=\\exp(-\\Xi)$ with $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$ as the asymptotic result for a linear sweep, but the law itself is not derived here: it comes from the $t\\to\\pm\\infty$ solution of the time-dependent Schrödinger equation for the linear-sweep two-level Hamiltonian (parabolic-cylinder / Dykhne–Davis–Pechukas type asymptotics). Mathlib has no corresponding ODE asymptotic theory, and this artifact does not construct Hilbert-space time evolution. The law is therefore recorded as the defining law of `LZ.LandauZenerModel.diabaticSurvival` (assumption A5), and every probability conclusion holds under the explicit premise that the diabatic survival probability takes this form; it is not a theorem from the Schrödinger equation to the Landau–Zener formula.",
+      "affected_results": [
+        "LZ.LandauZenerModel.diabaticSurvival",
+        "LZ.landauZener_transition",
+        "LZ.landauZener_h_convention",
+        "LZ.diabaticSurvival_mono_slope",
+        "LZ.diabaticSurvival_anti_coupling",
+        "LZ.diabaticSurvival_eq_one_iff",
+        "LZ.adiabaticSurvival_eq_zero_iff",
+        "LZ.log_diabaticSurvival_ratio",
+        "LZ.diabaticSurvival_eq_half_iff",
+        "LZ.tendsto_diabaticSurvival_zero_coupling",
+        "LZ.tendsto_adiabaticSurvival_one_coupling",
+        "LZ.exampleModel_strict_bounds",
+        "LZ.halfModel_diabaticSurvival",
+        "LZ.fastSweep_more_diabatic",
+        "LZ.zeroCoupling_sharp"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G2",
+      "category": "applicability",
+      "description_zh": "卡片明确把结论限定为所声明模型的标准线性扫掠渐近结果，并排除非线性扫掠、耗散与多重交叉。本工件在类型层面实现了这一限定：`LZ.LandauZenerModel` 只有 $V,\\alpha,\\hbar$ 三个参数，扫掠由截距为零的仿射函数给出，因此无法表达非线性扫掠、耗散或多重交叉。但“渐近”这一限定词本身没有被形式化：Lean 中的等式对全部参数精确成立，没有编码 $t\\to\\pm\\infty$ 的极限过程，也没有有限时间修正的误差界。使用时必须把结论理解为渐近律的代数内容，而不是有限时间跃迁概率的精确值。",
+      "description_en": "The card explicitly restricts the claim to the standard linear-sweep asymptotic result for the declared model and excludes nonlinear sweeps, dissipation and multiple crossings. This artifact enforces that restriction at the type level: `LZ.LandauZenerModel` has only the three parameters $V,\\alpha,\\hbar$ and the sweep is an affine function with zero intercept, so nonlinear sweeps, dissipation and multiple crossings are inexpressible. However, the qualifier “asymptotic” is itself not formalized: the Lean equalities hold exactly for all parameters, with no encoded $t\\to\\pm\\infty$ limiting process and no error bound for finite-time corrections. The results must be read as the algebraic content of the asymptotic law, not as exact finite-time transition probabilities.",
+      "affected_results": [
+        "LZ.LandauZenerModel",
+        "LZ.landauZener_transition",
+        "LZ.tendsto_diabaticSurvival_zero_coupling",
+        "LZ.tendsto_adiabaticSurvival_one_coupling"
+      ],
+      "resolution": "open"
+    },
+    {
+      "id": "G3",
+      "category": "convention",
+      "description_zh": "$\\Xi$ 的数值前因子依赖于约定：$\\alpha$ 究竟指整个透热能差 $E_1-E_2$ 的斜率还是其一半，$V$ 指非对角耦合矩阵元还是能隙的一半，都会改变 $2\\pi$ 这个因子。本工件严格按卡片原式 $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$ 定义，不尝试与其它文献约定换算。另外，卡片用 $\\hbar$ 表述，而共享 kernel `ChemLean.Kernel.PhysicalConstants` 只提供 $h$；两者的换算 $\\hbar=h/(2\\pi)$ 作为显式假设 `M.hbar = LZ.hbarOf C` 出现在 `LZ.exponent_eq_h_convention` 与 `LZ.landauZener_h_convention` 中，并未偷偷代入主定理。该换算本身是约化普朗克常数的标准定义，故按约定缺口登记而非物理缺口。",
+      "description_en": "The numerical prefactor of $\\Xi$ is convention-dependent: whether $\\alpha$ denotes the slope of the full diabatic energy difference $E_1-E_2$ or half of it, and whether $V$ denotes the off-diagonal coupling matrix element or half the gap, both change the factor $2\\pi$. This artifact defines $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$ verbatim as in the card and does not attempt conversion to other literature conventions. In addition, the card is phrased with $\\hbar$ whereas the shared kernel `ChemLean.Kernel.PhysicalConstants` provides only $h$; the conversion $\\hbar=h/(2\\pi)$ appears as the explicit hypothesis `M.hbar = LZ.hbarOf C` of `LZ.exponent_eq_h_convention` and `LZ.landauZener_h_convention` and is not silently substituted into the main theorem. The conversion is the standard definition of the reduced Planck constant, so it is registered as a convention gap rather than a physical one.",
+      "affected_results": [
+        "LZ.LandauZenerModel.exponent",
+        "LZ.hbarOf",
+        "LZ.exponent_eq_h_convention",
+        "LZ.landauZener_h_convention",
+        "LZ.hbarModel_exponent",
+        "LZ.hbarModel_diabaticSurvival"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G4",
+      "category": "definition",
+      "description_zh": "卡片把绝热存活概率**定义**为 $1-P_{\\rm dia}$，本工件照此实现为 `LZ.LandauZenerModel.adiabaticSurvival`，因此“绝热”这一名称在 Lean 中只是定义标签，不是被证明的物理识别。把补概率读作绝热存活概率，物理上还需要两个未形式化的前提：体系在交叉之前远处于某条绝热面上（绝热初条件），以及概率只在透热/绝热两个通道之间守恒（二通道完备性、无耗散）。本工件不声称证明了这两个前提，`LZ.landauZener_transition` 中的 $P_{\\rm dia}+P_{\\rm ad}=1$ 只是补定义的代数恒等式，而不是概率守恒的物理定理。",
+      "description_en": "The card **defines** the adiabatic survival probability as $1-P_{\\rm dia}$, and this artifact implements exactly that as `LZ.LandauZenerModel.adiabaticSurvival`; the name “adiabatic” is therefore only a definitional label in Lean, not a proved physical identification. Reading the complement as adiabatic survival additionally requires two unformalized premises: that the system starts far before the crossing on one adiabatic surface (an adiabatic initial condition), and that probability is conserved between the diabatic and adiabatic channels only (two-channel completeness, no dissipation). This artifact does not claim to prove either premise; $P_{\\rm dia}+P_{\\rm ad}=1$ in `LZ.landauZener_transition` is an algebraic identity of the complement definition, not a physical theorem of probability conservation.",
+      "affected_results": [
+        "LZ.LandauZenerModel.adiabaticSurvival",
+        "LZ.landauZener_transition",
+        "LZ.adiabaticSurvival_eq_zero_iff",
+        "LZ.tendsto_adiabaticSurvival_one_coupling",
+        "LZ.halfModel_adiabaticSurvival",
+        "LZ.zeroCoupling_adiabaticSurvival"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "LZ.landauZener_transition",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "二能级体系的透热耦合 $V$ 为常数（不随时间变化），由 `LZ.LandauZenerModel.V` 承载；卡片未对 $V$ 施加正性约束，故 $V$ 取任意实数，公式中只出现 $V^2$。",
+      "透热能量差的扫掠斜率 $\\alpha\\neq 0$，由 `LZ.LandauZenerModel.α` 与显式字段 `LZ.LandauZenerModel.α_ne` 承载。",
+      "约化普朗克常数 $\\hbar>0$，由 `LZ.LandauZenerModel.hbar` 与显式字段 `LZ.LandauZenerModel.hbar_pos` 承载。",
+      "Landau–Zener 渐近律本身：$P_{\\rm dia}=\\exp(-\\Xi)$，$\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$。它是线性扫掠哈密顿量的含时薛定谔方程在 $t\\to\\pm\\infty$ 的解，本工件不予推导，而是作为 `LZ.LandauZenerModel.diabaticSurvival` 的定义律显式记录（见 `premise_gaps` G1）。",
+      "绝热存活概率按卡片定义为补概率 $P_{\\rm ad}:=1-P_{\\rm dia}$，由 `LZ.LandauZenerModel.adiabaticSurvival` 承载。这是卡片的定义，不是被证明的物理恒等式（其物理解读见 `premise_gaps` G4）。",
+      "声明的模型类：闭合二能级体系、单次线性交叉、无耗散。`LZ.LandauZenerModel` 只携带 $V,\\alpha,\\hbar$ 三个参数，因此非线性扫掠、耗散与多重交叉在类型层面即不可表达（见 `premise_gaps` G2）。"
+    ],
+    "assumptions_en": [
+      "The diabatic coupling $V$ of the two-level system is constant in time, carried by `LZ.LandauZenerModel.V`; the card imposes no positivity constraint on $V$, so $V$ ranges over all reals and only $V^2$ enters the formula.",
+      "The sweep slope of the diabatic energy difference satisfies $\\alpha\\neq 0$, carried by `LZ.LandauZenerModel.α` and the explicit field `LZ.LandauZenerModel.α_ne`.",
+      "The reduced Planck constant satisfies $\\hbar>0$, carried by `LZ.LandauZenerModel.hbar` and the explicit field `LZ.LandauZenerModel.hbar_pos`.",
+      "The Landau–Zener asymptotic law itself: $P_{\\rm dia}=\\exp(-\\Xi)$ with $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$. It is the $t\\to\\pm\\infty$ solution of the time-dependent Schrödinger equation for the linear-sweep Hamiltonian; it is not derived here but recorded explicitly as the defining law of `LZ.LandauZenerModel.diabaticSurvival` (see `premise_gaps` G1).",
+      "The adiabatic survival probability is defined by the card as the complement $P_{\\rm ad}:=1-P_{\\rm dia}$, carried by `LZ.LandauZenerModel.adiabaticSurvival`. This is the card's definition, not a proved physical identity (for its physical reading see `premise_gaps` G4).",
+      "The declared model class: a closed two-level system, a single linear crossing, no dissipation. `LZ.LandauZenerModel` carries only $V,\\alpha,\\hbar$, so nonlinear sweeps, dissipation and multiple crossings are inexpressible at the type level (see `premise_gaps` G2)."
+    ],
+    "summary_zh": "主定理 `LZ.landauZener_transition` 对卡片声明的线性扫掠二能级模型给出完整结论：透热留存概率 $P_{\\rm dia}=\\exp(-\\Xi)$、$\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$，绝热存活概率 $P_{\\rm ad}=1-P_{\\rm dia}$，两者之和为 $1$，且 $0<P_{\\rm dia}\\le 1$、$0\\le P_{\\rm ad}<1$；当 $V\\neq 0$ 时两侧界均严格。证明的实质部分是：由 $\\hbar>0$ 与 $\\alpha\\neq 0$ 得分母 $\\hbar|\\alpha|>0$，由 $V^2\\ge 0$ 得 $\\Xi\\ge 0$，再用 `Real.exp_pos` 与 `Real.exp_le_one_iff` 得到 $P_{\\rm dia}$ 的两侧界，并由补关系传递到 $P_{\\rm ad}$；$V\\neq 0$ 时 $\\Xi>0$ 给出严格界。卡片的渐近律本身作为定义律显式记录（假设 A5 / 缺口 G1），未被声称从含时薛定谔方程推导。配套的关系相关结果包括 $\\hbar\\to h$ 约定换算、扫掠与耦合的严格单调性、零耦合与半跃迁阈值的充要刻画、对数线性化、线性扫掠的微分刻画、强耦合绝热极限以及 SI 量纲自洽性。",
+    "summary_en": "The main theorem `LZ.landauZener_transition` gives the complete conclusion for the card's linear-sweep two-level model: the diabatic survival probability is $P_{\\rm dia}=\\exp(-\\Xi)$ with $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$, the adiabatic survival probability is $P_{\\rm ad}=1-P_{\\rm dia}$, the two sum to $1$, and $0<P_{\\rm dia}\\le 1$, $0\\le P_{\\rm ad}<1$, with both bounds strict when $V\\neq 0$. The substantive part of the proof is: $\\hbar>0$ and $\\alpha\\neq 0$ give the denominator $\\hbar|\\alpha|>0$, $V^2\\ge 0$ gives $\\Xi\\ge 0$, then `Real.exp_pos` and `Real.exp_le_one_iff` yield both bounds for $P_{\\rm dia}$, which transfer to $P_{\\rm ad}$ through the complement relation; when $V\\neq 0$, $\\Xi>0$ gives strict bounds. The card's asymptotic law itself is recorded explicitly as a defining law (assumption A5 / gap G1) and is not claimed to be derived from the time-dependent Schrödinger equation. Accompanying relation-relevant results include the $\\hbar\\to h$ convention conversion, strict monotonicity in sweep and coupling, iff characterisations of the zero-coupling and half-transition thresholds, the logarithmic linearisation, the differential characterisation of the linear sweep, the strong-coupling adiabatic limit, and SI dimensional self-consistency."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对恒定耦合 $V$、能差斜率 $\\alpha\\neq 0$、$\\hbar>0$ 的二能级体系，Landau–Zener 透热留存概率为 $P_{\\rm dia}=\\exp(-\\Xi)$，其中 $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$；绝热存活概率定义为 $1-P_{\\rm dia}$。",
+      "card_statement_en": "For a two-level system with constant coupling $V$, energy-difference slope $\\alpha\\neq 0$, and $\\hbar>0$, the Landau-Zener diabatic survival probability is $P_{\\rm dia}=\\exp(-\\Xi)$ with $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$; the adiabatic survival probability is defined as $1-P_{\\rm dia}$.",
+      "lean_declaration": "LZ.landauZener_transition",
+      "mapping_zh": "`LZ.LandauZenerModel` 的字段 `V`、`α`、`hbar` 与假设字段 `α_ne`、`hbar_pos` 承载卡片的前提；`LZ.LandauZenerModel.exponent` 定义 $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$，`LZ.LandauZenerModel.diabaticSurvival` 定义 $P_{\\rm dia}=\\exp(-\\Xi)$，`LZ.LandauZenerModel.adiabaticSurvival` 定义 $P_{\\rm ad}=1-P_{\\rm dia}$。主定理 `LZ.landauZener_transition` 的前两个合取项正是卡片的两个概率表达式，第三个合取项给出 $P_{\\rm dia}+P_{\\rm ad}=1$，其余合取项给出 $0<P_{\\rm dia}\\le 1$、$0\\le P_{\\rm ad}<1$ 以及 $V\\neq 0$ 时的严格界。卡片的渐近律本身作为定义律记录（假设 A5 / 缺口 G1），未被声称从薛定谔方程推导。",
+      "mapping_en": "The fields `V`, `α`, `hbar` and the assumption fields `α_ne`, `hbar_pos` of `LZ.LandauZenerModel` carry the card's premises; `LZ.LandauZenerModel.exponent` defines $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$, `LZ.LandauZenerModel.diabaticSurvival` defines $P_{\\rm dia}=\\exp(-\\Xi)$, and `LZ.LandauZenerModel.adiabaticSurvival` defines $P_{\\rm ad}=1-P_{\\rm dia}$. The first two conjuncts of the main theorem `LZ.landauZener_transition` are exactly the card's two probability expressions, the third gives $P_{\\rm dia}+P_{\\rm ad}=1$, and the remaining conjuncts give $0<P_{\\rm dia}\\le 1$, $0\\le P_{\\rm ad}<1$ and the strict bounds when $V\\neq 0$. The card's asymptotic law itself is recorded as a defining law (assumption A5 / gap G1) and is not claimed to be derived from the Schrödinger equation."
+    },
+    {
+      "card_statement_zh": "能差斜率 $\\alpha$（体系被线性扫过避免交叉）。",
+      "card_statement_en": "The energy-difference slope $\\alpha$ (the system is driven linearly through an avoided crossing).",
+      "lean_declaration": "LZ.hasDerivAt_diabaticGap",
+      "mapping_zh": "`LZ.LandauZenerModel.sweep` 把扫掠实现为共享 kernel 的 `ChemLean.Kernel.AffineResponse`（斜率 $\\alpha$、截距 $0$），`LZ.LandauZenerModel.diabaticGap` 即 $\\Delta E(t)=\\alpha t$。定理 `LZ.hasDerivAt_diabaticGap` 证明 $\\mathrm d(\\Delta E)/\\mathrm dt=\\alpha$ 在任意时刻成立，`LZ.diabaticGap_two_point_slope` 复用 kernel 定理把 $\\alpha$ 还原为两点差商，`LZ.diabaticGap_eq_zero_iff` 证明 $\\alpha\\neq 0$ 时交叉只在 $t=0$ 发生。",
+      "mapping_en": "`LZ.LandauZenerModel.sweep` realises the sweep as the shared-kernel `ChemLean.Kernel.AffineResponse` (slope $\\alpha$, intercept $0$), and `LZ.LandauZenerModel.diabaticGap` is $\\Delta E(t)=\\alpha t$. The theorem `LZ.hasDerivAt_diabaticGap` proves $\\mathrm d(\\Delta E)/\\mathrm dt=\\alpha$ at every instant, `LZ.diabaticGap_two_point_slope` reuses the kernel theorem to recover $\\alpha$ as a two-point difference quotient, and `LZ.diabaticGap_eq_zero_iff` proves that with $\\alpha\\neq 0$ the crossing occurs only at $t=0$."
+    },
+    {
+      "card_statement_zh": "$\\hbar>0$（普朗克常数）。",
+      "card_statement_en": "$\\hbar>0$ (Planck's constant).",
+      "lean_declaration": "LZ.exponent_eq_h_convention",
+      "mapping_zh": "$\\hbar>0$ 由显式字段 `LZ.LandauZenerModel.hbar_pos` 承载，并经 `LZ.abs_slope_pos`、`LZ.denom_pos` 保证 $\\Xi$ 的分母严格正。共享 kernel 只提供 $h$，故 `LZ.hbarOf` 定义 $\\hbar=h/(2\\pi)$，定理 `LZ.exponent_eq_h_convention` 在显式假设下把 $\\Xi$ 改写为 $4\\pi^2V^2/(h|\\alpha|)$，`LZ.landauZener_h_convention` 给出相应的两个概率。",
+      "mapping_en": "$\\hbar>0$ is carried by the explicit field `LZ.LandauZenerModel.hbar_pos` and, via `LZ.abs_slope_pos` and `LZ.denom_pos`, guarantees that the denominator of $\\Xi$ is strictly positive. The shared kernel provides only $h$, so `LZ.hbarOf` defines $\\hbar=h/(2\\pi)$; the theorem `LZ.exponent_eq_h_convention` rewrites $\\Xi$ as $4\\pi^2V^2/(h|\\alpha|)$ under that explicit hypothesis, and `LZ.landauZener_h_convention` gives the corresponding two probabilities."
+    },
+    {
+      "card_statement_zh": "该陈述是所声明模型的标准线性扫掠渐近结果，不覆盖非线性扫掠、耗散或多重交叉。",
+      "card_statement_en": "The statement is the standard linear-sweep asymptotic result for the declared model; it does not cover nonlinear sweeps, dissipation, or multiple crossings.",
+      "lean_declaration": "LZ.LandauZenerModel",
+      "mapping_zh": "模型类由结构 `LZ.LandauZenerModel` 编码：只有 $V,\\alpha,\\hbar$ 三个参数，扫掠固定为零截距仿射函数，因此非线性扫掠、耗散与多重交叉在类型层面不可表达，卡片的排除项自动成立。但“渐近”限定词未被形式化为极限过程或误差界，已登记为缺口 G2；强耦合方向的极限由 `LZ.tendsto_diabaticSurvival_zero_coupling` 与 `LZ.tendsto_adiabaticSurvival_one_coupling` 单独给出，它们是参数极限而非时间渐近。",
+      "mapping_en": "The model class is encoded by the structure `LZ.LandauZenerModel`: only the three parameters $V,\\alpha,\\hbar$, with the sweep fixed to a zero-intercept affine function, so nonlinear sweeps, dissipation and multiple crossings are inexpressible at the type level and the card's exclusions hold automatically. The qualifier “asymptotic” is however not formalized as a limiting process or error bound and is registered as gap G2; the strong-coupling limits are given separately by `LZ.tendsto_diabaticSurvival_zero_coupling` and `LZ.tendsto_adiabaticSurvival_one_coupling`, which are parameter limits rather than time asymptotics."
+    },
+    {
+      "card_statement_zh": "其补概率才是绝热存活概率。",
+      "card_statement_en": "The complementary probability is the adiabatic survival probability.",
+      "lean_declaration": "LZ.adiabaticSurvival_eq_zero_iff",
+      "mapping_zh": "`LZ.LandauZenerModel.adiabaticSurvival` 按卡片定义为 $1-P_{\\rm dia}$。定理 `LZ.adiabaticSurvival_eq_zero_iff` 给出该补概率的边界刻画 $P_{\\rm ad}=0\\iff V=0$，与 `LZ.diabaticSurvival_eq_one_iff` 互为补形式；`LZ.zeroCoupling_sharp` 用零耦合见证说明端点确实可达。“绝热”这一物理解读所需的初条件与二通道完备性未形式化，登记为缺口 G4。",
+      "mapping_en": "`LZ.LandauZenerModel.adiabaticSurvival` is defined as $1-P_{\\rm dia}$ following the card. The theorem `LZ.adiabaticSurvival_eq_zero_iff` gives the boundary characterisation $P_{\\rm ad}=0\\iff V=0$, complementary to `LZ.diabaticSurvival_eq_one_iff`; `LZ.zeroCoupling_sharp` uses the zero-coupling witness to show the endpoint is attained. The initial condition and two-channel completeness needed for the physical reading of “adiabatic” are not formalized and are registered as gap G4."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "LZ.exampleModel_nonvacuous",
+      "kind": "nonvacuity",
+      "detail_zh": "`Nonempty LZ.LandauZenerModel` 的构造性见证：`LZ.exampleModel` 取 $V=\\alpha=\\hbar=1$，满足全部结构字段（$\\alpha\\neq 0$、$\\hbar>0$），因此模型接口不是被空假设架空的。",
+      "detail_en": "A constructive witness of `Nonempty LZ.LandauZenerModel`: `LZ.exampleModel` takes $V=\\alpha=\\hbar=1$ and satisfies every structure field ($\\alpha\\neq 0$, $\\hbar>0$), so the model interface is not vacuous."
+    },
+    {
+      "check": "LZ.exampleModel_strict_bounds",
+      "kind": "numeric_instance",
+      "detail_zh": "在见证模型上实例化主定理 `LZ.landauZener_transition`，得到 $0<P_{\\rm dia}<1$ 与 $0<P_{\\rm ad}<1$ 四个严格不等式。这是对主定理的应用而非定义展开。",
+      "detail_en": "Instantiates the main theorem `LZ.landauZener_transition` on the witness model, yielding the four strict inequalities $0<P_{\\rm dia}<1$ and $0<P_{\\rm ad}<1$. This is an application of the main theorem, not a definitional unfolding."
+    },
+    {
+      "check": "LZ.exampleModel_exponent",
+      "kind": "numeric_instance",
+      "detail_zh": "见证模型上 $\\Xi=2\\pi$，与 $2\\pi\\cdot 1^2/(1\\cdot|1|)$ 一致；配合 `LZ.exampleModel_diabaticSurvival` 得 $P_{\\rm dia}=\\exp(-2\\pi)$。",
+      "detail_en": "On the witness model $\\Xi=2\\pi$, agreeing with $2\\pi\\cdot 1^2/(1\\cdot|1|)$; together with `LZ.exampleModel_diabaticSurvival` this gives $P_{\\rm dia}=\\exp(-2\\pi)$."
+    },
+    {
+      "check": "LZ.hbarModel_nonvacuous",
+      "kind": "nonvacuity",
+      "detail_zh": "`Nonempty {M : LZ.LandauZenerModel // M.hbar = LZ.hbarOf LZ.unitConstants}` 的见证，说明 $h$ 约定定理的显式假设可同时满足，`LZ.exponent_eq_h_convention` 不是空前提定理。",
+      "detail_en": "A witness of `Nonempty {M : LZ.LandauZenerModel // M.hbar = LZ.hbarOf LZ.unitConstants}`, showing that the explicit hypothesis of the $h$-convention theorems is satisfiable, so `LZ.exponent_eq_h_convention` is not a vacuous-premise theorem."
+    },
+    {
+      "check": "LZ.hbarModel_exponent",
+      "kind": "numeric_instance",
+      "detail_zh": "在 $\\hbar=1/(2\\pi)$、$V=\\alpha=1$ 的见证上应用 `LZ.exponent_eq_h_convention` 得 $\\Xi=4\\pi^2$，与 `LZ.hbarModel_diabaticSurvival` 给出的 $P_{\\rm dia}=\\exp(-4\\pi^2)$ 一致，机械验证了 $\\hbar$ 与 $h$ 两种约定的换算。",
+      "detail_en": "Applying `LZ.exponent_eq_h_convention` on the witness with $\\hbar=1/(2\\pi)$ and $V=\\alpha=1$ gives $\\Xi=4\\pi^2$, consistent with $P_{\\rm dia}=\\exp(-4\\pi^2)$ from `LZ.hbarModel_diabaticSurvival`, machine-checking the conversion between the $\\hbar$ and $h$ conventions."
+    },
+    {
+      "check": "LZ.halfModel_diabaticSurvival",
+      "kind": "numeric_instance",
+      "detail_zh": "构造 $V=\\sqrt{\\ln 2/(2\\pi)}$、$\\alpha=\\hbar=1$ 的见证并用 `LZ.diabaticSurvival_eq_half_iff` 证明 $P_{\\rm dia}=1/2$（`LZ.halfModel_adiabaticSurvival` 给出 $P_{\\rm ad}=1/2$）。这需要 `Real.sq_sqrt` 与 $\\ln 2\\ge 0$，说明半跃迁阈值确实可达。",
+      "detail_en": "Constructs the witness $V=\\sqrt{\\ln 2/(2\\pi)}$, $\\alpha=\\hbar=1$ and proves $P_{\\rm dia}=1/2$ via `LZ.diabaticSurvival_eq_half_iff` (`LZ.halfModel_adiabaticSurvival` gives $P_{\\rm ad}=1/2$). This requires `Real.sq_sqrt` and $\\ln 2\\ge 0$, showing the half-transition threshold is attained."
+    },
+    {
+      "check": "LZ.fastSweep_more_diabatic",
+      "kind": "numeric_instance",
+      "detail_zh": "取 $\\alpha=1$ 与 $\\alpha=2$ 两个见证模型，用单调性定理 `LZ.diabaticSurvival_mono_slope` 证明快扫掠的透热留存概率严格更大；`LZ.fastSweep_exponent` 给出 $\\Xi_{\\rm fast}=\\pi<2\\pi=\\Xi_{\\rm slow}$，确认不等式方向。",
+      "detail_en": "Takes two witness models with $\\alpha=1$ and $\\alpha=2$ and uses the monotonicity theorem `LZ.diabaticSurvival_mono_slope` to prove that the faster sweep has strictly larger diabatic survival probability; `LZ.fastSweep_exponent` gives $\\Xi_{\\rm fast}=\\pi<2\\pi=\\Xi_{\\rm slow}$, confirming the direction."
+    },
+    {
+      "check": "LZ.zeroCoupling_sharp",
+      "kind": "sharpness",
+      "detail_zh": "零耦合见证 $V=0$ 上 $P_{\\rm dia}=1$ 且 $P_{\\rm ad}=0$，说明主定理的闭区间界 $P_{\\rm dia}\\le 1$、$P_{\\rm ad}\\ge 0$ 是紧的：不额外假设 $V\\neq 0$ 就不能加强为开区间。这防止把主定理误读为无条件严格不等式。",
+      "detail_en": "On the zero-coupling witness $V=0$ one has $P_{\\rm dia}=1$ and $P_{\\rm ad}=0$, showing the closed-interval bounds $P_{\\rm dia}\\le 1$ and $P_{\\rm ad}\\ge 0$ of the main theorem are sharp: they cannot be strengthened to open intervals without additionally assuming $V\\neq 0$. This prevents misreading the main theorem as an unconditional strict inequality."
+    },
+    {
+      "check": "LZ.exponentDimension_eq_dimensionless",
+      "kind": "dimensional_consistency",
+      "detail_zh": "在共享 kernel `ChemLean.Kernel.Dimension` 上机械判定 $2\\,\\mathrm{energy}-\\mathrm{action}-(\\mathrm{energy}-\\mathrm{time})=\\mathrm{dimensionless}$，即 $\\Xi$ 无量纲。其结构内容由 `LZ.action_eq_energy_add_time`（作用量 = 能量 × 时间）给出，是对卡片量纲自洽性的独立检查。",
+      "detail_en": "Machine-decides over the shared-kernel `ChemLean.Kernel.Dimension` that $2\\,\\mathrm{energy}-\\mathrm{action}-(\\mathrm{energy}-\\mathrm{time})=\\mathrm{dimensionless}$, i.e. that $\\Xi$ is dimensionless. Its structural content is given by `LZ.action_eq_energy_add_time` (action = energy × time), an independent check of the card's dimensional self-consistency."
+    },
+    {
+      "check": "LZ.exampleModel_two_point_slope",
+      "kind": "numeric_instance",
+      "detail_zh": "在见证模型上取 $t_1=1,t_2=3$，由共享 kernel 定理 `ChemLean.Kernel.AffineResponse.two_point_slope` 得差商 $(\\Delta E(3)-\\Delta E(1))/(3-1)=1=\\alpha$，机械确认卡片的“能差斜率”与仿射扫掠一致。",
+      "detail_en": "On the witness model with $t_1=1,t_2=3$, the shared-kernel theorem `ChemLean.Kernel.AffineResponse.two_point_slope` gives the difference quotient $(\\Delta E(3)-\\Delta E(1))/(3-1)=1=\\alpha$, machine-confirming that the card's energy-difference slope matches the affine sweep."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "name": "LZ.LandauZenerModel",
+      "decision_zh": "把卡片前提（常数耦合、$\\alpha\\neq 0$、$\\hbar>0$）实现为结构的显式字段而非类型类或全局公理，并全部导出；证明直接引用字段，符合“不得把额外前提藏进结构后仍宣称结论无条件”的要求。$V$ 不加正性约束，因为卡片只要求常数耦合且公式只含 $V^2$。",
+      "decision_en": "The card's premises (constant coupling, $\\alpha\\neq 0$, $\\hbar>0$) are implemented as explicit structure fields rather than typeclasses or global axioms, and are all exported; the proofs reference the fields directly, satisfying the requirement that extra premises must not be hidden in a structure while claiming an unconditional conclusion. No positivity constraint is placed on $V$, since the card only requires a constant coupling and the formula contains only $V^2$."
+    },
+    {
+      "name": "LZ.LandauZenerModel.sweep",
+      "decision_zh": "线性扫掠直接复用共享 kernel 的 `ChemLean.Kernel.AffineResponse`（斜率 $\\alpha$、截距 $0$），而不是本地重写仿射函数。这样 `LZ.diabaticGap_two_point_slope` 与 `LZ.diabaticGap_zero` 可直接调用 kernel 定理 `AffineResponse.two_point_slope` 与 `AffineResponse.response_zero`，避免重复定义已有 kernel 概念。",
+      "decision_en": "The linear sweep directly reuses the shared-kernel `ChemLean.Kernel.AffineResponse` (slope $\\alpha$, intercept $0$) instead of rewriting affine functions locally. This lets `LZ.diabaticGap_two_point_slope` and `LZ.diabaticGap_zero` call the kernel theorems `AffineResponse.two_point_slope` and `AffineResponse.response_zero` directly, avoiding a duplicate definition of an existing kernel concept."
+    },
+    {
+      "name": "LZ.LandauZenerModel.diabaticSurvival",
+      "decision_zh": "Landau–Zener 渐近律无法从 Mathlib 现有工具推导（缺少线性扫掠含时薛定谔方程的渐近分析），因此把 $P_{\\rm dia}=\\exp(-\\Xi)$ 作为该定义的内涵，并在 `premise_gaps` G1 与假设 A5 中显式登记，绝不声称它是从薛定谔方程证明的定理。主定理的非平凡性来自其后的概率界与归一化结论，而非这一行定义。",
+      "decision_en": "The Landau–Zener asymptotic law cannot be derived from the available Mathlib tools (no asymptotic analysis of the linear-sweep time-dependent Schrödinger equation), so $P_{\\rm dia}=\\exp(-\\Xi)$ is taken as the content of this definition and is explicitly registered in `premise_gaps` G1 and assumption A5; it is never claimed to be a theorem proved from the Schrödinger equation. The nontriviality of the main theorem comes from the probability bounds and normalisation conclusions that follow, not from this defining line."
+    },
+    {
+      "name": "LZ.LandauZenerModel.adiabaticSurvival",
+      "decision_zh": "严格按卡片把绝热存活概率定义为 $1-P_{\\rm dia}$，不引入独立的绝热跃迁模型；“绝热”一词的物理解读所需前提登记在缺口 G4，以免把定义标签误当作被证明的物理识别。",
+      "decision_en": "The adiabatic survival probability is defined strictly as $1-P_{\\rm dia}$ following the card, with no independent adiabatic-transition model introduced; the premises needed for the physical reading of “adiabatic” are registered in gap G4 so that a definitional label is not mistaken for a proved physical identification."
+    },
+    {
+      "name": "LZ.hbarOf",
+      "decision_zh": "共享 kernel `ChemLean.Kernel.PhysicalConstants` 只提供 $h$ 而不提供 $\\hbar$，因此本地定义 $\\hbar=h/(2\\pi)$ 作为薄适配层，并把该换算保留为 $h$ 约定定理的显式假设，而不是把它 baked into 主定理。这是理论专用的约定适配，不构成跨理论缺失的基础概念，故 `kernel_gaps` 仍为 `[]`。",
+      "decision_en": "The shared kernel `ChemLean.Kernel.PhysicalConstants` provides only $h$ and not $\\hbar$, so $\\hbar=h/(2\\pi)$ is defined locally as a thin adapter, and the conversion is kept as an explicit hypothesis of the $h$-convention theorems rather than baked into the main theorem. This is a theory-specific convention adapter, not a missing cross-theory basic concept, so `kernel_gaps` remains `[]`."
+    },
+    {
+      "name": "LZ.exponentDimension",
+      "decision_zh": "量纲不自建体系，直接用共享 kernel `ChemLean.Kernel.Dimension` 的 SI 指数与加减运算组装 $\\Xi$ 的量纲，并用 `decide` 判定其为零量纲；结构内容单独提炼为 `LZ.action_eq_energy_add_time`。",
+      "decision_en": "No bespoke dimensional system is built: the dimension of $\\Xi$ is assembled directly from the SI exponents and addition/subtraction of the shared-kernel `ChemLean.Kernel.Dimension`, and `decide` checks that it is the zero dimension; the structural content is separately extracted as `LZ.action_eq_energy_add_time`."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "全部量按同一套相干 SI 单位取为实数：耦合 $V$ 为能量（J），扫掠斜率 $\\alpha$ 为能量除以时间（J/s），约化普朗克常数 $\\hbar$ 为作用量（J·s），时间 $t$ 为秒（s），透热能量差 $\\Delta E(t)=\\alpha t$ 为能量（J）。指数 $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$ 与两个存活概率均无量纲；量纲一致性由 `LZ.exponentDimension_eq_dimensionless` 在共享 kernel `ChemLean.Kernel.Dimension` 上机械验证，其结构内容为 `LZ.action_eq_energy_add_time`。符号约定：$\\alpha$ 取整个透热能量差 $E_1-E_2$ 的斜率（而非其一半），$V$ 取哈密顿量的非对角耦合矩阵元，$\\Xi$ 的数值前因子按卡片原式 $2\\pi$ 固定；本工件不与其它教科书的因子约定做换算（见 `premise_gaps` G3）。参考态：交叉点取 $t=0$ 且 $\\Delta E(0)=0$，由 `LZ.diabaticGap_zero` 给出；透热基与绝热基的区分按卡片，$P_{\\rm dia}$ 为停留在透热面的概率，$P_{\\rm ad}:=1-P_{\\rm dia}$ 为绝热存活概率。本工件不涉及热力学标准态（无 298.15 K / 1 bar 参考态），不做单位换算、活度修正或浓度修正；见证模型使用自然单位（各参数取无量纲数值），仅用于非空性与数值实例化。",
+    "units_conventions_en": "All quantities are reals in one coherent SI system: the coupling $V$ is an energy (J), the sweep slope $\\alpha$ is energy per time (J/s), the reduced Planck constant $\\hbar$ is an action (J·s), time $t$ is in seconds (s), and the diabatic energy difference $\\Delta E(t)=\\alpha t$ is an energy (J). The exponent $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)$ and both survival probabilities are dimensionless; dimensional consistency is machine-checked by `LZ.exponentDimension_eq_dimensionless` over the shared-kernel `ChemLean.Kernel.Dimension`, whose structural content is `LZ.action_eq_energy_add_time`. Sign conventions: $\\alpha$ is the slope of the full diabatic energy difference $E_1-E_2$ (not half of it), $V$ is the off-diagonal coupling matrix element of the Hamiltonian, and the numerical prefactor of $\\Xi$ is fixed to $2\\pi$ exactly as in the card; this artifact does not convert to other textbook prefactor conventions (see `premise_gaps` G3). Reference: the crossing is at $t=0$ with $\\Delta E(0)=0$, given by `LZ.diabaticGap_zero`; the diabatic/adiabatic distinction follows the card, with $P_{\\rm dia}$ the probability of remaining on the diabatic surface and $P_{\\rm ad}:=1-P_{\\rm dia}$ the adiabatic survival probability. No thermodynamic standard state is involved (no 298.15 K / 1 bar reference), and no unit conversion, activity correction or concentration correction is performed; the witness models use natural units (dimensionless parameter values) solely for nonvacuity and numerical instantiation."
+  },
+  "bridge_targets": [
+    {
+      "declaration": "LZ.landauZener_transition",
+      "concept_zh": "线性扫掠二能级体系的 Landau–Zener 透热留存概率 $P_{\\rm dia}=\\exp(-2\\pi V^2/(\\hbar|\\alpha|))$ 及其补概率与概率界。",
+      "concept_en": "The Landau–Zener diabatic survival probability $P_{\\rm dia}=\\exp(-2\\pi V^2/(\\hbar|\\alpha|))$ of a linearly swept two-level system, with its complement and probability bounds."
+    },
+    {
+      "declaration": "LZ.exponent_eq_h_convention",
+      "concept_zh": "$\\hbar$ 与 $h$ 两种约定下指数的换算 $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)=4\\pi^2V^2/(h|\\alpha|)$，可与任何以 $h$ 表述的跃迁速率理论对接。",
+      "concept_en": "The conversion of the exponent between the $\\hbar$ and $h$ conventions, $\\Xi=2\\pi V^2/(\\hbar|\\alpha|)=4\\pi^2V^2/(h|\\alpha|)$, usable against any transition-rate theory phrased with $h$."
+    },
+    {
+      "declaration": "LZ.diabaticSurvival_eq_half_iff",
+      "concept_zh": "半跃迁阈值 $V^2=\\hbar|\\alpha|\\ln 2/(2\\pi)$，给出耦合与扫掠速率的临界配比，可与其它给出临界耦合或临界速率的理论做关系分析。",
+      "concept_en": "The half-transition threshold $V^2=\\hbar|\\alpha|\\ln 2/(2\\pi)$, giving the critical ratio of coupling to sweep rate, usable for relation analysis against other theories that supply a critical coupling or critical rate."
+    },
+    {
+      "declaration": "LZ.log_diabaticSurvival_ratio",
+      "concept_zh": "对数存活概率与耦合平方的线性关系 $\\ln P_{\\rm dia}=-(2\\pi/(\\hbar|\\alpha|))V^2$，是 Arrhenius 型指数律的结构类比。",
+      "concept_en": "The linear relation between log survival probability and squared coupling, $\\ln P_{\\rm dia}=-(2\\pi/(\\hbar|\\alpha|))V^2$, a structural analogue of Arrhenius-type exponential laws."
+    },
+    {
+      "declaration": "LZ.diabaticSurvival_mono_slope",
+      "concept_zh": "扫掠速率与透热留存概率的严格单调关系（快扫掠偏透热），可与突然近似/绝热近似类理论对接。",
+      "concept_en": "The strict monotone relation between sweep rate and diabatic survival probability (fast sweeps favour diabaticity), usable against sudden-approximation or adiabatic-approximation theories."
+    },
+    {
+      "declaration": "LZ.diabaticSurvival_anti_coupling",
+      "concept_zh": "耦合强度与透热留存概率的严格反单调关系（强耦合偏绝热），可与微扰/强耦合展开类理论对接。",
+      "concept_en": "The strict antitone relation between coupling strength and diabatic survival probability (strong coupling favours adiabaticity), usable against perturbative or strong-coupling expansion theories."
+    },
+    {
+      "declaration": "LZ.tendsto_diabaticSurvival_zero_coupling",
+      "concept_zh": "强耦合绝热极限 $V\\to\\infty\\Rightarrow P_{\\rm dia}\\to 0$，可与 Born–Oppenheimer 型绝热分离理论做关系分析。",
+      "concept_en": "The strong-coupling adiabatic limit $V\\to\\infty\\Rightarrow P_{\\rm dia}\\to 0$, usable for relation analysis against Born–Oppenheimer type adiabatic-separation theories."
+    },
+    {
+      "declaration": "LZ.hasDerivAt_diabaticGap",
+      "concept_zh": "线性扫掠的微分刻画 $\\mathrm d(\\Delta E)/\\mathrm dt=\\alpha$，以及由共享 kernel 仿射接口给出的两点斜率还原。",
+      "concept_en": "The differential characterisation of the linear sweep $\\mathrm d(\\Delta E)/\\mathrm dt=\\alpha$, together with the two-point slope recovery supplied by the shared-kernel affine interface."
+    },
+    {
+      "declaration": "LZ.exponentDimension_eq_dimensionless",
+      "concept_zh": "$\\Xi$ 的 SI 量纲自洽性，可与任何共享 kernel 量纲接口的理论做单位一致性比对。",
+      "concept_en": "The SI dimensional self-consistency of $\\Xi$, usable for unit-consistency comparison against any theory sharing the kernel dimension interface."
+    }
+  ],
+  "limitations": [
+    {
+      "description_zh": "本工件不推导 Landau–Zener 公式：渐近律作为定义律显式记录（缺口 G1），不含希尔伯特空间、含时薛定谔方程或抛物柱函数渐近分析。",
+      "description_en": "This artifact does not derive the Landau–Zener formula: the asymptotic law is recorded explicitly as a defining law (gap G1), with no Hilbert space, time-dependent Schrödinger equation or parabolic-cylinder asymptotics."
+    },
+    {
+      "description_zh": "“渐近”限定词未被形式化为 $t\\to\\pm\\infty$ 的极限过程或误差界；Lean 中的等式对全部参数精确成立，应理解为渐近律的代数内容（缺口 G2）。",
+      "description_en": "The qualifier “asymptotic” is not formalized as a $t\\to\\pm\\infty$ limiting process or error bound; the Lean equalities hold exactly for all parameters and should be read as the algebraic content of the asymptotic law (gap G2)."
+    },
+    {
+      "description_zh": "非线性扫掠、耗散与多重交叉不在模型类型内，卡片对这些情形的排除自动成立，但也意味着本工件无法用于这些情形。",
+      "description_en": "Nonlinear sweeps, dissipation and multiple crossings are outside the model type, so the card's exclusions hold automatically, but this also means the artifact cannot be used for those situations."
+    },
+    {
+      "description_zh": "$\\Xi$ 的数值前因子按卡片固定为 $2\\pi$，未与其它教科书的因子约定换算（缺口 G3）；$h$ 约定结果需要显式假设 $\\hbar=h/(2\\pi)$。",
+      "description_en": "The numerical prefactor of $\\Xi$ is fixed to $2\\pi$ as in the card and is not converted to other textbook conventions (gap G3); the $h$-convention results require the explicit hypothesis $\\hbar=h/(2\\pi)$."
+    },
+    {
+      "description_zh": "把 $1-P_{\\rm dia}$ 读作绝热存活概率所需的绝热初条件与二通道完备性未形式化（缺口 G4）；$P_{\\rm dia}+P_{\\rm ad}=1$ 只是补定义的代数恒等式。",
+      "description_en": "The adiabatic initial condition and two-channel completeness needed to read $1-P_{\\rm dia}$ as adiabatic survival are not formalized (gap G4); $P_{\\rm dia}+P_{\\rm ad}=1$ is only an algebraic identity of the complement definition."
+    },
+    {
+      "description_zh": "见证模型使用自然单位（各参数取无量纲数值 $1$ 等），仅用于非空性与数值实例化，不声称对应任何真实化学体系或实验数值。",
+      "description_en": "The witness models use natural units (dimensionless parameter values such as $1$) solely for nonvacuity and numerical instantiation, with no claim that they correspond to any real chemical system or experimental number."
+    }
+  ]
+}
