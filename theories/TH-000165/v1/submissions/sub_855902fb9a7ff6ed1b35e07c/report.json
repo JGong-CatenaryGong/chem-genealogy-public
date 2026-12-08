@@ -1,0 +1,237 @@
+{
+  "task_id": "job_534b4556968ef1b8a28c71d1",
+  "theory_no": "TH-000165",
+  "theory_version": 1,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "自然对数 $\\ln k$、$\\ln A$ 只能作用于无量纲数：速率常数 $k$ 与频率因子 $A$ 必须先以某个声明的速率常数单位表示，再对其数值取对数。本工件把 $k$、$A$ 当作该声明单位下的实数，因此 `Real.log` 直接适用。改变单位会给 $\\ln k$ 与 $\\ln A$ 同时加上同一常数，所以斜率 $-E_a/R$、两温度比 $\\ln(k_2/k_1)$ 与求得的 $E_a$ 都与单位选择无关，而截距 $\\ln A$ 依赖该约定。",
+      "description_en": "The natural logarithms $\\ln k$ and $\\ln A$ can only act on dimensionless numbers: the rate constant $k$ and the frequency factor $A$ must first be expressed in some declared rate-constant unit, and then their numerical values are logged.  This artifact treats $k$ and $A$ as real numbers in that declared unit, so `Real.log` applies directly.  Changing the unit adds the same constant to both $\\ln k$ and $\\ln A$, so the slope $-E_a/R$, the two-temperature ratio $\\ln(k_2/k_1)$ and the extracted $E_a$ are independent of the unit choice, while the intercept $\\ln A$ depends on the convention.",
+      "affected_results": [
+        "Arrhenius.log_rateConstant",
+        "Arrhenius.plot_eq_affine",
+        "Arrhenius.two_temperature_log_ratio",
+        "Arrhenius.activationEnergy_from_two_temperatures",
+        "Arrhenius.arrhenius_main"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "kernel 的 `ArrheniusInterface` 只要求 $A>0$，其 $E_a$ 是任意实数，且速率常数对任意实数温度都有定义；理论卡另外要求 $E_a\\ge0$ 与 $T>0$。本工件没有把这些条件藏进结构：$E_a\\ge0$ 以显式假设 `hEa : 0 ≤ M.Ea` 进入斜率非正性、单调性与总定理，$T>0$ 以显式假设 `hT : 0 < T`（或 `h₁`、`h₂`）进入每个含对数的定理。",
+      "description_en": "The kernel `ArrheniusInterface` only requires $A>0$; its $E_a$ is an arbitrary real and the rate constant is defined at every real temperature.  The theory card additionally requires $E_a\\ge0$ and $T>0$.  This artifact does not hide these conditions in a structure: $E_a\\ge0$ enters the slope nonpositivity, monotonicity and capstone results as the explicit hypothesis `hEa : 0 ≤ M.Ea`, and $T>0$ enters every theorem involving logarithms as the explicit hypothesis `hT : 0 < T` (or `h₁`, `h₂`).",
+      "affected_results": [
+        "Arrhenius.log_rateConstant",
+        "Arrhenius.arrhenius_slope_nonpos",
+        "Arrhenius.rateConstant_mono",
+        "Arrhenius.rateConstant_strictMono",
+        "Arrhenius.arrhenius_main"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡要求 $A$ 与 $E_a$ 在拟合区间内恒定、且只有一个有效动力学通道服从该模型。形式化通过对两个温度使用同一个 `ArrheniusInterface` 表达这一前提，并用 `SameKineticChannel M₁ M₂`（$A$、$E_a$、$R$ 相同）把跨参数组的两温度恒等式 `two_temperature_log_ratio_of_same_channel` 显式条件化，没有把该前提藏进定义或类型类。",
+      "description_en": "The theory card requires $A$ and $E_a$ to be constant over the fitting interval and a single effective kinetic channel to obey the model.  The formalization represents this premise by using one and the same `ArrheniusInterface` for both temperatures, and makes the two-temperature identity across two parameter sets explicitly conditional through `SameKineticChannel M₁ M₂` (equal $A$, $E_a$, $R$) in `two_temperature_log_ratio_of_same_channel`; the premise is not hidden in a definition or type class.",
+      "affected_results": [
+        "Arrhenius.two_temperature_log_ratio",
+        "Arrhenius.activationEnergy_from_two_temperatures",
+        "Arrhenius.two_temperature_log_ratio_of_same_channel",
+        "Arrhenius.arrhenius_main"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "理论卡的适用域是单一 Arrhenius 通道；平行机制、量子隧穿、显著温度依赖的前因子（以及压力依赖、扩散控制等）需要另行处理，本工件不建模。因此两温度恒等式与求 $E_a$ 公式只在 Arrhenius 单通道模型内成立；对不符合该模型的数据，这些公式给出的是有效参数而非机理参数。",
+      "description_en": "The card's scope is a single Arrhenius channel; parallel mechanisms, quantum tunnelling, strongly temperature-dependent prefactors (as well as pressure dependence, diffusion control, and so on) require a different treatment and are not modelled here.  The two-temperature identities and the $E_a$ extraction formula therefore hold only within the single-channel Arrhenius model; for data that do not follow that model they return effective rather than mechanistic parameters.",
+      "affected_results": [
+        "Arrhenius.two_temperature_log_ratio",
+        "Arrhenius.activationEnergy_from_two_temperatures",
+        "Arrhenius.rateConstant_mono",
+        "Arrhenius.arrhenius_main"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "main_result": {
+    "declaration": "Arrhenius.arrhenius_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`M : ChemLean.Kernel.ArrheniusInterface`：频率因子 $A>0$、摩尔活化能 $E_a$、正气体常数 $R=N_Ak_B$，速率常数为 kernel 的 `rateConstant`。",
+      "`hEa : 0 ≤ M.Ea`：摩尔活化能非负（理论卡 A2）。",
+      "`h₁ : 0 < T₁`、`h₂ : 0 < T₂`：两个绝对温度为正（理论卡 A3）。",
+      "`h₁₂ : T₁ ≤ T₂`：温度排序，用于单调性结论。",
+      "单一有效动力学通道：两个温度共用同一个 `M`，即 $A$、$E_a$ 在拟合区间内恒定（理论卡 A4）。",
+      "对数约定：$\\ln k$、$\\ln A$ 取声明速率常数单位下无量纲数值的自然对数（约定缺口 A5）。"
+    ],
+    "assumptions_en": [
+      "`M : ChemLean.Kernel.ArrheniusInterface`: frequency factor $A>0$, molar activation energy $E_a$, positive gas constant $R=N_Ak_B$; the rate constant is the kernel `rateConstant`.",
+      "`hEa : 0 ≤ M.Ea`: the molar activation energy is nonnegative (card A2).",
+      "`h₁ : 0 < T₁`, `h₂ : 0 < T₂`: both absolute temperatures are positive (card A3).",
+      "`h₁₂ : T₁ ≤ T₂`: temperature ordering, used for the monotonicity conclusion.",
+      "One effective kinetic channel: both temperatures use the same `M`, i.e. $A$ and $E_a$ are constant over the fitting interval (card A4).",
+      "Logarithm convention: $\\ln k$, $\\ln A$ are natural logarithms of the dimensionless numerical values in the declared rate-constant unit (convention gap A5)."
+    ],
+    "summary_zh": "总定理 `arrhenius_main` 对单一 Arrhenius 通道、$E_a\\ge0$、$T_1,T_2>0$、$T_1\\le T_2$ 同时给出：对数形式 $\\ln k=\\ln A-(E_a/R)(1/T)$；斜率为 $-E_a/R$、截距为 $\\ln A$ 的仿射图形式及其与 kernel `AffineResponse` 的对应；斜率非正；两温度公式 $\\ln(k_2/k_1)=-(E_a/R)(1/T_2-1/T_1)$ 与指数形式；单调性 $k(T_1)\\le k(T_2)$；以及在 $T_1\\ne T_2$ 时反解 $E_a$ 的公式。",
+    "summary_en": "The capstone `arrhenius_main` states, for a single Arrhenius channel with $E_a\\ge0$, $T_1,T_2>0$ and $T_1\\le T_2$: the logarithmic form $\\ln k=\\ln A-(E_a/R)(1/T)$; the affine plot form with slope $-E_a/R$ and intercept $\\ln A$, identified with the kernel `AffineResponse`; nonpositivity of the slope; the two-temperature formula $\\ln(k_2/k_1)=-(E_a/R)(1/T_2-1/T_1)$ and its exponentiated form; monotonicity $k(T_1)\\le k(T_2)$; and the inversion formula for $E_a$ when $T_1\\ne T_2$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对服从 Arrhenius 模型的反应，$k=Ae^{-E_a/(RT)}$，其中 $k$ 为速率常数，$A$ 为频率因子，$E_a\\ge0$ 为摩尔活化能，$R$ 为气体常数，$T>0$ 为绝对温度。",
+      "card_statement_en": "For a reaction following the Arrhenius model, $k=Ae^{-E_a/(RT)}$, where $k$ is the rate constant, $A$ is the frequency factor, $E_a\\ge0$ is the molar activation energy, $R$ is the gas constant, and $T>0$ is absolute temperature.",
+      "lean_declaration": "Arrhenius.rateConstant_eq",
+      "mapping_zh": "kernel 已提供 `ChemLean.Kernel.ArrheniusInterface.rateConstant` 作为 `k(T) = A * Real.exp (-(Ea / (R * T)))`；`rateConstant_eq` 是该定义的重写展开（`rfl`），只导出定义、不引入新假设。$A>0$ 与 $R>0$ 来自 kernel 的 `A_pos`、`R_pos`。",
+      "mapping_en": "The kernel already provides `ChemLean.Kernel.ArrheniusInterface.rateConstant` as `k(T) = A * Real.exp (-(Ea / (R * T)))`; `rateConstant_eq` is the definitional rewrite of that definition (`rfl`), exporting the definition without new assumptions.  $A>0$ and $R>0$ come from the kernel `A_pos` and `R_pos`."
+    },
+    {
+      "card_statement_zh": "因此 $\\ln k=\\ln A-(E_a/R)(1/T)$。",
+      "card_statement_en": "Thus $\\ln k=\\ln A-(E_a/R)(1/T)$.",
+      "lean_declaration": "Arrhenius.log_rateConstant",
+      "mapping_zh": "`log_rateConstant` 对 $T>0$ 证明 $\\ln k(T)=\\ln A-(E_a/R)(1/T)$；证明用 `Real.log_mul` 与 `Real.log_exp`，并用 $R>0$、$T>0$ 把 $E_a/(RT)$ 整理为 $(E_a/R)(1/T)$。",
+      "mapping_en": "`log_rateConstant` proves $\\ln k(T)=\\ln A-(E_a/R)(1/T)$ for $T>0$; the proof uses `Real.log_mul` and `Real.log_exp` and rearranges $E_a/(RT)$ to $(E_a/R)(1/T)$ using $R>0$ and $T>0$."
+    },
+    {
+      "card_statement_zh": "所以 $\\ln k$ 对 $1/T$ 的图斜率为 $-E_a/R$、截距为 $\\ln A$。",
+      "card_statement_en": "So a plot of $\\ln k$ against $1/T$ has slope $-E_a/R$ and intercept $\\ln A$.",
+      "lean_declaration": "Arrhenius.plot_eq_affine",
+      "mapping_zh": "`plot_eq_affine` 证明 $\\ln k=(-E_a/R)(1/T)+\\ln A$，即 `lnRateConstant` 是 `1/T` 的仿射函数，`plotSlope` 为斜率、`plotIntercept` 为截距；`plot_eq_response` 进一步把这条直线对应到 kernel 的 `AffineResponse`。",
+      "mapping_en": "`plot_eq_affine` proves $\\ln k=(-E_a/R)(1/T)+\\ln A$, i.e. `logRateConstant` is an affine function of `1/T` with slope `plotSlope` and intercept `plotIntercept`; `plot_eq_response` further identifies this line with the kernel `AffineResponse`."
+    },
+    {
+      "card_statement_zh": "该斜率也可由两个温度的数据点求得：$\\dfrac{\\ln k_2-\\ln k_1}{1/T_2-1/T_1}=-E_a/R$。",
+      "card_statement_en": "The slope can also be obtained from two temperature data points: $\\dfrac{\\ln k_2-\\ln k_1}{1/T_2-1/T_1}=-E_a/R$.",
+      "lean_declaration": "Arrhenius.two_point_plot_slope",
+      "mapping_zh": "`two_point_plot_slope` 在 $T_1\\ne T_2$ 时证明割线斜率等于 `plotSlope M`；证明复用 kernel 引理 `AffineResponse.two_point_slope`，因此该结果直接接入共享的响应/标定接口。",
+      "mapping_en": "`two_point_plot_slope` proves that for $T_1\\ne T_2$ the secant slope equals `plotSlope M`; the proof reuses the kernel lemma `AffineResponse.two_point_slope`, so the result plugs directly into the shared response/calibration interface."
+    },
+    {
+      "card_statement_zh": "两个温度下，$\\ln(k_2/k_1)=-(E_a/R)(1/T_2-1/T_1)$。",
+      "card_statement_en": "For two temperatures, $\\ln(k_2/k_1)=-(E_a/R)(1/T_2-1/T_1)$.",
+      "lean_declaration": "Arrhenius.two_temperature_log_ratio",
+      "mapping_zh": "`two_temperature_log_ratio` 证明 $\\ln(\\texttt{rateRatio }M,T_1,T_2)=-(E_a/R)(1/T_2-1/T_1)$，其中 `rateRatio M T₁ T₂ = k(T₂)/k(T₁)`；`two_temperature_ratio_exp` 给出等价的指数形式。",
+      "mapping_en": "`two_temperature_log_ratio` proves $\\ln(\\texttt{rateRatio }M,T_1,T_2)=-(E_a/R)(1/T_2-1/T_1)$ with `rateRatio M T₁ T₂ = k(T₂)/k(T₁)`; `two_temperature_ratio_exp` gives the equivalent exponentiated form."
+    },
+    {
+      "card_statement_zh": "并可用两个温度下的速率常数求活化能 $E_a$。",
+      "card_statement_en": "and a two-temperature formula for extracting the activation energy $E_a$ from rate constants.",
+      "lean_declaration": "Arrhenius.activationEnergy_from_two_temperatures",
+      "mapping_zh": "`activationEnergy_from_two_temperatures` 在 $T_1\\ne T_2$ 时反解两温度公式，得到 $E_a=-R\\ln(k_2/k_1)/(1/T_2-1/T_1)$；这不假设任何额外物理，只是同一恒等式的代数变形。",
+      "mapping_en": "`activationEnergy_from_two_temperatures` inverts the two-temperature formula for $T_1\\ne T_2$, obtaining $E_a=-R\\ln(k_2/k_1)/(1/T_2-1/T_1)$; this assumes no extra physics and is only an algebraic rearrangement of the same identity."
+    },
+    {
+      "card_statement_zh": "这些恒等式要求 $A$ 和 $E_a$ 在拟合区间内恒定，且单一有效动力学通道服从该模型。",
+      "card_statement_en": "These identities assume $A$ and $E_a$ are constant over the fitting interval and that one effective kinetic channel obeys the model.",
+      "lean_declaration": "Arrhenius.two_temperature_log_ratio_of_same_channel",
+      "mapping_zh": "`two_temperature_log_ratio_of_same_channel` 对两个参数组显式要求 `SameKineticChannel M₁ M₂`（$A$、$E_a$、$R$ 相同），并在此条件下证明两温度恒等式；单一通道与参数恒定因此不是隐藏前提，而是定理的显式假设。",
+      "mapping_en": "`two_temperature_log_ratio_of_same_channel` explicitly requires `SameKineticChannel M₁ M₂` (equal $A$, $E_a$, $R$) for two parameter sets and proves the two-temperature identity under that condition; single-channel constancy is thus an explicit theorem hypothesis rather than a hidden premise."
+    },
+    {
+      "card_statement_zh": "模型还要求 $E_a\\ge0$，因此斜率 $-E_a/R$ 非正、速率常数随温度升高而不减。",
+      "card_statement_en": "The model also has $E_a\\ge0$, so the slope $-E_a/R$ is nonpositive and the rate constant does not decrease as temperature rises.",
+      "lean_declaration": "Arrhenius.rateConstant_mono",
+      "mapping_zh": "`rateConstant_mono` 在 $E_a\\ge0$ 下证明 $T_1\\le T_2\\Rightarrow k(T_1)\\le k(T_2)$；`arrhenius_slope_nonpos` 证明 `plotSlope M ≤ 0`；`rateConstant_strictMono` 在 $E_a>0$ 时给出严格递增。",
+      "mapping_en": "`rateConstant_mono` proves $T_1\\le T_2\\Rightarrow k(T_1)\\le k(T_2)$ under $E_a\\ge0$; `arrhenius_slope_nonpos` proves `plotSlope M ≤ 0`; and `rateConstant_strictMono` gives strict increase when $E_a>0$."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Arrhenius.witness_capstone",
+      "kind": "constraint_satisfiability",
+      "detail_zh": "在见证 `witnessInterface`（$A=1$、$E_a=1$、$R=2$、$T_1=1$、$T_2=2$）处实例化 `arrhenius_main`，条件 $0\\le E_a$、$0<T_1$、$0<T_2$、$T_1\\le T_2$ 同时成立，因此总定理的前提可同时满足，结论非空真；总定理由多条独立定理组合而成，不是定义展开。",
+      "detail_en": "Instantiate `arrhenius_main` at the witness `witnessInterface` ($A=1$, $E_a=1$, $R=2$, $T_1=1$, $T_2=2$); the conditions $0\\le E_a$, $0<T_1$, $0<T_2$, $T_1\\le T_2$ hold simultaneously, so the capstone's hypotheses are jointly satisfiable and its conclusion is not vacuous.  The capstone is assembled from several independent theorems and is not a definitional unfolding."
+    },
+    {
+      "check": "Arrhenius.witness_log_one",
+      "kind": "computation",
+      "detail_zh": "见证处 $k(1)=e^{-1/2}$，故 $\\ln k(1)=-1/2$。该求值需要 $\\ln(e^x)=x$ 的消去，不是定义展开。",
+      "detail_en": "At the witness $k(1)=e^{-1/2}$, hence $\\ln k(1)=-1/2$.  This evaluation requires the cancellation $\\ln(e^x)=x$ and is not a definitional unfolding."
+    },
+    {
+      "check": "Arrhenius.witness_affine_value",
+      "kind": "numerical_instantiation",
+      "detail_zh": "用 `plot_eq_affine` 在见证处算出 $\\ln k(1)=\\texttt{plotSlope}\\cdot(1/1)+\\texttt{plotIntercept}=(-1/2)\\cdot1+0=-1/2$，其中截距是 $\\ln 1=0$；验证了斜率和截距的实际数值。",
+      "detail_en": "Apply `plot_eq_affine` at the witness to compute $\\ln k(1)=\\texttt{plotSlope}\\cdot(1/1)+\\texttt{plotIntercept}=(-1/2)\\cdot1+0=-1/2$, with intercept $\\ln 1=0$; this verifies the actual numerical values of slope and intercept."
+    },
+    {
+      "check": "Arrhenius.witness_two_point_slope",
+      "kind": "numerical_instantiation",
+      "detail_zh": "见证处两点割线斜率 $(\\ln k(2)-\\ln k(1))/(1/2-1/1)=(-1/4+1/2)/(-1/2)=-1/2$，与 $\\texttt{plotSlope}$ 一致；计算使用 kernel 的两点斜率引理，非定义展开。",
+      "detail_en": "At the witness the two-point secant slope is $(\\ln k(2)-\\ln k(1))/(1/2-1/1)=(-1/4+1/2)/(-1/2)=-1/2$, matching `plotSlope`; the computation uses the kernel two-point slope lemma and is not a definitional unfolding."
+    },
+    {
+      "check": "Arrhenius.witness_log_ratio",
+      "kind": "numerical_instantiation",
+      "detail_zh": "见证处 $\\ln(k(2)/k(1))=\\ln(e^{-1/4}/e^{-1/2})=1/4$，非零且与两温度公式的右端 $-(E_a/R)(1/T_2-1/T_1)=-(1/2)(1/2-1)=1/4$ 一致；说明公式给出非平凡数值。",
+      "detail_en": "At the witness $\\ln(k(2)/k(1))=\\ln(e^{-1/4}/e^{-1/2})=1/4$, nonzero and equal to the right-hand side $-(E_a/R)(1/T_2-1/T_1)=-(1/2)(1/2-1)=1/4$ of the two-temperature formula; the formula therefore yields a nontrivial value."
+    },
+    {
+      "check": "Arrhenius.witness_ratio_exp",
+      "kind": "numerical_instantiation",
+      "detail_zh": "见证处 $k(2)/k(1)=e^{1/4}\\ne1$，验证指数化两温度公式给出真实比值而非恒等 1。",
+      "detail_en": "At the witness $k(2)/k(1)=e^{1/4}\\ne1$, verifying that the exponentiated two-temperature formula yields a genuine ratio rather than the identity $1$."
+    },
+    {
+      "check": "Arrhenius.witness_activationEnergy",
+      "kind": "computation",
+      "detail_zh": "在见证处用 `activationEnergy_from_two_temperatures` 反解，得到 $E_a=-2\\cdot(1/4)/(1/2-1)=1$，与模型中的 $E_a=1$ 一致；这检验了求活化能公式的非平凡性。",
+      "detail_en": "Invert the two-temperature formula at the witness with `activationEnergy_from_two_temperatures`, obtaining $E_a=-2\\cdot(1/4)/(1/2-1)=1$, consistent with the model's $E_a=1$; this checks the nontriviality of the extraction formula."
+    },
+    {
+      "check": "Arrhenius.witness_mono",
+      "kind": "numerical_instantiation",
+      "detail_zh": "见证处 $E_a=1\\ge0$，由 `rateConstant_mono` 得 $k(1)\\le k(2)$，即 $e^{-1/2}\\le e^{-1/4}$。",
+      "detail_en": "At the witness $E_a=1\\ge0$, so `rateConstant_mono` gives $k(1)\\le k(2)$, i.e. $e^{-1/2}\\le e^{-1/4}$."
+    },
+    {
+      "check": "Arrhenius.witness_strictMono",
+      "kind": "positivity",
+      "detail_zh": "见证处 $E_a=1>0$ 且 $1<2$，由 `rateConstant_strictMono` 得 $k(1)<k(2)$，即 $e^{-1/2}<e^{-1/4}$；严格不等式排除了结论退化为等号的可能。",
+      "detail_en": "At the witness $E_a=1>0$ and $1<2$, so `rateConstant_strictMono` gives $k(1)<k(2)$, i.e. $e^{-1/2}<e^{-1/4}$; the strict inequality rules out the conclusion degenerating to equality."
+    },
+    {
+      "check": "Arrhenius.witness_plotSlope",
+      "kind": "computation",
+      "detail_zh": "见证处 $\\texttt{plotSlope}=-(E_a/R)=-1/2$，非零，说明斜率公式确实产生一个可测的负斜率。",
+      "detail_en": "At the witness `plotSlope` $=-(E_a/R)=-1/2$, nonzero, showing that the slope formula really produces a measurable negative slope."
+    },
+    {
+      "check": "Arrhenius.witness_plotIntercept",
+      "kind": "computation",
+      "detail_zh": "见证处 $\\texttt{plotIntercept}=\\ln 1=0$；非平凡之处在于它由 $A=1$ 的对数得到，且与斜率值一起复现了 $-1/2$ 的纵坐标。",
+      "detail_en": "At the witness `plotIntercept` $=\\ln 1=0$; nontrivially, it is obtained as the logarithm of $A=1$ and, together with the slope, reproduces the ordinate $-1/2$."
+    },
+    {
+      "check": "Arrhenius.witness_main",
+      "kind": "numerical_instantiation",
+      "detail_zh": "汇集见证处的全部求值：$\\ln k(1)=-1/2$、$\\ln(k(2)/k(1))=1/4$、$k(2)/k(1)=e^{1/4}$、$k(1)<k(2)$、斜率 $-1/2$、截距 $0$、$E_a=1$，并同时验证 $0\\le E_a$、$0<T_1,T_2$、$T_1\\le T_2$。这不只是定义展开，而是对每条主定理的非平凡数值实例化。",
+      "detail_en": "Gathers all witness evaluations: $\\ln k(1)=-1/2$, $\\ln(k(2)/k(1))=1/4$, $k(2)/k(1)=e^{1/4}$, $k(1)<k(2)$, slope $-1/2$, intercept $0$, $E_a=1$, together with $0\\le E_a$, $0<T_1,T_2$ and $T_1\\le T_2$.  This is not a mere definitional unfolding but a nontrivial numerical instantiation of each main theorem."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "不重新定义 Arrhenius 速率常数，而是复用 kernel 的 `ArrheniusInterface`、`rateConstant` 与 `rateConstant_pos`；本地只加入绘图坐标与两温度比值等派生定义。",
+      "decision_en": "Do not redefine the Arrhenius rate constant; reuse the kernel `ArrheniusInterface`, `rateConstant` and `rateConstant_pos`, and add only derived definitions such as the plot coordinates and the two-temperature ratio."
+    },
+    {
+      "decision_zh": "把 Arrhenius 直线实现为共享 kernel 的 `AffineResponse`（`plotLine`），使线性图陈述可以直接对接 kernel 的仿射响应接口（如 `two_point_slope`），而不是孤立地陈述斜率/截距。",
+      "decision_en": "Implement the Arrhenius line as a shared-kernel `AffineResponse` (`plotLine`), so the linear-plot statement connects directly to the kernel affine-response interface (e.g. `two_point_slope`) instead of stating slope/intercept in isolation."
+    },
+    {
+      "decision_zh": "把“$A$ 与 $E_a$ 在拟合区间内恒定、单一有效动力学通道”实现为 `SameKineticChannel`（$A$、$E_a$、$R$ 相同），并在 `two_temperature_log_ratio_of_same_channel` 中作为显式假设，避免把前提藏进结构。",
+      "decision_en": "Implement '$A$ and $E_a$ constant over the fitting interval and a single effective kinetic channel' as `SameKineticChannel` (equal $A$, $E_a$, $R$), used as the explicit hypothesis of `two_temperature_log_ratio_of_same_channel`, so the premise is not hidden in a structure."
+    },
+    {
+      "decision_zh": "$\\ln k$、$\\ln A$ 按声明速率常数单位下的无量纲数值解释；工件不引入额外的对数定义，而是用 Mathlib 的 `Real.log` 作用于实数 $k$、$A$。由此产生的单位约定记录在 `premise_gaps`（`convention`）。",
+      "decision_en": "Interpret $\\ln k$ and $\\ln A$ as logarithms of the dimensionless numerical values in the declared rate-constant unit; no extra logarithm is defined, and Mathlib `Real.log` is applied to the real numbers $k$ and $A$.  The resulting unit convention is recorded in `premise_gaps` (`convention`)."
+    }
+  ],
+  "units_conventions_zh": "温度 $T$ 用开尔文（K），且 $T>0$；摩尔活化能 $E_a$ 用焦耳每摩尔（$\\mathrm{J\\,mol^{-1}}$），$E_a\\ge0$；气体常数 $R$ 用 $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$，$R>0$（kernel `PhysicalConstants.R`，$R=N_Ak_B$）；速率常数 $k$ 与频率因子 $A$ 用同一速率常数单位（一级反应为 $\\mathrm{s^{-1}}$），$\\ln k$、$\\ln A$ 取该单位下无量纲数值的自然对数；Arrhenius 图横坐标 $1/T$ 的单位为 $\\mathrm{K^{-1}}$，斜率 $-E_a/R$ 的单位为 $\\mathrm{K}$，截距 $\\ln A$ 无量纲。",
+  "units_conventions_en": "Temperature $T$ is in kelvin (K) with $T>0$; molar activation energy $E_a$ is in joule per mole ($\\mathrm{J\\,mol^{-1}}$) with $E_a\\ge0$; the gas constant $R$ is in $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$ with $R>0$ (kernel `PhysicalConstants.R`, $R=N_Ak_B$); the rate constant $k$ and the frequency factor $A$ are expressed in the same rate-constant unit ($\\mathrm{s^{-1}}$ for a first-order reaction), and $\\ln k$, $\\ln A$ are natural logarithms of the dimensionless numerical values in that unit; the Arrhenius abscissa $1/T$ has unit $\\mathrm{K^{-1}}$, the slope $-E_a/R$ has unit $\\mathrm{K}$, and the intercept $\\ln A$ is dimensionless.",
+  "formalization_summary_zh": "本工件在 Lean 4 + Mathlib v4.36.0 上形式化理论卡 TH-000165：复用 kernel 的 `ChemLean.Kernel.ArrheniusInterface` 与 `ChemLean.Kernel.AffineResponse`，把 Arrhenius 速率常数、对数形式 $\\ln k=\\ln A-(E_a/R)(1/T)$、线性图（斜率 $-E_a/R$、截距 $\\ln A$）、两点斜率、两温度公式 $\\ln(k_2/k_1)=-(E_a/R)(1/T_2-1/T_1)$、由两温度求 $E_a$，以及 $E_a\\ge0$ 的单调性全部证明为定理。总定理 `arrhenius_main` 汇集上述结论；具体见证 `witnessInterface`/`witness_main` 给出非空性检验。全部 32 个公开定理经 `#print axioms` 审计只依赖 [propext, Classical.choice, Quot.sound]，编译通过且无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+  "formalization_summary_en": "This artifact formalizes theory card TH-000165 in Lean 4 + Mathlib v4.36.0: it reuses the kernel `ChemLean.Kernel.ArrheniusInterface` and `ChemLean.Kernel.AffineResponse` and proves the Arrhenius rate constant, the logarithmic form $\\ln k=\\ln A-(E_a/R)(1/T)$, the linear plot (slope $-E_a/R$, intercept $\\ln A$), the two-point slope, the two-temperature formula $\\ln(k_2/k_1)=-(E_a/R)(1/T_2-1/T_1)$, the two-temperature extraction of $E_a$, and the monotonicity implied by $E_a\\ge0$ as theorems.  The capstone `arrhenius_main` collects these results, and the concrete witness `witnessInterface`/`witness_main` provides the non-vacuity check.  All 32 public theorems audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; the artifact compiles without sorry/admit/custom axiom/native_decide/unsafe.",
+  "limitations_zh": "本工件只覆盖单一 Arrhenius 通道的恒等式及其 $E_a\\ge0$ 的定性推论：不建模平行机制/多通道竞争、量子隧穿、显著温度依赖的前因子、压力依赖、扩散控制或活化能随温度变化；不推导 Arrhenius 方程本身（它是模型假设）；不涉及具体反应的 $A$、$E_a$ 数值、量热或单位换算。$\\ln k$ 的数值解释依赖于声明的速率常数单位；对不符合 Arrhenius 模型的数据，两温度公式给出的是有效参数。",
+  "limitations_en": "This artifact covers only the identities of a single Arrhenius channel and the qualitative consequence of $E_a\\ge0$: it does not model parallel mechanisms/multi-channel competition, quantum tunnelling, strongly temperature-dependent prefactors, pressure dependence, diffusion control or a temperature-dependent activation energy; it does not derive the Arrhenius equation itself (that is a model assumption); and it does not treat specific reaction values of $A$, $E_a$, calorimetry or unit conversions.  The numerical reading of $\\ln k$ depends on the declared rate-constant unit, and for data that do not follow the Arrhenius model the two-temperature formula returns effective parameters."
+}
