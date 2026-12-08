@@ -1,0 +1,350 @@
+{
+  "theory_no": "TH-000166",
+  "theory_version": 1,
+  "task_id": "job_b563faa39546550eabd956de",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "卡片的微分形式 $dP/P=-\\alpha C\\,dx$ 是启发式记号，没有说明可微性，也没有说明 $\\alpha$、$C$ 沿光程是否为常数。形式化把它严格化为假设 `attenuationLaw P (α * C) b`：功率是光程坐标 $x$ 的函数，在闭区间 $[0,b]$ 上处处可微且 $P'(x)=-\\alpha C\\,P(x)$，$\\alpha$ 与 $C$ 为常数（均匀样品）。这是为使陈述精确而补的定义性前提，已作为主定理的显式假设保留。",
+      "description_en": "The card's differential form $dP/P=-\\alpha C\\,dx$ is heuristic notation: it says nothing about differentiability, nor about whether $\\alpha$ and $C$ are constant along the path. The formalization makes it precise as the hypothesis `attenuationLaw P (α * C) b`: the power is a function of the path coordinate $x$, differentiable on the closed interval $[0,b]$ with $P'(x)=-\\alpha C\\,P(x)$, and $\\alpha$ and $C$ are constants (homogeneous sample). This is a definitional premise added to make the statement precise, kept as an explicit hypothesis of the main theorem.",
+      "affected_results": [
+        "Beer.beer_lambert_law",
+        "Beer.log_form",
+        "Beer.integral_form",
+        "Beer.transmittance_pow",
+        "Beer.beer_lambert",
+        "Beer.beer_lambert_of_interface",
+        "Beer.exponential_solution",
+        "Beer.absorbance_linear_in_path",
+        "Beer.absorbance_eq_affine_response",
+        "Beer.absorbance_additive",
+        "Beer.absorbance_additive_fintype",
+        "Beer.absorbance_additive_two",
+        "Beer.absorbance_additive_of_independent",
+        "Beer.absorbance_additive_concentration",
+        "Beer.transmittance_prod",
+        "Beer.mixture_law",
+        "Beer.path_additivity",
+        "Beer.transmittance_mul"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片没有写明功率为正。$dP/P$ 与对数 $\\ln(P_0/P_T)$、$\\log_{10}(P_T/P_0)$ 都要求功率非零，所以形式化需要入射功率为正 `0 < P 0`。光程上的正性 `0 < P x` 不是假设而是由定律推出的结论（`pos_of_law`）；`check_positivity_needed` 说明这一假设不能去掉（零光束满足定律但对数关系失效）。",
+      "description_en": "The card does not state that the power is positive. Both $dP/P$ and the logarithms $\\ln(P_0/P_T)$, $\\log_{10}(P_T/P_0)$ need a nonzero power, so the formalization assumes a positive incident power `0 < P 0`. Positivity along the path, `0 < P x`, is not assumed but derived from the law (`pos_of_law`); `check_positivity_needed` shows that this hypothesis cannot be dropped (the zero beam satisfies the law but the logarithmic relation fails).",
+      "affected_results": [
+        "Beer.beer_lambert_law",
+        "Beer.log_form",
+        "Beer.integral_form",
+        "Beer.transmittance_pow",
+        "Beer.beer_lambert",
+        "Beer.beer_lambert_of_interface",
+        "Beer.absorbance_linear_in_path",
+        "Beer.absorbance_eq_affine_response",
+        "Beer.absorbance_additive",
+        "Beer.absorbance_additive_fintype",
+        "Beer.absorbance_additive_two",
+        "Beer.absorbance_additive_of_independent",
+        "Beer.absorbance_additive_concentration",
+        "Beer.transmittance_prod",
+        "Beer.mixture_law",
+        "Beer.path_additivity",
+        "Beer.transmittance_mul"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片同时给出 $\\ln(P_0/P_T)=\\alpha bC$ 与 $A=-\\log_{10}(P_T/P_0)=\\varepsilon bC$，但没有写出 $\\alpha$ 与 $\\varepsilon$ 的关系。由换底公式 $\\log_{10}x=\\ln x/\\ln 10$ 得 $\\varepsilon=\\alpha/\\ln 10$（`absorptivity α`）。这是数学换算而不是额外的物理前提；`log_ten_ne_one` 说明它与 $\\alpha$ 确实不同。",
+      "description_en": "The card states both $\\ln(P_0/P_T)=\\alpha bC$ and $A=-\\log_{10}(P_T/P_0)=\\varepsilon bC$ without writing down the relation between $\\alpha$ and $\\varepsilon$. The change of base $\\log_{10}x=\\ln x/\\ln 10$ gives $\\varepsilon=\\alpha/\\ln 10$ (`absorptivity α`). This is a mathematical conversion, not an extra physical premise; `log_ten_ne_one` shows that it really differs from $\\alpha$.",
+      "affected_results": [
+        "Beer.beer_lambert_law",
+        "Beer.transmittance_pow",
+        "Beer.beer_lambert",
+        "Beer.beer_lambert_of_interface",
+        "Beer.absorbance_linear_in_path",
+        "Beer.absorbance_additive_concentration",
+        "Beer.absorbance_eq_affine_response",
+        "Beer.absorbance_additive",
+        "Beer.absorbance_additive_fintype",
+        "Beer.absorbance_additive_two",
+        "Beer.absorbance_additive_of_independent",
+        "Beer.transmittance_prod",
+        "Beer.mixture_law",
+        "Beer.declining_absorbance_interface"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片没有写明 $\\alpha\\ge0$ 与 $b>0$。共享 kernel 的结构 `ChemLean.Kernel.BeerLambertInterface` 有证明字段 `molarAbsorptivity_nonneg` 与 `pathLength_pos`，所以把 $\\varepsilon bC$ 一侧接到 kernel 接口时必须假设 `0 ≤ α` 与 `0 < b`。这两个假设只用于构造 kernel 接口：对数形式与指数形式的结论（`log_form`、`integral_form`、`solution`）不需要它们。",
+      "description_en": "The card does not state $\\alpha\\ge0$ or $b>0$. The shared kernel structure `ChemLean.Kernel.BeerLambertInterface` has the proof fields `molarAbsorptivity_nonneg` and `pathLength_pos`, so connecting the $\\varepsilon bC$ side to the kernel interface requires the hypotheses `0 ≤ α` and `0 < b`. They are used only to build the kernel interface; the logarithmic and exponential conclusions (`log_form`, `integral_form`, `solution`) do not need them.",
+      "affected_results": [
+        "Beer.beer_lambert_law",
+        "Beer.transmittance_pow",
+        "Beer.beer_lambert",
+        "Beer.beer_lambert_of_interface",
+        "Beer.absorbance_additive",
+        "Beer.absorbance_add_concentration",
+        "Beer.absorbance_additive_fintype",
+        "Beer.absorbance_additive_two",
+        "Beer.absorbance_additive_of_independent",
+        "Beer.absorbance_additive_concentration",
+        "Beer.absorbance_eq_affine_response",
+        "Beer.transmittance_prod",
+        "Beer.mixture_law",
+        "Beer.declining_absorbance_interface"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片说“对 $n$ 种非相互作用吸收组分”吸光度可加，但没有给出从单组分定律到混合物的推导步骤。形式化把“非相互作用”读成显式假设：混合光束满足总衰减系数为各组分之和的微分定律，$P'=-\\big(\\sum_i\\alpha_iC_i\\big)P$。工件证明了这等价于另一种读法——“各组分透射比相乘”（`productBeam_satisfies_law`、`absorbance_additive_of_independent`）。这一步是加和性定理的真正物理内容，作为假设保留。",
+      "description_en": "The card says the absorbance is additive \"for $n$ noninteracting absorbing components\" but gives no derivation step from the single-component law to the mixture. The formalization reads \"noninteracting\" as the explicit hypothesis that the mixture beam satisfies the differential law whose total attenuation coefficient is the sum of the components', $P'=-\\big(\\sum_i\\alpha_iC_i\\big)P$. The artifact proves this equivalent to the other reading, \"the component transmittances multiply\" (`productBeam_satisfies_law`, `absorbance_additive_of_independent`). This step is the real physical content of the additivity theorem and is kept as a hypothesis.",
+      "affected_results": [
+        "Beer.absorbance_additive",
+        "Beer.absorbance_additive_fintype",
+        "Beer.absorbance_additive_two",
+        "Beer.absorbance_additive_of_independent",
+        "Beer.absorbance_additive_concentration",
+        "Beer.transmittance_prod",
+        "Beer.mixture_law"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片指出这些关系要求饱和、散射、杂散光、多色性、化学转化可忽略，属于极限定律。卡片没有给出这些因素的模型，工件不形式化它们：它们只通过“精确的微分定律且 $\\alpha$ 沿光程为常数”这一假设隐含地出现。工件只对其中一种情形给出严格见证——吸光系数随浓度变化时线性失效（`not_linear_of_concentration_dependence`）；饱和、散射、杂散光、多色性、化学转化各自如何使定律偏离，形式化没有涉及，保持未决。",
+      "description_en": "The card notes that the relations require negligible saturation, scattering, stray light, polychromaticity and chemical transformation, and that they are limiting laws. The card gives no model of these factors and the artifact does not formalize them: they enter only implicitly, through the hypothesis of an exact differential law with $\\alpha$ constant along the path. The artifact gives a rigorous witness for only one of them, namely that linearity fails when the absorptivity depends on the concentration (`not_linear_of_concentration_dependence`); how saturation, scattering, stray light, polychromaticity or chemical transformation each make the law deviate is not addressed and remains open.",
+      "affected_results": [
+        "Beer.beer_lambert_law",
+        "Beer.log_form",
+        "Beer.transmittance_pow",
+        "Beer.absorbance_additive",
+        "Beer.absorbance_additive_of_independent",
+        "Beer.not_linear_of_concentration_dependence"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片没有指定单位，也没有说明“单色”的含义。形式化的约定：波长固定，$\\alpha$ 与 $\\varepsilon$ 取该波长下的数值（不显式出现波长）；所有量都是同一单位制下的实数，透射比与吸光度无量纲，与 kernel 的 `BeerLambertInterface.convention`（单位 1、参考 `decadic absorbance A = -log10(T)`）一致；对数以 $e$ 为底，以 10 为底的对数由换底公式给出。",
+      "description_en": "The card specifies neither units nor the meaning of \"monochromatic\". Convention of the formalization: the wavelength is fixed and $\\alpha$, $\\varepsilon$ take their values at that wavelength (the wavelength does not appear explicitly); all quantities are real numbers in one common unit system, the transmittance and the absorbance are dimensionless, in agreement with the kernel's `BeerLambertInterface.convention` (unit 1, reference `decadic absorbance A = -log10(T)`); logarithms are natural and the base-10 logarithm is written through the change-of-base formula.",
+      "affected_results": [
+        "Beer.beer_lambert_law",
+        "Beer.log_form",
+        "Beer.transmittance_pow",
+        "Beer.absorbance_additive"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "Beer.beer_lambert_law",
+    "kind": "theorem",
+    "proof_type_zh": "定理（完整证明；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；证明：积分因子 $P(x)e^{kx}$ 的导数处处为零（`hasDerivAt_integratingFactor`），由 Lagrange 中值定理 `exists_hasDerivAt_eq_slope` 得常数性（`integratingFactor_const`）与指数解（`solution`）；再取对数并换底（`log_ratio`、`decadicAbsorbance_of_law`），最后与 kernel 接口的 `absorbance` 比较（`interface_absorbance`）；公理审计只含 `[propext, Classical.choice, Quot.sound]`）。",
+    "proof_type_en": "theorem (closed proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; proof: the integrating factor $P(x)e^{kx}$ has zero derivative everywhere (`hasDerivAt_integratingFactor`), hence is constant by Lagrange's mean value theorem `exists_hasDerivAt_eq_slope` (`integratingFactor_const`), giving the exponential solution (`solution`); then one takes the logarithm and changes base (`log_ratio`, `decadicAbsorbance_of_law`), and finally compares with the kernel interface's `absorbance` (`interface_absorbance`); the axiom audit contains only `[propext, Classical.choice, Quot.sound]`).",
+    "assumptions_zh": [
+      "`0 ≤ α`、`0 < b`：共享 kernel 结构 `BeerLambertInterface` 的证明字段所要求（A5）；对数形式与指数形式的结论不需要这两个假设。",
+      "`0 < P 0`：入射功率为正（A3）；由此推出整条光程上 `0 < P x`。",
+      "`attenuationLaw P (α * C) b`，即 `∀ x ∈ Set.Icc 0 b, HasDerivAt P (-(α * C) * P x) x`：卡片的微分衰减定律（A1、A2）。",
+      "没有其他假设：结论中的 `Real.log` 与 `Real.log 10` 是精确定义的数学对象，不含数值逼近。"
+    ],
+    "assumptions_en": [
+      "`0 ≤ α` and `0 < b`: required by the proof fields of the shared kernel structure `BeerLambertInterface` (A5); the logarithmic and exponential conclusions do not need them.",
+      "`0 < P 0`: positive incident power (A3); positivity `0 < P x` along the whole path follows from it.",
+      "`attenuationLaw P (α * C) b`, i.e. `∀ x ∈ Set.Icc 0 b, HasDerivAt P (-(α * C) * P x) x`: the card's differential attenuation law (A1, A2).",
+      "There are no other hypotheses: `Real.log` and `Real.log 10` in the conclusion are exact mathematical objects with no numerical approximation."
+    ],
+    "summary_zh": "**主定理（Beer–Lambert 定律）**：若单色光束的功率 $P$ 沿光程 $[0,b]$ 满足微分衰减定律 $P'(x)=-\\alpha C\\,P(x)$（卡片的 $dP/P=-\\alpha C\\,dx$），且 $P(0)>0$、$\\alpha\\ge0$、$b>0$，则由光强定义的十进制吸光度 $A=-\\log_{10}(P(b)/P(0))$ 等于共享 kernel 接口的吸光度 $\\varepsilon\\,b\\,C$，其中摩尔吸光系数 $\\varepsilon=\\alpha/\\ln 10$。证明用积分因子 $P(x)e^{kx}$（$k=\\alpha C$）：它的导数处处为零，由中值定理是常数，故 $P(x)=P(0)e^{-kx}$；于是 $P(b)/P(0)=e^{-kb}$，取对数并换底得 $A=kb/\\ln 10=\\varepsilon bC$。",
+    "summary_en": "**Main theorem (Beer–Lambert law)**: if the power $P$ of a monochromatic beam satisfies the differential attenuation law $P'(x)=-\\alpha C\\,P(x)$ along the path $[0,b]$ (the card's $dP/P=-\\alpha C\\,dx$), with $P(0)>0$, $\\alpha\\ge0$ and $b>0$, then the decadic absorbance defined from the beam powers, $A=-\\log_{10}(P(b)/P(0))$, equals the absorbance $\\varepsilon\\,b\\,C$ of the shared kernel interface, with molar absorptivity $\\varepsilon=\\alpha/\\ln 10$. The proof uses the integrating factor $P(x)e^{kx}$ (with $k=\\alpha C$): its derivative vanishes everywhere, so it is constant by the mean value theorem and $P(x)=P(0)e^{-kx}$; hence $P(b)/P(0)=e^{-kb}$, and taking the logarithm and changing base gives $A=kb/\\ln 10=\\varepsilon bC$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对穿过厚度为dx的无穷薄样品层的单色光束，$dP/P=-\\alpha C\\,dx$，其中C为分析物浓度，α为比例常数。",
+      "card_statement_en": "For a monochromatic beam of power P through an infinitesimal slab of thickness dx, $dP/P=-\\alpha C\\,dx$, where C is analyte concentration and α is a proportionality constant.",
+      "lean_declaration": "Beer.attenuationLaw",
+      "mapping_zh": "微分定律是显式假设而不是定理：`attenuationLaw P (α * C) b` 即 `∀ x ∈ Set.Icc 0 b, HasDerivAt P (-(α * C) * P x) x`，把 $dP/P$ 读作沿光程的常微分方程 $P'=-\\alpha C\\,P$（A1、A2）。主定理 `beer_lambert_law` 以它为前提。",
+      "mapping_en": "The differential law is an explicit hypothesis, not a theorem: `attenuationLaw P (α * C) b` is `∀ x ∈ Set.Icc 0 b, HasDerivAt P (-(α * C) * P x) x`, reading $dP/P$ as the ordinary differential equation $P'=-\\alpha C\\,P$ along the path (A1, A2). It is the premise of the main theorem `beer_lambert_law`."
+    },
+    {
+      "card_statement_zh": "沿光程b积分得 $\\ln(P_0/P_T)=\\alpha bC$。",
+      "card_statement_en": "Integration over path b gives $\\ln(P_0/P_T)=\\alpha bC$.",
+      "lean_declaration": "Beer.log_form",
+      "mapping_zh": "`Real.log (P 0 / P b) = α * b * C`：`Real.log` 是自然对数，$P_0=P(0)$、$P_T=P(b)$。假设 `0 < P 0` 与微分定律；只需 `0 ≤ b`。",
+      "mapping_en": "`Real.log (P 0 / P b) = α * b * C`: `Real.log` is the natural logarithm, $P_0=P(0)$ and $P_T=P(b)$. Hypotheses: `0 < P 0` and the differential law; only `0 ≤ b` is needed."
+    },
+    {
+      "card_statement_zh": "沿光程b积分得 $\\ln(P_0/P_T)=\\alpha bC$。（“积分”本身）",
+      "card_statement_en": "Integration over path b gives $\\ln(P_0/P_T)=\\alpha bC$. (the \"integration\" itself)",
+      "lean_declaration": "Beer.integral_form",
+      "mapping_zh": "把“沿光程 $b$ 积分”做成微积分基本定理的结论：`∫ x in 0..b, deriv P x / P x = Real.log (P b) - Real.log (P 0)` 且 `= -(α * b * C)`，即 $\\int_0^b dP/P=-\\alpha C\\int_0^b dx$。",
+      "mapping_en": "The \"integration over the path $b$\" is made a conclusion of the fundamental theorem of calculus: `∫ x in 0..b, deriv P x / P x = Real.log (P b) - Real.log (P 0)` and `= -(α * b * C)`, i.e. $\\int_0^b dP/P=-\\alpha C\\int_0^b dx$."
+    },
+    {
+      "card_statement_zh": "$A=-\\log_{10}(P_T/P_0)=\\varepsilon bC$，其中A为以10为底的吸光度，$\\varepsilon$为摩尔吸光系数。",
+      "card_statement_en": "$A=-\\log_{10}(P_T/P_0)=\\varepsilon bC$, where A is decadic absorbance and $\\varepsilon$ is molar absorptivity.",
+      "lean_declaration": "Beer.beer_lambert_law",
+      "mapping_zh": "主定理。左侧 $A$ 是 `decadicAbsorbance (P 0) (P b)`（定义 `decadicAbsorbance`：$-\\ln(P_T/P_0)/\\ln 10$）；右侧 $\\varepsilon bC$ 是共享 kernel 的 `(interface α b hα hb).absorbance C`，摩尔吸光系数 `absorptivity α = α / Real.log 10`（A4）。",
+      "mapping_en": "Main theorem. The left side $A$ is `decadicAbsorbance (P 0) (P b)` (definition `decadicAbsorbance`: $-\\ln(P_T/P_0)/\\ln 10$); the right side $\\varepsilon bC$ is the shared kernel's `(interface α b hα hb).absorbance C`, with molar absorptivity `absorptivity α = α / Real.log 10` (A4)."
+    },
+    {
+      "card_statement_zh": "因此 $P_T/P_0=10^{-\\varepsilon bC}$。",
+      "card_statement_en": "Hence $P_T/P_0=10^{-\\varepsilon bC}$.",
+      "lean_declaration": "Beer.transmittance_pow",
+      "mapping_zh": "`P b / P 0 = (10 : ℝ) ^ (-(interface α b hα hb).absorbance C)`；实数幂是 `Real.rpow`，$\\varepsilon bC$ 仍是 kernel 接口的 `absorbance`。",
+      "mapping_en": "`P b / P 0 = (10 : ℝ) ^ (-(interface α b hα hb).absorbance C)`; the real power is `Real.rpow` and $\\varepsilon bC$ is again the kernel interface's `absorbance`."
+    },
+    {
+      "card_statement_zh": "对n种非相互作用吸收组分，$A_{mix}=\\sum_{i=1}^n\\varepsilon_ibC_i$。",
+      "card_statement_en": "For n noninteracting absorbing components, $A_{mix}=\\sum_{i=1}^n\\varepsilon_ibC_i$.",
+      "lean_declaration": "Beer.absorbance_additive",
+      "mapping_zh": "`decadicAbsorbance (P 0) (P b) = ∑ i : Fin n, (interface (α i) b (hα i) hb).absorbance (c i)`。“非相互作用”形式化为显式假设：混合光束的衰减系数是各组分之和，`attenuationLaw P (∑ i, α i * c i) b`（A6）。",
+      "mapping_en": "`decadicAbsorbance (P 0) (P b) = ∑ i : Fin n, (interface (α i) b (hα i) hb).absorbance (c i)`. \"Noninteracting\" is formalized as the explicit hypothesis that the attenuation coefficient of the mixture beam is the sum of the components', `attenuationLaw P (∑ i, α i * c i) b` (A6)."
+    },
+    {
+      "card_statement_zh": "对n种非相互作用吸收组分，$A_{mix}=\\sum_{i=1}^n\\varepsilon_ibC_i$。（“非相互作用”的构造式读法）",
+      "card_statement_en": "For n noninteracting absorbing components, $A_{mix}=\\sum_{i=1}^n\\varepsilon_ibC_i$. (constructive reading of \"noninteracting\")",
+      "lean_declaration": "Beer.absorbance_additive_of_independent",
+      "mapping_zh": "把“非相互作用”读成“各组分透射比相乘”：`productBeam P₀ P`。定理说明这样构造的混合光束吸光度等于 $\\sum_i\\varepsilon_ibC_i$，与公理式读法一致。",
+      "mapping_en": "\"Noninteracting\" is read as \"the component transmittances multiply\": `productBeam P₀ P`. The theorem states that the mixture beam built this way has absorbance $\\sum_i\\varepsilon_ibC_i$, in agreement with the axiomatic reading."
+    },
+    {
+      "card_statement_zh": "高浓度或吸光系数随浓度变化时不保证线性。",
+      "card_statement_en": "They need not remain linear at high concentration or when absorptivity depends on concentration.",
+      "lean_declaration": "Beer.not_linear_of_concentration_dependence",
+      "mapping_zh": "见证：$\\varepsilon(C)=1/(1+C)$。每个 $C$ 的光束满足微分定律、吸光度为 $\\varepsilon(C)C$，但 `decliningAbsorbance 2 ≠ 2 * decliningAbsorbance 1`。",
+      "mapping_en": "Witness: $\\varepsilon(C)=1/(1+C)$. The beam of each $C$ satisfies the differential law and has absorbance $\\varepsilon(C)C$, but `decliningAbsorbance 2 ≠ 2 * decliningAbsorbance 1`."
+    },
+    {
+      "card_statement_zh": "（卡片描述）吸光度与浓度和光程均呈线性关系。",
+      "card_statement_en": "(Card description) Absorbance is linear in both concentration and optical path length.",
+      "lean_declaration": "Beer.absorbance_linear_in_path",
+      "mapping_zh": "对光程的线性：`decadicAbsorbance (P 0) (P x) = absorptivity α * C * x`；对浓度的可加性见 `absorbance_additive_concentration`。",
+      "mapping_en": "Linearity in the path length: `decadicAbsorbance (P 0) (P x) = absorptivity α * C * x`; additivity in the concentration is `absorbance_additive_concentration`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Beer.beer_lambert_law",
+      "kind": "not_definitional",
+      "detail_zh": "主定理不是定义展开：左侧 `decadicAbsorbance` 由光强的对数定义，右侧 `absorbance` 由 $\\varepsilon bC$ 定义，二者之间隔着常微分方程的求解（积分因子、Lagrange 中值定理）与换底公式。数值 $\\varepsilon=\\alpha/\\ln 10$ 不出现在任何假设里；`check_law_needed` 给出一个正功率但不满足定律的光束，在其上结论不成立。",
+      "detail_en": "The main theorem is not a definitional unfolding: the left side `decadicAbsorbance` is defined from the logarithm of the beam powers and the right side `absorbance` from $\\varepsilon bC$; between them lie the solution of an ordinary differential equation (integrating factor, Lagrange's mean value theorem) and the change of base. The value $\\varepsilon=\\alpha/\\ln 10$ occurs in no hypothesis; `check_law_needed` exhibits a beam of positive power that does not satisfy the law and on which the conclusion fails."
+    },
+    {
+      "check": "Beer.check_law_needed",
+      "kind": "hypothesis_sharpness",
+      "detail_zh": "去掉微分定律假设后结论不成立：恒为 1 的光束功率为正但不衰减，`decadicAbsorbance` 为 0，而 `interface 1 1` 的 `absorbance 1` 是 $1/\\ln 10\\ne 0$。所以主定理不是同义反复，定律假设不可省。",
+      "detail_en": "Without the differential-law hypothesis the conclusion fails: the beam identically $1$ has positive power but does not attenuate, its `decadicAbsorbance` is $0$, while `absorbance 1` of `interface 1 1` is $1/\\ln 10\\ne 0$. Hence the main theorem is not a tautology and the law hypothesis cannot be omitted."
+    },
+    {
+      "check": "Beer.check_positivity_needed",
+      "kind": "hypothesis_sharpness",
+      "detail_zh": "正性假设不可去掉：零光束满足微分定律（退化解），但 $\\ln(P(0)/P(1))=\\ln 0=0\\ne 1$。因此 `0 < P 0` 不是多余的。",
+      "detail_en": "The positivity hypothesis cannot be dropped: the zero beam satisfies the differential law (a degenerate solution), but $\\ln(P(0)/P(1))=\\ln 0=0\\ne 1$. Hence `0 < P 0` is not redundant."
+    },
+    {
+      "check": "Beer.exists_law_beam",
+      "kind": "nonemptiness",
+      "detail_zh": "模型非空：对任意 $k$、$b$，参考光束 `expBeam 1 k` 的入射功率为正且满足 `attenuationLaw`，所以主定理的假设可以同时满足（`exists_mixture_beam`、`independent_components_exist` 对加和性定理的假设给出同样的非空性）。",
+      "detail_en": "The model is nonempty: for every $k$ and $b$ the reference beam `expBeam 1 k` has positive incident power and satisfies `attenuationLaw`, so the hypotheses of the main theorem are simultaneously satisfiable (`exists_mixture_beam` and `independent_components_exist` give the same non-emptiness for the additivity theorems)."
+    },
+    {
+      "check": "Beer.check_unit_cell",
+      "kind": "concrete_evaluation",
+      "detail_zh": "主定理在具体光束上的取值：$\\alpha=\\ln 10$、$b=1$、$C=1$ 时 $A=1$（透射 $10\\%$）；`check_main_concrete` 给出 $\\alpha=2\\ln 10$ 时 $A=2$；`check_blank` 给出 $\\alpha=0$ 时 $A=0$。",
+      "detail_en": "The main theorem evaluated on concrete beams: $A=1$ (transmission $10\\%$) for $\\alpha=\\ln 10$, $b=1$, $C=1$; `check_main_concrete` gives $A=2$ for $\\alpha=2\\ln 10$; `check_blank` gives $A=0$ for $\\alpha=0$."
+    },
+    {
+      "check": "Beer.check_absorbance_one",
+      "kind": "sanity_check",
+      "detail_zh": "以 10 为底的约定的自洽性：$A(1/10)=1$，并且 $10^{-1}=1/10$（`check_transmittance_tenth`）。吸光度 1 对应透射比 $1/10$。",
+      "detail_en": "Consistency of the base-10 convention: $A(1/10)=1$, and $10^{-1}=1/10$ (`check_transmittance_tenth`). Absorbance $1$ corresponds to transmittance $1/10$."
+    },
+    {
+      "check": "Beer.check_decadic_not_natural",
+      "kind": "nondegeneracy",
+      "detail_zh": "“以 10 为底”是实质性约定：`log_ten_ne_one` 证明 $\\ln 10\\ne 1$，因此十进制吸光度不等于负自然对数（$1\\ne\\ln 10$），$\\varepsilon=\\alpha/\\ln 10$ 与 $\\alpha$ 是不同的常数。",
+      "detail_en": "\"Base 10\" is a substantive convention: `log_ten_ne_one` proves $\\ln 10\\ne 1$, so the decadic absorbance differs from the negative natural logarithm ($1\\ne\\ln 10$) and $\\varepsilon=\\alpha/\\ln 10$ is a constant different from $\\alpha$."
+    },
+    {
+      "check": "Beer.absorbance_additive",
+      "kind": "not_definitional",
+      "detail_zh": "加和性不是定义展开：右侧的有限和来自指数解与有限和的线性（对数把乘积变成和），混合物的衰减系数之和是假设而非定义。`check_mixture_concrete` 给出具体取值 $3=1+2$；构造式 `absorbance_additive_of_independent` 说明该假设等价于透射比相乘。",
+      "detail_en": "Additivity is not a definitional unfolding: the finite sum on the right comes from the exponential solution and the linearity of finite sums (the logarithm turns a product into a sum), and the sum of attenuation coefficients is a hypothesis, not a definition. `check_mixture_concrete` gives the concrete values $3=1+2$; the constructive form `absorbance_additive_of_independent` shows that this hypothesis is equivalent to multiplying transmittances."
+    },
+    {
+      "check": "Beer.check_mixture_concrete",
+      "kind": "concrete_evaluation",
+      "detail_zh": "两组分示例：$\\alpha=3\\ln 10$ 的混合光束吸光度为 3，等于 $\\alpha=\\ln 10$ 与 $\\alpha=2\\ln 10$ 的两个组分各自吸光度之和 $1+2$（由 `absorbance_additive_two` 得到）。",
+      "detail_en": "Two-component example: the mixture beam with $\\alpha=3\\ln 10$ has absorbance $3$, equal to the sum $1+2$ of the absorbances of the two components with $\\alpha=\\ln 10$ and $\\alpha=2\\ln 10$ (from `absorbance_additive_two`)."
+    },
+    {
+      "check": "Beer.productBeam_satisfies_law",
+      "kind": "consistency",
+      "detail_zh": "两种“非相互作用”读法一致：各组分分别满足定律时，透射比相乘得到的光束确实满足总系数为 $\\sum_i\\alpha_iC_i$ 的微分定律（由自证的有限乘积求导法则 `hasDerivAt_prod` 得到，不需要正性）。",
+      "detail_en": "The two readings of \"noninteracting\" agree: when the components each satisfy the law, the beam built by multiplying transmittances does satisfy the differential law with total coefficient $\\sum_i\\alpha_iC_i$ (from the product rule for finite products `hasDerivAt_prod`, proved here; no positivity needed)."
+    },
+    {
+      "check": "Beer.check_path_additivity",
+      "kind": "concrete_evaluation",
+      "detail_zh": "沿光程的可加性在具体光束上的取值：$[0,1]$ 的吸光度等于 $[0,1/2]$ 与 $[1/2,1]$ 的吸光度之和（`expBeam 1 1`）。",
+      "detail_en": "Additivity along the path on a concrete beam: the absorbance of $[0,1]$ equals the sum of the absorbances of $[0,1/2]$ and $[1/2,1]$ (`expBeam 1 1`)."
+    },
+    {
+      "check": "Beer.check_linear_ideal",
+      "kind": "scope_witness",
+      "detail_zh": "对照：$\\alpha$ 为常数时 $A(2C)=2A(C)$（理想情形的线性）。",
+      "detail_en": "Contrast: for constant $\\alpha$, $A(2C)=2A(C)$ (linearity in the ideal case)."
+    },
+    {
+      "check": "Beer.declining_not_linear",
+      "kind": "scope_witness",
+      "detail_zh": "适用范围见证：吸光系数 $\\varepsilon(C)=1/(1+C)$ 随浓度变化时 $A(2)=2/3\\ne 1=2A(1)$，线性失效；`check_declining` 给出具体数值，`decliningAbsorptivity_decreases` 说明 $\\varepsilon$ 确实随 $C$ 下降。",
+      "detail_en": "Range-of-validity witness: with the concentration-dependent absorptivity $\\varepsilon(C)=1/(1+C)$, $A(2)=2/3\\ne 1=2A(1)$, so linearity fails; `check_declining` gives the concrete values and `decliningAbsorptivity_decreases` shows that $\\varepsilon$ really decreases with $C$."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "吸光度 $A=\\varepsilon bC$ 不在本地重定义，直接 `import ChemLean.Kernel.Response` 并用 kernel 的 `BeerLambertInterface.absorbance`；本地只补充 kernel 没有的、由光强定义的十进制吸光度 `decadicAbsorbance` 与构造 kernel 接口的 `interface`。Mathlib 没有以 10 为底的对数，用换底公式 $-\\log_{10}T=\\ln(P_0/P_T)/\\ln 10$ 写出。",
+      "decision_en": "The absorbance $A=\\varepsilon bC$ is not redefined locally: `import ChemLean.Kernel.Response` and the kernel's `BeerLambertInterface.absorbance` are used directly; locally only the decadic absorbance `decadicAbsorbance` defined from the beam powers (missing from the kernel) and the constructor `interface` of the kernel interface are added. Mathlib has no base-10 logarithm, so the change of base $-\\log_{10}T=\\ln(P_0/P_T)/\\ln 10$ is written out."
+    },
+    {
+      "decision_zh": "$dP/P=-\\alpha C\\,dx$ 读作闭区间 $[0,b]$ 上的常微分方程 $P'=-\\alpha C\\,P$（`attenuationLaw`），用 `HasDerivAt` 表述。求解不用 Mathlib 的常微分方程理论，而是用积分因子 $P(x)e^{kx}$ 加 Lagrange 中值定理 `exists_hasDerivAt_eq_slope`；这样正性 $P(x)>0$ 成为推论而不是假设。",
+      "decision_en": "$dP/P=-\\alpha C\\,dx$ is read as the ordinary differential equation $P'=-\\alpha C\\,P$ on the closed interval $[0,b]$ (`attenuationLaw`), expressed with `HasDerivAt`. The equation is not solved with Mathlib's ODE theory but with the integrating factor $P(x)e^{kx}$ and Lagrange's mean value theorem `exists_hasDerivAt_eq_slope`; this makes positivity $P(x)>0$ a conclusion rather than a hypothesis."
+    },
+    {
+      "decision_zh": "“沿光程积分”单独做成微积分基本定理的结论 `integral_form`（$\\int_0^bP'/P\\,dx=\\ln P(b)-\\ln P(0)$），而不是只取指数解的对数，以便逐字对应卡片的推导。$\\varepsilon$ 与 $\\alpha$ 的关系取 $\\varepsilon=\\alpha/\\ln 10$（`absorptivity`），因为它由卡片的两个等式唯一确定。",
+      "decision_en": "\"Integration over the path\" is made a separate conclusion of the fundamental theorem of calculus, `integral_form` ($\\int_0^bP'/P\\,dx=\\ln P(b)-\\ln P(0)$), rather than merely taking the logarithm of the exponential solution, so as to mirror the card's derivation literally. The relation between $\\varepsilon$ and $\\alpha$ is taken as $\\varepsilon=\\alpha/\\ln 10$ (`absorptivity`), since it is forced by the card's two identities."
+    },
+    {
+      "decision_zh": "“非相互作用”有两种陈述：公理式（混合光束的衰减系数为各组分之和，`absorbance_additive`）与构造式（各组分透射比相乘，`productBeam`、`absorbance_additive_of_independent`）。两者都做成定理。Mathlib 没有现成的有限乘积 `HasDerivAt` 求导法则，`hasDerivAt_prod` 由本工件对 `Finset` 归纳自证。",
+      "decision_en": "\"Noninteracting\" has two formulations: axiomatic (the attenuation coefficient of the mixture beam is the sum of the components', `absorbance_additive`) and constructive (the component transmittances multiply, `productBeam`, `absorbance_additive_of_independent`). Both are made into theorems. Mathlib has no ready-made product rule for `HasDerivAt` over finite products; `hasDerivAt_prod` is proved here by induction on `Finset`."
+    },
+    {
+      "decision_zh": "适用范围的见证取 $\\varepsilon(C)=1/(1+C)$：它简单、在 $C\\ge0$ 上非负、严格随 $C$ 下降，并且使 $A(C)=C/(1+C)$ 的非线性可以由 `norm_num` 直接验证。卡片没有给出饱和、散射、杂散光、多色性、化学转化的模型，所以不为它们构造示例（那会是编造无来源的模型）。",
+      "decision_en": "The range-of-validity witness is $\\varepsilon(C)=1/(1+C)$: it is simple, nonnegative for $C\\ge0$, strictly decreasing in $C$, and the nonlinearity of $A(C)=C/(1+C)$ is verified directly by `norm_num`. The card gives no model of saturation, scattering, stray light, polychromaticity or chemical transformation, so no example is constructed for them (that would be inventing an unsourced model)."
+    }
+  ],
+  "units_conventions_zh": "所有量都是同一单位制下的实数，公式在数值上成立，不随单位制选择而改变形式：$P$、$P_0$、$P_T$ 是光功率（单位任意且一致，在透射比 $P_T/P_0$ 与吸光度中约去）；$b$ 是光程长度；$C$ 是浓度（例如 mol/L）；$\\alpha$ 是微分定律 $dP/P=-\\alpha C\\,dx$ 的比例常数，单位是（浓度·长度）的倒数；摩尔吸光系数 $\\varepsilon=\\alpha/\\ln 10$ 与 $\\alpha$ 同单位（例如 L·mol⁻¹·cm⁻¹）。透射比与十进制吸光度 $A=-\\log_{10}(P_T/P_0)$ 无量纲，这与共享 kernel 的 `BeerLambertInterface.convention`（单位 1、参考 `decadic absorbance A = -log10(T)`）一致。对数以 $e$ 为底（`Real.log`），以 10 为底的对数由换底公式给出；实数幂 $10^{y}$ 是 `Real.rpow`。参考态是样品入口处的入射功率 $P_0$（$x=0$）。不涉及温度、压力或标准态。",
+  "units_conventions_en": "All quantities are real numbers in one common unit system and the formulas hold numerically, independently of the unit system chosen: $P$, $P_0$, $P_T$ are optical powers (any consistent unit; they cancel in the transmittance $P_T/P_0$ and in the absorbance); $b$ is the path length; $C$ is the concentration (e.g. mol/L); $\\alpha$ is the proportionality constant of the differential law $dP/P=-\\alpha C\\,dx$, with the unit of an inverse (concentration·length); the molar absorptivity $\\varepsilon=\\alpha/\\ln 10$ has the same unit as $\\alpha$ (e.g. L·mol⁻¹·cm⁻¹). The transmittance and the decadic absorbance $A=-\\log_{10}(P_T/P_0)$ are dimensionless, in agreement with the shared kernel's `BeerLambertInterface.convention` (unit 1, reference `decadic absorbance A = -log10(T)`). Logarithms are natural (`Real.log`); the base-10 logarithm is written through the change-of-base formula, and the real power $10^{y}$ is `Real.rpow`. The reference state is the incident power $P_0$ at the sample entrance ($x=0$). No temperature, pressure or standard state is involved.",
+  "bridge_targets": [],
+  "limitations_zh": [
+    "不形式化饱和、散射、杂散光、多色性、化学转化本身；它们只作为“精确微分定律且 $\\alpha$ 为常数”这一假设的前提条件出现，适用范围只对“吸光系数随浓度变化”给出了严格见证。",
+    "只考虑单一波长（单色）、沿光程均匀的样品：$\\alpha$ 与 $C$ 沿光程为常数，波长不显式出现；不含多色光、荧光、发射或仪器响应的模型。",
+    "没有测量误差、噪声或检出限的统计模型；功率、浓度都是确定的实数。",
+    "把 $\\varepsilon bC$ 接到 kernel 接口时需要 `0 ≤ α` 与 `0 < b`（kernel 结构的证明字段）；对数与指数形式的结论不需要它们。",
+    "吸光度的参考态是入射功率 $P_0$（样品入口）；不涉及温度、压力或标准态，也不涉及摩尔吸光系数的量纲分析（kernel 的 `Dimensions`/`Units` 未被 `BeerLambertInterface` 使用，本工件沿用它对实数的约定）。"
+  ],
+  "limitations_en": [
+    "Saturation, scattering, stray light, polychromaticity and chemical transformation themselves are not formalized; they appear only as premises of the hypothesis of an exact differential law with constant $\\alpha$, and a rigorous witness is given only for \"the absorptivity depends on the concentration\".",
+    "Only a single wavelength (monochromatic beam) and a sample homogeneous along the path are considered: $\\alpha$ and $C$ are constant along the path and the wavelength does not appear explicitly; there is no model of polychromatic light, fluorescence, emission or instrument response.",
+    "There is no statistical model of measurement error, noise or detection limits; powers and concentrations are deterministic real numbers.",
+    "Connecting $\\varepsilon bC$ to the kernel interface requires `0 ≤ α` and `0 < b` (proof fields of the kernel structure); the logarithmic and exponential conclusions do not need them.",
+    "The reference state of the absorbance is the incident power $P_0$ (sample entrance); no temperature, pressure or standard state is involved, nor a dimensional analysis of the molar absorptivity (the kernel's `Dimensions`/`Units` are not used by `BeerLambertInterface`, and this artifact keeps its convention over plain reals)."
+  ]
+}
