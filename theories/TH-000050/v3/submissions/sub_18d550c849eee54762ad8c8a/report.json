@@ -1,0 +1,224 @@
+{
+  "theory_no": "TH-000050",
+  "theory_version": 3,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "model_assumption",
+      "description_zh": "卡片把 $\\hat H$ 当作量子力学哈密顿量使用，但没有显式声明其自伴性。工件把该前提写成显式假设 `A.IsSymm`：它既用于把 $\\langle\\phi|\\hat H|\\phi\\rangle$ 化为系数空间的二次型 `c ⬝ᵥ (hamiltonianMatrix A F *ᵥ c)`，也用于把方向导数中的交叉项合并为 $2\\,v\\cdot Hc$。若去掉该假设，`stationary_implies_secular` 与 `variationalEnergy_eq_of_secular` 均不成立。",
+      "description_en": "The card uses $\\hat H$ as a quantum-mechanical Hamiltonian but never states that it is self-adjoint. The artifact writes this premise as the explicit hypothesis `A.IsSymm`: it is used both to rewrite $\\langle\\phi|\\hat H|\\phi\\rangle$ as the coefficient-space quadratic form `c ⬝ᵥ (hamiltonianMatrix A F *ᵥ c)` and to merge the cross terms of the directional derivative into $2\\,v\\cdot Hc$. Without it, neither `stationary_implies_secular` nor `variationalEnergy_eq_of_secular` holds.",
+      "affected_results": [
+        "LinearVariation.stationary_implies_secular",
+        "LinearVariation.variationalEnergy_eq_of_secular",
+        "LinearVariation.secular_solution_energy_identity",
+        "LinearVariation.secular_root_ge_exact_ground",
+        "LinearVariation.rayleigh_ritz_secular_chain"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "description_zh": "卡片提到“N 个最低精确能量”，但没有给出精确谱的存在性、完备性与下界性。工件把这些前提显式收进结构 `SpectralResolution`（`dim_pos`、`energy`、`ground`、`eigenvec`、`orthonorm`、`eigen`、`complete`），字段全部可导出；`SpectralResolution.parseval` 与 `SpectralResolution.energy_decomposition` 是其解包定理，`oneDimResolution` 是一个具体实例化。无限维自伴算子的谱定理不在本工件范围内。",
+      "description_en": "The card speaks of \"the N lowest exact energies\" without stating existence, completeness or boundedness below of the exact spectrum. The artifact collects these premises in the structure `SpectralResolution` (`dim_pos`, `energy`, `ground`, `eigenvec`, `orthonorm`, `eigen`, `complete`), all of whose fields are exported; `SpectralResolution.parseval` and `SpectralResolution.energy_decomposition` are the unpacking theorems, and `oneDimResolution` is a concrete instantiation. The spectral theorem for infinite-dimensional self-adjoint operators is outside the scope of this artifact.",
+      "affected_results": [
+        "LinearVariation.SpectralResolution.parseval",
+        "LinearVariation.SpectralResolution.energy_decomposition",
+        "LinearVariation.SpectralResolution.ground_le_variationalEnergy",
+        "LinearVariation.secular_root_ge_exact_ground",
+        "LinearVariation.rayleighRitzInterface_ground_le",
+        "LinearVariation.rayleigh_ritz_secular_chain"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "description_zh": "卡片隐含假设试探函数非零、基函数张成的空间不退化。工件不假设 $f_i$ 线性无关，而是把 `overlapDenominator F c ≠ 0` 逐条写进每个涉及变分能量的定理；`c_ne_zero_of_overlapDenominator_ne_zero` 说明该条件已经蕴含 `c ≠ 0`，因此主定理无需额外假设。",
+      "description_en": "The card tacitly assumes a nonzero trial function and a nondegenerate trial space. The artifact does not assume linear independence of the $f_i$; instead `overlapDenominator F c ≠ 0` is written explicitly into every theorem involving the variational energy. `c_ne_zero_of_overlapDenominator_ne_zero` shows that this condition already implies `c ≠ 0`, so the main theorem needs no extra hypothesis.",
+      "affected_results": [
+        "LinearVariation.hasDerivAt_variationalEnergy",
+        "LinearVariation.stationary_implies_secular",
+        "LinearVariation.variationalEnergy_eq_of_secular",
+        "LinearVariation.SpectralResolution.ground_le_variationalEnergy",
+        "LinearVariation.rayleigh_ritz_secular_chain"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G4",
+      "category": "convention",
+      "description_zh": "卡片使用狄拉克括号 $\\langle\\cdot|\\cdot\\rangle$ 与厄米共轭，但没有指定标量域。工件取实欧氏内积：波函数、系数与矩阵元均为实数，`hamiltonianMatrix` 与 `overlapMatrix` 是实对称矩阵。复系数与厄米共轭的情形（例如真实 LCAO 计算中的复重叠矩阵）未形式化。",
+      "description_en": "The card uses Dirac brackets $\\langle\\cdot|\\cdot\\rangle$ and Hermitian conjugation without fixing the scalar field. The artifact takes the real Euclidean inner product: wavefunctions, coefficients and matrix elements are real, and `hamiltonianMatrix` / `overlapMatrix` are real symmetric matrices. The complex case (e.g. complex overlap matrices in real LCAO calculations) is not formalised.",
+      "affected_results": [
+        "LinearVariation.hamiltonianMatrix_apply",
+        "LinearVariation.overlapMatrix_apply",
+        "LinearVariation.rayleigh_ritz_secular_chain"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "G5",
+      "category": "applicability",
+      "description_zh": "卡片声称“N 个根依次给出 N 个最低精确能量的上界”。工件只形式化并证明了最低根的版本：任何带非零范数解的久期根 $E$ 都满足 $E_0\\le E$（`secular_root_ge_exact_ground`）。N 重交错界（Hylleraas–Undheim–MacDonald / Cauchy 交错）需要极小极大定理，未在本工件中形式化。",
+      "description_en": "The card claims that \"the N roots are upper bounds to the N lowest exact energies\". The artifact formalises and proves only the lowest-root version: every secular root $E$ admitting a solution of nonzero norm satisfies $E_0\\le E$ (`secular_root_ge_exact_ground`). The N-fold interlacing (Hylleraas–Undheim–MacDonald / Cauchy interlacing) requires a min–max theorem and is not formalised here.",
+      "affected_results": [
+        "LinearVariation.secular_root_ge_exact_ground",
+        "LinearVariation.rayleigh_ritz_secular_chain"
+      ],
+      "resolution": "open"
+    },
+    {
+      "id": "G6",
+      "category": "applicability",
+      "description_zh": "卡片陈述“有非平凡解要求 $\\det(H-ES)=0$”，这是必要性方向，工件按原陈述证明（`det_eq_zero_of_secular_solution`）。反方向（$\\det(H-ES)=0$ 推出存在非平凡解，从而 N 个根确实存在）未形式化，因此工件不声称根的个数为 N。",
+      "description_en": "The card states that \"nontrivial solutions require $\\det(H-ES)=0$\", which is the necessity direction; the artifact proves exactly that (`det_eq_zero_of_secular_solution`). The converse (that $\\det(H-ES)=0$ yields a nontrivial solution, hence that N roots actually exist) is not formalised, so the artifact does not claim that the number of roots is N.",
+      "affected_results": [
+        "LinearVariation.det_eq_zero_of_secular_solution",
+        "LinearVariation.rayleigh_ritz_secular_chain"
+      ],
+      "resolution": "open"
+    }
+  ],
+  "main_result": {
+    "declaration": "LinearVariation.rayleigh_ritz_secular_chain",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "精确哈密顿量自伴：`A.IsSymm`。",
+      "精确谱数据 `R : SpectralResolution A`：`0 < M`、实能级、基态为最低能级、完备正交归一特征基。",
+      "试探函数范数非零：`overlapDenominator F c ≠ 0`。",
+      "变分能量在 `c` 处驻定：`IsVariationalStationary A F c`。",
+      "内积与系数取实欧氏约定。"
+    ],
+    "assumptions_en": [
+      "The exact Hamiltonian is self-adjoint: `A.IsSymm`.",
+      "Exact spectral data `R : SpectralResolution A`: `0 < M`, real energy levels, the ground level is the lowest, and a complete orthonormal eigenbasis.",
+      "The trial function has nonzero norm: `overlapDenominator F c ≠ 0`.",
+      "The variational energy is stationary at `c`: `IsVariationalStationary A F c`.",
+      "The inner product and coefficients follow the real Euclidean convention."
+    ],
+    "summary_zh": "主定理把卡片整条链路合并为一条陈述：在上述显式前提下，`c` 满足久期方程 $\\sum_j(H_{ij}-ES_{ij})c_j=0$（其中 $E=E_\\phi$）、久期行列式 $\\det(H-ES)=0$，且 $E_0\\le E_\\phi$。三个分支都不是定义展开：第一支先用 `energyNumerator_smul` / `overlapDenominator_smul` 把 $E_\\phi(c+tv)$ 展开为二次多项式并由 `hasDerivAt_quadratic` 与商法则得到方向导数 `hasDerivAt_variationalEnergy`，再用 `HasDerivAt.unique` 把驻定性转成 $v\\cdot(H-ES)c=0$ 对所有方向成立，最后用 `eq_zero_of_dotProduct_self_eq_zero` 取 $v=(H-ES)c$ 得到向量为零；第二支反设行列式非零并乘以 `Matrix.nonsing_inv_mul` 给出的逆矩阵，迫使 `c = 0`，与 `c_ne_zero_of_overlapDenominator_ne_zero` 矛盾；第三支由 `SpectralResolution.parseval` 与 `SpectralResolution.energy_decomposition` 得到 $E_0\\langle\\phi|\\phi\\rangle\\le\\langle\\phi|\\hat H|\\phi\\rangle$。",
+    "summary_en": "The main theorem bundles the card's whole chain into one statement: under the explicit premises above, `c` satisfies the secular equations $\\sum_j(H_{ij}-ES_{ij})c_j=0$ with $E=E_\\phi$, the secular determinant $\\det(H-ES)=0$, and $E_0\\le E_\\phi$. None of the three branches is a definition unfolding: the first expands $E_\\phi(c+tv)$ into a quadratic polynomial via `energyNumerator_smul` / `overlapDenominator_smul`, obtains the directional derivative `hasDerivAt_variationalEnergy` from `hasDerivAt_quadratic` and the quotient rule, converts stationarity into $v\\cdot(H-ES)c=0$ for all directions via `HasDerivAt.unique`, and finally takes $v=(H-ES)c$ with `eq_zero_of_dotProduct_self_eq_zero` to conclude the vector vanishes; the second assumes a nonzero determinant and multiplies by the inverse supplied by `Matrix.nonsing_inv_mul`, forcing `c = 0` against `c_ne_zero_of_overlapDenominator_ne_zero`; the third derives $E_0\\langle\\phi|\\phi\\rangle\\le\\langle\\phi|\\hat H|\\phi\\rangle$ from `SpectralResolution.parseval` and `SpectralResolution.energy_decomposition`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "取试探函数为固定函数的线性组合 $\\phi=\\sum_{i=1}^{N}c_i f_i$，对 $c_i$ 极小化 $E_\\phi=\\langle\\phi|\\hat H|\\phi\\rangle/\\langle\\phi|\\phi\\rangle$，得久期方程 $\\sum_j(H_{ij}-ES_{ij})c_j=0$。",
+      "card_statement_en": "Taking the trial function as a linear combination $\\phi=\\sum_{i=1}^{N}c_i f_i$ of fixed functions and minimizing $E_\\phi=\\langle\\phi|\\hat H|\\phi\\rangle/\\langle\\phi|\\phi\\rangle$ with respect to the $c_i$ gives the secular equations $\\sum_j(H_{ij}-ES_{ij})c_j=0$.",
+      "lean_declaration": "LinearVariation.stationary_implies_secular",
+      "mapping_zh": "`trialState F c` 是 $\\phi$，`variationalEnergy A F c` 是 $E_\\phi$，`IsVariationalStationary` 把“对 $c_i$ 极小化”量化为沿所有方向的一阶导数为零，`IsSecularSolution` 是久期方程组。定理把后两者连起来。",
+      "mapping_en": "`trialState F c` is $\\phi$, `variationalEnergy A F c` is $E_\\phi$, `IsVariationalStationary` quantifies \"minimising over the $c_i$\" as vanishing of the first directional derivative along every direction, and `IsSecularSolution` is the secular system. The theorem connects the last two."
+    },
+    {
+      "card_statement_zh": "其中 $H_{ij}=\\langle f_i|\\hat H|f_j\\rangle$，$S_{ij}=\\langle f_i|f_j\\rangle$。",
+      "card_statement_en": "with $H_{ij}=\\langle f_i|\\hat H|f_j\\rangle$ and $S_{ij}=\\langle f_i|f_j\\rangle$.",
+      "lean_declaration": "LinearVariation.hamiltonianMatrix_apply",
+      "mapping_zh": "`hamiltonianMatrix A F i j` 逐元素等于第 `i` 列与 $\\hat H$ 作用后的第 `j` 列的内积；`overlapMatrix_apply` 给出 $S_{ij}$ 的同一读法。",
+      "mapping_en": "`hamiltonianMatrix A F i j` equals entrywise the inner product of column `i` with $\\hat H$ applied to column `j`; `overlapMatrix_apply` gives the same reading of $S_{ij}$."
+    },
+    {
+      "card_statement_zh": "有非平凡解要求 $\\det(H_{ij}-ES_{ij})=0$。",
+      "card_statement_en": "Nontrivial solutions require $\\det(H_{ij}-ES_{ij})=0$.",
+      "lean_declaration": "LinearVariation.det_eq_zero_of_secular_solution",
+      "mapping_zh": "`IsSecularRoot A F E` 即 `(secularMatrix A F E).det = 0`；定理在 `c ≠ 0` 的前提下由 `IsSecularSolution` 推出它。",
+      "mapping_en": "`IsSecularRoot A F E` is `(secularMatrix A F E).det = 0`; the theorem derives it from `IsSecularSolution` under `c ≠ 0`."
+    },
+    {
+      "card_statement_zh": "N 个根依次给出 N 个最低精确能量的上界。",
+      "card_statement_en": "The N roots are upper bounds to the N lowest exact energies.",
+      "lean_declaration": "LinearVariation.secular_root_ge_exact_ground",
+      "mapping_zh": "工件只形式化最低根的版本：带非零范数解的久期根 $E$ 满足 `R.energy R.lowest ≤ E`。N 重交错界记录在 `premise_gaps` 的 G5。",
+      "mapping_en": "The artifact formalises only the lowest-root version: a secular root $E$ admitting a solution of nonzero norm satisfies `R.energy R.lowest ≤ E`. The N-fold interlacing is recorded as G5 in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "相应本征矢量给出近似态。",
+      "card_statement_en": "The corresponding eigenvectors give the approximate states.",
+      "lean_declaration": "LinearVariation.secular_solution_energy_identity",
+      "mapping_zh": "久期方程的解 `c` 给出的试探态 `trialState F c` 满足 $\\langle\\phi|\\hat H|\\phi\\rangle=E\\langle\\phi|\\phi\\rangle$；`variationalEnergy_eq_of_secular` 进一步给出 $E_\\phi=E$。",
+      "mapping_en": "The trial state `trialState F c` built from a secular solution `c` satisfies $\\langle\\phi|\\hat H|\\phi\\rangle=E\\langle\\phi|\\phi\\rangle$; `variationalEnergy_eq_of_secular` further gives $E_\\phi=E$."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "LinearVariation.witness_secular_root",
+      "kind": "concrete_secular_determinant",
+      "detail_zh": "取两位点 Hückel 哈密顿量 `huckelHamiltonian = !![0,1;1,0]`、试探基 `fullBasis = 1`，证明 `IsSecularRoot huckelHamiltonian fullBasis 1`，即 $\\det(H-S)=0$；这是由 `Matrix.det_fin_two` 实际计算得到的 $1-1=0$，不是定义展开。",
+      "detail_en": "With the two-site Hückel Hamiltonian `huckelHamiltonian = !![0,1;1,0]` and trial basis `fullBasis = 1`, the artifact proves `IsSecularRoot huckelHamiltonian fullBasis 1`, i.e. $\\det(H-S)=0$; this is the actual computation $1-1=0$ via `Matrix.det_fin_two`, not a definition unfolding."
+    },
+    {
+      "check": "LinearVariation.witness_secular_solution",
+      "kind": "concrete_secular_eigenvector",
+      "detail_zh": "对称系数 `symmetricCoeff = ![1,1]` 被证明满足 `IsSecularSolution huckelHamiltonian fullBasis 1`，即 $(H-S)c=0$ 逐分量成立。",
+      "detail_en": "The symmetric coefficients `symmetricCoeff = ![1,1]` are proved to satisfy `IsSecularSolution huckelHamiltonian fullBasis 1`, i.e. $(H-S)c=0$ componentwise."
+    },
+    {
+      "check": "LinearVariation.witness_variationalEnergy",
+      "kind": "concrete_energy_value",
+      "detail_zh": "`variationalEnergy huckelHamiltonian fullBasis symmetricCoeff = 1`，非零且与久期根一致；它通过 `energyNumerator_eq` / `overlapDenominator_eq` 的系数空间桥接计算得到。",
+      "detail_en": "`variationalEnergy huckelHamiltonian fullBasis symmetricCoeff = 1`, a nonzero value matching the secular root; it is computed through the coefficient-space bridges `energyNumerator_eq` / `overlapDenominator_eq`."
+    },
+    {
+      "check": "LinearVariation.witness_antisymmetric_energy",
+      "kind": "concrete_energy_value",
+      "detail_zh": "反对称系数 `![1,-1]` 给出 `variationalEnergy ... = -1`，即同一模型的另一个根，说明上界结论不是恒等或单点退化。",
+      "detail_en": "The antisymmetric coefficients `![1,-1]` give `variationalEnergy ... = -1`, the other root of the same model, showing that the bound is not an identity or a single-point degeneracy."
+    },
+    {
+      "check": "LinearVariation.witness_ground_bound_attained",
+      "kind": "concrete_spectral_resolution",
+      "detail_zh": "一维模型 `oneDimHamiltonian = (2)` 给出具体的 `oneDimResolution : SpectralResolution`，并由 `ground_le_variationalEnergy` 实例化出 `2 ≤ variationalEnergy oneDimHamiltonian 1 oneDimCoeff`；该实例化表明 `SpectralResolution` 的全部字段可被真实满足，主定理不是空真命题。",
+      "detail_en": "The one-dimensional model `oneDimHamiltonian = (2)` provides a concrete `oneDimResolution : SpectralResolution`, and `ground_le_variationalEnergy` instantiates to `2 ≤ variationalEnergy oneDimHamiltonian 1 oneDimCoeff`; this instantiation shows that every field of `SpectralResolution` is really satisfiable, so the main theorem is not vacuous."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "name": "LinearVariation.rayleighRitzInterface",
+      "decision_zh": "复用 kernel 的 `ChemLean.Kernel.VariationalInterface` 与 `SpectralModel` 表达试探态、能量期望值与能级阶梯，而不是本地重写变分接口；`rayleighRitzInterface_ground_le` 把主结论翻译回该接口。由于 kernel 的能级阶梯以 `ℕ` 索引，工件在维数 `M` 之上用最低能级补齐。",
+      "decision_en": "Reuses the kernel `ChemLean.Kernel.VariationalInterface` and `SpectralModel` for trial states, energy expectation and the energy ladder instead of rewriting a variational interface locally; `rayleighRitzInterface_ground_le` translates the main conclusion back into that interface. Because the kernel ladder is `ℕ`-indexed, the artifact pads it above dimension `M` with the lowest level."
+    },
+    {
+      "name": "LinearVariation.SpectralResolution",
+      "decision_zh": "把卡片未声明的谱前提集中到一个显式结构中，而不是散落成多个隐式类型类；所有字段均为可导出投影，并配有解包定理 `parseval`、`energy_decomposition` 与具体实例 `oneDimResolution`。",
+      "decision_en": "Collects the spectral premises left unstated by the card into one explicit structure rather than scattering them over implicit typeclasses; all fields are exported projections, accompanied by the unpacking theorems `parseval` and `energy_decomposition` and the concrete instance `oneDimResolution`."
+    },
+    {
+      "name": "LinearVariation.IsVariationalStationary",
+      "decision_zh": "用 `HasDerivAt` 表达“对 $c_i$ 极小化”，而不是直接假设久期方程成立；这样 `stationary_implies_secular` 才是一条实质推导。",
+      "decision_en": "Expresses \"minimising over the $c_i$\" with `HasDerivAt` instead of assuming the secular equations directly; this is what makes `stationary_implies_secular` a substantive derivation."
+    },
+    {
+      "name": "LinearVariation.variationalEnergy",
+      "decision_zh": "直接按卡片定义 $E_\\phi$ 为商，不试图从希尔伯特空间算符理论推导；Lean 的实数除法是全定义的，因此所有涉及 $E_\\phi$ 的定理都显式携带 `overlapDenominator F c ≠ 0`。",
+      "decision_en": "Defines $E_\\phi$ directly as the quotient given by the card without deriving it from Hilbert-space operator theory; since Lean's real division is total, every theorem involving $E_\\phi$ carries `overlapDenominator F c ≠ 0` explicitly."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "`H`、`E` 与 `R.energy` 使用同一能量单位（一致 SI 或 Hartree，沿用 kernel 的 `QuantityConvention`）；`S` 与基函数内积相容；系数 `c` 与参数 `t` 无量纲。Lean 中全部为实数，不执行单位换算，也不固定标准态或参考态。",
+    "units_conventions_en": "`H`, `E` and `R.energy` share one energy unit (coherent SI or Hartree, following the kernel `QuantityConvention`); `S` is compatible with the inner product of the basis functions; the coefficients `c` and the parameter `t` are dimensionless. Everything is a real number in Lean, with no unit conversion and no fixed standard or reference state."
+  },
+  "limitations": [
+    {
+      "description_zh": "未形式化 N 重上界（Hylleraas–Undheim–MacDonald / Cauchy 交错）；只证明了最低根的上界 $E_0\\le E$。",
+      "description_en": "The N-fold upper bound (Hylleraas–Undheim–MacDonald / Cauchy interlacing) is not formalised; only the lowest-root bound $E_0\\le E$ is proved."
+    },
+    {
+      "description_zh": "未形式化 $\\det(H-ES)=0$ 的充分性，因此不声称久期方程恰有 N 个根。",
+      "description_en": "The sufficiency of $\\det(H-ES)=0$ is not formalised, so the artifact does not claim that the secular equation has exactly N roots."
+    },
+    {
+      "description_zh": "模型限制在有限维实向量空间 `Fin M → ℝ`；无限维希尔伯特空间、自伴算符谱定理以及复系数/厄米共轭均未处理。",
+      "description_en": "The model is restricted to the finite-dimensional real vector space `Fin M → ℝ`; infinite-dimensional Hilbert spaces, the spectral theorem for self-adjoint operators, and complex coefficients / Hermitian conjugation are not treated."
+    },
+    {
+      "description_zh": "卡片描述中提到的 LCAO 分子轨道与 Hückel 计算只作为代数形式被覆盖（`huckelHamiltonian` 见证），没有形式化其物理参数化（如 $\\alpha$、$\\beta$ 积分或原子轨道基）。",
+      "description_en": "The LCAO molecular-orbital and Hückel calculations mentioned in the card description are covered only as algebraic form (witnessed by `huckelHamiltonian`); their physical parameterisation (such as $\\alpha$ / $\\beta$ integrals or atomic-orbital bases) is not formalised."
+    }
+  ],
+  "self_check": {
+    "log_file": "selfcheck.log",
+    "result": "passed",
+    "detail_zh": "在 Lean 4.36.0（提交 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9）与 mathlib v4.36.0 下，kernel 的 `Spectral` 模块及本工件六个 Lean 模块全部编译成功，零错误零警告；`Proofs/Audit.lean` 的 18 条 `#print axioms` 均仅列出 propext、Classical.choice、Quot.sound；契约、双语字段、声明接口、禁用构造与 statement hash 自检全部通过。",
+    "detail_en": "Under Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) and mathlib v4.36.0, the kernel `Spectral` module and all six artifact Lean modules compiled successfully with zero errors and zero warnings. All 18 `#print axioms` results in `Proofs/Audit.lean` list only propext, Classical.choice and Quot.sound. Contract, bilingual-field, declaration-interface, forbidden-construct and statement-hash checks all passed."
+  }
+}
