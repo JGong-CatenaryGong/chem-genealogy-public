@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `21cd489491cad5795985f114c5cfd5ad9dfe0c50`
-- Generated from commit date: `2026-12-08T17:52:22+08:00`
-- Theories: 165
-- Accepted submissions: 119
+- Source commit: `4a3edce0e4f1d5fbd99e1e5f3e545512aa2245da`
+- Generated from commit date: `2026-12-08T17:56:05+08:00`
+- Theories: 166
+- Accepted submissions: 120
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -973,6 +973,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ce81fad66d7b7c212f57d974` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000155 · Hermitian算符谱定理
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f4d30867e436f6f89ef2bd01` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000157 · 无限深方势阱中的粒子
 
