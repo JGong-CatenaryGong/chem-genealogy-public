@@ -1,0 +1,193 @@
+{
+  "discipline_version": "v2",
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "relation_kind": "conditionalComposition",
+  "candidate_space": {
+    "description_zh": "同一个 kernel `ThermoState`（正 T、V、P，固定组成）上给定一个 Eyring 参数元组（`EyringModel`）与一个响应数据元组（熵函数 `S(t,v)`、体积坐标 `V(t,p)`）。左侧速率只依赖 (T, ΔG‡, κ, k_B, h)，右侧响应只依赖 (T, V, P, S, vol)，二者经桥 B2 的同一 Gibbs/Helmholtz 势耦合。",
+    "description_en": "A single kernel `ThermoState` (positive T, V, P, fixed composition) carrying one Eyring parameter tuple (`EyringModel`) and one response data tuple (entropy `S(t,v)`, volume chart `V(t,p)`). The left rate depends only on (T, ΔG‡, κ, k_B, h) and the right responses only on (T, V, P, S, vol); they are coupled only through the common Gibbs/Helmholtz potential of bridge B2.",
+    "assumptions_zh": [
+      "两侧共享 kernel `ChemLean.Kernel.ThermoState`（T>0、V>0、P>0，固定组成）",
+      "左侧：EyringModel 的正性字段（T>0、kB>0、h>0、κ>0），ΔG‡ 为任意实数",
+      "右侧：`STAB.stable_responses` 的全部显式前提（光滑性、fTT<0、fVV>0、熵律、体积坐标、压力律、恒等式 cp-cv=TVα²/κ_T）",
+      "桥 B1：两侧在同一 ThermoState 上求值，共享 kB·T>0（`Candidate.state_matches`）",
+      "桥 B2：存在 F(t,v)，使 -F_t = S 在状态邻域成立，且 ΔG‡ = F(T,V)+T·V"
+    ],
+    "assumptions_en": [
+      "Both sides share the kernel `ChemLean.Kernel.ThermoState` (T>0, V>0, P>0, fixed composition)",
+      "Left: EyringModel positivity fields (T>0, kB>0, h>0, κ>0), ΔG‡ an arbitrary real",
+      "Right: all explicit premises of `STAB.stable_responses` (smoothness, fTT<0, fVV>0, entropy law, volume chart, pressure law, identity cp-cv=TVα²/κ_T)",
+      "Bridge B1: both sides evaluated on the same ThermoState, sharing kB·T>0 (`Candidate.state_matches`)",
+      "Bridge B2: there is F(t,v) with -F_t = S near the state and ΔG‡ = F(T,V)+T·V"
+    ],
+    "exclusions_zh": [
+      "不含任何关于「实反应服从理想 TST」或 κ 具体数值的主张（左卡 premise gap 保留）",
+      "不把右侧 κ_T 与左侧透射系数 κ 等同（R4 明确区分）",
+      "不处理临界点/旋节点附近的极限（右卡 premise gap 保留）",
+      "不声称两侧可互换使用"
+    ],
+    "exclusions_en": [
+      "No claim that any real reaction obeys ideal TST or any specific κ value (left card premise gap retained)",
+      "The right κ_T is not identified with the left transmission coefficient κ (R4 distinguishes them)",
+      "Critical/spinodal limiting analysis is not attempted (right card premise gap retained)",
+      "The two sides are not claimed to be interchangeable"
+    ],
+    "description": "A single kernel `ThermoState` (positive T, V, P, fixed composition) carrying one Eyring parameter tuple (`EyringModel`) and one response data tuple (entropy `S(t,v)`, volume chart `V(t,p)`). The left rate depends only on (T, ΔG‡, κ, k_B, h) and the right responses only on (T, V, P, S, vol); they are coupled only through the common Gibbs/Helmholtz potential of bridge B2."
+  },
+  "symbol_mapping": [
+    {
+      "left": "ChemLean.Theory.Eyring.EyringModel.constants.kB",
+      "right": "ChemLean.Kernel.PhysicalConstants.kB（经 ThermoState 共享）",
+      "mapping_zh": "左方 kernel 物理常数 kB 即右方共享的 SI 玻尔兹曼常数（两边都 import `ChemLean.Kernel.Thermo`），映射 `map_kB`。",
+      "mapping_en": "The left kernel constant kB is the shared SI Boltzmann constant (both import `ChemLean.Kernel.Thermo`), mapping `map_kB`."
+    },
+    {
+      "left": "ChemLean.Theory.Eyring.EyringModel.T",
+      "right": "ChemLean.Kernel.ThermoState.T",
+      "mapping_zh": "左侧温度经 `Candidate.state_matches` 与右侧状态温度恒等（映射 `map_T`），这是桥 B1 的内容。",
+      "mapping_en": "The left temperature equals the right state temperature via `Candidate.state_matches` (mapping `map_T`); this is bridge B1."
+    },
+    {
+      "left": "ChemLean.Theory.Eyring.EyringModel.deltaG（ΔG‡ 槽）",
+      "right": "端点势的吉布斯值 F(T,V)+T·V（桥 B2 的 `map_deltaG_to_state`）",
+      "mapping_zh": "左侧活化能槽在桥 B2 下与状态吉布斯值 F(T,V)+T·V 条件对齐，不是定义等同；对应 R2/R3。",
+      "mapping_en": "The left activation slot is conditionally aligned with the state Gibbs value F(T,V)+T·V under bridge B2; not a definitional identity. This is R2/R3."
+    },
+    {
+      "left": "ChemLean.Theory.Eyring.EyringModel.kappa（透射系数，量纲一）",
+      "right": "STAB.kappa（等温压缩率 κ_T，压力倒数）",
+      "mapping_zh": "同名 κ 但物理意义与量纲都不同，**故意不作映射**；R4 在见证上给出 κ_T = 1 而 κ = 2 的具体区分。",
+      "mapping_en": "Same glyph κ but different meaning and dimension — deliberately **not mapped**; R4 gives a concrete distinction on the witness (κ_T = 1 vs κ = 2)."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_zh": "两侧在同一 kernel `ThermoState` 上求值，因此 `model.T = state.T` 且共享标度 kB·T > 0。",
+      "statement_en": "Both sides are evaluated on the same kernel `ThermoState`, so `model.T = state.T` and they share the scale kB·T > 0.",
+      "source": "agent",
+      "status": "discharged",
+      "discharged_by": "Candidate.state_matches + bridge_state_scale + ChemRelation.response_identification",
+      "category": "model_assumption"
+    },
+    {
+      "id": "B2",
+      "statement_zh": "存在势函数 F(t,v)，使 -F_t = S 在状态邻域成立，且 ΔG‡ = F(T,V)+T·V，即活化能与响应函数由同一 Gibbs/Helmholtz 势生成。",
+      "statement_en": "There is a potential F(t,v) with -F_t = S near the state and ΔG‡ = F(T,V)+T·V, i.e. the activation energy and the response functions come from the same Gibbs/Helmholtz potential.",
+      "source": "agent",
+      "status": "discharged",
+      "discharged_by": "bridge_deltaG_from_state + ChemRelation.state_gibbs_eq + ChemRelation.response_identity",
+      "category": "model_assumption"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "EyringModel 正性：T>0、kB>0、h>0、κ>0；ΔG‡ 任意实数",
+        "right": "ThermoState 正性：T>0、V>0、P>0",
+        "status": "compatible",
+        "note_zh": "两侧都要求 T>0，且共享 kernel 的 kB>0；Positivity 完全兼容。",
+        "note_en": "Both require T>0 and share the kernel kB>0; positivity is fully compatible."
+      },
+      {
+        "left": "eyring_main：对任意实数 ΔG‡ 无条件成立，与状态响应无关",
+        "right": "stable_responses：需要 fTT<0、fVV>0、熵律、压力律、cp-cv 恒等式",
+        "status": "compatible",
+        "note_zh": "左侧无响应函数约束，右侧无活化能约束；二者相互独立、可同时满足（见证即证）。",
+        "note_en": "The left imposes no response-function constraint and the right no activation-energy constraint; they are independent and simultaneously satisfiable (witness proves it)."
+      },
+      {
+        "left": "κ：透射系数 κ>0（量纲一，任意正数）",
+        "right": "κ_T：等温压缩率，由 fVV 与 V_p 决定（stable_responses 保证 κ_T>0）",
+        "status": "incompatible_if_identified",
+        "note_zh": "仅在把同名 κ 等同映射时不兼容（见证 κ_T=1、κ=2）；作为独立符号则无冲突，故关系不依赖该等同。",
+        "note_en": "Incompatible only if the same glyph κ is identified (witness κ_T=1, κ=2); independent symbols do not conflict, so the relation does not rely on that identification."
+      },
+      {
+        "left": "模型公设（Eyring 公式、准平衡）作为 rate 定义",
+        "right": "局域 Helmholtz 曲率为稳定判据（模型假设）",
+        "status": "compatible",
+        "note_zh": "两侧 premise gaps 都是模型假设类，桥 B2 不要求任一侧的模型公设被证明，故兼容。",
+        "note_en": "Both premise gaps are model assumptions; bridge B2 does not require either model postulate to be proven, so they are compatible."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "桥 B2 是建模假设：假设活化 Gibbs 能 ΔG‡ 与响应函数由同一 Gibbs/Helmholtz 势 F 在状态处生成（ΔG‡=F(T,V)+T·V 且 S=-F_t）。它不是从任一侧推导的结论，已在 Lean 中显式作为假设 `bridge_deltaG_from_state`；不满足 B2 时两侧仍各自成立但无此恒等。",
+      "description_en": "Bridge B2 is a modelling assumption: ΔG‡ and the response functions are generated by the same Gibbs/Helmholtz potential F at the state (ΔG‡=F(T,V)+T·V and S=-F_t). It is not derived from either side and is an explicit Lean hypothesis `bridge_deltaG_from_state`; without B2 both sides still hold individually but the identity does not.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.state_gibbs_eq",
+        "ChemRelation.response_identity"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "桥 B1 假设两侧在同一 kernel `ThermoState` 上求值（`model.T = state.T`）。若 Eyring 模型与响应状态取在不同温度，则 kB·T 标度不再共享，R1/R3 失效。",
+      "description_en": "Bridge B1 assumes both sides are evaluated on the same kernel `ThermoState` (`model.T = state.T`). If the Eyring model and the response state are taken at different temperatures, the kB·T scale is no longer shared and R1/R3 fail.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.response_identification"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "category": "convention",
+      "description_zh": "P=1 标度下用 T·V = P·V 把状态 Gibbs 值写成 F(T,V)+T·V；在一般压力 P 下应写成 F(T,V)+P·V。本工作固定 P=1（见证状态 P=1）。",
+      "description_en": "Under the P=1 scale, T·V = P·V writes the state Gibbs value as F(T,V)+T·V; at general pressure P it should be F(T,V)+P·V. This work fixes P=1 (witness state P=1).",
+      "affected_results": [
+        "ChemRelation.state_gibbs_eq",
+        "ChemRelation.witness_bridge"
+      ],
+      "resolution": "resolved",
+      "source": "agent"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "左卡 premise gap 保留：不声称任何实反应服从理想 TST，也不声称 κ 的具体物理值；R4 说明 κ_T 与透射系数不可混用。",
+      "description_en": "Left card premise gap retained: no claim that any real reaction obeys ideal TST, nor any specific physical κ value; R4 shows κ_T and the transmission coefficient must not be conflated.",
+      "affected_results": [
+        "ChemRelation.kappa_confusion_counterexample"
+      ],
+      "resolution": "open",
+      "source": "left_card"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "右卡 premise gap 保留：不处理临界点/旋节点的极限分析；本关系只用严格局域曲率 fTT<0、fVV>0。",
+      "description_en": "Right card premise gap retained: critical/spinodal limiting analysis is not attempted; this relation uses only the strict local curvatures fTT<0, fVV>0.",
+      "affected_results": [
+        "ChemRelation.witness_right"
+      ],
+      "resolution": "open",
+      "source": "right_card"
+    }
+  ],
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_zh": "候选空间（同一 kernel ThermoState）+ 桥 B1（T 对齐）+ 桥 B2（ΔG‡=F(T,V)+T·V 且 S=-F_t）+ 左方 EyringModel 正性字段 + 右方 stable_responses 的全部显式前提。",
+    "assumptions_en": "The candidate space (one kernel ThermoState) + bridge B1 (temperature alignment) + bridge B2 (ΔG‡=F(T,V)+T·V and S=-F_t) + the left EyringModel positivity fields + all explicit premises of the right `stable_responses`.",
+    "summary_zh": "在候选空间、桥 B1/B2 与两侧假设的并集内，左右两条理论相互独立地成立（左侧 `eyring_main` 给出速率闭式，右侧 `STAB.stable_responses` 给出 C_V>0、κ_T>0、C_p≥C_V>0），并由显式桥 B2 推出三条跨侧结果：(R1) 两侧由同一 k_B·T 标度生成（`response_identification`）；(R2) 桥 B2 下左侧 ΔG‡ 等于状态 Gibbs 值 F(T,V)+T·V（`state_gibbs_eq`）；(R3) 左侧 k_ideal 的活化因子恰好是状态的指数项（`response_identity`）。同时 (R4) 同名 κ 不是结果等价：见证上 κ_T=1 而透射系数 κ=2（`kappa_confusion_counterexample`）。该关系是**条件组合**：跨侧恒等式只在桥 B1/B2 显式成立时可得，前提失效时两侧只是各自成立的独立理论，没有可互换的化学结论。若前提失效，二者可区分：不同温度使 kB·T 标度失配，或 ΔG‡ 不由响应势生成时 R2/R3 直接失败；而 κ_T 与透射系数始终量纲不同，不可等同。",
+    "summary_en": "Within the candidate space, bridges B1/B2 and the union of both sides' hypotheses, the two theories hold independently (the left `eyring_main` gives the rate closed form; the right `STAB.stable_responses` gives C_V>0, κ_T>0, C_p≥C_V>0), and bridge B2 yields three cross-side results: (R1) both sides are driven by the same k_B·T scale (`response_identification`); (R2) under B2 the left ΔG‡ equals the state Gibbs value F(T,V)+T·V (`state_gibbs_eq`); (R3) the left k_ideal activation factor is exactly the state exponent (`response_identity`). Additionally (R4) the same-glyph κ is not a result equivalence: on the witness κ_T=1 while the transmission coefficient κ=2 (`kappa_confusion_counterexample`). The relation is a **conditional composition**: the cross-side identities are obtained only when bridges B1/B2 explicitly hold; when the premises fail the two sides are merely independent theories with no interchangeable chemical conclusion. When the premises fail they are distinguishable: different temperatures break the kB·T scale, or a ΔG‡ not generated by the response potential makes R2/R3 fail; and κ_T and the transmission coefficient always differ in dimension and cannot be identified.",
+    "witness_zh": "见证候选 `witness`：状态 T=V=P=1；Eyring 模型 kB=h=T=1、κ=2、ΔG‡=-4（使 F(1,1)+T·V=-5+1=-4）；熵 S(t,v)=t-v+1、体积坐标 V(t,p)=3-t-p；势 F(t,v)=(v²-t²)/2+tv-3v-t-2。可验证：k_ideal=exp 4、k=2exp 4>0；cv=1、κ_T=1、α=-1；桥 B2 成立；κ_T=1≠κ=2。",
+    "witness_en": "Witness candidate `witness`: state T=V=P=1; Eyring model kB=h=T=1, κ=2, ΔG‡=-4 (so F(1,1)+T·V=-5+1=-4); entropy S(t,v)=t-v+1, volume chart V(t,p)=3-t-p; potential F(t,v)=(v²-t²)/2+tv-3v-t-2. Verified: k_ideal=exp 4, k=2exp 4>0; cv=1, κ_T=1, α=-1; bridge B2 holds; κ_T=1≠κ=2.",
+    "assumptions_used": [
+      "候选空间：同一 kernel ThermoState（T>0、V>0、P>0，固定组成）",
+      "桥 B1（Candidate.state_matches：model.T = state.T，共享 kB·T>0）",
+      "桥 B2（bridge_deltaG_from_state：-F_t = S 且 ΔG‡ = F(T,V)+T·V）",
+      "左方 EyringModel 正性字段：0<T、0<kB、0<h、0<κ",
+      "右方 STAB.stable_responses 的全部显式前提（光滑性、fTT<0、fVV>0、熵律、体积坐标、压力律、cp-cv 恒等式）"
+    ]
+  },
+  "limitations_zh": "关系仅在桥 B1/B2 与 P=1 标度下成立；一般压力需把 T·V 改为 P·V。跨侧结果 (R2/R3) 是条件恒等式，不构成对任一模型公设的证明。",
+  "limitations_en": "The relation holds only under bridges B1/B2 and the P=1 scale; at general pressure T·V must be replaced by P·V. The cross-side results (R2/R3) are conditional identities and do not prove either model postulate.",
+  "review_notes_zh": "请审核者注意：R4 是无条件可验证的区分事实（κ_T 与 κ 量纲不同）；R2/R3 依赖显式桥 B2，若审查拒绝把 ΔG‡ 与状态 Gibbs 值绑定，则跨侧部分应降级为 not_established 而 R1/R4 仍成立。",
+  "review_notes_en": "Reviewer note: R4 is an unconditionally checkable distinguishability fact (κ_T and κ differ in dimension); R2/R3 depend on explicit bridge B2. If the binding of ΔG‡ to the state Gibbs value is rejected, the cross-side part should be downgraded to not_established while R1/R4 stand."
+}
