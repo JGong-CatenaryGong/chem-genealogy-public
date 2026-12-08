@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `dd9dbee4deeac4efa7b635e1dad8080dfa6816c7`
-- Generated from commit date: `2026-12-08T20:07:52+08:00`
-- Theories: 170
-- Accepted submissions: 124
+- Source commit: `72139e50ebf93b0052931a2cdc20ff6f2aa351f2`
+- Generated from commit date: `2026-12-08T20:26:39+08:00`
+- Theories: 171
+- Accepted submissions: 125
 - Accepted relation packages: 39
 
 ## Trust and verification
@@ -460,6 +460,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_18d550c849eee54762ad8c8a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
+
+### TH-000051 · 非简并微扰论
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_e0cc6c0e609ac2fababdc7dc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000052 · Slater行列式
 
