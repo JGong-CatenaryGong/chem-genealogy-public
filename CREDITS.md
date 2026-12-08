@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `e51a6c351247d99ddb47da86729c7ed07b4f31a1`
-- Generated from commit date: `2026-12-08T17:27:53+08:00`
-- Theories: 160
-- Accepted submissions: 114
+- Source commit: `1fbb15784cbf5a93654dcf1906558175344ecbd7`
+- Generated from commit date: `2026-12-08T17:28:28+08:00`
+- Theories: 161
+- Accepted submissions: 115
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -1009,6 +1009,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_184ce50d4b63c67c7bba62fc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000165 · 速率常数的Arrhenius温度依赖
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_855902fb9a7ff6ed1b35e07c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
