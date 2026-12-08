@@ -1,0 +1,262 @@
+{
+  "theory_no": "TH-000118",
+  "theory_version": 3,
+  "theory_name_zh": "反应焓与反应熵的Kirchhoff温度定律",
+  "theory_name_en": "Kirchhoff Temperature Laws for Reaction Enthalpy and Entropy",
+  "task_id": "job_47c1cfd49bddd09d43bda57d",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "工件形式化 TH-000118 的 Kirchhoff 温度定律：以 kernel `ReactionStoichiometry` 定义 $\\Delta_rC_p^\\circ$、$\\Delta_rH^\\circ$、$\\Delta_rS^\\circ$；由逐物种导数定律证明两个反应级微分定律，再由微积分基本定理证明两个积分形式及其卡片方向改写；对一级相变显式加入 $\\Delta H_{tr}$、$\\Delta S_{tr}$，并证明非零相变增量不能被任何全局可微替代函数吸收。工件还给出具体双物种模型的数值见证（焓积分 $1000$、相变总焓 $1500$ 等），说明主定理非空且非平凡。",
+  "formalization_summary_en": "The artifact formalizes the Kirchhoff temperature laws of TH-000118: it defines $\\Delta_rC_p^\\circ$, $\\Delta_rH^\\circ$ and $\\Delta_rS^\\circ$ using the kernel `ReactionStoichiometry`; derives the two reaction-level differential laws from per-species derivative laws; proves both integrated forms and their card-orientation rewrites by the fundamental theorem of calculus; adds $\\Delta H_{tr}$ and $\\Delta S_{tr}$ explicitly for a first-order transition and proves that a nonzero transition increment cannot be absorbed by any globally differentiable surrogate. Concrete two-species numerical witnesses (enthalpy integral $1000$, transition total $1500$, etc.) show that the main theorems are nonempty and nontrivial.",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡直接陈述反应级微分定律 $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$ 与 $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$，但没有逐条列出每个物种的标准态导数关系。本工件把逐物种关系 $(\\partial H_i^\\circ/\\partial T)_p=C_{p,i}^\\circ$、$(\\partial S_i^\\circ/\\partial T)_p=C_{p,i}^\\circ/T$（$T>0$）作为显式假设 `hH`、`hS`（或 `SpeciesData.H_deriv`、`SpeciesData.S_deriv` 字段），再由有限化学计量和的导数线性性证明反应级定律。假设没有被藏进不可见的结构：`SpeciesData` 的字段是普通字段并可由投影读取，`SpeciesData.hasDerivAt_enthalpy`、`SpeciesData.hasDerivAt_entropy` 与 `SpeciesData.kirchhoff_temperature_laws` 给出显式解包定理。",
+      "description_en": "The card states the reaction-level differential laws $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$ and $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$ directly, but does not list the per-species standard-state derivative relations. This artifact takes the per-species relations $(\\partial H_i^\\circ/\\partial T)_p=C_{p,i}^\\circ$ and $(\\partial S_i^\\circ/\\partial T)_p=C_{p,i}^\\circ/T$ (for $T>0$) as explicit hypotheses `hH`, `hS` (or the fields `SpeciesData.H_deriv`, `SpeciesData.S_deriv`), and then derives the reaction-level laws by derivative linearity over the finite stoichiometric sum. The assumptions are not hidden inside an opaque structure: the `SpeciesData` fields are ordinary fields readable by projections, and `SpeciesData.hasDerivAt_enthalpy`, `SpeciesData.hasDerivAt_entropy` and `SpeciesData.kirchhoff_temperature_laws` are explicit unpacking theorems.",
+      "affected_results": [
+        "Kirchhoff.hasDerivAt_reactionEnthalpy",
+        "Kirchhoff.hasDerivAt_reactionEntropy",
+        "Kirchhoff.kirchhoff_enthalpy_integral",
+        "Kirchhoff.kirchhoff_entropy_integral",
+        "Kirchhoff.kirchhoff_enthalpy_transfer",
+        "Kirchhoff.kirchhoff_entropy_transfer",
+        "Kirchhoff.kirchhoff_temperature_laws",
+        "Kirchhoff.phaseTransition_enthalpy_integral",
+        "Kirchhoff.phaseTransition_entropy_integral",
+        "Kirchhoff.phaseTransition_entropy_integral_deltaH",
+        "Kirchhoff.transition_enthalpy_gap",
+        "Kirchhoff.transition_entropy_gap",
+        "Kirchhoff.no_globally_smooth_enthalpy",
+        "Kirchhoff.no_globally_smooth_entropy"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "积分形式要求 $\\Delta_rC_p^\\circ$（以及 $\\Delta_rC_p^\\circ/T$）在闭温度区间上可积。工件假设其在 $[T_1,T_2]$ 上连续（相变情形分别在 $[T_1,T_{tr}]$、$[T_{tr},T_2]$ 上连续），并将其作为显式假设 `hCp`。卡片默认热容在无相变区间内足够正则；若允许间断或奇异热容，需要更强的可积性/测度论前提，本工件不作此断言。",
+      "description_en": "The integrated forms require $\\Delta_rC_p^\\circ$ (and $\\Delta_rC_p^\\circ/T$) to be integrable on the closed temperature interval. The artifact assumes continuity on $[T_1,T_2]$ (and on $[T_1,T_{tr}]$ and $[T_{tr},T_2]$ in the transition case), carried as the explicit hypothesis `hCp`. The card implicitly assumes the heat capacity is regular away from transitions; allowing jumps or singular heat capacities would require a stronger integrability/measure-theoretic premise, which this artifact does not assert.",
+      "affected_results": [
+        "Kirchhoff.hasDerivAt_reactionEnthalpy",
+        "Kirchhoff.hasDerivAt_reactionEntropy",
+        "Kirchhoff.kirchhoff_enthalpy_integral",
+        "Kirchhoff.kirchhoff_entropy_integral",
+        "Kirchhoff.kirchhoff_enthalpy_transfer",
+        "Kirchhoff.kirchhoff_entropy_transfer",
+        "Kirchhoff.kirchhoff_temperature_laws",
+        "Kirchhoff.phaseTransition_enthalpy_integral",
+        "Kirchhoff.phaseTransition_entropy_integral",
+        "Kirchhoff.phaseTransition_entropy_integral_deltaH",
+        "Kirchhoff.transition_enthalpy_gap",
+        "Kirchhoff.transition_entropy_gap",
+        "Kirchhoff.no_globally_smooth_enthalpy",
+        "Kirchhoff.no_globally_smooth_entropy"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片要求相变时显式加入相变焓或相变熵，但没有规定相变模型。工件建模单个一级相变：`transitionEnthalpy` 与 `transitionEntropy` 分别等于光滑基线加 $1_{T\\ge T_{tr}}\\Delta H_{tr}$ 与 $1_{T\\ge T_{tr}}\\Delta S_{tr}$。`tr : PhaseTransition` 复用 kernel 结构，其字段 `equilibrium_relation` 给出 $\\Delta S_{tr}=\\Delta H_{tr}/T_{tr}$；一般熵定理直接使用 `tr.deltaS`，只有推论 `phaseTransition_entropy_integral_deltaH` 使用该关系。多个相变或连续相变需要把区间进一步细分，本工件不覆盖。",
+      "description_en": "The card requires a transition enthalpy or entropy to be added explicitly when a phase transition occurs, but does not fix a transition model. The artifact models a single first-order transition: `transitionEnthalpy` and `transitionEntropy` are a smooth baseline plus $1_{T\\ge T_{tr}}\\Delta H_{tr}$ and $1_{T\\ge T_{tr}}\\Delta S_{tr}$ respectively. `tr : PhaseTransition` reuses the kernel structure, whose field `equilibrium_relation` gives $\\Delta S_{tr}=\\Delta H_{tr}/T_{tr}$; the general entropy theorem uses `tr.deltaS` directly, and only the corollary `phaseTransition_entropy_integral_deltaH` invokes that relation. Multiple transitions or continuous transitions would require further subdivision of the interval and are not covered.",
+      "affected_results": [
+        "Kirchhoff.phaseTransition_enthalpy_integral",
+        "Kirchhoff.phaseTransition_entropy_integral",
+        "Kirchhoff.phaseTransition_entropy_integral_deltaH",
+        "Kirchhoff.transition_enthalpy_gap",
+        "Kirchhoff.transition_entropy_gap",
+        "Kirchhoff.no_globally_smooth_enthalpy",
+        "Kirchhoff.no_globally_smooth_entropy",
+        "Kirchhoff.Demo.nontriviality_transition_enthalpy",
+        "Kirchhoff.Demo.nontriviality_transition_entropy",
+        "Kirchhoff.Demo.nontriviality_transition_gap",
+        "Kirchhoff.Demo.nontriviality_no_smooth"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片固定压力与标准态约定，但没有给出 $\\nu_i$ 的符号约定、物种数或具体标准态数值。工件采用 kernel `ReactionStoichiometry` 的约定（反应物为负、产物为正），用 `Fintype ι` 表示有限物种集，并用 `kirchhoffConvention` 记录 $\\mathrm{J\\,mol^{-1}}$、$\\mathrm{J\\,mol^{-1}\\,K^{-1}}$ 单位与“固定压力、固定标准态”参考约定；不假设 298.15 K、1 bar 等具体数值，也不引入压力依赖。",
+      "description_en": "The card fixes pressure and a standard-state convention but gives no sign convention for $\\nu_i$, no species count and no specific numerical standard-state values. The artifact uses the kernel `ReactionStoichiometry` convention (reactants negative, products positive), represents a finite species set by `Fintype ι`, and records the $\\mathrm{J\\,mol^{-1}}$, $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$ units and the fixed-pressure/fixed-standard-state reference convention in `kirchhoffConvention`; it assumes no specific 298.15 K or 1 bar values and introduces no pressure dependence.",
+      "affected_results": [
+        "Kirchhoff.hasDerivAt_reactionEnthalpy",
+        "Kirchhoff.hasDerivAt_reactionEntropy",
+        "Kirchhoff.kirchhoff_enthalpy_integral",
+        "Kirchhoff.kirchhoff_entropy_integral",
+        "Kirchhoff.kirchhoff_enthalpy_transfer",
+        "Kirchhoff.kirchhoff_entropy_transfer",
+        "Kirchhoff.kirchhoff_temperature_laws",
+        "Kirchhoff.phaseTransition_enthalpy_integral",
+        "Kirchhoff.phaseTransition_entropy_integral",
+        "Kirchhoff.phaseTransition_entropy_integral_deltaH",
+        "Kirchhoff.transition_enthalpy_gap",
+        "Kirchhoff.transition_entropy_gap",
+        "Kirchhoff.no_globally_smooth_enthalpy",
+        "Kirchhoff.no_globally_smooth_entropy"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "Kirchhoff.kirchhoff_temperature_laws",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`σ : ReactionStoichiometry ι`：有限物种集上的化学计量（反应物负、产物正），复用 kernel 字段 `coeff`。",
+      "`Cp`、`H`、`Sf`：逐物种的标准态定压热容、焓、熵函数；`Cp` 只要求给出 $\\Delta_rC_p^\\circ=\\sum_i\\sigma_i C_{p,i}$。",
+      "$0<T_1\\le T_2$（`ha : 0 < a`、`hab : a ≤ b`）：正温度区间。",
+      "`hCp`、`hCpT`：$\\Delta_rC_p^\\circ$ 与 $\\Delta_rC_p^\\circ/T$ 在闭区间 $[T_1,T_2]$ 上连续。",
+      "`hH`、`hS`：逐物种标准态导数定律 $(\\partial H_i^\\circ/\\partial T)_p=C_{p,i}^\\circ$、$(\\partial S_i^\\circ/\\partial T)_p=C_{p,i}^\\circ/T$（$T>0$），见 premise_gaps 第 1 项。"
+    ],
+    "assumptions_en": [
+      "`σ : ReactionStoichiometry ι`: stoichiometry over a finite species set (reactants negative, products positive), reusing the kernel field `coeff`.",
+      "`Cp`, `H`, `Sf`: per-species standard-state constant-pressure heat capacity, enthalpy and entropy; `Cp` only needs to produce $\\Delta_rC_p^\\circ=\\sum_i\\sigma_i C_{p,i}$.",
+      "$0<T_1\\le T_2$ (`ha : 0 < a`, `hab : a ≤ b`): positive temperature interval.",
+      "`hCp`, `hCpT`: continuity of $\\Delta_rC_p^\\circ$ and $\\Delta_rC_p^\\circ/T$ on the closed interval $[T_1,T_2]$.",
+      "`hH`, `hS`: per-species standard-state derivative laws $(\\partial H_i^\\circ/\\partial T)_p=C_{p,i}^\\circ$, $(\\partial S_i^\\circ/\\partial T)_p=C_{p,i}^\\circ/T$ (for $T>0$); see premise_gaps item 1."
+    ],
+    "summary_zh": "主定理 `Kirchhoff.kirchhoff_temperature_laws` 同时给出反应级微分定律 $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$、$(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$ 以及两个积分形式 $\\Delta_rH^\\circ(b)-\\Delta_rH^\\circ(a)=\\int_a^b\\Delta_rC_p^\\circ$、$\\Delta_rS^\\circ(b)-\\Delta_rS^\\circ(a)=\\int_a^b\\Delta_rC_p^\\circ/T$。四个分支分别由 `Kirchhoff.hasDerivAt_reactionEnthalpy`、`Kirchhoff.hasDerivAt_reactionEntropy`、`Kirchhoff.kirchhoff_enthalpy_integral`、`Kirchhoff.kirchhoff_entropy_integral` 提供，并由具体双物种模型实例化验证非空性。",
+    "summary_en": "The primary theorem `Kirchhoff.kirchhoff_temperature_laws` simultaneously gives the reaction-level differential laws $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$, $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$ and the two integrated forms $\\Delta_rH^\\circ(b)-\\Delta_rH^\\circ(a)=\\int_a^b\\Delta_rC_p^\\circ$, $\\Delta_rS^\\circ(b)-\\Delta_rS^\\circ(a)=\\int_a^b\\Delta_rC_p^\\circ/T$. The four branches are supplied by `Kirchhoff.hasDerivAt_reactionEnthalpy`, `Kirchhoff.hasDerivAt_reactionEntropy`, `Kirchhoff.kirchhoff_enthalpy_integral` and `Kirchhoff.kirchhoff_entropy_integral`, and non-vacuity is checked by instantiating a concrete two-species model."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "定义 $\\Delta_rC_p^\\circ=\\sum_i\\nu_i C_{p,i}^\\circ$。",
+      "card_statement_en": "Define $\\Delta_rC_p^\\circ=\\sum_i\\nu_i C_{p,i}^\\circ$.",
+      "lean_declaration": "Kirchhoff.reactionHeatCapacity",
+      "mapping_zh": "`Kirchhoff.reactionHeatCapacity σ Cp T` 逐字实现有限和 $\\sum_i\\sigma_i C_{p,i}(T)$，其中 `σ.coeff` 是 kernel 的化学计量系数。",
+      "mapping_en": "`Kirchhoff.reactionHeatCapacity σ Cp T` implements the finite sum $\\sum_i\\sigma_i C_{p,i}(T)$ literally, with `σ.coeff` the kernel stoichiometric coefficients."
+    },
+    {
+      "card_statement_zh": "T>0 时 $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$。",
+      "card_statement_en": "For T>0, $(\\partial\\Delta_rH^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ$.",
+      "lean_declaration": "Kirchhoff.hasDerivAt_reactionEnthalpy",
+      "mapping_zh": "由逐物种假设 `h i : HasDerivAt (H i) (Cp i T) T`，`Kirchhoff.hasDerivAt_reactionEnthalpy` 用 `HasDerivAt.sum` 证明 `HasDerivAt (reactionEnthalpy σ H) (reactionHeatCapacity σ Cp T) T`；`Kirchhoff.kirchhoff_temperature_laws` 给出带 `T>0` 的合并版本。",
+      "mapping_en": "From the per-species hypotheses `h i : HasDerivAt (H i) (Cp i T) T`, `Kirchhoff.hasDerivAt_reactionEnthalpy` uses `HasDerivAt.sum` to prove `HasDerivAt (reactionEnthalpy σ H) (reactionHeatCapacity σ Cp T) T`; `Kirchhoff.kirchhoff_temperature_laws` gives the bundled version with `T>0`."
+    },
+    {
+      "card_statement_zh": "T>0 时 $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$。",
+      "card_statement_en": "For T>0, $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$.",
+      "lean_declaration": "Kirchhoff.hasDerivAt_reactionEntropy",
+      "mapping_zh": "由逐物种假设 `h i : HasDerivAt (Sf i) (Cp i T / T) T`，`Kirchhoff.hasDerivAt_reactionEntropy` 证明 `HasDerivAt (reactionEntropy σ Sf) (reactionHeatCapacity σ Cp T / T) T`；除法代数由 `Finset.sum_div` 与 `mul_div_assoc` 完成。",
+      "mapping_en": "From the per-species hypotheses `h i : HasDerivAt (Sf i) (Cp i T / T) T`, `Kirchhoff.hasDerivAt_reactionEntropy` proves `HasDerivAt (reactionEntropy σ Sf) (reactionHeatCapacity σ Cp T / T) T`; the division algebra is handled by `Finset.sum_div` and `mul_div_assoc`."
+    },
+    {
+      "card_statement_zh": "$\\Delta_rH^\\circ(T_2)=\\Delta_rH^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)\\,dT$。",
+      "card_statement_en": "$\\Delta_rH^\\circ(T_2)=\\Delta_rH^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)\\,dT$.",
+      "lean_declaration": "Kirchhoff.kirchhoff_enthalpy_transfer",
+      "mapping_zh": "`Kirchhoff.kirchhoff_enthalpy_transfer` 直接陈述卡片方向；其证明先调用 `Kirchhoff.kirchhoff_enthalpy_integral`（微积分基本定理），再作 `ring` 改写。",
+      "mapping_en": "`Kirchhoff.kirchhoff_enthalpy_transfer` states the card's orientation directly; its proof calls `Kirchhoff.kirchhoff_enthalpy_integral` (fundamental theorem of calculus) and then rewrites with `ring`."
+    },
+    {
+      "card_statement_zh": "$\\Delta_rS^\\circ(T_2)=\\Delta_rS^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)/T\\,dT$。",
+      "card_statement_en": "$\\Delta_rS^\\circ(T_2)=\\Delta_rS^\\circ(T_1)+\\int_{T_1}^{T_2}\\Delta_rC_p^\\circ(T)/T\\,dT$.",
+      "lean_declaration": "Kirchhoff.kirchhoff_entropy_transfer",
+      "mapping_zh": "`Kirchhoff.kirchhoff_entropy_transfer` 直接陈述卡片方向；其证明先调用 `Kirchhoff.kirchhoff_entropy_integral`，再作代数改写。",
+      "mapping_en": "`Kirchhoff.kirchhoff_entropy_transfer` states the card's orientation directly; its proof calls `Kirchhoff.kirchhoff_entropy_integral` and then performs the algebraic rewriting."
+    },
+    {
+      "card_statement_zh": "若区间内某反应物或产物发生相变，须显式加入相变焓或相变熵，不能使用一个全局光滑热容函数。",
+      "card_statement_en": "If a reactant or product changes phase in the interval, its transition enthalpy or entropy must be included explicitly rather than using one globally smooth heat-capacity function.",
+      "lean_declaration": "Kirchhoff.phaseTransition_enthalpy_integral",
+      "mapping_zh": "`Kirchhoff.phaseTransition_enthalpy_integral` 与 `Kirchhoff.phaseTransition_entropy_integral` 把 $\\Delta H_{tr}$、$\\Delta S_{tr}$ 作为独立加项；`Kirchhoff.transition_enthalpy_gap`、`Kirchhoff.transition_entropy_gap` 证明整段光滑积分与端点差相差恰好相变增量；`Kirchhoff.no_globally_smooth_enthalpy`、`Kirchhoff.no_globally_smooth_entropy` 证明不存在同时满足导数与两端点值的全局可微替代函数。",
+      "mapping_en": "`Kirchhoff.phaseTransition_enthalpy_integral` and `Kirchhoff.phaseTransition_entropy_integral` keep $\\Delta H_{tr}$ and $\\Delta S_{tr}$ as separate summands; `Kirchhoff.transition_enthalpy_gap` and `Kirchhoff.transition_entropy_gap` prove that the whole-interval smooth integral differs from the endpoint difference by exactly the transition increment; `Kirchhoff.no_globally_smooth_enthalpy` and `Kirchhoff.no_globally_smooth_entropy` prove that no globally differentiable surrogate can satisfy both the derivative law and the two endpoint values."
+    },
+    {
+      "card_statement_zh": "以上四条定律在固定压力与固定标准态约定下同时成立。",
+      "card_statement_en": "The four laws above hold simultaneously at fixed pressure and a fixed standard-state convention.",
+      "lean_declaration": "Kirchhoff.kirchhoff_temperature_laws",
+      "mapping_zh": "`Kirchhoff.kirchhoff_temperature_laws` 是主定理：它把两个微分定律与两个积分定律合并为一个四元合取，所有分支都由 `Kirchhoff.hasDerivAt_reactionEnthalpy`、`Kirchhoff.hasDerivAt_reactionEntropy`、`Kirchhoff.kirchhoff_enthalpy_integral`、`Kirchhoff.kirchhoff_entropy_integral` 提供。",
+      "mapping_en": "`Kirchhoff.kirchhoff_temperature_laws` is the primary theorem: it combines the two differential laws and the two integrated laws into one four-part conjunction, with each branch supplied by `Kirchhoff.hasDerivAt_reactionEnthalpy`, `Kirchhoff.hasDerivAt_reactionEntropy`, `Kirchhoff.kirchhoff_enthalpy_integral` and `Kirchhoff.kirchhoff_entropy_integral`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Kirchhoff.Demo.nontriviality_enthalpy_derivative",
+      "kind": "numerical_derivative_witness",
+      "detail_zh": "在具体双物种模型（$\\nu=(1,-1)$、$C_{p,0}=30$、$C_{p,1}=20$，故 $\\Delta_rC_p^\\circ=10$）上于 $T=300\\,\\mathrm{K}$ 实例化反应级焓导数定理，得到 `HasDerivAt (reactionEnthalpy stoich H) 10 300`，说明微分定律并非空真。",
+      "detail_en": "Instantiates the reaction-level enthalpy derivative theorem on the concrete two-species model ($\\nu=(1,-1)$, $C_{p,0}=30$, $C_{p,1}=20$, hence $\\Delta_rC_p^\\circ=10$) at $T=300\\,\\mathrm{K}$, obtaining `HasDerivAt (reactionEnthalpy stoich H) 10 300`; this shows the differential law is not vacuous."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_entropy_derivative",
+      "kind": "numerical_derivative_witness",
+      "detail_zh": "在同一模型上于 $T=300\\,\\mathrm{K}$ 实例化反应级熵导数定理，得到 `HasDerivAt (reactionEntropy stoich S) (1/30) 300`，即 $\\Delta_rC_p^\\circ/T=10/300=1/30$。",
+      "detail_en": "Instantiates the reaction-level entropy derivative theorem on the same model at $T=300\\,\\mathrm{K}$, obtaining `HasDerivAt (reactionEntropy stoich S) (1/30) 300`, i.e. $\\Delta_rC_p^\\circ/T=10/300=1/30$."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_enthalpy_integral",
+      "kind": "numerical_evaluation",
+      "detail_zh": "在具体模型上于 $[300,400]\\,\\mathrm{K}$ 实例化积分焓定理，得到 $\\int_{300}^{400}\\Delta_rC_p^\\circ\\,dT=10\\cdot100=1000\\,\\mathrm{J\\,mol^{-1}}$，与 $\\Delta_rH^\\circ(400)-\\Delta_rH^\\circ(300)=1000$ 一致。",
+      "detail_en": "Instantiates the integrated enthalpy theorem on the concrete model over $[300,400]\\,\\mathrm{K}$, obtaining $\\int_{300}^{400}\\Delta_rC_p^\\circ\\,dT=10\\cdot100=1000\\,\\mathrm{J\\,mol^{-1}}$, matching $\\Delta_rH^\\circ(400)-\\Delta_rH^\\circ(300)=1000$."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_entropy_integral",
+      "kind": "numerical_evaluation",
+      "detail_zh": "在同一模型上实例化积分熵定理，得到 $\\int_{300}^{400}\\Delta_rC_p^\\circ/T\\,dT=10\\log400-10\\log300>0$，与 $\\Delta_rS^\\circ(400)-\\Delta_rS^\\circ(300)$ 一致。",
+      "detail_en": "Instantiates the integrated entropy theorem on the same model, obtaining $\\int_{300}^{400}\\Delta_rC_p^\\circ/T\\,dT=10\\log400-10\\log300>0$, matching $\\Delta_rS^\\circ(400)-\\Delta_rS^\\circ(300)$."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_transfer",
+      "kind": "satisfiability_witness",
+      "detail_zh": "实例化卡片方向的焓换算形式，验证 $\\Delta_rH^\\circ(400)=\\Delta_rH^\\circ(300)+\\int_{300}^{400}\\Delta_rC_p^\\circ\\,dT$ 在具体模型上成立，排除空真。",
+      "detail_en": "Instantiates the card-orientation enthalpy transfer form, verifying that $\\Delta_rH^\\circ(400)=\\Delta_rH^\\circ(300)+\\int_{300}^{400}\\Delta_rC_p^\\circ\\,dT$ holds on the concrete model, ruling out vacuity."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_temperature_laws",
+      "kind": "capstone_instantiation",
+      "detail_zh": "在具体模型上实例化主定理 `Kirchhoff.kirchhoff_temperature_laws`，并从中提取两个积分结论：焓积分为 $1000$，熵积分为 $10\\log400-10\\log300$；说明主定理的四个分支可同时满足且有数值内容。",
+      "detail_en": "Instantiates the primary theorem `Kirchhoff.kirchhoff_temperature_laws` on the concrete model and extracts both integrated conclusions: the enthalpy integral is $1000$ and the entropy integral is $10\\log400-10\\log300$; this shows the four branches of the primary theorem are simultaneously satisfiable and numerically meaningful."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_transition_enthalpy",
+      "kind": "numerical_evaluation",
+      "detail_zh": "取 $T_{tr}=350\\,\\mathrm{K}$、$\\Delta H_{tr}=500\\,\\mathrm{J\\,mol^{-1}}$ 的相变模型，实例化含相变积分焓定理：两段光滑积分各为 $500$，总结果为 $500+500+500=1500$，显式验证相变焓必须额外加入。",
+      "detail_en": "Takes the transition model with $T_{tr}=350\\,\\mathrm{K}$ and $\\Delta H_{tr}=500\\,\\mathrm{J\\,mol^{-1}}$ and instantiates the transition enthalpy theorem: each smooth piece integrates to $500$, and the total is $500+500+500=1500$, explicitly verifying that the transition enthalpy must be added."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_transition_entropy",
+      "kind": "satisfiability_witness",
+      "detail_zh": "在同一相变模型上实例化含相变熵定理并通过 kernel 字段 `equilibrium_relation` 写成 $\\Delta H_{tr}/T_{tr}=500/350$，验证显式相变熵项的存在与数值。",
+      "detail_en": "Instantiates the transition entropy theorem on the same model and rewrites the explicit term through the kernel field `equilibrium_relation` as $\\Delta H_{tr}/T_{tr}=500/350$, verifying the presence and numerical value of the explicit transition entropy."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_transition_gap",
+      "kind": "counterexample_witness",
+      "detail_zh": "同一模型上端点焓差为 $1500$，而整段光滑热容积分为 $1000$；二者不相等，证明“单一全局光滑积分遗漏相变”的缺口定理在具体数据上确实发生。",
+      "detail_en": "On the same model the endpoint enthalpy difference is $1500$, while the whole-interval smooth heat-capacity integral is $1000$; they differ, showing that the gap theorem 'a single smooth integral misses the transition' really occurs on concrete data."
+    },
+    {
+      "check": "Kirchhoff.Demo.nontriviality_no_smooth",
+      "kind": "nonexistence_witness",
+      "detail_zh": "对同一非零相变模型实例化 `Kirchhoff.no_globally_smooth_enthalpy`，得到不存在同时具有导数 $\\Delta_rC_p^\\circ$ 与两个端点焓值的全局可微函数；这不是定义展开，而是缺口定理与微积分基本定理的直接推论。",
+      "detail_en": "Instantiates `Kirchhoff.no_globally_smooth_enthalpy` on the same nonzero-transition model, obtaining the nonexistence of a globally differentiable function with derivative $\\Delta_rC_p^\\circ$ that also matches both endpoint enthalpies; this is a direct consequence of the gap theorem and the fundamental theorem of calculus, not a definitional unfolding."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "topic_zh": "化学计量的来源",
+      "topic_en": "Source of stoichiometry",
+      "decision_zh": "标准反应性质一律写成 kernel `ReactionStoichiometry.coeff` 的有限和，不另造反应系数结构；`species` 类型只要求 `Fintype`。",
+      "decision_en": "All standard reaction properties are finite sums over the kernel `ReactionStoichiometry.coeff`; no separate reaction-coefficient structure is introduced, and the species type only needs `Fintype`."
+    },
+    {
+      "topic_zh": "相变台阶的端点约定",
+      "topic_en": "Endpoint convention of the transition step",
+      "decision_zh": "相变台阶取 $1_{T\\ge T_{tr}}$（在 $T_{tr}$ 处右连续）；相变严格位于积分区间内部，因此端点处取左值还是右值不影响任何积分结论。",
+      "decision_en": "The transition step is $1_{T\\ge T_{tr}}$ (right-continuous at $T_{tr}$); the transition lies strictly inside the integration interval, so the left/right choice at the endpoint does not affect any integral conclusion."
+    },
+    {
+      "topic_zh": "熵导数假设的形式",
+      "topic_en": "Form of the entropy derivative hypothesis",
+      "decision_zh": "逐物种熵导数直接假设为 $C_{p,i}^\\circ/T$，而不是从某个熵势函数导出；这与卡片把 $(\\partial\\Delta_rS^\\circ/\\partial T)_p$ 直接写成 $\\Delta_rC_p^\\circ/T$ 的表述一致。",
+      "decision_en": "The per-species entropy derivative is assumed directly to be $C_{p,i}^\\circ/T$ rather than derived from an entropy potential; this matches the card's direct statement of $(\\partial\\Delta_rS^\\circ/\\partial T)_p=\\Delta_rC_p^\\circ/T$."
+    },
+    {
+      "topic_zh": "“全局光滑替代”的含义",
+      "topic_en": "Meaning of 'globally smooth surrogate'",
+      "decision_zh": "`no_globally_smooth_*` 中的替代函数 $F$ 要求在整个实数轴上可微且导数处处等于相应的 $\\Delta_rC_p^\\circ$（或 $\\Delta_rC_p^\\circ/T$）；这比只在区间内可微更强，但正好对应卡片所说的“一个全局光滑热容函数”。",
+      "decision_en": "The surrogate $F$ in `no_globally_smooth_*` is required to be differentiable on the whole real line with derivative everywhere equal to the relevant $\\Delta_rC_p^\\circ$ (or $\\Delta_rC_p^\\circ/T$); this is stronger than differentiability only on the interval, but it exactly matches the card's phrase 'one globally smooth heat-capacity function'."
+    }
+  ],
+  "units_conventions_zh": "温度：绝对温度 $\\mathrm{K}$，$T>0$。反应焓 $\\Delta_rH^\\circ$：$\\mathrm{J\\,mol^{-1}}$。反应熵 $\\Delta_rS^\\circ$ 与反应热容 $\\Delta_rC_p^\\circ$：$\\mathrm{J\\,mol^{-1}\\,K^{-1}}$。化学计量系数 $\\nu_i$ 无量纲，反应物为负、产物为正（kernel `ReactionStoichiometry` 约定）。参考态：固定压力与固定标准态约定，数值不固定（不假设 298.15 K 或 1 bar 的具体数值）；所有公式对任意满足 $T>0$ 的端点成立。",
+  "units_conventions_en": "Temperature: absolute temperature in $\\mathrm{K}$ with $T>0$. Reaction enthalpy $\\Delta_rH^\\circ$: $\\mathrm{J\\,mol^{-1}}$. Reaction entropy $\\Delta_rS^\\circ$ and reaction heat capacity $\\Delta_rC_p^\\circ$: $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$. Stoichiometric coefficients $\\nu_i$ are dimensionless, negative for reactants and positive for products (the kernel `ReactionStoichiometry` convention). Reference state: fixed pressure and one fixed standard-state convention, with no numerical values fixed (no specific 298.15 K or 1 bar values are assumed); all formulas hold for arbitrary endpoints with $T>0$.",
+  "limitations_zh": "本工件不处理压力依赖、标准态数值（如 298.15 K、1 bar 的具体取值）、活度/逸度修正、多个相变或连续相变，也不证明热容的微观模型。`no_globally_smooth_*` 中的替代函数要求全局可微，这是比局部可微更强的假设，但只用于否定性结论。所有正面结论都显式列出温度区间、正温度与连续性假设。",
+  "limitations_en": "This artifact does not treat pressure dependence, numerical standard-state values (such as specific 298.15 K or 1 bar values), activity/fugacity corrections, multiple or continuous phase transitions, or microscopic models of heat capacity. The surrogate in `no_globally_smooth_*` is required to be globally differentiable, which is stronger than local differentiability but is used only for a negative result. All positive results explicitly list the temperature interval, positivity and continuity hypotheses."
+}
