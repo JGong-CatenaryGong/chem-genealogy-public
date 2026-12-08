@@ -1,0 +1,227 @@
+{
+ "task_id": "job_d0fa3cfc5fd45dfda4934526",
+ "theory_no": "TH-000162",
+ "theory_version": 1,
+ "formalization_kind": "substantive",
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "description_zh": "动量流通量公式 $(N/V)\\,m\\langle v_c^2\\rangle$ 被取作轴向压强的定义，而不是从微观碰撞率逐步推导：没有显式建模分子穿越器壁的时间间隔、碰撞频率、以及弹性反射导致的动量转移 $2mv_c$。该公式是弹性碰撞的标准结果，但本工件未把它拆解为更基本的微观假设。",
+   "description_en": "The momentum-flux formula $(N/V)\\,m\\langle v_c^2\\rangle$ is taken as the definition of the axis pressure rather than derived step by step from the microscopic collision rate: the time interval for molecules crossing the wall, the collision frequency, and the momentum transfer $2mv_c$ from elastic reflection are not explicitly modelled.  The formula is the standard elastic-collision result, but this artifact does not decompose it into more primitive microscopic assumptions.",
+   "affected_results": [
+    "IdealGas.sum_axisPressure",
+    "IdealGas.three_mul_pressure",
+    "IdealGas.pressure_relation",
+    "IdealGas.idealGas_main"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "理想气体方程 $pV=Nk_BT$ 中的压强被认同为由分子运动导出的动理论压强 `pressure`（假设 `hideal`）。卡片把 $pV=Nk_BT$ 作为“结合”使用的已知关系，但动理论压强与热力学压强之间的一般认同（含温度的定义）没有在此推导。",
+   "description_en": "The pressure in the ideal-gas equation $pV=Nk_BT$ is identified with the kinetic-theory pressure `pressure` derived from the molecular motion (hypothesis `hideal`).  The card uses $pV=Nk_BT$ as a known relation to be 'combined', but the general identification of the kinetic wall pressure with the thermodynamic pressure (including the definition of temperature) is not derived here.",
+   "affected_results": [
+    "IdealGas.meanKineticEnergy_eq_three_halves",
+    "IdealGas.meanSquareSpeed_eq_three_kT_div_m",
+    "IdealGas.internalEnergy_eq_three_halves",
+    "IdealGas.internalEnergy_eq_molar",
+    "IdealGas.rmsSpeed_eq",
+    "IdealGas.idealGas_main"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "definition",
+   "description_zh": "“速度各向同性”形式化为三个笛卡尔分量均方值相等（`Isotropic`），而不是完整的旋转不变速度分布。等式 $\\langle v_x^2\\rangle=\\langle v_y^2\\rangle=\\langle v_z^2\\rangle$ 是动理论推导实际使用的性质，也是各向同性分布的推论；但没有断言速度分布关于旋转群不变。",
+   "description_en": "'Isotropic velocities' is formalized as equality of the three cartesian mean-square components (`Isotropic`), not as full rotational invariance of the velocity distribution.  The equality $\\langle v_x^2\\rangle=\\langle v_y^2\\rangle=\\langle v_z^2\\rangle$ is the property actually used by the kinetic derivation and is a consequence of an isotropic distribution; full rotational invariance of the distribution is not asserted.",
+   "affected_results": [
+    "IdealGas.meanSquareComponent_of_isotropic",
+    "IdealGas.pressure_eq_axisPressure",
+    "IdealGas.pressure_relation",
+    "IdealGas.idealGas_main"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "applicability",
+   "description_zh": "结果只适用于单原子理想气体：内能 $U$ 仅包含平动动能，$U=\\tfrac32Nk_BT$ 的因子 $\\tfrac32$ 来自三个平动自由度。转动、振动自由度以及分子间势能均不在模型内；卡片明确指出这些会修改单原子结果且不计入此处 $U$。",
+   "description_en": "The results apply only to a monatomic ideal gas: the internal energy $U$ contains only translational kinetic energy, and the factor $\\tfrac32$ in $U=\\tfrac32Nk_BT$ comes from the three translational degrees of freedom.  Rotational and vibrational degrees of freedom and intermolecular potential energy are outside the model; the card explicitly states that they modify the monatomic result and are not included in $U$ here.",
+   "affected_results": [
+    "IdealGas.internalEnergy_eq_three_halves",
+    "IdealGas.internalEnergy_eq_molar",
+    "IdealGas.internalEnergy_pos",
+    "IdealGas.idealGas_main"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "convention",
+   "description_zh": "所有量都表示为实数，单位由相干 SI 约定隐式携带；$k_B$、$N_A$、$R$ 由共享 kernel 的 `PhysicalConstants` 抽象给出（正值且 $R=N_Ak_B$），不硬编码数值。因此定理是带量纲约定的一般代数关系，不依赖具体单位制的数值。",
+   "description_en": "All quantities are represented as real numbers, with units carried implicitly by the coherent-SI convention; $k_B$, $N_A$ and $R$ are abstractly supplied by the shared kernel `PhysicalConstants` (positive with $R=N_Ak_B$), and no numerical values are hardcoded.  The theorems are therefore general algebraic relations under a dimensionful convention and do not depend on the numerical values of a particular unit system.",
+   "affected_results": [
+    "IdealGas.idealGas_main",
+    "IdealGas.pressure_relation",
+    "IdealGas.internalEnergy_eq_molar",
+    "IdealGas.rmsSpeed_eq"
+   ],
+   "resolution": "resolved"
+  }
+ ],
+ "main_result": {
+  "declaration": "IdealGas.idealGas_main",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`C : ChemLean.Kernel.PhysicalConstants` 提供正的 `k_B`、`N_A` 与 `R`，并满足 `R = N_A * k_B`。",
+   "`m > 0`（分子质量）、`V > 0`（体积）、`N = Fintype.card ι > 0`（分子数，指标类型 `ι` 有限）。",
+   "`hiso : Isotropic v`：分子速度各向同性，即三个笛卡尔分量的均方值相等。",
+   "`hideal : pressure m V v * V = ↑(Fintype.card ι) * C.kB * T`：理想气体状态方程（卡片的“结合 $pV = N k_B T$”），压强取动理论压强。",
+   "`T` 是任意实数温度；物理模型取 $T>0$，正性结论在 $T>0$ 下单独证明。",
+   "分子为点粒子、只有三个平动自由度，分子间力可忽略；因此 $U$ 只含平动动能。"
+  ],
+  "assumptions_en": [
+   "`C : ChemLean.Kernel.PhysicalConstants` provides positive `k_B`, `N_A` and `R` with `R = N_A * k_B`.",
+   "`m > 0` (molecular mass), `V > 0` (volume), and `N = Fintype.card ι > 0` (number of molecules over the finite index type `ι`).",
+   "`hiso : Isotropic v`: the molecular velocities are isotropic, i.e. the three cartesian mean-square components are equal.",
+   "`hideal : pressure m V v * V = ↑(Fintype.card ι) * C.kB * T`: the ideal-gas equation of state (the card's 'combining with $pV = N k_B T$'), with the pressure taken to be the kinetic-theory pressure.",
+   "`T` is an arbitrary real temperature; the physical model takes $T>0$, and the positivity results are proved separately under $T>0$.",
+   "Molecules are point particles with only three translational degrees of freedom and negligible intermolecular forces; hence $U$ contains only translational kinetic energy."
+  ],
+  "summary_zh": "总定理：在体积 $V$ 内 $N$ 个质量为 $m$、速度各向同性的相同点分子（与器壁弹性碰撞）且满足 $pV=Nk_BT$ 的模型下，动理论压强满足 $pV=\\tfrac13Nm\\langle v^2\\rangle$；每个分子的平均平动动能为 $\\bar K=\\tfrac12m\\langle v^2\\rangle=\\tfrac32k_BT$；单原子内能为 $U=N\\bar K=\\tfrac32Nk_BT=\\tfrac32nRT$（$n=N/N_A$，$R=N_Ak_B$）；方均根速率为 $v_{rms}=\\sqrt{\\langle v^2\\rangle}=\\sqrt{3k_BT/m}$。压强由分子运动导出而非假设，理想气体方程作为显式假设进入。",
+  "summary_en": "Capstone: for $N$ identical point molecules of mass $m$ in a volume $V$, with isotropic velocities and elastic wall collisions and satisfying $pV=Nk_BT$, the kinetic pressure satisfies $pV=\\tfrac13Nm\\langle v^2\\rangle$; the mean translational kinetic energy is $\\bar K=\\tfrac12m\\langle v^2\\rangle=\\tfrac32k_BT$; the monatomic internal energy is $U=N\\bar K=\\tfrac32Nk_BT=\\tfrac32nRT$ (with $n=N/N_A$ and $R=N_Ak_B$); and the root-mean-square speed is $v_{rms}=\\sqrt{\\langle v^2\\rangle}=\\sqrt{3k_BT/m}$.  The pressure is derived from the molecular motion rather than postulated, and the ideal-gas equation enters as an explicit hypothesis."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "对体积 $V$ 内 $N$ 个质量为 $m$、速度各向同性且与器壁弹性碰撞的相同点分子，$pV=\\tfrac13Nm\\overline{v^2}$。",
+   "card_statement_en": "For $N$ identical point molecules of mass $m$ in a volume $V$ with isotropic velocities and elastic wall collisions, $pV=\\tfrac13Nm\\overline{v^2}$.",
+   "lean_declaration": "IdealGas.pressure_relation",
+   "mapping_zh": "`pressure` 由弹性碰撞动量流通量定义；`Isotropic` 给出三分量均方值相等，三个轴向压强之和为 $(N/V)m\\langle v^2\\rangle$，故 $3p=(N/V)m\\langle v^2\\rangle$，即 $pV=\\tfrac13Nm\\langle v^2\\rangle$。",
+   "mapping_en": "`pressure` is defined from the elastic-collision momentum flux; `Isotropic` gives equality of the three component mean squares, the three axis pressures sum to $(N/V)m\\langle v^2\\rangle$, hence $3p=(N/V)m\\langle v^2\\rangle$, i.e. $pV=\\tfrac13Nm\\langle v^2\\rangle$."
+  },
+  {
+   "card_statement_zh": "结合 $pV=Nk_BT$，得每个分子的平均平动动能 $\\bar K=\\tfrac12m\\overline{v^2}=\\tfrac32k_BT$。",
+   "card_statement_en": "Combining this with $pV=Nk_BT$ gives $\\bar K=\\tfrac12m\\overline{v^2}=\\tfrac32k_BT$ per molecule.",
+   "lean_declaration": "IdealGas.meanKineticEnergy_eq_three_halves",
+   "mapping_zh": "把 `pressure_relation` 与假设 `hideal` 等同，消去 $N$ 后解出 $m\\langle v^2\\rangle=3k_BT$，即 $\\bar K=\\tfrac12m\\langle v^2\\rangle=\\tfrac32k_BT$；`meanKineticEnergy` 的定义正是 $\\tfrac12m\\langle v^2\\rangle$。",
+   "mapping_en": "Equating `pressure_relation` with the hypothesis `hideal` and cancelling $N$ yields $m\\langle v^2\\rangle=3k_BT$, i.e. $\\bar K=\\tfrac12m\\langle v^2\\rangle=\\tfrac32k_BT$; the definition of `meanKineticEnergy` is exactly $\\tfrac12m\\langle v^2\\rangle$."
+  },
+  {
+   "card_statement_zh": "单原子理想气体内能 $U=N\\bar K=\\tfrac32Nk_BT$。",
+   "card_statement_en": "The monatomic ideal-gas internal energy is $U=N\\bar K=\\tfrac32Nk_BT$.",
+   "lean_declaration": "IdealGas.internalEnergy_eq_three_halves",
+   "mapping_zh": "`internalEnergy` 定义为 $N\\bar K$；代入能量均分 $\\bar K=\\tfrac32k_BT$ 得 $U=\\tfrac32Nk_BT$。",
+   "mapping_en": "`internalEnergy` is defined as $N\\bar K$; substituting equipartition $\\bar K=\\tfrac32k_BT$ gives $U=\\tfrac32Nk_BT$."
+  },
+  {
+   "card_statement_zh": "以及 $U=\\tfrac32nRT$（单原子理想气体）。",
+   "card_statement_en": "and $U=\\tfrac32nRT$ for a monatomic ideal gas.",
+   "lean_declaration": "IdealGas.internalEnergy_eq_molar",
+   "mapping_zh": "把 $n=N/N_A$ 与 kernel 提供的 $R=N_Ak_B$ 代入 $U=\\tfrac32Nk_BT$，得 $U=\\tfrac32nRT$。",
+   "mapping_en": "Substituting $n=N/N_A$ and the kernel identity $R=N_Ak_B$ into $U=\\tfrac32Nk_BT$ gives $U=\\tfrac32nRT$."
+  },
+  {
+   "card_statement_zh": "方均根速率为 $v_{rms}=\\sqrt{3k_BT/m}$。",
+   "card_statement_en": "The root-mean-square speed is $v_{rms}=\\sqrt{3k_BT/m}$.",
+   "lean_declaration": "IdealGas.rmsSpeed_eq",
+   "mapping_zh": "由 $m\\langle v^2\\rangle=3k_BT$ 得 $\\langle v^2\\rangle=3k_BT/m$；`rmsSpeed` 定义为 $\\sqrt{\\langle v^2\\rangle}$，故 $v_{rms}=\\sqrt{3k_BT/m}$。",
+   "mapping_en": "From $m\\langle v^2\\rangle=3k_BT$ obtain $\\langle v^2\\rangle=3k_BT/m$; `rmsSpeed` is defined as $\\sqrt{\\langle v^2\\rangle}$, hence $v_{rms}=\\sqrt{3k_BT/m}$."
+  },
+  {
+   "card_statement_zh": "完整卡片陈述（含假设：点粒子、随机各向同性运动、弹性碰撞、可忽略的分子间力和内部自由度；转动与振动不计入 $U$）。",
+   "card_statement_en": "The full card statement (including the assumptions: point particles, random isotropic motion, elastic collisions, negligible intermolecular forces and internal degrees of freedom; rotation and vibration are not included in $U$).",
+   "lean_declaration": "IdealGas.idealGas_main",
+   "mapping_zh": "`idealGas_main` 把上述五个结论合取为一个定理，假设以显式参数 `hN`、`hm`、`hV`、`hiso`、`hideal` 给出；`U` 只含平动动能，符合单原子与无内部自由度的范围。",
+   "mapping_en": "`idealGas_main` conjoins the five conclusions into one theorem, with the assumptions supplied as explicit parameters `hN`, `hm`, `hV`, `hiso`, `hideal`; `U` contains only translational kinetic energy, matching the monatomic, no-internal-degrees-of-freedom scope."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "IdealGas.witness_main",
+   "kind": "numerical_instantiation",
+   "detail_zh": "在具体见证 $N=3$、$m=2$、$V=1$、$T=1$、$k_B=2/3$、$N_A=1$、$R=2/3$ 处实例化 `idealGas_main`，算出 $p=2$、$\\bar K=1$、$U=3$、$v_{rms}=1$。这证明全部假设可同时满足，公式给出非零数值，且定理不是定义展开。",
+   "detail_en": "Instantiate `idealGas_main` at the concrete witness $N=3$, $m=2$, $V=1$, $T=1$, $k_B=2/3$, $N_A=1$, $R=2/3$, obtaining $p=2$, $\\bar K=1$, $U=3$, $v_{rms}=1$.  This proves that all hypotheses are simultaneously satisfiable, that the formulas give nonzero values, and that the theorem is not a definitional unfolding."
+  },
+  {
+   "check": "IdealGas.witnessVelocity_isotropic",
+   "kind": "constraint_satisfiability",
+   "detail_zh": "三个分子分别沿三个坐标轴以单位速率运动的速度场满足 `Isotropic`（每个分量的均方值为 $1/3$），说明各向同性假设可行、不是空条件。",
+   "detail_en": "The velocity field in which the three molecules move along the three coordinate axes with unit speed satisfies `Isotropic` (each component has mean square $1/3$), showing that the isotropy hypothesis is feasible and not vacuous."
+  },
+  {
+   "check": "IdealGas.witnessVelocity_component",
+   "kind": "computation",
+   "detail_zh": "对见证速度场直接计算 $\\langle v_c^2\\rangle=\\tfrac13$（$c=0,1,2$），计算经过 `Fin 3` 求和与 `fin_cases`，不是定义展开。",
+   "detail_en": "Directly compute $\\langle v_c^2\\rangle=\\tfrac13$ for the witness velocity field ($c=0,1,2$); the computation goes through the `Fin 3` sum and `fin_cases`, and is not a definitional unfolding."
+  },
+  {
+   "check": "IdealGas.witness_meanSquareSpeed",
+   "kind": "computation",
+   "detail_zh": "对见证速度场计算求和 $\\sum_i\\sum_c v_{i,c}^2=3$，除以 $N=3$ 得 $\\langle v^2\\rangle=1$，说明均方速率定义给出非零结果。",
+   "detail_en": "For the witness velocity field the double sum $\\sum_i\\sum_c v_{i,c}^2=3$ is computed and divided by $N=3$ to give $\\langle v^2\\rangle=1$, showing that the mean square speed is nonzero."
+  },
+  {
+   "check": "IdealGas.witness_pressure",
+   "kind": "computation",
+   "detail_zh": "直接计算见证的压强 $p=(N/V)m\\langle v_0^2\\rangle=(3/1)\\cdot2\\cdot(1/3)=2\\ne0$。",
+   "detail_en": "Directly compute the witness pressure $p=(N/V)m\\langle v_0^2\\rangle=(3/1)\\cdot2\\cdot(1/3)=2\\ne0$."
+  },
+  {
+   "check": "IdealGas.witness_meanKineticEnergy",
+   "kind": "computation",
+   "detail_zh": "直接计算见证的平均动能 $\\bar K=\\tfrac12\\cdot2\\cdot1=1$。",
+   "detail_en": "Directly compute the witness mean kinetic energy $\\bar K=\\tfrac12\\cdot2\\cdot1=1$."
+  },
+  {
+   "check": "IdealGas.witness_internalEnergy",
+   "kind": "computation",
+   "detail_zh": "直接计算见证的内能 $U=N\\bar K=3\\cdot1=3$，非零。",
+   "detail_en": "Directly compute the witness internal energy $U=N\\bar K=3\\cdot1=3$, which is nonzero."
+  },
+  {
+   "check": "IdealGas.witness_rmsSpeed",
+   "kind": "computation",
+   "detail_zh": "直接计算见证的方均根速率 $v_{rms}=\\sqrt{1}=1$。",
+   "detail_en": "Directly compute the witness root-mean-square speed $v_{rms}=\\sqrt{1}=1$."
+  },
+  {
+   "check": "IdealGas.internalEnergy_pos",
+   "kind": "positivity",
+   "detail_zh": "在 $N>0$、$T>0$ 且 $k_B>0$ 下证明 $U>0$，说明内能公式不是恒为零的退化情形。",
+   "detail_en": "Prove $U>0$ under $N>0$, $T>0$ and $k_B>0$, showing that the internal-energy formula is not the degenerate identically-zero case."
+  },
+  {
+   "check": "IdealGas.rmsSpeed_pos",
+   "kind": "positivity",
+   "detail_zh": "在 $m>0$、$T>0$ 且 $k_B>0$ 下证明 $v_{rms}>0$，说明方均根速率公式不是退化情形。",
+   "detail_en": "Prove $v_{rms}>0$ under $m>0$, $T>0$ and $k_B>0$, showing that the root-mean-square-speed formula is not degenerate."
+  }
+ ],
+ "kernel_gaps": [],
+ "definition_decisions": [
+  {
+   "decision_zh": "把压强实现为由分子速度导出的定义 `axisPressure`（动量流通量 $(N/V)m\\langle v_c^2\\rangle$）与 `pressure`（公共器壁压强），而不是把 $pV=\\tfrac13Nm\\langle v^2\\rangle$ 作为假设。这样卡片的“推导压强而非假设压强”被忠实编码：$pV=\\tfrac13Nm\\langle v^2\\rangle$ 是定理 `pressure_relation`。",
+   "decision_en": "Implement the pressure as definitions derived from the molecular velocities — `axisPressure` (the momentum flux $(N/V)m\\langle v_c^2\\rangle$) and `pressure` (the common wall pressure) — rather than assuming $pV=\\tfrac13Nm\\langle v^2\\rangle$.  This faithfully encodes the card's 'derive rather than postulate the pressure': $pV=\\tfrac13Nm\\langle v^2\\rangle$ is the theorem `pressure_relation`."
+  },
+  {
+   "decision_zh": "把“速度各向同性”实现为三个笛卡尔分量均方值的相等（`Isotropic`），因为这是动理论推导实际使用的性质；不声称速度分布关于旋转群不变（见 `premise_gaps`）。",
+   "decision_en": "Implement 'isotropic velocities' as equality of the three cartesian mean-square components (`Isotropic`), because that is the property actually used by the kinetic derivation; full rotational invariance of the velocity distribution is not asserted (see `premise_gaps`)."
+  },
+  {
+   "decision_zh": "理想气体方程 $pV=Nk_BT$ 不由微观模型推导，而是作为显式假设 `hideal` 进入每个定理，与卡片“结合 $pV=Nk_BT$”的表述一致；这保证不会把额外物理前提藏进定义或结构。",
+   "decision_en": "The ideal-gas equation $pV=Nk_BT$ is not derived from the microscopic model but enters each theorem as the explicit hypothesis `hideal`, matching the card's phrase 'combining with $pV=Nk_BT$'; this ensures that no extra physical premise is hidden in a definition or structure."
+  },
+  {
+   "decision_zh": "分子数取 $N=$ `Fintype.card ι`，分子速度是 `ι → Fin 3 → ℝ`，从而每个分子恰有三个平动自由度；转动与振动自由度不建模，符合单原子范围。",
+   "decision_en": "The molecule count is $N=$ `Fintype.card ι` and the molecular velocities are `ι → Fin 3 → ℝ`, so each molecule has exactly three translational degrees of freedom; rotational and vibrational degrees of freedom are not modelled, matching the monatomic scope."
+  },
+  {
+   "decision_zh": "没有用 kernel 的 `ThermoState` 结构承载状态：该结构把 $U$ 作为输入字段，会与“由分子运动导出 $U$”的目标冲突。定理把 $T$、$V$、$p$（由 `pressure` 定义）与 $U$（由 `internalEnergy` 定义）作为显式参数或定义给出；共享 kernel 的复用集中在 `PhysicalConstants`（$k_B$、$N_A$、$R$ 及 $R=N_Ak_B$）。",
+   "decision_en": "The kernel `ThermoState` structure is not used to carry the state: it takes $U$ as an input field, which would conflict with the goal of deriving $U$ from the molecular motion.  The theorems supply $T$, $V$, $p$ (defined by `pressure`) and $U$ (defined by `internalEnergy`) as explicit parameters or definitions; reuse of the shared kernel is concentrated in `PhysicalConstants` ($k_B$, $N_A$, $R$ and $R=N_Ak_B$)."
+  }
+ ],
+ "units_conventions_zh": "采用相干 SI：$T$ 以 $\\mathrm{K}$ 计，$V$ 以 $\\mathrm{m^3}$ 计，$m$ 以 $\\mathrm{kg}$ 计，$p$ 以 $\\mathrm{Pa}$ 计，$\\bar K$ 与 $U$ 以 $\\mathrm{J}$ 计，速率以 $\\mathrm{m\\,s^{-1}}$ 计；$k_B$ 以 $\\mathrm{J\\,K^{-1}}$ 计，$N_A$ 以 $\\mathrm{mol^{-1}}$ 计，$R$ 以 $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$ 计。所有量以实数表示，单位由约定隐式携带；$k_B$、$N_A$、$R$ 由共享 kernel 的 `PhysicalConstants` 抽象给出，未硬编码数值。本理论不涉及标准态或参考态。",
+ "units_conventions_en": "Coherent SI: $T$ in $\\mathrm{K}$, $V$ in $\\mathrm{m^3}$, $m$ in $\\mathrm{kg}$, $p$ in $\\mathrm{Pa}$, $\\bar K$ and $U$ in $\\mathrm{J}$, speeds in $\\mathrm{m\\,s^{-1}}$; $k_B$ in $\\mathrm{J\\,K^{-1}}$, $N_A$ in $\\mathrm{mol^{-1}}$, $R$ in $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$.  All quantities are represented by real numbers with units carried implicitly by the convention; $k_B$, $N_A$ and $R$ are abstractly supplied by the shared kernel `PhysicalConstants` and no numerical values are hardcoded.  The theory involves no standard state or reference state.",
+ "formalization_summary_zh": "工件形式化 TH-000162 的理想气体动理论：在体积 $V$ 内 $N$ 个质量为 $m$、速度各向同性、与器壁弹性碰撞的相同点分子模型下，把压强实现为由分子运动导出的量，证明 $pV=\\tfrac13Nm\\langle v^2\\rangle$（`pressure_relation`）；结合显式假设的理想气体方程 $pV=Nk_BT$，证明 $\\bar K=\\tfrac12m\\langle v^2\\rangle=\\tfrac32k_BT$、$\\langle v^2\\rangle=3k_BT/m$、$U=N\\bar K=\\tfrac32Nk_BT=\\tfrac32nRT$ 与 $v_{rms}=\\sqrt{3k_BT/m}$，并给出总定理 `idealGas_main`。工件复用 kernel 的 `PhysicalConstants`（$R=N_Ak_B$），用具体三分子见证（$p=2$、$\\bar K=1$、$U=3$、$v_{rms}=1$）证明非空性。",
+ "formalization_summary_en": "The artifact formalizes the kinetic theory of TH-000162: for $N$ identical point molecules of mass $m$ in a volume $V$, with isotropic velocities and elastic wall collisions, the pressure is implemented as a quantity derived from the molecular motion and $pV=\\tfrac13Nm\\langle v^2\\rangle$ is proved (`pressure_relation`); combining with the explicit ideal-gas equation $pV=Nk_BT$, it proves $\\bar K=\\tfrac12m\\langle v^2\\rangle=\\tfrac32k_BT$, $\\langle v^2\\rangle=3k_BT/m$, $U=N\\bar K=\\tfrac32Nk_BT=\\tfrac32nRT$ and $v_{rms}=\\sqrt{3k_BT/m}$, culminating in the capstone `idealGas_main`.  The artifact reuses the kernel `PhysicalConstants` ($R=N_Ak_B$) and uses a concrete three-molecule witness ($p=2$, $\\bar K=1$, $U=3$, $v_{rms}=1$) to establish non-vacuity.",
+ "limitations_zh": "本工件只覆盖单原子理想气体：内能只含平动动能，不建模转动/振动自由度、分子间势能、真实气体修正或相变。它不推导理想气体方程 $pV=Nk_BT$ 本身，也不推导微观碰撞率与温度的定义；这些作为显式假设或桥接记录在 `premise_gaps`。它不涉及输运性质（黏度、热导率、扩散）、速度分布的具体函数形式（Maxwell–Boltzmann 分布）或统计力学配分函数。",
+ "limitations_en": "This artifact covers only the monatomic ideal gas: the internal energy contains translational kinetic energy only, and rotational/vibrational degrees of freedom, intermolecular potentials, real-gas corrections and phase transitions are not modelled.  It does not derive the ideal-gas equation $pV=Nk_BT$ itself, nor the microscopic collision rate or the definition of temperature; these are recorded as explicit hypotheses or bridges in `premise_gaps`.  It does not address transport properties (viscosity, thermal conductivity, diffusion), the explicit functional form of the velocity distribution (Maxwell–Boltzmann), or statistical-mechanical partition functions."
+}
