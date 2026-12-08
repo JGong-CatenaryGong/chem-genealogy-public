@@ -1,0 +1,563 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "2.4.5",
+    "model_id": "deepseek-v4.1-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "statement_en": "Only the three standard Lean/Mathlib axioms `propext`, `Classical.choice`, `Quot.sound` are used; no `sorry`, `admit`, custom axiom, `native_decide` or `unsafe`, and no full Mathlib import.",
+    "statement_zh": "仅使用 Lean/Mathlib 的三个标准公理 `propext`、`Classical.choice`、`Quot.sound`；不使用 `sorry`、`admit`、自定义公理、`native_decide` 或 `unsafe`，也不全量导入 Mathlib。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "Rouse.eigenvalue_eq_cos",
+      "Rouse.cosKernel_eq",
+      "Rouse.kernel_shift",
+      "Rouse.kernel_top",
+      "Rouse.rouseOp_cosKernel",
+      "Rouse.sin_mul_sum_cosKernel",
+      "Rouse.sin_ne_zero_of_bounds",
+      "Rouse.cosKernel_inner_self_zero",
+      "Rouse.cosKernel_inner_self_pos",
+      "Rouse.cosKernel_inner_offdiag",
+      "Rouse.min_eq_sum_indicator",
+      "Rouse.triple_sum_factor",
+      "Rouse.covariance_quadform",
+      "Rouse.sum_cosKernel_zero",
+      "Rouse.sum_cosKernel_prefix",
+      "Rouse.tail_sum_eq",
+      "Rouse.sum_sin_sq",
+      "Rouse.modeVariance_gaussian",
+      "Rouse.linear_relaxation_unique",
+      "Rouse.mode_autocorrelation_exponential",
+      "Rouse.rouseMode_zero_centerOfMass",
+      "Rouse.rouseRate_eq_spectral",
+      "Rouse.rouseTau_eq_formula",
+      "Rouse.sin_sq_theta_le",
+      "Rouse.tau_one_slowest",
+      "Rouse.tauOne_asymptotic"
+    ],
+    "definitions": [
+      "Rouse.cosKernel",
+      "Rouse.rouseMode",
+      "Rouse.centerOfMass",
+      "Rouse.rouseEigenvalue",
+      "Rouse.rouseOp",
+      "Rouse.springConstant",
+      "Rouse.gaussianCovariance",
+      "Rouse.modeVariance",
+      "Rouse.rouseRate",
+      "Rouse.rouseTau",
+      "Rouse.tauOne",
+      "Rouse.EnsembleAverage"
+    ],
+    "main_theorems": [
+      "Rouse.rouse_normal_mode_spectrum",
+      "Rouse.rouse_mode_amplitude",
+      "Rouse.rouse_mode_rate",
+      "Rouse.rouse_mode_tau",
+      "Rouse.rouse_mode_autocorrelation",
+      "Rouse.rouse_slowest_internal_time",
+      "Rouse.rouse_tau_one_asymptotic",
+      "Rouse.rouse_zero_mode_centerOfMass"
+    ],
+    "nontriviality_checks": [
+      "Rouse.amplitude_two_beads",
+      "Rouse.eigenvalue_two_beads",
+      "Rouse.eigen_two_beads",
+      "Rouse.tau_two_beads"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Basic.lean",
+    "Proofs/Orthogonality.lean",
+    "Proofs/Amplitude.lean",
+    "Proofs/Relaxation.lean",
+    "Proofs/Spectrum.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Free-draining, free-end, harmonic Rouse chain: `N` beads, statistical segment length `b`, monomer friction `ζ`, without hydrodynamic interactions or entanglement.",
+        "statement_zh": "自由排水、自由端、谐和 Rouse 链：`N` 个链珠、统计链段长度 `b`、单体摩擦系数 `ζ`，不含流体力学相互作用或缠结。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Rouse mode definition `X_p = sqrt(2/N) Σ_i R_i cos(pπ(i-1/2)/N)` for `p = 0,…,N-1`; this artifact rewrites it with `j=i-1` as `cos(pπ(j+1/2)/N)`.",
+        "statement_zh": "Rouse 模式定义 `X_p = sqrt(2/N) Σ_i R_i cos(pπ(i-1/2)/N)`，`p = 0,…,N-1`；本工件以 `j=i-1` 重写为 `cos(pπ(j+1/2)/N)`。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "Gaussian free-end chain trace position covariance `C_ij = b² min(i+1,j+1)`; it is an explicit model hypothesis, not derived from the card text alone.",
+        "statement_zh": "高斯自由端链的迹位置协方差 `C_ij = b² min(i+1,j+1)`；它是显式模型假设，不由卡片文本单独推出。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "Free-draining modes satisfy the scalar ODE `dX_p/dt = -X_p/τ_p`; no memory kernel, hydrodynamic coupling or explicit stochastic noise is modeled.",
+        "statement_zh": "自由排水模式满足标量 ODE `dX_p/dt = -X_p/τ_p`；不含记忆核、流体力学耦合或显式随机噪声。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "The ensemble initial second moment `E.avg(X·X)` equals the Gaussian-chain mode amplitude `modeVariance` (hypothesis `hvar` of the autocorrelation theorem).",
+        "statement_zh": "系综初始二阶矩 `E.avg(X·X)` 等于高斯链模式振幅 `modeVariance`（自相关定理的假设 `hvar`）。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "Internal modes use `1 ≤ p ≤ N-1`; `p=0` is treated separately as the center-of-mass mode. Positions are handled through the trace covariance over three Cartesian components, so the scalar cosine-mode computation equals the full vector dot-product amplitude.",
+        "statement_zh": "内模取 `1 ≤ p ≤ N-1`；`p=0` 单独作为质心模处理。位置按三个笛卡尔分量的迹协方差处理，标量余弦模式计算等于完整矢量点积振幅。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "Rouse.cosKernel",
+        "role_en": "Rouse cosine normal-mode kernel `c_p(j) = cos(pπ(j+1/2)/N)` for bead index `j = 0,…,N-1` (card bead `i = j+1`).",
+        "role_zh": "Rouse 余弦简正模核 `c_p(j) = cos(pπ(j+1/2)/N)`，其中 `j = 0,…,N-1` 对应卡片中的链珠 `i = j+1`。",
+        "signature": "Rouse.cosKernel : ℕ → ℕ → ℕ → ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "name": "Rouse.rouseMode",
+        "role_en": "Rouse mode `X_p = sqrt(2/N) Σ_j R_j c_p(j)` of a scalar bead configuration; applied componentwise or to the trace covariance.",
+        "role_zh": "标量链珠构型的 Rouse 模式 `X_p = sqrt(2/N) Σ_j R_j c_p(j)`；逐笛卡尔分量作用，或作用于迹协方差。",
+        "signature": "Rouse.rouseMode : ℕ → (ℕ → ℝ) → ℕ → ℝ",
+        "units_en": "Metres (m) when `R_j` is a position component.",
+        "units_zh": "若 `R_j` 为位置分量则为米（m）。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "Rouse.centerOfMass",
+        "role_en": "Center of mass `R_cm = (1/N) Σ_j R_j`.",
+        "role_zh": "质心 `R_cm = (1/N) Σ_j R_j`。",
+        "signature": "Rouse.centerOfMass : ℕ → (ℕ → ℝ) → ℝ",
+        "units_en": "Metres (m).",
+        "units_zh": "米（m）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Rouse.rouseEigenvalue",
+        "role_en": "Rouse eigenvalue `λ_p = 4 sin²(pπ/2N) = 2 - 2cos(pπ/N)`.",
+        "role_zh": "Rouse 本征值 `λ_p = 4 sin²(pπ/2N) = 2 - 2cos(pπ/N)`。",
+        "signature": "Rouse.rouseEigenvalue : ℕ → ℕ → ℝ",
+        "units_en": "Dimensionless (discrete Laplacian eigenvalue).",
+        "units_zh": "无量纲（离散 Laplacian 本征值）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "Rouse.rouseOp",
+        "role_en": "Discrete free-end (Neumann) Rouse dynamical operator `(A v)_j = 2v_j - v_{j-1} - v_{j+1}` with `v_{-1}=v_0` and `v_N=v_{N-1}`.",
+        "role_zh": "自由端（Neumann）离散 Rouse 动力学算子 `(A v)_j = 2v_j - v_{j-1} - v_{j+1}`，端点取 `v_{-1}=v_0`、`v_N=v_{N-1}`。",
+        "signature": "Rouse.rouseOp : ℕ → (ℕ → ℝ) → ℕ → ℝ",
+        "units_en": "Same units as `v` (the operator is dimensionless).",
+        "units_zh": "与 `v` 同单位（算子无量纲）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "Rouse.springConstant",
+        "role_en": "Harmonic-chain spring constant `k = 3 k_B T / b²` per Cartesian component.",
+        "role_zh": "谐和链弹簧常数 `k = 3 k_B T / b²`（每个笛卡尔分量）。",
+        "signature": "Rouse.springConstant : ℝ → ℝ → ℝ → ℝ",
+        "units_en": "N/m = kg/s².",
+        "units_zh": "N/m = kg/s²。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3",
+          "A6"
+        ],
+        "name": "Rouse.gaussianCovariance",
+        "role_en": "Trace position covariance of the free-end Gaussian chain, `C_ij = b² min(i+1,j+1)` (summed over the three Cartesian components); the per-component covariance is `(b²/3) min(i+1,j+1)`.",
+        "role_zh": "自由端高斯链的迹位置协方差 `C_ij = b² min(i+1,j+1)`（对三个笛卡尔分量求和）；每分量协方差为 `(b²/3) min(i+1,j+1)`。",
+        "signature": "Rouse.gaussianCovariance : ℝ → ℕ → ℕ → ℕ → ℝ",
+        "units_en": "m².",
+        "units_zh": "m²。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "Rouse.modeVariance",
+        "role_en": "Mean-square mode amplitude from a covariance, `(2/N) Σ_i Σ_j c_p(i)c_p(j)C_ij`.",
+        "role_zh": "由协方差计算的均方模式振幅 `(2/N) Σ_i Σ_j c_p(i)c_p(j)C_ij`。",
+        "signature": "Rouse.modeVariance : ℕ → (ℕ → ℕ → ℝ) → ℕ → ℝ",
+        "units_en": "m² (when `C` is in m²).",
+        "units_zh": "m²（当 `C` 为 m² 时）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "Rouse.rouseRate",
+        "role_en": "Mode relaxation rate `1/τ_p = (12 k_B T/(ζ b²)) sin²(pπ/2N)`.",
+        "role_zh": "模式松弛速率 `1/τ_p = (12 k_B T/(ζ b²)) sin²(pπ/2N)`。",
+        "signature": "Rouse.rouseRate : ℝ → ℝ → ℝ → ℝ → ℕ → ℕ → ℝ",
+        "units_en": "s⁻¹.",
+        "units_zh": "s⁻¹。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "Rouse.rouseTau",
+        "role_en": "Mode relaxation time `τ_p = (1/τ_p)⁻¹`.",
+        "role_zh": "模式松弛时间 `τ_p = (1/τ_p)⁻¹`。",
+        "signature": "Rouse.rouseTau : ℝ → ℝ → ℝ → ℝ → ℕ → ℕ → ℝ",
+        "units_en": "s.",
+        "units_zh": "s。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "Rouse.tauOne",
+        "role_en": "Slowest internal mode time `τ_1`.",
+        "role_zh": "最慢内模时间 `τ_1`。",
+        "signature": "Rouse.tauOne : ℝ → ℝ → ℝ → ℝ → ℕ → ℝ",
+        "units_en": "s.",
+        "units_zh": "s。"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "name": "Rouse.EnsembleAverage",
+        "role_en": "Linear normalized ensemble-average interface on real observables over a state space `Ω`; linearity and normalization are explicit fields.",
+        "role_zh": "状态空间 `Ω` 上实值可观测量的线性归一化系综平均接口；线性与归一化为显式字段。",
+        "signature": "Rouse.EnsembleAverage : Type* → Type*",
+        "units_en": "A functional, dimensionless.",
+        "units_zh": "泛函，无量纲。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`N ≥ 1` and `1 ≤ p ≤ N-1`.",
+          "Definitions of the free-end discrete Rouse (Neumann) operator `Rouse.rouseOp` and the cosine kernel `Rouse.cosKernel`."
+        ],
+        "explicit_assumptions_zh": [
+          "`N ≥ 1` 且 `1 ≤ p ≤ N-1`。",
+          "自由端离散 Rouse（Neumann）算子 `Rouse.rouseOp` 与余弦核 `Rouse.cosKernel` 的定义。"
+        ],
+        "name": "Rouse.rouse_normal_mode_spectrum",
+        "proof_type_en": "Theorem; conjunction of three substantive propositions proved by trigonometric identities and finite cosine sums (not a definitional unfolding).",
+        "proof_type_zh": "定理；由三角恒等式与有限余弦和证明的三个非平凡命题的合取（非定义展开）。",
+        "relation_relevant": true,
+        "signature": "∀ (N p : ℕ), 0 < N → 1 ≤ p → p < N → (∀ j < N, Rouse.rouseOp N (Rouse.cosKernel N p) j = Rouse.rouseEigenvalue N p * Rouse.cosKernel N p j) ∧ (∑ j ∈ Finset.range N, Rouse.cosKernel N p j * Rouse.cosKernel N p j = ↑N / 2) ∧ (∀ (q : ℕ), 1 ≤ q → q < N → q ≠ p → ∑ j ∈ Finset.range N, Rouse.cosKernel N p j * Rouse.cosKernel N q j = 0)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`N ≥ 1` and `1 ≤ p ≤ N-1`.",
+          "Gaussian free-end chain trace-covariance hypothesis `C_ij = b² min(i+1,j+1)`."
+        ],
+        "explicit_assumptions_zh": [
+          "`N ≥ 1` 且 `1 ≤ p ≤ N-1`。",
+          "高斯自由端链的迹协方差假设 `C_ij = b² min(i+1,j+1)`。"
+        ],
+        "name": "Rouse.rouse_mode_amplitude",
+        "proof_type_en": "Theorem; decomposes the min kernel into indicator tail sums and evaluates finite cosine-square sums (not a definitional unfolding).",
+        "proof_type_zh": "定理；将 min 核分解为指示函数尾和，再计算有限余弦平方和（非定义展开）。",
+        "relation_relevant": true,
+        "signature": "∀ (N : ℕ) (b : ℝ) (p : ℕ), 0 < N → 1 ≤ p → p < N → Rouse.modeVariance N (Rouse.gaussianCovariance b N) p = b ^ 2 / (4 * Real.sin (↑p * Real.pi / (2 * ↑N)) ^ 2)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`b > 0`, `ζ > 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`b > 0`、`ζ > 0`。"
+        ],
+        "name": "Rouse.rouse_mode_rate",
+        "proof_type_en": "Theorem; algebraic identity recasting the rate as spectral stiffness `k λ_p / ζ` with `k = 3k_BT/b²`.",
+        "proof_type_zh": "定理；由 `k = 3k_BT/b²` 与 `λ_p = 4sin²(pπ/2N)` 的代数恒等式得到谱刚度形式。",
+        "relation_relevant": true,
+        "signature": "∀ (kB T ζ b : ℝ) (N p : ℕ), 0 < b → 0 < ζ → Rouse.rouseRate kB T ζ b N p = Rouse.springConstant kB T b * Rouse.rouseEigenvalue N p / ζ"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`N ≥ 1`, `1 ≤ p ≤ N-1`, `b,ζ,k_B,T > 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`N ≥ 1`、`1 ≤ p ≤ N-1`、`b,ζ,k_B,T > 0`。"
+        ],
+        "name": "Rouse.rouse_mode_tau",
+        "proof_type_en": "Theorem; positivity gives `sin²(pπ/2N) ≠ 0`, then invert the rate and simplify.",
+        "proof_type_zh": "定理；由正性得到 `sin²(pπ/2N) ≠ 0` 后取倒数并化简。",
+        "relation_relevant": true,
+        "signature": "∀ (kB T ζ b : ℝ) (N p : ℕ), 0 < N → 1 ≤ p → p < N → 0 < b → 0 < ζ → 0 < kB → 0 < T → Rouse.rouseTau kB T ζ b N p = ζ * b ^ 2 / (12 * kB * T * Real.sin (↑p * Real.pi / (2 * ↑N)) ^ 2)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`N ≥ 1`, `1 ≤ p ≤ N-1`, `0 < τ_p`.",
+          "Free-draining mode ODE `dX_p/dt = -X_p/τ_p` (pathwise).",
+          "Initial ensemble second moment equals the Gaussian-chain mode amplitude (hypothesis `hvar`).",
+          "Linear normalized ensemble-average interface `Rouse.EnsembleAverage`."
+        ],
+        "explicit_assumptions_zh": [
+          "`N ≥ 1`、`1 ≤ p ≤ N-1`、`0 < τ_p`。",
+          "自由排水模式 ODE `dX_p/dt = -X_p/τ_p`（逐路径）。",
+          "初始系综二阶矩等于高斯链模式振幅（假设 `hvar`）。",
+          "线性归一化系综平均接口 `Rouse.EnsembleAverage`。"
+        ],
+        "name": "Rouse.rouse_mode_autocorrelation",
+        "proof_type_en": "Main theorem; uniqueness of the linear ODE solution (integrating factor) gives pathwise exponential relaxation, then linear ensemble averaging and the explicit amplitude are composed.",
+        "proof_type_zh": "主定理；线性 ODE 解的唯一性（积分因子）给出逐路径指数松弛，再用线性系综平均与显式振幅合成。",
+        "relation_relevant": true,
+        "signature": "∀ {Ω : Type*} (E : Rouse.EnsembleAverage Ω) (kB T ζ b : ℝ) (N p : ℕ), 0 < N → 1 ≤ p → p < N → 0 < Rouse.rouseTau kB T ζ b N p → ∀ (X : Ω → ℝ) (Xt : ℝ → Ω → ℝ), (E.avg fun ω => X ω * X ω) = Rouse.modeVariance N (Rouse.gaussianCovariance b N) p → (∀ (ω : Ω) (t : ℝ), HasDerivAt (fun s => Xt s ω) (-(1 / Rouse.rouseTau kB T ζ b N p) * Xt t ω) t) → (∀ (ω : Ω), Xt 0 ω = X ω) → ∀ (t : ℝ), (E.avg fun ω => Xt t ω * X ω) = b ^ 2 / (4 * Real.sin (↑p * Real.pi / (2 * ↑N)) ^ 2) * Real.exp (-t / Rouse.rouseTau kB T ζ b N p)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`k_B,T,ζ,b > 0`, `N ≥ 1`, `1 ≤ p ≤ N-1`."
+        ],
+        "explicit_assumptions_zh": [
+          "`k_B,T,ζ,b > 0`、`N ≥ 1`、`1 ≤ p ≤ N-1`。"
+        ],
+        "name": "Rouse.rouse_slowest_internal_time",
+        "proof_type_en": "Theorem; `sin²` is monotone on `[0,π/2]`, so the rate increases with `p` and inversion gives `τ_p ≤ τ_1`.",
+        "proof_type_zh": "定理；`sin²` 在 `[0,π/2]` 上单调，故速率随 `p` 增大，取倒数后 `τ_p ≤ τ_1`。",
+        "relation_relevant": true,
+        "signature": "∀ (kB T ζ b : ℝ) (N p : ℕ), 0 < kB → 0 < T → 0 < ζ → 0 < b → 0 < N → 1 ≤ p → p < N → Rouse.rouseTau kB T ζ b N p ≤ Rouse.rouseTau kB T ζ b N 1"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`k_B,T,ζ,b > 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`k_B,T,ζ,b > 0`。"
+        ],
+        "name": "Rouse.rouse_tau_one_asymptotic",
+        "proof_type_en": "Theorem; uses `sin u/u → 1` with `u = π/(2N) → 0` and `Tendsto` composition/multiplication to prove the ratio converges.",
+        "proof_type_zh": "定理；用 `sin u/u → 1`（`u = π/(2N) → 0`）与 `Tendsto` 的复合/乘法证明比值收敛。",
+        "relation_relevant": true,
+        "signature": "∀ (kB T ζ b : ℝ), 0 < kB → 0 < T → 0 < ζ → 0 < b → Filter.Tendsto (fun N : ℕ => Rouse.tauOne kB T ζ b N / (N : ℝ) ^ 2) Filter.atTop (nhds (ζ * b ^ 2 / (3 * Real.pi ^ 2 * kB * T)))"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`N ≥ 1`."
+        ],
+        "explicit_assumptions_zh": [
+          "`N ≥ 1`。"
+        ],
+        "name": "Rouse.rouse_zero_mode_centerOfMass",
+        "proof_type_en": "Theorem; from `c_0(j)=1` and the algebraic identity `sqrt(2/N) = sqrt(2N)/N`.",
+        "proof_type_zh": "定理；由 `c_0(j)=1` 与 `sqrt(2/N) = sqrt(2N)/N` 的代数恒等式得到。",
+        "relation_relevant": true,
+        "signature": "∀ (N : ℕ), 0 < N → ∀ (R : ℕ → ℝ), Rouse.rouseMode N R 0 = √(2 * ↑N) * Rouse.centerOfMass N R"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Number of beads, `N ≥ 1`.",
+        "constraint_zh": "链珠数，`N ≥ 1`。",
+        "name": "N",
+        "symbol": "N",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Mode index; internal modes `1 ≤ p ≤ N-1`, `p=0` is the center-of-mass mode.",
+        "constraint_zh": "模式指标；内模 `1 ≤ p ≤ N-1`，`p=0` 为质心模。",
+        "name": "p",
+        "symbol": "p",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Statistical segment length, `b > 0` (the amplitude identity holds for any `b`).",
+        "constraint_zh": "统计链段长度，`b > 0`（振幅恒等式对任意 `b` 成立）。",
+        "name": "b",
+        "symbol": "b",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Monomer friction coefficient, `ζ > 0`.",
+        "constraint_zh": "单体摩擦系数，`ζ > 0`。",
+        "name": "ζ",
+        "symbol": "ζ",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Boltzmann constant, `k_B > 0`.",
+        "constraint_zh": "Boltzmann 常数，`k_B > 0`。",
+        "name": "kB",
+        "symbol": "k_B",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Absolute temperature, `T > 0`.",
+        "constraint_zh": "绝对温度，`T > 0`。",
+        "name": "T",
+        "symbol": "T",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Ensemble state space, no additional constraint.",
+        "constraint_zh": "系综状态空间，无额外约束。",
+        "name": "Ω",
+        "symbol": "Ω",
+        "type": "Type*"
+      },
+      {
+        "constraint_en": "Linear normalized ensemble average; `avg_const`, `avg_smul` and `avg_add` are explicit fields.",
+        "constraint_zh": "线性归一化系综平均；`avg_const` 与 `avg_smul`/`avg_add` 为显式字段。",
+        "name": "E",
+        "symbol": "E",
+        "type": "Rouse.EnsembleAverage Ω"
+      }
+    ],
+    "units_conventions": {
+      "units_conventions_en": "Coherent SI is used: length m, time s, energy J, temperature K, `k_B` in J/K, monomer friction `ζ` in kg/s (= N·s/m), statistical segment `b` in m, mode amplitude m², rate s⁻¹, relaxation time s. The Lean theorems are stated over real numbers; the unit convention is used at the interpretation layer.",
+      "units_conventions_zh": "采用相干 SI：长度 m、时间 s、能量 J、温度 K、`k_B` J/K、单体摩擦 `ζ` kg/s（= N·s/m）、统计链段 `b` m、模式振幅 m²、速率 s⁻¹、松弛时间 s。数学定理以实数表述，单位约定在解释层使用。"
+    },
+    "units_conventions_en": "Coherent SI is used: length m, time s, energy J, temperature K, `k_B` in J/K, monomer friction `ζ` in kg/s (= N·s/m), statistical segment `b` in m, mode amplitude m², rate s⁻¹, relaxation time s. The Lean theorems are stated over real numbers; the unit convention is used at the interpretation layer.",
+    "units_conventions_zh": "采用相干 SI：长度 m、时间 s、能量 J、温度 K、`k_B` J/K、单体摩擦 `ζ` kg/s（= N·s/m）、统计链段 `b` m、模式振幅 m²、速率 s⁻¹、松弛时间 s。数学定理以实数表述，单位约定在解释层使用。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "Rouse.rouse_mode_autocorrelation",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "Rouse.cosKernel",
+    "Rouse.rouseMode",
+    "Rouse.centerOfMass",
+    "Rouse.rouseEigenvalue",
+    "Rouse.rouseOp",
+    "Rouse.springConstant",
+    "Rouse.gaussianCovariance",
+    "Rouse.modeVariance",
+    "Rouse.rouseRate",
+    "Rouse.rouseTau",
+    "Rouse.tauOne",
+    "Rouse.EnsembleAverage"
+  ],
+  "relation_relevant_results": [
+    "Rouse.rouse_normal_mode_spectrum",
+    "Rouse.rouse_mode_amplitude",
+    "Rouse.rouse_mode_rate",
+    "Rouse.rouse_mode_tau",
+    "Rouse.rouse_mode_autocorrelation",
+    "Rouse.rouse_slowest_internal_time",
+    "Rouse.rouse_tau_one_asymptotic",
+    "Rouse.rouse_zero_mode_centerOfMass"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command": "./build.sh Definitions.lean Proofs/Basic.lean Proofs/Orthogonality.lean Proofs/Amplitude.lean Proofs/Relaxation.lean Proofs/Spectrum.lean Proofs.lean Statements.lean Theory.lean",
+    "commands": [
+      "./build.sh Definitions.lean Proofs/Basic.lean Proofs/Orthogonality.lean Proofs/Amplitude.lean Proofs/Relaxation.lean Proofs/Spectrum.lean Proofs.lean Statements.lean Theory.lean"
+    ],
+    "forbidden_construct_scan": "clean",
+    "note_en": "Compiled locally with the pinned toolchain leanprover/lean4:v4.36.0 and kernel-1.0.0; the axiom audit shows only the three permitted axioms.",
+    "note_zh": "本地以固定工具链 leanprover/lean4:v4.36.0 与 kernel-1.0.0 编译通过；公理审计仅显示三个允许公理。",
+    "result": "BUILD OK",
+    "status": "passed"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "7f20a432cbca3a5316b99ee8d88629aa34ebc768fe68017690c9994786f193be",
+  "theory_name_en": "Rouse Normal Modes and Relaxation Spectrum",
+  "theory_name_zh": "Rouse简正模与松弛谱",
+  "theory_no": "TH-000136",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
