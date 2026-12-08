@@ -1,0 +1,168 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.result",
+        "ChemRelation.gap_is_SCF_step"
+      ],
+      "description_zh": "桥前提 B1（`BridgeParams.step_def`）：映射模型的能隙步长等于右理论相邻差 $E_{n+1}-E_n$。这是关系成立的必要桥前提，不能由任一侧单独推出；`gap_is_SCF_step` 把它与右理论 `energy_succ_sub` 的闭式对齐，但 B1 本身作为结构字段保留为显式假设。",
+      "description_en": "Bridge premise B1 (`BridgeParams.step_def`): the mapped model's gap step equals the right theory's adjacent difference $E_{n+1}-E_n$. It is a necessary bridge premise not derivable from either side alone; `gap_is_SCF_step` aligns it with `energy_succ_sub`'s closed form, but B1 itself stays an explicit structure field.",
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "id": "G2",
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.result",
+        "ChemRelation.singleSurface_iff"
+      ],
+      "description_zh": "候选空间把右模型的三参数指数序列嵌入为左 `BO.Model` 的单构型电子能量（核排斥取 0，耦合取常数，几何取 `ℕ` 的单点）。该嵌入是定义层映射，只支持接口翻译层面的关系，不声称右模型对真实基组序列的收敛性。",
+      "description_en": "The candidate space embeds the right three-parameter exponential sequence as the left `BO.Model`'s single-configuration electronic energies (zero repulsion, constant coupling, single-point `ℕ` geometry). This is a definitional mapping supporting interface-level relations only, with no claim about real basis-hierarchy convergence.",
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "id": "G3",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.result"
+      ],
+      "description_zh": "左 `BO.SingleSurface` 量化所有构型 `R`，而候选空间只在 `R = n` 处解释右模型；映射模型用单一构型使二者兼容。翻译只在 `R=n` 处有意义，多构型本征能量面情形不在本关系范围内。",
+      "description_en": "The left `BO.SingleSurface` quantifies over all geometries `R`, while the candidate space interprets the right model at `R = n`; the mapped model collapses to one configuration to reconcile them. The translation is meaningful at `R = n` only; genuine eigenvalue-surface cases are out of scope.",
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "id": "G4",
+      "category": "other",
+      "affected_results": [
+        "ChemRelation.couplingDistinguishes"
+      ],
+      "description_zh": "耦合预算区分性（“$c$ 超过 `couplingBudget` 的耦合落在单曲面域之外”）没有进入主声明 `Result`。把它形式化为定理需要 `budget_sq`（$b^2=tol\\cdot(2M/\\hbar^2)\\Delta$）与 $b<c\\Rightarrow b^2<c^2$ 的代数整理，以及 $0<\\varepsilon\\le\\Delta$ 的线性算术；本环境 `linarith`/`nlinarith` 在这些目标上未闭合。该结论数学上平凡，但未被形式化，故如实标注为缺口而非计入 `proved`。",
+      "description_en": "The coupling-budget distinguishability ('a coupling $c$ above `couplingBudget` lies outside the single-surface domain') is not part of the primary declaration `Result`. Formalizing it as a theorem needs `budget_sq` ($b^2=tol\\cdot(2M/\\hbar^2)\\Delta$), the algebraic step $b<c\\Rightarrow b^2<c^2$, and the linear step $0<\\varepsilon\\le\\Delta$; `linarith`/`nlinarith` did not close these goals in this environment. The conclusion is mathematically trivial but unformalized, recorded honestly rather than counted as proved.",
+      "resolution": "open",
+      "source": "agent"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "以右理论指数模型的相邻能量步长 $\\Delta=E_{n+1}-E_n$ 作为左 `BO.Model` 的单构型能隙（态 `base`/`upper`），比较左 `BO.SingleSurface` 域与右模型可计算量（能隙下界与耦合预算）。",
+    "description_en": "Take the right exponential model's adjacent step $\\Delta=E_{n+1}-E_n$ as the left `BO.Model`'s single-configuration gap (states `base`/`upper`) and compare the left `BO.SingleSurface` domain with the right model's computable quantities (gap floor and coupling budget).",
+    "assumptions_zh": [
+      "桥前提 B1：`step` = 右模型相邻差（`step_def`）",
+      "桥前提 B2：`BO.eta` = $\\hbar^2/(2M)c^2/\\Delta$",
+      "单构型映射（`ℕ` 几何，单一相关态对）",
+      "只比较 `R = n` 处"
+    ],
+    "assumptions_en": [
+      "Bridge B1: `step` = right adjacent difference (`step_def`)",
+      "Bridge B2: `BO.eta` = $\\hbar^2/(2M)c^2/\\Delta$",
+      "Single-configuration mapping (`ℕ` geometry, one relevant pair)",
+      "Comparison at `R = n` only"
+    ],
+    "exclusions_zh": [
+      "不声称右模型对真实基组序列收敛",
+      "不处理 $A=0$ 精确简并处的单曲面域",
+      "不处理多态耦合"
+    ],
+    "exclusions_en": [
+      "No convergence claim for real basis hierarchies",
+      "No single-surface claim at $A=0$ exact degeneracy",
+      "No multi-state coupling"
+    ],
+    "description": "Take the right exponential model's adjacent step $\\Delta=E_{n+1}-E_n$ as the left `BO.Model`'s single-configuration gap (states `base`/`upper`) and compare the left `BO.SingleSurface` domain with the right model's computable quantities (gap floor and coupling budget)."
+  },
+  "symbol_mapping": [
+    {
+      "left": "BO.Model.energy (mapped)",
+      "right": "SCFExponentialModel.energyQuantity",
+      "mapping_zh": "映射模型的 `energy` 在 `base` 上取 $E_{n}$、在 `upper` 上取 $E_{n+1}$（右模型能量包装为 `Quantity`）。",
+      "mapping_en": "The mapped `energy` is $E_n$ on `base` and $E_{n+1}$ on `upper` (right-model energies wrapped as `Quantity`)."
+    },
+    {
+      "left": "BO.gap (mapped)",
+      "right": "SCFExponentialModel.energy (n+1) - energy n",
+      "mapping_zh": "映射模型的 `gap` 等于右模型相邻差，其闭式由 `energy_succ_sub` 给出（`gap_is_SCF_step`）。",
+      "mapping_en": "The mapped `gap` equals the right model's adjacent difference, whose closed form is given by `energy_succ_sub` (`gap_is_SCF_step`)."
+    },
+    {
+      "left": "BO.eta (mapped)",
+      "right": "ℏ²/(2M)·c²/Δ (bridge formula)",
+      "mapping_zh": "映射模型的非绝热指标等于质量加权耦合平方除以相邻差。",
+      "mapping_en": "The mapped nonadiabaticity equals the mass-weighted coupling squared divided by the adjacent difference."
+    },
+    {
+      "left": "BO.SingleSurface (mapped)",
+      "right": "gap floor ∧ coupling budget",
+      "mapping_zh": "左单曲面域等价于“能隙下界 $\\varepsilon \\le \\Delta$ ∧ 耦合预算上界”（`singleSurface_iff`）。",
+      "mapping_en": "The left single-surface domain is equivalent to 'gap floor $\\varepsilon \\le \\Delta$ ∧ coupling-budget upper bound' (`singleSurface_iff`)."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_zh": "映射模型能隙 = 右理论相邻差 $E_{n+1}-E_n$（`step_def`）。",
+      "statement_en": "Mapped-model gap = right adjacent difference $E_{n+1}-E_n$ (`step_def`).",
+      "source": "agent",
+      "status": "conditional",
+      "discharged_by": "ChemRelation.gap_is_SCF_step"
+    },
+    {
+      "id": "B2",
+      "statement_zh": "映射模型非绝热指标 = $\\hbar^2/(2M)c^2/\\Delta$（`model_eta`）。",
+      "statement_en": "Mapped-model nonadiabaticity = $\\hbar^2/(2M)c^2/\\Delta$ (`model_eta`).",
+      "source": "agent",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.BridgeParams.model_eta"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "general clamped-nuclei model with arbitrary `Geometry`/`State`",
+        "right": "three-parameter exponential SCF model with cardinal index `n`",
+        "status": "compatible",
+        "note_zh": "两侧都只要求能量为实数（以 `Quantity` 包装）；映射把右模型的 `n`/`n+1` 作为左理论的两个态，构型统一为单点。",
+        "note_en": "Both sides only require real-valued energies (wrapped as `Quantity`); the mapping uses the right model's `n`/`n+1` as the left theory's two states with a single collapsed geometry."
+      },
+      {
+        "left": "BO.domain_mono requires `0 < ε'`, `ε' ≤ ε`, `tol ≤ tol'`",
+        "right": "right model yields `Δ = A e^{-Bn}(e^{-B}-1)` which may be negative for `A>0`",
+        "status": "compatible",
+        "note_zh": "左单调性不依赖能隙符号；而“域 ⇒ Δ>0”被显式证成 `step_pos_of_domain`，这对应 `A<0`（能量下降）分支，与右模型本身兼容。",
+        "note_en": "The left monotonicity does not depend on the gap's sign; the implication 'domain ⇒ Δ>0' is proved as `step_pos_of_domain`, which corresponds to the `A<0` (descending) branch and is compatible with the right model."
+      },
+      {
+        "left": "left theory claims no separation at a crossing (`crossing_excludes`)",
+        "right": "right card allows `A=0` (exactly at the limit)",
+        "status": "incompatible_at_degeneracy",
+        "note_zh": "在精确简并 $A=0$ 处，左规则排除一切单曲面域（`crossing_excludes`），而右模型已达成极限；这是可区分性而非矛盾。",
+        "note_en": "At exact degeneracy $A=0$, the left rule excludes every single-surface domain (`crossing_excludes`) while the right model already sits at the limit; this is distinguishability, not contradiction."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "bridge B1 (`BridgeParams.step_def`)",
+      "bridge B2 (`BridgeParams.model_eta`, via `singleSurface_iff`)",
+      "single-configuration mapping `bridgeModel`"
+    ],
+    "witness": "ChemRelation.witness_composition_witness",
+    "witness_note_zh": "对任意非空左域 `SingleSurfaceAt P ε tol`（可构造，例如右模型取 $A<0$ 使 $\\Delta>0$ 并令 $\\varepsilon\\le\\Delta$、$tol\\ge \\hbar^2 c^2/(2M\\Delta)$），把 `tol` 放宽为 `tol+1` 仍保持域；该见证非空且引用 `BO.domain_mono`。",
+    "witness_note_en": "For any non-empty left domain `SingleSurfaceAt P ε tol` (constructible, e.g. with $A<0$ so $\\Delta>0$, choosing $\\varepsilon\\le\\Delta$ and $tol\\ge \\hbar^2c^2/(2M\\Delta)$), loosening `tol` to `tol+1` preserves the domain; the witness is non-empty and uses `BO.domain_mono`.",
+    "summary_zh": "在显式桥前提 B1/B2 下存在实质的**条件组合**关系：右理论三参数指数模型的相邻能量步长被证明就是左理论单曲面域的能隙（接口翻译 `singleSurface_iff`：左 `BO.SingleSurface` $\\iff$ $\\varepsilon\\le E_{n+1}-E_n$ 且 $(\\hbar^2/2M)c^2/(E_{n+1}-E_n)\\le tol$）；因此左 `BO.domain_mono` 的阈值单调性（放宽 $\\varepsilon$ 与 $tol$ 保持域）在该映射上成为右模型可计算的条件结论；最后，域成立推出右模型相邻差 $>0$。前提失效时的可区分性：由接口翻译，能隙符号翻转会使左域为空，而右模型在该点仍有定义，两者判据不同。",
+    "summary_en": "Under explicit bridges B1/B2 there is a substantive **conditional-composition** relation: the right three-parameter model's adjacent energy step is proved to be exactly the left single-surface gap (`singleSurface_iff`: left `BO.SingleSurface` $\\iff$ $\\varepsilon\\le E_{n+1}-E_n$ and $(\\hbar^2/2M)c^2/(E_{n+1}-E_n)\\le tol$); hence the left `BO.domain_mono` threshold monotonicity (loosening $\\varepsilon$ and $tol$ preserves the domain) becomes a computable conditional statement in the right model; and domain membership yields $E_{n+1}-E_n>0$. When premises fail, the two diagnostics are distinguishable: a sign flip of the gap makes the left domain empty while the right model remains defined at that point.",
+    "limitations_zh": "主声明限于接口翻译、条件组合与能隙正性三项；耦合预算区分性（G4）已记录但未纳入。所有结论依赖单构型映射（G2/G3）。",
+    "limitations_en": "The primary declaration covers interface translation, conditional composition and gap positivity; coupling-budget distinguishability (G4) is recorded but not included. All results rely on the single-configuration mapping (G2/G3)."
+  },
+  "limitations": {
+    "zh": "本工作限于单构型映射与三参数指数模型；未覆盖多态耦合、真实基组序列收敛性以及非绝热性本身；`BO.eta` 只通过桥前提 B2 进入。",
+    "en": "Limited to the single-configuration mapping and the three-parameter exponential model; multi-state coupling, real basis-hierarchy convergence and nonadiabaticity itself are out of scope; `BO.eta` enters only through bridge B2."
+  }
+}
