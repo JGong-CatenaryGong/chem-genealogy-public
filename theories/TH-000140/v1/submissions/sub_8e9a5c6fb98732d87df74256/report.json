@@ -1,0 +1,236 @@
+{
+  "theory_no": "TH-000140",
+  "theory_version": 1,
+  "task_id": "job_80db9c8e42b8c25bc6466b5a",
+  "language": "zh-en",
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "理论卡给出共同衰变常数 $\\lambda>0$ 并直接写出单核素在时刻 $t$ 前的衰变概率 $p=1-e^{-\\lambda t}$，未显式写明等待时间的概率分布律。本工件将“衰变常数为 $\\lambda$ 的核素”形式化为等待时间随机变量 $\\tau_i:\\Omega\\to\\mathbb R$ 服从 Mathlib 指数分布 `ProbabilityTheory.expMeasure lam`（`DecayProcess.exp_law`），由此推出 $p=1-e^{-\\lambda t}$ 与存活概率 $e^{-\\lambda t}$（`card_decayProbability`、`card_survivalProbability`），而不是将 $p=1-e^{-\\lambda t}$ 当作公设直接假设。",
+      "description_en": "The theory card specifies a common decay constant $\\lambda>0$ and states that each nucleus has decay probability $p=1-e^{-\\lambda t}$ by time $t$, without explicitly naming the waiting-time law. This artifact models a nucleus with decay constant $\\lambda$ as a waiting-time random variable $\\tau_i:\\Omega\\to\\mathbb R$ distributed according to Mathlib's exponential measure `ProbabilityTheory.expMeasure lam` (`DecayProcess.exp_law`), and proves $p=1-e^{-\\lambda t}$ and survival probability $e^{-\\lambda t}$ (`card_decayProbability`, `card_survivalProbability`) rather than postulating them directly.",
+      "affected_results": [
+        "DECAYSTAT.card_decayProbability",
+        "DECAYSTAT.card_survivalProbability",
+        "DECAYSTAT.card_decayCount_distribution",
+        "DECAYSTAT.card_decayCount_hasLaw_binomial",
+        "DECAYSTAT.card_mean",
+        "DECAYSTAT.card_variance",
+        "DECAYSTAT.card_fanoFactor",
+        "DECAYSTAT.card_meanSurvivingCount"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "理论卡要求核素“相互独立”，但未区分两两独立与联合独立。当 $N\\ge 3$ 时，二项分布 $\\Pr[D(t)=k]=\\binom{N}{k}p^k(1-p)^{N-k}$ 必须依赖等待时间族的联合独立性（而不仅为两两独立）。本工件将其显式写为 Mathlib 的 `iIndepFun τ P`（`DecayProcess.indep`）。",
+      "description_en": "The theory card requires the nuclei to be \"mutually independent\" without distinguishing pairwise from joint independence. For $N\\ge 3$, the binomial distribution $\\Pr[D(t)=k]=\\binom{N}{k}p^k(1-p)^{N-k}$ requires joint independence of the waiting-time family rather than pairwise independence alone. This artifact makes that explicit via Mathlib's `iIndepFun τ P` (`DecayProcess.indep`).",
+      "affected_results": [
+        "DECAYSTAT.card_decayCount_distribution",
+        "DECAYSTAT.card_decayCount_hasLaw_binomial",
+        "DECAYSTAT.card_variance",
+        "DECAYSTAT.card_fanoFactor"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡直接使用概率、期望与方差记号，未显式声明底层概率空间 $(\\Omega,\\mathcal F,\\mathbb P)$ 以及等待时间随机变量的可测性。本工件在 `DecayProcess` 中显式要求 `IsProbabilityMeasure P`（`DecayProcess.prob`），并通过 Mathlib 的 `HasLaw` 携带每个 $\\tau_i$ 的几乎处处可测性，以使分布前推移、Bochner 积分与方差均有良定义。",
+      "description_en": "The theory card uses probability, expectation, and variance notation without explicitly introducing an underlying probability space $(\\Omega,\\mathcal F,\\mathbb P)$ or measurability of the waiting times. This artifact makes `IsProbabilityMeasure P` (`DecayProcess.prob`) explicit in `DecayProcess` and carries almost-everywhere measurability of each $\\tau_i$ through Mathlib's `HasLaw`, ensuring that pushforward laws, Bochner integrals, and variances are well defined.",
+      "affected_results": [
+        "DECAYSTAT.card_decayProbability",
+        "DECAYSTAT.card_decayCount_distribution",
+        "DECAYSTAT.card_decayCount_hasLaw_binomial",
+        "DECAYSTAT.card_mean",
+        "DECAYSTAT.card_variance",
+        "DECAYSTAT.card_fanoFactor",
+        "DECAYSTAT.card_meanSurvivingCount"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "理论卡表述“在时刻 $t$ 前”未显式写出 $t\\ge 0$，并隐含初始核素数 $N\\in\\mathbb N$ 为确定性非负整数、每个核素至多发生一次单步衰变，从而衰变计数定义为 $D(t)=\\sum_{i\\in\\mathrm{Fin}\\,N}\\mathbf 1[\\tau_i\\le t]$、存活计数为 $N-D(t)$。本工件在所有定理中将 `ht : 0 ≤ t` 作为显式假设，并用 `Fin N` 索引确定性初始核素集合。",
+      "description_en": "The theory card's phrase \"by time $t$\" leaves $t\\ge 0$ implicit and assumes a deterministic initial count $N\\in\\mathbb N$ of nuclei that each undergo at most one single-step decay, so that $D(t)=\\sum_{i\\in\\mathrm{Fin}\\,N}\\mathbf 1[\\tau_i\\le t]$ and the surviving count is $N-D(t)$. This artifact includes `ht : 0 ≤ t` explicitly in every theorem and indexes the deterministic initial ensemble by `Fin N`.",
+      "affected_results": [
+        "DECAYSTAT.card_decayProbability",
+        "DECAYSTAT.card_survivalProbability",
+        "DECAYSTAT.card_decayCount_distribution",
+        "DECAYSTAT.card_mean",
+        "DECAYSTAT.card_variance",
+        "DECAYSTAT.card_fanoFactor",
+        "DECAYSTAT.card_meanSurvivingCount"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "理论卡声明这些恒等式要求相同且相互独立的生存过程且不依赖 Poisson 计数假设或小 $p$ 近似，但未逐项列举物理排除条件：若衰变率随时间变化（非指数/非 Markov 过程）、样本含多种衰变常数不同的核素、存在级联子核衰变、初始数 $N$ 随机波动或存在探测器死时间与有限探测效率，则精确二项分布与 Fano 因子 $e^{-\\lambda t}$ 不再适用。",
+      "description_en": "The theory card states that these identities require identical independent survival processes and do not assume Poisson counting or a small-$p$ approximation, but does not enumerate physical exclusions: if the decay rate varies in time (non-exponential/non-Markovian kinetics), the sample mixes nuclei with different decay constants, daughter-nucleus decay chains occur, the initial count $N$ is random, or detector dead time and finite efficiency intervene, the exact binomial law and Fano factor $e^{-\\lambda t}$ no longer apply.",
+      "affected_results": [
+        "DECAYSTAT.card_decayCount_distribution",
+        "DECAYSTAT.card_mean",
+        "DECAYSTAT.card_variance",
+        "DECAYSTAT.card_fanoFactor",
+        "DECAYSTAT.card_meanSurvivingCount",
+        "DECAYSTAT.card_fanoFactor_description"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "DECAYSTAT.card_decayCount_distribution",
+    "kind": "theorem",
+    "proof_type_zh": "完整机械证明：从 `DecayProcess` 出发，先由指数分布的累积分布函数推出单核素指示变量服从参数为 $p=1-e^{-\\lambda t}$ 的 Bernoulli 分布（`expMeasure_indicator_hasLaw`），再通过可测复合保持独立性得到独立 Bernoulli 指示族，其联合分布为乘积测度（`iIndepFun.hasLaw_pi`）；在 `Proofs/BernoulliSum.lean` 中通过柱集分解证明 $N$ 个同参数独立 Bernoulli 变量之和的分布等于 Mathlib 二项分布 `Bin(N, p)`（`hasLaw_pi_bernoulli_sum`），进而由 `HasLaw.measure_eq` 与 `binomial_singleton` 读出点概率公式 $\\Pr[D(t)=k]=\\binom{N}{k}p^k(1-p)^{N-k}$。无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；公理审计仅含 `[propext, Classical.choice, Quot.sound]`。",
+    "proof_type_en": "Complete mechanized proof: starting from `DecayProcess`, the exponential CDF yields that each nucleus's indicator follows a Bernoulli law with parameter $p=1-e^{-\\lambda t}$ (`expMeasure_indicator_hasLaw`); composing with a measurable indicator preserves mutual independence so the joint law is the product Bernoulli measure (`iIndepFun.hasLaw_pi`); `Proofs/BernoulliSum.lean` proves via cylinder decomposition that the sum of $N$ independent Bernoulli($p$) variables has Mathlib's binomial law `Bin(N, p)` (`hasLaw_pi_bernoulli_sum`), from which `HasLaw.measure_eq` and `binomial_singleton` yield $\\Pr[D(t)=k]=\\binom{N}{k}p^k(1-p)^{N-k}$. No `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; the axiom audit contains only `[propext, Classical.choice, Quot.sound]`.",
+    "assumptions_zh": [
+      "衰变常数严格为正：$\\lambda>0$（`DecayProcess.lam_pos`）。",
+      "底层样本空间承载概率测度 $\\mathbb P$（`DecayProcess.prob`）。",
+      "共有确定性初始核素数 $N\\in\\mathbb N$，每个核素 $i\\in\\mathrm{Fin}\\,N$ 的衰变等待时间 $\\tau_i:\\Omega\\to\\mathbb R$ 服从共同参数 $\\lambda$ 的指数分布 `ProbabilityTheory.expMeasure lam`（`DecayProcess.exp_law`，内含 $\\tau_i$ 的几乎处处可测性）。",
+      "核素等待时间族 $(\\tau_i)_{i\\in\\mathrm{Fin}\\,N}$ 联合相互独立（`DecayProcess.indep : iIndepFun τ P`）。",
+      "观测流逝时间非负：$t\\ge 0$（显式假设 `ht : 0 ≤ t`）。",
+      "计数值下标满足 $k\\in\\{0,\\ldots,N\\}$（以 `k : Fin (N + 1)` 表示；亦提供 `k ≤ N` 与一般 `k : ℕ` 的配套定理）。"
+    ],
+    "assumptions_en": [
+      "The decay constant is strictly positive: $\\lambda>0$ (`DecayProcess.lam_pos`).",
+      "The underlying sample space carries a probability measure $\\mathbb P$ (`DecayProcess.prob`).",
+      "There is a deterministic initial count $N\\in\\mathbb N$ of nuclei, and each nucleus $i\\in\\mathrm{Fin}\\,N$ has a waiting time $\\tau_i:\\Omega\\to\\mathbb R$ with the common exponential law `ProbabilityTheory.expMeasure lam` (`DecayProcess.exp_law`, which includes a.e. measurability of $\\tau_i$).",
+      "The family of waiting times $(\\tau_i)_{i\\in\\mathrm{Fin}\\,N}$ is jointly mutually independent (`DecayProcess.indep : iIndepFun τ P`).",
+      "The elapsed time is nonnegative: $t\\ge 0$ (explicit hypothesis `ht : 0 ≤ t`).",
+      "The count index lies in $\\{0,\\ldots,N\\}$ (typed as `k : Fin (N + 1)`; companion lemmas are also provided for `k ≤ N` and general `k : ℕ`)."
+    ],
+    "summary_zh": "主定理 `DECAYSTAT.card_decayCount_distribution` 严格证明：在 $N$ 个具有共同衰变常数 $\\lambda>0$ 的相互独立指数衰变核素模型（`DecayProcess`）中，对任意 $t\\ge 0$ 与 $k\\in\\{0,\\ldots,N\\}$，衰变计数 $D(t)$ 满足二项分布 $\\Pr[D(t)=k]=\\binom{N}{k}(1-e^{-\\lambda t})^k(e^{-\\lambda t})^{N-k}$。在此基础上，公开陈述层进一步给出分布律形式 `card_decayCount_hasLaw_binomial`、均值 `card_mean`、方差 `card_variance`（经 `variance_binomial` 补足 Mathlib 缺失的二项方差）、Fano 因子 `card_fanoFactor`、平均存活数 `card_meanSurvivingCount`、Fano 因子单调性与极限 `card_fanoFactor_description`，以及严格亚 Poisson 性质 `card_not_poisson`。",
+    "summary_en": "The main theorem `DECAYSTAT.card_decayCount_distribution` proves that in the model of $N$ mutually independent exponential-decay nuclei with common decay constant $\\lambda>0$ (`DecayProcess`), for all $t\\ge 0$ and $k\\in\\{0,\\ldots,N\\}$, the decay count $D(t)$ satisfies the binomial distribution $\\Pr[D(t)=k]=\\binom{N}{k}(1-e^{-\\lambda t})^k(e^{-\\lambda t})^{N-k}$. From this foundation the public statement layer also establishes the law form `card_decayCount_hasLaw_binomial`, the mean `card_mean`, the variance `card_variance` (via `variance_binomial`, supplying the binomial variance absent from Mathlib), the Fano factor `card_fanoFactor`, the mean surviving count `card_meanSurvivingCount`, the monotonicity and limits of the Fano factor `card_fanoFactor_description`, and the strictly sub-Poisson property `card_not_poisson`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对初始存在的 $N$ 个相互独立且具有相同衰变常数 $\\lambda>0$ 的核素，每个核素在时刻 $t$ 前的衰变概率为 $p=1-e^{-\\lambda t}$。",
+      "card_statement_en": "For $N$ initially present, mutually independent nuclei with common decay constant $\\lambda>0$, each has decay probability $p=1-e^{-\\lambda t}$ by time $t$.",
+      "lean_declaration": "DECAYSTAT.card_decayProbability",
+      "mapping_zh": "`DecayProcess` 编码“$N$ 个相互独立且共同衰变常数 $\\lambda>0$ 的核素”；`card_decayProbability` 证明每个核素的事件 $\\{\\tau_i\\le t\\}$ 概率为 `ENNReal.ofReal (decayProb lam t)`，其中 `decayProb lam t = 1 - Real.exp (-(lam * t))`；配套定理 `card_survivalProbability` 给出存活概率 $e^{-\\lambda t}$。",
+      "mapping_en": "`DecayProcess` encodes the $N$ mutually independent nuclei with common decay constant $\\lambda>0$; `card_decayProbability` proves that each event $\\{\\tau_i\\le t\\}$ has measure `ENNReal.ofReal (decayProb lam t)` where `decayProb lam t = 1 - Real.exp (-(lam * t))`; the companion `card_survivalProbability` gives the survival probability $e^{-\\lambda t}$."
+    },
+    {
+      "card_statement_zh": "衰变计数 $D(t)$ 满足 $\\Pr[D(t)=k]=\\binom{N}{k}p^k(1-p)^{N-k}$（$k=0,\\ldots,N$）。",
+      "card_statement_en": "The decay count $D(t)$ therefore has distribution $\\Pr[D(t)=k]=\\binom{N}{k}p^k(1-p)^{N-k}$ for $k=0,\\ldots,N$.",
+      "lean_declaration": "DECAYSTAT.card_decayCount_distribution",
+      "mapping_zh": "主定理 `card_decayCount_distribution` 对任意 `k : Fin (N + 1)` 给出 $\\Pr[D(t)=k]=\\mathrm{ofReal}(\\binom{N}{k}p^k(1-p)^{N-k})$（以 `survivalProb = 1 - decayProb` 表示 $1-p$）；`card_decayCount_hasLaw_binomial` 同时给出 Mathlib 分布律形式 `HasLaw (decayCount τ t) (Bin(N, decayProbI ...)) P`。",
+      "mapping_en": "The main theorem `card_decayCount_distribution` gives $\\Pr[D(t)=k]=\\mathrm{ofReal}(\\binom{N}{k}p^k(1-p)^{N-k})$ for every `k : Fin (N + 1)` (writing $1-p$ via `survivalProb = 1 - decayProb`); `card_decayCount_hasLaw_binomial` also states the Mathlib distribution law `HasLaw (decayCount τ t) (Bin(N, decayProbI ...)) P`."
+    },
+    {
+      "card_statement_zh": "于是 $\\mathbb E[D(t)]=N(1-e^{-\\lambda t})$。",
+      "card_statement_en": "Hence $\\mathbb E[D(t)]=N(1-e^{-\\lambda t})$.",
+      "lean_declaration": "DECAYSTAT.card_mean",
+      "mapping_zh": "`meanDecayCount` 定义为 Bochner 积分 $\\int (D(t):\\mathbb R)\\,\\mathrm dP$；`card_mean` 经 `integral_of_hasLaw_binomial` 证明其等于 `N * decayProb lam t`。",
+      "mapping_en": "`meanDecayCount` is defined as the Bochner integral $\\int (D(t):\\mathbb R)\\,\\mathrm dP$; `card_mean` proves via `integral_of_hasLaw_binomial` that it equals `N * decayProb lam t`."
+    },
+    {
+      "card_statement_zh": "$\\operatorname{Var}[D(t)]=N(1-e^{-\\lambda t})e^{-\\lambda t}$。",
+      "card_statement_en": "$\\operatorname{Var}[D(t)]=N(1-e^{-\\lambda t})e^{-\\lambda t}$.",
+      "lean_declaration": "DECAYSTAT.card_variance",
+      "mapping_zh": "`varDecayCount` 使用 Mathlib 的 `ProbabilityTheory.variance`；`card_variance` 结合 `HasLaw.variance_eq` 与本工件证明的 `variance_binomial`（由 `variance_sum_pi` 得到）导出 $N(1-e^{-\\lambda t})e^{-\\lambda t}$。",
+      "mapping_en": "`varDecayCount` uses Mathlib's `ProbabilityTheory.variance`; `card_variance` combines `HasLaw.variance_eq` with `variance_binomial` (proved here via `variance_sum_pi`) to obtain $N(1-e^{-\\lambda t})e^{-\\lambda t}$."
+    },
+    {
+      "card_statement_zh": "当均值为正时 Fano 因子为 $\\operatorname{Var}[D(t)]/\\mathbb E[D(t)]=e^{-\\lambda t}$。",
+      "card_statement_en": "The Fano factor is $\\operatorname{Var}[D(t)]/\\mathbb E[D(t)]=e^{-\\lambda t}$ whenever the mean is positive.",
+      "lean_declaration": "DECAYSTAT.card_fanoFactor",
+      "mapping_zh": "`fanoFactor` 定义为 `varDecayCount / meanDecayCount`；`card_fanoFactor` 在显式假设 `hmean : 0 < meanDecayCount P τ t` 下证明 `fanoFactor P τ t = survivalProb lam t`（`meanDecayCount_pos_iff` 另刻画均值为正当且仅当 $N>0\\land t>0$）。",
+      "mapping_en": "`fanoFactor` is defined as `varDecayCount / meanDecayCount`; under the explicit hypothesis `hmean : 0 < meanDecayCount P τ t`, `card_fanoFactor` proves `fanoFactor P τ t = survivalProb lam t` (and `meanDecayCount_pos_iff` characterizes positive mean as $N>0\\land t>0$)."
+    },
+    {
+      "card_statement_zh": "平均存活数为 $Ne^{-\\lambda t}$。",
+      "card_statement_en": "The mean surviving count is $Ne^{-\\lambda t}$.",
+      "lean_declaration": "DECAYSTAT.card_meanSurvivingCount",
+      "mapping_zh": "`survivingCount` 定义为 $N-D(t)$，`meanSurvivingCount` 为其期望；`card_meanSurvivingCount` 利用 $D(t)\\le N$ 与积分线性性证明其等于 $Ne^{-\\lambda t}$，并由 `meanSurvivingCount_at_firstOrderHalfLife` 与共享 kernel 的一级半衰期 $\\ln 2/\\lambda$ 衔接得到 $N/2$。",
+      "mapping_en": "`survivingCount` is defined as $N-D(t)$ and `meanSurvivingCount` as its expectation; `card_meanSurvivingCount` uses $D(t)\\le N$ and linearity of integration to prove it equals $Ne^{-\\lambda t}$, while `meanSurvivingCount_at_firstOrderHalfLife` bridges to the shared kernel's first-order half-life $\\ln 2/\\lambda$ to yield $N/2$."
+    },
+    {
+      "card_statement_zh": "Fano 因子随存活概率下降而从 $1$ 趋近 $0$。",
+      "card_statement_en": "The Fano factor decreases from one toward zero as that probability decreases.",
+      "lean_declaration": "DECAYSTAT.card_fanoFactor_description",
+      "mapping_zh": "`card_fanoFactor_description` 在 $N>0$ 时证明 Fano 因子在 $(0,\\infty)$ 上单调不增、`t → 0+` 时极限为 `1`、`t → ∞` 时极限为 `0`（另有 `fanoFactor_strictAnti` 给出严格单调递减）。",
+      "mapping_en": "For $N>0$, `card_fanoFactor_description` proves that the Fano factor is nonincreasing on $(0,\\infty)$, tends to `1` as $t\\to 0^+$, and tends to `0` as $t\\to\\infty$ (`fanoFactor_strictAnti` gives strict antitonicity)."
+    },
+    {
+      "card_statement_zh": "这些恒等式要求相同且相互独立的生存过程，不依赖 Poisson 计数假设或小 $p$ 近似。",
+      "card_statement_en": "These identities require identical independent survival processes and do not assume Poisson counting or a small-$p$ approximation.",
+      "lean_declaration": "DECAYSTAT.card_not_poisson",
+      "mapping_zh": "`card_not_poisson` 证明对任意 $t>0$（且均值为正），严格有 $\\operatorname{Var}[D(t)]<\\mathbb E[D(t)]$，表明结论适用于任意有限 $p\\in(0,1)$ 而非 Poisson/小 $p$ 近似；`Checks.independence_not_superfluous` 与 `Checks.commonRate_not_superfluous` 分别给出反模型，证实在去掉“相互独立”或“相同衰变常数”后二项分布失效。",
+      "mapping_en": "`card_not_poisson` proves $\\operatorname{Var}[D(t)]<\\mathbb E[D(t)]$ strictly for every $t>0$ with positive mean, showing exactness for arbitrary finite $p\\in(0,1)$ without Poisson or small-$p$ approximations; `Checks.independence_not_superfluous` and `Checks.commonRate_not_superfluous` construct counter-models showing that dropping either mutual independence or the common decay constant breaks the binomial distribution."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "DECAYSTAT.Checks.canonicalDecayProcess",
+      "kind": "concrete_witness",
+      "detail_zh": "在乘积概率空间 $(\\mathbb R^N,\\bigotimes_i \\mathrm{expMeasure}(\\lambda))$ 上构造坐标投影模型 `canonicalWaiting`、`canonicalMeasure`，对任意 $N\\in\\mathbb N$ 与 $\\lambda>0$ 证明其满足 `DecayProcess` 的全部字段，验证模型假设非空且相容（主定理非空真）。",
+      "detail_en": "Constructs the coordinate-projection model `canonicalWaiting`, `canonicalMeasure` on the product probability space $(\\mathbb R^N,\\bigotimes_i \\mathrm{expMeasure}(\\lambda))$ and proves that it satisfies every field of `DecayProcess` for all $N\\in\\mathbb N$ and $\\lambda>0$, verifying satisfiability so the main theorems are not vacuously true."
+    },
+    {
+      "check": "DECAYSTAT.Checks.check_decayCount_prob_one",
+      "kind": "numeric_check",
+      "detail_zh": "取具体实例 $N=2$、$\\lambda=1$、$t=\\ln 2$（此时 $p=1/2$），实例化主定理算得 $\\Pr[D(\\ln 2)=1]=1/2$，配套检查 `check_decayCount_prob_zero` 与 `check_decayCount_prob_two` 分别给出 $1/4$、$1/4$，总和为 $1$。",
+      "detail_en": "Instantiates the main theorem at $N=2$, $\\lambda=1$, $t=\\ln 2$ (where $p=1/2$) to obtain $\\Pr[D(\\ln 2)=1]=1/2$, while companion checks `check_decayCount_prob_zero` and `check_decayCount_prob_two` yield $1/4$ and $1/4$, summing to $1$."
+    },
+    {
+      "check": "DECAYSTAT.Checks.check_fanoFactor",
+      "kind": "numeric_check",
+      "detail_zh": "在同一具体实例（$N=2$、$\\lambda=1$、$t=\\ln 2$）上通过主定理算得 $\\mathbb E[D]=1$（`check_mean`）、$\\operatorname{Var}[D]=1/2$（`check_variance`）、Fano 因子 $=1/2$（`check_fanoFactor`）、平均存活数 $=1$（`check_meanSurvivingCount`），并在 kernel 一级半衰期处得到 $1$（`check_halfLife`）。",
+      "detail_en": "On the same concrete instance ($N=2$, $\\lambda=1$, $t=\\ln 2$), instantiating the main theorems yields $\\mathbb E[D]=1$ (`check_mean`), $\\operatorname{Var}[D]=1/2$ (`check_variance`), Fano factor $=1/2$ (`check_fanoFactor`), mean surviving count $=1$ (`check_meanSurvivingCount`), and $1$ at the kernel's first-order half-life (`check_halfLife`)."
+    },
+    {
+      "check": "DECAYSTAT.Checks.check_not_poisson",
+      "kind": "sub_poisson_check",
+      "detail_zh": "在具体实例上证明 $\\operatorname{Var}[D(\\ln 2)]\\ne\\mathbb E[D(\\ln 2)]$（$1/2\\ne 1$），具体见证精确二项统计严格亚 Poisson，并非 Poisson 计数。",
+      "detail_en": "Proves $\\operatorname{Var}[D(\\ln 2)]\\ne\\mathbb E[D(\\ln 2)]$ ($1/2\\ne 1$) on the concrete instance, witnessing that the exact binomial statistics are strictly sub-Poisson rather than Poisson counting."
+    },
+    {
+      "check": "DECAYSTAT.Checks.independence_not_superfluous",
+      "kind": "hypothesis_necessity",
+      "detail_zh": "构造两个等待时间完全相同的核素（各自都服从率为 $1$ 的指数分布，但不独立），证明 $\\Pr[D(\\ln 2)=1]=0\\ne 1/2$，说明去掉“相互独立”假设后二项公式失效。",
+      "detail_en": "Constructs two nuclei with identical waiting times (each individually exponential with rate $1$, but not independent) and proves $\\Pr[D(\\ln 2)=1]=0\\ne 1/2$, showing that the binomial formula fails without mutual independence."
+    },
+    {
+      "check": "DECAYSTAT.Checks.commonRate_not_superfluous",
+      "kind": "hypothesis_necessity",
+      "detail_zh": "构造两个相互独立但衰变常数分别为 $\\ln 2$ 与 $\\ln 4$ 的指数衰变核素（`heteroMeasure`），利用 `two_bernoulli_sum_not_binomial` 证明在时刻 $t=1$ 处衰变计数 $D(1)$ 不服从任何二项分布 $\\mathrm{Bin}(2,q)$，说明去掉“相同衰变常数”假设后二项分布失效。",
+      "detail_en": "Constructs two mutually independent exponential nuclei with distinct decay constants $\\ln 2$ and $\\ln 4$ (`heteroMeasure`) and uses `two_bernoulli_sum_not_binomial` to prove that at $t=1$ the count $D(1)$ follows no binomial law $\\mathrm{Bin}(2,q)$, showing that the binomial distribution fails without a common decay constant."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "直接复用 Mathlib 的 `ProbabilityTheory.expMeasure`、`ProbabilityTheory.binomial`、`ProbabilityTheory.bernoulliMeasure`、`ProbabilityTheory.HasLaw`、`ProbabilityTheory.iIndepFun`、`ProbabilityTheory.variance` 与 Bochner 积分，仅定义薄包装观测量（`decayIndicator`、`decayCount`、`survivingCount`、`meanDecayCount`、`varDecayCount`、`meanSurvivingCount`、`fanoFactor`），避免重复造轮子并确保统计量语义标准。",
+      "decision_en": "Reuses Mathlib's `ProbabilityTheory.expMeasure`, `ProbabilityTheory.binomial`, `ProbabilityTheory.bernoulliMeasure`, `ProbabilityTheory.HasLaw`, `ProbabilityTheory.iIndepFun`, `ProbabilityTheory.variance`, and Bochner integral directly, introducing only thin observable wrappers (`decayIndicator`, `decayCount`, `survivingCount`, `meanDecayCount`, `varDecayCount`, `meanSurvivingCount`, `fanoFactor`) to avoid redefining standard probability concepts."
+    },
+    {
+      "decision_zh": "导入并复用共享 kernel 的 `ChemLean.Kernel.Kinetics`（间接含 `ChemLean.Kernel.Units`）：使用 `QuantityConvention` 声明衰变常数 $\\lambda$ 的单位约定（`decayConstantConvention`），并在 `meanSurvivingCount_at_firstOrderHalfLife` 中桥接 `ArrheniusInterface.firstOrderHalfLife`。",
+      "decision_en": "Imports and reuses `ChemLean.Kernel.Kinetics` (transitively `ChemLean.Kernel.Units`) from the shared kernel: uses `QuantityConvention` to declare the unit convention for the decay constant $\\lambda$ (`decayConstantConvention`), and bridges to `ArrheniusInterface.firstOrderHalfLife` in `meanSurvivingCount_at_firstOrderHalfLife`."
+    },
+    {
+      "decision_zh": "Mathlib v4.36.0 提供了二项分布的期望（`integral_of_hasLaw_binomial`）但尚未提供二项分布的方差，且未直接给出独立 Bernoulli 之和服从 `Bin(N, p)` 的定理；本工件在 `Proofs/BernoulliSum.lean` 与 `Proofs/Moments.lean` 中以完全通用、独立于衰变模型的测度论方式补足这两块基石，同时支持非同参数柱集分解以证明“相同衰变常数”必要性。",
+      "decision_en": "Mathlib v4.36.0 provides the mean of the binomial distribution (`integral_of_hasLaw_binomial`) but lacks its variance and a theorem that a sum of independent Bernoulli variables has law `Bin(N, p)`; this artifact supplies both foundations in `Proofs/BernoulliSum.lean` and `Proofs/Moments.lean` in full measure-theoretic generality independent of the decay model, and includes a heterogeneous-parameter cylinder decomposition to prove the necessity of a common decay constant."
+    },
+    {
+      "decision_zh": "点概率主定理 `card_decayCount_distribution` 以 `k : Fin (N + 1)` 精确对应卡片中的 $k=0,\\ldots,N$，同时在 `Proofs/Decay.lean` 中提供 `decayCount_prob_of_le`（$k\\le N$）与 `decayCount_prob_eq`（任意 $k\\in\\mathbb N$，当 $k>N$ 时自动为 $0$）及 `.real` 实数概率形式，便于下游关系分析调用。",
+      "decision_en": "The main point-probability theorem `card_decayCount_distribution` uses `k : Fin (N + 1)` to match $k=0,\\ldots,N$ in the card verbatim, while `Proofs/Decay.lean` also provides `decayCount_prob_of_le` ($k\\le N$), `decayCount_prob_eq` (arbitrary $k\\in\\mathbb N$, vanishing for $k>N$), and `.real` versions for downstream relation analysis."
+    }
+  ],
+  "units_conventions_zh": "衰变常数 $\\lambda$ 取倒数时间量纲（约定单位 s$^{-1}$，记录于 `decayConstantConvention`），流逝时间 $t$ 取与之匹配的同一时间单位（约定单位 s），乘积 $\\lambda t$ 无量纲；概率 $p=1-e^{-\\lambda t}$、存活概率 $e^{-\\lambda t}$、核素个数 $N$、衰变计数 $D(t)$、期望、方差与 Fano 因子均为无量纲量。Lean 中以实数 `ℝ` 和自然数 `ℕ` 表示，不做显式单位换算，也不涉及热力学参考态。",
+  "units_conventions_en": "The decay constant $\\lambda$ has inverse-time dimension (conventionally s$^{-1}$, recorded in `decayConstantConvention`), the elapsed time $t$ uses the matching time unit (conventionally s), and the product $\\lambda t$ is dimensionless; the probabilities $p=1-e^{-\\lambda t}$ and $e^{-\\lambda t}$, the initial count $N$, the decay count $D(t)$, the mean, the variance, and the Fano factor are all dimensionless. In Lean they are represented in `ℝ` and `ℕ` without explicit unit conversions, and no thermodynamic reference state is involved.",
+  "limitations": [
+    {
+      "limitation_zh": "本工件仅形式化卡片所述的确定性初始数量 $N$、相同常数衰变率 $\\lambda>0$、相互独立的单步指数衰变模型；不涵盖含时衰变率、非指数/非 Markov 生存过程、异质核素混合、放射性级联衰变链或随机初始核素数。",
+      "limitation_en": "This artifact formalizes only the card's single-step independent exponential-decay model with deterministic initial count $N$ and common constant rate $\\lambda>0$; it does not cover time-dependent rates, non-exponential/non-Markovian survival, mixtures of distinct nuclides, cascade decay chains, or a random initial count."
+    },
+    {
+      "limitation_zh": "遵循卡片范围，本工件不形式化大 $N$ 小 $p$ 条件下的 Poisson 极限定理或中心极限定理，也不建模实验计数中的探测器效率、死时间与本底噪声。",
+      "limitation_en": "In accordance with the card's scope, this artifact does not formalize the Poisson limit theorem or central limit theorem in the large-$N$, small-$p$ regime, nor does it model detector efficiency, dead time, or background counts."
+    },
+    {
+      "limitation_zh": "本工件从指数等待时间分布出发推导计数统计，不从量子隧穿（如 Gamow 模型）或微观核物理推导衰变常数 $\\lambda$ 的数值大小或指数衰变律本身。",
+      "limitation_en": "This artifact derives the counting statistics from exponential waiting-time laws and does not derive the value of the decay constant $\\lambda$ or the exponential decay law itself from quantum tunneling (such as the Gamow model) or microscopic nuclear physics."
+    }
+  ]
+}
