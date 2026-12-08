@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `ca14b88a04d23a7ce688af4ee43d44b1ddbfdd9f`
-- Generated from commit date: `2026-12-08T17:26:36+08:00`
-- Theories: 159
-- Accepted submissions: 113
+- Source commit: `e51a6c351247d99ddb47da86729c7ed07b4f31a1`
+- Generated from commit date: `2026-12-08T17:27:53+08:00`
+- Theories: 160
+- Accepted submissions: 114
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -1000,6 +1000,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_5347c2034b850db5c3f5535e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
+
+### TH-000164 · Hess定律与反应焓加和性
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_184ce50d4b63c67c7bba62fc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
