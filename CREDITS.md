@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `4c50e8558a5ae13a9ce99153bf16c9c2aadb00f5`
-- Generated from commit date: `2026-12-08T20:51:39+08:00`
-- Theories: 174
-- Accepted submissions: 128
+- Source commit: `e9568b324e8a21401f4ef25619e8550a5adca421`
+- Generated from commit date: `2026-12-08T21:04:01+08:00`
+- Theories: 175
+- Accepted submissions: 129
 - Accepted relation packages: 40
 
 ## Trust and verification
@@ -1009,6 +1009,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1912a29cf54ac289a452220a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
+
+### TH-000140 · 独立核衰变的二项统计
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8e9a5c6fb98732d87df74256` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 
 ### TH-000151 · Pólya–Burnside轨道计数与化学异构枚举
 
