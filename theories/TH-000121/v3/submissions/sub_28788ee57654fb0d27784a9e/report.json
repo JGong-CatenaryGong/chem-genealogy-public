@@ -1,0 +1,191 @@
+{
+  "theory_no": "TH-000121",
+  "theory_version": 3,
+  "task_id": "job_0b3930f012604849a1868de3",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "本工件把 TH-000121 的解析 van der Waals 方程实现为压力函数 $p=R T/(V_m-b)-a/V_m^2$，并用 Mathlib 的实数导数显式计算 $p$ 对 $V_m$ 的一阶、二阶偏导。临界点谓词 `VDW.IsCriticalPoint` 显式包含 $0<T$、$b<V_m$ 以及两个偏导为零。主定理 `VDW.vdw_critical_constants` 证明在 $V_c=3b$、$T_c=8a/(27Rb)$ 处存在水平拐点、$p_c=a/(27b^2)$ 且 $Z_c=3/8$；`VDW.vdw_critical_point_unique` 反向证明所述域内任何临界点都必须取这两个体积与温度值。证明通过通分、消去 $RT$、解线性方程完成，没有使用 Maxwell 构造或真实流体假设。具体见证 `VDW.witness_isCriticalPoint`、`VDW.witness_pressure_at_critical`、`VDW.witness_Zc` 在 $a=b=R=1$ 时检验结论确实非空且数值为 $V_c=3$、$T_c=8/27$、$p_c=1/27$、$Z_c=3/8$。",
+  "formalization_summary_en": "This artifact realises the analytic van der Waals equation of TH-000121 as the pressure function $p=R T/(V_m-b)-a/V_m^2$ and computes the first and second partial derivatives of $p$ with respect to $V_m$ explicitly using Mathlib real derivatives. The critical-point predicate `VDW.IsCriticalPoint` explicitly contains $0<T$, $b<V_m$, and the vanishing of both partial derivatives. The primary theorem `VDW.vdw_critical_constants` proves that at $V_c=3b$, $T_c=8a/(27Rb)$ the isotherm has a horizontal inflection, $p_c=a/(27b^2)$, and $Z_c=3/8$; `VDW.vdw_critical_point_unique` conversely proves that every critical point in the stated domain must have these volume and temperature values. The proof proceeds by clearing denominators, eliminating $RT$, and solving the resulting linear equation, with no Maxwell construction or real-fluid assumption. The concrete witnesses `VDW.witness_isCriticalPoint`, `VDW.witness_pressure_at_critical`, and `VDW.witness_Zc` check at $a=b=R=1$ that the result is non-vacuous and gives $V_c=3$, $T_c=8/27$, $p_c=1/27$, and $Z_c=3/8$.",
+  "main_result": {
+    "declaration": "VDW.vdw_critical_constants",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`C : PhysicalConstants`，因此气体常数满足 `0 < C.R`（A5）",
+      "`ha : 0 < a`（A1）与 `hb : 0 < b`（A2）",
+      "`IsCriticalPoint` 内部包含 `0 < T`、`b < V` 与两个偏导为零（A3、A4、A7）",
+      "压力函数是解析式 `p = R T/(V_m-b) - a/V_m^2`，在所需点可按实数导数求导（A6）"
+    ],
+    "assumptions_en": [
+      "`C : PhysicalConstants`, hence the gas constant satisfies `0 < C.R` (A5)",
+      "`ha : 0 < a` (A1) and `hb : 0 < b` (A2)",
+      "`IsCriticalPoint` contains `0 < T`, `b < V`, and the vanishing of both partial derivatives (A3, A4, A7)",
+      "the pressure function is the analytic expression `p = R T/(V_m-b) - a/V_m^2`, differentiable as a real function where derivatives are taken (A6)"
+    ],
+    "summary_zh": "证明解析 van der Waals 方程在 `V_c=3b`、`T_c=8a/(27Rb)` 处具有水平拐点，临界压力为 `a/(27b²)`，临界压缩因子为 `3/8`。",
+    "summary_en": "Proves that the analytic van der Waals equation has a horizontal inflection at `V_c=3b`, `T_c=8a/(27Rb)`, with critical pressure `a/(27b²)` and critical compressibility factor `3/8`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对一摩尔物质，$(p+a/V_m^2)(V_m-b)=RT$，其中 $a>0$、$b>0$、$V_m>b$，等价于 $p=RT/(V_m-b)-a/V_m^2$。",
+      "card_statement_en": "For one mole, $(p+a/V_m^2)(V_m-b)=RT$ with $a>0$, $b>0$, and $V_m>b$, equivalently $p=RT/(V_m-b)-a/V_m^2$.",
+      "lean_declaration": "VDW.vdWEquation_iff_pressure",
+      "mapping_zh": "`VDW.vdWEquation_iff_pressure` 断言在 `hV : V ≠ b` 下 `vdWEquation C a b p T V ↔ p = vdWPressure C a b T V`，其中 `vdWEquation` 就是 $(p+a/V_m^2)(V_m-b)=RT$，`vdWPressure` 就是 $RT/(V_m-b)-a/V_m^2$。",
+      "mapping_en": "`VDW.vdWEquation_iff_pressure` asserts, under `hV : V ≠ b`, that `vdWEquation C a b p T V ↔ p = vdWPressure C a b T V`, where `vdWEquation` is $(p+a/V_m^2)(V_m-b)=RT$ and `vdWPressure` is $RT/(V_m-b)-a/V_m^2$."
+    },
+    {
+      "card_statement_zh": "临界点由 $(\\partial p/\\partial V_m)_T=0$、$(\\partial^2p/\\partial V_m^2)_T=0$ 及正临界温度定义。",
+      "card_statement_en": "The critical point is defined by $(\\partial p/\\partial V_m)_T=0$ and $(\\partial^2p/\\partial V_m^2)_T=0$ with positive critical temperature.",
+      "lean_declaration": "VDW.IsCriticalPoint",
+      "mapping_zh": "`VDW.IsCriticalPoint C a b T V` 定义为 `0 < T ∧ b < V ∧ deriv (fun x => vdWPressure C a b T x) V = 0 ∧ deriv (deriv (fun x => vdWPressure C a b T x)) V = 0`，其中两个 `deriv` 分别是定温一阶与二阶偏导；`VDW.deriv_vdWPressure` 与 `VDW.deriv_deriv_vdWPressure` 把它们与显式公式对应。",
+      "mapping_en": "`VDW.IsCriticalPoint C a b T V` is defined as `0 < T ∧ b < V ∧ deriv (fun x => vdWPressure C a b T x) V = 0 ∧ deriv (deriv (fun x => vdWPressure C a b T x)) V = 0`, where the two `deriv` terms are the fixed-temperature first and second partial derivatives; `VDW.deriv_vdWPressure` and `VDW.deriv_deriv_vdWPressure` identify them with the explicit formulas."
+    },
+    {
+      "card_statement_zh": "求解得 $V_{m,c}=3b$、$T_c=8a/(27Rb)$、$p_c=a/(27b^2)$。",
+      "card_statement_en": "Solving gives $V_{m,c}=3b$, $T_c=8a/(27Rb)$, and $p_c=a/(27b^2)$.",
+      "lean_declaration": "VDW.vdw_critical_point_unique",
+      "mapping_zh": "`VDW.vdw_critical_point_unique` 证明任何 `IsCriticalPoint C a b T V` 都满足 `V = criticalVolume b` 和 `T = criticalTemperature C a b`，即 $V=3b$、$T=8a/(27Rb)$；`VDW.vdWPressure_at_critical` 进一步证明在 `(V_c,T_c)` 处压力等于 `criticalPressure a b = a/(27b^2)`。",
+      "mapping_en": "`VDW.vdw_critical_point_unique` proves that every `IsCriticalPoint C a b T V` satisfies `V = criticalVolume b` and `T = criticalTemperature C a b`, i.e. $V=3b$ and $T=8a/(27Rb)$; `VDW.vdWPressure_at_critical` further proves that the pressure at `(V_c,T_c)` equals `criticalPressure a b = a/(27b^2)`."
+    },
+    {
+      "card_statement_zh": "因而 $Z_c=p_cV_{m,c}/(RT_c)=3/8$。",
+      "card_statement_en": "Hence $Z_c=p_cV_{m,c}/(RT_c)=3/8$.",
+      "lean_declaration": "VDW.vdw_critical_compressibility_factor",
+      "mapping_zh": "`VDW.vdw_critical_compressibility_factor` 断言对任意 `0<a`、`0<b` 及 `C.R>0`，`criticalCompressibilityFactor C a b = 3/8`；定义 `criticalCompressibilityFactor` 正是 `p_c V_c /(R T_c)`。",
+      "mapping_en": "`VDW.vdw_critical_compressibility_factor` asserts that for every `0<a`, `0<b`, and `C.R>0`, `criticalCompressibilityFactor C a b = 3/8`; the definition `criticalCompressibilityFactor` is exactly `p_c V_c /(R T_c)`."
+    },
+    {
+      "card_statement_zh": "这些数值与临界拐点是解析 van der Waals 方程的性质；真实流体不必满足 $Z_c=3/8$，且未经修正的方程本身并不自动实现 Maxwell 相平衡构造。",
+      "card_statement_en": "These values and the critical inflection are properties of the analytic van der Waals equation; real fluids need not have $Z_c=3/8$, and the unmodified equation does not by itself enforce the Maxwell phase-equilibrium construction below $T_c$.",
+      "lean_declaration": "VDW.vdw_critical_constants",
+      "mapping_zh": "工件只对解析方程陈述并证明 `VDW.vdw_critical_constants`；真实流体与 Maxwell 构造属于卡片明确排除的非主张，没有对应的 Lean 定理，记录在 `premise_gaps` 的 applicability 项与 `limitations` 中。",
+      "mapping_en": "The artifact states and proves `VDW.vdw_critical_constants` only for the analytic equation; real fluids and the Maxwell construction are non-claims explicitly excluded by the card, have no corresponding Lean theorem, and are recorded in the applicability item of `premise_gaps` and in `limitations`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "VDW.witness_isCriticalPoint",
+      "kind": "concrete_witness",
+      "detail_zh": "在 `unitConstants`（$a=b=R=1$）下具体证明 `IsCriticalPoint C 1 1 (8/27) 3`，即 `0<8/27`、`1<3` 且两个 `deriv` 在 `V=3` 处都为零；这不是定义展开，而是主定理的实例。",
+      "detail_en": "At `unitConstants` ($a=b=R=1$) it concretely proves `IsCriticalPoint C 1 1 (8/27) 3`, i.e. `0<8/27`, `1<3`, and both `deriv` values vanish at `V=3`; this is an instance of the main theorem, not a definitional unfolding."
+    },
+    {
+      "check": "VDW.witness_pressure_at_critical",
+      "kind": "concrete_evaluation",
+      "detail_zh": "在 $a=b=R=1$ 时计算 `vdWPressure unitConstants 1 1 (8/27) 3 = 1/27`，验证临界压力公式确实给出非零有限值。",
+      "detail_en": "At $a=b=R=1$ it evaluates `vdWPressure unitConstants 1 1 (8/27) 3 = 1/27`, verifying that the critical-pressure formula gives a non-zero finite value."
+    },
+    {
+      "check": "VDW.witness_Zc",
+      "kind": "concrete_evaluation",
+      "detail_zh": "在 $a=b=R=1$ 时计算 `criticalCompressibilityFactor unitConstants 1 1 = 3/8`，验证普适值确实被具体模型取到。",
+      "detail_en": "At $a=b=R=1$ it evaluates `criticalCompressibilityFactor unitConstants 1 1 = 3/8`, verifying that the universal value is attained by a concrete model."
+    },
+    {
+      "check": "VDW.witness_Zc_ne_zero",
+      "kind": "non_vacuity",
+      "detail_zh": "证明见证模型的 $Z_c$ 不为零，因此 $Z_c=3/8$ 不是空洞的零值恒等式。",
+      "detail_en": "Proves that the witness model's $Z_c$ is non-zero, so $Z_c=3/8$ is not a vacuous zero-value identity."
+    },
+    {
+      "check": "VDW.witness_first_derivative_zero",
+      "kind": "derivative_check",
+      "detail_zh": "直接断言并证明 `deriv (fun V => vdWPressure unitConstants 1 1 (8/27) V) 3 = 0`，检查水平切线条件。",
+      "detail_en": "Directly states and proves `deriv (fun V => vdWPressure unitConstants 1 1 (8/27) V) 3 = 0`, checking the horizontal-tangent condition."
+    },
+    {
+      "check": "VDW.witness_second_derivative_zero",
+      "kind": "derivative_check",
+      "detail_zh": "直接断言并证明二阶导数在 `V=3` 处为零，检查拐点条件。",
+      "detail_en": "Directly states and proves that the second derivative vanishes at `V=3`, checking the inflection condition."
+    },
+    {
+      "check": "VDW.witness_equation_iff_pressure",
+      "kind": "equivalence_instance",
+      "detail_zh": "把乘积形式与压力形式的等价性实例化到见证临界态 $(p,T,V)=(1/27,8/27,3)$，确认等价命题在该点非空且可判定。",
+      "detail_en": "Instantiates the equivalence of product and pressure forms at the witness critical state $(p,T,V)=(1/27,8/27,3)$, confirming that the equivalence is non-vacuous and decidable there."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡没有显式写出 $R>0$。工件从 kernel 的 `PhysicalConstants` 取得气体常数，其字段 `R_pos : 0 < R` 携带这一物理前提；若使用不带正性的裸实数 $R$，$T_c=8a/(27Rb)$ 的求解还需要单独假设 $R\\ne 0$。",
+      "description_en": "The card does not explicitly state $R>0$. The artifact takes the gas constant from the kernel `PhysicalConstants`, whose field `R_pos : 0 < R` carries this physical premise; with a bare real $R$ lacking positivity, solving $T_c=8a/(27Rb)$ would require a separate assumption $R\\ne 0$.",
+      "affected_results": [
+        "VDW.vdw_critical_constants",
+        "VDW.vdw_critical_point_unique",
+        "VDW.vdw_critical_compressibility_factor",
+        "VDW.vdWPressure_at_critical"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡称方程为“解析 van der Waals 方程”，但没有逐条列出可微性。工件把压力取为显式实解析式，并用 Mathlib 的 `HasDerivAt`/`deriv` 在 $V_m\\ne b$、$V_m\\ne0$ 处计算导数；临界点 $V_c=3b>0$ 满足这些条件。若采用非解析或分段状态方程，临界点定义需要另外的导数存在性前提。",
+      "description_en": "The card calls the equation the 'analytic van der Waals equation' but does not list differentiability assumptions one by one. The artifact takes the pressure as the displayed real-analytic expression and computes derivatives with Mathlib `HasDerivAt`/`deriv` away from $V_m\\ne b$ and $V_m\\ne0$; the critical point $V_c=3b>0$ satisfies these conditions. For a non-analytic or piecewise equation of state, the critical-point definition would need separate derivative-existence premises.",
+      "affected_results": [
+        "VDW.IsCriticalPoint",
+        "VDW.vdw_critical_point_unique",
+        "VDW.vdw_critical_constants",
+        "VDW.deriv_deriv_vdWPressure"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "理论卡明确说明真实流体不必满足 $Z_c=3/8$，并说明未经修正的方程在 $T_c$ 以下不自动实现 Maxwell 相平衡构造。本工件只形式化解析状态方程内部的临界常数与拐点，不形式化真实流体比较、Maxwell 等面积构造、亚临界相分离或亚稳分支。",
+      "description_en": "The card explicitly says that real fluids need not satisfy $Z_c=3/8$ and that the unmodified equation does not by itself enforce the Maxwell phase-equilibrium construction below $T_c$. This artifact formalises only the critical constants and inflection inside the analytic equation of state; it does not formalise comparisons with real fluids, the Maxwell equal-area construction, subcritical phase separation, or metastable branches.",
+      "affected_results": [
+        "VDW.vdw_critical_constants",
+        "VDW.vdw_critical_compressibility_factor",
+        "VDW.vdWPressure_at_critical"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片使用一摩尔物质的摩尔体积 $V_m$、绝对温度与摩尔气体常数。工件采用一致 SI（Pa、m³ mol⁻¹、K、J mol⁻¹ K⁻¹），不使用标准态参考压力；$Z_c$ 作为纯数处理。该约定不影响代数结论，但换单位时必须一致换算 $a$、$b$、$R$。",
+      "description_en": "The card uses the molar volume $V_m$ of one mole, absolute temperature, and the molar gas constant. The artifact uses coherent SI (Pa, m³ mol⁻¹, K, J mol⁻¹ K⁻¹) and no standard-state reference pressure; $Z_c$ is treated as a pure number. This convention does not affect the algebraic conclusion, but $a$, $b$, and $R$ must be converted consistently when changing units.",
+      "affected_results": [
+        "VDW.vdWPressure",
+        "VDW.criticalPressure",
+        "VDW.criticalCompressibilityFactor"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "`vdWPressure` 以 `C : PhysicalConstants` 而不是裸 `R : ℝ` 为参数，从而复用 kernel 的 `R_pos`，并把 $R$ 的物理正性作为结构字段而非隐藏假设。",
+      "decision_en": "`vdWPressure` takes `C : PhysicalConstants` instead of a bare `R : ℝ`, reusing the kernel `R_pos` and treating the physical positivity of $R$ as a structure field rather than a hidden assumption."
+    },
+    {
+      "decision_zh": "`IsCriticalPoint` 把 `0 < T`、`b < V`、一阶导数为零、二阶导数为零四项都放入定义，与卡片“正临界温度 + 水平拐点”的表述一致；唯一性定理因此不需要额外的域假设。",
+      "decision_en": "`IsCriticalPoint` includes all four conditions `0 < T`, `b < V`, vanishing first derivative, and vanishing second derivative, matching the card's 'positive critical temperature plus horizontal inflection' formulation; the uniqueness theorem therefore needs no separate domain assumptions."
+    },
+    {
+      "decision_zh": "`criticalPressure` 定义为卡片给出的闭式 $a/(27b^2)$，而实际压力值由 `vdWPressure_at_critical` 证明等于它；这样临界常数的定义与状态方程的计算保持可区分，避免把结论藏进定义。",
+      "decision_en": "`criticalPressure` is defined as the card's closed form $a/(27b^2)$, while the actual pressure value is proved to equal it by `vdWPressure_at_critical`; this keeps the definition of the critical constant distinguishable from the equation-of-state computation and avoids hiding the conclusion in a definition."
+    },
+    {
+      "decision_zh": "`criticalCompressibilityFactor` 直接按 $p_cV_c/(RT_c)$ 定义；普适值 $3/8$ 是定理 `criticalCompressibilityFactor_eq` 的结论，而不是定义展开。",
+      "decision_en": "`criticalCompressibilityFactor` is defined directly as $p_cV_c/(RT_c)$; the universal value $3/8$ is the conclusion of the theorem `criticalCompressibilityFactor_eq`, not a definitional unfolding."
+    }
+  ],
+  "units_conventions_zh": "一致 SI：压力 Pa，摩尔体积 m³ mol⁻¹，温度 K，摩尔气体常数 J mol⁻¹ K⁻¹；$a$ 的单位为 Pa m⁶ mol⁻²，$b$ 的单位为 m³ mol⁻¹。$Z_c$ 无量纲。温度为绝对温度，不使用标准态参考压力。",
+  "units_conventions_en": "Coherent SI: pressure in Pa, molar volume in m³ mol⁻¹, temperature in K, molar gas constant in J mol⁻¹ K⁻¹; $a$ has units Pa m⁶ mol⁻² and $b$ has units m³ mol⁻¹. $Z_c$ is dimensionless. Temperature is absolute and no standard-state reference pressure is used.",
+  "limitations": [
+    {
+      "limitation_zh": "工件不形式化真实流体的 $Z_c$ 偏离 $3/8$ 的经验事实，也不建立与实验数据的比较。",
+      "limitation_en": "The artifact does not formalise the empirical fact that real fluids have $Z_c$ different from $3/8$, nor does it compare with experimental data."
+    },
+    {
+      "limitation_zh": "工件不实现 Maxwell 等面积构造或 $T<T_c$ 下的相平衡、相分离与亚稳分支。",
+      "limitation_en": "The artifact does not implement the Maxwell equal-area construction, phase equilibrium below $T_c$, phase separation, or metastable branches."
+    },
+    {
+      "limitation_zh": "工件只处理一摩尔、单组分、解析状态方程；不涉及混合物、多组分或非解析修正状态方程。",
+      "limitation_en": "The artifact treats only one mole of a one-component analytic equation of state; mixtures, multicomponent systems, and non-analytic corrected equations are not covered."
+    }
+  ]
+}
