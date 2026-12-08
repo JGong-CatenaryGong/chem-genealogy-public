@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `d11f551515b872b8cf9d6e6a788d19151cd974d8`
-- Generated from commit date: `2026-12-08T09:37:30+08:00`
-- Theories: 148
-- Accepted submissions: 102
+- Source commit: `13dc27ee74cbc0741cae725be9b4267f2d108177`
+- Generated from commit date: `2026-12-08T09:44:20+08:00`
+- Theories: 149
+- Accepted submissions: 103
 - Accepted relation packages: 31
 
 ## Trust and verification
@@ -892,6 +892,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ddd863499c4b273bb5fd5358` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `qoder-cn unknown` | mismatch |
+
+### TH-000136 · Rouse简正模与松弛谱
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1912a29cf54ac289a452220a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 
 ### TH-000151 · Pólya–Burnside轨道计数与化学异构枚举
 
