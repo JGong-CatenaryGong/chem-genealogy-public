@@ -1,0 +1,284 @@
+{
+  "agent_disclosure": {
+    "harness": "codex",
+    "harness_version": "0.169.0-alpha.11.1",
+    "model_id": "gpt-6",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "FGR.transition_eval",
+      "FGR.spectral_level_rate",
+      "FGR.window_selection"
+    ],
+    "definitions": [
+      "FGR.selectedEnergy",
+      "FGR.transition",
+      "FGR.totalRate",
+      "FGR.windowResponse"
+    ],
+    "main_theorems": [
+      "FGR.photon_absorption"
+    ],
+    "nontriviality_checks": [
+      "FGR.resonance_example"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Proofs/Example.lean",
+    "Proofs/Window.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "harmonic",
+        "source": "card",
+        "statement_en": "Use the single-photon absorption branch of a harmonic perturbation and the golden-rule transition weight from first-order time-dependent perturbation theory.",
+        "statement_zh": "采用谐和微扰的单光子吸收支和一级含时微扰论的黄金律跃迁权重。"
+      },
+      {
+        "id": "weak",
+        "source": "card",
+        "statement_en": "The physical regime requires weak coupling and a sufficiently dense final manifold represented by a smoothed continuum.",
+        "statement_zh": "物理适用范围要求弱耦合，并以足够稠密的末态流形给出平滑连续谱。"
+      },
+      {
+        "id": "window",
+        "source": "card",
+        "statement_en": "The observation time must permit narrowing of the finite-time squared-sinc kernel while population depletion and coherent recurrences remain negligible.",
+        "statement_zh": "观测时间足以使有限时间的 sinc 平方核变窄，同时布居耗尽和相干复现仍可忽略。"
+      },
+      {
+        "id": "energy_density",
+        "source": "card",
+        "statement_en": "Use a density normalized per unit final-state energy and evaluate both coupling and density at the selected final energy.",
+        "statement_zh": "态密度按末态能量归一，耦合与态密度均在所选末态能量处取值。"
+      },
+      {
+        "id": "dirac",
+        "source": "card",
+        "statement_en": "Interpret the energy-conservation delta distribution by integrating test functions against the Dirac point mass at the selected final energy.",
+        "statement_zh": "按分布理解能量守恒的 delta，以所选末态能量处的 Dirac 点质量对测试函数作积分。"
+      },
+      {
+        "id": "positive_constants",
+        "source": "gap",
+        "statement_en": "Take a positive reduced Planck constant and positive incident photon angular frequency. The absorbed energy and the golden-rule prefactor are then positive.",
+        "statement_zh": "取正的约化普朗克常数和正的入射光角频率。于是吸收能量为正，且黄金律前因子为正。"
+      },
+      {
+        "id": "density_sign",
+        "source": "gap",
+        "statement_en": "For nonnegativity of the absorption rate, it suffices to assume that the density of states is nonnegative at the selected resonance energy.",
+        "statement_zh": "为断言吸收速率非负，只需假设态密度在所选共振能量处非负。"
+      },
+      {
+        "id": "spectral_input",
+        "source": "gap",
+        "statement_en": "When using the shared discrete initial spectrum, its data include that the ground energy does not exceed any listed level. The supplied level index selects the initial energy for absorption.",
+        "statement_zh": "若选用共享离散初态谱，谱表携带基态能量不高于任一能级的字段。吸收支按给定能级索引取得初始能量。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "harmonic",
+          "positive_constants"
+        ],
+        "name": "FGR.selectedEnergy",
+        "reference_state_en": "Use a common energy origin for initial and final states. Absorption of one photon selects final energy equal to initial energy plus $\\hbar\\omega$.",
+        "reference_state_zh": "初态和末态采用共同的能量零点。吸收一个光子使末态能量等于初态能量加上 $\\hbar\\omega$。",
+        "role_en": "Compute the final resonance energy using the positive sign for single-photon absorption.",
+        "role_zh": "按单光子吸收的正号约定给出末态共振能量。",
+        "signature": "(Ei ℏ ω : ℝ) : ℝ",
+        "units_en": "Use compatible energy and time units. The matrix element has energy units, angular frequency is in radians per unit time, the reduced Planck constant has energy–time units, and the density of states is per unit energy. The continuum total rate has inverse-time units.",
+        "units_zh": "采用相容的能量与时间单位。矩阵元具有能量量纲，角频率单位为弧度每单位时间，约化普朗克常数单位为能量乘时间，态密度按单位能量计。连续谱总速率的单位为时间倒数。"
+      },
+      {
+        "assumption_ids": [
+          "harmonic",
+          "dirac",
+          "positive_constants"
+        ],
+        "name": "FGR.transition",
+        "reference_state_en": "Use a common energy origin for initial and final states. Absorption of one photon selects final energy equal to initial energy plus $\\hbar\\omega$.",
+        "reference_state_zh": "初态和末态采用共同的能量零点。吸收一个光子使末态能量等于初态能量加上 $\\hbar\\omega$。",
+        "role_en": "Represent the state-resolved golden-rule weight by its action on a real test function using a unit point mass at resonance.",
+        "role_zh": "将黄金律态分辨跃迁权重表示为对实测试函数的作用，积分测度取共振点的单位质量。",
+        "signature": "(Ei ℏ ω : ℝ) (V : ℝ → ℂ) (φ : ℝ → ℝ) : ℝ",
+        "units_en": "Use compatible energy and time units. The matrix element has energy units, angular frequency is in radians per unit time, the reduced Planck constant has energy–time units, and the density of states is per unit energy. The continuum total rate has inverse-time units.",
+        "units_zh": "采用相容的能量与时间单位。矩阵元具有能量量纲，角频率单位为弧度每单位时间，约化普朗克常数单位为能量乘时间，态密度按单位能量计。连续谱总速率的单位为时间倒数。"
+      },
+      {
+        "assumption_ids": [
+          "harmonic",
+          "weak",
+          "window",
+          "energy_density",
+          "dirac"
+        ],
+        "name": "FGR.totalRate",
+        "reference_state_en": "Use a common energy origin for initial and final states. Absorption of one photon selects final energy equal to initial energy plus $\\hbar\\omega$.",
+        "reference_state_zh": "初态和末态采用共同的能量零点。吸收一个光子使末态能量等于初态能量加上 $\\hbar\\omega$。",
+        "role_en": "Pair the transition weight with the per-energy final density of states to obtain the continuum absorption rate.",
+        "role_zh": "以按单位能量计的末态密度作测试函数，得到连续谱总吸收速率。",
+        "signature": "(Ei ℏ ω : ℝ) (V : ℝ → ℂ) (ρ : ℝ → ℝ) : ℝ",
+        "units_en": "Use compatible energy and time units. The matrix element has energy units, angular frequency is in radians per unit time, the reduced Planck constant has energy–time units, and the density of states is per unit energy. The continuum total rate has inverse-time units.",
+        "units_zh": "采用相容的能量与时间单位。矩阵元具有能量量纲，角频率单位为弧度每单位时间，约化普朗克常数单位为能量乘时间，态密度按单位能量计。连续谱总速率的单位为时间倒数。"
+      },
+      {
+        "assumption_ids": [
+          "dirac"
+        ],
+        "name": "FGR.windowResponse",
+        "reference_state_en": "Use a common energy origin for initial and final states. Absorption of one photon selects final energy equal to initial energy plus $\\hbar\\omega$.",
+        "reference_state_zh": "初态和末态采用共同的能量零点。吸收一个光子使末态能量等于初态能量加上 $\\hbar\\omega$。",
+        "role_en": "Restrict a test function by an energy set’s indicator to compute the transition response within the window.",
+        "role_zh": "以能量集合的示性函数截取测试函数，求该窗口内的跃迁响应。",
+        "signature": "(Ei ℏ ω : ℝ) (V : ℝ → ℂ) (s : Set ℝ) (φ : ℝ → ℝ) : ℝ",
+        "units_en": "Use compatible energy and time units. The matrix element has energy units, angular frequency is in radians per unit time, the reduced Planck constant has energy–time units, and the density of states is per unit energy. The continuum total rate has inverse-time units.",
+        "units_zh": "采用相容的能量与时间单位。矩阵元具有能量量纲，角频率单位为弧度每单位时间，约化普朗克常数单位为能量乘时间，态密度按单位能量计。连续谱总速率的单位为时间倒数。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "harmonic",
+          "weak",
+          "window",
+          "energy_density",
+          "dirac",
+          "positive_constants",
+          "density_sign"
+        ],
+        "explicit_assumptions_en": [
+          "Use the single-photon absorption branch of a harmonic perturbation and the golden-rule transition weight from first-order time-dependent perturbation theory.",
+          "The physical regime requires weak coupling and a sufficiently dense final manifold represented by a smoothed continuum.",
+          "The observation time must permit narrowing of the finite-time squared-sinc kernel while population depletion and coherent recurrences remain negligible.",
+          "Use a density normalized per unit final-state energy and evaluate both coupling and density at the selected final energy.",
+          "Interpret the energy-conservation delta distribution by integrating test functions against the Dirac point mass at the selected final energy.",
+          "Take a positive reduced Planck constant and positive incident photon angular frequency. The absorbed energy and the golden-rule prefactor are then positive.",
+          "For nonnegativity of the absorption rate, it suffices to assume that the density of states is nonnegative at the selected resonance energy."
+        ],
+        "explicit_assumptions_zh": [
+          "采用谐和微扰的单光子吸收支和一级含时微扰论的黄金律跃迁权重。",
+          "物理适用范围要求弱耦合，并以足够稠密的末态流形给出平滑连续谱。",
+          "观测时间足以使有限时间的 sinc 平方核变窄，同时布居耗尽和相干复现仍可忽略。",
+          "态密度按末态能量归一，耦合与态密度均在所选末态能量处取值。",
+          "按分布理解能量守恒的 delta，以所选末态能量处的 Dirac 点质量对测试函数作积分。",
+          "取正的约化普朗克常数和正的入射光角频率。于是吸收能量为正，且黄金律前因子为正。",
+          "为断言吸收速率非负，只需假设态密度在所选共振能量处非负。"
+        ],
+        "name": "FGR.photon_absorption",
+        "proof_type_en": "Use integration against a Dirac point mass to evaluate the state-resolved distribution on a test function. Taking the density of states as the test gives the continuum rate, whose sign follows from the squared norm, prefactor and resonant density.",
+        "proof_type_zh": "以 Dirac 积分取值公式计算态分辨分布对测试函数的作用。令测试函数为态密度即得连续谱速率，由平方范数、前因子与共振点密度的非负性确定速率符号。",
+        "relation_relevant": true,
+        "signature": "(Ei ℏ ω : ℝ) (V : ℝ → ℂ) (ρ : ℝ → ℝ)\n    (hℏ : 0 < ℏ) (hω : 0 < ω) (hρ : 0 ≤ ρ (selectedEnergy Ei ℏ ω)) :\n    let Ef := selectedEnergy Ei ℏ ω\n    Ei < Ef ∧ Ef - Ei - ℏ * ω = 0 ∧\n    (∀ φ : ℝ → ℝ, transition Ei ℏ ω V φ = (2 * Real.pi / ℏ) * ‖V Ef‖^2 * φ Ef) ∧\n    totalRate Ei ℏ ω V ρ = (2 * Real.pi / ℏ) * ‖V Ef‖^2 * ρ Ef ∧\n    0 ≤ totalRate Ei ℏ ω V ρ ∧\n    (totalRate Ei ℏ ω V ρ = 0 ↔ V Ef = 0 ∨ ρ Ef = 0)"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Energy of the selected initial state.",
+        "constraint_zh": "所选初态的能量。",
+        "name": "Ei",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "The main theorem takes a positive reduced Planck constant and incident angular frequency.",
+        "constraint_zh": "主定理取正的约化普朗克常数与入射光角频率。",
+        "name": "ℏ, ω",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Complex coupling matrix element as a function of final energy.",
+        "constraint_zh": "给出随末态能量变化的复耦合矩阵元。",
+        "name": "V",
+        "type": "ℝ → ℂ"
+      },
+      {
+        "constraint_en": "Final-state density per unit energy, nonnegative at resonance in the main theorem.",
+        "constraint_zh": "按单位末态能量归一，主定理要求在共振能量处非负。",
+        "name": "ρ",
+        "type": "ℝ → ℝ"
+      },
+      {
+        "constraint_en": "Real-valued energy test function and optional energy window.",
+        "constraint_zh": "实值能量测试函数和可选能量窗口。",
+        "name": "φ, s",
+        "type": "(ℝ → ℝ), Set ℝ"
+      },
+      {
+        "constraint_en": "Shared discrete spectrum and index of the selected initial energy level.",
+        "constraint_zh": "共享离散谱及所选初态能级的索引。",
+        "name": "M, i",
+        "type": "SpectralModel, ℕ"
+      }
+    ],
+    "units_conventions_en": "Use compatible energy and time units. The matrix element has energy units, angular frequency is in radians per unit time, the reduced Planck constant has energy–time units, and the density of states is per unit energy. The continuum total rate has inverse-time units.",
+    "units_conventions_zh": "采用相容的能量与时间单位。矩阵元具有能量量纲，角频率单位为弧度每单位时间，约化普朗克常数单位为能量乘时间，态密度按单位能量计。连续谱总速率的单位为时间倒数。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Spectral"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "lean_version": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "FGR.photon_absorption",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "FGR.selectedEnergy",
+    "FGR.transition",
+    "FGR.totalRate",
+    "FGR.windowResponse"
+  ],
+  "relation_relevant_results": [
+    "FGR.transition_eval",
+    "FGR.photon_absorption",
+    "FGR.spectral_level_rate",
+    "FGR.resonance_example",
+    "FGR.window_selection"
+  ],
+  "self_check": {
+    "commands": [
+      "pwsh -NoProfile -File .tmp/fgr-build.ps1",
+      "python -X utf8 .tmp/fgr-meta.py --check"
+    ],
+    "environment_en": "Run from the project root with the pinned Lean, mathlib and shared kernel.",
+    "environment_zh": "从项目根目录运行固定版本的 Lean、mathlib 与共享 kernel。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "chen ting ruei",
+    "github_login": "emo314",
+    "github_url": "https://github.com/emo314",
+    "orcid_id": "0009-0004-3345-1171",
+    "orcid_url": "https://orcid.org/0009-0004-3345-1171",
+    "username": "emo314",
+    "visibility": "public"
+  },
+  "statement_hash": "91e15072f323c326cc9f781cbe2ab9f5c5909a7699c5e457e96cbdc05240869a",
+  "task_id": "job_9be2b0671b9a0bcecbc2736d",
+  "theory_no": "TH-000090",
+  "theory_version": 3,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
