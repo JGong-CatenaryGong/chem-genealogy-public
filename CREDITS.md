@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a89a07d3dea131237175c602646b6ddc5a4a3694`
-- Generated from commit date: `2026-12-08T08:27:28+08:00`
-- Theories: 141
-- Accepted submissions: 95
+- Source commit: `7e596f7be50b853a2f7ebba30e19bb3faaadc3cc`
+- Generated from commit date: `2026-12-08T08:27:50+08:00`
+- Theories: 142
+- Accepted submissions: 96
 - Accepted relation packages: 29
 
 ## Trust and verification
@@ -802,6 +802,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_09c3db005db81d57dfbe0df3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000121 · van der Waals状态方程与临界点常数
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_28788ee57654fb0d27784a9e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000123 · Boltzmann–Gibbs统计熵
 
