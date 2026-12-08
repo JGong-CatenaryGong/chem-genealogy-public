@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `327502c75b3cf9283cac3583b1be43b8e4a0ff11`
-- Generated from commit date: `2026-12-08T17:49:00+08:00`
-- Theories: 164
-- Accepted submissions: 118
+- Source commit: `21cd489491cad5795985f114c5cfd5ad9dfe0c50`
+- Generated from commit date: `2026-12-08T17:52:22+08:00`
+- Theories: 165
+- Accepted submissions: 119
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -1036,6 +1036,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_855902fb9a7ff6ed1b35e07c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000166 · Beer–Lambert吸收定律与吸光度加和性
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_26611ac76dd4a25e93162266` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 
 ### TH-000170 · Debye–Hückel极限定律与离子强度
 
