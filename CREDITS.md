@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `dab1a31748943110c53aa9935593b2a861d385ae`
-- Generated from commit date: `2026-12-08T17:37:52+08:00`
-- Theories: 163
-- Accepted submissions: 117
+- Source commit: `327502c75b3cf9283cac3583b1be43b8e4a0ff11`
+- Generated from commit date: `2026-12-08T17:49:00+08:00`
+- Theories: 164
+- Accepted submissions: 118
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -973,6 +973,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ce81fad66d7b7c212f57d974` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000157 · 无限深方势阱中的粒子
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ee67700ae4ccfa83b60a5fb0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 
 ### TH-000159 · Pauli不相容原理
 
