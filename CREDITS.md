@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `9247de6a9bc263529229bd0ec52b39642b7711c1`
-- Generated from commit date: `2026-12-08T09:26:53+08:00`
-- Theories: 147
-- Accepted submissions: 101
+- Source commit: `d11f551515b872b8cf9d6e6a788d19151cd974d8`
+- Generated from commit date: `2026-12-08T09:37:30+08:00`
+- Theories: 148
+- Accepted submissions: 102
 - Accepted relation packages: 31
 
 ## Trust and verification
@@ -82,6 +82,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_86cf7004538de7bba057951e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.3-Flash` | `zcode 4.1.2` | mismatch |
+
+### TH-000008 · Landau–Zener 跃迁
+
+- Version: 3
+- Theory card credit: {"mode": "named", "name": "chem-genealogy corpus"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_609d9e8e9d1268b24f54ea19` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `qoder-cn unknown` | mismatch |
 
 ### TH-000009 · Marcus 反应理论
 
