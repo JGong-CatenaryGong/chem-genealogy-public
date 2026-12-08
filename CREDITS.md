@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `c5e4fcb7261dbefc365c88428efdd1c4de3db4da`
-- Generated from commit date: `2026-12-08T19:46:04+08:00`
-- Theories: 169
-- Accepted submissions: 123
+- Source commit: `bce985a3964bec3b4163fabeed7bea93da966290`
+- Generated from commit date: `2026-12-08T19:48:59+08:00`
+- Theories: 170
+- Accepted submissions: 124
 - Accepted relation packages: 38
 
 ## Trust and verification
@@ -1090,6 +1090,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_139d6d40c08c4e1b1fa8fde7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000171 · 理想逐步聚合的Carothers方程
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f6dda921a63db07d1081750c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `codebuddy unknown` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
