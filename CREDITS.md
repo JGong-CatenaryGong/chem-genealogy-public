@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `8ff347a425b24dfb500f05275b2440ee3a884112`
-- Generated from commit date: `2026-12-08T19:44:10+08:00`
-- Theories: 168
-- Accepted submissions: 122
+- Source commit: `c5e4fcb7261dbefc365c88428efdd1c4de3db4da`
+- Generated from commit date: `2026-12-08T19:46:04+08:00`
+- Theories: 169
+- Accepted submissions: 123
 - Accepted relation packages: 38
 
 ## Trust and verification
@@ -703,6 +703,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3f289519daa44883c7873701` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000092 · 光学Bloch方程的稳态饱和
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_3767bcfcac602148eadb49c3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 
 ### TH-000094 · Jaynes–Cummings缀饰态与真空Rabi劈裂
 
