@@ -1,0 +1,672 @@
+{
+  "abbreviation": "TISE",
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.2.2-rc.5",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "40 public theorems audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe.",
+    "audit_result_zh": "40 个公开定理经 `#print axioms` 审计，只依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "TISE.reducedPlanck_pos",
+      "TISE.reducedPlanck_ne_zero",
+      "TISE.singleValued_iff",
+      "TISE.phase_eq_card",
+      "TISE.phase_zero",
+      "TISE.phase_norm",
+      "TISE.phase_normSq",
+      "TISE.phase_ne_zero",
+      "TISE.phase_hasDerivAt",
+      "TISE.phase_time_deriv",
+      "TISE.exp_neg_pi_I",
+      "TISE.phase_pi_ne_one",
+      "TISE.spatialHamiltonian_smul",
+      "TISE.deriv_stationary_time",
+      "TISE.admissible_iff",
+      "TISE.allowedEnergy_iff",
+      "TISE.constant_not_eigen_free",
+      "TISE.freeEnergy_pos",
+      "TISE.freeWave_hasDerivAt",
+      "TISE.freeWave_deriv",
+      "TISE.freeWave_second_deriv",
+      "TISE.freeWave_ne_zero",
+      "TISE.freeSuperposition_zero",
+      "TISE.freeSuperposition_density_zero",
+      "TISE.freeSuperposition_density_pi"
+    ],
+    "definitions": [
+      "TISE.reducedPlanck",
+      "TISE.kineticCoefficient",
+      "TISE.spatialHamiltonian",
+      "TISE.TISEEigen",
+      "TISE.phase",
+      "TISE.stationaryWavefunction",
+      "TISE.density",
+      "TISE.SolvesTDSE",
+      "TISE.SingleValued",
+      "TISE.Admissible",
+      "TISE.Eigenfunction",
+      "TISE.AllowedEnergy",
+      "TISE.freeWave",
+      "TISE.freeEnergy",
+      "TISE.freeSuperposition"
+    ],
+    "main_theorems": [
+      "TISE.tise_main",
+      "TISE.tdse_iff_tise",
+      "TISE.density_stationary",
+      "TISE.density_time_independent",
+      "TISE.stationary_density_deriv_zero",
+      "TISE.allowed_energy_statement",
+      "TISE.superposition_statement",
+      "TISE.superposition_not_stationary",
+      "TISE.freeWave_eigen",
+      "TISE.freeWave_eigenfunction",
+      "TISE.constant_eigen_free",
+      "TISE.phase_satisfies",
+      "TISE.phase_pi"
+    ],
+    "nontriviality_checks": [
+      "TISE.phase_pi_ne_one",
+      "TISE.freeSuperposition_density_zero",
+      "TISE.freeSuperposition_density_pi",
+      "TISE.constant_not_eigen_free",
+      "TISE.freeWave_eigen"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "States are one-dimensional wavefunctions $\\Psi:\\mathbb{R}\\times\\mathbb{R}\\to\\mathbb{C}$; a stationary state takes the product form $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$ with $\\psi:\\mathbb{R}\\to\\mathbb{C}$.",
+        "statement_zh": "状态是一维波函数 $\\Psi:\\mathbb{R}\\times\\mathbb{R}\\to\\mathbb{C}$；定态取乘积形式 $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$，其中 $\\psi:\\mathbb{R}\\to\\mathbb{C}$。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The potential $V:\\mathbb{R}\\to\\mathbb{R}$ is time independent; the mass $m$ is a positive real number (physical model), and the Hamiltonian is $\\hat H=-\\hbar^2(2m)^{-1}d^2/dx^2+V(x)$.",
+        "statement_zh": "势场 $V:\\mathbb{R}\\to\\mathbb{R}$ 不含时；质量 $m$ 为正实数（物理模型），Hamilton 量为 $\\hat H=-\\hbar^2(2m)^{-1}d^2/dx^2+V(x)$。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The reduced Planck constant is given by the kernel `PhysicalConstants.h` via $\\hbar=h/(2\\pi)$, and `h > 0` guarantees $\\hbar>0$.",
+        "statement_zh": "约化 Planck 常量由 kernel 的 `PhysicalConstants.h` 按 $\\hbar=h/(2\\pi)$ 给出，`h > 0` 保证 $\\hbar>0$。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "The card requires only the 'appropriate boundary conditions' without specifying them; the formalization carries the boundary condition as an explicit parameter `bc : (ℝ → ℂ) → Prop` in `Admissible`, so every admissibility statement is relative to the chosen `bc`.",
+        "statement_zh": "理论卡只要求“相应的边界条件”，未指定具体边界条件；形式化把边界条件作为显式参数 `bc : (ℝ → ℂ) → Prop` 放入 `Admissible`，因此所有许可性陈述都相对于所选 `bc` 成立。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "The artifact does not develop the domain and self-adjoint extension theory of unbounded differential operators; the Hamiltonian is formalized pointwise with Lean's total derivative `deriv` (which is `0` at non-differentiable points), agreeing with the usual differential expression for classical twice-differentiable solutions.",
+        "statement_zh": "本工件不发展无界微分算子的定义域与自伴扩张理论；Hamilton 量以 Lean 全导数 `deriv` 逐点形式化（在不可导点取 `0`），对经典二次可微解与通常的微分表达式一致。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "Admissible bound-state solutions must be single-valued, continuous, square integrable and satisfy the appropriate boundary conditions; this is formalized as `Admissible bc ψ`, with square integrability given by `MeasureTheory.Integrable (fun x => ‖ψ x‖^2)`.",
+        "statement_zh": "许可的束缚态解必须单值、连续、平方可积，并满足相应边界条件；形式化为 `Admissible bc ψ`，其中平方可积性为 `MeasureTheory.Integrable (fun x => ‖ψ x‖^2)`。"
+      },
+      {
+        "id": "A7",
+        "source": "gap",
+        "statement_en": "The non-stationarity witness uses the free plane wave $e^{ikx}$ and the constant state, which belong to the continuous spectrum and are not square-integrable bound states; the conclusion concerns the values of the probability density at different times and does not depend on normalizability.",
+        "statement_zh": "非定态性见证使用自由粒子平面波 $e^{ikx}$ 与常数态，它们属于连续谱、不是平方可积的束缚态；该结论只涉及概率密度在不同时刻的取值，不依赖可归一化性。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "TISE.reducedPlanck",
+        "role_en": "The reduced Planck constant $\\hbar=h/(2\\pi)$ derived from the shared kernel `PhysicalConstants`; `TISE.reducedPlanck_pos` gives positivity and `TISE.reducedPlanck_ne_zero` gives non-vanishing.",
+        "role_zh": "由共享 kernel `PhysicalConstants` 导出的约化 Planck 常量 $\\hbar=h/(2\\pi)$；`TISE.reducedPlanck_pos` 给出正性，`TISE.reducedPlanck_ne_zero` 给出非零性。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ,  reducedPlanck C = C.h / (2 * Real.pi)",
+        "units_en": "Action units $\\mathrm{J\\,s}$ (represented as $\\mathbb{R}$).",
+        "units_zh": "作用量单位 $\\mathrm{J\\,s}$（以 $\\mathbb{R}$ 表示）。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "name": "TISE.kineticCoefficient",
+        "role_en": "The kinetic coefficient $-\\hbar^2/(2m)$ of the one-dimensional Hamiltonian. The physical model assumes $m>0$; the theorems themselves hold for every real `m` (see `premise_gaps`).",
+        "role_zh": "一维 Hamilton 量的动能系数 $-\\hbar^2/(2m)$。物理模型假定 $m>0$；定理本身对任意实数 `m` 成立（见 `premise_gaps`）。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → ℝ,  kineticCoefficient C m = -(reducedPlanck C)^2 / (2 * m)",
+        "units_en": "Energy per length squared, $\\mathrm{J\\,m^{-2}}$ (represented as $\\mathbb{R}$).",
+        "units_zh": "能量除以长度平方，$\\mathrm{J\\,m^{-2}}$（数值形式为 $\\mathbb{R}$）。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A5"
+        ],
+        "name": "TISE.spatialHamiltonian",
+        "role_en": "Pointwise action of the time-independent Hamiltonian $\\hat H=-\\hbar^2(2m)^{-1}d^2/dx^2+V(x)$ on a wavefunction, the concrete implementation of the one-dimensional differential operator.",
+        "role_zh": "不含时 Hamilton 量 $\\hat H=-\\hbar^2(2m)^{-1}d^2/dx^2+V(x)$ 对波函数的逐点作用，是一维微分算子的具体实现。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → (ℝ → ℝ) → (ℝ → ℂ) → ℝ → ℂ,  spatialHamiltonian C m V ψ = fun x => (kineticCoefficient C m : ℂ) * deriv (deriv ψ) x + (V x : ℂ) * ψ x",
+        "units_en": "Wavefunctions are normalized in $\\mathrm{m^{-1/2}}$ and the Hamiltonian action has units $\\mathrm{J\\,m^{-1/2}}$; only the formal action is encoded, with no extra unit conversion.",
+        "units_zh": "输入与输出波函数按 $\\mathrm{m^{-1/2}}$ 归一化，Hamilton 量作用值单位 $\\mathrm{J\\,m^{-1/2}}$；仅作形式作用，不引入额外单位换算。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "name": "TISE.TISEEigen",
+        "role_en": "Pointwise predicate for the time-independent Schrödinger equation $\\hat H\\psi=E\\psi$; `TISE.tdse_iff_tise` proves it is exactly equivalent to the time-dependent equation for the product ansatz.",
+        "role_zh": "定态 Schrödinger 方程 $\\hat H\\psi=E\\psi$ 的逐点谓词；`TISE.tdse_iff_tise` 证明它与乘积形式的含时方程精确等价。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → (ℝ → ℝ) → (ℝ → ℂ) → ℝ → Prop,  TISEEigen C m V ψ E = ∀ x, spatialHamiltonian C m V ψ x = (E : ℂ) * ψ x",
+        "units_en": "Energy `E` in $\\mathrm{J}$, wavefunction in $\\mathrm{m^{-1/2}}$.",
+        "units_zh": "能量 `E` 单位 $\\mathrm{J}$，波函数按 $\\mathrm{m^{-1/2}}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "TISE.phase",
+        "role_en": "The stationary phase factor $e^{-iEt/\\hbar}$; `TISE.phase_eq_card` gives the card's written form, `TISE.phase_norm` proves unit modulus, and `TISE.phase_satisfies` proves $i\\hbar\\varphi'=E\\varphi$.",
+        "role_zh": "定态相位因子 $e^{-iEt/\\hbar}$；`TISE.phase_eq_card` 给出理论卡中的书写形式，`TISE.phase_norm` 证明其模为 $1$，`TISE.phase_satisfies` 证明 $i\\hbar\\varphi'=E\\varphi$。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → ℝ → ℂ,  phase C E t = Complex.exp (-((E : ℂ) * (t : ℂ) / (reducedPlanck C : ℂ)) * Complex.I)",
+        "units_en": "Dimensionless (phase).",
+        "units_zh": "无量纲（相位）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "TISE.stationaryWavefunction",
+        "role_en": "The stationary state $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$, the product form used in the theory card.",
+        "role_zh": "定态波函数 $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$，即理论卡中的乘积形式。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → (ℝ → ℂ) → ℝ → ℝ → ℂ,  stationaryWavefunction C E ψ = fun x t => ψ x * phase C E t",
+        "units_en": "Wavefunction units $\\mathrm{m^{-1/2}}$; the phase is dimensionless.",
+        "units_zh": "波函数单位 $\\mathrm{m^{-1/2}}$；相位无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "TISE.density",
+        "role_en": "The probability density $|\\Psi(x,t)|^2$, valued in $\\mathbb{R}$; `TISE.density_stationary` proves that the density of a stationary state equals $|\\psi(x)|^2$.",
+        "role_zh": "概率密度 $|\\Psi(x,t)|^2$，取值于 $\\mathbb{R}$；`TISE.density_stationary` 证明定态的密度等于 $|\\psi(x)|^2$。",
+        "signature": "(ℝ → ℝ → ℂ) → ℝ → ℝ → ℝ,  density Ψ x t = Complex.normSq (Ψ x t)",
+        "units_en": "Probability density in $\\mathrm{m^{-1}}$.",
+        "units_zh": "概率密度 $\\mathrm{m^{-1}}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "name": "TISE.SolvesTDSE",
+        "role_en": "The time-dependent Schrödinger equation $i\\hbar\\,\\partial_t\\Psi=\\hat H\\Psi$ for a time-independent potential, stated pointwise with the real-time `deriv`; the spatial derivatives act on time slices and the time derivative on the state family.",
+        "role_zh": "不含时势场下的含时 Schrödinger 方程 $i\\hbar\\,\\partial_t\\Psi=\\hat H\\Psi$，以实时间 `deriv` 逐点陈述；空间导数作用于时间切片，时间导数作用在状态族上。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → (ℝ → ℝ) → (ℝ → ℝ → ℂ) → Prop,  SolvesTDSE C m V Ψ = ∀ x t, Complex.I * (reducedPlanck C : ℂ) * deriv (fun s => Ψ x s) t = spatialHamiltonian C m V (fun y => Ψ y t) x",
+        "units_en": "Time in $\\mathrm{s}$, energy in $\\mathrm{J}$, wavefunction in $\\mathrm{m^{-1/2}}$.",
+        "units_zh": "时间 $\\mathrm{s}$，能量 $\\mathrm{J}$，波函数 $\\mathrm{m^{-1/2}}$。"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "name": "TISE.SingleValued",
+        "role_en": "Single-valuedness of a wavefunction. It holds automatically for a function `ℝ → ℂ`, as recorded by `TISE.singleValued_iff`, so this condition introduces no extra mathematical content.",
+        "role_zh": "波函数的单值性。对函数 `ℝ → ℂ` 它自动成立，`TISE.singleValued_iff` 明确记录这一事实，因此该条件不引入额外数学内容。",
+        "signature": "(ℝ → ℂ) → Prop,  SingleValued ψ = ∀ x, ∃! z : ℂ, ψ x = z",
+        "units_en": "Unitless (logical predicate).",
+        "units_zh": "无单位（逻辑谓词）。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A6"
+        ],
+        "name": "TISE.Admissible",
+        "role_en": "Admissibility structure for bound states: single-valued, continuous, square integrable on $\\mathbb{R}$ (`MeasureTheory.Integrable (fun x => ‖ψ x‖^2)`), and satisfying the model-specific boundary condition `bc`. `TISE.admissible_iff` provides the unpacking equivalence.",
+        "role_zh": "束缚态许可性结构：单值、连续、在 $\\mathbb{R}$ 上平方可积（`MeasureTheory.Integrable (fun x => ‖ψ x‖^2)`），并满足模型相关的边界条件 `bc`。`TISE.admissible_iff` 提供解包等价。",
+        "signature": "((ℝ → ℂ) → Prop) → (ℝ → ℂ) → Prop,  structure with fields single_valued, continuous, square_integrable, boundary",
+        "units_en": "The square-integrability integral is in $\\mathrm{m^{-1}}$ (density integrated over length).",
+        "units_zh": "平方可积性的积分单位 $\\mathrm{m^{-1}}$（密度对长度的积分）。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A5"
+        ],
+        "name": "TISE.Eigenfunction",
+        "role_en": "A genuine eigenfunction: a non-zero solution of the time-independent equation. The non-vanishing condition excludes the trivial zero solution, which would otherwise make every `E` an eigenvalue.",
+        "role_zh": "真正的本征函数：定态方程的非零解。非零条件排除平凡零解，否则任何 `E` 都会成为本征值。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → (ℝ → ℝ) → (ℝ → ℂ) → ℝ → Prop,  Eigenfunction C m V ψ E = TISEEigen C m V ψ E ∧ ψ ≠ 0",
+        "units_en": "Same as `TISEEigen`.",
+        "units_zh": "同 `TISEEigen`。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A6"
+        ],
+        "name": "TISE.AllowedEnergy",
+        "role_en": "Allowed energy: there exists an admissible eigenfunction with energy `E`. This formalizes the card's statement that the allowed energies are precisely those `E` for which such an admissible eigenfunction exists.",
+        "role_zh": "许可能量：存在能量为 `E` 的许可本征函数。这是理论卡“许可能量恰为存在许可本征函数的 `E`”的形式化定义。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → (ℝ → ℝ) → ((ℝ → ℂ) → Prop) → ℝ → Prop,  AllowedEnergy C m V bc E = ∃ ψ, Admissible bc ψ ∧ Eigenfunction C m V ψ E",
+        "units_en": "Energy in $\\mathrm{J}$.",
+        "units_zh": "能量 $\\mathrm{J}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "TISE.freeWave",
+        "role_en": "The free plane wave $e^{ikx}$, used to construct stationary-state witnesses for the free Hamiltonian.",
+        "role_zh": "自由平面波 $e^{ikx}$，用于构造自由 Hamilton 量的定态见证。",
+        "signature": "ℝ → ℝ → ℂ,  freeWave k x = Complex.exp (Complex.I * (k : ℂ) * (x : ℂ))",
+        "units_en": "Wavefunction units $\\mathrm{m^{-1/2}}$; $k$ is a wave number in $\\mathrm{m^{-1}}$.",
+        "units_zh": "波函数单位 $\\mathrm{m^{-1/2}}$；$k$ 为波数 $\\mathrm{m^{-1}}$。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "TISE.freeEnergy",
+        "role_en": "The free-particle energy $\\hbar^2k^2/(2m)$ of the plane wave $e^{ikx}$. `TISE.freeWave_eigen` proves that it satisfies the time-independent equation for the free Hamiltonian.",
+        "role_zh": "平面波 $e^{ikx}$ 的自由粒子能量 $\\hbar^2k^2/(2m)$。`TISE.freeWave_eigen` 证明它满足自由 Hamilton 量的定态方程。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → ℝ → ℝ,  freeEnergy C m k = (reducedPlanck C)^2 * k^2 / (2 * m)",
+        "units_en": "Energy in $\\mathrm{J}$.",
+        "units_zh": "能量 $\\mathrm{J}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A7"
+        ],
+        "name": "TISE.freeSuperposition",
+        "role_en": "The superposition of the constant state (energy `0`) and the plane wave (energy $\\hbar^2k^2/(2m)$). `TISE.superposition_not_stationary` proves that it cannot be written as a single stationary state.",
+        "role_zh": "常数态（能量 $0$）与平面波（能量 $\\hbar^2k^2/(2m)$）的叠加。`TISE.superposition_not_stationary` 证明它不能写成单个定态。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → ℝ → ℝ → ℝ → ℝ → ℂ,  freeSuperposition C m k x t = stationaryWavefunction C 0 (fun _ => 1) x t + stationaryWavefunction C (freeEnergy C m k) (freeWave k) x t",
+        "units_en": "Wavefunction units $\\mathrm{m^{-1/2}}$.",
+        "units_zh": "波函数单位 $\\mathrm{m^{-1/2}}$。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants`: provides the positive reduced Planck constant `ħ = h/(2π)` (`TISE.reducedPlanck_pos`).",
+          "`m : ℝ`: the mass parameter; the physical model requires `m > 0`, while this theorem holds for every real `m`.",
+          "`V : ℝ → ℝ`: a time-independent real-valued potential.",
+          "`E : ℝ`, `ψ : ℝ → ℂ`: an arbitrary energy and an arbitrary wavefunction; the density conjunct holds for every `ψ` and hence for every stationary eigenfunction.",
+          "No extra differentiability hypothesis is introduced: `deriv` is Lean's total derivative, which agrees with the classical derivative for twice-differentiable functions."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants`：提供正的约化 Planck 常量 `ħ = h/(2π)`（`TISE.reducedPlanck_pos`）。",
+          "`m : ℝ`：质量参数；物理模型要求 `m > 0`，但本定理对任意实数 `m` 成立。",
+          "`V : ℝ → ℝ`：不含时实值势场。",
+          "`E : ℝ`、`ψ : ℝ → ℂ`：任意能量与任意波函数；密度分句对任意 `ψ` 成立，因而对定态本征函数成立。",
+          "不引入额外可微性假设：`deriv` 为 Lean 的全导数，对二次可微函数与经典导数一致。"
+        ],
+        "name": "TISE.tise_main",
+        "proof_type_en": "theorem; assembled from `TISE.tdse_iff_tise` (the two-directional separation equivalence, depending on the phase derivative `TISE.phase_satisfies` and the constant-factor decomposition `TISE.spatialHamiltonian_smul`), `TISE.density_stationary` (unit phase modulus) and `TISE.density_time_independent`; it is not a definitional unfolding.",
+        "proof_type_zh": "theorem；由 `TISE.tdse_iff_tise`（分离变量的双向等价，依赖相位导数 `TISE.phase_satisfies` 与空间算子常数乘积分解 `TISE.spatialHamiltonian_smul`）、`TISE.density_stationary`（相位模为 1）和 `TISE.density_time_independent` 组合而成，不是定义展开。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) (m : ℝ) (V : ℝ → ℝ) (E : ℝ) (ψ : ℝ → ℂ) : (SolvesTDSE C m V (stationaryWavefunction C E ψ) ↔ TISEEigen C m V ψ E) ∧ (∀ x t, density (stationaryWavefunction C E ψ) x t = Complex.normSq (ψ x)) ∧ (∀ x t t', density (stationaryWavefunction C E ψ) x t = density (stationaryWavefunction C E ψ) x t')",
+        "summary_en": "Capstone: the product ansatz $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$ solves the time-dependent Schrödinger equation if and only if $\\hat H\\psi=E\\psi$; moreover $|\\Psi(x,t)|^2=|\\psi(x)|^2$, so the probability density is independent of time.",
+        "summary_zh": "总定理：乘积形式 $\\Psi(x,t)=\\psi(x)e^{-iEt/\\hbar}$ 满足含时 Schrödinger 方程当且仅当 $\\hat H\\psi=E\\psi$；并且 $|\\Psi(x,t)|^2=|\\psi(x)|^2$，概率密度与时间无关。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`C`: the kernel constants structure (positive `ħ`).",
+          "`m, V, E, ψ`: arbitrary real mass, real potential, real energy and wavefunction."
+        ],
+        "explicit_assumptions_zh": [
+          "`C`：kernel 常量结构（正 `ħ`）。",
+          "`m, V, E, ψ`：任意实质量、实势、实能量与波函数。"
+        ],
+        "name": "TISE.tdse_iff_tise",
+        "proof_type_en": "theorem; both directions. The forward direction evaluates at `t = 0` and eliminates the time factor using `TISE.phase_zero` and the phase equation `TISE.phase_satisfies`; the backward direction uses `TISE.spatialHamiltonian_smul` to factor the spatial operator into the spatial factor and the phase, then matches pointwise with `TISE.phase_satisfies`.",
+        "proof_type_zh": "theorem；双向证明。正向在 `t=0` 处用相位初值 `TISE.phase_zero` 与相位方程 `TISE.phase_satisfies` 消去时间因子；反向用 `TISE.spatialHamiltonian_smul` 把空间算子作用分解到空间因子与相位因子上，再用 `TISE.phase_satisfies` 逐点匹配。",
+        "relation_relevant": true,
+        "signature": "(C) (m : ℝ) (V : ℝ → ℝ) (E : ℝ) (ψ : ℝ → ℂ) : SolvesTDSE C m V (stationaryWavefunction C E ψ) ↔ TISEEigen C m V ψ E",
+        "summary_en": "Separation of variables: the product form solves the time-dependent equation if and only if the spatial factor solves the time-independent equation; both directions are exact equivalences.",
+        "summary_zh": "分离变量：乘积形式满足含时方程当且仅当空间因子满足定态方程；两个方向都是精确等价。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`E, ψ, x, t`: arbitrary energy, wavefunction, position and time."
+        ],
+        "explicit_assumptions_zh": [
+          "`E, ψ, x, t`：任意能量、波函数、位置与时刻。"
+        ],
+        "name": "TISE.density_stationary",
+        "proof_type_en": "theorem; computed from `Complex.normSq_mul`, the unit phase modulus squared `TISE.phase_normSq` and `mul_one`; not a definitional unfolding.",
+        "proof_type_zh": "theorem；由 `Complex.normSq_mul`、相位模平方 `TISE.phase_normSq` 与 `mul_one` 计算，不是定义展开。",
+        "relation_relevant": true,
+        "signature": "(C) (E : ℝ) (ψ : ℝ → ℂ) (x t : ℝ) : density (stationaryWavefunction C E ψ) x t = Complex.normSq (ψ x)",
+        "summary_en": "The probability density of a stationary state is identically $|\\psi(x)|^2$.",
+        "summary_zh": "定态的概率密度恒等于 $|\\psi(x)|^2$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`E, ψ, x, t, t'`: arbitrary energy, wavefunction, position and two times."
+        ],
+        "explicit_assumptions_zh": [
+          "`E, ψ, x, t, t'`：任意能量、波函数、位置与两个时刻。"
+        ],
+        "name": "TISE.density_time_independent",
+        "proof_type_en": "theorem; applying `TISE.density_stationary` at both times shows that both equal the same $|\\psi(x)|^2$.",
+        "proof_type_zh": "theorem；两次使用 `TISE.density_stationary` 得到两个时刻都等于同一 $|\\psi(x)|^2$。",
+        "relation_relevant": true,
+        "signature": "(C) (E : ℝ) (ψ : ℝ → ℂ) (x t t' : ℝ) : density (stationaryWavefunction C E ψ) x t = density (stationaryWavefunction C E ψ) x t'",
+        "summary_en": "The probability density of a stationary state is independent of time: the densities at any two times agree.",
+        "summary_zh": "定态概率密度不随时间变化：任意两个时刻的密度相等。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`E, ψ, x, t`: arbitrary energy, wavefunction, position and time."
+        ],
+        "explicit_assumptions_zh": [
+          "`E, ψ, x, t`：任意能量、波函数、位置与时刻。"
+        ],
+        "name": "TISE.stationary_density_deriv_zero",
+        "proof_type_en": "theorem; rewrites the density function as the constant function `fun _ => normSq (ψ x)` (using `TISE.density_stationary` pointwise) and applies `deriv_const`.",
+        "proof_type_zh": "theorem；把密度函数改写为常函数 `fun _ => normSq (ψ x)`（用 `TISE.density_stationary` 逐点证明），再用 `deriv_const`。",
+        "relation_relevant": true,
+        "signature": "(C) (E : ℝ) (ψ : ℝ → ℂ) (x t : ℝ) : deriv (fun s => density (stationaryWavefunction C E ψ) x s) t = 0",
+        "summary_en": "The time derivative of the probability density vanishes: $\\frac{d}{dt}|\\Psi(x,t)|^2=0$.",
+        "summary_zh": "概率密度的时间导数为零：$\\frac{d}{dt}|\\Psi(x,t)|^2=0$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`bc`: the model-specific boundary condition; `m, V, E`: arbitrary mass, potential and energy."
+        ],
+        "explicit_assumptions_zh": [
+          "`bc`：模型相关的边界条件；`m, V, E`：任意质量、势与能量。"
+        ],
+        "name": "TISE.allowed_energy_statement",
+        "proof_type_en": "theorem; obtained directly from `TISE.allowedEnergy_iff`, which unfolds the definitions of `AllowedEnergy` and `Eigenfunction`. This result is a definitional interface used to characterize energy sets in relation analysis.",
+        "proof_type_zh": "theorem；由 `TISE.allowedEnergy_iff` 直接得到，后者是 `AllowedEnergy` 与 `Eigenfunction` 定义的展开。该结果标记为定义性接口，用于关系分析中的能量集合刻画。",
+        "relation_relevant": true,
+        "signature": "(C) (m : ℝ) (V : ℝ → ℝ) (bc : (ℝ → ℂ) → Prop) (E : ℝ) : AllowedEnergy C m V bc E ↔ ∃ ψ, Admissible bc ψ ∧ TISEEigen C m V ψ E ∧ ψ ≠ 0",
+        "summary_en": "The allowed energies are precisely those energies for which a non-zero admissible eigenfunction exists (by definition).",
+        "summary_zh": "许可能量恰为存在非零许可本征函数的那些能量（按定义）。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hm : 0 < m`, `hk : k ≠ 0`: positive mass and non-zero wave number."
+        ],
+        "explicit_assumptions_zh": [
+          "`hm : 0 < m`、`hk : k ≠ 0`：质量为正、波数非零。"
+        ],
+        "name": "TISE.superposition_statement",
+        "proof_type_en": "theorem; restatement of `TISE.superposition_not_stationary`.",
+        "proof_type_zh": "theorem；由 `TISE.superposition_not_stationary` 直接重述。",
+        "relation_relevant": true,
+        "signature": "(C) (m k : ℝ) (hm : 0 < m) (hk : k ≠ 0) : ¬ ∃ (E : ℝ) (ψ : ℝ → ℂ), ∀ x t, freeSuperposition C m k x t = stationaryWavefunction C E ψ x t",
+        "summary_en": "The superposition of a free plane wave and the constant state cannot be written as any single stationary state.",
+        "summary_zh": "自由粒子平面波与常数态的叠加不能写成任何单个定态。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hm : 0 < m`, `hk : k ≠ 0`: ensure the free-particle energy $\\hbar^2k^2/(2m)$ is positive, so that $t=\\pi\\hbar/E$ is meaningful."
+        ],
+        "explicit_assumptions_zh": [
+          "`hm : 0 < m`、`hk : k ≠ 0`：保证自由粒子能量 $\\hbar^2k^2/(2m)$ 为正，从而 $t=\\pi\\hbar/E$ 有意义。"
+        ],
+        "name": "TISE.superposition_not_stationary",
+        "proof_type_en": "theorem; by contradiction. If the superposition equalled a stationary state, its density would be constantly $|\\psi(0)|^2$; but `TISE.freeSuperposition_density_zero` and `TISE.freeSuperposition_density_pi` give density `4` at $t=0$ and `0` at $t=\\pi\\hbar/E$, a contradiction.",
+        "proof_type_zh": "theorem；反证。若叠加等于某个定态，则其密度应恒为 $|\\psi(0)|^2$；但 `TISE.freeSuperposition_density_zero` 与 `TISE.freeSuperposition_density_pi` 给出该密度在 $t=0$ 为 $4$、在 $t=\\pi\\hbar/E$ 为 $0$，矛盾。",
+        "relation_relevant": true,
+        "signature": "(C) (m k : ℝ) (hm : 0 < m) (hk : k ≠ 0) : ¬ ∃ (E : ℝ) (ψ : ℝ → ℂ), ∀ x t, freeSuperposition C m k x t = stationaryWavefunction C E ψ x t",
+        "summary_en": "A superposition of stationary states need not be stationary: the superposition of a free plane wave and the constant state is not any single stationary state.",
+        "summary_zh": "定态的叠加不必是定态：自由平面波与常数态的叠加不是任何单个定态。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hm : m ≠ 0`: non-zero mass (so that the free kinetic coefficient is defined)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hm : m ≠ 0`：质量非零（自由粒子动能系数有定义）。"
+        ],
+        "name": "TISE.freeWave_eigen",
+        "proof_type_en": "theorem; computes the first and second derivatives of the plane wave (`TISE.freeWave_deriv`, `TISE.freeWave_second_deriv`) and verifies the coefficient identity `kineticCoefficient C m * (-(k^2)) = freeEnergy C m k` (`field_simp`).",
+        "proof_type_zh": "theorem；计算平面波的一阶与二阶导数（`TISE.freeWave_deriv`、`TISE.freeWave_second_deriv`），再验证系数恒等式 `kineticCoefficient C m * (-(k^2)) = freeEnergy C m k`（`field_simp`）。",
+        "relation_relevant": true,
+        "signature": "(C) (m k : ℝ) (hm : m ≠ 0) : TISEEigen C m (fun _ => 0) (freeWave k) (freeEnergy C m k)",
+        "summary_en": "The free plane wave is a stationary eigenfunction with energy $\\hbar^2k^2/(2m)$.",
+        "summary_zh": "自由平面波是能量为 $\\hbar^2k^2/(2m)$ 的定态本征函数。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hm : m ≠ 0`: non-zero mass."
+        ],
+        "explicit_assumptions_zh": [
+          "`hm : m ≠ 0`：质量非零。"
+        ],
+        "name": "TISE.freeWave_eigenfunction",
+        "proof_type_en": "theorem; combines `TISE.freeWave_eigen` with non-vanishing `TISE.freeWave_ne_zero`.",
+        "proof_type_zh": "theorem；由 `TISE.freeWave_eigen` 与非零性 `TISE.freeWave_ne_zero` 组合。",
+        "relation_relevant": true,
+        "signature": "(C) (m k : ℝ) (hm : m ≠ 0) : Eigenfunction C m (fun _ => 0) (freeWave k) (freeEnergy C m k)",
+        "summary_en": "The free plane wave is a genuine (non-zero) stationary eigenfunction.",
+        "summary_zh": "自由平面波是真正的（非零）定态本征函数。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`m`: an arbitrary real mass (free Hamiltonian)."
+        ],
+        "explicit_assumptions_zh": [
+          "`m`：任意实数质量（自由 Hamilton 量）。"
+        ],
+        "name": "TISE.constant_eigen_free",
+        "proof_type_en": "theorem; both derivatives of the constant state vanish and the free potential is zero, so energy `0` satisfies the equation.",
+        "proof_type_zh": "theorem；常数态的两个导数均为零，自由势为零，故能量 $0$ 满足方程。",
+        "relation_relevant": true,
+        "signature": "(C) (m : ℝ) : TISEEigen C m (fun _ => 0) (fun _ => 1) 0",
+        "summary_en": "The constant state is a free stationary state with energy `0`.",
+        "summary_zh": "常数态是能量为 $0$ 的自由定态。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`E, t`: arbitrary energy and time."
+        ],
+        "explicit_assumptions_zh": [
+          "`E, t`：任意能量与时刻。"
+        ],
+        "name": "TISE.phase_satisfies",
+        "proof_type_en": "theorem; substitutes the derivative from `TISE.phase_time_deriv`, clears `ħ` with `field_simp`, and simplifies with `Complex.I_sq` and `ring`.",
+        "proof_type_zh": "theorem；用 `TISE.phase_time_deriv` 代入导数，在 `field_simp` 消去 `ħ` 后用 `Complex.I_sq` 与 `ring` 化简。",
+        "relation_relevant": true,
+        "signature": "(C) (E t : ℝ) : Complex.I * (reducedPlanck C : ℂ) * deriv (phase C E) t = (E : ℂ) * phase C E t",
+        "summary_en": "The phase satisfies $i\\hbar\\varphi'=E\\varphi$, which is the entire time part of the separation-of-variables substitution.",
+        "summary_zh": "相位满足 $i\\hbar\\varphi'=E\\varphi$，这是分离变量替换中时间部分的全部内容。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`hE : E ≠ 0`: non-zero energy, so that $t=\\pi\\hbar/E$ is defined."
+        ],
+        "explicit_assumptions_zh": [
+          "`hE : E ≠ 0`：能量非零，使 $t=\\pi\\hbar/E$ 有定义。"
+        ],
+        "name": "TISE.phase_pi",
+        "proof_type_en": "theorem; direct computation at $t=\\pi\\hbar/E$ from `TISE.exp_neg_pi_I` ($e^{-i\\pi}=-1$) and the definition of the phase.",
+        "proof_type_zh": "theorem；由 `TISE.exp_neg_pi_I`（$e^{-i\\pi}=-1$）与相位定义在 $t=\\pi\\hbar/E$ 处的直接计算。",
+        "relation_relevant": true,
+        "signature": "(C) (E : ℝ) (hE : E ≠ 0) : phase C E (Real.pi * reducedPlanck C / E) = -1",
+        "summary_en": "The phase equals `-1` at $t=\\pi\\hbar/E$, proving that the stationary phase genuinely varies with time.",
+        "summary_zh": "相位在 $t=\\pi\\hbar/E$ 时等于 $-1$，证明定态相位确实随时间变化。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Provides positive `h`, hence $\\hbar=h/(2\\pi)>0$; the other constants do not enter this theory.",
+        "constraint_zh": "提供正的 `h`，从而 $\\hbar=h/(2\\pi)>0$；其余常量不进入本理论。",
+        "name": "C",
+        "type": "ChemLean.Kernel.PhysicalConstants"
+      },
+      {
+        "constraint_en": "The physical model requires `0 < m`; the main equivalence holds for every real `m`, while the positivity witness for the free-particle energy uses `0 < m`.",
+        "constraint_zh": "物理模型要求 `0 < m`；主要等价定理对任意实数 `m` 成立，自由粒子能量的正性见证使用 `0 < m`。",
+        "name": "m",
+        "type": "ℝ (mass)"
+      },
+      {
+        "constraint_en": "A time-independent real-valued potential; no boundedness or specific functional form is required.",
+        "constraint_zh": "不含时的实值势场；不要求有界性或具体函数形式。",
+        "name": "V",
+        "type": "ℝ → ℝ (potential)"
+      },
+      {
+        "constraint_en": "An arbitrary real energy parameter, appearing as the eigenvalue.",
+        "constraint_zh": "任意实能量参数；作为本征值出现。",
+        "name": "E",
+        "type": "ℝ (energy)"
+      },
+      {
+        "constraint_en": "An arbitrary wavefunction; being an admissible eigenfunction additionally requires `Admissible bc ψ` and non-vanishing.",
+        "constraint_zh": "任意波函数；成为许可本征函数时额外要求 `Admissible bc ψ` 与非零性。",
+        "name": "ψ",
+        "type": "ℝ → ℂ (wavefunction)"
+      },
+      {
+        "constraint_en": "A time-dependent state family; `SolvesTDSE` is the pointwise equation predicate.",
+        "constraint_zh": "含时状态族；`SolvesTDSE` 是逐点陈述的方程谓词。",
+        "name": "Ψ",
+        "type": "ℝ → ℝ → ℂ (time-dependent state)"
+      },
+      {
+        "constraint_en": "A model-specific boundary-condition predicate chosen by the user (e.g. decay at infinity for bound states, or Dirichlet conditions on an interval); the card does not fix a particular condition.",
+        "constraint_zh": "模型相关的边界条件谓词，由用户选择（如束缚态的无穷远衰减或区间的 Dirichlet 条件）；理论卡未固定具体条件。",
+        "name": "bc",
+        "type": "(ℝ → ℂ) → Prop (boundary condition)"
+      },
+      {
+        "constraint_en": "The free-plane-wave witness requires `k ≠ 0`; its energy is $\\hbar^2k^2/(2m)$.",
+        "constraint_zh": "见证自由平面波时要求 `k ≠ 0`；其能量为 $\\hbar^2k^2/(2m)$。",
+        "name": "k",
+        "type": "ℝ (wave number, demo)"
+      }
+    ],
+    "units_conventions_en": "Coherent SI units: $\\hbar=h/(2\\pi)$ has action units $\\mathrm{J\\,s}$, the energy $E$ and Hamiltonian are in $\\mathrm{J}$, position $x$ is in $\\mathrm{m}$, time $t$ is in $\\mathrm{s}$, the potential $V$ is in $\\mathrm{J}$, wavefunctions are normalized in $\\mathrm{m^{-1/2}}$, the probability density $|\\Psi|^2$ is in $\\mathrm{m^{-1}}$, and the phase $e^{-iEt/\\hbar}$ is dimensionless. The wave number $k$ is in $\\mathrm{m^{-1}}$. Reference state: none; every statement holds for arbitrary wavefunctions, energies and times.",
+    "units_conventions_zh": "SI 一致单位：$\\hbar=h/(2\\pi)$ 具有作用量单位 $\\mathrm{J\\,s}$，能量 $E$ 与 Hamilton 量单位为 $\\mathrm{J}$，位置 $x$ 单位为 $\\mathrm{m}$，时间 $t$ 单位为 $\\mathrm{s}$，势 $V$ 单位为 $\\mathrm{J}$，波函数按 $\\mathrm{m^{-1/2}}$ 归一化，概率密度 $|\\Psi|^2$ 单位为 $\\mathrm{m^{-1}}$，相位 $e^{-iEt/\\hbar}$ 无量纲。波数 $k$ 单位为 $\\mathrm{m^{-1}}$。参考态：无固定标准态；所有陈述对任意波函数、能量与时刻成立。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name_en": "Time-Independent Schrödinger Equation and Stationary States",
+  "name_zh": "定态Schrödinger方程与定态",
+  "namespace": "TISE",
+  "primary_declaration": "TISE.tise_main",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "TISE.reducedPlanck",
+    "TISE.kineticCoefficient",
+    "TISE.spatialHamiltonian",
+    "TISE.TISEEigen",
+    "TISE.phase",
+    "TISE.stationaryWavefunction",
+    "TISE.density",
+    "TISE.SolvesTDSE",
+    "TISE.SingleValued",
+    "TISE.Admissible",
+    "TISE.Eigenfunction",
+    "TISE.AllowedEnergy",
+    "TISE.freeWave",
+    "TISE.freeEnergy",
+    "TISE.freeSuperposition"
+  ],
+  "relation_relevant_results": [
+    "TISE.tise_main",
+    "TISE.tdse_iff_tise",
+    "TISE.density_stationary",
+    "TISE.density_time_independent",
+    "TISE.stationary_density_deriv_zero",
+    "TISE.allowed_energy_statement",
+    "TISE.superposition_statement",
+    "TISE.freeWave_eigen",
+    "TISE.phase_satisfies"
+  ],
+  "self_check": {
+    "commands": [
+      "./build.sh Definitions.lean Proofs.lean Statements.lean Theory.lean Audit.lean",
+      "./selfcheck.sh"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages",
+      "mathlib_revision": "v4.36.0",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "log_file": "self_check.log",
+    "result_en": "PASS: all four modules and the audit module compile (exit 0); the forbidden-construct and full-Mathlib-import scans are empty; the axiom audit of 40 theorems shows only [propext, Classical.choice, Quot.sound].",
+    "result_zh": "PASS：四个模块与审计模块全部编译（exit 0）；禁止构造与全量 Mathlib 导入扫描为空；40 个定理的公理审计只显示 [propext, Classical.choice, Quot.sound]。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "e3dcf5aaac9a7440a138876f27d4c603e7bb7407dadd12fd343b7f2360f9ae6d",
+  "theory_no": "TH-000153",
+  "theory_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
