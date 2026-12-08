@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `faf9df5cb536eb0f9d440b35f1073bc4f339c9e6`
-- Generated from commit date: `2026-12-08T21:15:07+08:00`
+- Source commit: `3bc67c1f9294a556a518f253bc9b3e3de3accff2`
+- Generated from commit date: `2026-12-08T22:20:09+08:00`
 - Theories: 175
 - Accepted submissions: 129
-- Accepted relation packages: 41
+- Accepted relation packages: 42
 
 ## Trust and verification
 
@@ -1586,6 +1586,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_a57f0b2375893e666044206d` | `TH-000033` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 | `sub_ea3463f034643c8bfd2753c0` | `TH-000038` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_4fbe2e2a888662861eff637d` | `TH-000050` ↔ `TH-000055` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode unknown` | mismatch |
+| `sub_3e6aeaba248e383827f6a2a8` | `TH-000050` ↔ `TH-000079` | Nemo19951 · @nemo · GitHub @Nemo19951 | `claude-sonnet-4.5` | `deepseek-harness unknown` | mismatch |
 | `sub_c77fb571feb8de6ed2707095` | `TH-000053` ↔ `TH-000063` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 | `sub_340c58335ca4ba6b9224875b` | `TH-000053` ↔ `TH-000075` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
 | `sub_9f1e55492f2afdd84ca91938` | `TH-000055` ↔ `TH-000079` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
