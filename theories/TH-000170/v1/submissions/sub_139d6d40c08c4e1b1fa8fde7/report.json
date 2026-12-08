@@ -1,0 +1,236 @@
+{
+  "task_id": "job_a0ba75a14ec0944944152e57",
+  "theory_no": "TH-000170",
+  "theory_version": 1,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡给出一般离子强度 $I=\\tfrac12\\sum_i b_i z_i^2$，并把预测写成单一盐的 $\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I$。总定理把 $I$ 归约为盐浓度形式 $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$，这一步需要完全解离 ($b_\\pm=\\nu_\\pm m$) 与电中性 $\\nu_+z_+ + \\nu_-z_-=0$。理论卡声明强电解质 与完全解离，但没有把化学计量与电中性写成前提；本工件把它们作为显式假设 `νP`、`νM`、`hElec` 给出。",
+      "description_en": "The card gives the general ionic strength $I=\\tfrac12\\sum_i b_i z_i^2$ and states the prediction as $\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I$ for a single salt.  The capstone reduces $I$ to the salt-molality form $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$, which requires complete dissociation ($b_\\pm=\\nu_\\pm m$) and electroneutrality $\\nu_+z_+ + \\nu_-z_-=0$.  The card declares the strong-electrolyte and complete-dissociation assumptions but does not spell out the stoichiometry and electroneutrality as hypotheses; this artifact supplies them explicitly as `νP`, `νM` and `hElec`.",
+      "affected_results": [
+        "DebyeHuckel.binary_charge_weighted_sum",
+        "DebyeHuckel.ionicStrength_binary_salt",
+        "DebyeHuckel.debyeHuckel_limiting_law",
+        "DebyeHuckel.witness_NaCl_main",
+        "DebyeHuckel.witness_CaCl2_main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "理论卡只给出极限定律的稀溶液适用边界，没有给出数值边界，也没有给出更高离子强度下的扩展形式（如扩展 Debye–Hückel 公式）。本工件把代数定律陈述在 $I\\ge0$ 上，并把“仅适用于稀溶液”记录为解释性适用条件；不形式化任何具体浓度阈值，也不形式化扩展形式。",
+      "description_en": "The card states only the dilute-solution validity boundary of the limiting law; it gives neither a numerical boundary nor an extended form for higher ionic strength (such as the extended Debye–Hückel equation).  This artifact states the algebraic law for $I\\ge0$ and records 'dilute solutions only' as an interpretive applicability condition; no concrete concentration threshold and no extended form is formalized.",
+      "affected_results": [
+        "DebyeHuckel.debyeHuckel_limiting_law",
+        "DebyeHuckel.meanActivityCoefficient_antitoneOn"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "reference",
+      "description_zh": "理论卡使用以 10 为底的对数与质量摩尔浓度 $b_i$，但没有显式说明活度系数的标准态/参考态。本工件固定为质量摩尔浓度标度的无限稀释参考态：$I\\to0$ 时 $\\gamma_\\pm\\to1$，并通过 `ionicStrengthConvention` 与 `meanActivityConvention` 记录该约定。",
+      "description_en": "The card uses base-10 logarithms and molalities $b_i$ but does not state the standard state / reference state of the activity coefficients explicitly.  This artifact fixes the infinite-dilution reference state on the molality scale: $\\gamma_\\pm\\to1$ as $I\\to0$, recorded through `ionicStrengthConvention` and `meanActivityConvention`.",
+      "affected_results": [
+        "DebyeHuckel.logb_meanActivityCoefficient",
+        "DebyeHuckel.meanActivityCoefficient_tendsto_one",
+        "DebyeHuckel.meanActivityCoefficient_eq_one_iff",
+        "DebyeHuckel.debyeHuckel_limiting_law"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡只声明 $A>0$ 依赖溶剂与温度，没有给出 $A$ 的数值、温度/介电常数依赖公式或溶剂表。本工件把 $A$ 作为显式正参数，并用 `meanActivityCoefficient_strictAntiOn_parameter` 说明不同 $A$ 给出不同预言；不选取具体数值。",
+      "description_en": "The card states only that $A>0$ depends on solvent and temperature; it gives no numerical value, no temperature/dielectric-constant formula and no solvent table.  This artifact treats $A$ as an explicit positive parameter and uses `meanActivityCoefficient_strictAntiOn_parameter` to show that different $A$ give different predictions; no numerical value is selected.",
+      "affected_results": [
+        "DebyeHuckel.debyeHuckel_limiting_law",
+        "DebyeHuckel.meanActivityCoefficient_strictAntiOn_parameter"
+      ],
+      "resolution": "open"
+    }
+  ],
+  "main_result": {
+    "declaration": "DebyeHuckel.debyeHuckel_limiting_law",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`hA : 0 < A`：Debye–Hückel 系数 $A$ 为正，且依赖溶剂与温度。",
+      "`hνP : 0 < νP`、`hνM : 0 < νM`：强电解质完全解离的阴阳离子化学计量数为正。",
+      "`hzP : 0 < zP`、`hzM : zM < 0`：阳离子电荷数为正、阴离子电荷数为负。",
+      "`hm : 0 ≤ m`：盐的质量摩尔浓度非负。",
+      "`hElec : νP * zP + νM * zM = 0`：电中性，用于把离子强度归约为 $\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$。",
+      "稀溶液屏蔽库仑区域、无离子缔合/特定离子效应与无限稀释参考态作为模型适用域与参考态约定记录在 `assumptions` A2、A4。"
+    ],
+    "assumptions_en": [
+      "`hA : 0 < A`: the Debye–Hückel coefficient $A$ is positive and depends on solvent and temperature.",
+      "`hνP : 0 < νP`, `hνM : 0 < νM`: the cation and anion stoichiometric numbers of the complete strong-electrolyte dissociation are positive.",
+      "`hzP : 0 < zP`, `hzM : zM < 0`: the cation charge number is positive and the anion charge number is negative.",
+      "`hm : 0 ≤ m`: the salt molality is nonnegative.",
+      "`hElec : νP * zP + νM * zM = 0`: electroneutrality, used to reduce the ionic strength to $\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$.",
+      "The dilute screened-Coulombic regime, the absence of ion pairing/specific-ion effects, and the infinite-dilution reference state are recorded as the model's applicability domain and reference convention in `assumptions` A2 and A4."
+    ],
+    "summary_zh": "总定理：对完全解离的二元强电解质，离子强度 $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$ 关于盐的质量摩尔浓度线性、关于电荷数二次；平均离子活度系数满足 $\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I$，即 Debye–Hückel 极限定律。$\\gamma_\\pm\\to1$ 当 $I\\to0$，而 $A$ 是依赖溶剂与温度的非普适正参数。",
+    "summary_en": "Capstone: for a completely dissociated binary strong electrolyte the ionic strength $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$ is linear in the salt molality and quadratic in the charge numbers; the mean ionic activity coefficient obeys $\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I$, the Debye–Hückel limiting law.  $\\gamma_\\pm\\to1$ as $I\\to0$, and $A$ is a non-universal positive parameter depending on solvent and temperature."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "$I=\\tfrac12\\sum_i b_i z_i^2$，其中 $b_i$ 为离子 $i$ 的质量摩尔浓度，$z_i$ 为电荷数。",
+      "card_statement_en": "$I=\\tfrac12\\sum_i b_i z_i^2$, where $b_i$ is the molality of ion $i$ and $z_i$ its charge number.",
+      "lean_declaration": "DebyeHuckel.debyeHuckel_limiting_law",
+      "mapping_zh": "第一分量给出单一二元强电解质的 $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$；定义 `ionicStrength` 对任意有限离子集合实现 $I=\\tfrac12\\sum_i b_i z_i^2$，并由 `ionicStrength_binary` 与 `ionicStrength_binary_salt` 连接到盐浓度形式。",
+      "mapping_en": "The first component gives $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$ for a single binary strong electrolyte; the definition `ionicStrength` implements $I=\\tfrac12\\sum_i b_i z_i^2$ for an arbitrary finite ion inventory, connected to the salt form by `ionicStrength_binary` and `ionicStrength_binary_salt`."
+    },
+    {
+      "card_statement_zh": "$\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I$，其中 $\\gamma_\\pm$ 为平均离子活度系数。",
+      "card_statement_en": "$\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I$, where $\\gamma_\\pm$ is the mean ionic activity coefficient.",
+      "lean_declaration": "DebyeHuckel.logb_meanActivityCoefficient",
+      "mapping_zh": "`meanActivityCoefficient` 定义为 $10^{-A|z_+z_-|\\sqrt I}$，定理 `logb_meanActivityCoefficient` 用 `Real.logb_rpow` 证明其以 10 为底的对数等于 $-A|z_+z_-|\\sqrt I$。",
+      "mapping_en": "`meanActivityCoefficient` is defined as $10^{-A|z_+z_-|\\sqrt I}$, and `logb_meanActivityCoefficient` proves with `Real.logb_rpow` that its base-10 logarithm equals $-A|z_+z_-|\\sqrt I$."
+    },
+    {
+      "card_statement_zh": "$I$ 与质量摩尔浓度成线性关系。",
+      "card_statement_en": "$I$ is linear in molality.",
+      "lean_declaration": "DebyeHuckel.ionicStrength_smul_molality",
+      "mapping_zh": "把每个离子的质量摩尔浓度乘以常数 $c$，离子强度乘以 $c$：`ionicStrength_smul_molality` 对任意实数 $c$ 证明 $I(c\\,b,z)=c\\,I(b,z)$，即 $I$ 关于 $b$ 一次齐次。",
+      "mapping_en": "Scaling every ion molality by a constant $c$ scales the ionic strength by $c$: `ionicStrength_smul_molality` proves $I(c\\,b,z)=c\\,I(b,z)$ for every real $c$, i.e. $I$ is homogeneous of degree one in $b$."
+    },
+    {
+      "card_statement_zh": "$I$ 与电荷数成二次关系。",
+      "card_statement_en": "$I$ depends quadratically on the charge numbers.",
+      "lean_declaration": "DebyeHuckel.ionicStrength_smul_charge",
+      "mapping_zh": "把每个电荷数乘以常数 $c$，离子强度乘以 $c^2$：`ionicStrength_smul_charge` 对任意实数 $c$ 证明 $I(b,c\\,z)=c^2\\,I(b,z)$。",
+      "mapping_en": "Scaling every charge number by a constant $c$ scales the ionic strength by $c^2$: `ionicStrength_smul_charge` proves $I(b,c\\,z)=c^2\\,I(b,z)$ for every real $c$."
+    },
+    {
+      "card_statement_zh": "该定律由离子强度（总电荷加权离子浓度）而非单一盐浓度预测。",
+      "card_statement_en": "The law predicts from ionic strength (total charge-weighted ion concentration) rather than from one salt's concentration alone.",
+      "lean_declaration": "DebyeHuckel.ionicStrength_add",
+      "mapping_zh": "`ionicStrength` 对全部离子物种求和；`ionicStrength_add` 证明叠加离子集合的贡献相加，`ionicStrength_binary_salt` 则说明单一盐情形只是总离子强度的特化。",
+      "mapping_en": "`ionicStrength` sums over all ion species; `ionicStrength_add` proves that superposed ion inventories contribute additively, while `ionicStrength_binary_salt` shows that the single-salt case is a specialization of the total ionic strength."
+    },
+    {
+      "card_statement_zh": "当 $I\\to0$ 时，平均离子活度系数趋于 1。",
+      "card_statement_en": "The mean activity coefficient approaches 1 as $I\\to0$.",
+      "lean_declaration": "DebyeHuckel.meanActivityCoefficient_tendsto_one",
+      "mapping_zh": "`meanActivityCoefficient_tendsto_one` 证明 $\\gamma_\\pm\\to1$ 当 $I\\to0^+$；`meanActivityCoefficient_eq_one_iff` 进一步说明在 $I\\ge0$ 上 $\\gamma_\\pm=1$ 恰在 $I=0$ 处。",
+      "mapping_en": "`meanActivityCoefficient_tendsto_one` proves $\\gamma_\\pm\\to1$ as $I\\to0^+$; `meanActivityCoefficient_eq_one_iff` further shows that on $I\\ge0$ one has $\\gamma_\\pm=1$ exactly at $I=0$."
+    },
+    {
+      "card_statement_zh": "该极限定律假设强电解质完全解离、稀溶液屏蔽库仑区域，且无离子缔合或特定离子效应。",
+      "card_statement_en": "The limiting law assumes strong electrolytes, complete dissociation, and a dilute screened-Coulombic regime with no ion pairing or specific-ion effects.",
+      "lean_declaration": "DebyeHuckel.debyeHuckel_limiting_law",
+      "mapping_zh": "`debyeHuckel_limiting_law` 的显式假设包括 $\\nu_\\pm>0$（完全解离）、$z_+>0,z_-<0$、$m\\ge0$ 与电中性 `hElec`；稀溶液与无离子缔合/特定离子效应作为模型适用域记录在 `assumptions` A2 与 `premise_gaps` 的 applicability 项中。",
+      "mapping_en": "The explicit hypotheses of `debyeHuckel_limiting_law` include $\\nu_\\pm>0$ (complete dissociation), $z_+>0$, $z_-<0$, $m\\ge0$ and electroneutrality `hElec`; the dilute regime and the absence of ion pairing/specific-ion effects are recorded as the model's applicability domain in `assumptions` A2 and in the applicability item of `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "$A>0$ 取决于溶剂与温度，且不是普适常数。",
+      "card_statement_en": "$A>0$ depends on solvent and temperature and is not a universal constant.",
+      "lean_declaration": "DebyeHuckel.meanActivityCoefficient_strictAntiOn_parameter",
+      "mapping_zh": "$A$ 是显式正参数；`meanActivityCoefficient_strictAntiOn_parameter` 证明在固定正离子强度与非零电荷数时 $\\gamma_\\pm$ 关于 $A$ 严格递减，因此不同溶剂/温度（不同 $A$）给出不同预言，$A$ 不能是普适常数。",
+      "mapping_en": "$A$ is an explicit positive parameter; `meanActivityCoefficient_strictAntiOn_parameter` proves that at fixed positive ionic strength and nonzero charge numbers $\\gamma_\\pm$ is strictly decreasing in $A$, so different solvents/temperatures (different $A$) give different predictions and $A$ cannot be a universal constant."
+    },
+    {
+      "card_statement_zh": "离子强度较高时须使用扩展形式。",
+      "card_statement_en": "Extended forms are required at higher ionic strength.",
+      "lean_declaration": "DebyeHuckel.meanActivityCoefficient_antitoneOn",
+      "mapping_zh": "本工件只形式化极限定律；`meanActivityCoefficient_antitoneOn` 说明偏离理想性随 $I$ 单调增大，从而说明为何需要扩展形式。扩展 Debye–Hückel 公式本身不在本工件范围内，记录在 `limitations` 中。",
+      "mapping_en": "This artifact formalizes only the limiting law; `meanActivityCoefficient_antitoneOn` shows that the deviation from ideality grows monotonically with $I$, indicating why extended forms are needed.  The extended Debye–Hückel equation itself is outside this artifact and is recorded in `limitations`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "DebyeHuckel.witness_NaCl_main",
+      "kind": "numerical_instantiation",
+      "detail_zh": "在 $A=1$、$\\nu_+=\\nu_-=1$、$z_+=1$、$z_-=-1$、$m=1$ 的 1:1 强电解质处实例化总定理，得到具体值 $I=1$ 与 $\\log_{10}\\gamma_\\pm=-1$。这证明全部假设可同时满足、公式给出非零数值，且总定理不是定义展开。",
+      "detail_en": "Instantiate the capstone at the 1:1 strong electrolyte $A=1$, $\\nu_+=\\nu_-=1$, $z_+=1$, $z_-=-1$, $m=1$, obtaining the concrete values $I=1$ and $\\log_{10}\\gamma_\\pm=-1$.  This proves that all hypotheses are simultaneously satisfiable, that the formulas give nonzero values, and that the capstone is not a definitional unfolding."
+    },
+    {
+      "check": "DebyeHuckel.witness_CaCl2_main",
+      "kind": "numerical_instantiation",
+      "detail_zh": "在 $A=1$、$\\nu_+=1$、$\\nu_-=2$、$z_+=2$、$z_-=-1$、$m=1$ 的 2:1 强电解质处实例化总定理，得到 $I=3$ 与 $\\log_{10}\\gamma_\\pm=-2\\sqrt3$。与 1:1 见证的 $I=1$ 相比，说明电荷数通过离子强度产生可计算的非零效应。",
+      "detail_en": "Instantiate the capstone at the 2:1 strong electrolyte $A=1$, $\\nu_+=1$, $\\nu_-=2$, $z_+=2$, $z_-=-1$, $m=1$, obtaining $I=3$ and $\\log_{10}\\gamma_\\pm=-2\\sqrt3$.  Compared with $I=1$ for the 1:1 witness, this shows that the charge numbers produce a computable nonzero effect through the ionic strength."
+    },
+    {
+      "check": "DebyeHuckel.witness_NaCl_ionicStrength",
+      "kind": "computation",
+      "detail_zh": "对 1:1 见证直接计算 $I(1,1,1)=1$：先由 `ionicStrength_binary` 展开为 $\\tfrac12\\cdot1\\cdot(1+1)$，再由算术求值。计算经过定义展开后的代数运算，不是单纯的 `rfl`。",
+      "detail_en": "Directly compute $I(1,1,1)=1$ for the 1:1 witness: `ionicStrength_binary` expands it to $\\tfrac12\\cdot1\\cdot(1+1)$ and arithmetic evaluates it.  The computation goes through algebraic operations after unfolding the definitions, not a bare `rfl`."
+    },
+    {
+      "check": "DebyeHuckel.witness_CaCl2_ionicStrength",
+      "kind": "computation",
+      "detail_zh": "对 2:1 见证直接计算 $I(1,2,1)=\\tfrac12\\cdot1\\cdot(1\\cdot2^2+2\\cdot1^2)=3$，说明电荷数的二次依赖给出非平凡的离子强度。",
+      "detail_en": "Directly compute $I(1,2,1)=\\tfrac12\\cdot1\\cdot(1\\cdot2^2+2\\cdot1^2)=3$ for the 2:1 witness, showing that the quadratic charge dependence gives a nontrivial ionic strength."
+    },
+    {
+      "check": "DebyeHuckel.witness_NaCl_logGamma",
+      "kind": "computation",
+      "detail_zh": "对 1:1 见证计算 $\\log_{10}\\gamma_\\pm=-1\\cdot|1\\cdot(-1)|\\cdot\\sqrt1=-1$：先由 `logb_meanActivityCoefficient` 化为指数，再代入 $I=1$ 求值。",
+      "detail_en": "For the 1:1 witness compute $\\log_{10}\\gamma_\\pm=-1\\cdot|1\\cdot(-1)|\\cdot\\sqrt1=-1$: first `logb_meanActivityCoefficient` rewrites it as the exponent, then $I=1$ is substituted and evaluated."
+    },
+    {
+      "check": "DebyeHuckel.witness_NaCl_gamma",
+      "kind": "computation",
+      "detail_zh": "对 1:1 见证在 $A=1$、$I=1$ 处计算 $\\gamma_\\pm=10^{-1}=1/10$，给出一个具体的严格非理想值；这证明系数定义与指数运算不空，且 $\\gamma_\\pm<1$。",
+      "detail_en": "For the 1:1 witness at $A=1$, $I=1$ compute $\\gamma_\\pm=10^{-1}=1/10$, a concrete strict non-ideality value; this shows that the coefficient definition and exponentiation are non-vacuous and that $\\gamma_\\pm<1$."
+    },
+    {
+      "check": "DebyeHuckel.meanActivityCoefficient_zero",
+      "kind": "boundary_value",
+      "detail_zh": "极限陈述 $\\gamma_\\pm\\to1$ 的目标值在边界 $I=0$ 处被实现：`meanActivityCoefficient_zero` 证明 $\\gamma_\\pm(0)=1$，而 1:1 见证给出 $\\gamma_\\pm(1)=1/10$，故极限陈述既非空也非恒等。",
+      "detail_en": "The target value of the limit $\\gamma_\\pm\\to1$ is attained at the boundary $I=0$: `meanActivityCoefficient_zero` proves $\\gamma_\\pm(0)=1$, while the 1:1 witness gives $\\gamma_\\pm(1)=1/10$, so the limit statement is neither vacuous nor an identity."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "把平均离子活度系数实现为极限定律的直接定义 `meanActivityCoefficient A zP zM I = 10 ^ (-A|zP zM|\\sqrt I)`，而不是由各单一离子活度系数按 $\\gamma_\\pm^{\\nu_+ + \\nu_-}=\\gamma_+^{\\nu_+}\\gamma_-^{\\nu_-}$ 重构。理论卡直接给出 $\\gamma_\\pm$ 的方程，故这是忠实的建模选择；单一离子与平均离子之间的关系不在本工件范围内。",
+      "decision_en": "The mean ionic activity coefficient is implemented as the limiting-law definition `meanActivityCoefficient A zP zM I = 10 ^ (-A|zP zM|\\sqrt I)`, rather than being reconstructed from single-ion activity coefficients via $\\gamma_\\pm^{\\nu_+ + \\nu_-}=\\gamma_+^{\\nu_+}\\gamma_-^{\\nu_-}$.  The card states the equation directly for $\\gamma_\\pm$, so this is the faithful modelling choice; the relation between single-ion and mean ionic coefficients is outside this artifact."
+    },
+    {
+      "decision_zh": "把离子强度实现对任意有限离子集合 $b,z$ 求和，而不是只对单一盐定义；单一盐的$I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$ 是由定义导出的定理 `ionicStrength_binary_salt`。这直接体现理论卡“由离子强度而非单一盐浓度预测”的表述，并使 `ionicStrength_add` 等叠加性质成为结构性质。",
+      "decision_en": "The ionic strength is implemented as a sum over an arbitrary finite ion inventory $b,z$, not only for a single salt; the single-salt form $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$ is the derived theorem `ionicStrength_binary_salt`.  This directly encodes the card's 'predicts from ionic strength rather than from one salt's concentration alone', and makes superposition properties such as `ionicStrength_add` structural."
+    },
+    {
+      "decision_zh": "把 $A$ 实现为显式正参数，不在 Lean 中硬编码 $0.509$ 等数值，也不假设普适常数；溶剂与温度依赖只通过参数 $A$ 进入。非普适性形式化为：固定正离子强度时 `meanActivityCoefficient` 关于 $A$ 严格反单调。",
+      "decision_en": "$A$ is implemented as an explicit positive parameter; numerical values such as $0.509$ are not hardcoded and no universal constant is assumed; solvent and temperature dependence enters only through $A$.  Non-universality is formalized as strict antitonicity of `meanActivityCoefficient` in $A$ at fixed positive ionic strength."
+    },
+    {
+      "decision_zh": "以 10 为底的对数复用 Mathlib 的 `Real.logb 10`，并用 `Real.logb_rpow` 证明 `logb_meanActivityCoefficient`；不另造 `log10` 定义，也不把对数恒等式作为公理。",
+      "decision_en": "Base-10 logarithms reuse Mathlib's `Real.logb 10`, and `logb_meanActivityCoefficient` is proved with `Real.logb_rpow`; no local `log10` definition is introduced and the logarithm identity is not postulated."
+    },
+    {
+      "decision_zh": "质量摩尔浓度的量纲 $N\\,M^{-1}$ 由本地定义 `molalityDimension` 给出，并借助共享 kernel 的 `Dimension`、`Quantity` 与 `QuantityConvention` 接口记录单位/参考态。共享 kernel 当前没有离子强度/平均活度系数接口，故这些概念是 provisional 定义（见 `provisional_definitions`）；若后续多条电解质理论复用，可提升为共享接口。",
+      "decision_en": "The molality dimension $N\\,M^{-1}$ is given by the local definition `molalityDimension`, and units/reference states are recorded through the shared kernel `Dimension`, `Quantity` and `QuantityConvention` interfaces.  The shared kernel currently has no ionic-strength / mean-activity-coefficient interface, so these notions are provisional definitions (see `provisional_definitions`); they can be promoted to a shared interface if several electrolyte theories reuse them."
+    }
+  ],
+  "units_conventions_zh": "采用质量摩尔浓度标度：离子质量摩尔浓度 $b_i$、盐的质量摩尔浓度 $m$ 与离子强度 $I$ 的单位均为 $\\mathrm{mol\\,kg^{-1}}$；电荷数 $z_i$ 无量纲；$A$ 的单位为 $(\\mathrm{mol\\,kg^{-1}})^{-1/2}$，使 $A\\sqrt I$ 无量纲；$\\gamma_\\pm$ 与 $\\log_{10}\\gamma_\\pm$ 无量纲。活度系数按无限稀释参考态归一：$I\\to0$ 时 $\\gamma_\\pm\\to1$；对数以 10 为底。溶剂与温度的影响全部包含在参数 $A$ 中，没有显式建模。",
+  "units_conventions_en": "Molality scale: the ion molalities $b_i$, salt molality $m$ and ionic strength $I$ are all in $\\mathrm{mol\\,kg^{-1}}$; the charge numbers $z_i$ are dimensionless; $A$ has units $(\\mathrm{mol\\,kg^{-1}})^{-1/2}$, so that $A\\sqrt I$ is dimensionless; $\\gamma_\\pm$ and $\\log_{10}\\gamma_\\pm$ are dimensionless.  Activity coefficients are normalized to the infinite-dilution reference state: $\\gamma_\\pm\\to1$ as $I\\to0$; logarithms are base 10.  The solvent and temperature dependence is carried entirely by the parameter $A$ and is not modelled explicitly.",
+  "bridge_targets": [
+    {
+      "target_zh": "扩展 Debye–Hückel 与 Davies 型活度模型（高离子强度）",
+      "target_en": "Extended Debye–Hückel and Davies-type activity models (higher ionic strength)",
+      "description_zh": "本工件的 $\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I/(1+Ba\\sqrt I)$ 型扩展、离子对与特定离子效应均未形式化；这些是关系分析可连接的下游模型。",
+      "description_en": "Extended forms of the type $\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I/(1+Ba\\sqrt I)$, ion pairing and specific-ion effects are not formalized here; they are downstream models for relation analysis.",
+      "status": "not_formalized"
+    },
+    {
+      "target_zh": "单一离子活度系数与平均离子活度系数的关系",
+      "target_en": "Relation between single-ion and mean ionic activity coefficients",
+      "description_zh": "本工件直接把 $\\gamma_\\pm$ 取为极限定律给出的量，未形式化 $\\gamma_\\pm^{\\nu_+ + \\nu_-}=\\gamma_+^{\\nu_+}\\gamma_-^{\\nu_-}$；该桥接是后续关系分析的接口。",
+      "description_en": "This artifact takes $\\gamma_\\pm$ directly from the limiting law and does not formalize $\\gamma_\\pm^{\\nu_+ + \\nu_-}=\\gamma_+^{\\nu_+}\\gamma_-^{\\nu_-}$; this bridge is an interface for subsequent relation analysis.",
+      "status": "not_formalized"
+    },
+    {
+      "target_zh": "含活度的 Nernst 方程与电化学平衡",
+      "target_en": "Nernst equation and electrochemical equilibria with activities",
+      "description_zh": "本工件提供的 $\\gamma_\\pm$ 接口可用于把活度代入 Nernst 型电位关系；本工件不形式化 Nernst 方程本身。",
+      "description_en": "The $\\gamma_\\pm$ interface provided here can be used to insert activities into Nernst-type potential relations; the Nernst equation itself is not formalized in this artifact.",
+      "status": "not_formalized"
+    }
+  ],
+  "limitations_zh": "本工件只覆盖 Debye–Hückel 极限定律：不形式化扩展 Debye–Hückel/Davies 公式、离子缔合、特定离子效应或任何数值稀溶液边界；$A$ 的具体数值与温度/介电常数依赖公式也未形式化。模型只处理单一二元强电解质；混合电解质只通过一般 `ionicStrength` 定义与其可加性体现，没有多盐案例。平均离子活度系数直接取为极限定律的预言，未从 Poisson–Boltzmann 方程或单一离子活度系数推导，也未检查 Gibbs–Duhem 等热力学一致性条件。",
+  "limitations_en": "This artifact covers only the Debye–Hückel limiting law: extended Debye–Hückel/Davies equations, ion pairing, specific-ion effects and any numerical dilute-solution boundary are not formalized; the numerical value of $A$ and its temperature/dielectric-constant dependence are not formalized either.  The model treats a single binary strong electrolyte; mixed electrolytes appear only through the general `ionicStrength` definition and its additivity, with no multi-salt case study.  The mean ionic activity coefficient is taken directly as the limiting-law prediction rather than derived from the Poisson–Boltzmann equation or single-ion activity coefficients, and thermodynamic consistency conditions such as Gibbs–Duhem are not checked.",
+  "formalization_summary_zh": "工件形式化 TH-000170 的 Debye–Hückel 极限定律：定义离子强度 $I=\\tfrac12\\sum_i b_i z_i^2$、极限定律指数与平均离子活度系数 $\\gamma_\\pm=10^{-A|z_+z_-|\\sqrt I}$，证明电中性下单一二元强电解质的 $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$（`ionicStrength_binary_salt`）、$\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I$（`logb_meanActivityCoefficient`）、$I$ 关于质量摩尔浓度的线性与关于电荷数的二次性、$\\gamma_\\pm\\to1$ 当 $I\\to0^+$（`meanActivityCoefficient_tendsto_one`），以及 $\\gamma_\\pm$ 关于 $I$ 的反单调性和关于 $A$ 的严格反单调性，并给出总定理 `debyeHuckel_limiting_law`。工件复用 kernel 的`QuantityConvention`/`Dimension`/`Quantity` 接口记录单位与参考态，用 1:1 与 2:1 强电解质见证（$I=1$、$\\log_{10}\\gamma_\\pm=-1$、$\\gamma_\\pm=1/10$；$I=3$、$\\log_{10}\\gamma_\\pm=-2\\sqrt3$）证明非空性。",
+  "formalization_summary_en": "The artifact formalizes the Debye–Hückel limiting law of TH-000170: it defines the ionic strength $I=\\tfrac12\\sum_i b_i z_i^2$, the limiting-law exponent and the mean ionic activity coefficient $\\gamma_\\pm=10^{-A|z_+z_-|\\sqrt I}$, and proves the single-salt reduction $I=\\tfrac12 m(\\nu_+ + \\nu_-)|z_+z_-|$ under electroneutrality (`ionicStrength_binary_salt`), the limiting-law identity $\\log_{10}\\gamma_\\pm=-A|z_+z_-|\\sqrt I$ (`logb_meanActivityCoefficient`), linearity of $I$ in molality and its quadratic charge dependence, $\\gamma_\\pm\\to1$ as $I\\to0^+$ (`meanActivityCoefficient_tendsto_one`), antitonicity of $\\gamma_\\pm$ in $I$ and strict antitonicity in $A$, culminating in the capstone `debyeHuckel_limiting_law`.  The artifact reuses the kernel `QuantityConvention`/`Dimension`/`Quantity` interfaces for units and reference states, and uses 1:1 and 2:1 strong-electrolyte witnesses ($I=1$, $\\log_{10}\\gamma_\\pm=-1$, $\\gamma_\\pm=1/10$; $I=3$, $\\log_{10}\\gamma_\\pm=-2\\sqrt3$) to establish non-vacuity."
+}
