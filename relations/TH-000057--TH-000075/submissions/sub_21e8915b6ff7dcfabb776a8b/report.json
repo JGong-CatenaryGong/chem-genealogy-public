@@ -1,0 +1,232 @@
+{
+  "relation_kind": "distinguishability",
+  "kernel_compatibility": "same",
+  "kernel_compatibility_note_zh": "两侧工件均在 kernel-1.0.0（`ChemLean.Kernel.Units`）与 leanprover/lean4:v4.36.0 + mathlib v4.36.0 下编译，`kernel_release_id` 与 `toolchain_id` 完全一致，无跨版本命名空间问题。",
+  "kernel_compatibility_note_en": "Both artifacts compile against kernel-1.0.0 (`ChemLean.Kernel.Units`) with leanprover/lean4:v4.36.0 + mathlib v4.36.0; `kernel_release_id` and `toolchain_id` coincide, so no cross-version namespace issue arises.",
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.rightSlice_classifiable_iff",
+        "ChemRelation.leftSlice_never_classifiable"
+      ],
+      "resolution": "resolved",
+      "description_zh": "`ChemRelation.SliceData.IsClassifiable`（驻点 ∧ 非平坦）与 `IsMinimumLike` / `IsSaddleLike` 是本工件对右侧卡片判据的一维抽象；卡片原文的判据是多模的 `PESStat.StationaryModel.IsPositiveDefinite` 与 `PESStat.StationaryModel.HasTransitionStateSpectrum`。本工件用 `ChemRelation.rightSlice_classifiable_iff` 与主声明中的两个蕴含（正定 ⇒ 每个模都是「极小点状」切片；过渡态谱 ⇒ 存在「鞍点状」切片）把抽象接回卡片判据，但**只比较单个模**，不比较 Morse 指数的整体结构。",
+      "description_en": "`ChemRelation.SliceData.IsClassifiable` (stationary ∧ non-flat) together with `IsMinimumLike` / `IsSaddleLike` is this artifact's one-dimensional abstraction of the right card's criteria; the card itself states the multi-mode predicates `PESStat.StationaryModel.IsPositiveDefinite` and `PESStat.StationaryModel.HasTransitionStateSpectrum`. `ChemRelation.rightSlice_classifiable_iff` and the two implications inside the primary declaration (positive definite ⇒ every mode gives a minimum-like slice; transition-state spectrum ⇒ some mode gives a saddle-like slice) tie the abstraction back to the card criteria, but the comparison is **per mode**, not over the whole Morse index."
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.leftSlice_valueAt"
+      ],
+      "resolution": "resolved",
+      "description_zh": "左侧只沿单个占据坐标 $n_k$ 比较：交叉项 $g_{ik}$（$i\\ne k$）与多轨道结构未进入比较。`ChemRelation.leftSlice_valueAt` 对任意实向量 $n:\\iota\\to\\mathbb{R}$ 成立，并不使用 `Koopmans.IsOccupation` 的二值约束；二值约束只在左侧工件自身的非平凡性见证中出现。",
+      "description_en": "The left side is compared only along the single occupation coordinate $n_k$: the cross terms $g_{ik}$ ($i\\neq k$) and the multi-orbital structure are outside the comparison. `ChemRelation.leftSlice_valueAt` holds for an arbitrary real vector $n:\\iota\\to\\mathbb{R}$ and does not use the Boolean constraint of `Koopmans.IsOccupation`, which appears only in the left artifact's own non-triviality witnesses."
+    },
+    {
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.rightSlice_valueAt",
+        "ChemRelation.rightSlice_classifiable_iff"
+      ],
+      "resolution": "conditional",
+      "description_zh": "右侧的 `curvature` 被当作原始模型数据（对称 Hessian 的谱定理、质量加权简正坐标变换、$\\lambda_i=\\omega_i^2$ 的频率约定均未形式化），这一缺口继承自右侧工件自身的 premise gap。本工件沿用该约定，不对 $\\lambda_i$ 的物理来源作任何断言；若换成一般势能面（含三次及以上项），切片表示 `rightSlice_valueAt` 将只在二次截断内成立。",
+      "description_en": "The right side's `curvature` is taken as primitive model data (the spectral theorem for symmetric Hessians, the mass-weighted normal-coordinate transform and the $\\lambda_i=\\omega_i^2$ frequency convention are not formalized); this gap is inherited from the right artifact's own premise gap. This artifact adopts the convention and asserts nothing about the physical origin of $\\lambda_i$; for a general potential-energy surface (with cubic and higher terms) the slice representation `rightSlice_valueAt` would hold only inside the quadratic truncation."
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "resolution": "resolved",
+      "description_zh": "本工件不形式化物理层面的映射（垂直电离能 vs 核 Hessian 本征值），结论只关于两个形式模型：所证明的是「在给定候选空间内两侧不可互译」，而不是「两种物理量无关」。真实分子的 Koopmans 电离能与真实势能面驻点之间的任何定量关系都不在声明范围内。",
+      "description_en": "No physical-level mapping (vertical ionization energy vs nuclear Hessian eigenvalues) is formalized; the conclusion concerns the two formal models only. What is proved is that the two sides do not translate into each other inside the given candidate space, not that the two physical quantities are unrelated. Any quantitative relation between real Koopmans ionization energies and real potential-energy-surface stationary points is outside the scope of the declaration."
+    }
+  ],
+  "candidate_space": {
+    "description": "候选空间：两侧能量律沿单一指标坐标的一维仿射–二次切片集合。左侧横轴取「某个自旋轨道的占据数」$n_k$（`Koopmans.occupationChange` 只改动一个分量），右侧横轴取「某个简正模的位移」$q_i$（`PESStat.StationaryModel.modeDisplacement`）。空间中的一个对象就是三元组 `(level, slope, curvature)`。该空间由桥前提 BP1（切片表示）张成，而 BP2（把 Koopmans 电离方向认同为简正模）是同一空间内被检验并被反驳的候选桥。在此空间内搜索了蕴含、模型内等价、结果等价、条件组合、极限退化、观测等价、可区分性、反驳、前提依赖与数学巧合。",
+    "description_zh": "候选空间：两侧能量律沿单一指标坐标的一维仿射–二次切片集合。左侧横轴取「某个自旋轨道的占据数」$n_k$（`Koopmans.occupationChange` 只改动一个分量），右侧横轴取「某个简正模的位移」$q_i$（`PESStat.StationaryModel.modeDisplacement`）。空间中的一个对象就是三元组 `(level, slope, curvature)`。该空间由桥前提 BP1（切片表示）张成，而 BP2（把 Koopmans 电离方向认同为简正模）是同一空间内被检验并被反驳的候选桥。在此空间内搜索了蕴含、模型内等价、结果等价、条件组合、极限退化、观测等价、可区分性、反驳、前提依赖与数学巧合。",
+    "description_en": "Candidate space: the set of one-dimensional affine–quadratic slices of both energy laws along a single index coordinate. The left horizontal axis is “the occupation number of one spin-orbital” $n_k$ (`Koopmans.occupationChange` changes a single component); the right horizontal axis is “the displacement along one normal mode” $q_i$ (`PESStat.StationaryModel.modeDisplacement`). An object of this space is the triple `(level, slope, curvature)`. The space is spanned by bridge premise BP1 (slice representation), while BP2 (identifying a Koopmans ionization direction with a normal mode) is a candidate bridge examined and refuted inside the same space. Implication, in-model equivalence, result equivalence, conditional composition, regime limits, observational equivalence, distinguishability, refutation, premise dependency and mathematical coincidence were all searched for here.",
+    "assumptions": [
+      "双方共享同一 kernel（`kernel-1.0.0`）与同一工具链（leanprover/lean4:v4.36.0，mathlib v4.36.0）。",
+      "左侧 `Koopmans.OrbitalIntegrals` 携带 `g_symm`（$g_{ij}=g_{ji}$）与 `g_self`（$g_{kk}=0$，即 $J_{kk}=K_{kk}$）；后者是左侧切片曲率为零的唯一来源。",
+      "左侧切片恒等式对任意实占据向量 $n$ 成立，不依赖 `Koopmans.IsOccupation` 的二值约束。",
+      "右侧 `PESStat.StationaryModel` 以 `curvature`（Hessian 本征值列表）为原始模型数据，且模型为二次（谐振）截断。",
+      "比较只在一维切片层面进行：多坐标耦合（左侧 $g_{ik}$，$i\\ne k$；右侧 Hessian 非对角元）不在比较范围内。"
+    ],
+    "assumptions_zh": [
+      "双方共享同一 kernel（`kernel-1.0.0`）与同一工具链（leanprover/lean4:v4.36.0，mathlib v4.36.0）。",
+      "左侧 `Koopmans.OrbitalIntegrals` 携带 `g_symm`（$g_{ij}=g_{ji}$）与 `g_self`（$g_{kk}=0$，即 $J_{kk}=K_{kk}$）；后者是左侧切片曲率为零的唯一来源。",
+      "左侧切片恒等式对任意实占据向量 $n$ 成立，不依赖 `Koopmans.IsOccupation` 的二值约束。",
+      "右侧 `PESStat.StationaryModel` 以 `curvature`（Hessian 本征值列表）为原始模型数据，且模型为二次（谐振）截断。",
+      "比较只在一维切片层面进行：多坐标耦合（左侧 $g_{ik}$，$i\\ne k$；右侧 Hessian 非对角元）不在比较范围内。"
+    ],
+    "assumptions_en": [
+      "Both sides share the same kernel (`kernel-1.0.0`) and the same toolchain (leanprover/lean4:v4.36.0, mathlib v4.36.0).",
+      "The left `Koopmans.OrbitalIntegrals` carries `g_symm` ($g_{ij}=g_{ji}$) and `g_self` ($g_{kk}=0$, i.e. $J_{kk}=K_{kk}$); the latter is the sole source of the left slice's zero curvature.",
+      "The left slice identity holds for an arbitrary real occupation vector $n$ and does not rely on the Boolean constraint `Koopmans.IsOccupation`.",
+      "The right `PESStat.StationaryModel` takes `curvature` (the Hessian eigenvalue list) as primitive model data, and the model is a quadratic (harmonic) truncation.",
+      "The comparison is made at the level of one-dimensional slices only: multi-coordinate couplings (left $g_{ik}$, $i\\neq k$; off-diagonal Hessian elements on the right) are outside its scope."
+    ],
+    "exclusions": [
+      "不比较真实分子的电离能数值与真实势能面的驻点类型；两侧陈述都是模型内的精确结论。",
+      "不主张 Koopmans 卡片中的「$\\approx$」与右侧驻点分类在物理上有任何定量对应关系。",
+      "不把「未搜索到」当作结论：本任务给出的是可证明的可区分性，而不是「两者无关」。",
+      "不涉及实验数据、光谱归属或任何数值化学计算。"
+    ],
+    "exclusions_zh": [
+      "不比较真实分子的电离能数值与真实势能面的驻点类型；两侧陈述都是模型内的精确结论。",
+      "不主张 Koopmans 卡片中的「$\\approx$」与右侧驻点分类在物理上有任何定量对应关系。",
+      "不把「未搜索到」当作结论：本任务给出的是可证明的可区分性，而不是「两者无关」。",
+      "不涉及实验数据、光谱归属或任何数值化学计算。"
+    ],
+    "exclusions_en": [
+      "No comparison of numerical ionization energies of real molecules with the stationary-point types of real potential-energy surfaces; both statements are exact inside their models.",
+      "No claim of any quantitative physical correspondence between the “$\\approx$” of the Koopmans card and the right stationary-point classification.",
+      "A failed search is not treated as a conclusion: what is delivered is a provable distinguishability, not an assertion that the two are unrelated.",
+      "No experimental data, spectral assignment or numerical chemistry is involved."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "Koopmans.hfEnergy",
+      "right": "PESStat.StationaryModel.potential",
+      "mapping": "两侧的「体系能量」角色：左侧是占据数的二次型，右侧是内坐标的二次型。映射只在「能量函数」这一角色上成立，不把两者认同为同一物理量（定义域分别是自旋轨道占据数与核内坐标）。",
+      "mapping_zh": "两侧的「体系能量」角色：左侧是占据数的二次型，右侧是内坐标的二次型。映射只在「能量函数」这一角色上成立，不把两者认同为同一物理量（定义域分别是自旋轨道占据数与核内坐标）。",
+      "mapping_en": "The “system energy” role on both sides: a quadratic form in occupation numbers on the left, a quadratic form in internal coordinates on the right. The mapping holds for the role “energy function” only and does not identify the two as one physical quantity (their domains are spin-orbital occupations and nuclear internal coordinates respectively)."
+    },
+    {
+      "left": "Koopmans.orbitalEnergy",
+      "right": "PESStat.StationaryModel.gradient",
+      "mapping": "两侧的**一阶**信息：左侧轨道能量 $\\varepsilon_k$ 是能量沿占据数的一阶系数（在参考点非零），右侧梯度是能量沿内坐标的一阶导数（在驻点几何 $q_0$ 处恒为零）。这是阶数互补的第一处体现。",
+      "mapping_zh": "两侧的**一阶**信息：左侧轨道能量 $\\varepsilon_k$ 是能量沿占据数的一阶系数（在参考点非零），右侧梯度是能量沿内坐标的一阶导数（在驻点几何 $q_0$ 处恒为零）。这是阶数互补的第一处体现。",
+      "mapping_en": "The **first-order** information on both sides: the left orbital energy $\\varepsilon_k$ is the first-order coefficient along the occupation coordinate (nonzero at the reference point), while the right gradient is the first derivative along an internal coordinate (identically zero at the stationary geometry $q_0$). This is the first appearance of the order complementarity."
+    },
+    {
+      "left": "OrbitalIntegrals.g_self（沿 e_k 的二阶差分 $g_{kk}=0$）",
+      "right": "PESStat.StationaryModel.curvature",
+      "mapping": "两侧的**二阶**信息：左侧沿占据方向的二阶系数是 $g_{kk}$，被 `g_self`（$J_{kk}=K_{kk}$）固定为零；右侧二阶系数是 Hessian 本征值 $\\lambda_i$，是整张卡片判据的来源。左侧的二阶量恒为零，右侧的恒被要求非零才能分类。",
+      "mapping_zh": "两侧的**二阶**信息：左侧沿占据方向的二阶系数是 $g_{kk}$，被 `g_self`（$J_{kk}=K_{kk}$）固定为零；右侧二阶系数是 Hessian 本征值 $\\lambda_i$，是整张卡片判据的来源。左侧的二阶量恒为零，右侧的恒被要求非零才能分类。",
+      "mapping_en": "The **second-order** information on both sides: the left second-order coefficient along the occupation direction is $g_{kk}$, fixed to zero by `g_self` ($J_{kk}=K_{kk}$); the right second-order coefficient is the Hessian eigenvalue $\\lambda_i$, the source of the whole card's criteria. The left second-order quantity vanishes identically while the right one must be nonzero for classification to apply."
+    },
+    {
+      "left": "Koopmans.occupationChange",
+      "right": "PESStat.StationaryModel.modeDisplacement",
+      "mapping": "「沿单一指标坐标的位移」这一共同角色：左侧把轨道 $k$ 的占据数改变 $c$（$n\\mapsto n+c\\,\\delta_k$），右侧沿简正模 $i$ 位移 $t$。切片表示定理就是在这个对应下陈述的。",
+      "mapping_zh": "「沿单一指标坐标的位移」这一共同角色：左侧把轨道 $k$ 的占据数改变 $c$（$n\\mapsto n+c\\,\\delta_k$），右侧沿简正模 $i$ 位移 $t$。切片表示定理就是在这个对应下陈述的。",
+      "mapping_en": "The shared role “displacement along a single index coordinate”: on the left the occupation of orbital $k$ changes by $c$ ($n\\mapsto n+c\\,\\delta_k$), on the right the geometry moves by $t$ along normal mode $i$. The slice representation theorems are stated under exactly this correspondence."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement_zh": "一维仿射–二次切片表示（纯数学）：存在 `ChemRelation.SliceData` 使 (a) 对任意 $c$，$E_{HF}(n+c\\,\\delta_k) = f^{L}_{n,k}(c)$；(b) 对任意 $t$，$U(q_0+t\\,e_i) = f^{R}_{M,i}(t)$。这一前提不含任何化学断言，只是把两侧的能量律写到同一个坐标架上。",
+      "statement_en": "One-dimensional affine–quadratic slice representation (purely mathematical): there is `ChemRelation.SliceData` such that (a) for every $c$, $E_{HF}(n+c\\,\\delta_k) = f^{L}_{n,k}(c)$; (b) for every $t$, $U(q_0+t\\,e_i) = f^{R}_{M,i}(t)$. This premise carries no chemical assertion; it merely writes both energy laws on one coordinate frame.",
+      "source": "agent",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.leftSlice_valueAt`（由 `Koopmans.hfEnergy_occupationChange` 直接得到）、`ChemRelation.rightSlice_valueAt`（由 `PESStat.StationaryModel.potential_add` 与 `PESStat.StationaryModel.directionalCurvature_modeDisplacement` 得到）"
+    },
+    {
+      "id": "BP2",
+      "statement_zh": "候选桥（被反驳）：存在左侧数据 $(W,n,k)$ 与右侧数据 $(M,i)$，使 $f^{L}_{n,k} = f^{R}_{M,i}$，即把 Koopmans 电离方向认同为某个简正模。这是唯一能把两侧结果真正互译的桥，也是本任务逐条检验的对象。",
+      "statement_en": "Candidate bridge (refuted): there are left data $(W,n,k)$ and right data $(M,i)$ with $f^{L}_{n,k} = f^{R}_{M,i}$, i.e. a Koopmans ionization direction identified with a normal mode. This is the only bridge that would actually translate the two results into each other, and it is the object examined clause by clause here.",
+      "source": "agent",
+      "status": "refuted",
+      "discharged_by": "`ChemRelation.curvature_eq_zero_of_slice_eq`（任何这样的等式都把 $g_{kk}=0$ 搬到右侧）、`ChemRelation.no_transport_of_positiveDefinite`（与 `PESStat.StationaryModel.IsPositiveDefinite` 矛盾）、`ChemRelation.no_transport_of_transitionState`（与 `PESStat.StationaryModel.IsNonsingular` 矛盾）；具体见证 `ChemRelation.leftWitness_not_rightWitness`"
+    },
+    {
+      "id": "BP3",
+      "statement_zh": "右侧卡片判据的一维读法：`PESStat.StationaryModel.IsPositiveDefinite` 的每个模都给出「驻点且曲率为正」的切片；`PESStat.StationaryModel.HasTransitionStateSpectrum` 至少给出一个「驻点且曲率为负」的切片。该前提把卡片原文的多模判据降到切片语言，来源是右侧工件本身。",
+      "statement_en": "One-dimensional reading of the right card's criteria: every mode of a `PESStat.StationaryModel.IsPositiveDefinite` model gives a “stationary with positive curvature” slice, and `PESStat.StationaryModel.HasTransitionStateSpectrum` yields at least one “stationary with negative curvature” slice. This premise lowers the card's multi-mode criteria into slice language and is sourced from the right artifact itself.",
+      "source": "right_theory",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.rightSlice_classifiable_iff`、`ChemRelation.rightSlice_minimumLike_of_positiveDefinite`、`ChemRelation.rightSlice_saddleLike_of_transitionState`（后者用右侧 `PESStat.StationaryModel.exists_unique_negativeMode`）"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "冻结轨道近似：电离/电子附着时只改动一个占据分量，其余自旋轨道保持中性分子形式",
+        "right": "二次（谐振）势能面截断：不含三次及以上项、Taylor 余项或非谐修正",
+        "status": "compatible",
+        "note_zh": "两者都是模型类限制，且作用在不同变量上（电子占据数 vs 核内坐标），互不冲突也互不蕴含。本结论在两者同时成立时成立。",
+        "note_en": "Both are model-class restrictions acting on different variables (electronic occupations vs nuclear internal coordinates); they neither conflict nor imply one another. The conclusion holds when both are in force."
+      },
+      {
+        "left": "积分性质 `g_symm`（$g_{ij}=g_{ji}$）与 `g_self`（$g_{kk}=0$，$J_{kk}=K_{kk}$）",
+        "right": "Hessian 在正交简正模基下对角（`hessian i j = λ_i δ_ij`）",
+        "status": "compatible",
+        "note_zh": "都是二次型数据的约定。正是这两组约定把两侧切成 (slope≠0, curvature=0) 与 (slope=0, curvature≠0)：左侧的二阶系数被 `g_self` 消掉，右侧的一阶系数被驻点条件消掉。",
+        "note_en": "Both are conventions on quadratic-form data. These two conventions are exactly what cuts the two sides into (slope≠0, curvature=0) and (slope=0, curvature≠0): the left second-order coefficient is removed by `g_self`, the right first-order coefficient by stationarity."
+      },
+      {
+        "left": "`Koopmans.IsOccupation`：占据数 $n_i\\in\\{0,1\\}$（闭壳层参考行列式）",
+        "right": "`n` 为非冗余内自由度数（非线性分子 3N−6、线性分子 3N−5）",
+        "status": "compatible",
+        "note_zh": "定义域不相交（自旋轨道指标 vs 核自由度指标），不冲突；主声明中的切片恒等式对任意实向量成立，因此左侧甚至不需要这条约束。",
+        "note_en": "The domains are disjoint (spin-orbital indices vs nuclear degrees of freedom), so there is no conflict; the slice identity in the primary declaration holds for arbitrary real vectors, so the left side does not even need this constraint."
+      },
+      {
+        "left": "抵消定理的条件性符号前提 $\\Delta R\\le0$、$\\Delta C\\ge0$、$-\\Delta C\\le\\Delta R$（`koopmansError_abs_le_correlation` 等）",
+        "right": "`PESStat.StationaryModel.IsNonsingular`（Hessian 无零本征值）",
+        "status": "compatible",
+        "note_zh": "两者作用于不同量（左侧的能量修正项 vs 右侧的 Hessian 谱），互不依赖；主声明 `ChemRelation.Result` 未使用左侧这三条符号前提。",
+        "note_en": "They act on different quantities (left energy corrections vs the right Hessian spectrum) and are independent; the primary declaration `ChemRelation.Result` does not use the left's three sign premises."
+      },
+      {
+        "left": "适用性限制：不讨论虚轨道能量为正时阴离子可能不束缚",
+        "right": "频率约定：$\\lambda_i=\\omega_i^2$（质量加权简正坐标、单位有效质量），未形式化 Hz 与 cm⁻¹ 换算",
+        "status": "compatible",
+        "note_zh": "都属说明书层面的适用性/约定说明，不进入任何证明，因此不产生兼容性约束。",
+        "note_en": "Both are applicability/convention notes at the documentation level; neither enters any proof, so they impose no compatibility constraint."
+      }
+    ]
+  },
+  "result": {
+    "status": "proved",
+    "relation_kind": "distinguishability",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "`Koopmans.hfEnergy_occupationChange`（左侧核心代数恒等式，用到 `OrbitalIntegrals.g_symm` 与 `OrbitalIntegrals.g_self`）",
+      "`PESStat.StationaryModel.potential_add` 与 `PESStat.StationaryModel.directionalCurvature_modeDisplacement`（右侧二次势能面的位移形式）",
+      "`PESStat.StationaryModel.exists_unique_negativeMode`（右侧过渡态谱的唯一负模）",
+      "`Koopmans.demoW` / `Koopmans.demoN` / `Koopmans.demo_energy_values`（左侧非空见证）",
+      "`PESStat.StationaryModel.minimumExample` / `saddleExample` 及其谱判据（右侧非空见证）"
+    ],
+    "witnesses": [
+      "`ChemRelation.leftWitness`：左侧双轨道模型 $h=(1,2)$、$g_{01}=g_{10}=3$、$n=(1,1)$ 给出 $f^{L}(t)=6+5t$，即 level $=6$、slope $=5$、curvature $=0$、$f^{L}(1)=11$，且不可分类。",
+      "`ChemRelation.rightWitness`：右侧 `PESStat.StationaryModel.minimumExample`（曲率 $(1,2)$）在模 $0$ 上给出极小点状切片（曲率 $1$）；`PESStat.StationaryModel.saddleExample`（曲率 $(1,-1)$）在模 $1$ 上给出鞍点状切片（曲率 $-1$）。",
+      "`ChemRelation.leftWitness_not_rightWitness`：上面两个非空见证互不相等——左侧切片 $\\ne$ 极小点切片，且 $\\ne$ 鞍点切片。"
+    ],
+    "summary_zh": "在候选空间「两侧能量律沿单一指标坐标的一维仿射–二次切片」内，TH-000057 与 TH-000075 **可区分**，并且不构成蕴含、模型内等价或结果等价。已证三件事。(i) 切片表示是精确的：`ChemRelation.leftSlice_valueAt` 给出 $E_{HF}(n+c\\,\\delta_k)=E_{HF}(n)+c\\,\\varepsilon_k$，`ChemRelation.rightSlice_valueAt` 给出 $U(q_0+t\\,e_i)=U_0+\\tfrac12\\lambda_i t^2$。(ii) 阶数二分：左侧切片的曲率恒为零（`ChemRelation.leftSlice_curvature_eq_zero`，来源 `OrbitalIntegrals.g_self` 即 $J_{kk}=K_{kk}$），右侧切片的斜率恒为零（`ChemRelation.rightSlice_slope_eq_zero`，即驻点条件）；于是「驻点且非平坦」这一右侧分类机器的适用条件对任意左侧数据**永不成立**（`ChemRelation.leftSlice_never_classifiable`），而右侧切片恰在 $\\lambda_i\\ne0$ 时可分类（`ChemRelation.rightSlice_classifiable_iff`）。(iii) 搬运阻断：在正定 Hessian 或过渡态谱之下，左侧切片与任何简正模切片都不相等（`ChemRelation.no_transport_of_positiveDefinite`、`ChemRelation.no_transport_of_transitionState`）。化学读法：Koopmans 的核心量 $\\varepsilon_k$（进而 $I_{\\mathrm{frozen}}=-\\varepsilon_k$）是能量沿占据数的**一阶**系数，而驻点分类的全部判据（本征值、虚频率、极小点/鞍点）是沿核内坐标的**二阶**系数；两者是同一数学骨架下、由各自公理强制的两个退化端，而不是同一件事的两种说法。**前提失效时如何区分**：区分判据就是 $(\\mathrm{slope},\\mathrm{curvature})$ 的符号型——左侧恒为 $(\\cdot,0)$，右侧可分类情形恒为 $(0,\\ne0)$。若去掉 `g_self`（令 $g_{kk}\\ne0$），左侧切片形式上会获得非零曲率、从而靠近右侧，但那时 Koopmans 恒等式本身失效（左侧工件的 `Koopmans.selfInteraction_breaks_koopmans`、`Koopmans.asymmetric_g_breaks_koopmans` 给出反例）——所以「两侧可区分」与「Koopmans 恒等式成立」是同一件事的两面：区分它们的量恰好就是让 Koopmans 精确的那个量 $g_{kk}$。",
+    "summary_en": "Inside the candidate space of one-dimensional affine–quadratic slices of both energy laws along a single index coordinate, TH-000057 and TH-000075 are **distinguishable**, and they form neither an implication nor an in-model or result equivalence. Three things are proved. (i) The slice representation is exact: `ChemRelation.leftSlice_valueAt` gives $E_{HF}(n+c\\,\\delta_k)=E_{HF}(n)+c\\,\\varepsilon_k$, and `ChemRelation.rightSlice_valueAt` gives $U(q_0+t\\,e_i)=U_0+\\tfrac12\\lambda_i t^2$. (ii) Order dichotomy: the left slice has identically zero curvature (`ChemRelation.leftSlice_curvature_eq_zero`, sourced in `OrbitalIntegrals.g_self`, i.e. $J_{kk}=K_{kk}$) and the right slice identically zero slope (`ChemRelation.rightSlice_slope_eq_zero`, i.e. stationarity); hence the applicability condition of the right classification machinery — stationary and non-flat — **never holds** for any left data (`ChemRelation.leftSlice_never_classifiable`), while a right slice is classifiable exactly when $\\lambda_i\\neq0$ (`ChemRelation.rightSlice_classifiable_iff`). (iii) Transport blockage: under a positive definite Hessian or a transition-state spectrum the left slice equals no normal-mode slice (`ChemRelation.no_transport_of_positiveDefinite`, `ChemRelation.no_transport_of_transitionState`). Chemical reading: Koopmans' central quantity $\\varepsilon_k$ (hence the frozen ionization energy $-\\varepsilon_k$) is the **first-order** coefficient of the energy along the occupation coordinate, whereas every criterion of the stationary-point classification (eigenvalues, imaginary frequencies, minimum/saddle) is a **second-order** coefficient along nuclear internal coordinates; they are the two degenerate ends that their own axioms force inside one mathematical skeleton, not two descriptions of one thing. **How the two become distinguishable when a premise fails**: the distinguishing criterion is the sign pattern of $(\\mathrm{slope},\\mathrm{curvature})$ — the left is invariably $(\\cdot,0)$ and the right classifiable case invariably $(0,\\neq0)$. Dropping `g_self` (allowing $g_{kk}\\neq0$) would formally give the left slice a nonzero curvature and bring it closer to the right side, but then the Koopmans identity itself fails (counterexamples `Koopmans.selfInteraction_breaks_koopmans` and `Koopmans.asymmetric_g_breaks_koopmans` in the left artifact) — so “the two sides are distinguishable” and “the Koopmans identity holds” are two faces of one fact: the quantity that distinguishes them is exactly the quantity $g_{kk}$ that makes Koopmans exact."
+  },
+  "limitations": {
+    "limitations_zh": [
+      "只比较一维切片。两侧更丰富的共同结构（左侧完整二次型中的交叉项、右侧多模 Hessian 的 Morse 指数整体）未比较；若把候选空间扩大（例如通过某个显式线性映射把占据向量空间与内坐标空间认同），本结论不自动延伸。",
+      "relation_kind 取为 distinguishability。若策展更愿意把「共享仿射–二次骨架」表述为 mathematicalCoincidence，已证内容完全不变：切片表示与阶数二分对应前者，搬运阻断对应后者——它们是同一组定理的两种命名。",
+      "右侧二次截断与 `curvature` 作为原始数据这两点继承自右侧工件；在一般势能面上，`rightSlice_valueAt` 只是局部的二阶近似。"
+    ],
+    "limitations_en": [
+      "Only one-dimensional slices are compared. The richer common structure on both sides (the cross terms of the full left quadratic form, the whole Morse index of the multi-mode right Hessian) is not compared; enlarging the candidate space (e.g. identifying the occupation space with the internal-coordinate space through an explicit linear map) would not automatically extend the conclusion.",
+      "The relation kind is taken to be distinguishability. If a curator prefers to phrase “shared affine–quadratic skeleton” as mathematicalCoincidence, the proved content is unchanged: the slice representation and the order dichotomy correspond to the former, the transport blockage to the latter — they are two names for the same set of theorems.",
+      "The quadratic truncation on the right and `curvature` taken as primitive data are inherited from the right artifact; on a general potential-energy surface `rightSlice_valueAt` is only a local second-order approximation."
+    ]
+  },
+  "review_notes": {
+    "review_notes_zh": [
+      "为什么不是 not_established：本任务没有把搜索失败当结论。BP2 是唯一能把两侧结果互译的桥，本工件事先把它写成可判定的命题并**证明其不成立**（`ChemRelation.curvature_eq_zero_of_slice_eq` 及其两个推论），因此结论是可区分性而非无关。",
+      "为什么不是 modelEquivalence / resultEquivalence：两侧不描述同一对象（占据数空间 vs 核内坐标空间），也没有共享的估计量；在唯一自然的认同（BP2）下，搬运被证明不可能。",
+      "为什么不是 implication：两侧都不以对方为推论。左侧需要 `g_self` 才能把二阶系数消掉，右侧需要驻点条件才能把一阶系数消掉；两条公理互相排斥而不是互相导出。",
+      "自检：`lean --version` 为 4.36.0；全部 7 个编译单元 exit=0；`#print axioms` 对主声明与 8 个关键引理只给出 propext / Classical.choice / Quot.sound；无 `sorry` / `admit` / 自定义 `axiom` / `native_decide` / `unsafe`；无 `import Mathlib` 全量导入。接口副本中 6 条 unused-variable 警告来自被接受工件原文（`Proofs/LeftInterface.lean` 的 Statements 段），为保持「禁止篡改」而未改动。"
+    ],
+    "review_notes_en": [
+      "Why not not_established: a failed search is not treated as a conclusion here. BP2 is the only bridge that would translate the two results into each other; this artifact states it as a decidable proposition in advance and **proves it false** (`ChemRelation.curvature_eq_zero_of_slice_eq` and its two corollaries). The verdict is therefore distinguishability, not irrelevance.",
+      "Why not modelEquivalence / resultEquivalence: the two sides do not describe the same object (occupation-number space vs nuclear internal-coordinate space) and share no estimator; under the only natural identification (BP2) the transport is proved impossible.",
+      "Why not implication: neither side follows from the other. The left needs `g_self` to remove the second-order coefficient and the right needs stationarity to remove the first-order one; the two axioms exclude rather than entail each other.",
+      "Self-check: `lean --version` is 4.36.0; all 7 compilation units exit=0; `#print axioms` reports only propext / Classical.choice / Quot.sound for the primary declaration and the eight key lemmas; no `sorry` / `admit` / custom `axiom` / `native_decide` / `unsafe`; no full `import Mathlib`. The six unused-variable warnings inside the interface copy come from the accepted artifact (`Proofs/LeftInterface.lean`, Statements part) and were left untouched to respect the no-tampering rule."
+    ]
+  }
+}
