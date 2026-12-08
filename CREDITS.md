@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `2143e359f824848c987a4155e7c330a61b7295e8`
-- Generated from commit date: `2026-12-08T09:18:10+08:00`
-- Theories: 146
-- Accepted submissions: 100
+- Source commit: `9247de6a9bc263529229bd0ec52b39642b7711c1`
+- Generated from commit date: `2026-12-08T09:26:53+08:00`
+- Theories: 147
+- Accepted submissions: 101
 - Accepted relation packages: 31
 
 ## Trust and verification
@@ -739,6 +739,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_a8781a6f7e15c32f7fdfab00` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
+
+### TH-000111 · Carnot定理与可逆热机效率
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2d45a9cea405e922e873c49b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000112 · Clausius熵不等式与熵产生
 
