@@ -1,0 +1,167 @@
+{
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "Theory Card 只说边界矢量由同一成核约定固定，并未给出左右边界矢量的坐标、内积方向或由矩阵幂计算 $C_+,C_-$ 的公式。因此本工件不编造特定边界，而把卡片已经陈述的 $Z_N=C_+\\lambda_+^N+C_-\\lambda_-^N$ 保留为显式假设 `hZ`，并将两个系数作为参数。这里证明了给定该展开后的数学结论，没有额外声称从任意边界矢量自动得到相同系数。",
+      "description_en": "The Theory Card says only that boundary vectors are fixed by the same nucleation convention; it supplies neither left/right boundary coordinates, an inner-product orientation, nor formulas deriving C₊ and C₋ from matrix powers. The artifact therefore invents no specific boundary and retains the card's expansion Z_N=C₊λ₊^N+C₋λ₋^N as the explicit hypothesis `hZ`, with both coefficients as parameters. It proves the mathematical consequences of that expansion without claiming that arbitrary boundary vectors automatically yield identical coefficients.",
+      "affected_results": [
+        "ZimmBragg.partitionFunction_factorization",
+        "ZimmBragg.partitionFunction_log_exact",
+        "ZimmBragg.partitionFunction_log_asymptotic",
+        "ZimmBragg.normalized_log_partitionFunction_tendsto",
+        "ZimmBragg.thermodynamic_freeEnergy_perResidue"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片没有明确给出谱系数的符号条件。为在每个有限 N 上合法拆分对数并保证主模贡献不消失，主渐近定理显式增加 `hCplus : 0 < Cplus` 与 `hCminus : 0 ≤ Cminus`。这给出 $C_++C_-(\\lambda_-/\\lambda_+)^N>0$，从而使用 `Real.log_mul`。这些是可检查的充分条件，不是对所有物理边界系数符号的普适分类；若要覆盖负 C₋ 或主模系数为零的情形，需要另加最终正性或改用其他边界假设。",
+      "description_en": "The card does not explicitly specify signs of the spectral coefficients. To split the logarithm at every finite N and ensure a nonvanishing dominant-mode contribution, the main asymptotic theorems explicitly add `hCplus : 0 < Cplus` and `hCminus : 0 ≤ Cminus`. These imply C₊+C₋(λ₋/λ₊)^N>0 and permit `Real.log_mul`. They are checkable sufficient conditions, not a universal classification of signs for all physical boundaries. Negative C₋ or a vanishing dominant coefficient would require separate eventual-positivity or alternative boundary hypotheses.",
+      "affected_results": [
+        "ZimmBragg.partitionFunction_log_exact",
+        "ZimmBragg.partitionFunction_log_asymptotic",
+        "ZimmBragg.normalized_log_partitionFunction_tendsto",
+        "ZimmBragg.thermodynamic_freeEnergy_perResidue",
+        "ZimmBragg.concrete_freeEnergy_limit"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片最后声称不存在有限温度相变，但没有给出 σ、s 随温度 T 的函数关系，也没有把相变定义为自由能的哪一种非解析性。当前工件证明了固定权重下的谱优势、归一化对数和自由能极限，但没有把这些结果冒称为沿任意物理温度路径的解析性定理，也没有生成‘无有限温相变’的 Lean 定理。要认证该物理结论，还需温度依赖、正温度域以及明确的相变判据。此缺口不影响已证明的代数与极限定理本身。",
+      "description_en": "The card finally asserts absence of a finite-temperature phase transition, but supplies neither temperature dependence of σ and s nor a definition of a phase transition as a specific nonanalyticity of free energy. The artifact proves spectral dominance, normalized logarithms, and the free-energy limit at fixed weights; it does not mislabel these as an analyticity theorem along arbitrary physical temperature paths and produces no Lean theorem asserting absence of a finite-temperature transition. Certifying that physical claim would require temperature dependence, a positive-temperature domain, and an explicit transition criterion. This gap does not affect the proved algebraic and limit theorems themselves.",
+      "affected_results": [
+        "ZimmBragg.thermodynamic_freeEnergy_perResidue"
+      ],
+      "resolution": "open"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ZimmBragg.thermodynamic_freeEnergy_perResidue",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`hσ : 0 < σ`、`hσ1 : σ < 1` 与 `hs : 0 < s`，即卡片的 Perron 参数域。",
+      "`hZ` 对所有 N 给出 $Z_N=C_+\\lambda_+^N+C_-\\lambda_-^N$；边界系数保持为参数。",
+      "额外显式充分条件 `hCplus : 0 < Cplus` 和 `hCminus : 0 ≤ Cminus`，用于有限 N 的正性和对数分解。",
+      "kB 与 temperature 为固定实数；结论使用一致能量单位和 $-k_BT$ 符号约定。"
+    ],
+    "assumptions_en": [
+      "`hσ : 0 < σ`, `hσ1 : σ < 1`, and `hs : 0 < s`, namely the card's Perron parameter domain.",
+      "`hZ` gives Z_N=C₊λ₊^N+C₋λ₋^N for every N, with boundary coefficients retained as parameters.",
+      "Additional explicit sufficient conditions `hCplus : 0 < Cplus` and `hCminus : 0 ≤ Cminus` provide finite-N positivity and the logarithm factorization.",
+      "kB and temperature are fixed real numbers; the result uses consistent energy units and the -kBT sign convention."
+    ],
+    "summary_zh": "主定理 `ZimmBragg.thermodynamic_freeEnergy_perResidue` 先由严格 Perron 优势得到 $0<\\lambda_-/\\lambda_+<1$，再精确分解 $\\log Z_N$，证明修正项趋于 $\\log C_+$ 且为 `IsBigO`，最后得到 $\\log Z_N/N\\to\\log\\lambda_+$ 和每残基自由能极限 $-k_BT\\log\\lambda_+$。证明不是定义展开，且有限链边界修正没有被丢弃为未经证明的极限步骤。",
+    "summary_en": "The primary theorem `ZimmBragg.thermodynamic_freeEnergy_perResidue` uses strict Perron dominance to obtain 0<λ₋/λ₊<1, factors log(Z_N) exactly, proves that the correction tends to log(C₊) and satisfies `IsBigO`, and then derives log(Z_N)/N→log(λ₊) and the free-energy limit -kBT·log(λ₊) per residue. The proof is not definitional unfolding, and finite-chain boundary corrections are not discarded by an unjustified limit step."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "一种标准转移矩阵为 $T=\\begin{pmatrix}1&1\\\\\\sigma s&s\\end{pmatrix}$，其特征方程为 $\\lambda^2-(1+s)\\lambda+s(1-\\sigma)=0$。",
+      "card_statement_en": "A standard transfer matrix is T=[[1,1],[σs,s]], with characteristic equation λ²-(1+s)λ+s(1-σ)=0.",
+      "lean_declaration": "ZimmBragg.transferMatrix_charpoly",
+      "mapping_zh": "`transferMatrix` 逐项使用题述矩阵；`transferMatrix_charpoly` 证明其 mathlib `charpoly` 等于 $X^2-(1+s)X+s(1-\\sigma)$，`characteristicEquation` 则保存同一标量方程。",
+      "mapping_en": "`transferMatrix` uses the stated entries; `transferMatrix_charpoly` proves that its mathlib `charpoly` equals X²-(1+s)X+s(1-σ), while `characteristicEquation` stores the same scalar equation."
+    },
+    {
+      "card_statement_zh": "特征根为 $\\lambda_{\\pm}=(1+s\\pm\\sqrt{(1-s)^2+4\\sigma s})/2$。",
+      "card_statement_en": "The characteristic roots are λ±=(1+s±√((1-s)²+4σs))/2.",
+      "lean_declaration": "ZimmBragg.characteristicEquation_iff",
+      "mapping_zh": "`discriminant`、`lambdaPlus`、`lambdaMinus` 逐项对应公式；定理给出特征方程与‘x 等于两个显式根之一’的双向充要关系，故同时证明根公式和实根穷尽性。",
+      "mapping_en": "`discriminant`, `lambdaPlus`, and `lambdaMinus` correspond term by term to the formulas. The theorem gives an iff between the characteristic equation and equality with one of the two explicit roots, proving both the formulas and exhaustion of real roots."
+    },
+    {
+      "card_statement_zh": "当 $0<\\sigma<1$ 且 $s>0$ 时，$\\lambda_+$ 为单重 Perron 本征值，其模大于 $\\lambda_-$。",
+      "card_statement_en": "For 0<σ<1 and s>0, λ₊ is the simple Perron eigenvalue and dominates λ₋ in modulus.",
+      "lean_declaration": "ZimmBragg.lambdaPlus_simple_perron",
+      "mapping_zh": "`lambdaPlus_simple_perron` 证明 $0<\\lambda_-<\\lambda_+$、$|\\lambda_-|<|\\lambda_+|$ 和 $1<\\lambda_+$；`lambdaMinus_lt_lambdaPlus` 给出互异，`characteristicEquation_iff` 穷尽根，`lambdaPlus_eigenvector` 与 `lambdaMinus_eigenvector` 给出两个非零右本征矢。",
+      "mapping_en": "`lambdaPlus_simple_perron` proves 0<λ₋<λ₊, |λ₋|<|λ₊|, and 1<λ₊; `lambdaMinus_lt_lambdaPlus` gives distinctness, `characteristicEquation_iff` exhausts the roots, and `lambdaPlus_eigenvector` with `lambdaMinus_eigenvector` supplies two nonzero right eigenvectors."
+    },
+    {
+      "card_statement_zh": "在相同起始约定确定边界矢量后，$Z_N=C_+\\lambda_+^N+C_-\\lambda_-^N$。",
+      "card_statement_en": "With boundary vectors fixed by the same nucleation convention, Z_N=C₊λ₊^N+C₋λ₋^N.",
+      "lean_declaration": "ZimmBragg.PartitionFunctionExpansionStatement",
+      "mapping_zh": "该命题就是逐项量化的有限链展开，并作为 `hZ` 传入后续定理；`spectralPartitionFunction` 实现右侧。由于卡片未给边界坐标，工件没有虚构从具体矢量到 C₊、C₋ 的计算。",
+      "mapping_en": "This proposition is the finite-chain expansion quantified over every N and is passed to later theorems as `hZ`; `spectralPartitionFunction` implements its right-hand side. Since the card supplies no boundary coordinates, no calculation from specific vectors to C₊ and C₋ is invented."
+    },
+    {
+      "card_statement_zh": "因此 $\\ln Z_N=N\\ln\\lambda_++O(1)$。",
+      "card_statement_en": "Consequently ln Z_N=N ln λ₊+O(1).",
+      "lean_declaration": "ZimmBragg.partitionFunction_log_asymptotic",
+      "mapping_zh": "`LogCorrectionBigOStatement` 使用 `Asymptotics.IsBigO` 精确表达该式；`partitionFunction_log_asymptotic` 还证明修正项趋于 $\\log C_+$，其有限 N 恒等式由 `partitionFunction_log_exact` 给出。",
+      "mapping_en": "`LogCorrectionBigOStatement` expresses the formula using `Asymptotics.IsBigO`; `partitionFunction_log_asymptotic` additionally proves convergence of the correction to log(C₊), with `partitionFunction_log_exact` giving its finite-N identity."
+    },
+    {
+      "card_statement_zh": "热力学极限下单体自由能为 $-k_BT\\ln\\lambda_+$。",
+      "card_statement_en": "The thermodynamic-limit free energy per residue is -kBT ln λ₊.",
+      "lean_declaration": "ZimmBragg.thermodynamic_freeEnergy_perResidue",
+      "mapping_zh": "`freeEnergyPerResidue` 对应 $-k_BT\\log(Z_N)/N$；`normalized_log_partitionFunction_tendsto` 先证明对数归一化极限，主定理再乘以 $-k_BT$。",
+      "mapping_en": "`freeEnergyPerResidue` corresponds to -kBT·log(Z_N)/N; `normalized_log_partitionFunction_tendsto` first proves the normalized logarithm limit, and the primary theorem then multiplies by -kBT."
+    },
+    {
+      "card_statement_zh": "有限 N 的系数依赖边界态，并非普适常数。",
+      "card_statement_en": "Finite-N coefficients depend on boundary states and are not universal.",
+      "lean_declaration": "ZimmBragg.finite_chain_coefficients_not_universal",
+      "mapping_zh": "C₊、C₋ 在所有定义中都是参数；该存在性定理构造两组满足主定理符号条件的系数，并证明 N=1 的配分函数不同。",
+      "mapping_en": "C₊ and C₋ are parameters throughout the definitions; this existential theorem constructs two pairs satisfying the main sign conditions and proves different partition functions at N=1."
+    },
+    {
+      "card_statement_zh": "该模型是一维最近邻平衡模型，不存在有限温度相变。",
+      "card_statement_en": "This is a nearest-neighbor one-dimensional equilibrium model and does not exhibit a finite-temperature phase transition.",
+      "lean_declaration": "ZimmBragg.freeEnergyPerResidue",
+      "mapping_zh": "二态 `Fin 2` 转移矩阵与单链序列 Z 对应最近邻一维形式化；但卡片未给温度路径和相变判据，所以当前工件只定义并求自由能极限，明确不声称已证明‘无有限温相变’。该未认证部分记录为 open premise gap。",
+      "mapping_en": "The two-state `Fin 2` transfer matrix and single-chain sequence Z represent the nearest-neighbor one-dimensional setting. However, the card supplies no temperature path or transition criterion, so the artifact only defines and evaluates the free-energy limit and explicitly does not claim to prove absence of a finite-temperature transition. This uncertified part is recorded as an open premise gap."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ZimmBragg.concrete_perron_spectrum",
+      "kind": "concrete_eigenvalue_witness",
+      "detail_zh": "取 $\\sigma=1/4,s=1$，判别式计算为 1。定理调用 `lambdaPlus_simple_perron`，并化简得到 $\\lambda_+=3/2$、$\\lambda_-=1/2$，同时检查严格模优势和两根不等；不是只返回定义。",
+      "detail_en": "At σ=1/4 and s=1, the discriminant computes to 1. The theorem calls `lambdaPlus_simple_perron` and reduces to λ₊=3/2 and λ₋=1/2, while checking strict modulus dominance and distinctness; it does not merely return definitions."
+    },
+    {
+      "check": "ZimmBragg.concrete_freeEnergy_limit",
+      "kind": "concrete_limit_witness",
+      "detail_zh": "在同一参数下取 $C_+=2,C_-=1,k_B=T=1$，令 Z 为具体谱配分函数并提供 `hZ := fun _ => rfl`。定理实际调用主定理 `thermodynamic_freeEnergy_perResidue`，得到自由能序列趋于 $-\\log(3/2)$。",
+      "detail_en": "With the same parameters, take C₊=2, C₋=1, and kB=T=1, with Z the concrete spectral partition function and `hZ := fun _ => rfl`. The theorem actually invokes `thermodynamic_freeEnergy_perResidue`, obtaining convergence of the free-energy sequence to -log(3/2)."
+    },
+    {
+      "check": "ZimmBragg.concrete_boundary_dependence",
+      "kind": "boundary_dependence_witness",
+      "detail_zh": "在 N=1、$\\sigma=1/4,s=1$ 时，比较 $(C_+,C_-)=(1,0)$ 与 $(2,0)$。利用已求根值，两者分别为 $3/2$ 与 $3$，数值不等，直接见证有限链边界非普适性。",
+      "detail_en": "At N=1 with σ=1/4 and s=1, compares (C₊,C₋)=(1,0) and (2,0). Using the computed root, the values are 3/2 and 3 respectively and are numerically unequal, directly witnessing finite-chain boundary nonuniversality."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "kernel-1.0.0 没有 Zimm–Bragg 二态转移矩阵、其本征根或有限链谱系数的专用声明，因此这些单理论模型对象在本地列为 provisional definitions。`kernel_gaps` 保持为空，因为没有把该专用模型误报为跨理论通用 kernel 缺口。",
+      "decision_en": "kernel-1.0.0 has no dedicated declarations for the Zimm–Bragg two-state matrix, its eigenroots, or finite-chain spectral coefficients, so these theory-specific objects are local provisional definitions. `kernel_gaps` remains empty because the specialized model is not misreported as a reusable cross-theory kernel gap."
+    },
+    {
+      "decision_zh": "没有导入 `ChemLean.Kernel.StatMech` 的有限离散系综结构来替代转移矩阵序列，因为那会把卡片模型改变为另一个对象。当前 Z 是带显式谱展开假设的 `ℕ → ℝ`，保持模型边界与 N 依赖。",
+      "decision_en": "The finite discrete-ensemble structure from `ChemLean.Kernel.StatMech` is not imported as a substitute for the transfer-matrix sequence, since that would change the card's model into a different object. Here Z is an `ℕ → ℝ` sequence with an explicit spectral-expansion hypothesis, preserving boundary and N dependence."
+    }
+  ],
+  "limitations": [
+    {
+      "description_zh": "未认证‘无有限温度相变’：缺少 σ(T)、s(T) 和相变非解析性判据。不得把当前自由能极限定理单独引用为该物理结论的完整证明。",
+      "description_en": "Absence of a finite-temperature phase transition is not certified: σ(T), s(T), and a nonanalyticity criterion are missing. The present free-energy limit theorem must not be cited alone as a complete proof of that physical claim.",
+      "affected_results": []
+    },
+    {
+      "description_zh": "渐近结果采用 $C_+>0,C_-\\geq0$ 的充分条件，不覆盖所有可能的实边界系数，也不声称这些系数对所有边界都非负。",
+      "description_en": "The asymptotic results use the sufficient conditions C₊>0 and C₋≥0; they do not cover every possible real boundary coefficient and do not assert universal nonnegativity for all boundaries.",
+      "affected_results": [
+        "ZimmBragg.partitionFunction_log_asymptotic",
+        "ZimmBragg.normalized_log_partitionFunction_tendsto",
+        "ZimmBragg.thermodynamic_freeEnergy_perResidue"
+      ]
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "σ、s、两个本征值、谱系数和 Z_N 均为无量纲实数，N 为自然数链长。kB 与 T 采用一致能量单位，$-(k_B T)$ 只是固定实数因子。Lean 在 N=0 的除零约定不影响 `atTop` 极限；不另设参考态或自由能零点。",
+    "units_conventions_en": "σ, s, both eigenvalues, spectral coefficients, and Z_N are dimensionless real numbers, and N is a natural chain length. kB and T use consistent energy units, and -(kB·T) is simply a fixed real factor. Lean's division-by-zero convention at N=0 does not affect the `atTop` limit; no reference state or free-energy zero is added."
+  }
+}

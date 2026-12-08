@@ -1,0 +1,17 @@
+import Theory
+
+#print axioms ZimmBragg.transferMatrix_charpoly
+#print axioms ZimmBragg.characteristicEquation_iff
+#print axioms ZimmBragg.transferMatrix_mulVec_eigenvector
+#print axioms ZimmBragg.lambdaPlus_eigenvector
+#print axioms ZimmBragg.lambdaMinus_eigenvector
+#print axioms ZimmBragg.lambdaPlus_simple_perron
+#print axioms ZimmBragg.partitionFunction_factorization
+#print axioms ZimmBragg.partitionFunction_log_exact
+#print axioms ZimmBragg.partitionFunction_log_asymptotic
+#print axioms ZimmBragg.normalized_log_partitionFunction_tendsto
+#print axioms ZimmBragg.thermodynamic_freeEnergy_perResidue
+#print axioms ZimmBragg.finite_chain_coefficients_not_universal
+#print axioms ZimmBragg.concrete_perron_spectrum
+#print axioms ZimmBragg.concrete_freeEnergy_limit
+#print axioms ZimmBragg.concrete_boundary_dependence
