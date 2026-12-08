@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `f59859ef8fd908dd019b066984dd8a9bca0d9889`
-- Generated from commit date: `2026-12-08T09:00:37+08:00`
-- Theories: 145
-- Accepted submissions: 99
+- Source commit: `2143e359f824848c987a4155e7c330a61b7295e8`
+- Generated from commit date: `2026-12-08T09:18:10+08:00`
+- Theories: 146
+- Accepted submissions: 100
 - Accepted relation packages: 31
 
 ## Trust and verification
@@ -865,6 +865,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_07b2b1f08f891d8e4456bf63` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000132 · Gaussian链统计与熵弹性
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ddd863499c4b273bb5fd5358` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `qoder-cn unknown` | mismatch |
 
 ### TH-000151 · Pólya–Burnside轨道计数与化学异构枚举
 
