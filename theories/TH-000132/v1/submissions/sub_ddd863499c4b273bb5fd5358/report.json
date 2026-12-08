@@ -1,0 +1,255 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "model_assumption",
+      "description_zh": "卡片把长链密度 $P_N(\\mathbf r)\\approx[3/(2\\pi Nb^2)]^{3/2}\\exp[-3r^2/(2Nb^2)]$ 陈述为多元中心极限定理的渐近结论，但 CLT 本身未被形式化：Mathlib 中没有针对独立同分布链段、多元情形的 CLT 定理，而近似符号 $\\approx$ 也没有对应的形式化误差界。本工件直接以 `GCEL.GaussianRegime.gaussianDensity` 定义该密度，因此所有 Gaussian 区结论都是在“密度取该形式”的显式前提下成立，不构成从微观链段分布到 Gaussian 密度的定理。",
+      "description_en": "The card states the long-chain density $P_N(\\mathbf r)\\approx[3/(2\\pi Nb^2)]^{3/2}\\exp[-3r^2/(2Nb^2)]$ as the asymptotic consequence of the multivariate central limit theorem, but the CLT itself is not formalized: Mathlib has no multivariate CLT for independent identically distributed steps, and the approximation sign $\\approx$ has no corresponding formalized error bound. This artifact simply defines that density as `GCEL.GaussianRegime.gaussianDensity`, so all Gaussian-regime conclusions hold under the explicit premise that the density takes this form and do not constitute a theorem from the microscopic segment distribution to the Gaussian density.",
+      "affected_results": [
+        "GCEL.gaussianDensity",
+        "GCEL.gaussianPrefactor",
+        "GCEL.gaussianDensity_pos",
+        "GCEL.log_gaussianDensity",
+        "GCEL.log_gaussianDensity_ratio",
+        "GCEL.gaussianEntropyChange_eq",
+        "GCEL.boltzmannFreeEnergy_eq_extensionFreeEnergy",
+        "GCEL.freeEnergyChange_eq_neg_T_entropyChange"
+      ],
+      "resolution": "open"
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "description_zh": "卡片直接给出二次型伸长自由能 $F(N,\\mathbf r)=F_0(N)+3k_BT r^2/(2Nb^2)$ 与“内能不依赖伸长”的条件，但没有给出从端到端密度到自由能的反演关系 $F(N,\\mathbf r)=-k_BT\\ln P_N(\\mathbf r)+\\text{const}$。本工件把该反演关系作为显式假设使用：`GCEL.boltzmannFreeEnergy_eq_extensionFreeEnergy` 以假设 `hF0 : F0 = -G.constants.kB * G.T * Real.log G.gaussianPrefactor` 把基准自由能与密度前因子联系起来；`GCEL.gaussianEntropyChange` 与 `GCEL.freeEnergyChange_eq_neg_T_entropyChange` 则建立在该反演之上。",
+      "description_en": "The card directly gives the quadratic extension free energy $F(N,\\mathbf r)=F_0(N)+3k_BT r^2/(2Nb^2)$ together with the condition that the internal energy is independent of extension, but it does not give the inversion relation from the end-to-end density to the free energy, $F(N,\\mathbf r)=-k_BT\\ln P_N(\\mathbf r)+\\text{const}$. This artifact uses that inversion relation as an explicit premise: `GCEL.boltzmannFreeEnergy_eq_extensionFreeEnergy` relates the reference free energy to the density prefactor through the hypothesis `hF0 : F0 = -G.constants.kB * G.T * Real.log G.gaussianPrefactor`, and `GCEL.gaussianEntropyChange` together with `GCEL.freeEnergyChange_eq_neg_T_entropyChange` are built on top of that inversion.",
+      "affected_results": [
+        "GCEL.boltzmannFreeEnergy_eq_extensionFreeEnergy",
+        "GCEL.gaussianEntropyChange",
+        "GCEL.gaussianEntropyChange_eq",
+        "GCEL.freeEnergyChange_eq_neg_T_entropyChange"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G3",
+      "category": "applicability",
+      "description_zh": "卡片明确声明 Gaussian 密度与力律是渐近理想链结果，不适用于接近有限轮廓长度的任意伸长，也不适用于自回避链。本工件的 `GCEL.GaussianRegime.gaussianDensity`、`GCEL.GaussianRegime.extensionFreeEnergy`、`GCEL.GaussianRegime.restoringForce` 及相关梯度/力律定理在 Lean 中对任意 $\\mathbf r\\in\\mathbb{R}^3$ 无条件成立，因为 $\\mathbf r$ 没有被限制在 $r\\ll Nb$ 的区域内。该适用域边界是卡片给出的非声明内容，形式化本身无法编码，故在此登记。",
+      "description_en": "The card explicitly states that the Gaussian density and the force law are asymptotic ideal-chain results, invalid for arbitrary extensions near the finite contour length and for self-avoiding chains. In this artifact `GCEL.GaussianRegime.gaussianDensity`, `GCEL.GaussianRegime.extensionFreeEnergy`, `GCEL.GaussianRegime.restoringForce`, and the related gradient and force-law theorems hold unconditionally for every $\\mathbf r\\in\\mathbb{R}^3$, because $\\mathbf r$ is not restricted to the region $r\\ll Nb$. This domain boundary is a non-claim given by the card and cannot be encoded by the formalization itself, so it is registered here.",
+      "affected_results": [
+        "GCEL.gaussianDensity",
+        "GCEL.extensionFreeEnergy",
+        "GCEL.restoringForce",
+        "GCEL.gradient_extensionFreeEnergy",
+        "GCEL.restoringForce_eq_neg_gradient",
+        "GCEL.restoringForce_inner_eq",
+        "GCEL.hasDerivAt_extensionFreeEnergy_along",
+        "GCEL.entropicSpringConstant_eq_of_chain"
+      ],
+      "resolution": "open"
+    },
+    {
+      "id": "G4",
+      "category": "model_assumption",
+      "description_zh": "卡片用记号 $\\langle\\cdot\\rangle$ 表示期望，但没有指定概率空间。本工件把期望实现为显式概率空间 `(Config, measure)` 上的 Bochner 积分，其中 `measure` 满足 `IsProbabilityMeasure`；链段矢量的可积性与两两内积的可积性作为 `GCEL.IdealChain` 的结构字段 `seg_integrable`、`seg_inner_integrable` 暴露。结论因此以“存在满足 A1–A4 的概率空间”为条件，非空性由 `GCEL.exampleChain` 见证。",
+      "description_en": "The card denotes expectations by $\\langle\\cdot\\rangle$ but does not specify a probability space. This artifact realizes expectations as Bochner integrals over an explicit probability space `(Config, measure)` with `measure` satisfying `IsProbabilityMeasure`; integrability of the segment vectors and of their pairwise inner products is exposed as the structure fields `seg_integrable` and `seg_inner_integrable` of `GCEL.IdealChain`. The conclusions are therefore conditional on the existence of a probability space satisfying A1–A4, and non-vacuity is witnessed by `GCEL.exampleChain`.",
+      "affected_results": [
+        "GCEL.mean_endToEnd_eq_zero",
+        "GCEL.mean_sq_sum_eq_of_uncorrelated",
+        "GCEL.mean_sq_endToEnd",
+        "GCEL.entropicSpringConstant_eq_of_chain"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G5",
+      "category": "convention",
+      "description_zh": "卡片中的 $N$ 在精确部分表示链段个数（整数），在长链密度与力律中按连续极限参与实数运算。本工件在 `GCEL.IdealChain` 中取 `N : ℕ`，在 `GCEL.GaussianRegime` 中取 `N : ℝ` 且 `N > 0`，两者通过桥接定理 `GCEL.entropicSpringConstant_eq_of_chain` 中的显式等式 `G.N = (C.N : ℝ)` 关联。卡片未声明这一类型选择，故登记为符号约定缺口。",
+      "description_en": "In the card, $N$ denotes the number of segments (an integer) in the exact part, while in the long-chain density and the force law it participates in real arithmetic following the continuum limit. This artifact takes `N : ℕ` in `GCEL.IdealChain` and `N : ℝ` with `N > 0` in `GCEL.GaussianRegime`, and relates the two through the explicit equality `G.N = (C.N : ℝ)` in the bridge theorem `GCEL.entropicSpringConstant_eq_of_chain`. The card does not declare this typing choice, so it is registered as a notation-convention gap.",
+      "affected_results": [
+        "GCEL.mean_sq_endToEnd",
+        "GCEL.entropicSpringConstant_eq_of_chain",
+        "GCEL.springConstant_eq_three_kBT_div_meanSq",
+        "GCEL.extensionFreeEnergy_eq_meanSq_form"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "GCEL.mean_sq_endToEnd",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "A1：链段协方差为 $\\langle\\mathbf b_j\\cdot\\mathbf b_k\\rangle=b^2\\delta_{jk}$，且链段长度 $b>0$（`GCEL.IdealChain.seg_inner`、`GCEL.IdealChain.b_pos`）。",
+      "A3：每个链段矢量及其两两内积关于构型测度可积，即链段具有有限二阶矩（`GCEL.IdealChain.seg_integrable`、`GCEL.IdealChain.seg_inner_integrable`）。",
+      "A4：构型测度是概率测度，期望 $\\langle\\cdot\\rangle$ 实现为 Bochner 积分（`GCEL.IdealChain.isProbability`）。"
+    ],
+    "assumptions_en": [
+      "A1: the segment covariance is $\\langle\\mathbf b_j\\cdot\\mathbf b_k\\rangle=b^2\\delta_{jk}$ with segment length $b>0$ (`GCEL.IdealChain.seg_inner`, `GCEL.IdealChain.b_pos`).",
+      "A3: every segment vector and every pairwise inner product is integrable with respect to the configuration measure, i.e. the segments have finite second moments (`GCEL.IdealChain.seg_integrable`, `GCEL.IdealChain.seg_inner_integrable`).",
+      "A4: the configuration measure is a probability measure and expectations $\\langle\\cdot\\rangle$ are realized as Bochner integrals (`GCEL.IdealChain.isProbability`)."
+    ],
+    "summary_zh": "主定理 `GCEL.mean_sq_endToEnd` 证明理想链的端到端二阶矩严格等于 $Nb^2$：$\\int\\lVert\\sum_j \\mathbf b_j\\rVert^2\\,d\\mu = N b^2$。证明先把 $\\lVert\\sum_j \\mathbf b_j\\rVert^2$ 展开为二重和并与积分交换次序，再由协方差假设 $\\langle\\mathbf b_j\\cdot\\mathbf b_k\\rangle=b^2\\delta_{jk}$ 消去全部交叉项，只留下 $N$ 个对角项。该结论不依赖零均值或独立性，因此卡片“二阶矩精确式只要求交叉协方差为零”的说明由一般引理 `GCEL.mean_sq_sum_eq_of_uncorrelated` 单独承载。配套定理 `GCEL.mean_endToEnd_eq_zero` 给出 $\\langle\\mathbf R_N\\rangle=0$，而 `GCEL.entropicSpringConstant_eq_of_chain` 把该精确二阶矩与 Gaussian 区的熵弹簧常数 $3k_BT/(Nb^2)$ 联系起来。",
+    "summary_en": "The main theorem `GCEL.mean_sq_endToEnd` proves that the end-to-end second moment of an ideal chain is exactly $Nb^2$: $\\int\\lVert\\sum_j \\mathbf b_j\\rVert^2\\,d\\mu = N b^2$. The proof expands $\\lVert\\sum_j \\mathbf b_j\\rVert^2$ into a double sum, exchanges it with the integral, and then eliminates every cross term using the covariance assumption $\\langle\\mathbf b_j\\cdot\\mathbf b_k\\rangle=b^2\\delta_{jk}$, leaving only the $N$ diagonal terms. The conclusion does not use zero mean or independence, so the card's remark that the exact second moment requires only zero cross-covariance is carried separately by the general lemma `GCEL.mean_sq_sum_eq_of_uncorrelated`. The companion theorem `GCEL.mean_endToEnd_eq_zero` gives $\\langle\\mathbf R_N\\rangle=0$, and `GCEL.entropicSpringConstant_eq_of_chain` relates that exact second moment to the entropic spring constant $3k_BT/(Nb^2)$ of the Gaussian regime."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "令$\\mathbf R_N=\\sum_{j=1}^N\\mathbf b_j$，其中相互独立且各向同性的链段矢量满足$\\langle\\mathbf b_j\\rangle=0$及$\\langle\\mathbf b_j\\cdot\\mathbf b_k\\rangle=b^2\\delta_{jk}$。则$\\langle\\mathbf R_N\\rangle=0$。",
+      "card_statement_en": "Let $\\mathbf R_N=\\sum_{j=1}^N\\mathbf b_j$, where independent isotropic segment vectors satisfy $\\langle\\mathbf b_j\\rangle=0$ and $\\langle\\mathbf b_j\\cdot\\mathbf b_k\\rangle=b^2\\delta_{jk}$. Then $\\langle\\mathbf R_N\\rangle=0$.",
+      "lean_declaration": "GCEL.mean_endToEnd_eq_zero",
+      "mapping_zh": "`GCEL.IdealChain.endToEnd` 定义 $\\mathbf R_N=\\sum_j\\mathbf b_j$；定理 `GCEL.mean_endToEnd_eq_zero` 证明 $\\int \\mathbf R_N\\,d\\mu=0$，即 $\\langle\\mathbf R_N\\rangle=0$。均值结论只用到零均值假设 A2 与可积性 A3，未使用独立性或各向同性。",
+      "mapping_en": "`GCEL.IdealChain.endToEnd` defines $\\mathbf R_N=\\sum_j\\mathbf b_j$; theorem `GCEL.mean_endToEnd_eq_zero` proves $\\int \\mathbf R_N\\,d\\mu=0$, i.e. $\\langle\\mathbf R_N\\rangle=0$. The mean conclusion uses only the zero-mean assumption A2 and integrability A3, and uses neither independence nor isotropy."
+    },
+    {
+      "card_statement_zh": "且$\\langle R_N^2\\rangle=Nb^2$严格成立。",
+      "card_statement_en": "and $\\langle R_N^2\\rangle=Nb^2$ exactly.",
+      "lean_declaration": "GCEL.mean_sq_endToEnd",
+      "mapping_zh": "定理 `GCEL.mean_sq_endToEnd` 证明 $\\int\\lVert\\mathbf R_N\\rVert^2\\,d\\mu=(N:ℝ)b^2$，是本工件的主定理，等式严格成立，不含渐近或误差项。",
+      "mapping_en": "Theorem `GCEL.mean_sq_endToEnd` proves $\\int\\lVert\\mathbf R_N\\rVert^2\\,d\\mu=(N:ℝ)b^2$; this is the main theorem of the artifact, the equality is exact, and there is no asymptotic or error term."
+    },
+    {
+      "card_statement_zh": "二阶矩精确式只要求交叉协方差为零。",
+      "card_statement_en": "The exact second moment requires only zero cross-covariance.",
+      "lean_declaration": "GCEL.mean_sq_sum_eq_of_uncorrelated",
+      "mapping_zh": "一般引理 `GCEL.mean_sq_sum_eq_of_uncorrelated` 只假设协方差 $\\int\\langle\\mathbf b_j,\\mathbf b_k\\rangle\\,d\\mu=\\text{if }j=k\\text{ then }b^2\\text{ else }0$ 与可积性，完全不假设零均值或独立性，从而在形式上精确表达“只要求交叉协方差为零”。",
+      "mapping_en": "The general lemma `GCEL.mean_sq_sum_eq_of_uncorrelated` assumes only the covariance $\\int\\langle\\mathbf b_j,\\mathbf b_k\\rangle\\,d\\mu=\\text{if }j=k\\text{ then }b^2\\text{ else }0$ and integrability, and assumes neither zero mean nor independence, thereby formally expressing exactly that only zero cross-covariance is required."
+    },
+    {
+      "card_statement_zh": "对具有有限二阶矩的独立同分布链段，由多元中心极限定理，长链密度为$P_N(\\mathbf r)\\approx[3/(2\\pi Nb^2)]^{3/2}\\exp[-3r^2/(2Nb^2)]$。",
+      "card_statement_en": "Under independent identically distributed steps with finite second moments, the multivariate central limit theorem gives the long-chain density $P_N(\\mathbf r)\\approx[3/(2\\pi Nb^2)]^{3/2}\\exp[-3r^2/(2Nb^2)]$.",
+      "lean_declaration": "GCEL.GaussianRegime.gaussianDensity",
+      "mapping_zh": "`GCEL.GaussianRegime.gaussianDensity` 按卡片公式定义该密度，其中前因子为 `GCEL.GaussianRegime.gaussianPrefactor`；定理 `GCEL.gaussianDensity_pos` 证明它严格为正。多元中心极限定理本身未被形式化（见 `premise_gaps` G1），因此本条映射是“密度公式的定义化”，而不是从链段分布推出的定理。",
+      "mapping_en": "`GCEL.GaussianRegime.gaussianDensity` defines that density according to the card's formula, with prefactor `GCEL.GaussianRegime.gaussianPrefactor`; theorem `GCEL.gaussianDensity_pos` proves that it is strictly positive. The multivariate central limit theorem itself is not formalized (see `premise_gaps` G1), so this mapping is a definitional encoding of the density formula rather than a theorem derived from the segment distribution."
+    },
+    {
+      "card_statement_zh": "在Gaussian区内，若内能不依赖伸长，则$F(N,\\mathbf r)=F_0(N)+3k_BT r^2/(2Nb^2)$。",
+      "card_statement_en": "In this Gaussian regime, with extension-independent internal energy, $F(N,\\mathbf r)=F_0(N)+3k_BT r^2/(2Nb^2)$.",
+      "lean_declaration": "GCEL.extensionFreeEnergy_eq",
+      "mapping_zh": "`GCEL.GaussianRegime.extensionFreeEnergy` 定义 $F(N,\\mathbf r)=F_0+3k_BT\\lVert\\mathbf r\\rVert^2/(2Nb^2)$，定理 `GCEL.extensionFreeEnergy_eq` 把它改写为显式系数形式 $F_0+(3k_BT/(2Nb^2))\\lVert\\mathbf r\\rVert^2$。“内能不依赖伸长”被 `GCEL.freeEnergyChange_eq_neg_T_entropyChange` 显式使用，该定理证明伸长引起的自由能变化等于 $-T\\Delta S$。",
+      "mapping_en": "`GCEL.GaussianRegime.extensionFreeEnergy` defines $F(N,\\mathbf r)=F_0+3k_BT\\lVert\\mathbf r\\rVert^2/(2Nb^2)$, and theorem `GCEL.extensionFreeEnergy_eq` rewrites it in the explicit-coefficient form $F_0+(3k_BT/(2Nb^2))\\lVert\\mathbf r\\rVert^2$. The condition that the internal energy is independent of extension is used explicitly by `GCEL.freeEnergyChange_eq_neg_T_entropyChange`, which proves that the free-energy change caused by extension equals $-T\\Delta S$."
+    },
+    {
+      "card_statement_zh": "恢复力为$-\\nabla_{\\mathbf r}F=-3k_BT\\mathbf r/(Nb^2)$。",
+      "card_statement_en": "the restoring force is $-\\nabla_{\\mathbf r}F=-3k_BT\\mathbf r/(Nb^2)$.",
+      "lean_declaration": "GCEL.restoringForce_eq_neg_gradient",
+      "mapping_zh": "定理 `GCEL.gradient_extensionFreeEnergy` 计算 $\\nabla(G.\\text{extensionFreeEnergy }F_0)(r)=G.\\text{entropicSpringConstant}\\cdot r$，定理 `GCEL.restoringForce_eq_neg_gradient` 证明独立定义的 `GCEL.GaussianRegime.restoringForce` 确实等于该梯度的相反数。定理 `GCEL.restoringForce_inner_eq` 与 `GCEL.hasDerivAt_extensionFreeEnergy_along` 分别给出内积形式与沿直线的方向导数形式。",
+      "mapping_en": "Theorem `GCEL.gradient_extensionFreeEnergy` computes $\\nabla(G.\\text{extensionFreeEnergy }F_0)(r)=G.\\text{entropicSpringConstant}\\cdot r$, and theorem `GCEL.restoringForce_eq_neg_gradient` proves that the independently defined `GCEL.GaussianRegime.restoringForce` really is the negative of that gradient. Theorems `GCEL.restoringForce_inner_eq` and `GCEL.hasDerivAt_extensionFreeEnergy_along` give the inner-product form and the directional-derivative form along a straight line, respectively."
+    },
+    {
+      "card_statement_zh": "熵弹簧常数为$3k_BT/(Nb^2)$。",
+      "card_statement_en": "giving entropic spring constant $3k_BT/(Nb^2)$.",
+      "lean_declaration": "GCEL.entropicSpringConstant_eq_of_chain",
+      "mapping_zh": "`GCEL.GaussianRegime.entropicSpringConstant` 定义 $3k_BT/(Nb^2)$，定理 `GCEL.entropicSpringConstant_pos` 证明它严格为正；桥接定理 `GCEL.entropicSpringConstant_eq_of_chain` 在 Gaussian 区参数与某条理想链一致时把它改写为 $3k_BT/\\langle R_N^2\\rangle$，把力律与精确二阶矩连接起来。",
+      "mapping_en": "`GCEL.GaussianRegime.entropicSpringConstant` defines $3k_BT/(Nb^2)$ and theorem `GCEL.entropicSpringConstant_pos` proves that it is strictly positive; the bridge theorem `GCEL.entropicSpringConstant_eq_of_chain` rewrites it as $3k_BT/\\langle R_N^2\\rangle$ when the Gaussian-regime parameters agree with an ideal chain, connecting the force law with the exact second moment."
+    },
+    {
+      "card_statement_zh": "Gaussian密度与力律是渐近理想链结果，不适用于接近有限轮廓长度的任意伸长或自回避链。",
+      "card_statement_en": "The Gaussian density and force law are asymptotic ideal-chain results and are not valid for arbitrary extensions near the finite contour length or for self-avoiding chains.",
+      "lean_declaration": "GCEL.GaussianRegime.gaussianDensity",
+      "mapping_zh": "该非声明内容无法编码进 Lean 定理，因为形式化中 $\\mathbf r\\in\\mathbb{R}^3$ 不受约束；它以 `premise_gaps` G3（category `applicability`）登记，并在 `manifest.json` 的 `interface.model_parameters` 中对参数 `r` 给出相应说明。",
+      "mapping_en": "This non-claim cannot be encoded as a Lean theorem because $\\mathbf r\\in\\mathbb{R}^3$ is unconstrained in the formalization; it is registered as `premise_gaps` G3 (category `applicability`) and is described for the parameter `r` in `interface.model_parameters` of `manifest.json`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "GCEL.exampleChain_nonvacuous",
+      "kind": "nonvacuity",
+      "detail_zh": "`Nonempty (GCEL.IdealChain Bool)` 的构造性见证：实例 `GCEL.exampleChain` 取 `N = 3`、`b = 1`、构型测度 `GCEL.twoPoint`，链段映射 `GCEL.exampleSeg` 在两种构型上取相反的标准基矢量。它满足全部结构字段（零均值、协方差 $b^2\\delta_{jk}$、可积性），因此证明理想链模型接口不是被空假设架空的。",
+      "detail_en": "A constructive witness of `Nonempty (GCEL.IdealChain Bool)`: the instance `GCEL.exampleChain` takes `N = 3`, `b = 1`, the configuration measure `GCEL.twoPoint`, and the segment map `GCEL.exampleSeg` taking opposite standard basis vectors on the two configurations. It satisfies every structure field (zero mean, covariance $b^2\\delta_{jk}$, integrability), so the ideal-chain model interface is not vacuous."
+    },
+    {
+      "check": "GCEL.exampleChain_second_moment",
+      "kind": "numeric_instance",
+      "detail_zh": "在见证链上对主定理做数值实例化：$\\int\\lVert\\mathbf R_3\\rVert^2\\,d(\\text{twoPoint})=3$，与 $Nb^2=3\\cdot1^2$ 一致。该检查不是定义展开，而是主定理在具体概率空间上的应用。",
+      "detail_en": "A numerical instantiation of the main theorem on the witness chain: $\\int\\lVert\\mathbf R_3\\rVert^2\\,d(\\text{twoPoint})=3$, agreeing with $Nb^2=3\\cdot1^2$. This check is not a definitional unfolding but an application of the main theorem to a concrete probability space."
+    },
+    {
+      "check": "GCEL.exampleRegime_nonvacuous",
+      "kind": "nonvacuity",
+      "detail_zh": "`Nonempty GCEL.GaussianRegime` 的构造性见证：`GCEL.exampleRegime` 取 `N = 2`、`b = 1`、`T = 300`，常数取 `GCEL.unitConstants`，满足全部正性字段。",
+      "detail_en": "A constructive witness of `Nonempty GCEL.GaussianRegime`: `GCEL.exampleRegime` takes `N = 2`, `b = 1`, `T = 300`, and constants `GCEL.unitConstants`, satisfying every positivity field."
+    },
+    {
+      "check": "GCEL.exampleRegime_springConstant",
+      "kind": "numeric_instance",
+      "detail_zh": "数值检查：$3k_BT/(Nb^2)=3\\cdot1\\cdot300/(2\\cdot1)=450$，证明熵弹簧常数的定义与卡片公式数值一致，且该等式由 `norm_num` 实际计算得到。",
+      "detail_en": "Numerical check: $3k_BT/(Nb^2)=3\\cdot1\\cdot300/(2\\cdot1)=450$, showing that the definition of the entropic spring constant agrees numerically with the card's formula; the equality is obtained by an actual `norm_num` computation."
+    },
+    {
+      "check": "GCEL.exampleRegime_restoringForce",
+      "kind": "numeric_instance",
+      "detail_zh": "数值检查：`exampleRegime.restoringForce (stdBasis 0) = (-450) • stdBasis 0`，即恢复力在单位伸长上指向原点且大小为 $450$，与 $-\\nabla F$ 的 Hooke 形式一致。",
+      "detail_en": "Numerical check: `exampleRegime.restoringForce (stdBasis 0) = (-450) • stdBasis 0`, i.e. the restoring force at unit extension points towards the origin with magnitude $450$, agreeing with the Hookean form of $-\\nabla F$."
+    },
+    {
+      "check": "GCEL.boltzmannFreeEnergy_eq_extensionFreeEnergy",
+      "kind": "algebraic_identity",
+      "detail_zh": "Boltzmann 反演桥的非平凡检验：在 `hF0` 假设下证明 $-k_BT\\ln P_N(\\mathbf r)=F(N,\\mathbf r)$，需要对 $\\exp$ 取对数并做实数域化简，不是定义展开；它把密度公式与自由能公式真正连接起来。",
+      "detail_en": "A non-trivial test of the Boltzmann-inversion bridge: under the hypothesis `hF0`, it proves $-k_BT\\ln P_N(\\mathbf r)=F(N,\\mathbf r)$, which requires taking the logarithm of the $\\exp$ factor and simplifying over the real field; it is not a definitional unfolding and genuinely connects the density formula with the free-energy formula."
+    },
+    {
+      "check": "GCEL.gaussianEntropyChange_eq",
+      "kind": "algebraic_identity",
+      "detail_zh": "熵变化简检验：证明 $k_B\\ln[P_N(\\mathbf r)/P_N(\\mathbf 0)]=-3k_B r^2/(2Nb^2)$。证明使用 `GCEL.log_gaussianDensity_ratio` 与实数域化简，结论中的系数 $3/(2Nb^2)$ 来自密度指数而不是定义本身。",
+      "detail_en": "An entropy-change reduction check: it proves $k_B\\ln[P_N(\\mathbf r)/P_N(\\mathbf 0)]=-3k_B r^2/(2Nb^2)$. The proof uses `GCEL.log_gaussianDensity_ratio` and real-field simplification, and the coefficient $3/(2Nb^2)$ comes from the density exponent rather than from the definition itself."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "name": "GCEL.Vec3",
+      "decision_zh": "把三维位置空间取为 `EuclideanSpace ℝ (Fin 3)`，即带标准内积的 $\\mathbb{R}^3$。这样梯度、内积与范数都可直接使用 Mathlib 的内积空间与微积分 API，而无需自定义坐标运算。",
+      "decision_en": "The three-dimensional position space is taken to be `EuclideanSpace ℝ (Fin 3)`, i.e. $\\mathbb{R}^3$ with its standard inner product. This lets gradients, inner products, and norms use the Mathlib inner-product-space and calculus APIs directly, without custom coordinate arithmetic."
+    },
+    {
+      "name": "GCEL.IdealChain",
+      "decision_zh": "把卡片中的统计假设（零均值、协方差 $b^2\\delta_{jk}$、可积性、概率测度）实现为一个结构的显式字段，而不是类型类或全局公理。字段全部导出，证明直接引用字段，符合纪律“若使用结构承载假设，必须导出字段/投影，并提供解包定理或实例化定理”的要求；解包由 `GCEL.mean_sq_sum_eq_of_uncorrelated`（纯假设形式）与 `GCEL.mean_sq_endToEnd`（实例化形式）提供。",
+      "decision_en": "The statistical assumptions of the card (zero mean, covariance $b^2\\delta_{jk}$, integrability, probability measure) are implemented as explicit fields of a structure rather than as type classes or global axioms. Every field is exported and referenced directly by the proofs, as required by the discipline's rule that structure-carried assumptions must expose fields/projections and come with unpacking or instantiation theorems; the unpacking is provided by `GCEL.mean_sq_sum_eq_of_uncorrelated` (pure-hypothesis form) and `GCEL.mean_sq_endToEnd` (instantiated form)."
+    },
+    {
+      "name": "GCEL.GaussianRegime",
+      "decision_zh": "Gaussian 区被建模为独立结构而非 `GCEL.IdealChain` 的子结构，因为卡片把它作为渐近极限单列，其参数 $N$ 按连续极限取正实数。两者的连接由桥接定理 `GCEL.entropicSpringConstant_eq_of_chain` 显式给出，而不是靠定义嵌套隐藏。",
+      "decision_en": "The Gaussian regime is modelled as a separate structure rather than a substructure of `GCEL.IdealChain`, because the card lists it separately as an asymptotic limit and its parameter $N$ is a positive real following the continuum limit. The connection between the two is given explicitly by the bridge theorem `GCEL.entropicSpringConstant_eq_of_chain` rather than being hidden by definitional nesting."
+    },
+    {
+      "name": "GCEL.GaussianRegime.restoringForce",
+      "decision_zh": "恢复力先按 $-k\\mathbf r$ 独立定义，再由 `GCEL.restoringForce_eq_neg_gradient` 证明它等于伸长自由能的负梯度。这样力律是一个需要证明的定理，而不是把梯度结论塞进定义后声称成立。",
+      "decision_en": "The restoring force is first defined independently as $-k\\mathbf r$, and `GCEL.restoringForce_eq_neg_gradient` then proves that it equals the negative gradient of the extension free energy. The force law is thus a theorem that must be proved rather than a gradient conclusion baked into a definition."
+    },
+    {
+      "name": "GCEL.GaussianRegime.gaussianEntropyChange",
+      "decision_zh": "熵变定义为 $k_B\\ln[P_N(\\mathbf r)/P_N(\\mathbf 0)]$，即以零伸长构型为参考态。定理 `GCEL.gaussianEntropyChange_eq` 把它化简为 $-3k_B r^2/(2Nb^2)$，定理 `GCEL.freeEnergyChange_eq_neg_T_entropyChange` 证明自由能变化等于 $-T\\Delta S$。",
+      "decision_en": "The entropy change is defined as $k_B\\ln[P_N(\\mathbf r)/P_N(\\mathbf 0)]$, taking the zero-extension configuration as the reference state. Theorem `GCEL.gaussianEntropyChange_eq` reduces it to $-3k_B r^2/(2Nb^2)$, and theorem `GCEL.freeEnergyChange_eq_neg_T_entropyChange` proves that the free-energy change equals $-T\\Delta S$."
+    }
+  ],
+  "bridge_targets": [
+    {
+      "declaration": "GCEL.mean_sq_endToEnd",
+      "concept_zh": "理想链的精确端到端二阶矩 $\\langle R_N^2\\rangle=Nb^2$。",
+      "concept_en": "The exact end-to-end second moment $\\langle R_N^2\\rangle=Nb^2$ of an ideal chain."
+    },
+    {
+      "declaration": "GCEL.restoringForce_eq_neg_gradient",
+      "concept_zh": "熵弹性力律 $-\\nabla_{\\mathbf r}F=-3k_BT\\mathbf r/(Nb^2)$。",
+      "concept_en": "The entropic-elasticity force law $-\\nabla_{\\mathbf r}F=-3k_BT\\mathbf r/(Nb^2)$."
+    },
+    {
+      "declaration": "GCEL.entropicSpringConstant_eq_of_chain",
+      "concept_zh": "熵弹簧常数与精确二阶矩的关系 $k=3k_BT/\\langle R_N^2\\rangle$，可与其它给出链尺寸统计量的理论做关系分析。",
+      "concept_en": "The relation $k=3k_BT/\\langle R_N^2\\rangle$ between the entropic spring constant and the exact second moment, usable for relation analysis with other theories that give chain-size statistics."
+    }
+  ],
+  "limitations": [
+    {
+      "description_zh": "本工件只形式化卡片中的精确二阶矩与 Gaussian 区的代数/微分结论；多元中心极限定理与自回避链统计均未形式化。",
+      "description_en": "This artifact formalizes only the exact second moment and the algebraic/differential conclusions of the Gaussian regime from the card; neither the multivariate central limit theorem nor self-avoiding-chain statistics are formalized."
+    },
+    {
+      "description_zh": "Gaussian 密度与力律在 Lean 中对任意 $\\mathbf r\\in\\mathbb{R}^3$ 成立，没有编码 $r\\ll Nb$ 的适用域限制，使用时应按 `premise_gaps` G3 解读。",
+      "description_en": "The Gaussian density and the force law hold in Lean for every $\\mathbf r\\in\\mathbb{R}^3$ and do not encode the $r\\ll Nb$ domain restriction; they must be interpreted according to `premise_gaps` G3."
+    },
+    {
+      "description_zh": "Boltzmann 反演桥（`premise_gaps` G2）以显式假设 `hF0` 的形式出现，而不是被证明；卡片未给出该反演关系的来源，因此未编造额外前提。",
+      "description_en": "The Boltzmann-inversion bridge (`premise_gaps` G2) appears as the explicit hypothesis `hF0` rather than being proved; the card gives no source for this inversion relation, so no additional premise was invented."
+    }
+  ]
+}
