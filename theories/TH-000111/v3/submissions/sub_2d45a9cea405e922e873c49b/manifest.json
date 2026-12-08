@@ -1,0 +1,931 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "theory_no": "TH-000111",
+  "theory_version": 3,
+  "statement_hash": "e705049516b2a0580b94c48841134df049fed4a5cdef53451d4f23c9f8212cf3",
+  "task_id": "job_d5376f38bb069ac9b595254a",
+  "abbreviation": "CARNOT",
+  "name_zh": "Carnot定理与可逆热机效率",
+  "name_en": "Carnot Theorem and Reversible Efficiency",
+  "description_zh": "本工件形式化理论卡 TH-000111（Carnot 定理与可逆热机效率）。模型类是只与两个温度固定为 $T_h>T_c>0$ 的热源交换热量的循环热机，每循环从高温热源吸收 `Q_h`、向低温热源放出 `Q_c`、输出净功 `W`，效率 `η = W/Q_h`；第一定律 `W = Q_h - Q_c` 作为 `Engine` 的显式字段给出。核心是主恒等式 `η_C - η = (T_c/Q_h)·σ`，其中 `σ = Q_c/T_c - Q_h/T_h` 是循环的熵产生。由此：在第二定律的熵形式 `σ ≥ 0` 下 `η ≤ η_C = 1 - T_c/T_h`；等号当且仅当 `σ = 0`（可逆）；不可逆（`σ > 0`）严格低于上限；该上限与理论卡的 Clausius 形式 `Q_h/T_h - Q_c/T_c ≤ 0` 等价，等号同样刻画可逆性；相同热源上任意两个可逆循环效率相同。工件还给出复合热机论证：仅由单热源 Kelvin–Planck 陈述出发，把熵产生为负的循环与反向可逆器件耦合，得到输出正功的单热源循环，从而推出任意双热源循环的 Clausius 不等式与 Carnot 上限；并证明 Kelvin–Planck 与第二定律熵形式在本模型类上等价。最后在 $T_h=400\\,\\mathrm{K}$、$T_c=300\\,\\mathrm{K}$ 上给出精确数值见证：可逆热机 $\\eta=1/4$，不可逆热机 $\\eta=1/5$ 且 $\\sigma=1/15$，超 Carnot 热机被第二定律排除。",
+  "description_en": "This artifact formalizes theory card TH-000111 (Carnot Theorem and Reversible Efficiency). The model class is a cyclic heat engine exchanging heat only with two reservoirs held at fixed temperatures $T_h>T_c>0$; per cycle it absorbs `Q_h` from the hot reservoir, rejects `Q_c` to the cold one and delivers net work `W`, with efficiency `η = W/Q_h`; the first law `W = Q_h - Q_c` is an explicit field of `Engine`. The core is the master identity `η_C - η = (T_c/Q_h)·σ`, where `σ = Q_c/T_c - Q_h/T_h` is the entropy production of the cycle. Consequently, under the entropy form of the second law `σ ≥ 0` one gets `η ≤ η_C = 1 - T_c/T_h`; equality holds exactly when `σ = 0` (reversible); irreversible cycles (`σ > 0`) lie strictly below the bound; the bound is equivalent to the card's Clausius form `Q_h/T_h - Q_c/T_c ≤ 0`, whose equality characterizes reversibility; and any two reversible cycles over the same reservoirs have the same efficiency. The artifact also carries out the composite-engine argument: from the single-reservoir Kelvin–Planck statement alone, a cycle with negative entropy production coupled to the reversed reversible device becomes a single-reservoir cycle with positive work, which yields the Clausius inequality and the Carnot bound for every two-reservoir cycle; it also proves that the Kelvin–Planck statement and the entropy form of the second law are equivalent on this model class. Finally, exact numerical witnesses are given at $T_h=400\\,\\mathrm{K}$, $T_c=300\\,\\mathrm{K}$: the reversible engine has $\\eta=1/4$, the irreversible one $\\eta=1/5$ with $\\sigma=1/15$, and a super-Carnot engine is excluded by the second law.",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "Carnot",
+  "entry_file": "Theory.lean",
+  "primary_declaration": "Carnot.carnot_theorem",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "kernel_imports": [
+    "ChemLean.Kernel.Units",
+    "ChemLean.Kernel.Thermo"
+  ],
+  "provisional_definitions": [
+    "Carnot.Reservoirs",
+    "Carnot.Reservoirs.ofThermoStates",
+    "Carnot.Engine",
+    "Carnot.eff",
+    "Carnot.carnotEff",
+    "Carnot.heatRatio",
+    "Carnot.clausius",
+    "Carnot.entropyProduction",
+    "Carnot.Admissible",
+    "Carnot.Reversible",
+    "Carnot.Irreversible",
+    "Carnot.IsSingleReservoir",
+    "Carnot.reverse",
+    "Carnot.composite",
+    "Carnot.scale",
+    "Carnot.carnotReference",
+    "Carnot.absorbingComposite",
+    "Carnot.OperationallyReversible",
+    "Carnot.carnotTemperatureConvention",
+    "Carnot.carnotEnergyConvention",
+    "Carnot.Demo.hotState",
+    "Carnot.Demo.coldState",
+    "Carnot.Demo.reservoirs",
+    "Carnot.Demo.carnotEngine",
+    "Carnot.Demo.irrevEngine",
+    "Carnot.Demo.violator",
+    "Carnot.Demo.perpetuumMobile"
+  ],
+  "declarations": {
+    "definitions": [
+      "Carnot.Reservoirs",
+      "Carnot.Reservoirs.ofThermoStates",
+      "Carnot.Engine",
+      "Carnot.eff",
+      "Carnot.carnotEff",
+      "Carnot.heatRatio",
+      "Carnot.clausius",
+      "Carnot.entropyProduction",
+      "Carnot.Admissible",
+      "Carnot.Reversible",
+      "Carnot.Irreversible",
+      "Carnot.IsSingleReservoir",
+      "Carnot.reverse",
+      "Carnot.composite",
+      "Carnot.scale",
+      "Carnot.carnotReference",
+      "Carnot.absorbingComposite",
+      "Carnot.OperationallyReversible",
+      "Carnot.carnotTemperatureConvention",
+      "Carnot.carnotEnergyConvention",
+      "Carnot.Demo.hotState",
+      "Carnot.Demo.coldState",
+      "Carnot.Demo.reservoirs",
+      "Carnot.Demo.carnotEngine",
+      "Carnot.Demo.irrevEngine",
+      "Carnot.Demo.violator",
+      "Carnot.Demo.perpetuumMobile"
+    ],
+    "main_theorems": [
+      "Carnot.carnot_theorem",
+      "Carnot.carnot_theorem_kelvin_planck",
+      "Carnot.carnot_bound",
+      "Carnot.eff_le_carnotEff_iff",
+      "Carnot.carnot_equality_iff",
+      "Carnot.carnot_strict_of_irreversible",
+      "Carnot.carnot_bound_iff_clausius",
+      "Carnot.carnot_equality_iff_clausius",
+      "Carnot.carnotEff_sub_eff",
+      "Carnot.reversible_eff_eq",
+      "Carnot.reversible_efficiency_unique",
+      "Carnot.reversible_efficiency_eq_carnot",
+      "Carnot.carnotReference_eff",
+      "Carnot.kelvin_planck_of_admissible",
+      "Carnot.clausius_inequality_of_kelvin_planck",
+      "Carnot.carnot_bound_of_kelvin_planck",
+      "Carnot.kelvin_planck_iff_admissible",
+      "Carnot.absorbingComposite_work_pos_of_efficiency_exceeds",
+      "Carnot.irreversibility_strictly_reduces",
+      "Carnot.reversible_iff_operationallyReversible",
+      "Carnot.eff_le_one"
+    ],
+    "auxiliary_theorems": [
+      "Carnot.Reservoirs.Th_pos",
+      "Carnot.Reservoirs.Th_ne_zero",
+      "Carnot.Reservoirs.Tc_ne_zero",
+      "Carnot.Reservoirs.Tc_lt_Th'",
+      "Carnot.Reservoirs.Tc_pos'",
+      "Carnot.Reservoirs.Tc_div_Th_lt_one",
+      "Carnot.Reservoirs.Tc_div_Th_pos",
+      "Carnot.Reservoirs.ofThermoStates_Th",
+      "Carnot.Reservoirs.ofThermoStates_Tc",
+      "Carnot.Engine.work_eq_heat_difference",
+      "Carnot.admissible_iff",
+      "Carnot.reversible_iff",
+      "Carnot.irreversible_iff",
+      "Carnot.isSingleReservoir_iff",
+      "Carnot.reverse_Qh",
+      "Carnot.reverse_Qc",
+      "Carnot.reverse_W",
+      "Carnot.composite_Qh",
+      "Carnot.composite_Qc",
+      "Carnot.composite_W",
+      "Carnot.scale_Qh",
+      "Carnot.scale_Qc",
+      "Carnot.scale_W",
+      "Carnot.carnotReference_Qh",
+      "Carnot.carnotReference_Qc",
+      "Carnot.carnotReference_W",
+      "Carnot.entropyProduction_eq_neg_clausius",
+      "Carnot.clausius_eq_neg_entropyProduction",
+      "Carnot.carnotEff_eq",
+      "Carnot.eff_eq_one_sub_heatRatio",
+      "Carnot.eff_eq_carnotEff_sub",
+      "Carnot.carnotEff_pos",
+      "Carnot.carnotEff_lt_one",
+      "Carnot.carnotReference_entropyProduction",
+      "Carnot.carnotReference_reversible",
+      "Carnot.carnotReference_admissible",
+      "Carnot.reversible_eff_eq_carnotEff",
+      "Carnot.carnotReference_eff_eq_reversible",
+      "Carnot.entropyProduction_reverse",
+      "Carnot.entropyProduction_composite",
+      "Carnot.entropyProduction_scale",
+      "Carnot.absorbingComposite_Qc_zero",
+      "Carnot.absorbingComposite_singleReservoir",
+      "Carnot.absorbingComposite_W_eq",
+      "Carnot.absorbingComposite_work_pos_of_sigma_neg",
+      "Carnot.not_efficiency_above_carnot_of_kelvin_planck",
+      "Carnot.reversible_or_irreversible",
+      "Carnot.irreversible_iff_not_reversible",
+      "Carnot.admissible_reverse_iff",
+      "Carnot.Demo.reservoirs_Th",
+      "Carnot.Demo.reservoirs_Tc",
+      "Carnot.Demo.carnotEngine_eff",
+      "Carnot.Demo.carnotEngine_carnotEff",
+      "Carnot.Demo.carnotEngine_admissible",
+      "Carnot.Demo.irrevEngine_eff",
+      "Carnot.Demo.irrevEngine_admissible",
+      "Carnot.Demo.irrevEngine_irreversible",
+      "Carnot.Demo.irrevEngine_clausius",
+      "Carnot.Demo.violator_eff",
+      "Carnot.Demo.violator_entropyProduction",
+      "Carnot.Demo.violator_composite_work",
+      "Carnot.Demo.violator_composite_positive",
+      "Carnot.Demo.violator_composite_single",
+      "Carnot.Demo.perpetuumMobile_single",
+      "Carnot.Demo.perpetuumMobile_work",
+      "Carnot.Demo.carnotEngine_eq_carnot",
+      "Carnot.Demo.irrevEngine_lt_carnot"
+    ],
+    "nontriviality_checks": [
+      "Carnot.Demo.nontriviality_carnot_theorem",
+      "Carnot.Demo.nontriviality_bound_tight",
+      "Carnot.Demo.nontriviality_kelvin_planck_route",
+      "Carnot.Demo.nontriviality_composite_violates",
+      "Carnot.Demo.violator_not_admissible",
+      "Carnot.Demo.perpetuumMobile_not_admissible",
+      "Carnot.Demo.irrevEngine_entropyProduction",
+      "Carnot.Demo.carnotEngine_reversible"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "Carnot.carnot_theorem",
+    "Carnot.carnot_theorem_kelvin_planck",
+    "Carnot.carnot_bound",
+    "Carnot.eff_le_carnotEff_iff",
+    "Carnot.carnot_equality_iff",
+    "Carnot.carnot_strict_of_irreversible",
+    "Carnot.carnot_bound_iff_clausius",
+    "Carnot.carnot_equality_iff_clausius",
+    "Carnot.carnotEff_sub_eff",
+    "Carnot.reversible_eff_eq",
+    "Carnot.reversible_efficiency_unique",
+    "Carnot.reversible_efficiency_eq_carnot",
+    "Carnot.carnotReference_eff",
+    "Carnot.kelvin_planck_of_admissible",
+    "Carnot.clausius_inequality_of_kelvin_planck",
+    "Carnot.carnot_bound_of_kelvin_planck",
+    "Carnot.kelvin_planck_iff_admissible",
+    "Carnot.absorbingComposite_work_pos_of_efficiency_exceeds",
+    "Carnot.irreversibility_strictly_reduces",
+    "Carnot.reversible_iff_operationallyReversible",
+    "Carnot.eff_le_one"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "Carnot.Reservoirs",
+        "signature": "structure Reservoirs where Th : ℝ; Tc : ℝ; Tc_pos : 0 < Tc; Tc_lt_Th : Tc < Th",
+        "role_zh": "理论卡的两个恒温热源：绝对温度 `T_h > T_c > 0`，温度在一个循环中固定不变，且不存在第三个热源。`T_h > 0` 由 `Carnot.Reservoirs.Th_pos` 导出。",
+        "role_en": "The card's two fixed reservoirs: absolute temperatures `T_h > T_c > 0`, held fixed during a cycle, with no third reservoir. `T_h > 0` is derived by `Carnot.Reservoirs.Th_pos`.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "绝对温度，$\\mathrm{K}$。",
+        "units_en": "Absolute temperature, $\\mathrm{K}$."
+      },
+      {
+        "name": "Carnot.Reservoirs.ofThermoStates",
+        "signature": "(h c : ChemLean.Kernel.ThermoState) → c.T < h.T → Reservoirs",
+        "role_zh": "从共享 kernel 的 `ThermoState` 桥接：以两个 kernel 热力学态的绝对温度作为两个热源温度。",
+        "role_en": "Bridge from the shared kernel `ThermoState`: the absolute temperatures of two kernel thermodynamic states become the two reservoir temperatures.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "温度取 kernel `ThermoState.T`，$\\mathrm{K}$。",
+        "units_en": "Temperatures are the kernel `ThermoState.T` fields, in $\\mathrm{K}$."
+      },
+      {
+        "name": "Carnot.Engine",
+        "signature": "structure Engine (r : Reservoirs) where Qh : ℝ; Qc : ℝ; W : ℝ; energy_balance : W = Qh - Qc",
+        "role_zh": "热源 `r` 上的循环热机：每循环从高温热源吸收 `Q_h`、向低温热源放出 `Q_c`、输出净功 `W`。第一定律 `W = Q_h - Q_c` 是显式字段，由 `Carnot.Engine.work_eq_heat_difference` 解包。记录不强制符号，以便时间反演与叠加仍在同一类型中。",
+        "role_en": "A cyclic engine over `r`: per cycle it absorbs `Q_h` from the hot reservoir, rejects `Q_c` to the cold one, and delivers net work `W`. The cycle first law `W = Q_h - Q_c` is an explicit field, unpacked by `Carnot.Engine.work_eq_heat_difference`. The record forces no signs, so time reversal and superposition stay in the same type.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "`Q_h`、`Q_c`、`W` 均为每循环能量，$\\mathrm{J}$。",
+        "units_en": "`Q_h`, `Q_c`, `W` are energies per cycle, in $\\mathrm{J}$."
+      },
+      {
+        "name": "Carnot.eff",
+        "signature": "{r : Reservoirs} → Engine r → ℝ,  eff e = e.W / e.Qh",
+        "role_zh": "理论卡的热机效率 $\\eta = W/Q_h$。",
+        "role_en": "The card's thermal efficiency $\\eta = W/Q_h$.",
+        "assumption_ids": [
+          "A2"
+        ],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless."
+      },
+      {
+        "name": "Carnot.carnotEff",
+        "signature": "Reservoirs → ℝ,  carnotEff r = 1 - r.Tc / r.Th",
+        "role_zh": "理论卡的 Carnot 效率 $\\eta_C = 1 - T_c/T_h$。",
+        "role_en": "The card's Carnot efficiency $\\eta_C = 1 - T_c/T_h$.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless."
+      },
+      {
+        "name": "Carnot.heatRatio",
+        "signature": "{r : Reservoirs} → Engine r → ℝ,  heatRatio e = e.Qc / e.Qh",
+        "role_zh": "热量比 `Q_c / Q_h`，用于把效率写成 `η = 1 - Q_c/Q_h`。",
+        "role_en": "The heat ratio `Q_c / Q_h`, used to write `η = 1 - Q_c/Q_h`.",
+        "assumption_ids": [
+          "A2"
+        ],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless."
+      },
+      {
+        "name": "Carnot.clausius",
+        "signature": "{r : Reservoirs} → Engine r → ℝ,  clausius e = e.Qh / r.Th - e.Qc / r.Tc",
+        "role_zh": "理论卡的 Clausius 组合 `Q_h/T_h - Q_c/T_c`。",
+        "role_en": "The card's Clausius combination `Q_h/T_h - Q_c/T_c`.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "$\\mathrm{J\\,K^{-1}}$（每循环的熵量）。",
+        "units_en": "$\\mathrm{J\\,K^{-1}}$ (entropy per cycle)."
+      },
+      {
+        "name": "Carnot.entropyProduction",
+        "signature": "{r : Reservoirs} → Engine r → ℝ,  entropyProduction e = e.Qc / r.Tc - e.Qh / r.Th",
+        "role_zh": "循环的熵产生 `σ = Q_c/T_c - Q_h/T_h = -clausius`：一个循环中两个热源的熵变之和；工质经历循环，贡献为零。",
+        "role_en": "The entropy production `σ = Q_c/T_c - Q_h/T_h = -clausius`: the sum of the entropy changes of the two reservoirs over one cycle; the working substance is cyclic and contributes nothing.",
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "units_zh": "$\\mathrm{J\\,K^{-1}}$。",
+        "units_en": "$\\mathrm{J\\,K^{-1}}$."
+      },
+      {
+        "name": "Carnot.Admissible",
+        "signature": "{r : Reservoirs} → Engine r → Prop,  Admissible e = (0 ≤ entropyProduction e)",
+        "role_zh": "第二定律的熵形式：循环的熵产生非负。由 `Carnot.admissible_iff` 展开为不等式。",
+        "role_en": "The second law in entropy form: the entropy production of the cycle is nonnegative. Unfolded to the inequality by `Carnot.admissible_iff`.",
+        "assumption_ids": [
+          "A3"
+        ],
+        "units_zh": "命题，无数值单位。",
+        "units_en": "Proposition, no numerical unit."
+      },
+      {
+        "name": "Carnot.Reversible",
+        "signature": "{r : Reservoirs} → Engine r → Prop,  Reversible e = (entropyProduction e = 0)",
+        "role_zh": "可逆循环：熵产生为零。`Carnot.reversible_iff_operationallyReversible` 证明它等价于“循环及其时间反演都被第二定律允许”。",
+        "role_en": "A reversible cycle: zero entropy production. `Carnot.reversible_iff_operationallyReversible` proves this is equivalent to 'the cycle and its time reversal are both allowed by the second law'.",
+        "assumption_ids": [
+          "A5"
+        ],
+        "units_zh": "命题，无数值单位。",
+        "units_en": "Proposition, no numerical unit."
+      },
+      {
+        "name": "Carnot.Irreversible",
+        "signature": "{r : Reservoirs} → Engine r → Prop,  Irreversible e = (0 < entropyProduction e)",
+        "role_zh": "不可逆循环：熵产生严格为正。",
+        "role_en": "An irreversible cycle: strictly positive entropy production.",
+        "assumption_ids": [
+          "A5"
+        ],
+        "units_zh": "命题，无数值单位。",
+        "units_en": "Proposition, no numerical unit."
+      },
+      {
+        "name": "Carnot.IsSingleReservoir",
+        "signature": "{r : Reservoirs} → Engine r → Prop,  IsSingleReservoir e = (e.Qc = 0)",
+        "role_zh": "Kelvin–Planck 情形：循环只与高温热源交换热量（`Q_c = 0`）。",
+        "role_en": "The Kelvin–Planck setting: the cycle exchanges heat only with the hot reservoir (`Q_c = 0`).",
+        "assumption_ids": [
+          "A4"
+        ],
+        "units_zh": "命题，无数值单位。",
+        "units_en": "Proposition, no numerical unit."
+      },
+      {
+        "name": "Carnot.reverse",
+        "signature": "{r : Reservoirs} → Engine r → Engine r,  reverse e = ⟨-e.Qh, -e.Qc, -e.W⟩",
+        "role_zh": "循环的时间反演：两次热交换与功全部变号，温度不变。第一定律由构造保持。",
+        "role_en": "Time reversal of a cycle: both heat exchanges and the work change sign; temperatures are unchanged. The first law is preserved by construction.",
+        "assumption_ids": [
+          "A6"
+        ],
+        "units_zh": "同 `Engine`：$\\mathrm{J}$。",
+        "units_en": "As in `Engine`: $\\mathrm{J}$."
+      },
+      {
+        "name": "Carnot.composite",
+        "signature": "{r : Reservoirs} → Engine r → Engine r → Engine r",
+        "role_zh": "同一热源上两个循环的叠加：热交换与功相加，第一定律保持。复合热机论证的核心构造。",
+        "role_en": "Superposition of two cycles over the same reservoirs: heat exchanges and work add, and the first law is preserved. The key construction of the composite-engine argument.",
+        "assumption_ids": [
+          "A6"
+        ],
+        "units_zh": "同 `Engine`：$\\mathrm{J}$。",
+        "units_en": "As in `Engine`: $\\mathrm{J}$."
+      },
+      {
+        "name": "Carnot.scale",
+        "signature": "{r : Reservoirs} → ℝ → Engine r → Engine r",
+        "role_zh": "按实数因子缩放循环（例如连续运行多个相同循环）。",
+        "role_en": "Scaling a cycle by a real factor (e.g. running several identical cycles).",
+        "assumption_ids": [
+          "A6"
+        ],
+        "units_zh": "同 `Engine`：$\\mathrm{J}$。",
+        "units_en": "As in `Engine`: $\\mathrm{J}$."
+      },
+      {
+        "name": "Carnot.carnotReference",
+        "signature": "{r : Reservoirs} → ℝ → Engine r,  carnotReference a = ⟨a, a·Tc/Th, a - a·Tc/Th⟩",
+        "role_zh": "取高温侧热量 `a` 的可逆 Carnot 参考器件：其熵产生为零，效率恰为 `η_C`（`Carnot.carnotReference_eff`）。",
+        "role_en": "The reversible Carnot reference device with hot-side heat `a`: its entropy production vanishes and its efficiency is exactly `η_C` (`Carnot.carnotReference_eff`).",
+        "assumption_ids": [
+          "A1",
+          "A5"
+        ],
+        "units_zh": "`a` 为每循环热量 $\\mathrm{J}$；效率无量纲。",
+        "units_en": "`a` is heat per cycle in $\\mathrm{J}$; the efficiency is dimensionless."
+      },
+      {
+        "name": "Carnot.absorbingComposite",
+        "signature": "{r : Reservoirs} → Engine r → Engine r,  absorbingComposite e = composite e (reverse (carnotReference (e.Qc·Th/Tc)))",
+        "role_zh": "把循环 `e` 与反向运行的 Carnot 参考器件耦合，并选其规模使复合热机向低温热源净放热为零：复合热机成为单热源循环（`Carnot.absorbingComposite_Qc_zero`）。",
+        "role_en": "Couples `e` to the reversed Carnot reference device, sized so that the composite rejects zero net heat to the cold reservoir: the composite becomes a single-reservoir cycle (`Carnot.absorbingComposite_Qc_zero`).",
+        "assumption_ids": [
+          "A6"
+        ],
+        "units_zh": "同 `Engine`：$\\mathrm{J}$。",
+        "units_en": "As in `Engine`: $\\mathrm{J}$."
+      },
+      {
+        "name": "Carnot.OperationallyReversible",
+        "signature": "{r : Reservoirs} → Engine r → Prop,  OperationallyReversible e = (Admissible e ∧ Admissible (reverse e))",
+        "role_zh": "操作意义上的可逆：循环与其时间反演都满足第二定律。",
+        "role_en": "Operational reversibility: both the cycle and its time reversal satisfy the second law.",
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "units_zh": "命题，无数值单位。",
+        "units_en": "Proposition, no numerical unit."
+      },
+      {
+        "name": "Carnot.carnotTemperatureConvention",
+        "signature": ": ChemLean.Kernel.QuantityConvention",
+        "role_zh": "记录热源温度的符号、单位与参考态：绝对温度 $\\mathrm{K}$，两个热源温度固定。",
+        "role_en": "Records the symbol, unit and reference state of the reservoir temperatures: absolute temperature in $\\mathrm{K}$, with both reservoirs fixed.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "$\\mathrm{K}$。",
+        "units_en": "$\\mathrm{K}$."
+      },
+      {
+        "name": "Carnot.carnotEnergyConvention",
+        "signature": ": ChemLean.Kernel.QuantityConvention",
+        "role_zh": "记录每循环能量记账的符号、单位与参考态：`Q_h`、`Q_c`、`W` 用 $\\mathrm{J}$，`η`、`η_C` 无量纲，参考态为一个完整循环。",
+        "role_en": "Records the symbol, unit and reference state of the per-cycle energy bookkeeping: `Q_h`, `Q_c`, `W` in $\\mathrm{J}$, `η`, `η_C` dimensionless, reference state one complete cycle.",
+        "assumption_ids": [
+          "A2",
+          "A7"
+        ],
+        "units_zh": "$\\mathrm{J}$ 与无量纲。",
+        "units_en": "$\\mathrm{J}$ and dimensionless."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "Carnot.carnot_theorem",
+        "signature": "{r} (e : Engine r) (hAdm : Admissible e) (hQh : 0 < e.Qh) : eff e ≤ carnotEff r ∧ (eff e = carnotEff r ↔ Reversible e) ∧ clausius e ≤ 0 ∧ (clausius e = 0 ↔ Reversible e) ∧ (Irreversible e → eff e < carnotEff r) ∧ (0 ≤ e.Qc → eff e ≤ 1)",
+        "proof_type_zh": "theorem；由主恒等式 `Carnot.carnotEff_sub_eff` 与 `T_c/Q_h > 0` 的符号分析组合五个已证结论，不是定义展开。",
+        "proof_type_en": "theorem; assembles five proved results from the master identity `Carnot.carnotEff_sub_eff` and the sign analysis of `T_c/Q_h > 0`; not a definitional unfolding.",
+        "explicit_assumptions_zh": [
+          "`e : Engine r`：两个固定热源上的循环，第一定律为字段 `e.energy_balance`",
+          "`hAdm : Admissible e`：熵产生非负（第二定律的熵形式）",
+          "`hQh : 0 < e.Qh`：循环从高温热源吸收热量",
+          "`0 ≤ e.Qc` 仅用于最后一个分句 `eff e ≤ 1`"
+        ],
+        "explicit_assumptions_en": [
+          "`e : Engine r`: a cycle over the two fixed reservoirs, with the first law as the field `e.energy_balance`",
+          "`hAdm : Admissible e`: nonnegative entropy production (second law, entropy form)",
+          "`hQh : 0 < e.Qh`: the cycle absorbs heat from the hot reservoir",
+          "`0 ≤ e.Qc` is used only for the last conjunct `eff e ≤ 1`"
+        ],
+        "summary_zh": "总定理：在第二定律下，任意双热源循环满足 $\\eta\\le\\eta_C=1-T_c/T_h$；等号当且仅当循环可逆；理论卡的 Clausius 形式 $Q_h/T_h-Q_c/T_c\\le0$ 成立且其等号同样刻画可逆性；不可逆循环严格低于上限；正向热机 $\\eta\\le1$。",
+        "summary_en": "Capstone: under the second law every two-reservoir cycle satisfies $\\eta\\le\\eta_C=1-T_c/T_h$; equality holds exactly for reversible cycles; the card's Clausius form $Q_h/T_h-Q_c/T_c\\le0$ holds with the same equality characterization; irreversible cycles are strictly below the bound; and a forward engine has $\\eta\\le1$.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnot_theorem_kelvin_planck",
+        "signature": "{r} (hKP : ∀ e, IsSingleReservoir e → e.W ≤ 0) (e : Engine r) (hQh : 0 < e.Qh) : eff e ≤ carnotEff r ∧ clausius e ≤ 0 ∧ (eff e = carnotEff r ↔ Reversible e)",
+        "proof_type_zh": "theorem；先用 `Carnot.clausius_inequality_of_kelvin_planck` 从单热源 Kelvin–Planck 陈述推出熵产生非负，再套用总定理的分支；不假设熵形式前提。",
+        "proof_type_en": "theorem; first derives nonnegative entropy production from the single-reservoir Kelvin–Planck statement via `Carnot.clausius_inequality_of_kelvin_planck`, then applies the capstone branches; no entropy-form premise is assumed.",
+        "explicit_assumptions_zh": [
+          "`hKP : ∀ e, IsSingleReservoir e → e.W ≤ 0`：Kelvin–Planck 陈述（单热源循环不能输出正功）",
+          "`hQh : 0 < e.Qh`"
+        ],
+        "explicit_assumptions_en": [
+          "`hKP : ∀ e, IsSingleReservoir e → e.W ≤ 0`: the Kelvin–Planck statement (a single-reservoir cycle cannot deliver positive work)",
+          "`hQh : 0 < e.Qh`"
+        ],
+        "summary_zh": "仅由 Kelvin–Planck 陈述即可得到 Carnot 上限、Clausius 形式与等号刻画；这说明理论卡的第二定律输入可以用单热源形式表达。",
+        "summary_en": "The Kelvin–Planck statement alone yields the Carnot bound, the Clausius form and the equality characterization, showing that the card's second-law input can be expressed in single-reservoir form.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnot_bound",
+        "signature": "{r} (e : Engine r) (hAdm : Admissible e) (hQh : 0 < e.Qh) : eff e ≤ carnotEff r",
+        "proof_type_zh": "theorem；把 `Carnot.carnotEff_sub_eff` 的右端与 `T_c/Q_h > 0`、`σ ≥ 0` 相乘得非负，再由 `linarith` 收尾。",
+        "proof_type_en": "theorem; multiplies the right-hand side of `Carnot.carnotEff_sub_eff` by positivity of `T_c/Q_h` and `σ ≥ 0`, then closes with `linarith`.",
+        "explicit_assumptions_zh": [
+          "`hAdm : Admissible e`",
+          "`hQh : 0 < e.Qh`"
+        ],
+        "explicit_assumptions_en": [
+          "`hAdm : Admissible e`",
+          "`hQh : 0 < e.Qh`"
+        ],
+        "summary_zh": "Carnot 上限本身：$\\eta\\le\\eta_C$。",
+        "summary_en": "The Carnot bound itself: $\\eta\\le\\eta_C$.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.eff_le_carnotEff_iff",
+        "signature": "{r} (e : Engine r) (hQh : 0 < e.Qh) : eff e ≤ carnotEff r ↔ Admissible e",
+        "proof_type_zh": "theorem；用 `Carnot.carnotEff_sub_eff` 把序关系改写为 $0\\le(T_c/Q_h)\\sigma$，再用 `mul_nonneg_iff_of_pos_left` 消去正因子。",
+        "proof_type_en": "theorem; rewrites the order relation as $0\\le(T_c/Q_h)\\sigma$ via `Carnot.carnotEff_sub_eff`, then cancels the positive factor with `mul_nonneg_iff_of_pos_left`.",
+        "explicit_assumptions_zh": [
+          "`hQh : 0 < e.Qh`"
+        ],
+        "explicit_assumptions_en": [
+          "`hQh : 0 < e.Qh`"
+        ],
+        "summary_zh": "效率序关系与熵产生符号的完全等价：$\\eta\\le\\eta_C\\iff\\sigma\\ge0$。",
+        "summary_en": "Full equivalence between the efficiency ordering and the sign of the entropy production: $\\eta\\le\\eta_C\\iff\\sigma\\ge0$.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnot_equality_iff",
+        "signature": "{r} (e : Engine r) (hQh : 0 < e.Qh) : eff e = carnotEff r ↔ Reversible e",
+        "proof_type_zh": "theorem；主恒等式加上 `mul_eq_zero` 与 `T_c/Q_h ≠ 0`；两个方向都给出。",
+        "proof_type_en": "theorem; the master identity plus `mul_eq_zero` and `T_c/Q_h ≠ 0`; both directions are proved.",
+        "explicit_assumptions_zh": [
+          "`hQh : 0 < e.Qh`"
+        ],
+        "explicit_assumptions_en": [
+          "`hQh : 0 < e.Qh`"
+        ],
+        "summary_zh": "等号刻画：$\\eta=\\eta_C\\iff$ 循环可逆（$\\sigma=0$）。理论卡只断言可逆时取等号，反向由本模型中的主恒等式导出。",
+        "summary_en": "Equality characterization: $\\eta=\\eta_C\\iff$ the cycle is reversible ($\\sigma=0$). The card asserts the forward direction; the converse is derived from the master identity in this model.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnot_strict_of_irreversible",
+        "signature": "{r} (e : Engine r) (hQh : 0 < e.Qh) (hirr : Irreversible e) : eff e < carnotEff r",
+        "proof_type_zh": "theorem；`mul_pos` 给出 $(T_c/Q_h)\\sigma>0$，再由主恒等式得严格不等式。",
+        "proof_type_en": "theorem; `mul_pos` gives $(T_c/Q_h)\\sigma>0$, and the master identity turns it into the strict inequality.",
+        "explicit_assumptions_zh": [
+          "`hQh : 0 < e.Qh`",
+          "`hirr : Irreversible e`，即 `0 < σ`"
+        ],
+        "explicit_assumptions_en": [
+          "`hQh : 0 < e.Qh`",
+          "`hirr : Irreversible e`, i.e. `0 < σ`"
+        ],
+        "summary_zh": "不可逆性严格降低效率：$\\sigma>0\\Rightarrow\\eta<\\eta_C$。",
+        "summary_en": "Irreversibility strictly reduces the efficiency: $\\sigma>0\\Rightarrow\\eta<\\eta_C$.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnot_bound_iff_clausius",
+        "signature": "{r} (e : Engine r) (hQh : 0 < e.Qh) : eff e ≤ carnotEff r ↔ clausius e ≤ 0",
+        "proof_type_zh": "theorem；把 `Carnot.carnotEff_sub_eff` 与 `clausius = -σ` 组合，再用正因子消去法。",
+        "proof_type_en": "theorem; combines `Carnot.carnotEff_sub_eff` with `clausius = -σ` and cancels the positive factor.",
+        "explicit_assumptions_zh": [
+          "`hQh : 0 < e.Qh`"
+        ],
+        "explicit_assumptions_en": [
+          "`hQh : 0 < e.Qh`"
+        ],
+        "summary_zh": "理论卡的等价形式：$\\eta\\le\\eta_C\\iff Q_h/T_h-Q_c/T_c\\le0$。",
+        "summary_en": "The card's equivalent form: $\\eta\\le\\eta_C\\iff Q_h/T_h-Q_c/T_c\\le0$.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnot_equality_iff_clausius",
+        "signature": "{r} (e : Engine r) (hQh : 0 < e.Qh) : eff e = carnotEff r ↔ clausius e = 0",
+        "proof_type_zh": "theorem；由 `Carnot.carnot_equality_iff` 与 `clausius = -σ` 经 `neg_eq_zero` 得到。",
+        "proof_type_en": "theorem; obtained from `Carnot.carnot_equality_iff` and `clausius = -σ` through `neg_eq_zero`.",
+        "explicit_assumptions_zh": [
+          "`hQh : 0 < e.Qh`"
+        ],
+        "explicit_assumptions_en": [
+          "`hQh : 0 < e.Qh`"
+        ],
+        "summary_zh": "Clausius 形式的等号刻画：$Q_h/T_h-Q_c/T_c=0\\iff$ 可逆。",
+        "summary_en": "Equality characterization in Clausius form: $Q_h/T_h-Q_c/T_c=0\\iff$ reversible.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnotEff_sub_eff",
+        "signature": "{r} (e : Engine r) (hQh : e.Qh ≠ 0) : carnotEff r - eff e = (r.Tc / e.Qh) * entropyProduction e",
+        "proof_type_zh": "theorem；把效率展开为 $(Q_h-Q_c)/Q_h$，再用 `field_simp` 与 `ring` 做除法代数，不是定义展开。",
+        "proof_type_en": "theorem; expands the efficiency to $(Q_h-Q_c)/Q_h$ and performs the division algebra with `field_simp` and `ring`; not a definitional unfolding.",
+        "explicit_assumptions_zh": [
+          "`hQh : e.Qh ≠ 0`（物理上 `0 < Q_h`）"
+        ],
+        "explicit_assumptions_en": [
+          "`hQh : e.Qh ≠ 0` (physically `0 < Q_h`)"
+        ],
+        "summary_zh": "主恒等式：$\\eta_C-\\eta=(T_c/Q_h)\\,\\sigma$。本工件中一切效率比较都由它化归为熵产生的符号。",
+        "summary_en": "Master identity: $\\eta_C-\\eta=(T_c/Q_h)\\,\\sigma$. Every efficiency comparison in this artifact reduces to the sign of the entropy production through it.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.reversible_eff_eq",
+        "signature": "{r} (e₁ e₂ : Engine r) (h₁ : Reversible e₁) (h₂ : Reversible e₂) (hQ₁ : 0 < e₁.Qh) (hQ₂ : 0 < e₂.Qh) : eff e₁ = eff e₂",
+        "proof_type_zh": "theorem；两个可逆循环分别由 `Carnot.reversible_eff_eq_carnotEff` 等于 `η_C`，再作传递。",
+        "proof_type_en": "theorem; each reversible cycle equals `η_C` by `Carnot.reversible_eff_eq_carnotEff`, then transitivity.",
+        "explicit_assumptions_zh": [
+          "两个循环同属 `Engine r`，即同一对固定热源",
+          "`Reversible e₁`、`Reversible e₂`",
+          "`0 < Q_h` 对两者"
+        ],
+        "explicit_assumptions_en": [
+          "Both cycles inhabit `Engine r`, i.e. the same fixed reservoir pair",
+          "`Reversible e₁`, `Reversible e₂`",
+          "`0 < Q_h` for both"
+        ],
+        "summary_zh": "相同热源间一切可逆热机效率相同：$\\eta_1=\\eta_2=\\eta_C$。模型类不含工质参数，故“与工质无关”由对一切循环量化体现。",
+        "summary_en": "All reversible engines between the same reservoirs have the same efficiency: $\\eta_1=\\eta_2=\\eta_C$. The model class has no working-substance parameter, so 'independent of working substance' is represented by quantifying over all cycles.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.reversible_efficiency_unique",
+        "signature": "{r} (e₁ e₂ : Engine r) (h₁ : Reversible e₁) (h₂ : Reversible e₂) (hQ₁ : 0 < e₁.Qh) (hQ₂ : 0 < e₂.Qh) : eff e₁ = eff e₂",
+        "proof_type_zh": "theorem；`Carnot.reversible_eff_eq` 的卡片级命名陈述。",
+        "proof_type_en": "theorem; the card-level named statement of `Carnot.reversible_eff_eq`.",
+        "explicit_assumptions_zh": [
+          "同 `Carnot.reversible_eff_eq`"
+        ],
+        "explicit_assumptions_en": [
+          "Same as `Carnot.reversible_eff_eq`"
+        ],
+        "summary_zh": "可逆热机效率唯一：与工质及循环细节无关，只由两个热源温度决定。",
+        "summary_en": "Reversible-engine efficiency is unique: fixed by the two reservoir temperatures alone, independent of the working substance and cycle details.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.reversible_efficiency_eq_carnot",
+        "signature": "{r} (e : Engine r) (hrev : Reversible e) (hQh : 0 < e.Qh) : eff e = carnotEff r",
+        "proof_type_zh": "theorem；`Carnot.carnot_equality_iff` 的逆向使用。",
+        "proof_type_en": "theorem; the reverse direction of `Carnot.carnot_equality_iff`.",
+        "explicit_assumptions_zh": [
+          "`hrev : Reversible e`",
+          "`hQh : 0 < e.Qh`"
+        ],
+        "explicit_assumptions_en": [
+          "`hrev : Reversible e`",
+          "`hQh : 0 < e.Qh`"
+        ],
+        "summary_zh": "可逆循环的效率就是 Carnot 效率 $1-T_c/T_h$。",
+        "summary_en": "A reversible cycle's efficiency is exactly the Carnot efficiency $1-T_c/T_h$.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnotReference_eff",
+        "signature": "{r} (a : ℝ) (ha : a ≠ 0) : eff (carnotReference a) = carnotEff r",
+        "proof_type_zh": "theorem；把参考器件的 $Q_h=a$、$W=a-aT_c/T_h$ 代入并用 `field_simp`。",
+        "proof_type_en": "theorem; substitutes $Q_h=a$ and $W=a-aT_c/T_h$ for the reference device and uses `field_simp`.",
+        "explicit_assumptions_zh": [
+          "`a ≠ 0`：参考器件的规模非零"
+        ],
+        "explicit_assumptions_en": [
+          "`a ≠ 0`: the reference device has nonzero scale"
+        ],
+        "summary_zh": "可逆 Carnot 热机达到 $\\eta_C=1-T_c/T_h$，对应卡片“可逆 Carnot 热机满足 $\\eta_C=1-T_c/T_h$”。",
+        "summary_en": "The reversible Carnot engine attains $\\eta_C=1-T_c/T_h$, matching the card's 'a reversible Carnot engine has $\\eta_C=1-T_c/T_h$'.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.kelvin_planck_of_admissible",
+        "signature": "{r} (e : Engine r) (hAdm : Admissible e) (hsingle : IsSingleReservoir e) : e.W ≤ 0",
+        "proof_type_zh": "theorem；在 `Q_c=0` 时 $\\sigma=-Q_h/T_h$，由 $\\sigma\\ge0$ 得 $Q_h\\le0$，再用第一定律 $W=Q_h$。",
+        "proof_type_en": "theorem; with `Q_c=0` one has $\\sigma=-Q_h/T_h$, so $\\sigma\\ge0$ forces $Q_h\\le0$, and the first law gives $W=Q_h$.",
+        "explicit_assumptions_zh": [
+          "`hAdm : Admissible e`",
+          "`hsingle : IsSingleReservoir e`（`Q_c = 0`）"
+        ],
+        "explicit_assumptions_en": [
+          "`hAdm : Admissible e`",
+          "`hsingle : IsSingleReservoir e` (`Q_c = 0`)"
+        ],
+        "summary_zh": "第二定律蕴含 Kelvin–Planck：只与高温热源交换热量的循环不能输出正功。",
+        "summary_en": "The second law implies Kelvin–Planck: a cycle exchanging heat only with the hot reservoir cannot deliver positive work.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.clausius_inequality_of_kelvin_planck",
+        "signature": "{r} (hKP : ∀ e, IsSingleReservoir e → e.W ≤ 0) (e : Engine r) : Admissible e",
+        "proof_type_zh": "theorem；复合热机构造：若 $\\sigma<0$ 则取 `absorbingComposite e`（单热源、$W=Q_h-Q_cT_h/T_c>0$），与 `hKP` 矛盾。不是定义展开。",
+        "proof_type_en": "theorem; composite-engine construction: if $\\sigma<0$ then `absorbingComposite e` is a single-reservoir cycle with $W=Q_h-Q_cT_h/T_c>0$, contradicting `hKP`. Not a definitional unfolding.",
+        "explicit_assumptions_zh": [
+          "`hKP`：Kelvin–Planck 陈述"
+        ],
+        "explicit_assumptions_en": [
+          "`hKP`: the Kelvin–Planck statement"
+        ],
+        "summary_zh": "Kelvin–Planck 推出 Clausius 不等式：任意双热源循环的熵产生非负。复合构造把超 Carnot 的循环转成单热源永动机。",
+        "summary_en": "Kelvin–Planck implies the Clausius inequality: every two-reservoir cycle has nonnegative entropy production. The composite construction turns a super-Carnot cycle into a single-reservoir perpetual-motion machine.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.carnot_bound_of_kelvin_planck",
+        "signature": "{r} (hKP : ∀ e, IsSingleReservoir e → e.W ≤ 0) (e : Engine r) (hQh : 0 < e.Qh) : eff e ≤ carnotEff r",
+        "proof_type_zh": "theorem；`Carnot.clausius_inequality_of_kelvin_planck` 与 `Carnot.carnot_bound` 的组合。",
+        "proof_type_en": "theorem; composition of `Carnot.clausius_inequality_of_kelvin_planck` with `Carnot.carnot_bound`.",
+        "explicit_assumptions_zh": [
+          "`hKP`：Kelvin–Planck 陈述",
+          "`hQh : 0 < e.Qh`"
+        ],
+        "explicit_assumptions_en": [
+          "`hKP`: the Kelvin–Planck statement",
+          "`hQh : 0 < e.Qh`"
+        ],
+        "summary_zh": "仅由 Kelvin–Planck 得到 Carnot 上限。",
+        "summary_en": "The Carnot bound from Kelvin–Planck alone.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.kelvin_planck_iff_admissible",
+        "signature": "(r : Reservoirs) : (∀ e : Engine r, IsSingleReservoir e → e.W ≤ 0) ↔ (∀ e : Engine r, Admissible e)",
+        "proof_type_zh": "theorem；两个方向分别由 `Carnot.clausius_inequality_of_kelvin_planck` 与 `Carnot.kelvin_planck_of_admissible` 给出。",
+        "proof_type_en": "theorem; the two directions are `Carnot.clausius_inequality_of_kelvin_planck` and `Carnot.kelvin_planck_of_admissible`.",
+        "explicit_assumptions_zh": [
+          "无额外假设；`r : Reservoirs` 为两个热源"
+        ],
+        "explicit_assumptions_en": [
+          "No extra hypotheses; `r : Reservoirs` is the reservoir pair"
+        ],
+        "summary_zh": "在本模型类上，Kelvin–Planck 与第二定律熵形式等价，故两条路线依赖同一物理内容。",
+        "summary_en": "On this model class the Kelvin–Planck statement and the entropy form of the second law are equivalent, so both routes rest on the same physical content.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.absorbingComposite_work_pos_of_efficiency_exceeds",
+        "signature": "{r} (e : Engine r) (hQh : 0 < e.Qh) (hviol : carnotEff r < eff e) : 0 < (absorbingComposite e).W",
+        "proof_type_zh": "theorem；由主恒等式把 $\\eta>\\eta_C$ 译为 $\\sigma<0$，再用 `Carnot.absorbingComposite_work_pos_of_sigma_neg`。",
+        "proof_type_en": "theorem; the master identity translates $\\eta>\\eta_C$ into $\\sigma<0$, then `Carnot.absorbingComposite_work_pos_of_sigma_neg` applies.",
+        "explicit_assumptions_zh": [
+          "`hQh : 0 < e.Qh`",
+          "`hviol : carnotEff r < eff e`（效率超过 Carnot 上限）"
+        ],
+        "explicit_assumptions_en": [
+          "`hQh : 0 < e.Qh`",
+          "`hviol : carnotEff r < eff e` (efficiency above the Carnot bound)"
+        ],
+        "summary_zh": "若效率超过 $\\eta_C$，则与反向可逆器件复合后得到输出正功的单热源循环，即 Kelvin–Planck 违反。",
+        "summary_en": "If the efficiency exceeds $\\eta_C$, coupling to the reversed reversible device yields a single-reservoir cycle with positive work, i.e. a Kelvin–Planck violation.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.irreversibility_strictly_reduces",
+        "signature": "{r} (e : Engine r) (hAdm : Admissible e) (hQh : 0 < e.Qh) (hirr : ¬ Reversible e) : eff e < carnotEff r",
+        "proof_type_zh": "theorem；由 `Carnot.irreversible_iff_not_reversible` 把不可逆性写成可逆性的否定，再用严格性定理。",
+        "proof_type_en": "theorem; `Carnot.irreversible_iff_not_reversible` translates irreversibility into the negation of reversibility, then the strictness theorem applies.",
+        "explicit_assumptions_zh": [
+          "`hAdm : Admissible e`",
+          "`hQh : 0 < e.Qh`",
+          "`hirr : ¬ Reversible e`"
+        ],
+        "explicit_assumptions_en": [
+          "`hAdm : Admissible e`",
+          "`hQh : 0 < e.Qh`",
+          "`hirr : ¬ Reversible e`"
+        ],
+        "summary_zh": "卡片陈述“不可逆性严格降低效率”，以“非可逆”作为不可逆的表述。",
+        "summary_en": "The card's 'irreversibility strictly reduces efficiency', with irreversibility spelled as non-reversibility.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.reversible_iff_operationallyReversible",
+        "signature": "{r} (e : Engine r) : Reversible e ↔ OperationallyReversible e",
+        "proof_type_zh": "theorem；用 `Carnot.entropyProduction_reverse` 与 `Carnot.admissible_reverse_iff`，由 $\\sigma=0\\iff\\sigma\\ge0\\wedge\\sigma\\le0$。",
+        "proof_type_en": "theorem; uses `Carnot.entropyProduction_reverse` and `Carnot.admissible_reverse_iff`, from $\\sigma=0\\iff\\sigma\\ge0\\wedge\\sigma\\le0$.",
+        "explicit_assumptions_zh": [
+          "无额外假设"
+        ],
+        "explicit_assumptions_en": [
+          "No extra hypotheses"
+        ],
+        "summary_zh": "可逆性的定义与操作定义一致：循环与其时间反演都被允许 $\\iff\\sigma=0$。",
+        "summary_en": "The definition of reversibility agrees with the operational one: the cycle and its time reversal are both allowed $\\iff\\sigma=0$.",
+        "relation_relevant": true
+      },
+      {
+        "name": "Carnot.eff_le_one",
+        "signature": "{r} (e : Engine r) (hQh : 0 < e.Qh) (hQc : 0 ≤ e.Qc) : eff e ≤ 1",
+        "proof_type_zh": "theorem；$\\eta=1-Q_c/Q_h$ 与 $Q_c/Q_h\\ge0$。",
+        "proof_type_en": "theorem; $\\eta=1-Q_c/Q_h$ together with $Q_c/Q_h\\ge0$.",
+        "explicit_assumptions_zh": [
+          "`hQh : 0 < e.Qh`",
+          "`hQc : 0 ≤ e.Qc`（卡片约定：向低温热源放热）"
+        ],
+        "explicit_assumptions_en": [
+          "`hQh : 0 < e.Qh`",
+          "`hQc : 0 ≤ e.Qc` (the card's convention: heat rejected to the cold reservoir)"
+        ],
+        "summary_zh": "正向热机的效率不超过一，说明 $\\eta_C<1$ 的上限不是空的。",
+        "summary_en": "A forward engine's efficiency is at most one, showing that the bound $\\eta_C<1$ is meaningful.",
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_zh": "两个恒温热源：绝对温度满足 `T_h > T_c > 0`，且在循环中保持不变；不存在第三个热源或额外功源。模型以 `Carnot.Reservoirs` 固定之，`Engine r` 只有两次热交换与一个净功。",
+        "statement_en": "Two reservoirs held at fixed absolute temperatures with `T_h > T_c > 0` throughout the cycle, with no third reservoir and no extra work source. The model fixes this as `Carnot.Reservoirs`, and `Engine r` has only two heat exchanges and one net work term."
+      },
+      {
+        "id": "A2",
+        "source": "gap",
+        "statement_zh": "循环的第一定律：工质回到初态，故每个循环满足 `W = Q_h - Q_c`。这是 `Engine` 的显式字段 `energy_balance`，由 `Carnot.Engine.work_eq_heat_difference` 解包；卡片定义了 `W`、`Q_h`、`Q_c` 但未显式写出该等式。",
+        "statement_en": "First law for a cycle: the working substance returns to its initial state, so each cycle satisfies `W = Q_h - Q_c`. This is the explicit field `energy_balance` of `Engine`, unpacked by `Carnot.Engine.work_eq_heat_difference`; the card defines `W`, `Q_h`, `Q_c` but does not state the identity."
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_zh": "第二定律的熵形式：循环的熵产生 `σ = Q_c/T_c - Q_h/T_h` 非负。这是主定理的显式假设 `hAdm : Admissible e`，由 `Carnot.admissible_iff` 展开为 `0 ≤ σ`。",
+        "statement_en": "Second law in entropy form: the entropy production `σ = Q_c/T_c - Q_h/T_h` of the cycle is nonnegative. This is the explicit hypothesis `hAdm : Admissible e` of the main theorems, unfolded by `Carnot.admissible_iff` to `0 ≤ σ`."
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_zh": "Kelvin–Planck 陈述（单热源形式）：只与一个热源交换热量的循环不能输出正功。它不是卡片的显式内容，而是复合热机路线的显式假设 `hKP`；`Carnot.kelvin_planck_iff_admissible` 证明它与 A3 在本模型类上等价。",
+        "statement_en": "The Kelvin–Planck statement (single-reservoir form): a cycle exchanging heat with a single reservoir cannot deliver positive work. It is not explicit in the card; it is the explicit hypothesis `hKP` of the composite-engine route, and `Carnot.kelvin_planck_iff_admissible` proves it equivalent to A3 on this model class."
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_zh": "可逆性的模型内定义：可逆 $\\iff\\sigma=0$，不可逆 $\\iff\\sigma>0$。卡片只给出可逆/不可逆的定性说法；`Carnot.reversible_iff_operationallyReversible` 证明该定义与“循环及其时间反演都被第二定律允许”一致。",
+        "statement_en": "In-model definition of reversibility: reversible $\\iff\\sigma=0$, irreversible $\\iff\\sigma>0$. The card only speaks of reversible/irreversible qualitatively; `Carnot.reversible_iff_operationallyReversible` proves the definition agrees with 'the cycle and its time reversal are both allowed by the second law'."
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_zh": "模型类在时间反演、叠加与缩放下的封闭性：`reverse`、`composite`、`scale` 都是 `Engine r`，第一定律由构造保持，熵产生相应变号、相加、缩放。复合热机论证依赖该封闭性。",
+        "statement_en": "Closure of the model class under time reversal, superposition and scaling: `reverse`, `composite` and `scale` are all `Engine r`, the first law is preserved by construction, and the entropy production negates, adds and scales accordingly. The composite-engine argument relies on this closure."
+      },
+      {
+        "id": "A7",
+        "source": "card",
+        "statement_zh": "符号约定：`Q_h > 0` 表示从高温热源吸热，`Q_c ≥ 0` 表示向低温热源放热（卡片约定）。记录允许带符号的热量以支持反演与叠加，所有卡片级结论都以显式假设 `0 < e.Qh` 给出，`0 ≤ e.Qc` 只用于 $\\eta\\le1$。",
+        "statement_en": "Sign conventions: `Q_h > 0` means heat absorbed from the hot reservoir and `Q_c ≥ 0` heat rejected to the cold reservoir (the card's convention). The record admits signed heats to support reversal and superposition; all card-level results carry the explicit hypothesis `0 < e.Qh`, and `0 ≤ e.Qc` is used only for $\\eta\\le1$."
+      }
+    ],
+    "units_conventions_zh": "温度：热源用绝对温度，单位 $\\mathrm{K}$，满足 `0 < T_c < T_h`，并在循环中固定。热量与功：`Q_h`、`Q_c`、`W` 均为每个循环的能量，单位 $\\mathrm{J}$，符号约定为卡片所述（`Q_h>0` 吸热、`Q_c≥0` 放热、`W` 为净输出功）。效率：`η = W/Q_h` 与 `η_C = 1 - T_c/T_h` 无量纲，且 `0 < η_C < 1`。熵量：`clausius = Q_h/T_h - Q_c/T_c` 与 `σ = -clausius` 单位为 $\\mathrm{J\\,K^{-1}}$（每循环）。参考态：一个完整循环（工质回到初态）；不涉及数值标准态（不含 298.15 K 或 1 bar 之类的约定），也没有化学势、活度或逸度。",
+    "units_conventions_en": "Temperature: reservoirs use absolute temperature in $\\mathrm{K}$ with `0 < T_c < T_h`, held fixed during the cycle. Heat and work: `Q_h`, `Q_c`, `W` are energies per cycle in $\\mathrm{J}$, with the card's sign conventions (`Q_h>0` absorbed, `Q_c≥0` rejected, `W` net work out). Efficiency: `η = W/Q_h` and `η_C = 1 - T_c/T_h` are dimensionless with `0 < η_C < 1`. Entropy quantities: `clausius = Q_h/T_h - Q_c/T_c` and `σ = -clausius` are in $\\mathrm{J\\,K^{-1}}$ per cycle. Reference state: one complete cycle (the working substance returns to its initial state); no numerical standard state (no 298.15 K or 1 bar convention) is involved, and there are no chemical potentials, activities or fugacities.",
+    "model_parameters": [
+      {
+        "name": "r",
+        "type": "Carnot.Reservoirs",
+        "constraint_zh": "固定热源对：`0 < r.Tc` 且 `r.Tc < r.Th`；`r.Th > 0` 由 `Carnot.Reservoirs.Th_pos` 导出。温度在循环中不变。",
+        "constraint_en": "Fixed reservoir pair: `0 < r.Tc` and `r.Tc < r.Th`; `r.Th > 0` is derived by `Carnot.Reservoirs.Th_pos`. Both temperatures are fixed during the cycle."
+      },
+      {
+        "name": "e",
+        "type": "Carnot.Engine r",
+        "constraint_zh": "热源 `r` 上的循环热机；字段 `energy_balance : e.W = e.Qh - e.Qc` 为第一定律。没有工质、状态方程或其他自由度。",
+        "constraint_en": "A cyclic engine over `r`; the field `energy_balance : e.W = e.Qh - e.Qc` is the first law. There is no working substance, equation of state or other degree of freedom."
+      },
+      {
+        "name": "e.Qh",
+        "type": "ℝ (heat absorbed from the hot reservoir per cycle)",
+        "constraint_zh": "卡片级结论要求 `0 < e.Qh`；反演或制冷型的循环允许 `e.Qh ≤ 0`，此时相关定理不适用。",
+        "constraint_en": "Card-level results require `0 < e.Qh`; reversed or refrigerator-type cycles allow `e.Qh ≤ 0`, in which case the results do not apply."
+      },
+      {
+        "name": "e.Qc",
+        "type": "ℝ (heat rejected to the cold reservoir per cycle)",
+        "constraint_zh": "卡片约定 `0 ≤ e.Qc`；上限与等号刻画不需要该条件，仅 `eff_le_one` 需要。",
+        "constraint_en": "The card's convention is `0 ≤ e.Qc`; the bound and equality characterization do not need it, only `eff_le_one` does."
+      },
+      {
+        "name": "e.W",
+        "type": "ℝ (net work delivered per cycle)",
+        "constraint_zh": "由第一定律确定为 `e.Qh - e.Qc`，不是独立参数。",
+        "constraint_en": "Determined by the first law as `e.Qh - e.Qc`; not an independent parameter."
+      },
+      {
+        "name": "σ",
+        "type": "ℝ, σ = e.Qc / r.Tc - e.Qh / r.Th",
+        "constraint_zh": "循环的熵产生；第二定律要求 `σ ≥ 0`（`Admissible`），可逆当且仅当 `σ = 0`。",
+        "constraint_en": "Entropy production of the cycle; the second law requires `σ ≥ 0` (`Admissible`), and reversibility holds exactly when `σ = 0`."
+      },
+      {
+        "name": "T1, T2 / a",
+        "type": "ℝ (auxiliary scales: reservoir temperature pair, reference-device hot heat)",
+        "constraint_zh": "参考器件 `carnotReference a` 以任意实数 `a` 为高温侧热量；`Carnot.carnotReference_eff` 要求 `a ≠ 0`。",
+        "constraint_en": "The reference device `carnotReference a` takes an arbitrary real `a` as hot-side heat; `Carnot.carnotReference_eff` requires `a ≠ 0`."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom"
+    ],
+    "audit_result_zh": "96 个公开定理经 `#print axioms` 审计，只依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "audit_result_en": "All 96 public theorems audited with `#print axioms` depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe."
+  },
+  "self_check": {
+    "commands": [
+      "./build.sh Definitions.lean Proofs.lean Statements.lean Theory.lean Audit.lean ContractCheck.lean",
+      "python3 validate_contract.py"
+    ],
+    "environment": {
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_revision": "v4.36.0",
+      "kernel_release": "kernel-1.0.0",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages"
+    },
+    "log_file": "self_check.log",
+    "result_zh": "PASS：四个模块全部干净编译（exit 0）；禁止构造与全量 Mathlib 导入扫描为空；96 个定理的公理审计只显示 [propext, Classical.choice, Quot.sound]。",
+    "result_en": "PASS: all four modules compile cleanly (exit 0); the forbidden-construct and umbrella-import scans are empty; the axiom audit of 96 theorems shows only [propext, Classical.choice, Quot.sound]."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "0.2.2-rc.5"
+  }
+}
