@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a76a7935f8f5219d799d60a9d5cf1f5a7012b0cf`
-- Generated from commit date: `2026-12-08T10:03:51+08:00`
-- Theories: 150
-- Accepted submissions: 104
+- Source commit: `65b5d6b76eed930478c2a9deaf801b512eb76dbe`
+- Generated from commit date: `2026-12-08T10:16:10+08:00`
+- Theories: 151
+- Accepted submissions: 105
 - Accepted relation packages: 31
 
 ## Trust and verification
@@ -694,6 +694,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_942b2cd465a42e6f0099858c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000099 · Förster取向因子及各向同性平均
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0b8345d206e860a9345c67ff` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 
 ### TH-000101 · Kramers–Kronig因果光学响应关系
 
