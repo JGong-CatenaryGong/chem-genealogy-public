@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `52e749b1c6a78c8f56a004132c8bcdc9e7ae4f29`
-- Generated from commit date: `2026-12-08T16:42:07+08:00`
-- Theories: 156
-- Accepted submissions: 110
+- Source commit: `bb0480807a5898500af543f908e3572622f449d2`
+- Generated from commit date: `2026-12-08T16:58:06+08:00`
+- Theories: 157
+- Accepted submissions: 111
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -973,6 +973,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ce81fad66d7b7c212f57d974` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000161 · 热力学第一定律与能量守恒
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_298529fefdae3cbab3428656` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
