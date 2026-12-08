@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `4f09f8c2fd1c3b1c8bc1827c121c94e00c0e7174`
-- Generated from commit date: `2026-12-08T16:41:09+08:00`
-- Theories: 154
-- Accepted submissions: 108
+- Source commit: `a2da944e2a80b56af66f3d3d35f7690b7dbaa320`
+- Generated from commit date: `2026-12-08T16:41:41+08:00`
+- Theories: 155
+- Accepted submissions: 109
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -685,6 +685,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_cbab1bf4c504ccb61df4d3fc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
+
+### TH-000090 · 光子吸收的Fermi黄金定则
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_3f289519daa44883c7873701` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000096 · 荧光寿命相量的普适半圆
 
