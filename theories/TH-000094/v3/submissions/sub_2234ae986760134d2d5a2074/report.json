@@ -1,0 +1,154 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "从全 Fock 空间算符 $a$、$a^\\dagger$、$\\sigma_\\pm$ 约化到 $|e,n\\rangle$、$|g,n+1\\rangle$ 二维子空间这一步直接采用卡片陈述，本工件未在 Lean 中构造玻色算符、激发数算符与旋转波截断，故“激发数守恒”未作为定理给出。",
+      "description_en": "The reduction from the full Fock-space operators $a$, $a^\\dagger$, $\\sigma_\\pm$ to the two-dimensional subspace spanned by $|e,n\\rangle$ and $|g,n+1\\rangle$ is taken from the card; no bosonic operators, excitation-number operator or rotating-wave truncation are constructed in Lean, so excitation-number conservation is not proved as a theorem.",
+      "affected_results": [
+        "JC.dressed_splitting",
+        "JC.coupling_sq"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "时间演化的闭合式 $P_e(t)=\\cos^2(g\\sqrt{n+1}\\,t)$ 以定义 `JC.excitedProb` 引入，未由哈密顿量生成的时间演化算符（Schrödinger 方程的解）推导；本工件只证明其初值、概率守恒、倍角形式与导数一致性。",
+      "description_en": "The closed-form evolution $P_e(t)=\\cos^2(g\\sqrt{n+1}\\,t)$ enters as the definition `JC.excitedProb`; it is not derived from a Hamiltonian-generated evolution operator (a solution of the Schrödinger equation). The artefact proves its initial value, population conservation, double-angle form and derivative consistency.",
+      "affected_results": [
+        "JC.excited_prob_zero",
+        "JC.prob_sum",
+        "JC.rabi_flop",
+        "JC.amplitude_ode"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片只说“扣除共同能量”，未显式给出子空间矩阵元；本工件以 `JC.coupling` 固定为 $c\\,\\sigma_x$（对角元为零、非对角元为 $c$），该桥接属于定义决策。",
+      "description_en": "The card only says the common energy is subtracted and does not spell out the subspace matrix elements; the artefact fixes them through `JC.coupling` as $c\\,\\sigma_x$ (zero diagonal, off-diagonal $c$). This bridge is a definition decision.",
+      "affected_results": [
+        "JC.dressed_splitting",
+        "JC.eigenvalue_complete"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "振幅取实数表示并固定全局相位（$1/\\sqrt2$ 取正实根），$\\hbar$ 与 $g$ 作为不带单位的实数参数；量纲一致性由 kernel 的 `Dimension` 单独检查（`JC.action_mul_frequency_eq_energy`）。",
+      "description_en": "Amplitudes are real with a fixed global phase (the positive real root for $1/\\sqrt2$), and $\\hbar$, $g$ are real parameters without units; dimensional consistency is checked separately with the kernel `Dimension` (see `JC.action_mul_frequency_eq_energy`).",
+      "affected_results": [
+        "JC.dressed_orthonormal",
+        "JC.dressed_not_basis"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "JC.dressed_splitting",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "严格共振，扣除共同能量后子空间对角元为零",
+      "单模与旋转波近似，忽略反旋转项",
+      "无腔损耗与自发辐射",
+      "`g > 0`：卡片以 $g\\sqrt{n+1}$ 表述劈裂",
+      "`hbar ≠ 0`：能量按 $\\hbar$ 乘角频率换算"
+    ],
+    "assumptions_en": [
+      "Exact resonance; the subspace diagonal vanishes after subtracting the common energy",
+      "Single mode and rotating-wave approximation, counter-rotating term dropped",
+      "No cavity loss and no spontaneous emission",
+      "`g > 0`: the card phrases the splitting as $g\\sqrt{n+1}$",
+      "`hbar ≠ 0`: energy is $\\hbar$ times angular frequency"
+    ],
+    "summary_zh": "在二维不变子空间上，$H_{int}$ 扣除共同能量后是 $c\\,\\sigma_x$，$c=\\hbar g\\sqrt{n+1}$；两个缀饰组合态是本征态，本征值 $\\pm c$，间隔 $2\\hbar g\\sqrt{n+1}$，故真空 $n=0$ 时劈裂为 $2\\hbar g$ 而非零。",
+    "summary_en": "On the two-dimensional invariant subspace, $H_{int}$ after subtracting the common energy is $c\\,\\sigma_x$ with $c=\\hbar g\\sqrt{n+1}$; the two dressed combinations are eigenvectors with eigenvalues $\\pm c$, separation $2\\hbar g\\sqrt{n+1}$, hence $2\\hbar g$ in vacuum ($n=0$) rather than zero."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "在 $|e,n\\rangle$ 与 $|g,n+1\\rangle$ 张成的子空间中，扣除共同能量后本征态为 $(|e,n\\rangle\\pm|g,n+1\\rangle)/\\sqrt2$。",
+      "card_statement_en": "On the subspace spanned by $|e,n\\rangle$ and $|g,n+1\\rangle$, the eigenstates after subtracting the common energy are $(|e,n\\rangle\\pm|g,n+1\\rangle)/\\sqrt2$.",
+      "lean_declaration": "JC.dressed_splitting",
+      "mapping_zh": "前两个合取项断言 `JC.dressedPlus`、`JC.dressedMinus` 在 `JC.interaction` 下取本征值 $\\pm c$，即两个组合态就是本征态。",
+      "mapping_en": "The first two conjuncts assert that `JC.dressedPlus` and `JC.dressedMinus` are eigenvectors of `JC.interaction` with eigenvalues $\\pm c$."
+    },
+    {
+      "card_statement_zh": "$g>0$ 时本征值间隔为 $2\\hbar g\\sqrt{n+1}$。",
+      "card_statement_en": "For $g>0$ the eigenvalue separation is $2\\hbar g\\sqrt{n+1}$.",
+      "lean_declaration": "JC.dressed_splitting",
+      "mapping_zh": "第三个合取项给出 `JC.spectralSplitting hbar g n = 2 * hbar * g * Real.sqrt (n+1)`。",
+      "mapping_en": "The third conjunct states `JC.spectralSplitting hbar g n = 2 * hbar * g * Real.sqrt (n+1)`."
+    },
+    {
+      "card_statement_zh": "$n=0$ 时劈裂为 $2\\hbar g$ 而非零。",
+      "card_statement_en": "For $n=0$ the splitting is $2\\hbar g$, not zero.",
+      "lean_declaration": "JC.vacuum_splitting",
+      "mapping_zh": "把 $n=0$ 代入 `JC.spectralSplitting` 并用 $\\sqrt{0+1}=1$ 得到 $2\\hbar g$；配合 `JC.splitting_pos` 说明在 $\\hbar>0$、$g>0$ 时该值严格为正。",
+      "mapping_en": "Substituting $n=0$ into `JC.spectralSplitting` and using $\\sqrt{0+1}=1$ gives $2\\hbar g$; together with `JC.splitting_pos` this shows the value is strictly positive for $\\hbar>0$, $g>0$."
+    },
+    {
+      "card_statement_zh": "从 $|e,n\\rangle$ 出发，激发态概率为 $P_e(t)=\\cos^2(g\\sqrt{n+1}\\,t)$。",
+      "card_statement_en": "Starting from $|e,n\\rangle$, the excited-state probability is $P_e(t)=\\cos^2(g\\sqrt{n+1}\\,t)$.",
+      "lean_declaration": "JC.excitedProb",
+      "mapping_zh": "`JC.excitedProb` 就是该闭合式；`JC.excited_prob_zero`、`JC.prob_sum`、`JC.rabi_flop`、`JC.amplitude_ode` 分别验证初值、概率守恒、倍角形式与导数一致性。",
+      "mapping_en": "`JC.excitedProb` is exactly that closed form, and `JC.excited_prob_zero`, `JC.prob_sum`, `JC.rabi_flop`, `JC.amplitude_ode` verify its initial value, conservation, double-angle form and derivative consistency."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "JC.dressed_not_basis",
+      "kind": "non_degenerate_witness",
+      "detail_zh": "证明两个缀饰态都不等于裸基矢：`dressedPlus ≠ bareE`、`dressedMinus ≠ bareG`，因此主结果不是把结论写进定义后 `rfl` 得到。",
+      "detail_en": "Proves both dressed states differ from the bare vectors (`dressedPlus ≠ bareE`, `dressedMinus ≠ bareG`), so the main result is not the conclusion restated in a definition and closed by `rfl`."
+    },
+    {
+      "check": "JC.eigenvalue_complete",
+      "kind": "spectral_completeness",
+      "detail_zh": "由 `JC.coupling_sq`（$A^2=c^2I$）与本征方程推出 $\\lambda^2=c^2$，从而 $\\lambda=\\pm c$：二维子空间的谱恰为两个缀饰本征值，这是需要实质推理的结论。",
+      "detail_en": "Combines `JC.coupling_sq` ($A^2=c^2I$) with the eigen-equation to obtain $\\lambda^2=c^2$, hence $\\lambda=\\pm c$: the spectrum of the subspace operator is exactly the two dressed eigenvalues, a result that needs real reasoning."
+    },
+    {
+      "check": "JC.splitting_strictMono",
+      "kind": "quantitative_monotonicity",
+      "detail_zh": "劈裂关于 $g$ 严格递增依赖 $\\sqrt{n+1}>0$ 与 $\\hbar>0$，不能由定义展开直接得到。",
+      "detail_en": "Strict increase of the splitting in $g$ uses $\\sqrt{n+1}>0$ and $\\hbar>0$ and is not a definitional unfolding."
+    },
+    {
+      "check": "JC.action_mul_frequency_eq_energy",
+      "kind": "dimension_check",
+      "detail_zh": "在 kernel 的 `Dimension` 上以 `decide` 核验 $[\\hbar]\\cdot[\\omega]=[E]$，把单位约定接到共享量纲接口。",
+      "detail_en": "Checks $[\\hbar]\\cdot[\\omega]=[E]$ by `decide` on the kernel `Dimension`, tying the unit convention to the shared dimension interface."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "用 `structure Amp` 的实分量 `(exc, gnd)` 表示不变子空间中的态，而不是 `Fin 2 → ℝ` 或复希尔伯特空间向量：卡片只涉及两个态的组合与实本征值，实分量表示足以承载全部陈述，且避免引入未声明的复相位约定。",
+      "decision_en": "States in the invariant subspace are the real component pair `(exc, gnd)` of `structure Amp` rather than `Fin 2 → ℝ` or a complex Hilbert-space vector: the card only involves combinations of two states and real eigenvalues, so real components carry every claim and no undeclared complex phase convention is introduced."
+    },
+    {
+      "decision_zh": "耦合在子空间上固定为 `JC.coupling c`，即 $c\\,\\sigma_x$；此时 `JC.coupling_sq` 给出 $A^2=c^2I$，与卡片“扣除共同能量后对角为零”的表述一致。",
+      "decision_en": "The coupling is fixed as `JC.coupling c`, i.e. $c\\,\\sigma_x$; then `JC.coupling_sq` gives $A^2=c^2I$, matching the card's statement that the diagonal vanishes after subtracting the common energy."
+    },
+    {
+      "decision_zh": "`hbar` 与 `g` 作为实数参数，能量与其相干数值同构；量纲一致性用 kernel 的 `Dimension` 单独核验，不把单位塞进动力学定义。",
+      "decision_en": "`hbar` and `g` are real parameters and energies are identified with their coherent values; dimensional consistency is verified separately on the kernel `Dimension` instead of embedding units in the dynamical definitions."
+    }
+  ],
+  "units_conventions_zh": "使用相干 SI 数值：能量单位焦耳（J），以 $\\hbar\\cdot$(角频率) 表示；角频率与 $g$ 单位 rad/s；振幅与布居无量纲；能量零点取扣除共同模能后的简并点；劈裂定义为 $\\Delta E_n=\\lambda_+-\\lambda_-$，即两个缀饰本征值之差。",
+  "units_conventions_en": "Coherent SI values: energy in joule, written as $\\hbar\\cdot$(angular frequency); angular frequencies and $g$ in rad/s; amplitudes and populations dimensionless; the energy zero is the degenerate point after subtracting the common mode energy; the splitting is $\\Delta E_n=\\lambda_+-\\lambda_-$, the difference of the two dressed eigenvalues.",
+  "limitations": [
+    {
+      "limitation_zh": "失谐（$\\Delta\\neq0$）情形未形式化：卡片把它列为会改变缀饰态混合与广义劈裂的因素，属于非声明内容。",
+      "limitation_en": "The detuned case ($\\Delta\\neq0$) is not formalised: the card lists it as a factor that changes the dressed mixing and the generalised splitting, which is outside the claimed statement."
+    },
+    {
+      "limitation_zh": "未形式化腔损耗、自发辐射与多模情形，也未构造玻色升降算符与时间演化算符；这些都在卡片的模型假设之外或之前。",
+      "limitation_en": "Cavity loss, spontaneous emission and multi-mode settings are not formalised, and neither are the bosonic ladder operators or the evolution operator; these lie outside or before the card's model assumptions."
+    },
+    {
+      "limitation_zh": "本工件只做实数标量代数，未涉及复振幅的相位动力学与相干性度量。",
+      "limitation_en": "The artefact works with real scalar algebra only; phase dynamics and coherence measures of complex amplitudes are not covered."
+    }
+  ]
+}
