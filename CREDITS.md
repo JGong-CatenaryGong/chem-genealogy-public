@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a2da944e2a80b56af66f3d3d35f7690b7dbaa320`
-- Generated from commit date: `2026-12-08T16:41:41+08:00`
-- Theories: 155
-- Accepted submissions: 109
+- Source commit: `52e749b1c6a78c8f56a004132c8bcdc9e7ae4f29`
+- Generated from commit date: `2026-12-08T16:42:07+08:00`
+- Theories: 156
+- Accepted submissions: 110
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -622,6 +622,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_6c2d3cf97c81ca9a1a007757` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+
+### TH-000076 · Hellmann–Feynman定理
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_5735afa37fd02f58dbcb2095` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000078 · Fletcher–Reeves共轭梯度几何优化
 
