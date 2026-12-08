@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `35cff65a13a1d15c38470eb1bd9f2efd98f2eb90`
-- Generated from commit date: `2026-12-08T16:40:19+08:00`
-- Theories: 153
-- Accepted submissions: 107
+- Source commit: `4f09f8c2fd1c3b1c8bc1827c121c94e00c0e7174`
+- Generated from commit date: `2026-12-08T16:41:09+08:00`
+- Theories: 154
+- Accepted submissions: 108
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -901,6 +901,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_07b2b1f08f891d8e4456bf63` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000127 · 化学计量守恒律与正象限保持
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1bcac689d662ea84bb485c5b` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
 
 ### TH-000132 · Gaussian链统计与熵弹性
 
