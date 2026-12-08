@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5eaef8983a40bd8308e38600320fa1d12a3ee469`
-- Generated from commit date: `2026-12-08T17:28:54+08:00`
-- Theories: 162
-- Accepted submissions: 116
+- Source commit: `dab1a31748943110c53aa9935593b2a861d385ae`
+- Generated from commit date: `2026-12-08T17:37:52+08:00`
+- Theories: 163
+- Accepted submissions: 117
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -973,6 +973,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ce81fad66d7b7c212f57d974` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000159 · Pauli不相容原理
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_bbf5a973e3da447f43007256` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000161 · 热力学第一定律与能量守恒
 
