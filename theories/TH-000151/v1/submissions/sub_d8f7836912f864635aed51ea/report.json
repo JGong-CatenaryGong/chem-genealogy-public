@@ -1,0 +1,184 @@
+{
+ "theory_no": "TH-000151",
+ "theory_version": 1,
+ "theory_name_zh": "Pólya–Burnside轨道计数与化学异构枚举",
+ "theory_name_en": "Pólya–Burnside Orbit Counting and Chemical Isomer Enumeration",
+ "task_id": "job_e709e54f10a1b56962836869",
+ "language": "Lean 4",
+ "formalization_kind": "substantive",
+ "formalization_summary_zh": "工件形式化 TH-000151：以 `numOrbits`、`fixedCard` 表述并证明 Burnside 公式（无除法与有理数两种形式），以循环子群 `⟨g⟩` 的轨道数定义置换的循环数 `numCycles`、以轨道长度定义 `c_j(g)`，定义循环指标 `Z_G` 并证明对角代换 `Z_G(m,…,m) = |G|⁻¹∑_g m^{#cycles(g)}`；证明不动着色与“循环上的函数”之间的双射，得到 `|Fix_{X→C}(g)| = |C|^{#cycles(g)}`，再对着色空间应用 Burnside 引理，得到主定理 `|(X→C)/G| = Z_G(|C|,…,|C|)` 及其 `Fin m` 特化。非平凡性检查覆盖 `m = 1`（唯一构型类）、`m = 0`（无构型）、恒等元不动计数 `m^{|X|}` 三种情形。",
+ "formalization_summary_en": "The artifact formalizes TH-000151: it states and proves Burnside's formula in division-free and rational forms using `numOrbits` and `fixedCard`; defines the permutation cycle number `numCycles` as the number of orbits of the cyclic subgroup `⟨g⟩` and the cycle-length statistics `c_j(g)` via orbit lengths; defines the cycle index `Z_G` and proves the diagonal substitution `Z_G(m,…,m) = |G|⁻¹∑_g m^{#cycles(g)}`; proves a bijection between fixed colourings and functions on cycles, yielding `|Fix_{X→C}(g)| = |C|^{#cycles(g)}`; and applies Burnside's lemma to the colouring space to obtain the main theorem `|(X→C)/G| = Z_G(|C|,…,|C|)` and its `Fin m` specialisation. Non-triviality checks cover `m = 1` (one configuration class), `m = 0` (no configuration), and the identity's fixed count `m^{|X|}`.",
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片自带的缺口条目指出“群与位点集定义等价关系”：具体取哪个群、哪些位点、何种作用决定了构型等价。本工件把 `G`、`X` 与作用 `MulAction G X` 保留为显式参数，因而所有枚举结论都是相对于该固定作用的条件性结论；没有把任何具体对称群或作用硬编码进定理。",
+   "description_en": "The card's own gap entry states that the group and the site set define the equivalence relation: the concrete choice of group, sites and action determines configurational equivalence. This artifact keeps `G`, `X` and the action `MulAction G X` as explicit parameters, so every enumeration result is conditional on that fixed action; no concrete symmetry group or action is hard-coded into the theorems.",
+   "affected_results": [
+    "Burnside.burnside_orbitCount",
+    "Burnside.burnside_orbitCount_rat",
+    "Burnside.cycleIndexEval_eq",
+    "Burnside.cycleIndex_counts_colourings",
+    "Burnside.polya_burnside_m_colours",
+    "Burnside.EnumerationData.count_eq_cycleIndexEval"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "convention",
+   "description_zh": "构型被建模为任意函数 `X → C`，即每个位点独立地取一个颜色/取代基类型，这与卡片“`m` 种独立颜色赋予每个位点”的表述一致；不加入价键、配位数或化学可行性约束，也不把位点集合限制为某个具体分子骨架。",
+   "description_en": "Configurations are modelled as arbitrary functions `X → C`, i.e. every site independently receives one colour/substituent type, matching the card's \"`m` independent colours assigned to every site\". No valence, coordination-number or chemical-feasibility constraints are added, and the site set is not restricted to a concrete molecular skeleton.",
+   "affected_results": [
+    "Burnside.cycleIndex_counts_colourings",
+    "Burnside.polya_burnside_m_colours",
+    "Burnside.EnumerationData.count_eq_cycleIndexEval"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "applicability",
+   "description_zh": "卡片声明该公式除所选作用外不区分对映体，也不区分其他对称等价构型。形式化忠实保持这一点：对映体区分需要对 `G` 或 `X` 做更精细的选取（例如把反射加入作用或细化位点），本工件不额外断言这种区分，也不断言枚举结果与具体立体化学约定无关。",
+   "description_en": "The card states that the formula does not distinguish enantiomers or other symmetry-equivalent configurations beyond the chosen action. The formalization preserves this faithfully: distinguishing enantiomers requires refining `G` or `X` (e.g. adding a reflection to the action or refining the site set); this artifact asserts no such distinction and no independence from a specific stereochemical convention.",
+   "affected_results": [
+    "Burnside.cycleIndex_counts_colourings",
+    "Burnside.polya_burnside_m_colours",
+    "Burnside.burnside_orbitCount_rat"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "definition",
+   "description_zh": "“`g` 的循环数”在本工件中实现为循环子群 `⟨g⟩` 的轨道数，`c_j(g)` 为长度 `j` 的轨道数。这与置换 `g` 的标准循环分解等价（`⟨g⟩` 的每个轨道恰是一个循环，轨道基数即循环长度），但作为定义选择在此说明：它不引入额外假设，也不改变卡片断言的数值。",
+   "description_en": "The \"number of cycles of `g`\" is realised here as the number of orbits of the cyclic subgroup `⟨g⟩`, with `c_j(g)` counting orbits of length `j`. This is equivalent to the standard cycle decomposition of the permutation `g` (each `⟨g⟩`-orbit is exactly one cycle and the orbit cardinality is the cycle length), but as a definitional choice it is recorded here: it introduces no additional assumption and does not change the numerical content of the card's claims.",
+   "affected_results": [
+    "Burnside.sum_cycleCountOf",
+    "Burnside.prod_pow_cycleCountOf",
+    "Burnside.cycleIndex_counts_colourings"
+   ],
+   "resolution": "resolved"
+  }
+ ],
+ "main_result": {
+  "declaration": "Burnside.cycleIndex_counts_colourings",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`G` 为有限群（`[Group G] [Fintype G]`）",
+   "`X` 为有限 `G`-集（`[MulAction G X] [Fintype X]`，`n = |X|`）",
+   "`C` 为有限颜色/取代基类型集合（`[Fintype C]`），`m = |C|`",
+   "`[DecidableEq X]` 仅为有限基数计算的技术性可判定实例",
+   "每个位点独立取一个颜色（卡片 A2）"
+  ],
+  "assumptions_en": [
+   "`G` is a finite group (`[Group G] [Fintype G]`)",
+   "`X` is a finite `G`-set (`[MulAction G X] [Fintype X]`, `n = |X|`)",
+   "`C` is a finite set of colours/substituent types (`[Fintype C]`) with `m = |C|`",
+   "`[DecidableEq X]` is only a technical decidability instance for finite cardinality computations",
+   "each site independently receives one colour (card A2)"
+  ],
+  "summary_zh": "若有限群 `G` 作用于 `n` 个位点，每个位点独立取 `m = |C|` 种颜色之一，则不等价构型数 `|(X → C)/G|` 等于循环指标的对角取值 `Z_G(m,…,m) = |G|⁻¹∑_g m^{#cycles(g)}`；这正是卡片把循环指标代入 `t_j = m` 的枚举步骤。",
+  "summary_en": "If a finite group `G` acts on `n` sites and every site independently takes one of `m = |C|` colours, then the number of inequivalent configurations `|(X → C)/G|` equals the diagonal cycle-index value `Z_G(m,…,m) = |G|⁻¹∑_g m^{#cycles(g)}`; this is exactly the card's substitution `t_j = m` enumeration step."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "设有限群 `G` 作用于有限集合 `X`，则轨道数为 `|X/G| = |G|⁻¹∑_{g∈G}|Fix_X(g)|`，其中 `Fix_X(g) = {x ∈ X : gx = x}`。",
+   "card_statement_en": "Let a finite group `G` act on a finite set `X`. Then `|X/G| = |G|⁻¹∑_{g∈G}|Fix_X(g)|`, where `Fix_X(g) = {x ∈ X : gx = x}`.",
+   "lean_declaration": "Burnside.burnside_orbitCount_rat",
+   "mapping_zh": "`burnside_orbitCount_rat` 是卡片公式逐字的有理数形式；无除法的等价形式 `burnside_orbitCount` 同时给出 `|X/G|·|G| = ∑_g|Fix_X(g)|`。`numOrbits` 与 `fixedCard` 分别实现 `|X/G|` 与 `|Fix_X(g)|`。",
+   "mapping_en": "`burnside_orbitCount_rat` is the card's formula verbatim in rational form; the equivalent division-free form `burnside_orbitCount` gives `|X/G|·|G| = ∑_g|Fix_X(g)|` at the same time. `numOrbits` and `fixedCard` realise `|X/G|` and `|Fix_X(g)|` respectively."
+  },
+  {
+   "card_statement_zh": "若 `G` 作用于 `n` 个位点，`c_j(g)` 为 `g` 中长度 `j` 的循环数，定义循环指标 `Z_G(t₁,…,tₙ) = |G|⁻¹∑_{g∈G}∏_{j=1}^{n} t_j^{c_j(g)}`。",
+   "card_statement_en": "If `G` acts on `n` sites and `c_j(g)` is the number of cycles of length `j` in `g`, define the cycle index `Z_G(t₁,…,tₙ) = |G|⁻¹∑_{g∈G}∏_{j=1}^{n} t_j^{c_j(g)}`.",
+   "lean_declaration": "Burnside.cycleIndex",
+   "mapping_zh": "`cycleIndex` 实现 `Z_G`：对 `j ∈ {1,…,n}` 取乘积，`n = Fintype.card X`；`cycleCountOf` 实现 `c_j(g)`，`numCycles` 实现循环总数。",
+   "mapping_en": "`cycleIndex` implements `Z_G`: the product runs over `j ∈ {1,…,n}` with `n = Fintype.card X`; `cycleCountOf` implements `c_j(g)` and `numCycles` implements the total cycle number."
+  },
+  {
+   "card_statement_zh": "当每个位点可独立赋予 `m` 种颜色或取代基类型时，令所有 `t_j = m` 即得不等价构型数。",
+   "card_statement_en": "For `m` independent colours or substituent types assigned to every site, set each `t_j = m` to obtain the number of inequivalent configurations.",
+   "lean_declaration": "Burnside.cycleIndex_counts_colourings",
+   "mapping_zh": "主定理：`(numOrbits G (X → C) : ℚ) = cycleIndexEval G X (Fintype.card C)`；`cycleIndexEval` 即 `Z_G(m,…,m)`。对角代换由 `cycleIndexEval_eq` 与 `prod_pow_cycleCountOf` 证明，着色计数由 `colouring_burnside` 与 `card_fixedBy_colour` 证明。",
+   "mapping_en": "The main theorem: `(numOrbits G (X → C) : ℚ) = cycleIndexEval G X (Fintype.card C)`, where `cycleIndexEval` is `Z_G(m,…,m)`. The diagonal substitution is proved by `cycleIndexEval_eq` and `prod_pow_cycleCountOf`; the colouring count by `colouring_burnside` and `card_fixedBy_colour`."
+  },
+  {
+   "card_statement_zh": "该公式要求固定的有限群作用，并且仅在所选作用下区分构型；更换群或位点集合会改变枚举结果，对映体是否另行区分也取决于该作用。",
+   "card_statement_en": "The formula assumes a fixed finite group action and does not distinguish enantiomers from other symmetry-equivalent configurations beyond the chosen action. Selecting a different group or site set changes the enumeration.",
+   "lean_declaration": "Burnside.cycleIndex_counts_colourings",
+   "mapping_zh": "该范围限制由参数化表达：所有主定理都以 `G`、`X`、`MulAction G X` 与 `C` 为显式参数，没有固定某个具体群或位点集，也没有断言超出所选作用的对映体区分。相应缺口记录于 `premise_gaps`（`model_assumption` 与 `applicability` 条目）。",
+   "mapping_en": "This scope restriction is expressed by parameterisation: every main theorem takes `G`, `X`, `MulAction G X` and `C` as explicit parameters, fixes no concrete group or site set, and asserts no enantiomer distinction beyond the chosen action. The corresponding gaps are recorded in `premise_gaps` (`model_assumption` and `applicability` entries)."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "Burnside.cycleIndexEval_one",
+   "kind": "computed_value",
+   "detail_zh": "单色时循环指标取值 `Z_G(1,…,1) = 1`：恰有一个构型类。该值是主定理在 `m = 1` 时的计数预测，不是定义展开。",
+   "detail_en": "With a single colour the cycle index takes the value `Z_G(1,…,1) = 1`: there is exactly one configuration class. This is the main theorem's count prediction at `m = 1`, not a definitional unfolding."
+  },
+  {
+   "check": "Burnside.numOrbits_fin_one",
+   "kind": "concrete_count",
+   "detail_zh": "由主定理推出 `|(X → Fin 1)/G| = 1`：一个颜色只有唯一的不等价构型，验证主定理给出非空的正确计数。",
+   "detail_en": "The main theorem yields `|(X → Fin 1)/G| = 1`: one colour gives a single inequivalent configuration, verifying that the main theorem gives the correct non-empty count."
+  },
+  {
+   "check": "Burnside.cycleIndexEval_zero",
+   "kind": "boundary_value",
+   "detail_zh": "非空位点集上无色可取时 `Z_G(0,…,0) = 0`：`0^{#cycles(g)} = 0`，因为每个 `g` 至少有一个循环。",
+   "detail_en": "On a non-empty site set with no available colour, `Z_G(0,…,0) = 0`: `0^{#cycles(g)} = 0` because every `g` has at least one cycle."
+  },
+  {
+   "check": "Burnside.numOrbits_fin_zero",
+   "kind": "concrete_count",
+   "detail_zh": "由主定理推出非空位点集上 `|(X → Fin 0)/G| = 0`：没有任何着色，因而不等价构型数为零。",
+   "detail_en": "The main theorem yields `|(X → Fin 0)/G| = 0` for a non-empty site set: there is no colouring at all, hence no inequivalent configuration."
+  },
+  {
+   "check": "Burnside.card_fixedBy_one",
+   "kind": "specialization",
+   "detail_zh": "恒等元的不动着色数为 `m^{|X|}`：所有着色都被恒等元固定，这与 `numCycles_one` 一致，说明循环计数确实对应置换的循环分解。",
+   "detail_en": "The identity element fixes `m^{|X|}` colourings: every colouring is fixed by the identity, consistent with `numCycles_one`, confirming that the cycle count really corresponds to the permutation's cycle decomposition."
+  }
+ ],
+ "kernel_gaps": [],
+ "definition_decisions": [
+  {
+   "name": "numCycles / cycleCountOf",
+   "decision_zh": "把 `g` 的循环实现为循环子群 `⟨g⟩` 的轨道，循环长度为轨道基数；这避免了重复实现置换循环分解，并与卡片 `c_j(g)` 的数值一致。",
+   "decision_en": "Cycles of `g` are realised as orbits of the cyclic subgroup `⟨g⟩` with cycle length equal to the orbit cardinality; this avoids duplicating a permutation cycle decomposition and agrees numerically with the card's `c_j(g)`."
+  },
+  {
+   "name": "colourSmul / colourMulAction",
+   "decision_zh": "着色作用取 `(g • f) x = f (g⁻¹ • x)`；这使 `g • f = f` 恰好等价于 `f` 在 `g` 的循环上取常值，从而与循环指标直接对接。",
+   "decision_en": "The colouring action is `(g • f) x = f (g⁻¹ • x)`; this makes `g • f = f` exactly equivalent to `f` being constant on the cycles of `g`, giving a direct match with the cycle index."
+  },
+  {
+   "name": "cycleIndex product range",
+   "decision_zh": "`Z_G` 的乘积取 `j ∈ Finset.Icc 1 (Fintype.card X)`，与卡片 `j = 1,…,n` 一致；由于循环长度总在 `1..n`，该范围之外无遗漏。",
+   "decision_en": "The product in `Z_G` runs over `j ∈ Finset.Icc 1 (Fintype.card X)`, matching the card's `j = 1,…,n`; cycle lengths always lie in `1..n`, so nothing outside this range is missed."
+  }
+ ],
+ "units_conventions_zh": "所有计数（轨道数、不动点数、循环数、颜色数 `m`）均为无量纲基数。循环指标取有理数值（有限群平均），在主定理中等于整数构型数。无物理单位、标准态或参考态需要固定；卡片中的 `m` 是颜色/取代基类型数目。",
+ "units_conventions_en": "All counts (orbit count, fixed-point count, cycle numbers, number of colours `m`) are dimensionless cardinalities. The cycle index takes rational values (a finite-group average) and equals an integer configuration count in the main theorem. No physical unit, standard state or reference state has to be fixed; the card's `m` is the number of colour/substituent types.",
+ "limitations_zh": [
+  "只处理有限群与有限位点集；无限群或无限位点集需要额外测度/基数理论，不在本工件范围内。",
+  "颜色集合为任意有限类型，位点与颜色之间无化学可行性约束（价键、配位数、立体位阻等均不建模）。",
+  "对映体与其他立体化学等价类只在所选作用 `G` 下处理；更精细的立体化学需要在作用或位点集上另加结构。",
+  "`[DecidableEq X]` 是为有限基数计算的技术性可判定实例，不是数学假设；在有限类型上可由经典选择得到。"
+ ],
+ "limitations_en": [
+  "Only finite groups and finite site sets are treated; infinite groups or infinite site sets would require additional measure/cardinality theory and are outside this artifact.",
+  "The colour set is an arbitrary finite type; there are no chemical-feasibility constraints between sites and colours (valence, coordination number, steric hindrance etc. are not modelled).",
+  "Enantiomers and other stereochemical equivalence classes are handled only under the chosen action `G`; finer stereochemistry requires additional structure on the action or the site set.",
+  "`[DecidableEq X]` is a technical decidability instance for finite cardinality computations, not a mathematical assumption; it is classically derivable on finite types."
+ ],
+ "bridge_targets": [],
+ "self_check": {
+  "commands": [
+   "./build.sh Definitions.lean Proofs.lean Statements.lean Theory.lean Audit.lean ContractCheck.lean",
+   "python3 validate_contract.py",
+   "grep -nE 'sorr[y]|admi[t]|native_deci[d]e|unsaf[e]|^axiom ' Definitions.lean Proofs.lean Statements.lean Theory.lean"
+  ],
+  "result_zh": "本地干净构建通过（`BUILD OK`），公理审计仅显示 [propext, Classical.choice, Quot.sound]，契约校验通过（`CONTRACT OK`），禁止构造扫描无命中。",
+  "result_en": "The clean local build passes (`BUILD OK`), the axiom audit reports only [propext, Classical.choice, Quot.sound], the contract validation passes (`CONTRACT OK`), and the forbidden-construct scan has no hits."
+ }
+}
