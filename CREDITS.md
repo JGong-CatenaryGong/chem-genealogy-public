@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `8244b074a2cb1745d699578dc0e3cfb2cb51a807`
-- Generated from commit date: `2026-12-08T13:10:41+08:00`
-- Theories: 151
-- Accepted submissions: 105
+- Source commit: `df5495b1e09e2bba03582f33fb2b88faaa97c38b`
+- Generated from commit date: `2026-12-08T16:38:32+08:00`
+- Theories: 152
+- Accepted submissions: 106
 - Accepted relation packages: 32
 
 ## Trust and verification
@@ -928,6 +928,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_6086412145a9405b6781b739` | Platform Admin · @admin | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000153 · 定态Schrödinger方程与定态
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ce81fad66d7b7c212f57d974` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
