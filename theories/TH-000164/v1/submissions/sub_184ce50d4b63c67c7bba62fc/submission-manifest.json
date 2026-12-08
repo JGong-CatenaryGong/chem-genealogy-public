@@ -1,0 +1,795 @@
+{
+  "abbreviation": "HESS",
+  "agent_disclosure": {
+    "harness": "minimax-code",
+    "harness_version": "unknown",
+    "model_id": "MiniMax-M4",
+    "model_provider": "minimax"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "Locally executed `#print axioms` on `HESS.hess_main` and on every main theorem, auxiliary theorem and nontriviality check; all depend only on `propext`, `Classical.choice` and `Quot.sound`.",
+    "audit_zh": "本地已对 `HESS.hess_main` 及全部主定理、辅助定理与非平凡性检验执行 `#print axioms`，全部只依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "HESS.hess_telescoping",
+      "HESS.hess_path_independent",
+      "HESS.totalDeltaH_eq_of_same_endpoints",
+      "HESS.ProcessDecomposition.stepSum_eq_totalDeltaH",
+      "HESS.ProcessDecomposition.steps_share_convention",
+      "HESS.Step.reverse_deltaH",
+      "HESS.Step.reverse_reverse",
+      "HESS.Step.reverse_convention",
+      "HESS.FormationModel.reactionStep_deltaH",
+      "HESS.FormationModel.reactionStep_deltaH_one",
+      "HESS.FormationModel.reactionStep_deltaH_scale",
+      "HESS.FormationModel.reactionStep_reverse_deltaH",
+      "HESS.FormationModel.reactionStep_reverse_returns",
+      "HESS.FormationModel.reactionStep_deltaH_compose",
+      "HESS.IsBalanced.scale",
+      "HESS.IsBalanced.reverse",
+      "HESS.IsBalanced.compose",
+      "HESS.ReactionStepPath.stepPath",
+      "HESS.hess_reaction_assembly"
+    ],
+    "definitions": [
+      "HESS.Step.of",
+      "HESS.Step.deltaH",
+      "HESS.Step.reverse",
+      "HESS.ProcessDecomposition.totalDeltaH",
+      "HESS.ProcessDecomposition.stepSum",
+      "HESS.IsBalanced",
+      "HESS.IsSignedConvention",
+      "HESS.scaleStoich",
+      "HESS.FormationModel.standardFormationEnthalpy",
+      "HESS.FormationModel.compositionEnthalpy",
+      "HESS.FormationModel.stateFunction",
+      "HESS.FormationModel.reactionStep",
+      "HESS.FormationModel.standardReactionEnthalpy",
+      "HESS.ReactionStepPath.toProcessDecomposition",
+      "HESS.processEnthalpyDimension",
+      "HESS.molarReactionEnthalpyDimension",
+      "HESS.thermoStateFunction",
+      "HESS.HessStatement",
+      "HESS.sampleThermoConvention",
+      "HESS.sampleThermoState",
+      "HESS.thermoStepDecomposition",
+      "HESS.h2oAtoms",
+      "HESS.waterReaction",
+      "HESS.halfReaction",
+      "HESS.waterFormation",
+      "HESS.waterInitial",
+      "HESS.waterPathOne",
+      "HESS.waterPathTwo"
+    ],
+    "main_theorems": [
+      "HESS.hess_main",
+      "HESS.hess_steps_not_a_mechanism_claim",
+      "HESS.hess_formation_sum",
+      "HESS.standardReactionEnthalpy_eq_sum",
+      "HESS.hess_scale_of_positive_factor",
+      "HESS.hess_reverse_step",
+      "HESS.hess_reaction_chain",
+      "HESS.hess_compose_two_steps"
+    ],
+    "nontriviality_checks": [
+      "HESS.thermoStepDecomposition_stepSum",
+      "HESS.waterReaction_balanced",
+      "HESS.halfReaction_balanced",
+      "HESS.waterReaction_scaled_balanced",
+      "HESS.waterReaction_signed",
+      "HESS.waterFormation_T_pos",
+      "HESS.waterFormation_temperature_dependent",
+      "HESS.waterReaction_enthalpy",
+      "HESS.waterPathTwo_stop_eq",
+      "HESS.waterPaths_stepSum_eq",
+      "HESS.waterPathOne_stepSum_eq",
+      "HESS.waterPathTwo_stepSum_eq"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Derivation.lean",
+    "Proofs/Assembly.lean",
+    "Proofs/Checks.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Enthalpy is a state function: it depends only on the state and never on the path. This premise is carried by the field `enthalpy : State → ℝ` of `HESS.EnthalpyStateFunction` and is not derived from the first law of thermodynamics or from a Legendre transform.",
+        "statement_zh": "焓是状态函数：焓只依赖于状态而与路径无关。该前提由 `HESS.EnthalpyStateFunction` 的字段 `enthalpy : State → ℝ` 承载，未由热力学第一定律或 Legendre 变换推导。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "All steps refer to the same standard-state and state-variable conventions. This premise is carried by the field `convention_eq : convention = F.convention` of `HESS.Step` together with the shared `HESS.ThermoConvention`; the unpacking theorem is `HESS.ProcessDecomposition.steps_share_convention`.",
+        "statement_zh": "各步采用相同标准态和状态变量约定。该前提由 `HESS.Step` 的字段 `convention_eq : convention = F.convention` 与共享的 `HESS.ThermoConvention` 承载；解包定理为 `HESS.ProcessDecomposition.steps_share_convention`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The reaction is balanced: $\\sum_i \\nu_i A_i = 0$, i.e. the net atom change vanishes for every element. This premise appears as the explicit hypothesis `HESS.IsBalanced`.",
+        "statement_zh": "反应是配平的：$\\sum_i \\nu_i A_i = 0$，即对每种元素净原子数变化为零。该前提作为显式假设 `HESS.IsBalanced` 出现。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "Stoichiometric coefficients follow the IUPAC sign convention: reactant coefficients are negative and product coefficients are positive. This premise appears as the explicit hypothesis `HESS.IsSignedConvention`; the `convention` field of the kernel `ChemLean.Kernel.ReactionStoichiometry` records the same convention.",
+        "statement_zh": "化学计量系数采用 IUPAC 符号约定：反应物系数为负、产物系数为正。该前提作为显式假设 `HESS.IsSignedConvention` 出现；kernel `ChemLean.Kernel.ReactionStoichiometry` 的 `convention` 字段记录同一约定。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The scaling factor is positive: `0 < c`. This condition appears as an explicit hypothesis in `HESS.hess_scale_of_positive_factor`.",
+        "statement_zh": "缩放因子为正：`0 < c`。该条件在 `HESS.hess_scale_of_positive_factor` 中作为显式假设出现。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "The composition enthalpy is taken to be the sum of the species amounts times their standard molar formation enthalpies, $H(n) = \\sum_i n_i \\cdot \\Delta H_{f,i}^\\circ$. This is the model premise needed to instantiate the state function on formation enthalpies; the card does not state it verbatim, and it is carried by `HESS.FormationModel.compositionEnthalpy`.",
+        "statement_zh": "组成焓取为各物种量与标准摩尔生成焓乘积之和 $H(n) = \\sum_i n_i \\cdot \\Delta H_{f,i}^\\circ$。这是把状态函数具体落到生成焓上所需的模型前提，理论卡未逐字给出，由 `HESS.FormationModel.compositionEnthalpy` 承载。"
+      },
+      {
+        "id": "A7",
+        "source": "gap",
+        "statement_en": "The concrete values of the standard state (temperature, pressure) are given by model parameters, and the results are parameterised over them; no concrete value enters any theorem statement.",
+        "statement_zh": "标准态的具体数值（温度、压力）由模型参数给出，结论对其参数化；具体取值不进入任何定理的陈述。"
+      },
+      {
+        "id": "A8",
+        "source": "gap",
+        "statement_en": "The species index type is taken to be finite, `[Fintype Species]`, so that the finite sums in the composition enthalpy and the standard reaction enthalpy are well defined; the results hold for this parametrisation.",
+        "statement_zh": "物种索引类型取有限类型 `[Fintype Species]`，使组成焓与标准反应焓中的有限和良定义；结论对该参数化成立。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A7"
+        ],
+        "name": "HESS.EnthalpyStateFunction",
+        "role_en": "The state-function model of enthalpy: enthalpy depends only on the state, never on the path. The card's premise that enthalpy is a state function is carried by this structure.",
+        "role_zh": "焓的状态函数模型：焓只依赖于状态、与路径无关。理论卡“焓是状态函数”这一前提由该结构承载。",
+        "signature": "structure EnthalpyStateFunction (State : Type*) : enthalpy : State → ℝ; convention : ThermoConvention",
+        "units_en": "The dimension of enthalpy is tagged by `HESS.processEnthalpyDimension` as energy (J); `convention` records the shared standard-state and unit convention.",
+        "units_zh": "焓的量纲由 `HESS.processEnthalpyDimension` 标记为能量（J）；`convention` 记录共享的标准态与单位约定。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A7"
+        ],
+        "name": "HESS.ThermoConvention",
+        "role_en": "The standard-state and state-variable convention shared by all steps, reusing the kernel `ReferenceState` and `QuantityConvention`.",
+        "role_zh": "各步共享的标准态与状态变量约定，直接复用 kernel 的 `ReferenceState` 与 `QuantityConvention`。",
+        "signature": "structure ThermoConvention : stdState : ReferenceState; quantity : QuantityConvention",
+        "units_en": "`stdState` gives the standard-state temperature, pressure and concentration with their positivity proofs; `quantity` gives symbol, unit and reference description.",
+        "units_zh": "`stdState` 给出标准态温度、压力与浓度及其正性；`quantity` 给出符号、单位与参考态说明。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.Step",
+        "role_en": "One thermochemical step under the shared convention; the field `convention_eq` forces the step to use the shared convention.",
+        "role_zh": "共享约定下的一步热化学过程；字段 `convention_eq` 强制该步采用共享约定。",
+        "signature": "structure Step (State : Type*) (F : EnthalpyStateFunction State) : initial : State; final : State; convention : ThermoConvention; convention_eq : convention = F.convention",
+        "units_en": "The dimension of a single-step enthalpy change is energy (J); the reference state is given by `F.convention`.",
+        "units_zh": "单步焓变的量纲为能量（J），参考态由 `F.convention` 给出。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.Step.deltaH",
+        "role_en": "The enthalpy change of a step, $\\Delta H = H(\\text{final}) - H(\\text{initial})$.",
+        "role_zh": "一步的焓变 $\\Delta H = H(\\text{终态}) - H(\\text{初态})$。",
+        "signature": "Step State F → ℝ",
+        "units_en": "Energy (J); the sign convention is final minus initial.",
+        "units_zh": "能量（J）；符号约定为终态减初态。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.Step.reverse",
+        "role_en": "Reverse a step: exchange initial and final states, keeping the convention field.",
+        "role_zh": "反转一步：交换初态与终态，并保持约定字段。",
+        "signature": "Step State F → Step State F",
+        "units_en": "Neither dimension nor reference state is changed.",
+        "units_zh": "不改变量纲与参考态。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.StepPath",
+        "role_en": "Inductive predicate for chain decompositions: the step list runs from state `a` to state `b` with consecutive steps joined end-to-start.",
+        "role_zh": "链式分解的归纳谓词：步表从状态 `a` 走到状态 `b`，相邻两步首尾相接。",
+        "signature": "inductive StepPath (State : Type*) (F : EnthalpyStateFunction State) : List (Step State F) → State → State → Prop",
+        "units_en": "Dimensionless; a purely combinatorial structure.",
+        "units_zh": "无单位；纯组合结构。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.ProcessDecomposition",
+        "role_en": "A process decomposed into steps: the step list, start and stop states, and the proof that they really join up.",
+        "role_zh": "一个过程被分解为若干步：步表、起止状态，以及它们确实首尾相接的证明。",
+        "signature": "structure ProcessDecomposition (State : Type*) (F : EnthalpyStateFunction State) : steps : List (Step State F); start : State; stop : State; path : StepPath State F steps start stop",
+        "units_en": "The dimension of the total process enthalpy change is energy (J).",
+        "units_zh": "过程总焓变的量纲为能量（J）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.ProcessDecomposition.totalDeltaH",
+        "role_en": "The total enthalpy change of the process, $\\Delta H = H(\\text{stop}) - H(\\text{start})$.",
+        "role_zh": "过程的总焓变 $\\Delta H = H(\\text{终态}) - H(\\text{初态})$。",
+        "signature": "ProcessDecomposition State F → ℝ",
+        "units_en": "Energy (J).",
+        "units_zh": "能量（J）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.ProcessDecomposition.stepSum",
+        "role_en": "The sum of the steps' enthalpy changes, $\\sum_k \\Delta H_k$.",
+        "role_zh": "各步焓变之和 $\\sum_k \\Delta H_k$。",
+        "signature": "ProcessDecomposition State F → ℝ",
+        "units_en": "Energy (J).",
+        "units_zh": "能量（J）。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "HESS.ElementComposition",
+        "role_en": "Element-composition matrix: `atoms i e` is the number of atoms of element `e` in species `i`.",
+        "role_zh": "元素组成矩阵：`atoms i e` 是物种 `i` 中元素 `e` 的原子数。",
+        "signature": "structure ElementComposition (Species Element : Type*) : atoms : Species → Element → ℝ",
+        "units_en": "Atom numbers are dimensionless counts.",
+        "units_zh": "原子数为无量纲计数。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4"
+        ],
+        "name": "HESS.IsBalanced",
+        "role_en": "A balanced reaction: for every element the net atom change vanishes, i.e. $\\sum_i \\nu_i \\cdot \\mathrm{atoms}_{i,e} = 0$, matching the card's $\\sum_i \\nu_i A_i = 0$.",
+        "role_zh": "配平反应：对每种元素净原子数变化为零，即 $\\sum_i \\nu_i \\cdot \\mathrm{atoms}_{i,e} = 0$，对应理论卡的 $\\sum_i \\nu_i A_i = 0$。",
+        "signature": "ElementComposition Species Element → ReactionStoichiometry Species → Prop",
+        "units_en": "Dimensionless; the stoichiometric coefficients follow the IUPAC sign convention of the kernel `ReactionStoichiometry`.",
+        "units_zh": "无量纲；化学计量数沿用 kernel `ReactionStoichiometry` 的 IUPAC 符号约定。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "HESS.IsSignedConvention",
+        "role_en": "The IUPAC sign convention: reactant coefficients are negative, product coefficients are positive, all others vanish.",
+        "role_zh": "IUPAC 符号约定：反应物系数为负、产物系数为正、其余物种系数为零。",
+        "signature": "ReactionStoichiometry Species → (Species → Prop) → (Species → Prop) → Prop",
+        "units_en": "A dimensionless sign convention.",
+        "units_zh": "无量纲符号约定。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "name": "HESS.scaleStoich",
+        "role_en": "Multiply a reaction equation by a factor `c` (each stoichiometric coefficient is scaled by `c`). The kernel provides `reverse` and `compose` but no scaling, so this is a local provisional definition.",
+        "role_zh": "把反应方程乘以因子 `c`（化学计量数逐个乘以 `c`）。kernel 提供 `reverse` 与 `compose` 但没有缩放，故为本地临时定义。",
+        "signature": "ReactionStoichiometry Species → ℝ → ReactionStoichiometry Species",
+        "units_en": "The factor `c` is dimensionless; the card requires `c > 0`.",
+        "units_zh": "因子 `c` 无量纲；理论卡要求 `c > 0`。"
+      },
+      {
+        "assumption_ids": [
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "name": "HESS.FormationModel",
+        "role_en": "The standard molar formation-enthalpy model; the temperature argument is kept explicit, so the model does not assume standard enthalpies to be temperature independent.",
+        "role_zh": "标准摩尔生成焓模型；温度参数显式保留，因此本模型不假设标准焓与温度无关。",
+        "signature": "structure FormationModel (Species : Type*) : ΔfH : Species → ℝ → ℝ; T : ℝ; T_pos : 0 < T; convention : ThermoConvention",
+        "units_en": "`ΔfH i T` has dimension molar energy (J·mol⁻¹); `T` is the thermodynamic temperature (K) with `T > 0`.",
+        "units_zh": "`ΔfH i T` 的量纲为摩尔能量（J·mol⁻¹），`T` 为热力学温度（K）且 `T > 0`。"
+      },
+      {
+        "assumption_ids": [
+          "A6",
+          "A7"
+        ],
+        "name": "HESS.FormationModel.standardFormationEnthalpy",
+        "role_en": "The standard molar formation enthalpy $\\Delta H_{f,i}^\\circ$ of species `i` at the model temperature `T`.",
+        "role_zh": "物种 `i` 在模型温度 `T` 的标准摩尔生成焓 $\\Delta H_{f,i}^\\circ$。",
+        "signature": "FormationModel Species → Species → ℝ",
+        "units_en": "Molar energy (J·mol⁻¹ or kJ·mol⁻¹); the reference state is the model's declared standard state.",
+        "units_zh": "摩尔能量（J·mol⁻¹ 或 kJ·mol⁻¹）；参考态为模型声明的标准态。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.FormationModel.compositionEnthalpy",
+        "role_en": "The composition enthalpy $H(n) = \\sum_i n_i \\cdot \\Delta H_{f,i}^\\circ$: the concrete realisation of the state function in the formation-enthalpy model.",
+        "role_zh": "组成焓 $H(n) = \\sum_i n_i \\cdot \\Delta H_{f,i}^\\circ$：状态函数在生成焓模型中的具体实现。",
+        "signature": "FormationModel Species → [Fintype Species] → (Species → ℝ) → ℝ",
+        "units_en": "The amounts `n_i` are in mol and $\\Delta H_{f,i}^\\circ$ in J·mol⁻¹, so `H(n)` is an energy (J).",
+        "units_zh": "各物种量 `n_i` 以 mol 计，$\\Delta H_{f,i}^\\circ$ 以 J·mol⁻¹ 计，故 `H(n)` 为能量（J）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.FormationModel.stateFunction",
+        "role_en": "Package the formation-enthalpy model as a generic state-function model (states are compositions).",
+        "role_zh": "把生成焓模型打包为通用状态函数模型（状态取为组成向量）。",
+        "signature": "FormationModel Species → [Fintype Species] → EnthalpyStateFunction (Species → ℝ)",
+        "units_en": "Same as `HESS.FormationModel.compositionEnthalpy`.",
+        "units_zh": "同 `HESS.FormationModel.compositionEnthalpy`。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.FormationModel.reactionStep",
+        "role_en": "One step advanced by extent of reaction `ξ`: initial composition `n₀`, final composition `ν.amountAt n₀ ξ` (reusing the kernel `ReactionStoichiometry.amountAt`).",
+        "role_zh": "以反应进度 `ξ` 推进的一步：初态 `n₀`，终态 `ν.amountAt n₀ ξ`（复用 kernel `ReactionStoichiometry.amountAt`）。",
+        "signature": "FormationModel Species → [Fintype Species] → ReactionStoichiometry Species → (Species → ℝ) → ℝ → Step (Species → ℝ) (FormationModel.stateFunction M)",
+        "units_en": "`ξ` is the extent of reaction (mol); the step enthalpy change is an energy (J).",
+        "units_zh": "`ξ` 为反应进度（mol）；单步焓变为能量（J）。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "name": "HESS.FormationModel.standardReactionEnthalpy",
+        "role_en": "The standard reaction enthalpy $\\Delta_r H^\\circ = \\sum_i \\nu_i \\cdot \\Delta H_{f,i}^\\circ$ (per mole of reaction extent).",
+        "role_zh": "标准反应焓 $\\Delta_r H^\\circ = \\sum_i \\nu_i \\cdot \\Delta H_{f,i}^\\circ$（每摩尔反应进度）。",
+        "signature": "FormationModel Species → [Fintype Species] → ReactionStoichiometry Species → ℝ",
+        "units_en": "Molar energy (J·mol⁻¹ or kJ·mol⁻¹); the sign convention is reactant coefficients negative, product coefficients positive.",
+        "units_zh": "摩尔能量（J·mol⁻¹ 或 kJ·mol⁻¹）；符号约定为反应物系数为负、产物系数为正。"
+      },
+      {
+        "assumption_ids": [
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.ReactionStep",
+        "role_en": "One reaction step: the reaction equation `ν` together with its starting composition `n₀` (unit extent of reaction).",
+        "role_zh": "一个反应步：反应方程 `ν` 与其起始组成 `n₀`（默认单位进度）。",
+        "signature": "structure ReactionStep (Species : Type*) [Fintype Species] (M : FormationModel Species) : ν : ReactionStoichiometry Species; n₀ : Species → ℝ",
+        "units_en": "Same as `HESS.FormationModel.reactionStep`.",
+        "units_zh": "同 `HESS.FormationModel.reactionStep`。"
+      },
+      {
+        "assumption_ids": [
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.ReactionStepPath",
+        "role_en": "A chain of reaction steps: the list runs from composition `a` to composition `b` with consecutive steps joined end-to-start.",
+        "role_zh": "反应步链：步表从组成 `a` 走到组成 `b`，相邻两步首尾相接。",
+        "signature": "inductive ReactionStepPath (M : FormationModel Species) : List (ReactionStep Species M) → (Species → ℝ) → (Species → ℝ) → Prop",
+        "units_en": "Dimensionless; a purely combinatorial structure.",
+        "units_zh": "无单位；纯组合结构。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.ReactionStepPath.toProcessDecomposition",
+        "role_en": "Instantiate a reaction-step chain as a generic decomposition (the unpacking / instantiation theorem for the assumptions carried by the structure).",
+        "role_zh": "把反应步链实例化为通用分解（结构承载假设的解包 / 实例化定理）。",
+        "signature": "FormationModel Species → [Fintype Species] → ReactionStepPath M l a b → ProcessDecomposition (Species → ℝ) (FormationModel.stateFunction M)",
+        "units_en": "Same as `HESS.ProcessDecomposition`.",
+        "units_zh": "同 `HESS.ProcessDecomposition`。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HESS.processEnthalpyDimension",
+        "role_en": "Dimension of a process enthalpy change: energy.",
+        "role_zh": "过程焓变的量纲：能量。",
+        "signature": "Dimension",
+        "units_en": "Reuses the kernel `Dimension.energy` (L²M¹T⁻²).",
+        "units_zh": "复用 kernel `Dimension.energy`（L²M¹T⁻²）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HESS.molarReactionEnthalpyDimension",
+        "role_en": "Dimension of a standard molar reaction enthalpy: molar energy.",
+        "role_zh": "标准摩尔反应焓的量纲：摩尔能量。",
+        "signature": "Dimension",
+        "units_en": "Reuses the kernel `Dimension.molarEnergy` (L²M¹T⁻²N⁻¹).",
+        "units_zh": "复用 kernel `Dimension.molarEnergy`（L²M¹T⁻²N⁻¹）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.thermoStateFunction",
+        "role_en": "Read the kernel `ThermoState` as a state-function model: enthalpy is its `H` field.",
+        "role_zh": "把 kernel 的 `ThermoState` 读作状态函数模型：焓取其 `H` 字段。",
+        "signature": "ThermoConvention → EnthalpyStateFunction ChemLean.Kernel.ThermoState",
+        "units_en": "Field units are recorded by the kernel `ThermoState.convention`.",
+        "units_zh": "字段单位由 kernel `ThermoState.convention` 记录。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.HessStatement",
+        "role_en": "The packaged Theory Card statement at the state-function level: additivity, sign change under reversal, and the shared convention.",
+        "role_zh": "理论卡陈述在状态函数层面的打包命题：加和性、反转变号与共享约定。",
+        "signature": "ProcessDecomposition State F → Prop",
+        "units_en": "Dimensionless; a proposition.",
+        "units_zh": "无单位；命题。"
+      },
+      {
+        "assumption_ids": [
+          "A6",
+          "A7"
+        ],
+        "name": "HESS.waterFormation",
+        "role_en": "A formation-enthalpy model used for the non-vacuity checks: H₂ and O₂ take the reference value 0, while the formation enthalpy of H₂O varies linearly with temperature.",
+        "role_zh": "非空性检验用的生成焓模型：H₂ 与 O₂ 取参考值 0，H₂O 的生成焓随温度线性变化。",
+        "signature": "FormationModel (Fin 3)",
+        "units_en": "`ΔfH` is in kJ·mol⁻¹, `T = 298.15 K`, and `convention` is the 1 bar standard state.",
+        "units_zh": "`ΔfH` 以 kJ·mol⁻¹ 计，`T = 298.15 K`，`convention` 为 1 bar 标准态。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6"
+        ],
+        "name": "HESS.waterPathOne",
+        "role_en": "A one-step decomposition used for the nontriviality checks: directly 2H₂ + O₂ → 2H₂O.",
+        "role_zh": "非平凡性检验用的一步分解：直接用 2H₂ + O₂ → 2H₂O。",
+        "signature": "ProcessDecomposition (Fin 3 → ℝ) waterFormation.stateFunction",
+        "units_en": "Energy (kJ).",
+        "units_zh": "能量（kJ）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6"
+        ],
+        "name": "HESS.waterPathTwo",
+        "role_en": "A two-step decomposition used for the nontriviality checks: H₂ + ½O₂ → H₂O twice.",
+        "role_zh": "非平凡性检验用的两步分解：两次 H₂ + ½O₂ → H₂O。",
+        "signature": "ProcessDecomposition (Fin 3 → ℝ) waterFormation.stateFunction",
+        "units_en": "Energy (kJ).",
+        "units_zh": "能量（kJ）。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumptions": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.hess_main",
+        "proof_type": "结构化证明：加和性由 `HESS.ProcessDecomposition.stepSum_eq_totalDeltaH`（对 `HESS.StepPath` 归纳）给出，反转变号由 `HESS.Step.reverse_deltaH` 给出，共享约定由 `HESS.ProcessDecomposition.steps_share_convention` 给出。",
+        "relation_relevant": true,
+        "signature": "∀ {State : Type*} {F : EnthalpyStateFunction State} (P : ProcessDecomposition State F), HessStatement P",
+        "summary_en": "Main theorem: provided all steps use the same standard-state and state-variable convention, the sum of the step enthalpy changes equals the total enthalpy change of the process; reversing a step changes the sign of its enthalpy change; and every step of the decomposition uses the same shared convention.",
+        "summary_zh": "主定理：在各步采用相同标准态和状态变量约定时，各步焓变之和等于过程总焓变；反转某步改变其焓变符号；分解中的每一步都采用同一个共享约定。"
+      },
+      {
+        "assumptions": [
+          "A1",
+          "A2"
+        ],
+        "name": "HESS.hess_steps_not_a_mechanism_claim",
+        "proof_type": "由 `HESS.hess_path_independent` 与 `HESS.totalDeltaH_eq_of_same_endpoints` 直接组合。",
+        "relation_relevant": true,
+        "signature": "∀ {State : Type*} {F : EnthalpyStateFunction State} (P₁ P₂ : ProcessDecomposition State F), P₁.start = P₂.start → P₁.stop = P₂.stop → P₁.stepSum = P₂.stepSum ∧ P₁.totalDeltaH = P₂.totalDeltaH",
+        "summary_en": "The formal content of the card's last sentence: any two decompositions with the same start and stop states give the same step sum and total enthalpy change, so these bookkeeping identities carry no information that the process actually follows the chosen steps.",
+        "summary_zh": "卡片末句的形式内容：起止状态相同的任意两个分解给出相同的各步焓变之和与总焓变，因此这些记账恒等式不携带“实际反应按所选步骤进行”的信息。"
+      },
+      {
+        "assumptions": [
+          "A1",
+          "A3",
+          "A4",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "name": "HESS.hess_formation_sum",
+        "proof_type": "由 `HESS.FormationModel.reactionStep_deltaH_one`（其证明用 `Finset.sum_add_distrib` 与 `Finset.mul_sum` 分配有限和）给出；`HESS.standardReactionEnthalpy_eq_sum` 说明右端即 $\\sum_i \\nu_i \\Delta H_{f,i}^\\circ$。",
+        "relation_relevant": true,
+        "signature": "∀ {Species Element : Type*} [Fintype Species] (M : FormationModel Species) (comp : ElementComposition Species Element) (ν : ReactionStoichiometry Species) (reactants products : Species → Prop), IsBalanced comp ν → IsSignedConvention ν reactants products → ∀ n₀, (M.reactionStep ν n₀ 1).deltaH = M.standardReactionEnthalpy ν",
+        "summary_en": "For a balanced reaction satisfying the IUPAC sign convention, the enthalpy change of the unit-extent reaction step is the standard reaction enthalpy $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$.",
+        "summary_zh": "对配平且满足 IUPAC 符号约定的反应，单位进度反应步的焓变就是标准反应焓 $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$。"
+      },
+      {
+        "assumptions": [
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.standardReactionEnthalpy_eq_sum",
+        "proof_type": "定义展开（`rfl`）；仅作为接口说明，不作为实质定理参与等价 / 蕴含认证。",
+        "relation_relevant": false,
+        "signature": "∀ {Species : Type*} [Fintype Species] (M : FormationModel Species) (ν : ReactionStoichiometry Species), M.standardReactionEnthalpy ν = ∑ i, ν.coeff i * M.standardFormationEnthalpy i",
+        "summary_en": "By definition the standard reaction enthalpy is the stoichiometric weighted sum $\\sum_i \\nu_i \\Delta H_{f,i}^\\circ$; this item is a definitional unfolding used only for the interface.",
+        "summary_zh": "标准反应焓按定义就是化学计量加权和 $\\sum_i \\nu_i \\Delta H_{f,i}^\\circ$；本条是定义展开，只用于接口说明。"
+      },
+      {
+        "assumptions": [
+          "A1",
+          "A3",
+          "A5",
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.hess_scale_of_positive_factor",
+        "proof_type": "配平性保持由 `HESS.IsBalanced.scale` 给出，焓变的齐次性由 `HESS.FormationModel.reactionStep_deltaH_scale`（`Finset.mul_sum` 加 `Finset.sum_congr`）给出。",
+        "relation_relevant": true,
+        "signature": "∀ {Species Element : Type*} [Fintype Species] (M : FormationModel Species) (comp : ElementComposition Species Element) (ν : ReactionStoichiometry Species), IsBalanced comp ν → ∀ (n₀ : Species → ℝ) (c : ℝ), 0 < c → IsBalanced comp (scaleStoich ν c) ∧ (M.reactionStep (scaleStoich ν c) n₀ 1).deltaH = c * (M.reactionStep ν n₀ 1).deltaH",
+        "summary_en": "Multiplying a balanced reaction equation by a positive factor `c` multiplies its enthalpy change by `c` and keeps the equation balanced.",
+        "summary_zh": "把配平反应方程乘以正因子 `c`，其焓变也乘以 `c`，且结果仍配平。"
+      },
+      {
+        "assumptions": [
+          "A1",
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.hess_reverse_step",
+        "proof_type": "第一支由 `HESS.Step.reverse_deltaH` 给出；第二支由 `HESS.FormationModel.reactionStep_reverse_returns`（`funext` 加 `ring`）给出。",
+        "relation_relevant": true,
+        "signature": "∀ {Species : Type*} [Fintype Species] (M : FormationModel Species) (ν : ReactionStoichiometry Species) (n₀ : Species → ℝ) (ξ : ℝ), (M.reactionStep ν n₀ ξ).reverse.deltaH = - (M.reactionStep ν n₀ ξ).deltaH ∧ (M.reactionStep ν.reverse (ν.amountAt n₀ ξ) ξ).deltaH = - (M.reactionStep ν n₀ ξ).deltaH",
+        "summary_en": "Reversing a step changes the sign of its enthalpy change; so does running the reversed reaction equation from the final composition back to the initial one.",
+        "summary_zh": "反转一步改变其焓变符号；用反转后的反应方程从终态走回初态亦然。"
+      },
+      {
+        "assumptions": [
+          "A1",
+          "A2",
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.hess_reaction_chain",
+        "proof_type": "把反应步链经 `HESS.ReactionStepPath.toProcessDecomposition` 实例化为通用分解后应用 `HESS.ProcessDecomposition.stepSum_eq_totalDeltaH`，再用 `HESS.FormationModel.reactionStep_deltaH_one` 逐项改写。",
+        "relation_relevant": true,
+        "signature": "∀ {Species : Type*} [Fintype Species] (M : FormationModel Species) {l : List (ReactionStep Species M)} {a b : Species → ℝ}, ReactionStepPath M l a b → M.compositionEnthalpy b - M.compositionEnthalpy a = (l.map (fun st => M.standardReactionEnthalpy st.ν)).sum",
+        "summary_en": "Hess additivity for a chain of reaction steps: $H(b) - H(a) = \\sum_k \\Delta_r H^\\circ_k$, each step taken at unit extent of reaction.",
+        "summary_zh": "反应步链的 Hess 加和性：$H(b) - H(a) = \\sum_k \\Delta_r H^\\circ_k$，每一步取单位反应进度。"
+      },
+      {
+        "assumptions": [
+          "A1",
+          "A6",
+          "A8"
+        ],
+        "name": "HESS.hess_compose_two_steps",
+        "proof_type": "由 `HESS.FormationModel.reactionStep_deltaH_compose` 给出（`Finset.sum_add_distrib`）。",
+        "relation_relevant": true,
+        "signature": "∀ {Species : Type*} [Fintype Species] (M : FormationModel Species) (ν₁ ν₂ : ReactionStoichiometry Species) (n₀ : Species → ℝ), (M.reactionStep ν₁ n₀ 1).deltaH + (M.reactionStep ν₂ (ν₁.amountAt n₀ 1) 1).deltaH = (M.reactionStep (ν₁.compose ν₂) n₀ 1).deltaH",
+        "summary_en": "The sum of the enthalpy changes of two consecutive steps equals the enthalpy change of the composed reaction.",
+        "summary_zh": "相继两步的焓变之和等于合成反应的焓变。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "The type of thermodynamic states; `HESS.EnthalpyStateFunction` is parameterised over it and the results hold for any state type.",
+        "constraint_zh": "热力学状态的类型；`HESS.EnthalpyStateFunction` 对其参数化，结论对任意状态类型成立。",
+        "name": "State",
+        "type": "Type*"
+      },
+      {
+        "constraint_en": "The state function: enthalpy depends only on the state. This field carries the card's premise that enthalpy is a state function.",
+        "constraint_zh": "状态函数：焓只依赖于状态。该字段承载理论卡“焓是状态函数”的前提。",
+        "name": "F.enthalpy",
+        "type": "State → ℝ"
+      },
+      {
+        "constraint_en": "The standard-state and state-variable convention shared by all steps; `Step.convention_eq` requires the convention declared by each step to equal `F.convention`.",
+        "constraint_zh": "各步共享的标准态与状态变量约定；`Step.convention_eq` 要求每一步声明的约定等于 `F.convention`。",
+        "name": "F.convention / Step.convention",
+        "type": "ThermoConvention"
+      },
+      {
+        "constraint_en": "The species index type, required to be finite so that the finite sums in the composition enthalpy and the standard reaction enthalpy are well defined.",
+        "constraint_zh": "物种索引类型，要求有限，使组成焓与标准反应焓中的有限和良定义。",
+        "name": "Species",
+        "type": "Type* with [Fintype Species]"
+      },
+      {
+        "constraint_en": "The standard molar formation enthalpy of species `i` at temperature `T`; the temperature argument is kept explicit, so the formation enthalpies are not required to be temperature independent.",
+        "constraint_zh": "物种 `i` 在温度 `T` 的标准摩尔生成焓；温度参数显式保留，因此不要求生成焓与温度无关。",
+        "name": "M.ΔfH",
+        "type": "Species → ℝ → ℝ"
+      },
+      {
+        "constraint_en": "The model temperature, required to satisfy `0 < T` (carried by the structure field `T_pos`); no concrete value enters any theorem statement.",
+        "constraint_zh": "模型温度，要求 `0 < T`（由结构字段 `T_pos` 承载）；具体数值不进入任何定理陈述。",
+        "name": "M.T",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Stoichiometric coefficients, following the IUPAC sign convention of the kernel `ReactionStoichiometry` (reactants negative, products positive).",
+        "constraint_zh": "化学计量系数，沿用 kernel `ReactionStoichiometry` 的 IUPAC 符号约定（反应物为负、产物为正）。",
+        "name": "ν.coeff",
+        "type": "Species → ℝ"
+      },
+      {
+        "constraint_en": "The element-composition matrix; balance requires $\\sum_i \\nu_i \\cdot \\mathrm{atoms}_{i,e} = 0$ for every element.",
+        "constraint_zh": "元素组成矩阵；配平性要求对每种元素 $\\sum_i \\nu_i \\cdot \\mathrm{atoms}_{i,e} = 0$。",
+        "name": "comp.atoms",
+        "type": "Species → Element → ℝ"
+      },
+      {
+        "constraint_en": "The scaling factor of the reaction equation; the card requires `0 < c`.",
+        "constraint_zh": "反应方程的缩放因子；理论卡要求 `0 < c`。",
+        "name": "c",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "The extent of reaction (mol); one step of the card corresponds to unit extent `ξ = 1`.",
+        "constraint_zh": "反应进度（mol）；理论卡中的一步对应单位进度 `ξ = 1`。",
+        "name": "ξ",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions_en": "Process enthalpy changes and single-step enthalpy changes are energies (J in coherent SI; kJ in the check instances), tagged by `HESS.processEnthalpyDimension` as the kernel `Dimension.energy`. Standard molar formation enthalpies and standard reaction enthalpies are molar energies (J·mol⁻¹ in coherent SI; kJ·mol⁻¹ in the check instances), tagged by `HESS.molarReactionEnthalpyDimension` as the kernel `Dimension.molarEnergy`. The sign convention for an enthalpy change is final minus initial. Stoichiometric coefficients follow the IUPAC sign convention of the kernel `ChemLean.Kernel.ReactionStoichiometry`: reactant coefficients negative, product coefficients positive (carried explicitly by `HESS.IsSignedConvention`). The standard-state reference is recorded by the kernel `ChemLean.Kernel.ReferenceState` (temperature, pressure, concentration with their positivity proofs) together with `ChemLean.Kernel.QuantityConvention` (symbol, unit, reference description); the card specifies no concrete values, so the results are parameterised over `HESS.ThermoConvention`.",
+    "units_conventions_zh": "过程焓变与单步焓变以能量计（coherent SI 下为 J；检验实例中按 kJ 计），量纲由 `HESS.processEnthalpyDimension` 标记为 kernel `Dimension.energy`。标准摩尔生成焓与标准反应焓以摩尔能量计（coherent SI 下为 J·mol⁻¹；检验实例中按 kJ·mol⁻¹ 计），量纲由 `HESS.molarReactionEnthalpyDimension` 标记为 kernel `Dimension.molarEnergy`。焓变符号约定为终态减初态。化学计量系数沿用 kernel `ChemLean.Kernel.ReactionStoichiometry` 的 IUPAC 符号约定：反应物系数为负、产物系数为正（由 `HESS.IsSignedConvention` 显式承载）。标准态参考态由 kernel `ChemLean.Kernel.ReferenceState`（温度、压力、浓度及其正性）与 `ChemLean.Kernel.QuantityConvention`（符号、单位、参考态说明）记录；理论卡未指定具体数值，结论对 `HESS.ThermoConvention` 参数化。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Stoichiometry",
+    "ChemLean.Kernel.Thermo"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Hess's Law and Additivity of Reaction Enthalpy",
+  "name_zh": "Hess定律与反应焓加和性",
+  "primary_declaration": "HESS.hess_main",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "HESS.ThermoConvention",
+    "HESS.EnthalpyStateFunction",
+    "HESS.Step",
+    "HESS.Step.of",
+    "HESS.Step.deltaH",
+    "HESS.Step.reverse",
+    "HESS.StepPath",
+    "HESS.ProcessDecomposition",
+    "HESS.ProcessDecomposition.totalDeltaH",
+    "HESS.ProcessDecomposition.stepSum",
+    "HESS.ElementComposition",
+    "HESS.IsBalanced",
+    "HESS.IsSignedConvention",
+    "HESS.scaleStoich",
+    "HESS.FormationModel",
+    "HESS.FormationModel.standardFormationEnthalpy",
+    "HESS.FormationModel.compositionEnthalpy",
+    "HESS.FormationModel.stateFunction",
+    "HESS.FormationModel.reactionStep",
+    "HESS.FormationModel.standardReactionEnthalpy",
+    "HESS.ReactionStep",
+    "HESS.ReactionStepPath",
+    "HESS.ReactionStepPath.toProcessDecomposition",
+    "HESS.processEnthalpyDimension",
+    "HESS.molarReactionEnthalpyDimension",
+    "HESS.thermoStateFunction",
+    "HESS.HessStatement",
+    "HESS.sampleThermoConvention",
+    "HESS.sampleThermoState",
+    "HESS.thermoStepDecomposition",
+    "HESS.h2oAtoms",
+    "HESS.waterReaction",
+    "HESS.halfReaction",
+    "HESS.waterFormation",
+    "HESS.waterInitial",
+    "HESS.waterPathOne",
+    "HESS.waterPathTwo"
+  ],
+  "relation_relevant_results": [
+    "HESS.hess_main",
+    "HESS.hess_steps_not_a_mechanism_claim",
+    "HESS.hess_formation_sum",
+    "HESS.hess_scale_of_positive_factor",
+    "HESS.hess_reverse_step",
+    "HESS.hess_reaction_chain",
+    "HESS.hess_compose_two_steps",
+    "HESS.hess_telescoping",
+    "HESS.hess_path_independent",
+    "HESS.ProcessDecomposition.stepSum_eq_totalDeltaH",
+    "HESS.Step.reverse_deltaH",
+    "HESS.FormationModel.reactionStep_deltaH",
+    "HESS.FormationModel.reactionStep_deltaH_one",
+    "HESS.FormationModel.reactionStep_deltaH_scale",
+    "HESS.FormationModel.reactionStep_reverse_returns",
+    "HESS.FormationModel.reactionStep_deltaH_compose",
+    "HESS.IsBalanced.scale",
+    "HESS.IsBalanced.reverse",
+    "HESS.IsBalanced.compose",
+    "HESS.hess_reaction_assembly",
+    "HESS.waterPaths_stepSum_eq",
+    "HESS.waterReaction_enthalpy"
+  ],
+  "self_check": {
+    "commands": [
+      "bash build.sh",
+      "lean CheckAxioms.lean",
+      "python3 /home/jgong/study/clena4/tools/selfcheck.py /home/jgong/study/clena4/hess --task-json /home/jgong/study/clena4/hess/task.json"
+    ],
+    "log": "logs/",
+    "result_en": "Locally compiled `Definitions`, `Proofs/Derivation`, `Proofs/Assembly`, `Proofs/Checks`, `Proofs`, `Statements` and `Theory` in dependency order; all pass (no errors, no warnings). The axiom audit shows only the three standard axioms, and the forbidden-construct scan is empty.",
+    "result_zh": "本地按依赖顺序逐模块编译 `Definitions`、`Proofs/Derivation`、`Proofs/Assembly`、`Proofs/Checks`、`Proofs`、`Statements`、`Theory`，全部通过（无错误、无警告）；公理审计只出现三个标准公理；禁止构造扫描为空。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "6453e7bc94896153d0d290ae2f908b597f830a6de5266edfbce3bbd892da4bb2",
+  "task_id": "job_0716b3404bd2209944641ca8",
+  "theory_no": "TH-000164",
+  "theory_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

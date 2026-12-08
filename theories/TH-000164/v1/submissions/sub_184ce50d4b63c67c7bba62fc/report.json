@@ -1,0 +1,275 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "“焓是状态函数”这一前提由模型结构 `HESS.EnthalpyStateFunction` 的字段 `enthalpy : State → ℝ` 承载，即把路径无关性直接写进模型，而没有从热力学第一定律、Legendre 变换或任何微观统计力学推导出来。理论卡把该前提作为 Hess 定律的来源给出，但没有给出证明机制。",
+      "description_en": "The premise that enthalpy is a state function is carried by the field `enthalpy : State → ℝ` of the model structure `HESS.EnthalpyStateFunction`, i.e. path independence is written directly into the model and is not derived from the first law of thermodynamics, a Legendre transform or any microscopic statistical mechanics. The card states this premise as the source of Hess's law but gives no proof mechanism for it.",
+      "affected_results": [
+        "HESS.hess_main",
+        "HESS.hess_steps_not_a_mechanism_claim",
+        "HESS.hess_telescoping",
+        "HESS.hess_path_independent",
+        "HESS.ProcessDecomposition.stepSum_eq_totalDeltaH",
+        "HESS.Step.reverse_deltaH",
+        "HESS.hess_reaction_chain"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "“各步采用相同标准态和状态变量约定”由 `HESS.Step` 的字段 `convention_eq : convention = F.convention` 与共享的 `HESS.ThermoConvention` 承载，并由 `HESS.ProcessDecomposition.steps_share_convention` 解包。kernel 的 `ChemLean.Kernel.ReferenceState` 与 `ChemLean.Kernel.QuantityConvention` 只记录温度、压力、浓度、符号、单位与参考态说明，不包含把某个约定与具体焓数值联系起来的物理内容；因此“约定相同”在本工件中是结构化的类型约束，而不是被推导出来的物理事实。",
+      "description_en": "The proviso that all steps refer to the same standard-state and state-variable conventions is carried by the field `convention_eq : convention = F.convention` of `HESS.Step` together with the shared `HESS.ThermoConvention`, and is unpacked by `HESS.ProcessDecomposition.steps_share_convention`. The kernel `ChemLean.Kernel.ReferenceState` and `ChemLean.Kernel.QuantityConvention` only record temperature, pressure, concentration, symbol, unit and reference description; they contain no physical content linking a convention to concrete enthalpy values. Hence “same convention” is a structural type constraint in this artifact rather than a derived physical fact.",
+      "affected_results": [
+        "HESS.hess_main",
+        "HESS.ProcessDecomposition.steps_share_convention",
+        "HESS.Step.reverse_convention",
+        "HESS.hess_steps_not_a_mechanism_claim"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "把状态函数具体落到生成焓上需要 $H(n) = \\sum_i n_i \\cdot \\Delta H_{f,i}^\\circ$，即组成焓对各物种量线性、以标准摩尔生成焓为系数。该前提是 $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$ 的推导所必需的，但理论卡只说“允许由生成焓组装反应焓”，没有逐字给出这一线性形式；它由 `HESS.FormationModel.compositionEnthalpy` 承载。",
+      "description_en": "Instantiating the state function on formation enthalpies requires $H(n) = \\sum_i n_i \\cdot \\Delta H_{f,i}^\\circ$, i.e. the composition enthalpy is linear in the species amounts with the standard molar formation enthalpies as coefficients. This premise is necessary to derive $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$, but the card only says that reaction enthalpies may be assembled from formation enthalpies and does not state this linear form verbatim; it is carried by `HESS.FormationModel.compositionEnthalpy`.",
+      "affected_results": [
+        "HESS.hess_formation_sum",
+        "HESS.hess_reaction_chain",
+        "HESS.hess_compose_two_steps",
+        "HESS.hess_scale_of_positive_factor",
+        "HESS.hess_reverse_step",
+        "HESS.FormationModel.reactionStep_deltaH",
+        "HESS.FormationModel.reactionStep_deltaH_one",
+        "HESS.hess_reaction_assembly"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "化学计量系数的符号约定（反应物为负、产物为正）由显式假设 `HESS.IsSignedConvention` 承载，并与 kernel `ChemLean.Kernel.ReactionStoichiometry` 的 `convention` 字段一致。该约定决定 $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$ 中各项的符号；理论卡把它作为条件给出，本工件把它作为显式定理假设保留。",
+      "description_en": "The sign convention for stoichiometric coefficients (reactants negative, products positive) is carried by the explicit hypothesis `HESS.IsSignedConvention` and agrees with the `convention` field of the kernel `ChemLean.Kernel.ReactionStoichiometry`. This convention fixes the signs of the terms in $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$; the card states it as a condition, and this artifact keeps it as an explicit theorem hypothesis.",
+      "affected_results": [
+        "HESS.hess_formation_sum",
+        "HESS.FormationModel.standardReactionEnthalpy",
+        "HESS.waterReaction_signed"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "配平性由显式假设 `HESS.IsBalanced`（对每种元素净原子数变化为零）承载。在本工件的生成焓模型中，$\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$ 的推导并不使用配平性；配平性是理论卡陈述中给出的条件，因此被原样保留为定理假设，而不被用来加强或削弱结论。",
+      "description_en": "Balance is carried by the explicit hypothesis `HESS.IsBalanced` (zero net atom change for every element). In the formation-enthalpy model of this artifact the derivation of $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$ does not use balance; balance is a condition stated by the card, so it is kept verbatim as a theorem hypothesis and is not used to strengthen or weaken the conclusion.",
+      "affected_results": [
+        "HESS.hess_formation_sum",
+        "HESS.hess_scale_of_positive_factor",
+        "HESS.IsBalanced.scale",
+        "HESS.IsBalanced.reverse",
+        "HESS.IsBalanced.compose"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "reference",
+      "description_zh": "标准态的具体数值（温度、压力、浓度）理论卡未指定。本工件以 kernel `ChemLean.Kernel.ReferenceState` 字段承载标准态，并让全部结论对 `HESS.ThermoConvention` 参数化；具体取值只出现在非空性 / 非平凡性检验实例 `HESS.sampleThermoConvention` 与 `HESS.waterFormation` 中，不进入任何定理的陈述。",
+      "description_en": "The card does not specify concrete values of the standard state (temperature, pressure, concentration). This artifact carries the standard state by the kernel `ChemLean.Kernel.ReferenceState` field and parameterises all results over `HESS.ThermoConvention`; concrete values appear only in the non-vacuity / nontriviality instances `HESS.sampleThermoConvention` and `HESS.waterFormation` and never in a theorem statement.",
+      "affected_results": [
+        "HESS.hess_main",
+        "HESS.hess_formation_sum",
+        "HESS.hess_reaction_chain",
+        "HESS.hess_scale_of_positive_factor",
+        "HESS.hess_reverse_step",
+        "HESS.hess_compose_two_steps"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "物种索引类型取有限类型 `[Fintype Species]`，使组成焓与标准反应焓中的有限和良定义。这是把理论卡的“物种集合”落到可机械检查的有限和上所需的技术前提，结论对该参数化成立；通用状态函数层面的结论（如 `HESS.hess_main`）不需要该前提。",
+      "description_en": "The species index type is taken to be finite, `[Fintype Species]`, so that the finite sums in the composition enthalpy and the standard reaction enthalpy are well defined. This is the technical premise needed to turn the card's set of species into a mechanically checkable finite sum; the results hold for this parametrisation, and the generic state-function-level results (such as `HESS.hess_main`) do not need it.",
+      "affected_results": [
+        "HESS.hess_formation_sum",
+        "HESS.hess_reaction_chain",
+        "HESS.hess_compose_two_steps",
+        "HESS.hess_scale_of_positive_factor",
+        "HESS.hess_reverse_step",
+        "HESS.hess_reaction_assembly"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "HESS.hess_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "焓是状态函数：该前提由 `HESS.EnthalpyStateFunction` 的字段 `enthalpy : State → ℝ` 承载，未被推导。",
+      "各步采用相同标准态和状态变量约定：该前提由 `HESS.Step` 的字段 `convention_eq` 与共享的 `HESS.ThermoConvention` 承载，并由 `HESS.ProcessDecomposition.steps_share_convention` 解包。",
+      "状态类型 `State` 与状态函数模型 `F` 为任意参数；结论对其参数化。"
+    ],
+    "assumptions_en": [
+      "Enthalpy is a state function: this premise is carried by the field `enthalpy : State → ℝ` of `HESS.EnthalpyStateFunction` and is not derived.",
+      "All steps refer to the same standard-state and state-variable conventions: this premise is carried by the field `convention_eq` of `HESS.Step` together with the shared `HESS.ThermoConvention`, and is unpacked by `HESS.ProcessDecomposition.steps_share_convention`.",
+      "The state type `State` and the state-function model `F` are arbitrary parameters; the result is parameterised over them."
+    ],
+    "summary_zh": "主定理 `HESS.hess_main` 证明：若一个过程被分解为首尾相接的若干步，且各步采用相同标准态和状态变量约定，则各步焓变之和等于过程的总焓变 $\\Delta H=\\sum_{k=1}^r\\Delta H_k$；同时反转任意一步会改变该步焓变的符号，且分解中的每一步都采用同一个共享约定。加和性的证明是对 `HESS.StepPath` 的归纳（`HESS.hess_telescoping`），不是定义展开。反应层面的结论由 `HESS.hess_formation_sum`（配平且满足 IUPAC 符号约定的反应满足 $\\Delta_r H^\\circ=\\sum_i\\nu_i\\Delta H_{f,i}^\\circ$）、`HESS.hess_scale_of_positive_factor`（乘以正因子则焓变乘以相同因子且仍配平）、`HESS.hess_reverse_step` 与 `HESS.hess_reaction_chain` 给出。卡片末句由 `HESS.hess_steps_not_a_mechanism_claim` 与 `HESS.waterFormation_temperature_dependent` 形式化：起止状态相同的任意两个分解给出相同的各步焓变之和，且生成焓模型显式保留温度参数，不假设标准焓与温度无关。",
+    "summary_en": "The main theorem `HESS.hess_main` proves that if a process is decomposed into end-to-start steps and all steps use the same standard-state and state-variable conventions, then the sum of the step enthalpy changes equals the total enthalpy change of the process, $\\Delta H=\\sum_{k=1}^r\\Delta H_k$; moreover reversing any step changes the sign of that step's enthalpy change, and every step of the decomposition uses the same shared convention. Additivity is proved by induction on `HESS.StepPath` (`HESS.hess_telescoping`), not by definitional unfolding. The reaction-level conclusions are given by `HESS.hess_formation_sum` (a balanced reaction satisfying the IUPAC sign convention satisfies $\\Delta_r H^\\circ=\\sum_i\\nu_i\\Delta H_{f,i}^\\circ$), `HESS.hess_scale_of_positive_factor` (multiplication by a positive factor multiplies the enthalpy change by that factor and keeps balance), `HESS.hess_reverse_step` and `HESS.hess_reaction_chain`. The card's last sentence is formalised by `HESS.hess_steps_not_a_mechanism_claim` and `HESS.waterFormation_temperature_dependent`: any two decompositions with the same start and stop states give the same step sum, and the formation-enthalpy model keeps the temperature argument explicit so that standard enthalpies are not assumed temperature independent."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "若过程分解为 $1,\\ldots,r$ 步，则在各步采用相同标准态和状态变量约定时，$\\Delta H=\\sum_{k=1}^r\\Delta H_k$。",
+      "card_statement_en": "If a process is decomposed into steps $1,\\ldots,r$, then $\\Delta H=\\sum_{k=1}^r\\Delta H_k$ provided all steps refer to the same standard-state and state-variable conventions.",
+      "lean_declaration": "HESS.hess_main",
+      "mapping_zh": "`HESS.ProcessDecomposition` 把“过程分解为若干步”编码为步表加首尾相接的 `HESS.StepPath` 证明；`HESS.ProcessDecomposition.totalDeltaH` 是 $\\Delta H$，`HESS.ProcessDecomposition.stepSum` 是 $\\sum_k\\Delta H_k$。`HESS.hess_main` 的第一支 `P.stepSum = P.totalDeltaH` 即该陈述，其证明为对 `HESS.StepPath` 的归纳（`HESS.hess_telescoping`）；第三支 `∀ s ∈ P.steps, s.convention = F.convention` 承载“相同标准态和状态变量约定”。",
+      "mapping_en": "`HESS.ProcessDecomposition` encodes “a process decomposed into steps” as a step list plus a `HESS.StepPath` proof that the steps join up; `HESS.ProcessDecomposition.totalDeltaH` is $\\Delta H$ and `HESS.ProcessDecomposition.stepSum` is $\\sum_k\\Delta H_k$. The first conjunct `P.stepSum = P.totalDeltaH` of `HESS.hess_main` is exactly this statement, proved by induction on `HESS.StepPath` (`HESS.hess_telescoping`); the third conjunct `∀ s ∈ P.steps, s.convention = F.convention` carries the proviso “same standard-state and state-variable conventions”."
+    },
+    {
+      "card_statement_zh": "反转某步会改变其焓变符号。",
+      "card_statement_en": "Reversing a step changes the sign of its enthalpy change.",
+      "lean_declaration": "HESS.Step.reverse_deltaH",
+      "mapping_zh": "`HESS.Step.reverse` 交换一步的初态与终态；`HESS.Step.reverse_deltaH` 证明 `s.reverse.deltaH = - s.deltaH`。该结论在 `HESS.hess_main` 的第二支中被逐步使用，并在反应层面由 `HESS.hess_reverse_step` 给出两个版本（反转步本身、以及用反转后的反应方程从终态走回初态）。",
+      "mapping_en": "`HESS.Step.reverse` exchanges the initial and final states of a step; `HESS.Step.reverse_deltaH` proves `s.reverse.deltaH = - s.deltaH`. This is used step by step in the second conjunct of `HESS.hess_main` and is given at the reaction level by `HESS.hess_reverse_step` in two versions (reversing the step itself, and running the reversed reaction equation from the final composition back to the initial one)."
+    },
+    {
+      "card_statement_zh": "将配平后的某步乘以正因子，其焓变也乘以相同因子。",
+      "card_statement_en": "Multiplying a balanced step by a positive factor multiplies its enthalpy change by that factor.",
+      "lean_declaration": "HESS.hess_scale_of_positive_factor",
+      "mapping_zh": "“配平后的某步”由显式假设 `HESS.IsBalanced comp ν` 承载，“乘以正因子”由 `HESS.scaleStoich ν c` 与显式假设 `0 < c` 承载。`HESS.hess_scale_of_positive_factor` 同时给出配平性保持与焓变的齐次性 `(M.reactionStep (scaleStoich ν c) n₀ 1).deltaH = c * (M.reactionStep ν n₀ 1).deltaH`。",
+      "mapping_en": "“A balanced step” is carried by the explicit hypothesis `HESS.IsBalanced comp ν`, and “multiplication by a positive factor” by `HESS.scaleStoich ν c` together with the explicit hypothesis `0 < c`. `HESS.hess_scale_of_positive_factor` gives both the preservation of balance and the homogeneity of the enthalpy change, `(M.reactionStep (scaleStoich ν c) n₀ 1).deltaH = c * (M.reactionStep ν n₀ 1).deltaH`."
+    },
+    {
+      "card_statement_zh": "对配平反应 $\\sum_i\\nu_iA_i=0$（反应物系数为负、产物系数为正），有 $\\Delta_rH^\\circ=\\sum_i\\nu_i\\Delta H_{f,i}^\\circ$。",
+      "card_statement_en": "For a balanced reaction $\\sum_i\\nu_iA_i=0$, $\\Delta_rH^\\circ=\\sum_i\\nu_i\\Delta H_{f,i}^\\circ$ when reactant coefficients are negative and product coefficients positive.",
+      "lean_declaration": "HESS.hess_formation_sum",
+      "mapping_zh": "$\\sum_i \\nu_i A_i = 0$ 由 `HESS.IsBalanced comp ν`（对每种元素净原子数变化为零）承载，“反应物系数为负、产物系数为正”由 `HESS.IsSignedConvention ν reactants products` 承载。`HESS.hess_formation_sum` 证明单位进度反应步的焓变 `(M.reactionStep ν n₀ 1).deltaH` 等于 `M.standardReactionEnthalpy ν`，而 `HESS.standardReactionEnthalpy_eq_sum` 说明后者按定义就是 $\\sum_i \\nu_i \\Delta H_{f,i}^\\circ$。",
+      "mapping_en": "$\\sum_i \\nu_i A_i = 0$ is carried by `HESS.IsBalanced comp ν` (zero net atom change for every element), and “reactant coefficients negative, product coefficients positive” by `HESS.IsSignedConvention ν reactants products`. `HESS.hess_formation_sum` proves that the enthalpy change of the unit-extent reaction step, `(M.reactionStep ν n₀ 1).deltaH`, equals `M.standardReactionEnthalpy ν`, while `HESS.standardReactionEnthalpy_eq_sum` records that the latter is by definition $\\sum_i \\nu_i \\Delta H_{f,i}^\\circ$."
+    },
+    {
+      "card_statement_zh": "这些是状态函数的精确记账恒等式，并不证明实际反应按所选步骤进行。",
+      "card_statement_en": "These are exact state-function bookkeeping identities, not evidence that every reaction proceeds through the chosen steps.",
+      "lean_declaration": "HESS.hess_steps_not_a_mechanism_claim",
+      "mapping_zh": "`HESS.hess_steps_not_a_mechanism_claim` 证明起止状态相同的任意两个分解 `P₁`、`P₂` 满足 `P₁.stepSum = P₂.stepSum` 且 `P₁.totalDeltaH = P₂.totalDeltaH`；`HESS.waterPaths_stepSum_eq` 给出一条一步分解与一条两步分解的显式见证。因此这些恒等式不携带“实际反应按所选步骤进行”的信息。",
+      "mapping_en": "`HESS.hess_steps_not_a_mechanism_claim` proves that any two decompositions `P₁`, `P₂` with the same start and stop states satisfy `P₁.stepSum = P₂.stepSum` and `P₁.totalDeltaH = P₂.totalDeltaH`; `HESS.waterPaths_stepSum_eq` gives an explicit witness with a one-step and a two-step decomposition. Hence these identities carry no information that the process actually follows the chosen steps."
+    },
+    {
+      "card_statement_zh": "也不表示所有标准焓均与温度无关。",
+      "card_statement_en": "nor that all standard enthalpies are temperature independent.",
+      "lean_declaration": "HESS.waterFormation_temperature_dependent",
+      "mapping_zh": "生成焓模型 `HESS.FormationModel` 显式保留温度参数 `ΔfH : Species → ℝ → ℝ`，没有任何定理断言 `ΔfH` 与温度无关。`HESS.waterFormation_temperature_dependent` 给出一个生成焓确实依赖温度的实例（`ΔfH 2 300 ≠ ΔfH 2 298.15`），而全部主定理对该模型同样成立。",
+      "mapping_en": "The formation-enthalpy model `HESS.FormationModel` keeps the temperature argument explicit, `ΔfH : Species → ℝ → ℝ`, and no theorem asserts that `ΔfH` is temperature independent. `HESS.waterFormation_temperature_dependent` gives an instance whose formation enthalpy really does depend on temperature (`ΔfH 2 300 ≠ ΔfH 2 298.15`), while all main theorems still hold for that model."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "HESS.thermoStepDecomposition_stepSum",
+      "kind": "non_vacuity",
+      "detail_zh": "以 kernel `ChemLean.Kernel.ThermoState` 为状态类型、状态函数取 `HESS.thermoStateFunction` 的两步分解 `0 → 1 → 2`，其各步焓变之和经 `simp` 归约为 `2`。这说明 `HESS.EnthalpyStateFunction` 与 `HESS.ProcessDecomposition` 的前提可满足，主定理不是空真。",
+      "detail_en": "For the two-step decomposition `0 → 1 → 2` whose state type is the kernel `ChemLean.Kernel.ThermoState` and whose state function is `HESS.thermoStateFunction`, the sum of the step enthalpy changes reduces by `simp` to `2`. This shows that the hypotheses of `HESS.EnthalpyStateFunction` and `HESS.ProcessDecomposition` are satisfiable, so the main theorem is not vacuously true."
+    },
+    {
+      "check": "HESS.waterReaction_balanced",
+      "kind": "non_vacuity",
+      "detail_zh": "反应方程 2H₂ + O₂ → 2H₂O（系数 `(-2, -1, 2)`）在元素组成矩阵 `HESS.h2oAtoms` 上满足 `HESS.IsBalanced`：对 H 与 O 两种元素净原子数变化均为零（`Fin.sum_univ_three` 加 `fin_cases` 加 `simp`）。",
+      "detail_en": "The equation 2H₂ + O₂ → 2H₂O (coefficients `(-2, -1, 2)`) satisfies `HESS.IsBalanced` over the element-composition matrix `HESS.h2oAtoms`: the net atom change vanishes for both H and O (`Fin.sum_univ_three` plus `fin_cases` plus `simp`)."
+    },
+    {
+      "check": "HESS.halfReaction_balanced",
+      "kind": "non_vacuity",
+      "detail_zh": "反应方程 H₂ + ½O₂ → H₂O（系数 `(-1, -1/2, 1)`）同样满足 `HESS.IsBalanced`，说明含半整数系数的配平反应也在形式化范围内。",
+      "detail_en": "The equation H₂ + ½O₂ → H₂O (coefficients `(-1, -1/2, 1)`) also satisfies `HESS.IsBalanced`, showing that balanced reactions with half-integer coefficients are within the scope of the formalization."
+    },
+    {
+      "check": "HESS.waterReaction_signed",
+      "kind": "non_vacuity",
+      "detail_zh": "2H₂ + O₂ → 2H₂O 满足 `HESS.IsSignedConvention`：反应物 H₂、O₂ 的系数为负，产物 H₂O 的系数为正，说明 `HESS.hess_formation_sum` 的符号约定假设可满足。",
+      "detail_en": "2H₂ + O₂ → 2H₂O satisfies `HESS.IsSignedConvention`: the coefficients of the reactants H₂, O₂ are negative and that of the product H₂O is positive, showing that the sign-convention hypothesis of `HESS.hess_formation_sum` is satisfiable."
+    },
+    {
+      "check": "HESS.waterReaction_scaled_balanced",
+      "kind": "non_vacuity",
+      "detail_zh": "`HESS.scaleStoich waterReaction 2` 仍满足 `HESS.IsBalanced`（由 `HESS.IsBalanced.scale` 给出），说明 `HESS.hess_scale_of_positive_factor` 的配平性前提在缩放后依然成立。",
+      "detail_en": "`HESS.scaleStoich waterReaction 2` still satisfies `HESS.IsBalanced` (via `HESS.IsBalanced.scale`), showing that the balance hypothesis of `HESS.hess_scale_of_positive_factor` survives scaling."
+    },
+    {
+      "check": "HESS.waterFormation_T_pos",
+      "kind": "non_vacuity",
+      "detail_zh": "`HESS.waterFormation` 的温度字段满足 `0 < T`，即生成焓模型的结构前提可满足。",
+      "detail_en": "The temperature field of `HESS.waterFormation` satisfies `0 < T`, so the structural hypothesis of the formation-enthalpy model is satisfiable."
+    },
+    {
+      "check": "HESS.waterFormation_temperature_dependent",
+      "kind": "nontriviality",
+      "detail_zh": "`HESS.waterFormation` 的生成焓确实依赖温度：`ΔfH 2 300 ≠ ΔfH 2 298.15`（`simp` 加 `norm_num`）。这见证形式化没有把“标准焓与温度无关”偷换为前提，与理论卡末句一致。",
+      "detail_en": "The formation enthalpies of `HESS.waterFormation` really do depend on temperature: `ΔfH 2 300 ≠ ΔfH 2 298.15` (`simp` plus `norm_num`). This witnesses that the formalization does not smuggle in temperature independence of standard enthalpies, in line with the card's last sentence."
+    },
+    {
+      "check": "HESS.waterReaction_enthalpy",
+      "kind": "nontriviality",
+      "detail_zh": "数值检验：`HESS.waterFormation.standardReactionEnthalpy waterReaction = -571.6`（`Fin.sum_univ_three` 加 `norm_num`），即 2 × (−285.8 kJ·mol⁻¹)，与 $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$ 的手算一致。",
+      "detail_en": "Numerical check: `HESS.waterFormation.standardReactionEnthalpy waterReaction = -571.6` (`Fin.sum_univ_three` plus `norm_num`), i.e. 2 × (−285.8 kJ·mol⁻¹), agreeing with the hand computation of $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$."
+    },
+    {
+      "check": "HESS.waterPaths_stepSum_eq",
+      "kind": "nontriviality",
+      "detail_zh": "同一过程的两条不同分解——一步的 `HESS.waterPathOne`（2H₂ + O₂ → 2H₂O）与两步的 `HESS.waterPathTwo`（两次 H₂ + ½O₂ → H₂O）——给出相同的各步焓变之和。该检查由 `HESS.hess_path_independent` 给出，端点相同由 `HESS.waterPathTwo_stop_eq`（`funext` 加 `fin_cases` 加 `norm_num`）证明；它不是定义展开，而是路径无关性的具体见证。",
+      "detail_en": "Two different decompositions of the same process — the one-step `HESS.waterPathOne` (2H₂ + O₂ → 2H₂O) and the two-step `HESS.waterPathTwo` (H₂ + ½O₂ → H₂O twice) — give the same sum of step enthalpy changes. The check comes from `HESS.hess_path_independent`, with equality of the endpoints proved by `HESS.waterPathTwo_stop_eq` (`funext` plus `fin_cases` plus `norm_num`); it is not a definitional unfolding but a concrete witness of path independence."
+    },
+    {
+      "check": "HESS.waterPathOne_stepSum_eq",
+      "kind": "nontriviality",
+      "detail_zh": "一步分解的各步焓变之和等于标准反应焓 $\\Delta_r H^\\circ$（由 `HESS.FormationModel.reactionStep_deltaH_one` 给出）；结合 `HESS.waterPaths_stepSum_eq` 得 `HESS.waterPathTwo_stepSum_eq`。这两条把通用加和性与生成焓组装连成一条具体的数值链。",
+      "detail_en": "The step sum of the one-step decomposition equals the standard reaction enthalpy $\\Delta_r H^\\circ$ (via `HESS.FormationModel.reactionStep_deltaH_one`); combined with `HESS.waterPaths_stepSum_eq` this gives `HESS.waterPathTwo_stepSum_eq`. Together they connect the generic additivity with the formation-enthalpy assembly into one concrete numerical chain."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "状态函数层面与反应层面分层：通用层以 `HESS.EnthalpyStateFunction` 参数化于任意状态类型；反应层以 `HESS.FormationModel`（状态取为组成向量）给出具体实例，并通过 `HESS.FormationModel.stateFunction` 与 `HESS.ReactionStepPath.toProcessDecomposition` 两个实例化定理与通用层相连。",
+      "decision_en": "The state-function level and the reaction level are kept separate: the generic level is parameterised over an arbitrary state type via `HESS.EnthalpyStateFunction`, while the reaction level gives a concrete instance via `HESS.FormationModel` (states are compositions) and is connected to the generic level by the two instantiation theorems `HESS.FormationModel.stateFunction` and `HESS.ReactionStepPath.toProcessDecomposition`.",
+      "rationale_zh": "理论卡同时陈述“状态函数记账恒等式”与“由生成焓组装反应焓”两层内容；分层使通用恒等式不依赖任何生成焓模型，同时又能在反应层面给出实例化。",
+      "rationale_en": "The card states both the state-function bookkeeping identities and the assembly of reaction enthalpies from formation enthalpies; separating the two levels keeps the generic identities independent of any formation-enthalpy model while still providing an instantiation at the reaction level."
+    },
+    {
+      "decision_zh": "`HESS.FormationModel.ΔfH` 的类型取 `Species → ℝ → ℝ`，温度参数显式保留；模型温度 `T` 由结构字段 `T_pos : 0 < T` 约束。",
+      "decision_en": "The type of `HESS.FormationModel.ΔfH` is `Species → ℝ → ℝ`, keeping the temperature argument explicit; the model temperature `T` is constrained by the structure field `T_pos : 0 < T`.",
+      "rationale_zh": "理论卡明确声明这些恒等式“不表示所有标准焓均与温度无关”。把温度参数保留在模型中，可以保证形式化不会把温度无关性偷换为前提；`HESS.waterFormation_temperature_dependent` 给出了生成焓确实依赖温度的实例。",
+      "rationale_en": "The card explicitly states that these identities do not imply that all standard enthalpies are temperature independent. Keeping the temperature argument in the model guarantees that the formalization does not smuggle in temperature independence; `HESS.waterFormation_temperature_dependent` gives an instance whose formation enthalpy really does depend on temperature."
+    },
+    {
+      "decision_zh": "`HESS.scaleStoich` 为本地临时定义并记入 `manifest.json.provisional_definitions`；kernel `ChemLean.Kernel.ReactionStoichiometry` 已提供 `reverse` 与 `compose`，本工件直接复用，未重写。",
+      "decision_en": "`HESS.scaleStoich` is a local provisional definition recorded in `manifest.json.provisional_definitions`; the kernel `ChemLean.Kernel.ReactionStoichiometry` already provides `reverse` and `compose`, which this artifact reuses without rewriting them.",
+      "rationale_zh": "kernel 没有反应方程缩放；缩放是本理论卡的专用操作，且尚未确信会跨多条理论复用，故不登记为 `kernel_gaps`，只登记为 `provisional_definitions`。",
+      "rationale_en": "The kernel has no reaction-equation scaling; scaling is specific to this card and it is not yet certain that it is reused across several theories, so it is not registered as a `kernel_gaps` entry but only as a `provisional_definitions` entry."
+    },
+    {
+      "decision_zh": "配平性用 `HESS.IsBalanced`（对每种元素 $\\sum_i \\nu_i \\cdot \\mathrm{atoms}_{i,e} = 0$）编码，符号约定用 `HESS.IsSignedConvention` 编码，二者都作为显式定理假设出现。",
+      "decision_en": "Balance is encoded by `HESS.IsBalanced` ($\\sum_i \\nu_i \\cdot \\mathrm{atoms}_{i,e} = 0$ for every element) and the sign convention by `HESS.IsSignedConvention`; both appear as explicit theorem hypotheses.",
+      "rationale_zh": "理论卡把“配平反应”与“反应物系数为负、产物系数为正”作为条件给出；把它们保留为显式假设可以避免改变结论的量词。",
+      "rationale_en": "The card states “balanced reaction” and “reactant coefficients negative, product coefficients positive” as conditions; keeping them as explicit hypotheses avoids changing the quantifiers of the conclusion."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "过程焓变与单步焓变以能量计（coherent SI 下为 J；检验实例中按 kJ 计），量纲标记为 kernel `ChemLean.Kernel.Dimension.energy`。标准摩尔生成焓与标准反应焓以摩尔能量计（coherent SI 下为 J·mol⁻¹；检验实例中按 kJ·mol⁻¹ 计），量纲标记为 kernel `ChemLean.Kernel.Dimension.molarEnergy`。焓变符号约定为终态减初态。化学计量系数沿用 kernel `ChemLean.Kernel.ReactionStoichiometry` 的 IUPAC 符号约定：反应物系数为负、产物系数为正。标准态参考态由 kernel `ChemLean.Kernel.ReferenceState` 与 `ChemLean.Kernel.QuantityConvention` 记录；理论卡未指定具体数值，全部结论对 `HESS.ThermoConvention` 参数化。",
+    "units_conventions_en": "Process enthalpy changes and single-step enthalpy changes are energies (J in coherent SI; kJ in the check instances), tagged with the kernel `ChemLean.Kernel.Dimension.energy`. Standard molar formation enthalpies and standard reaction enthalpies are molar energies (J·mol⁻¹ in coherent SI; kJ·mol⁻¹ in the check instances), tagged with the kernel `ChemLean.Kernel.Dimension.molarEnergy`. The sign convention for an enthalpy change is final minus initial. Stoichiometric coefficients follow the IUPAC sign convention of the kernel `ChemLean.Kernel.ReactionStoichiometry`: reactant coefficients negative, product coefficients positive. The standard-state reference is recorded by the kernel `ChemLean.Kernel.ReferenceState` and `ChemLean.Kernel.QuantityConvention`; the card specifies no concrete values, so all results are parameterised over `HESS.ThermoConvention`."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "本工件只证明状态函数记账恒等式，不声称实际反应按所选步骤进行；`HESS.hess_steps_not_a_mechanism_claim` 反而证明起止状态相同的任意两个分解给出相同的各步焓变之和与总焓变。",
+      "limitation_en": "This artifact only proves state-function bookkeeping identities and does not claim that the process actually follows the chosen steps; `HESS.hess_steps_not_a_mechanism_claim` in fact proves that any two decompositions with the same start and stop states give the same step sum and total enthalpy change."
+    },
+    {
+      "limitation_zh": "本工件不声称标准焓与温度无关。生成焓模型显式保留温度参数 `ΔfH : Species → ℝ → ℝ`，没有任何定理断言 `ΔfH` 对温度为常数；`HESS.waterFormation_temperature_dependent` 给出一个生成焓确实依赖温度的实例。",
+      "limitation_en": "This artifact does not claim that standard enthalpies are temperature independent. The formation-enthalpy model keeps the temperature argument explicit, `ΔfH : Species → ℝ → ℝ`, and no theorem asserts that `ΔfH` is constant in temperature; `HESS.waterFormation_temperature_dependent` gives an instance whose formation enthalpy really does depend on temperature."
+    },
+    {
+      "limitation_zh": "缩放定理 `HESS.hess_scale_of_positive_factor` 按理论卡的量词保留显式假设 `0 < c`。在本工件的生成焓模型中，该恒等式对任意实数 `c` 都成立，因此正性条件是理论卡给出的条件而非推导所需前提；本工件没有把它加强为任意实数因子。",
+      "limitation_en": "The scaling theorem `HESS.hess_scale_of_positive_factor` keeps the explicit hypothesis `0 < c` following the card's quantifier. In the formation-enthalpy model of this artifact the identity holds for every real `c`, so positivity is a condition stated by the card rather than a premise needed for the derivation; this artifact does not strengthen it to arbitrary real factors."
+    },
+    {
+      "limitation_zh": "配平性假设 `HESS.IsBalanced` 在 $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$ 的推导中并未被使用；它作为理论卡陈述中给出的条件被原样保留。本工件没有据此声称该恒等式对未配平的反应成立。",
+      "limitation_en": "The balance hypothesis `HESS.IsBalanced` is not used in the derivation of $\\Delta_r H^\\circ = \\sum_i \\nu_i \\Delta H_{f,i}^\\circ$; it is kept verbatim as a condition stated by the card. This artifact does not claim on that basis that the identity holds for unbalanced reactions."
+    },
+    {
+      "limitation_zh": "检验实例（`HESS.waterFormation`、`HESS.waterReaction`、`HESS.halfReaction` 等）中的数值只用于见证形式化的非空性与非平凡性，不是任何真实化学体系的测量值；`HESS.waterFormation` 中 H₂O 的生成焓取 −285.8 − (1/20)(T − 298.15) kJ·mol⁻¹ 仅为示意。",
+      "limitation_en": "The numerical values in the check instances (`HESS.waterFormation`, `HESS.waterReaction`, `HESS.halfReaction` and others) only witness non-vacuity and nontriviality of the formalization and are not measured values of any real chemical system; the formation enthalpy of H₂O in `HESS.waterFormation`, −285.8 − (1/20)(T − 298.15) kJ·mol⁻¹, is illustrative only."
+    }
+  ]
+}
