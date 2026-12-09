@@ -1,0 +1,216 @@
+{
+ "protocol_version": 1,
+ "discipline_version": "v2",
+ "statement_hash": "525555bf2ade1b251c45b539b95026afd63524ec30068463d2a8340ee28e7e1c",
+ "task_id": "job_13d9ba5a1d479e9e929b4914",
+ "premise_gaps": [
+  {
+   "category": "applicability",
+   "resolution": "open",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result"
+   ],
+   "description_zh": "左方理论的变分原理、单一 Slater 行列式可容许性与「变分最优蕴含 Fock 方程」桥前提（`HFSCF.HFRayleigh`、`HFSCF.VariationalFockBridge`）不在本关系使用的接口内：本关系只使用 `HFSCF.HFModel`、`fock` 与 `IsFockSolution`，不涉及能量上界、相关能与变分最优性。",
+   "description_en": "The left variational principle, the admissibility of a single Slater determinant and the bridge premise 'variational optimality implies the Fock equations' (`HFSCF.HFRayleigh`, `HFSCF.VariationalFockBridge`) lie outside the interface used here: the relation uses only `HFSCF.HFModel`, `fock` and `IsFockSolution`, and involves no energy bound, correlation energy or variational optimality."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "right",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.expandMO_ne_zero_iff",
+    "ChemRelation.premise_necessary"
+   ],
+   "description_zh": "右方的线性无关前提在右方理论中是条件性的（右方展开系数唯一性定理的显式假设）。本关系把它提升为桥接前提 BR2，并证明其必要性：`ChemRelation.premise_necessary` 给出非零系数展开为零函数的具体基组（`ChemRelation.zeroBasisLocal`），说明去掉该前提后 `ChemRelation.Result` 的非零转移失效。",
+   "description_en": "The right linear-independence premise is conditional in the right theory (the explicit hypothesis of the right uniqueness theorem). The relation promotes it to bridge premise BR2 and proves its necessity: `ChemRelation.premise_necessary` exhibits a basis (`ChemRelation.zeroBasisLocal`, mirroring the right `ChemRelation.zeroBasisLocal`) whose nonzero coefficients expand to the zero function, so without the premise the nonzero transfer in `ChemRelation.Result` fails."
+  },
+  {
+   "category": "applicability",
+   "resolution": "open",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result"
+   ],
+   "description_zh": "本关系不给出 Fock 算符在系数空间的矩阵表示：那需要桥接等式之外的子空间不变性假设（Fock 算符把基组张成的子空间映入自身），本工件既未假设也未证明。因此 `ChemRelation.Result` 转移的是非零可容许性，本征方程仍留在函数空间。",
+   "description_en": "The relation gives no matrix representation of the Fock operator in coefficient space: that needs a span-invariance assumption beyond the bridge identity (the Fock operator mapping the span into itself), which is neither assumed nor proved here. `ChemRelation.Result` therefore transfers nonzero admissibility, while the eigen-equation stays in function space."
+  },
+  {
+   "category": "convention",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Result_linearity",
+    "ChemRelation.Result_scalar"
+   ],
+   "description_zh": "左方使用 `ChemLean.Kernel.Units.QuantityConvention`（`HFSCF.hfConvention`），右方使用原子单位（`BASIS.basisConvention`）。本关系的全部结论都是函数空间上的纯代数恒等式，不涉及任何物理量纲或单位换算，故两种约定在此不冲突。",
+   "description_en": "The left side uses `ChemLean.Kernel.Units.QuantityConvention` (`HFSCF.hfConvention`) and the right side atomic units (`BASIS.basisConvention`). Every conclusion of the relation is a purely algebraic identity in function space with no physical dimension or unit conversion, so the two conventions do not conflict here."
+  }
+ ],
+ "candidate_space": {
+  "description_zh": "候选空间取「左方 HF 模型定义在右方环境函数空间上、且占据轨道落在有限原子中心基组张成的子空间内」这一组合：左方 `HFSCF.HFModel (BASIS.Vec3 → ℝ) ι` 的自旋轨道空间就是右方的环境空间 `Vec3 → ℝ`，右方 `BASIS.AtomCenteredBasis n` 与 `BASIS.expandMO` 给出每个占据轨道的展开，并要求基函数线性无关（右方展开单射性定理的显式前提（线性无关））。在该空间内比较的对象是左方 `HFSCF.HFModel.IsFockSolution` 的两部分：非零可容许条件 χ_i ≠ 0 与本征方程 f χ_i = ε χ_i。本关系只声称前者的转移（χ_i ≠ 0 ↔ c_i ≠ 0）以及由此得到的整体等价，不声称后者在系数空间中有矩阵表示。",
+  "description_en": "The candidate space is the combination \"the left HF model defined on the right ambient function space, with occupied orbitals inside the span of a finite atom-centered basis\": the spin-orbital space of the left `HFSCF.HFModel (BASIS.Vec3 → ℝ) ι` is literally the right ambient space `Vec3 → ℝ`, the right `BASIS.AtomCenteredBasis n` and `BASIS.expandMO` give the expansion of every occupied orbital, and the basis functions are required to be linearly independent (the explicit premise (linear independence) of the right injectivity theorem). Inside this space the compared objects are the two parts of the left `HFSCF.HFModel.IsFockSolution`: the nonzero admissibility condition χ_i ≠ 0 and the eigen-equation f χ_i = ε χ_i. The relation claims the transfer of the former (χ_i ≠ 0 ↔ c_i ≠ 0) and the resulting equivalence, and claims nothing about a matrix representation of the latter in coefficient space.",
+  "assumptions_zh": [
+   "BR1：左方自旋轨道空间取右方环境空间 `BASIS.Vec3 → ℝ`（逐点加法和数乘），满足左方要求的 `AddCommGroup` 与 `Module ℝ`。",
+   "BR2：右方基组有限（`Fin n`）且基函数线性无关，这是右方展开单射性定理的显式前提（线性无关），本关系把它作为桥接前提而非隐藏假设。",
+   "BR3：每个占据轨道都是基组上的展开 `BASIS.expandMO B (c i)`（桥接等式 `LCABridge.horbital`）。",
+   "BR4：Fock 算符 `HFSCF.HFModel.fock` 及其本征方程按左方定义原样使用；不假设它把基组张成的子空间映入自身。"
+  ],
+  "assumptions_en": [
+   "BR1: the left spin-orbital space is the right ambient space `BASIS.Vec3 → ℝ` (pointwise addition and scalar multiplication), which satisfies the left `AddCommGroup` and `Module ℝ` requirements.",
+   "BR2: the right basis is finite (`Fin n`) and its functions are linearly independent — the explicit premise (linear independence) of the right injectivity theorem, kept here as a bridge premise rather than a hidden assumption.",
+   "BR3: every occupied orbital is an expansion over the basis, `BASIS.expandMO B (c i)` (the bridge identity `LCABridge.horbital`).",
+   "BR4: the Fock operator `HFSCF.HFModel.fock` and its eigen-equation are used exactly as the left theory defines them; it is not assumed to map the span of the basis into itself."
+  ],
+  "exclusions_zh": [
+   "不声称 Fock 算符在系数空间有矩阵表示（那需要子空间不变性，本关系未假设）。",
+   "不声称任何基组精度、截断误差或 STO/GTO 具体径向形式与本关系有关。",
+   "不声称 SCF 迭代收敛性或自洽解存在唯一。",
+   "不声称两理论在能量数值上等价，也不涉及单位换算。"
+  ],
+  "exclusions_en": [
+   "No matrix representation of the Fock operator in coefficient space is claimed (that needs span invariance, which is not assumed).",
+   "No claim about basis-set accuracy, truncation error, or the concrete STO/GTO radial forms.",
+   "No claim about SCF convergence or existence/uniqueness of self-consistent solutions.",
+   "No claim of numerical equality of energies, and no unit conversion is involved."
+  ],
+  "description": "候选空间取「左方 HF 模型定义在右方环境函数空间上、且占据轨道落在有限原子中心基组张成的子空间内」这一组合：左方 `HFSCF.HFModel (BASIS.Vec3 → ℝ) ι` 的自旋轨道空间就是右方的环境空间 `Vec3 → ℝ`，右方 `BASIS.AtomCenteredBasis n` 与 `BASIS.expandMO` 给出每个占据轨道的展开，并要求基函数线性无关（右方展开单射性定理的显式前提（线性无关））。在该空间内比较的对象是左方 `HFSCF.HFModel.IsFockSolution` 的两部分：非零可容许条件 χ_i ≠ 0 与本征方程 f χ_i = ε χ_i。本关系只声称前者的转移（χ_i ≠ 0 ↔ c_i ≠ 0）以及由此得到的整体等价，不声称后者在系数空间中有矩阵表示。",
+  "assumptions": [
+   "BR1：左方自旋轨道空间取右方环境空间 `BASIS.Vec3 → ℝ`（逐点加法和数乘），满足左方要求的 `AddCommGroup` 与 `Module ℝ`。",
+   "BR2：右方基组有限（`Fin n`）且基函数线性无关，这是右方展开单射性定理的显式前提（线性无关），本关系把它作为桥接前提而非隐藏假设。",
+   "BR3：每个占据轨道都是基组上的展开 `BASIS.expandMO B (c i)`（桥接等式 `LCABridge.horbital`）。",
+   "BR4：Fock 算符 `HFSCF.HFModel.fock` 及其本征方程按左方定义原样使用；不假设它把基组张成的子空间映入自身。"
+  ],
+  "exclusions": [
+   "不声称 Fock 算符在系数空间有矩阵表示（那需要子空间不变性，本关系未假设）。",
+   "不声称任何基组精度、截断误差或 STO/GTO 具体径向形式与本关系有关。",
+   "不声称 SCF 迭代收敛性或自洽解存在唯一。",
+   "不声称两理论在能量数值上等价，也不涉及单位换算。"
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "HFSCF.HFModel (χ) (ι)",
+   "right": "BASIS.AtomCenteredBasis n",
+   "mapping_zh": "左方的自旋轨道空间取 χ := `BASIS.Vec3 → ℝ`；右方的有限基组给出该空间中每个占据轨道的展开，桥接结构 `ChemRelation.LCABridge` 把两者绑在一起。",
+   "mapping_en": "The left spin-orbital space is instantiated at χ := `BASIS.Vec3 → ℝ`; the right finite basis provides the expansion of each occupied orbital in that space, and the bridge structure `ChemRelation.LCABridge` binds the two."
+  },
+  {
+   "left": "HFSCF.HFModel.orbital i",
+   "right": "BASIS.expandMO B (c i)",
+   "mapping_zh": "桥接等式 `LCABridge.horbital`：占据轨道 χ_i 等于系数向量 c_i 在基组 B 上的展开。",
+   "mapping_en": "The bridge identity `LCABridge.horbital`: the occupied orbital χ_i equals the expansion of the coefficient vector c_i over the basis B."
+  },
+  {
+   "left": "χ_i ≠ 0（`IsFockSolution` 的非零可容许条件）",
+   "right": "右方线性无关前提（线性无关前提）",
+   "mapping_zh": "在 BR2 下 χ_i ≠ 0 当且仅当 c_i ≠ 0（`ChemRelation.expandMO_ne_zero_iff`）；这是本关系唯一的实质性转移。",
+   "mapping_en": "Under BR2, χ_i ≠ 0 if and only if c_i ≠ 0 (`ChemRelation.expandMO_ne_zero_iff`); this is the only substantive transfer of the relation."
+  },
+  {
+   "left": "HFSCF.HFModel.fock M orb（Fock 算符与本征方程）",
+   "right": "（无对应物）",
+   "mapping_zh": "Fock 算符与方程 f χ_i = ε χ_i 在两侧字面相同，本关系不改变它，也不把它搬到系数空间。",
+   "mapping_en": "The Fock operator and the equation f χ_i = ε χ_i are literally the same on both sides; the relation neither changes it nor moves it to coefficient space."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "BR1",
+   "source": "agent",
+   "status": "discharged",
+   "discharged_by": "ChemRelation.LCABridge",
+   "statement_zh": "左方 HF 模型的自旋轨道空间由右方有限原子中心基组张成：每个占据轨道等于该基组上的展开 `BASIS.expandMO B (c i)`，且基函数线性无关。该前提把右方的「有限基组 + 线性无关」与左方的 `HFSCF.HFModel` 拼成同一个对象。",
+   "statement_en": "The spin-orbital space of the left HF model is spanned by the right finite atom-centered basis: every occupied orbital is the expansion `BASIS.expandMO B (c i)` over that basis, and the basis functions are linearly independent. The premise joins the right 'finite basis + linear independence' with the left `HFSCF.HFModel` into one object."
+  },
+  {
+   "id": "BR2",
+   "source": "right",
+   "status": "discharged",
+   "discharged_by": "ChemRelation.expandMO_ne_zero_iff",
+   "statement_zh": "右方线性无关前提使展开单射，从而「展开不为零函数」等价于「系数向量非零」；这是非零可容许性得以从左方转移到系数空间的唯一依据。",
+   "statement_en": "The right linear-independence premise makes the expansion injective, so 'the expansion is not the zero function' is equivalent to 'the coefficient vector is nonzero'; this is the only ingredient by which nonzero admissibility transfers from the left side to coefficient space."
+  }
+ ],
+ "assumption_compatibility": {
+  "matrix": [
+   {
+    "left": "χ 为一般实向量空间（`AddCommGroup` + `Module ℝ`）",
+    "right": "环境空间 `BASIS.Vec3 → ℝ`（逐点运算）",
+    "status": "compatible",
+    "note_zh": "右方环境空间逐点加法和数乘构成实向量空间，正是左方模型的一个实例，无需额外结构。",
+    "note_en": "The right ambient space with pointwise operations is a real vector space and hence an instance of the left model, with no extra structure."
+   },
+   {
+    "left": "`IsFockSolution` 要求 χ_i ≠ 0",
+    "right": "右方展开单射性要求基函数线性无关",
+    "status": "compatible",
+    "note_zh": "两者恰好互补：左方的非零要求由右方的线性无关前提在系数空间实现，`ChemRelation.Result` 即该兼容性的形式化表述。",
+    "note_en": "The two are exactly complementary: the left nonzero requirement is realized in coefficient space by the right linear-independence premise, and `ChemRelation.Result` is the formal statement of that compatibility."
+   },
+   {
+    "left": "变分原理与「变分最优 → Fock」桥前提（`HFRayleigh`、`VariationalFockBridge`）",
+    "right": "（不使用）",
+    "status": "not_used",
+    "note_zh": "本关系不触及能量上界与变分最优性，故左方这些前提与右方无冲突可言。",
+    "note_en": "The relation does not touch energy bounds or variational optimality, so these left premises have no interaction with the right side."
+   },
+   {
+    "left": "本征值 ε 为实数",
+    "right": "系数与基函数取实值",
+    "status": "compatible",
+    "note_zh": "两侧都在实数域上工作，标量结构一致。",
+    "note_en": "Both sides work over the reals, with matching scalar structure."
+   }
+  ],
+  "summary_zh": "左方的抽象实向量空间与右方的逐点函数空间相容；左方的非零可容许条件与右方的线性无关前提互补并可组合；左方未被使用的变分类前提与本关系无关。",
+  "summary_en": "The left abstract real vector space is compatible with the right pointwise function space; the left nonzero admissibility condition and the right linear-independence premise are complementary and compose; the unused left variational premises do not interact with the relation."
+ },
+ "kernel_compatibility": "same",
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.Result",
+  "assumptions_used": [
+   "BR1",
+   "BR2",
+   "BR3",
+   "BR4"
+  ],
+  "components": [
+   "ChemRelation.expandMO_ne_zero_iff",
+   "ChemRelation.Result",
+   "ChemRelation.Result_linearity",
+   "ChemRelation.Result_scalar",
+   "ChemRelation.premise_necessary",
+   "ChemRelation.exampleBridge_isFockSolution",
+   "ChemRelation.exampleBridge_coeff_ne_zero"
+  ],
+  "summary_zh": "在桥接前提 BR1–BR4 下严格证明：左方 `HFSCF.HFModel.IsFockSolution` 与「每个占据轨道的展开系数非零且该轨道是 Fock 算符的本征向量」等价（`ChemRelation.Result`）。Fock 方程在两侧字面相同，被替换的正是左方显式要求的 χ_i ≠ 0；依据是右方线性无关前提给出的展开单射性（`ChemRelation.expandMO_ne_zero_iff`）。该前提不可去掉：`ChemRelation.premise_necessary` 用右方 `ChemRelation.zeroBasisLocal` 给出非零系数展开为零函数的反例。具体见证 `ChemRelation.exampleBridge_isFockSolution` 表明两侧同时成立、结论非空真。",
+  "summary_en": "Under bridge premises BR1–BR4 it is proved that the left `HFSCF.HFModel.IsFockSolution` is equivalent to 'every occupied orbital has nonzero expansion coefficients and is an eigenvector of the Fock operator' (`ChemRelation.Result`). The Fock equation is literally the same on both sides; what is replaced is exactly the left requirement χ_i ≠ 0, by the injectivity of the expansion supplied by the right linear-independence premise (`ChemRelation.expandMO_ne_zero_iff`). The premise cannot be dropped: `ChemRelation.premise_necessary` uses the local counterexample basis `ChemRelation.zeroBasisLocal` to exhibit nonzero coefficients expanding to the zero function. The concrete witness `ChemRelation.exampleBridge_isFockSolution` shows both sides hold, so the conclusion is not vacuous.",
+  "witness": {
+   "declaration": "ChemRelation.exampleBridge_isFockSolution",
+   "summary_zh": "`n = 1` 常值基组 `ChemRelation.constBasisLocal`、单电子部分取恒等算符、占据唯一标号的桥接对象是 Fock 解（本征值 1，轨道为常值 1 的展开），其系数向量非零（`ChemRelation.exampleBridge_coeff_ne_zero`）。",
+   "summary_en": "The bridge object with the `n = 1` constant basis `ChemRelation.constBasisLocal`, identity one-electron part and a single occupied label is a Fock solution (eigenvalue 1, orbital the expansion of unit coefficients), and its coefficient vector is nonzero (`ChemRelation.exampleBridge_coeff_ne_zero`)."
+  }
+ },
+ "agent_disclosure": {
+  "model_id": "unknown",
+  "harness": "unknown",
+  "harness_version": "unknown"
+ },
+ "self_check": {
+  "commands": [
+   "lake build Theory",
+   "lake env lean audit.lean"
+  ],
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "forbidden_constructs": []
+ }
+}
