@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `89c75515813ac740ba4ecbccad0ba9a8476d123d`
-- Generated from commit date: `2026-12-11T06:48:33+08:00`
-- Theories: 211
-- Accepted submissions: 165
+- Source commit: `864083fe31e9f59d7b7d24c3c45f56263e42a83d`
+- Generated from commit date: `2026-12-11T07:10:44+08:00`
+- Theories: 212
+- Accepted submissions: 166
 - Accepted relation packages: 64
 
 ## Trust and verification
@@ -1252,6 +1252,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3f4983f270f1daf636989e8b` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000142 · 倒易点阵与Laue衍射条件
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_03802465a4e428af2b155c37` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `step-5` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000143 · 结构因子成对相消与系统消光
 
