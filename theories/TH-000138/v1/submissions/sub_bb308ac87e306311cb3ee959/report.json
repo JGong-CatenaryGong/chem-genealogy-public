@@ -1,0 +1,194 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片直接给出闭式 $N_1(t)$、$N_2(t)$，但未给出其所满足的母–子体速率方程。本工件把两个闭式当作模型定义，并对它**推导**出产生–损失恒等式 $\\lambda_1N_1-\\lambda_2N_2=-(\\lambda_1^2N_1(0)/(\\lambda_2-\\lambda_1))e^{-\\lambda_1t}+(\\lambda_2\\lambda_1N_1(0)/(\\lambda_2-\\lambda_1))e^{-\\lambda_2t}$；没有任何结论依赖未被陈述的推导。",
+      "description_en": "The card supplies the closed forms $N_1(t)$ and $N_2(t)$ but not the parent–daughter rate equations they solve. This artifact takes the closed forms as the model definition and **derives** the production–loss identity $\\lambda_1N_1-\\lambda_2N_2=-(\\lambda_1^2N_1(0)/(\\lambda_2-\\lambda_1))e^{-\\lambda_1t}+(\\lambda_2\\lambda_1N_1(0)/(\\lambda_2-\\lambda_1))e^{-\\lambda_2t}$ instead of assuming it; no result depends on the unstated derivation.",
+      "affected_results": ["EQChain.rate_balance_eq", "EQChain.rate_balance_tendsto_zero"],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片书写 $N_2/N_1$ 与 $A_2/A_1$ 时未声明初始母核素数目非零；若 $N_1(0)=0$ 分母为零，比值无定义。故所有比值结论都以显式假设 `hN : N₁₀ ≠ 0` 保留该条件。",
+      "description_en": "The card writes $N_2/N_1$ and $A_2/A_1$ without requiring a nonzero initial parent number; if $N_1(0)=0$ the denominator vanishes and the ratios are undefined. All ratio results therefore keep `hN : N₁₀ ≠ 0` as an explicit hypothesis.",
+      "affected_results": [
+        "EQChain.numberRatio_tendsto_limit",
+        "EQChain.activityRatio_tendsto_limit",
+        "EQChain.finite_time_below_limit",
+        "EQChain.seededNumberRatio_tendsto_limit",
+        "EQChain.secular_activityRatio_tendsto_one",
+        "EQChain.secular_number_tendsto_one",
+        "EQChain.numberRatio_tendsto_atTop_of_lt"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片未说明时间变量是 $t\\ge0$ 的物理时间还是整个实轴；本工件取 $t\\in\\mathbb{R}$ 并把「长时间」形式化为 $t\\to+\\infty$ 的 `Tendsto`，闭式对一切实数有定义，故这一选择不影响结论。",
+      "description_en": "The card does not say whether time is the physical half-line $t\\ge0$ or the whole real line; this artifact takes $t\\in\\mathbb{R}$ and formalises 'long time' as `Tendsto` at $t\\to+\\infty$. The closed forms are defined for all reals, so the choice does not affect the results.",
+      "affected_results": [
+        "EQChain.numberRatio_tendsto_limit",
+        "EQChain.activityRatio_tendsto_limit",
+        "EQChain.numberRatio_tendsto_atTop_of_lt",
+        "EQChain.rate_balance_tendsto_zero"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片用「$\\lambda_2\\gg\\lambda_1$」描述长期平衡区，未给出极限过程；本工件将其固定为「固定 $t>0$、令 $\\lambda_2\\to+\\infty$」。这一过程同时使 $\\lambda_1/(\\lambda_2-\\lambda_1)\\to0$ 且 $e^{-\\lambda_2t}\\to0$，与卡片「母核素寿命远长于子体」的表述一致。",
+      "description_en": "The card describes the secular regime as '$\\lambda_2\\gg\\lambda_1$' without specifying a limit process; this artifact fixes it as '$\\lambda_2\\to+\\infty$ at fixed $t>0$'. This makes both $\\lambda_1/(\\lambda_2-\\lambda_1)\\to0$ and $e^{-\\lambda_2t}\\to0$, matching the card's 'much longer-lived parent' reading.",
+      "affected_results": [
+        "EQChain.secular_activityRatio_tendsto_one",
+        "EQChain.secular_activity_tendsto",
+        "EQChain.secular_number_tendsto_one"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "EQChain.equilibrium_main",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "`hN : N₁₀ ≠ 0`：初始母核素数目非零，否则两个比值无定义。",
+      "`h1 : 0 < lam₁` 与 `h21 : lam₁ < lam₂`：即卡片的 $\\lambda_2>\\lambda_1>0$。",
+      "子体初始数目取零；母核素按 $N_1(0)e^{-\\lambda_1t}$ 衰减，子体闭式由卡片给出。",
+      "活度按卡片的 $A_i=\\lambda_iN_i$ 定义。"
+    ],
+    "assumptions_en": [
+      "`hN : N₁₀ ≠ 0`: nonzero initial parent number, without which the ratios are undefined.",
+      "`h1 : 0 < lam₁` and `h21 : lam₁ < lam₂`: the card's $\\lambda_2>\\lambda_1>0$.",
+      "Zero initial daughter; the parent decays as $N_1(0)e^{-\\lambda_1t}$ and the daughter closed form is the card's.",
+      "Activity is the card's $A_i=\\lambda_iN_i$."
+    ],
+    "summary_zh": "主定理把三个瞬态陈述合并：$N_2/N_1\\to\\lambda_1/(\\lambda_2-\\lambda_1)$、$A_2/A_1\\to\\lambda_2/(\\lambda_2-\\lambda_1)$，以及在每个 $t>0$ 上比值严格小于其极限而在 $t=0$ 为 $0$。核心是恒等式 $N_2=(\\lambda_1/(\\lambda_2-\\lambda_1))N_1(1-e^{-(\\lambda_2-\\lambda_1)t})$，它把母子体平衡归结为单一指数趋零。",
+    "summary_en": "The main theorem bundles three transient statements: $N_2/N_1\\to\\lambda_1/(\\lambda_2-\\lambda_1)$, $A_2/A_1\\to\\lambda_2/(\\lambda_2-\\lambda_1)$, and the strict bound that for every $t>0$ the ratio lies strictly below its limit while it is $0$ at $t=0$. The core is the identity $N_2=(\\lambda_1/(\\lambda_2-\\lambda_1))N_1(1-e^{-(\\lambda_2-\\lambda_1)t})$, which reduces parent–daughter equilibrium to a single exponential vanishing."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "$N_1(t)=N_1(0)e^{-\\lambda_1t}$。",
+      "card_statement_en": "$N_1(t)=N_1(0)e^{-\\lambda_1t}$.",
+      "lean_declaration": "EQChain.parentNumber_def",
+      "mapping_zh": "`parentNumber N₁₀ lam₁ t` 定义展开即该式；同一轨迹同时以 kernel 的 `ConcentrationTrajectory` 载体 `parentTrajectory` 携带。",
+      "mapping_en": "`parentNumber N₁₀ lam₁ t` unfolds to exactly this expression; the same trajectory is carried by the kernel `ConcentrationTrajectory` value `parentTrajectory`."
+    },
+    {
+      "card_statement_zh": "$N_2(t)=\\lambda_1N_1(0)(e^{-\\lambda_1t}-e^{-\\lambda_2t})/(\\lambda_2-\\lambda_1)$，初始子体为零。",
+      "card_statement_en": "$N_2(t)=\\lambda_1N_1(0)(e^{-\\lambda_1t}-e^{-\\lambda_2t})/(\\lambda_2-\\lambda_1)$ with zero initial daughter.",
+      "lean_declaration": "EQChain.daughterNumber_def",
+      "mapping_zh": "`daughterNumber N₁₀ lam₁ lam₂ t` 的 `rfl` 展开式与卡片逐字一致，除号与括号结构保持不变。",
+      "mapping_en": "The `rfl` unfolding of `daughterNumber N₁₀ lam₁ lam₂ t` matches the card verbatim, preserving the division and bracketing structure."
+    },
+    {
+      "card_statement_zh": "长时间极限给出 $N_2/N_1\\to\\lambda_1/(\\lambda_2-\\lambda_1)$。",
+      "card_statement_en": "The long-time limit gives $N_2/N_1\\to\\lambda_1/(\\lambda_2-\\lambda_1)$.",
+      "lean_declaration": "EQChain.numberRatio_tendsto_limit",
+      "mapping_zh": "结论写作 `Tendsto (fun t => numberRatio N₁₀ lam₁ lam₂ t) atTop (nhds (transientNumberRatioLimit lam₁ lam₂))`，其中 `transientNumberRatioLimit` 即 $\\lambda_1/(\\lambda_2-\\lambda_1)$。",
+      "mapping_en": "The conclusion is `Tendsto (fun t => numberRatio N₁₀ lam₁ lam₂ t) atTop (nhds (transientNumberRatioLimit lam₁ lam₂))`, where `transientNumberRatioLimit` is $\\lambda_1/(\\lambda_2-\\lambda_1)$."
+    },
+    {
+      "card_statement_zh": "$A_2/A_1=\\lambda_2N_2/(\\lambda_1N_1)\\to\\lambda_2/(\\lambda_2-\\lambda_1)$。",
+      "card_statement_en": "$A_2/A_1=\\lambda_2N_2/(\\lambda_1N_1)\\to\\lambda_2/(\\lambda_2-\\lambda_1)$.",
+      "lean_declaration": "EQChain.activityRatio_tendsto_limit",
+      "mapping_zh": "`activityRatio` 按 $\\lambda_2N_2/(\\lambda_1N_1)$ 定义（经 `daughterActivity`、`parentActivity`），极限为 `transientActivityRatioLimit`。",
+      "mapping_en": "`activityRatio` is defined as $\\lambda_2N_2/(\\lambda_1N_1)$ via `daughterActivity` and `parentActivity`, with limit `transientActivityRatioLimit`."
+    },
+    {
+      "card_statement_zh": "初始子体额外项按 $e^{-\\lambda_2t}$ 衰减，不改变该极限。",
+      "card_statement_en": "Additional initial daughter terms decay as $e^{-\\lambda_2t}$ and do not alter this limit.",
+      "lean_declaration": "EQChain.seededNumberRatio_tendsto_limit",
+      "mapping_zh": "`SeededNumberRatioStatement` 是两个合取项：带额外项的比值仍趋于 `transientNumberRatioLimit`，且 $N_2(0)e^{-\\lambda_2t}\\to0$。",
+      "mapping_en": "`SeededNumberRatioStatement` conjoins two claims: the seeded ratio still tends to `transientNumberRatioLimit`, and $N_2(0)e^{-\\lambda_2t}\\to0$."
+    },
+    {
+      "card_statement_zh": "在长期平衡区 $\\lambda_2\\gg\\lambda_1$ 有 $N_2\\approx(\\lambda_1/\\lambda_2)N_1$。",
+      "card_statement_en": "In the secular regime $\\lambda_2\\gg\\lambda_1$, $N_2\\approx(\\lambda_1/\\lambda_2)N_1$.",
+      "lean_declaration": "EQChain.secular_number_tendsto_one",
+      "mapping_zh": "把「$\\approx$」落实为比值 $N_2/((\\lambda_1/\\lambda_2)N_1)\\to1$（`secularNumberSurrogate` 提供 $\\lambda_1/\\lambda_2$），极限取 $\\lambda_2\\to+\\infty$。",
+      "mapping_en": "'$\\approx$' is made precise as $N_2/((\\lambda_1/\\lambda_2)N_1)\\to1$ (`secularNumberSurrogate` supplies $\\lambda_1/\\lambda_2$), with the limit taken as $\\lambda_2\\to+\\infty$."
+    },
+    {
+      "card_statement_zh": "长期平衡区 $A_2\\approx A_1$，且二者同时受母核素因子 $e^{-\\lambda_1t}$ 缓慢携带下降。",
+      "card_statement_en": "In the secular regime $A_2\\approx A_1$, with both slowly carried down by the parent's factor $e^{-\\lambda_1t}$.",
+      "lean_declaration": "EQChain.secular_activity_tendsto",
+      "mapping_zh": "强形式：$A_2(t;\\lambda_2)\\to A_1(t)=\\lambda_1N_1(0)e^{-\\lambda_1t}$（`secular_activity_tendsto`）；弱形式 $A_2/A_1\\to1$ 另由 `secular_activityRatio_tendsto_one` 给出。",
+      "mapping_en": "Strong form: $A_2(t;\\lambda_2)\\to A_1(t)=\\lambda_1N_1(0)e^{-\\lambda_1t}$ (`secular_activity_tendsto`); the weaker $A_2/A_1\\to1$ is separately `secular_activityRatio_tendsto_one`."
+    },
+    {
+      "card_statement_zh": "这些是渐近状态，并非任意有限时刻的精确平衡。",
+      "card_statement_en": "These are asymptotic regimes, not claims of exact equilibrium at every finite time.",
+      "lean_declaration": "EQChain.finite_time_below_limit",
+      "mapping_zh": "形式化为：对所有 $t>0$ 有 $N_2/N_1<\\lambda_1/(\\lambda_2-\\lambda_1)$，且 $t=0$ 时比值为 $0$（而极限为正），故极限仅在无穷远处取得。",
+      "mapping_en": "Formalised as: for all $t>0$, $N_2/N_1<\\lambda_1/(\\lambda_2-\\lambda_1)$, and the ratio is $0$ at $t=0$ (while the limit is positive), so the limit is attained only at infinity."
+    },
+    {
+      "card_statement_zh": "也不适用于 $\\lambda_2\\le\\lambda_1$ 时的同一比值。",
+      "card_statement_en": "Nor does the same ratio apply for $\\lambda_2\\le\\lambda_1$.",
+      "lean_declaration": "EQChain.numberRatio_tendsto_atTop_of_lt",
+      "mapping_zh": "$\\lambda_2<\\lambda_1$ 时同一闭式的比值趋于 $+\\infty$（`Tendsto ... atTop atTop`），因此不存在卡片所述的有限极限；$\\lambda_2=\\lambda_1$ 时闭式本身除以零，已被假设 $\\lambda_2-\\lambda_1\\neq0$ 排除。",
+      "mapping_en": "For $\\lambda_2<\\lambda_1$ the same closed-form ratio diverges to $+\\infty$ (`Tendsto ... atTop atTop`), so the card's finite limit does not exist; at $\\lambda_2=\\lambda_1$ the closed form divides by zero and is excluded by $\\lambda_2-\\lambda_1\\neq0$."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "EQChain.nontriviality",
+      "kind": "witness",
+      "detail_zh": "给出具体可行参数 $N_1(0)=1,\\ \\lambda_1=1,\\ \\lambda_2=3$：满足 $0<N_1(0)$、$0<\\lambda_1<\\lambda_2$；此时比值为 $0$ 于 $t=0$，极限 $1/2>0$，且在 $t=1$ 处比值 $=\\tfrac12(1-e^{-2})>0$。故假设集非空、结论非空真。",
+      "detail_en": "Exhibits admissible parameters $N_1(0)=1$, $\\lambda_1=1$, $\\lambda_2=3$: $0<N_1(0)$ and $0<\\lambda_1<\\lambda_2$ hold; the ratio is $0$ at $t=0$, the limit is $1/2>0$, and at $t=1$ the ratio is $\\tfrac12(1-e^{-2})>0$. Hence the hypothesis set is nonempty and the statements are not vacuously true."
+    },
+    {
+      "check": "EQChain.finite_time_below_limit",
+      "kind": "strictness",
+      "detail_zh": "非平凡性还体现为严格性：$e^{-(\\lambda_2-\\lambda_1)t}\\in(0,1)$ 对 $t>0$ 给出 $0<1-e^{-ct}<1$，故比值严格小于极限；极限不被任何有限时刻取到，排除了「恒等式式的平凡平衡」。",
+      "detail_en": "Nontriviality also shows up as strictness: $e^{-(\\lambda_2-\\lambda_1)t}\\in(0,1)$ for $t>0$ gives $0<1-e^{-ct}<1$, so the ratio stays strictly below the limit; the limit is attained at no finite time, ruling out a trivial identity-style equilibrium."
+    },
+    {
+      "check": "EQChain.numberRatio_tendsto_limit",
+      "kind": "non_definitional",
+      "detail_zh": "主结果不是定义展开：证明需要先建立因子分解恒等式 `daughterNumber_eq_factor`（用 $e^{-\\lambda_1t}e^{-(\\lambda_2-\\lambda_1)t}=e^{-\\lambda_2t}$ 做代数改写），再引用 $e^{-ct}\\to0$（$c>0$）；两项都不是 `rfl`。",
+      "detail_en": "The main result is not a definitional unfolding: the proof first establishes the factorisation identity `daughterNumber_eq_factor` (an algebraic rewrite using $e^{-\\lambda_1t}e^{-(\\lambda_2-\\lambda_1)t}=e^{-\\lambda_2t}$) and then invokes $e^{-ct}\\to0$ for $c>0$; neither step is `rfl`."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "复用 `ChemLean.Kernel.Kinetics.ConcentrationTrajectory` 作为核素数目轨迹的载体，并把其 `convention` 字段改写为「核素计数／闭链纯母核素起始」。",
+      "decision_en": "Reuse `ChemLean.Kernel.Kinetics.ConcentrationTrajectory` as the carrier of nucleus-number trajectories, overriding its `convention` field with a nucleus-count / closed-chain convention."
+    },
+    {
+      "decision_zh": "Lean 4 中 `λ` 是 lambda 记号，不能作变量名，故衰减常数记作 `lam₁`、`lam₂`，并在文档与 units_conventions 中说明它们对应卡片的 $\\lambda_1,\\lambda_2$。",
+      "decision_en": "In Lean 4 `λ` is the lambda token and cannot name a variable, so the decay constants are `lam₁`, `lam₂`; the docstrings and `units_conventions` record that they are the card's $\\lambda_1,\\lambda_2$."
+    },
+    {
+      "decision_zh": "「极限」一律用 `Filter.Tendsto ... atTop (nhds L)` 表述，而不引入极限算子，这样在 `atTop` 处无需讨论极限存在性以外的附加结构。",
+      "decision_en": "'Limit' is always stated as `Filter.Tendsto ... atTop (nhds L)` rather than through a limit operator, so no extra structure beyond existence at `atTop` is needed."
+    },
+    {
+      "decision_zh": "长期平衡中的「$\\approx$」统一落实为比值趋于 1：$N_2$ 一侧用 `secularNumberSurrogate` 给出 $\\lambda_1/\\lambda_2$，$A_2$ 一侧另给绝对值收敛的强形式。",
+      "decision_en": "Secular '$\\approx$' is uniformly rendered as a ratio tending to 1: the $N_2$ side uses `secularNumberSurrogate` for $\\lambda_1/\\lambda_2$, and the $A_2$ side additionally gets an absolute-convergence strong form."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "$N_1,N_2$ 无量纲；$\\lambda_1,\\lambda_2$ 与 $t$ 使用互为倒数的时间单位；$A_i=\\lambda_iN_i$ 带 $\\lambda$ 的时间倒数单位；两个比值无量纲。所有量为裸实数，不做单位换算，不引入 Bq 换算；无热力学参考态。",
+    "units_conventions_en": "$N_1,N_2$ are dimensionless; $\\lambda_1,\\lambda_2$ and $t$ use mutually inverse time units; $A_i=\\lambda_iN_i$ carries the inverse-time unit of $\\lambda$; both ratios are dimensionless. All quantities are bare reals with no unit conversion and no Bq factor; there is no thermodynamic reference state."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "不对闭式作初值问题存在唯一性推导：卡片直接给出 $N_2(t)$，本工件只推导其产生–损失恒等式并证明比值结论，不形式化「由 $\\dot N_2=\\lambda_1N_1-\\lambda_2N_2$ 唯一确定该闭式」。",
+      "limitation_en": "No IVP existence/uniqueness derivation is formalised: the card gives $N_2(t)$ directly, and this artifact derives its production–loss identity and proves the ratio statements, but does not formalise 'the closed form is the unique solution of $\\dot N_2=\\lambda_1N_1-\\lambda_2N_2$'."
+    },
+    {
+      "limitation_zh": "只处理二级（母–子两成员）链，不涉及 Bateman 多级链或分支衰变。",
+      "limitation_en": "Only the two-member parent–daughter chain is covered; Bateman multi-step chains and branching decay are out of scope."
+    },
+    {
+      "limitation_zh": "未证明 $N_2(t)\\ge0$ 等物理可实现性不等式；工件只断言与卡片陈述直接相关的比值与极限性质。",
+      "limitation_en": "Physical realizability inequalities such as $N_2(t)\\ge0$ are not proved; the artifact asserts only the ratio and limit properties directly tied to the card's statement."
+    },
+    {
+      "limitation_zh": "时间取整个实轴；若把物理定义域限制为 $t\\ge0$，所有陈述仍成立（本工件的结论对一切实数 $t$ 已证）。",
+      "limitation_en": "Time is the whole real line; restricting the physical domain to $t\\ge0$ keeps every statement true, since the results here are proved for all real $t$."
+    }
+  ]
+}
