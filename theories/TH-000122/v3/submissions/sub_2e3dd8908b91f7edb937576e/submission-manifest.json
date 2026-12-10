@@ -1,0 +1,453 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "statement_en": "Every main declaration was audited with `#print axioms` and depends only on `propext`, `Classical.choice`, `Quot.sound`; there is no `sorry`, `admit`, custom `axiom`, `native_decide` or `unsafe`; no full `import Mathlib`.",
+    "statement_zh": "全部主声明经 `#print axioms` 审计，仅依赖 `propext`、`Classical.choice`、`Quot.sound`；无 `sorry`、`admit`、自定义 `axiom`、`native_decide` 或 `unsafe`；未使用 `import Mathlib` 全量导入。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ChemLean.Theory.JouleThomson.realGas_TV",
+      "ChemLean.Theory.JouleThomson.idealGas_fundamentalForm",
+      "ChemLean.Theory.JouleThomson.idealGas_inversion",
+      "ChemLean.Theory.JouleThomson.JTkey",
+      "ChemLean.Theory.JouleThomson.alpha_form",
+      "ChemLean.Theory.JouleThomson.alphaT_eq_one_iff",
+      "ChemLean.Theory.JouleThomson.hasDerivAt_affine_T",
+      "ChemLean.Theory.JouleThomson.hasDerivAt_inv_T"
+    ],
+    "definitions": [
+      "ChemLean.Theory.JouleThomson.EOS",
+      "ChemLean.Theory.JouleThomson.EOS.alpha",
+      "ChemLean.Theory.JouleThomson.EOS.FundamentalForm",
+      "ChemLean.Theory.JouleThomson.JouleThomsonCoefficient",
+      "ChemLean.Theory.JouleThomson.ThrottlingPath",
+      "ChemLean.Theory.JouleThomson.ThrottlingPath.mu",
+      "ChemLean.Theory.JouleThomson.IdealGasEOS",
+      "ChemLean.Theory.JouleThomson.RealGasEOS",
+      "ChemLean.Theory.JouleThomson.jtModel"
+    ],
+    "main_theorems": [
+      "ChemLean.Theory.JouleThomson.jt_fundamental_formula",
+      "ChemLean.Theory.JouleThomson.jt_expansion_formula",
+      "ChemLean.Theory.JouleThomson.jt_isenthalpic_path",
+      "ChemLean.Theory.JouleThomson.jt_inversion",
+      "ChemLean.Theory.JouleThomson.jt_cooling_warming_alpha",
+      "ChemLean.Theory.JouleThomson.jt_ideal_gas_volume",
+      "ChemLean.Theory.JouleThomson.jt_ideal_gas",
+      "ChemLean.Theory.JouleThomson.jt_corrected_gas_mu",
+      "ChemLean.Theory.JouleThomson.jt_corrected_gas_negative",
+      "ChemLean.Theory.JouleThomson.jt_corrected_gas_inversion",
+      "ChemLean.Theory.JouleThomson.jt_path_slope_formula",
+      "ChemLean.Theory.JouleThomson.jt_temperature_change_sign"
+    ],
+    "nontriviality_checks": [
+      "ChemLean.Theory.JouleThomson.jt_corrected_gas_mu",
+      "ChemLean.Theory.JouleThomson.jt_corrected_gas_inversion",
+      "ChemLean.Theory.JouleThomson.jt_cooling_warming_alpha"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Basic.lean",
+    "Proofs/Main.lean"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "explicit_eos",
+        "source": "card",
+        "statement_en": "The fluid is described by an explicit equation of state $V=V(T,p)$ (and $H=H(T,p)$) with explicit, self-consistent partial derivatives; $V>0$ at positive pressure.",
+        "statement_zh": "流体由显式状态方程 $V=V(T,p)$（以及 $H=H(T,p)$）描述，偏导数为显式给定并与导数自洽；正压下 $V>0$。"
+      },
+      {
+        "id": "derivative_self_consistency",
+        "source": "gap",
+        "statement_en": "The explicit partial derivatives $(\\partial V/\\partial T)_p$, $(\\partial V/\\partial p)_T$, $(\\partial H/\\partial T)_p$, $(\\partial H/\\partial p)_T$ are the actual derivatives of the corresponding functions.",
+        "statement_zh": "显式偏导 $(\\partial V/\\partial T)_p$、$(\\partial V/\\partial p)_T$、$(\\partial H/\\partial T)_p$、$(\\partial H/\\partial p)_T$ 确为相应函数对相应变量的导数。"
+      },
+      {
+        "id": "fundamental_form_identity",
+        "source": "gap",
+        "statement_en": "The thermodynamic identity $(\\partial H/\\partial p)_T = V - T(\\partial V/\\partial T)_p$, derived from $dH=T\\,dS+V\\,dp$ and $S=-(\\partial A/\\partial T)_V$, is passed explicitly as `FundamentalForm`.",
+        "statement_zh": "热力学恒等式 $(\\partial H/\\partial p)_T = V - T(\\partial V/\\partial T)_p$ 由 $dH=T\\,dS+V\\,dp$ 与 $S=-(\\partial A/\\partial T)_V$ 导出，作为结构 `FundamentalForm` 显式传入。"
+      },
+      {
+        "id": "steady_isenthalpic",
+        "source": "card",
+        "statement_en": "Throttling is a steady isenthalpic process $H(T(p),p)=h_0$ with negligible kinetic and potential energy changes ($\\Delta H=0$).",
+        "statement_zh": "节流为稳态等焓过程 $H(T(p),p)=h_0$，忽略动能与势能变化（节流前后 $\\Delta H=0$）。"
+      },
+      {
+        "id": "cp_nonzero",
+        "source": "gap",
+        "statement_en": "At the operating point $C_p = (\\partial H/\\partial T)_p \\neq 0$ (implicit-function non-degeneracy).",
+        "statement_zh": "工作点处 $C_p = (\\partial H/\\partial T)_p \\neq 0$（隐函数非退化条件）。"
+      },
+      {
+        "id": "ideal_gas",
+        "source": "card",
+        "statement_en": "The ideal gas has $V=nRT/p$ with constant $C_p$ (normalised to $1$) and $nR>0$.",
+        "statement_zh": "理想气体 $V=nRT/p$ 且 $C_p$ 取常数（归一为 $1$），$nR>0$。"
+      },
+      {
+        "id": "virial_correction",
+        "source": "gap",
+        "statement_en": "The virial gas has $V=aT/p+b$ ($a,b>0$), $C_p=1$, $(\\partial H/\\partial p)_T=0$ (nontriviality witness).",
+        "statement_zh": "维里型修正气体 $V=aT/p+b$（$a,b>0$）、$C_p=1$、$(\\partial H/\\partial p)_T=0$（用于非平凡性见证）。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "explicit_eos",
+          "derivative_self_consistency"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.EOS",
+        "reference_state_en": "No implicit reference state; state variables are absolute.",
+        "reference_state_zh": "无隐含参考态，状态量均为绝对量。",
+        "role_en": "Explicit equation of state for a fixed-composition single-phase fluid: volume $V(T,p)$, explicit partial derivatives $(\\partial V/\\partial T)_p$, $(\\partial V/\\partial p)_T$, enthalpy $H$, isothermal enthalpy-pressure derivative $(\\partial H/\\partial p)_T$, heat capacity $C_p=(\\partial H/\\partial T)_p$, with positive volume at positive pressure and derivative self-consistency.",
+        "role_zh": "固定组成单相流体的显式状态方程：比容（摩尔体积）$V(T,p)$、显式偏导 $(\\partial V/\\partial T)_p$、$(\\partial V/\\partial p)_T$、比焓 $H$、等温焓压偏导 $(\\partial H/\\partial p)_T$、定压热容 $C_p=(\\partial H/\\partial T)_p$，并携带正压体积正性与各偏导自洽性（显式值确为相应导数）。",
+        "signature": "structure EOS where V, dVdT, dVdp, H, dHdp, dHdT : ℝ → ℝ → ℝ; V_pos_at_p : ...; dVdT_eq, dVdp_eq, dHdT_eq, dHdp_eq : ...",
+        "units_en": "$V$ is specific or molar volume (m$^3$ or m$^3$/mol), $H$ specific or molar enthalpy (J or J/mol); $C_p$ and $(\\partial H/\\partial p)_T$ in consistent energy units; all real numbers in coherent SI.",
+        "units_zh": "$V$ 为比容或摩尔体积（m$^3$ 或 m$^3$/mol），$H$ 为比焓或摩尔焓（J 或 J/mol），$C_p$ 与 $(\\partial H/\\partial p)_T$ 使用一致能量单位；全部为实数，单位一致（coherent SI）。"
+      },
+      {
+        "assumption_ids": [
+          "explicit_eos"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.EOS.alpha",
+        "reference_state_en": "None.",
+        "reference_state_zh": "无。",
+        "role_en": "Isobaric expansion coefficient $\\alpha_p = V^{-1}(\\partial V/\\partial T)_{p,n}$.",
+        "role_zh": "等压膨胀系数 $\\alpha_p = V^{-1}(\\partial V/\\partial T)_{p,n}$。",
+        "signature": "(e : EOS) (T p : ℝ) : ℝ := e.dVdT T p / e.V T p",
+        "units_en": "K$^{-1}$ (inverse temperature).",
+        "units_zh": "K$^{-1}$（温度倒数）。"
+      },
+      {
+        "assumption_ids": [
+          "fundamental_form_identity"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.EOS.FundamentalForm",
+        "reference_state_en": "None.",
+        "reference_state_zh": "无。",
+        "role_en": "Thermodynamic identity $(\\partial H/\\partial p)_T = V - T(\\partial V/\\partial T)_p$ (from $dH=T\\,dS+V\\,dp$ and $S=-(\\partial A/\\partial T)_V$), carried explicitly as a structure proposition.",
+        "role_zh": "热力学恒等式 $(\\partial H/\\partial p)_T = V - T(\\partial V/\\partial T)_p$（由 $dH=T\\,dS+V\\,dp$ 与 $S=-(\\partial A/\\partial T)_V$ 导出），以结构命题显式携带，使用时须显式传入。",
+        "signature": "structure FundamentalForm (e : EOS) : Prop where eq : ∀ T p, e.dHdp T p = e.V T p - T * e.dVdT T p",
+        "units_en": "Units consistent with EOS.",
+        "units_zh": "单位与 EOS 一致。"
+      },
+      {
+        "assumption_ids": [
+          "explicit_eos"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.JouleThomsonCoefficient",
+        "reference_state_en": "None.",
+        "reference_state_zh": "无。",
+        "role_en": "Joule–Thomson coefficient $\\mu_{JT} = (V/C_p)(T\\alpha_p - 1)$, equal to $[T(\\partial V/\\partial T)_p - V]/C_p$.",
+        "role_zh": "Joule–Thomson 系数 $\\mu_{JT} = (V/C_p)(T\\alpha_p - 1)$，即 $[T(\\partial V/\\partial T)_p - V]/C_p$。",
+        "signature": "(e : EOS) (T p : ℝ) : ℝ := (e.V T p / e.dHdT T p) * (T * e.alpha T p - 1)",
+        "units_en": "Dimensions of $V/C_p$ times a dimensionless factor: K/Pa (temperature per pressure).",
+        "units_zh": "$V/C_p$ 的量纲 × 无量纲项，即 K/Pa（温度每压力）。"
+      },
+      {
+        "assumption_ids": [
+          "steady_isenthalpic",
+          "cp_nonzero"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.ThrottlingPath",
+        "reference_state_en": "Constant enthalpy $h_0$ along the path.",
+        "reference_state_zh": "等焓值 $h_0$ 为路径上的常量焓。",
+        "role_en": "Steady isenthalpic throttling path $p\\mapsto T(p)$ with $H(T(p),p)=h_0$ and $C_p\\neq0$ at the operating point $p_0>0$.",
+        "role_zh": "稳态等焓节流路径 $p\\mapsto T(p)$，满足 $H(T(p),p)=h_0$，并在工作点 $p_0>0$ 处 $C_p\\neq0$（非退化）。",
+        "signature": "structure ThrottlingPath (e : EOS) where Tof : ℝ → ℝ; h0 : ℝ; isenthalpic : ∀ p, e.H (Tof p) p = h0; p₀ : ℝ; p₀_pos : 0 < p₀; Cp_ne : e.dHdT (Tof p₀) p₀ ≠ 0",
+        "units_en": "$T(p)$ in K, $p$ in Pa, $h_0$ in units of $H$.",
+        "units_zh": "$T(p)$ 单位 K，$p$ 单位 Pa，$h_0$ 单位与 $H$ 一致。"
+      },
+      {
+        "assumption_ids": [
+          "explicit_eos",
+          "ideal_gas"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.IdealGasEOS",
+        "reference_state_en": "Relative setup: $H$ scaled to $T$.",
+        "reference_state_zh": "相对设定：$H$ 以 $T$ 为标度。",
+        "role_en": "Ideal gas $V=nRT/p$ with explicit $nR/p$, $-nRT/p^2$; enthalpy $H(T,p)=T$ ($C_p=1$, $(\\partial H/\\partial p)_T=0$, units normalised).",
+        "role_zh": "理想气体 $V=nRT/p$，显式偏导 $nR/p$、$-nRT/p^2$，焓 $H(T,p)=T$（$C_p=1$、$(\\partial H/\\partial p)_T=0$，单位归一）。",
+        "signature": "IdealGasEOS (n R : ℝ) (hnR : 0 < n * R) : EOS",
+        "units_en": "Relative units ($C_p=1$); $nR>0$ ensures positive volume.",
+        "units_zh": "相对单位（$C_p=1$）；$nR>0$ 保证体积正性。"
+      },
+      {
+        "assumption_ids": [
+          "explicit_eos",
+          "virial_correction"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.RealGasEOS",
+        "reference_state_en": "None.",
+        "reference_state_zh": "无。",
+        "role_en": "Gas with virial-type volume correction: $V=aT/p+b$, $C_p=1-\\delta$, $(\\partial H/\\partial p)_T=0$.",
+        "role_zh": "含维里型体积修正的显式气体：$V=aT/p+b$、$C_p=1-\\delta$、$(\\partial H/\\partial p)_T=0$。",
+        "signature": "RealGasEOS (a b δ : ℝ) (ha : 0 < a) (hb : 0 < b) : EOS",
+        "units_en": "$a>0$, $b>0$, $\\delta$ dimensionless relative to $C_p$.",
+        "units_zh": "$a>0$、$b>0$、$\\delta$ 无量纲（相对 $C_p$）。"
+      },
+      {
+        "assumption_ids": [
+          "virial_correction"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jtModel",
+        "reference_state_en": "Normalised instance.",
+        "reference_state_zh": "归一化实例。",
+        "role_en": "Canonical virial gas instance ($a=b=1$, $C_p=1$) used for the nontriviality witness.",
+        "role_zh": "维里型修正气体（$a=b=1$、$C_p=1$）的专用实例，用于非平凡性见证。",
+        "signature": "jtModel : EOS := RealGasEOS 1 1 0 one_pos one_pos",
+        "units_en": "Normalised.",
+        "units_zh": "归一化。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "hV : e.V T p ≠ 0"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_fundamental_formula",
+        "note_en": "The bracketed $[T(\\partial V/\\partial T)_p - V]/C_p$ form; the explicit derivative $(\\partial H/\\partial p)_T$ is carried by `FundamentalForm`.",
+        "note_zh": "$[T(\\partial V/\\partial T)_p - V]/C_p$ 形式，是卡片主公式的括号表达；其偏导显式值 $(\\partial H/\\partial p)_T$ 由 `FundamentalForm` 承载。",
+        "proof_kind": "algebraic identity from the defining form",
+        "relation_relevant": true,
+        "signature": "(e : EOS) (T p : ℝ) (hV : e.V T p ≠ 0) : JouleThomsonCoefficient e T p = (T * e.dVdT T p - e.V T p) / e.dHdT T p"
+      },
+      {
+        "explicit_assumptions": [],
+        "name": "ChemLean.Theory.JouleThomson.jt_expansion_formula",
+        "note_en": "The $(V/C_p)(T\\alpha_p-1)$ defining form.",
+        "note_zh": "$(V/C_p)(T\\alpha_p-1)$ 定义形式。",
+        "proof_kind": "definitional expansion",
+        "relation_relevant": true,
+        "signature": "(e : EOS) (T p : ℝ) : JouleThomsonCoefficient e T p = (e.V T p / e.dHdT T p) * (T * e.alpha T p - 1)"
+      },
+      {
+        "explicit_assumptions": [
+          "hFF : e.FundamentalForm",
+          "hV : e.V (P.Tof P.p₀) P.p₀ ≠ 0"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_isenthalpic_path",
+        "note_en": "The isenthalpic path slope $-(\\partial H/\\partial p)_T/(\\partial H/\\partial T)_p$ equals $\\mu_{JT}$.",
+        "note_zh": "沿等焓路径的斜率 $-(\\partial H/\\partial p)_T/(\\partial H/\\partial T)_p$ 等于 $\\mu_{JT}$。",
+        "proof_kind": "thermodynamic identity + algebra",
+        "relation_relevant": true,
+        "signature": "(e : EOS) (P : ThrottlingPath e) (hFF : e.FundamentalForm) (hV : e.V (P.Tof P.p₀) P.p₀ ≠ 0) : -(e.dHdp (P.Tof P.p₀) P.p₀) / e.dHdT (P.Tof P.p₀) P.p₀ = JouleThomsonCoefficient e (P.Tof P.p₀) P.p₀"
+      },
+      {
+        "explicit_assumptions": [
+          "hV : 0 < e.V T p",
+          "hCp : 0 < e.dHdT T p"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_inversion",
+        "note_en": "The inversion locus $T\\alpha_p = 1$ is equivalent to $\\mu_{JT}=0$.",
+        "note_zh": "反转轨迹 $T\\alpha_p = 1$ 等价于 $\\mu_{JT}=0$。",
+        "proof_kind": "algebraic equivalence",
+        "relation_relevant": true,
+        "signature": "(e : EOS) (T p : ℝ) (hV : 0 < e.V T p) (hCp : 0 < e.dHdT T p) : JouleThomsonCoefficient e T p = 0 ↔ T * e.alpha T p = 1"
+      },
+      {
+        "explicit_assumptions": [
+          "hV : 0 < e.V T p",
+          "hCp : 0 < e.dHdT T p"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_cooling_warming_alpha",
+        "note_en": "$\\mu_{JT}>0 \\iff T\\alpha_p>1$ (cooling region), $\\mu_{JT}<0 \\iff T\\alpha_p<1$ (warming region).",
+        "note_zh": "$\\mu_{JT}>0 \\iff T\\alpha_p>1$（降温区），$\\mu_{JT}<0 \\iff T\\alpha_p<1$（升温区）。",
+        "proof_kind": "sign analysis",
+        "relation_relevant": true,
+        "signature": "(e : EOS) (T p : ℝ) (hV : 0 < e.V T p) (hCp : 0 < e.dHdT T p) : (0 < JouleThomsonCoefficient e T p → 1 < T * e.alpha T p) ∧ (JouleThomsonCoefficient e T p < 0 → T * e.alpha T p < 1)"
+      },
+      {
+        "explicit_assumptions": [
+          "hnR : 0 < n * R",
+          "hT : 0 < T",
+          "hp : 0 < p"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_ideal_gas",
+        "note_en": "The ideal gas has $\\mu_{JT}=0$ identically.",
+        "note_zh": "理想气体 $\\mu_{JT}=0$ 恒成立。",
+        "proof_kind": "evaluation on ideal gas",
+        "relation_relevant": true,
+        "signature": "(n R : ℝ) (hnR : 0 < n * R) (T p : ℝ) (hT : 0 < T) (hp : 0 < p) : JouleThomsonCoefficient (IdealGasEOS n R hnR) T p = 0"
+      },
+      {
+        "explicit_assumptions": [
+          "hT : 0 < T",
+          "hp : 0 < p"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_corrected_gas_mu",
+        "note_en": "On the virial gas $\\mu_{JT}=-1\\neq0$, showing the criterion is nontrivial.",
+        "note_zh": "维里型气体上 $\\mu_{JT}=-1\\neq0$，说明判据非平凡。",
+        "proof_kind": "explicit computation (nontriviality witness)",
+        "relation_relevant": true,
+        "signature": "(T p : ℝ) (hT : 0 < T) (hp : 0 < p) : JouleThomsonCoefficient jtModel T p = -1"
+      },
+      {
+        "explicit_assumptions": [
+          "hT : 0 < T",
+          "hp : 0 < p"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_corrected_gas_negative",
+        "note_en": "The virial gas has $\\mu_{JT}<0$ at $T,p>0$; pressure decrease warms it.",
+        "note_zh": "维里型气体在 $T,p>0$ 处 $\\mu_{JT}<0$，压力降低引起升温。",
+        "proof_kind": "sign from explicit value",
+        "relation_relevant": true,
+        "signature": "(T p : ℝ) (hT : 0 < T) (hp : 0 < p) : JouleThomsonCoefficient jtModel T p < 0"
+      },
+      {
+        "explicit_assumptions": [
+          "hT : 0 < T",
+          "hp : 0 < p"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_corrected_gas_inversion",
+        "note_en": "The virial gas has $T\\alpha_p=T/(T+p)<1$, hence no inversion state.",
+        "note_zh": "该维里型气体 $T\\alpha_p=T/(T+p)<1$，无反转态（$T\\alpha_p=1$ 不成立）。",
+        "proof_kind": "algebraic equivalence to False",
+        "relation_relevant": true,
+        "signature": "(T p : ℝ) (hT : 0 < T) (hp : 0 < p) : jtModel.alpha T p * T = 1 ↔ False"
+      },
+      {
+        "explicit_assumptions": [
+          "hV : e.V T p ≠ 0"
+        ],
+        "name": "ChemLean.Theory.JouleThomson.jt_path_slope_formula",
+        "note_en": "The $dH=0$ slope expression equals $\\mu_{JT}$ (fundamental form).",
+        "note_zh": "$dH=0$ 斜率表达式与 $\\mu_{JT}$ 一致（主形式）。",
+        "proof_kind": "algebraic identity",
+        "relation_relevant": true,
+        "signature": "(e : EOS) (T p : ℝ) (hV : e.V T p ≠ 0) : -((e.V T p - T * e.dVdT T p)) / e.dHdT T p = JouleThomsonCoefficient e T p"
+      },
+      {
+        "explicit_assumptions": [],
+        "name": "ChemLean.Theory.JouleThomson.jt_temperature_change_sign",
+        "note_en": "Main theorem: in isenthalpic throttling $\\Delta T=\\mu_{JT}\\Delta p$; for $\\Delta p<0$, the sign of $\\mu_{JT}$ decides cooling/warming/no change.",
+        "note_zh": "主定理：等焓节流中 $\\Delta T=\\mu_{JT}\\Delta p$，$\\Delta p<0$ 时 $\\mu_{JT}$ 的符号决定降温/升温/不变。",
+        "proof_kind": "sign analysis",
+        "relation_relevant": true,
+        "signature": "(μ Δp : ℝ) : (0 < μ → Δp < 0 → μ * Δp < 0) ∧ (μ < 0 → Δp < 0 → 0 < μ * Δp) ∧ (μ = 0 → μ * Δp = 0)"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Ideal-gas amount parameter; the product $nR>0$.",
+        "constraint_zh": "理想气体物质的量参数，与 R 的乘积 $nR>0$。",
+        "name": "n",
+        "type": "ℝ (>0 via n*R>0)"
+      },
+      {
+        "constraint_en": "Gas-constant parameter (units normalised, appears with $n$).",
+        "constraint_zh": "气体常数参数（单位归一，与 $n$ 同现）。",
+        "name": "R",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Absolute temperature, $T>0$.",
+        "constraint_zh": "绝对温度，$T>0$。",
+        "name": "T",
+        "type": "ℝ (>0)"
+      },
+      {
+        "constraint_en": "Pressure, $p>0$; a pressure decrease in throttling is $\\Delta p<0$.",
+        "constraint_zh": "压力，$p>0$；节流中压力降低即 $\\Delta p<0$。",
+        "name": "p",
+        "type": "ℝ (>0)"
+      },
+      {
+        "constraint_en": "Virial correction parameters: $V=aT/p+b$ with $a,b>0$ ensuring positive volume.",
+        "constraint_zh": "维里型修正气体参数：$V=aT/p+b$，$a,b>0$ 保证体积正性。",
+        "name": "a, b",
+        "type": "ℝ (>0)"
+      },
+      {
+        "constraint_en": "Heat-capacity parameter: $C_p=1-\\delta$ ($\\delta=0$ for the main instance jtModel).",
+        "constraint_zh": "热容参数：$C_p=1-\\delta$（$\\delta=0$ 用于主实例 jtModel）。",
+        "name": "δ",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions_en": "All quantities are real numbers in consistent coherent SI: $T$ in K, $p$ in Pa, $V$ specific/molar volume (m$^3$ or m$^3$/mol), $H$ specific/molar enthalpy (J or J/mol), $C_p$ heat capacity, $\\alpha_p$ in K$^{-1}$, $\\mu_{JT}$ in K/Pa. Fixed composition means partial derivatives at fixed $n$. Along an isenthalpic path $\\Delta T = \\mu_{JT}\\,\\Delta p$ is the linearised relation.",
+    "units_conventions_zh": "全部物理量以一致的相干 SI 单位表示（实数）：$T$ 为绝对温度（K）、$p$ 为压力（Pa）、$V$ 为比容/摩尔体积（m$^3$ 或 m$^3$/mol）、$H$ 为比焓/摩尔焓（J 或 J/mol）、$C_p$ 为定压热容、$\\alpha_p$ 单位为 K$^{-1}$、$\\mu_{JT}$ 单位 K/Pa。固定组成意味着偏导取固定物质的量 $n$。等焓路径上 $\\Delta T = \\mu_{JT}\\,\\Delta p$ 为线性化关系。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Thermo"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "ChemLean.Theory.JouleThomson.jt_temperature_change_sign",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "ChemLean.Theory.JouleThomson.EOS",
+    "ChemLean.Theory.JouleThomson.EOS.alpha",
+    "ChemLean.Theory.JouleThomson.EOS.FundamentalForm",
+    "ChemLean.Theory.JouleThomson.JouleThomsonCoefficient",
+    "ChemLean.Theory.JouleThomson.ThrottlingPath",
+    "ChemLean.Theory.JouleThomson.ThrottlingPath.mu",
+    "ChemLean.Theory.JouleThomson.IdealGasEOS",
+    "ChemLean.Theory.JouleThomson.RealGasEOS",
+    "ChemLean.Theory.JouleThomson.jtModel",
+    "ChemLean.Theory.JouleThomson.one_pos"
+  ],
+  "relation_relevant_results": [
+    "ChemLean.Theory.JouleThomson.jt_fundamental_formula",
+    "ChemLean.Theory.JouleThomson.jt_isenthalpic_path",
+    "ChemLean.Theory.JouleThomson.jt_inversion",
+    "ChemLean.Theory.JouleThomson.jt_cooling_warming_alpha",
+    "ChemLean.Theory.JouleThomson.jt_ideal_gas",
+    "ChemLean.Theory.JouleThomson.jt_corrected_gas_mu",
+    "ChemLean.Theory.JouleThomson.jt_path_slope_formula",
+    "ChemLean.Theory.JouleThomson.jt_temperature_change_sign"
+  ],
+  "self_check": {
+    "commands": [
+      "lake build (leanprover/lean4:v4.36.0 + mathlib v4.36.0 + kernel-1.0.0)",
+      "grep -rnE 'sorry|admit|native_decide|unsafe|import Mathlib$|axiom ' Theory.lean Definitions.lean Statements.lean Proofs.lean Proofs/*.lean",
+      "lake env lean Audit.lean (#print axioms on the 15 main/aux results)"
+    ],
+    "log_en": "Compiled locally with leanprover/lean4:v4.36.0 + mathlib v4.36.0 + kernel-1.0.0 (`lake build` succeeded, 4351 jobs); forbidden constructs and full `import Mathlib` did not appear; axiom audit left only the three standard axioms.",
+    "log_zh": "本地以 leanprover/lean4:v4.36.0 + mathlib v4.36.0 + kernel-1.0.0 编译通过（`lake build` 成功，4351 jobs）；禁用构造与全量 `import Mathlib` 扫描无命中；公理审计仅剩三个标准公理。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Yunpeng Guo",
+    "github_login": null,
+    "github_url": null,
+    "orcid_id": "0009-0004-5956-0640",
+    "orcid_url": "https://orcid.org/0009-0004-5956-0640",
+    "username": "gyp",
+    "visibility": "public"
+  },
+  "statement_hash": "3d09911964a84e792e4237b6135d333517403b7b00464c91dcc1b9d64dfc34b6",
+  "theory_no": "TH-000122",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

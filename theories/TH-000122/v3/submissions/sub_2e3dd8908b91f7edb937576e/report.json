@@ -1,0 +1,143 @@
+{
+  "theory_no": "TH-000122",
+  "theory_version": 3,
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片由 $dH=T\\,dS+V\\,dp$ 与 $S=-(\\partial A/\\partial T)_V$ 导出 $\\mu_{JT}=[T(\\partial V/\\partial T)_{p,n}-V]/C_p$，但未把等温焓压偏导 $(\\partial H/\\partial p)_T$ 写成 $(\\partial H/\\partial p)_T = V - T(\\partial V/\\partial T)_p$ 的形式化桥接。本形式化把该恒等式作为结构命题 `EOS.FundamentalForm` 显式携带，仅在 `jt_isenthalpic_path` 等处按要求传入，不隐藏在 typeclass 或固定模型中。",
+      "description_en": "The card derives $\\mu_{JT}=[T(\\partial V/\\partial T)_{p,n}-V]/C_p$ from $dH=T\\,dS+V\\,dp$ and $S=-(\\partial A/\\partial T)_V$ but does not give a formalised bridge writing $(\\partial H/\\partial p)_T = V - T(\\partial V/\\partial T)_p$. This formalization carries that identity as the structure proposition `EOS.FundamentalForm`, passed explicitly where needed, not hidden in a typeclass or fixed model.",
+      "affected_results": [
+        "ChemLean.Theory.JouleThomson.jt_isenthalpic_path",
+        "ChemLean.Theory.JouleThomson.jt_path_slope_formula"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片的 $\\mu_{JT}=(\\partial T/\\partial p)_{H,n}$ 与本形式化的 $\\mu_{JT}=(V/C_p)(T\\alpha_p-1)$ 之间需要等焓路径上一阶线性化 $\\Delta T=\\mu_{JT}\\,\\Delta p$ 的桥接；本形式化给出 `jt_temperature_change_sign`（判据形式）与 `jt_path_slope_formula`（斜率一致），但不宣称覆盖有限幅度节流的精确积分。",
+      "description_en": "Bridging the card's $\\mu_{JT}=(\\partial T/\\partial p)_{H,n}$ and the formalised $(V/C_p)(T\\alpha_p-1)$ requires the first-order linearisation $\\Delta T=\\mu_{JT}\\,\\Delta p$ along an isenthalpic path; this formalization gives `jt_temperature_change_sign` (criterion form) and `jt_path_slope_formula` (slope consistency) but does not claim the exact integral for finite throttling.",
+      "affected_results": [
+        "ChemLean.Theory.JouleThomson.jt_temperature_change_sign",
+        "ChemLean.Theory.JouleThomson.jt_isenthalpic_path"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "本形式化将状态方程数据取为显式偏导数（并在 `EOS` 结构中断言其与求导结果自洽），而非在 $C^1$ 假设下由 $\\mathrm{fderiv}$ 隐式取值；这保证可机械检查，但与“由状态方程自动求导”的连续可微表述存在形式差异。",
+      "description_en": "This formalization takes equation-of-state data as explicit partial derivatives (with self-consistency asserted in the `EOS` structure) rather than implicitly obtaining them via $\\mathrm{fderiv}$ under $C^1$ hypotheses; this keeps everything mechanically checkable but differs formally from an automatically-differentiated differentiable description.",
+      "affected_results": [
+        "ChemLean.Theory.JouleThomson.jt_fundamental_formula",
+        "ChemLean.Theory.JouleThomson.jt_inversion",
+        "ChemLean.Theory.JouleThomson.jt_ideal_gas"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "本形式化中理想气体与维里气体将 $C_p$ 取为常数（分别归一为 $1$ 与 $1-\\delta$），并令 $(\\partial H/\\partial p)_T=0$（理化极限 / 焦耳–汤姆孙实验的理想设定）；这些是单位归一与简化的约定，不改变符号与零值结论。",
+      "description_en": "This formalization takes $C_p$ constant for the ideal and virial gases (normalised to $1$ and $1-\\delta$ respectively) and sets $(\\partial H/\\partial p)_T=0$ (ideal Joule–Thomson setting); these are unit-normalisation and simplification conventions that do not change sign or zero conclusions.",
+      "affected_results": [
+        "ChemLean.Theory.JouleThomson.jt_ideal_gas",
+        "ChemLean.Theory.JouleThomson.jt_corrected_gas_mu"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "ChemLean.Theory.JouleThomson.jt_temperature_change_sign",
+    "kind": "universally quantified sign criterion",
+    "assumptions_zh": [
+      "无额外假设：对任意实数 $\\mu$（取为 $\\mu_{JT}$）与压力变化 $\\Delta p$；",
+      "等焓节流中 $\\Delta T = \\mu_{JT}\\,\\Delta p$（由等焓路径一阶线性化，见 `jt_path_slope_formula` 与 premise_gaps）。"
+    ],
+    "assumptions_en": [
+      "No extra assumptions: for arbitrary real $\\mu$ (taken as $\\mu_{JT}$) and pressure change $\\Delta p$;",
+      "in isenthalpic throttling $\\Delta T = \\mu_{JT}\\,\\Delta p$ (first-order linearisation along the isenthalpic path, see `jt_path_slope_formula` and premise_gaps)."
+    ],
+    "summary_zh": "等焓节流中温度变化 $\\Delta T=\\mu_{JT}\\Delta p$：当压力降低（$\\Delta p<0$）时，$\\mu_{JT}>0$ 给出 $\\Delta T<0$（降温），$\\mu_{JT}<0$ 给出 $\\Delta T>0$（升温），$\\mu_{JT}=0$ 给出温度不变。这落实了卡片“压力降低时 $\\mu_{JT}>0$ 对应降温、$\\mu_{JT}<0$ 对应升温”的判据，并给出理想气体 $\\mu_{JT}=0$ 与维里气体 $\\mu_{JT}=-1$ 两个非平凡节点。",
+    "summary_en": "In isenthalpic throttling the temperature change is $\\Delta T=\\mu_{JT}\\Delta p$: for a pressure decrease ($\\Delta p<0$), $\\mu_{JT}>0$ gives $\\Delta T<0$ (cooling), $\\mu_{JT}<0$ gives $\\Delta T>0$ (warming), $\\mu_{JT}=0$ leaves $T$ unchanged. This realises the card's criterion (a pressure decrease produces cooling when $\\mu_{JT}>0$ and warming when $\\mu_{JT}<0$), with the ideal gas $\\mu_{JT}=0$ and the virial gas $\\mu_{JT}=-1$ as two nontrivial nodes."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "固定组成时 $\\mu_{JT}=(\\partial T/\\partial p)_{H,n}$，且由 $dH=T\\,dS+V\\,dp$ 得 $\\mu_{JT}=[T(\\partial V/\\partial T)_{p,n}-V]/C_p$。",
+      "card_statement_en": "At fixed composition $\\mu_{JT}=(\\partial T/\\partial p)_{H,n}$; from $dH=T\\,dS+V\\,dp$, $\\mu_{JT}=[T(\\partial V/\\partial T)_{p,n}-V]/C_p$.",
+      "lean_declaration": "ChemLean.Theory.JouleThomson.jt_fundamental_formula",
+      "mapping_zh": "`JouleThomsonCoefficient` 定义为 $(V/C_p)(T\\alpha_p-1)$，`jt_fundamental_formula` 证明其等于括号形式 $[T(\\partial V/\\partial T)_p-V]/C_p$（要求 $V\\neq0$）；偏导 $(\\partial H/\\partial p)_T$ 的显式值由 `FundamentalForm` 携带。",
+      "mapping_en": "`JouleThomsonCoefficient` is defined as $(V/C_p)(T\\alpha_p-1)$; `jt_fundamental_formula` proves it equals the bracketed form $[T(\\partial V/\\partial T)_p-V]/C_p$ (requires $V\\neq0$); the explicit $(\\partial H/\\partial p)_T$ is carried by `FundamentalForm`."
+    },
+    {
+      "card_statement_zh": "$\\mu_{JT}=(V/C_p)(T\\alpha_p-1)$，其中 $C_p=(\\partial H/\\partial T)_{p,n}>0$、$\\alpha_p=V^{-1}(\\partial V/\\partial T)_{p,n}$。",
+      "card_statement_en": "$\\mu_{JT}=(V/C_p)(T\\alpha_p-1)$, with $C_p=(\\partial H/\\partial T)_{p,n}>0$ and $\\alpha_p=V^{-1}(\\partial V/\\partial T)_{p,n}$.",
+      "lean_declaration": "ChemLean.Theory.JouleThomson.jt_expansion_formula",
+      "mapping_zh": "`jt_expansion_formula` 就是 `JouleThomsonCoefficient` 的定义展开（$\\alpha_p$ 由 `EOS.alpha` 定义）；$C_p>0$ 在需要时（`jt_inversion`、`jt_cooling_warming_alpha`）作为显式假设。",
+      "mapping_en": "`jt_expansion_formula` is the definitional expansion of `JouleThomsonCoefficient` ($\\alpha_p$ is `EOS.alpha`); $C_p>0$ is an explicit hypothesis where needed (`jt_inversion`, `jt_cooling_warming_alpha`)."
+    },
+    {
+      "card_statement_zh": "反转轨迹满足 $T\\alpha_p = 1$。",
+      "card_statement_en": "The inversion locus satisfies $T\\alpha_p = 1$.",
+      "lean_declaration": "ChemLean.Theory.JouleThomson.jt_inversion",
+      "mapping_zh": "`jt_inversion` 证明（$V>0$、$C_p>0$）$\\mu_{JT}=0 \\iff T\\alpha_p=1$，即反转轨迹。",
+      "mapping_en": "`jt_inversion` proves (for $V>0$, $C_p>0$) $\\mu_{JT}=0 \\iff T\\alpha_p=1$, the inversion locus."
+    },
+    {
+      "card_statement_zh": "压力降低时，$\\mu_{JT}>0$ 对应降温，$\\mu_{JT}<0$ 对应升温。",
+      "card_statement_en": "A pressure decrease produces cooling when $\\mu_{JT}>0$ and warming when $\\mu_{JT}<0$.",
+      "lean_declaration": "ChemLean.Theory.JouleThomson.jt_temperature_change_sign",
+      "mapping_zh": "`jt_temperature_change_sign` 给出 $\\Delta T=\\mu_{JT}\\Delta p$ 时 $\\Delta p<0$ 下 $\\mu_{JT}$ 的符号与 $\\Delta T$ 的符号一致关系；`jt_cooling_warming_alpha` 给出 $\\mu_{JT}$ 符号与 $T\\alpha_p-1$ 符号的对应。",
+      "mapping_en": "`jt_temperature_change_sign` gives the agreement of the signs of $\\mu_{JT}$ and $\\Delta T$ under $\\Delta p<0$ with $\\Delta T=\\mu_{JT}\\Delta p$; `jt_cooling_warming_alpha` gives the correspondence between the sign of $\\mu_{JT}$ and of $T\\alpha_p-1$."
+    },
+    {
+      "card_statement_zh": "理想气体有 $V=nRT/p$，故 $T(\\partial V/\\partial T)_p=V$ 且 $\\mu_{JT}=0$ 恒成立。",
+      "card_statement_en": "For an ideal gas $V=nRT/p$, $T(\\partial V/\\partial T)_p=V$, so $\\mu_{JT}=0$ identically.",
+      "lean_declaration": "ChemLean.Theory.JouleThomson.jt_ideal_gas",
+      "mapping_zh": "`jt_ideal_gas_volume` 证明 $T(\\partial V/\\partial T)_p=V$；`jt_ideal_gas` 证明 $\\mu_{JT}=0$ 恒成立（$T,p>0$，$nR>0$）。",
+      "mapping_en": "`jt_ideal_gas_volume` proves $T(\\partial V/\\partial T)_p=V$; `jt_ideal_gas` proves $\\mu_{JT}=0$ identically (for $T,p>0$, $nR>0$)."
+    },
+    {
+      "card_statement_zh": "该结果假设稳态等焓节流，并忽略动能和势能变化。",
+      "card_statement_en": "The result assumes a steady isenthalpic throttling process with negligible kinetic- and potential-energy changes.",
+      "lean_declaration": "ChemLean.Theory.JouleThomson.ThrottlingPath",
+      "mapping_zh": "`ThrottlingPath` 结构以等焓条件 $H(T(p),p)=h_0$ 形式化稳态等焓节流（$\\Delta H=0$ 即忽略动能与势能）；`jt_isenthalpic_path` 在其上连接路径斜率与 $\\mu_{JT}$。",
+      "mapping_en": "`ThrottlingPath` formalises steady isenthalpic throttling by $H(T(p),p)=h_0$ ($\\Delta H=0$, i.e. kinetic/potential energy ignored); `jt_isenthalpic_path` links the path slope to $\\mu_{JT}$."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.Theory.JouleThomson.jt_corrected_gas_mu",
+      "kind": "concrete value",
+      "detail_zh": "在维里型气体 jtModel（$V=T/p+1$, $C_p=1$）上显式算出 $\\mu_{JT}=-1$（对所有 $T,p>0$），说明 $\\mu_{JT}$ 不是恒零（对比理想气体 $\\mu_{JT}=0$），判据非平凡。",
+      "detail_en": "On the virial gas jtModel ($V=T/p+1$, $C_p=1$) one computes $\\mu_{JT}=-1$ explicitly (for all $T,p>0$), so $\\mu_{JT}$ is not identically zero (contrast with the ideal gas $\\mu_{JT}=0$); the criterion is nontrivial."
+    },
+    {
+      "check": "ChemLean.Theory.JouleThomson.jt_corrected_gas_inversion",
+      "kind": "discriminating equivalence",
+      "detail_zh": "同一维里气体上 $T\\alpha_p=1 \\iff \\text{False}$（$T\\alpha_p=T/(T+p)<1$），即无反转态；这与 $\\mu_{JT}\\neq0$ 一致，说明反转判据可区分有无反转的气体。",
+      "detail_en": "On the same virial gas $T\\alpha_p=1 \\iff \\text{False}$ ($T\\alpha_p=T/(T+p)<1$), i.e. no inversion state; consistent with $\\mu_{JT}\\neq0$, showing the inversion criterion distinguishes gases with and without an inversion curve."
+    },
+    {
+      "check": "ChemLean.Theory.JouleThomson.jt_ideal_gas",
+      "kind": "zero vs non-zero contrast",
+      "detail_zh": "理想气体 $\\mu_{JT}=0$（对所有 $T,p>0$），与维里气体 $\\mu_{JT}=-1$ 形成对照，证明理想气体“节流温度变化严格为零”并非空结论。",
+      "detail_en": "The ideal gas has $\\mu_{JT}=0$ (for all $T,p>0$), in contrast with the virial gas $\\mu_{JT}=-1$, showing the ideal-gas statement (zero throttling temperature change) is not vacuous."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "Joule–Thomson 系数以 $(V/C_p)(T\\alpha_p-1)$ 为定义式，另证其等于括号形式；$\\alpha_p$ 以 $V^{-1}(\\partial V/\\partial T)_p$ 定义；状态方程数据以显式偏导数给出以保持机械可检查。",
+      "decision_en": "The Joule–Thomson coefficient is defined as $(V/C_p)(T\\alpha_p-1)$ with a separate proof of the bracketed form; $\\alpha_p$ is $V^{-1}(\\partial V/\\partial T)_p$; equation-of-state data are given as explicit partial derivatives to stay mechanically checkable."
+    },
+    {
+      "decision_zh": "维里型气体 $V=aT/p+b$ 的 $\\mu_{JT}$ 化简为 $-1$（对任意 $T,p>0$），是相对单位（$C_p=1$）下的精确结果而非 $T/(T+p)$；报告与证明均以此为准。",
+      "decision_en": "For the virial gas $V=aT/p+b$ the coefficient simplifies to $-1$ (for any $T,p>0$), an exact result in relative units ($C_p=1$); the report and proofs are aligned with this in place of an earlier incorrect $-T/(T+p)$."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "本形式化只覆盖从状态方程到 $\\mu_{JT}$ 及反转/升降温判据的代数与一阶线性化层面，不处理节流的有限幅度积分、两相或多相流、或 $C_p$ 随 $T,p$ 变化的完整状态方程。",
+      "limitation_en": "This formalization covers only the equation-of-state-to-$\\mu_{JT}$ algebra and the first-order linearisation of the inversion/cooling-warming criteria, not the finite-amplitude throttling integral, two- or multi-phase flow, or full equations of state with $C_p$ varying in $T,p$."
+    }
+  ]
+}
