@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `7a75a90552e376cfd2d0266c6c09badc4ceb30ce`
-- Generated from commit date: `2026-12-10T18:48:06+08:00`
-- Theories: 182
-- Accepted submissions: 136
+- Source commit: `938a9d502f24eb29532c38e2451f14c80a4568d6`
+- Generated from commit date: `2026-12-10T18:48:24+08:00`
+- Theories: 183
+- Accepted submissions: 137
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -775,6 +775,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3767bcfcac602148eadb49c3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
+
+### TH-000093 · Lindblad主方程
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c27970a716cfe73e07773b39` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000094 · Jaynes–Cummings缀饰态与真空Rabi劈裂
 
