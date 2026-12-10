@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `51d0cb1e3d323d1dac82b23f7b13618ed4bcf58a`
-- Generated from commit date: `2026-12-10T18:47:06+08:00`
-- Theories: 179
-- Accepted submissions: 133
+- Source commit: `fbbbf1ea7b3259b5751e774ee95f4e097443c236`
+- Generated from commit date: `2026-12-10T18:47:23+08:00`
+- Theories: 180
+- Accepted submissions: 134
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -631,6 +631,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_54119ab407eec6c9e2c55080` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000072 · Hohenberg–Kohn外势唯一性
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a7ae31ccd14d0c125f9e57c1` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000073 · Kohn–Sham密度泛函理论
 
