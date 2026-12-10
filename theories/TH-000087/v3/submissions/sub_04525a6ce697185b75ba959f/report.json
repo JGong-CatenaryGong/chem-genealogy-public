@@ -1,0 +1,219 @@
+{
+  "theory_no": "TH-000087",
+  "theory_version": 3,
+  "theory_name_zh": "Franck–Condon因子与Huang–Rhys Poisson分布",
+  "theory_name_en": "Franck–Condon Factors and Huang–Rhys Poisson Distribution",
+  "task_id": "job_a383ecf82f85a89f8423721c",
+  "language": "zh-en",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "本工件形式化卡片关于等频、纯位移谐振势能面的 Franck–Condon 强度 $P_v=e^{-S}S^v/v!$ 的四条断言：求和定则 $\\sum_v P_v=1$、均值 $\\sum_v vP_v=S$、方差 $\\sum_v(v-S)^2P_v=S$ 与生成函数 $\\sum_v P_v z^v=e^{S(z-1)}$。解析核心是 mathlib 的指数级数（`Real.summable_pow_div_factorial` 与 `NormedSpace.exp_eq_tsum_div`）加上两条位移恒等式 $(v+1)P_{v+1}=SP_v$ 与 $(v+2)(v+1)P_{v+2}=S^2P_v$。工件还证明卡片两种 Huang–Rhys 因子显示在重组能关系下一致、概率解释 $0\\le P_v\\le 1$、方差等于均值的 Poisson 特征，并在打包模型 `FCPOIS.DisplacedEqualFrequencyModel` 上实例化全部结论。",
+  "formalization_summary_en": "The artifact formalizes the card's four assertions for the Franck–Condon intensities $P_v=e^{-S}S^v/v!$ of equal-frequency, purely displaced harmonic surfaces: the sum rule $\\sum_v P_v=1$, the mean $\\sum_v vP_v=S$, the variance $\\sum_v(v-S)^2P_v=S$ and the generating function $\\sum_v P_v z^v=e^{S(z-1)}$. The analytic core is mathlib's exponential series (`Real.summable_pow_div_factorial`, `NormedSpace.exp_eq_tsum_div`) together with the two shift identities $(v+1)P_{v+1}=SP_v$ and $(v+2)(v+1)P_{v+2}=S^2P_v$. The artifact also proves that the card's two displays of the Huang–Rhys factor agree under the reorganization-energy relation, the probability interpretation $0\\le P_v\\le 1$, the Poisson signature that variance equals mean, and instantiates every conclusion on the bundled model `FCPOIS.DisplacedEqualFrequencyModel`.",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把 Franck–Condon 强度**给定**为 Poisson 形式 $P_v=|\\langle v'|0\\rangle|^2=e^{-S}S^v/v!$，但没有给出从两个位移谐振子本征函数（Hermite 函数）计算重叠积分 $\\langle v'|0\\rangle=e^{-S/2}S^{v/2}/\\sqrt{v!}$ 的推导。本工件把该式作为定义 `FCPOIS.fcIntensity`，因此全部结论都以“强度取 Poisson 权重”为条件；没有从头证明重叠积分，也没有证明 Condon 近似下电子跃迁偶极矩的整体因子化。",
+      "description_en": "The card **gives** the Franck–Condon intensity in Poisson form $P_v=|\\langle v'|0\\rangle|^2=e^{-S}S^v/v!$ but does not derive the overlap integral $\\langle v'|0\\rangle=e^{-S/2}S^{v/2}/\\sqrt{v!}$ from the two displaced harmonic eigenfunctions (Hermite functions). The artifact takes that formula as the definition `FCPOIS.fcIntensity`, so every conclusion is conditional on the intensity being the Poisson weight; the overlap integral itself and the Condon factorization of the electronic transition dipole are not proved.",
+      "affected_results": [
+        "FCPOIS.fcIntensity_tsum_sum",
+        "FCPOIS.fcIntensity_generating",
+        "FCPOIS.fcIntensity_tsum_mean",
+        "FCPOIS.fcIntensity_tsum_variance",
+        "FCPOIS.fcIntensity_tsum_secondMoment",
+        "FCPOIS.fcIntensity_variance_eq_mean",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_sum",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_mean",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_variance",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_generating",
+        "FCPOIS.DisplacedEqualFrequencyModel.huangRhys_displays_agree",
+        "FCPOIS.fcIntensity_nonneg",
+        "FCPOIS.fcIntensity_le_one"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确说明这些结论要求等频谐振面、无模式混合且只有平衡位置位移，并指出频率改变或 Duschinsky 转动需采用其他重叠模型。本工件只建模单模、等频、纯位移情形（结构 `FCPOIS.DisplacedEqualFrequencyModel`），既不形式化 Duschinsky 转动，也不处理多模或非谐振修正，因此结论不适用于那些情形。",
+      "description_en": "The card states explicitly that these results require equal frequencies, harmonic surfaces and no mode mixing with a purely displaced equilibrium, and that different frequencies or Duschinsky rotation require a different overlap model. The artifact models only the single-mode, equal-frequency, purely displaced case (structure `FCPOIS.DisplacedEqualFrequencyModel`); it formalizes neither Duschinsky rotation nor multimode or anharmonic corrections, so the conclusions do not apply to those cases.",
+      "affected_results": [
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_sum",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_mean",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_variance",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_generating"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把 Huang–Rhys 因子同时写成 $S=\\lambda/(\\hbar\\omega)$ 与 $S=m\\omega(\\Delta q)^2/(2\\hbar)$。两式相等隐含等频纯位移谐振子的重组能关系 $\\lambda=m\\omega^2(\\Delta q)^2/2$。本工件把该 $\\lambda$ 定义为 `FCPOIS.DisplacedEqualFrequencyModel.reorganizationEnergy`，并用 `S_eq_lambda_div`、`huangRhys_displays_agree` 与 `tsum_mean_eq_reorganization` 证明两种显示一致；若 $\\lambda$ 取其他定义，则两式不再相等。",
+      "description_en": "The card writes the Huang–Rhys factor both as $S=\\lambda/(\\hbar\\omega)$ and as $S=m\\omega(\\Delta q)^2/(2\\hbar)$. Their equality presupposes the reorganization-energy relation $\\lambda=m\\omega^2(\\Delta q)^2/2$ of the equal-frequency displaced oscillator. The artifact defines this $\\lambda$ as `FCPOIS.DisplacedEqualFrequencyModel.reorganizationEnergy` and proves the two displays agree in `S_eq_lambda_div`, `huangRhys_displays_agree` and `tsum_mean_eq_reorganization`; with any other definition of $\\lambda$ the two displays need not agree.",
+      "affected_results": [
+        "FCPOIS.DisplacedEqualFrequencyModel.S_eq_lambda_div",
+        "FCPOIS.DisplacedEqualFrequencyModel.huangRhys_displays_agree",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_mean_eq_geometry",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_mean_eq_reorganization"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "四条恒等式对任意实数 $S$ 成立，但“$P_v$ 是概率、落在 $[0,1]$”只在 $S\\ge 0$ 时有意义；$S<0$ 时权重正负交替。模型由 $m>0$、$\\omega>0$、$\\hbar>0$ 推出 $S\\ge 0$（`S_nonneg`），因此物理适用范围由结构字段保证。",
+      "description_en": "The four identities hold for every real $S$, but '$P_v$ is a probability in $[0,1]$' is meaningful only for $S\\ge 0$; for $S<0$ the weights alternate in sign. The model derives $S\\ge 0$ from $m>0$, $\\omega>0$, $\\hbar>0$ (`S_nonneg`), so the physical range of applicability is guaranteed by the structure fields.",
+      "affected_results": [
+        "FCPOIS.fcIntensity_nonneg",
+        "FCPOIS.fcIntensity_pos",
+        "FCPOIS.fcIntensity_le_one",
+        "FCPOIS.fcIntensity_mem_unitInterval",
+        "FCPOIS.nt_probability_strict"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片写末态振动量子数 $v=0,1,\\ldots$，本工件取 $v:\\mathbb{N}$ 并把所有求和实现为 $\\mathbb{N}$ 上的无穷级数（`tsum`）。这排除了连续谱、转动结构与电子简并；若需要有限截断或连续谱，需另行定义。",
+      "description_en": "The card writes the final vibrational quantum number as $v=0,1,\\ldots$; the artifact takes $v:\\mathbb{N}$ and implements every sum as an infinite series over $\\mathbb{N}$ (`tsum`). This excludes continua, rotational structure and electronic degeneracy; a finite truncation or a continuum would require a separate definition.",
+      "affected_results": [
+        "FCPOIS.fcIntensity_tsum_sum",
+        "FCPOIS.fcIntensity_generating",
+        "FCPOIS.fcIntensity_tsum_mean",
+        "FCPOIS.fcIntensity_tsum_variance",
+        "FCPOIS.fcIntensity_tsum_secondMoment",
+        "FCPOIS.fcIntensity_variance_eq_mean",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_sum",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_mean",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_variance",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_generating",
+        "FCPOIS.DisplacedEqualFrequencyModel.huangRhys_displays_agree"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "reference",
+      "description_zh": "强度是相对初始振动基态的模方 $|\\langle v'|0\\rangle|^2$：初始态取零温基态，不做 Boltzmann 热布居平均，也没有标准态或参考压力/温度。若初始态为热混合，$P_v$ 需按初始振动态的布居加权，求和定则与均值/方差将改变。",
+      "description_en": "The intensity is the squared modulus $|\\langle v'|0\\rangle|^2$ relative to the initial vibrational ground state: the initial state is the zero-temperature ground state, with no Boltzmann thermal averaging and no standard state or reference pressure/temperature. For a thermally mixed initial state, $P_v$ would have to be weighted by the initial vibrational populations and the sum rule, mean and variance would change.",
+      "affected_results": [
+        "FCPOIS.fcIntensity_tsum_sum",
+        "FCPOIS.fcIntensity_tsum_mean",
+        "FCPOIS.fcIntensity_tsum_variance"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "main_result": {
+    "declaration": "FCPOIS.fcIntensity_tsum_sum",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "$S:\\mathbb{R}$ 是卡片定义的无量纲 Huang–Rhys 因子 $S=\\lambda/(\\hbar\\omega)=m\\omega(\\Delta q)^2/(2\\hbar)$；主定理对任意实数 $S$ 成立。",
+      "强度由 `FCPOIS.fcIntensity` 定义为 $P_v=e^{-S}S^v/v!$（卡片给出的 Poisson 形式，见 `premise_gaps` 第 1 项）。",
+      "概率解释另需 $S\\ge 0$，由模型的正性字段 $m>0$、$\\omega>0$、$\\hbar>0$ 提供（`FCPOIS.DisplacedEqualFrequencyModel.S_nonneg`）。",
+      "不假设温度、热布居、模式混合或 Duschinsky 转动；这些都不在卡片陈述中。"
+    ],
+    "assumptions_en": [
+      "$S:\\mathbb{R}$ is the card's dimensionless Huang–Rhys factor $S=\\lambda/(\\hbar\\omega)=m\\omega(\\Delta q)^2/(2\\hbar)$; the main theorem holds for every real $S$.",
+      "The intensity is defined by `FCPOIS.fcIntensity` as $P_v=e^{-S}S^v/v!$ (the card's Poisson form, see `premise_gaps` item 1).",
+      "The probability interpretation additionally needs $S\\ge 0$, supplied by the positivity fields $m>0$, $\\omega>0$, $\\hbar>0$ of the model (`FCPOIS.DisplacedEqualFrequencyModel.S_nonneg`).",
+      "No temperature, thermal population, mode mixing or Duschinsky rotation is assumed; none of these occurs in the card's statement."
+    ],
+    "summary_zh": "主定理证明卡片的精确求和定则：Franck–Condon 强度构成归一化分布，$\\sum_{v=0}^{\\infty}P_v=1$。它由 mathlib 的指数级数与 $e^{-S}e^{S}=1$ 推出，而不是定义展开；配套的均值、方差与生成函数恒等式在 `FCPOIS.fcIntensity_tsum_mean`、`FCPOIS.fcIntensity_tsum_variance`、`FCPOIS.fcIntensity_generating` 中给出。",
+    "summary_en": "The main theorem proves the card's exact sum rule: the Franck–Condon intensities form a normalized distribution, $\\sum_{v=0}^{\\infty}P_v=1$. It is derived from mathlib's exponential series and $e^{-S}e^{S}=1$, not by unfolding a definition; the companion mean, variance and generating-function identities are `FCPOIS.fcIntensity_tsum_mean`, `FCPOIS.fcIntensity_tsum_variance` and `FCPOIS.fcIntensity_generating`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "卡片：初始态为振动基态、末态振动量子数为 $v=0,1,\\ldots$ 时，Franck–Condon 强度为 $P_v=|\\langle v'|0\\rangle|^2=e^{-S}S^v/v!$。",
+      "card_statement_en": "The card: for an initial vibrational ground state and final vibrational quantum number $v=0,1,\\ldots$, the Franck–Condon intensity is $P_v=|\\langle v'|0\\rangle|^2=e^{-S}S^v/v!$.",
+      "lean_declaration": "FCPOIS.fcIntensity",
+      "mapping_zh": "`FCPOIS.fcIntensity S v` 定义为 $e^{-S}S^v/v!$，逐字对应卡片的 Poisson 形式；$S$ 是 Huang–Rhys 因子，$v$ 取 $\\mathbb{N}$。强度作为模方直接建模，重叠振幅的相位不出现。",
+      "mapping_en": "`FCPOIS.fcIntensity S v` is defined as $e^{-S}S^v/v!$, matching the card's Poisson form literally; $S$ is the Huang–Rhys factor and $v$ ranges over $\\mathbb{N}$. The intensity is modelled directly as a squared modulus, so the phase of the overlap amplitude does not appear."
+    },
+    {
+      "card_statement_zh": "卡片：$\\sum_{v=0}^{\\infty}P_v=1$。",
+      "card_statement_en": "The card: $\\sum_{v=0}^{\\infty}P_v=1$.",
+      "lean_declaration": "FCPOIS.fcIntensity_tsum_sum",
+      "mapping_zh": "`FCPOIS.fcIntensity_tsum_sum` 断言 $\\sum' v, \\,$ `fcIntensity S v` $=1$。证明先由 `FCPOIS.hasSum_fcIntensity` 得到 HasSum 形式，再用 `HasSum.tsum_eq` 转成 `tsum` 等式；不依赖任何未陈述前提。",
+      "mapping_en": "`FCPOIS.fcIntensity_tsum_sum` asserts $\\sum' v, \\,$ `fcIntensity S v` $=1$. The proof first obtains the `HasSum` form in `FCPOIS.hasSum_fcIntensity` and converts it with `HasSum.tsum_eq`; no unstated premise is used."
+    },
+    {
+      "card_statement_zh": "卡片：$\\sum_v vP_v=S$。",
+      "card_statement_en": "The card: $\\sum_v vP_v=S$.",
+      "lean_declaration": "FCPOIS.fcIntensity_tsum_mean",
+      "mapping_zh": "`FCPOIS.fcIntensity_tsum_mean` 断言 $\\sum' v,\\, \\uparrow v \\cdot$ `fcIntensity S v` $=S$，即平均振动激发数等于 Huang–Rhys 因子；由位移恒等式 `FCPOIS.fcIntensity_succ_mul` 与归一化推出。",
+      "mapping_en": "`FCPOIS.fcIntensity_tsum_mean` asserts $\\sum' v,\\, \\uparrow v \\cdot$ `fcIntensity S v` $=S$, i.e. the mean vibrational excitation equals the Huang–Rhys factor; it follows from the shift identity `FCPOIS.fcIntensity_succ_mul` and the normalization."
+    },
+    {
+      "card_statement_zh": "卡片：$\\sum_v(v-S)^2P_v=S$。",
+      "card_statement_en": "The card: $\\sum_v(v-S)^2P_v=S$.",
+      "lean_declaration": "FCPOIS.fcIntensity_tsum_variance",
+      "mapping_zh": "`FCPOIS.fcIntensity_tsum_variance` 断言 $\\sum' v,\\,(\\uparrow v-S)^2\\cdot$ `fcIntensity S v` $=S$；由二阶矩 `FCPOIS.fcIntensity_tsum_secondMoment`、均值与归一化线性组合得到，方差因此等于均值（`FCPOIS.fcIntensity_variance_eq_mean`）。",
+      "mapping_en": "`FCPOIS.fcIntensity_tsum_variance` asserts $\\sum' v,\\,(\\uparrow v-S)^2\\cdot$ `fcIntensity S v` $=S$; it is obtained by combining the second moment `FCPOIS.fcIntensity_tsum_secondMoment`, the mean and the normalization, so the variance equals the mean (`FCPOIS.fcIntensity_variance_eq_mean`)."
+    },
+    {
+      "card_statement_zh": "卡片：生成函数为 $\\sum_vP_vz^v=e^{S(z-1)}$。",
+      "card_statement_en": "The card: the generating function is $\\sum_vP_vz^v=e^{S(z-1)}$.",
+      "lean_declaration": "FCPOIS.fcIntensity_generating",
+      "mapping_zh": "`FCPOIS.fcIntensity_generating` 断言对任意实数 $z$、$S$ 有 $\\sum' v,\\,$ `fcIntensity S v` $\\cdot z^v = e^{S(z-1)}$。它是 `FCPOIS.hasSum_fcIntensity_mul_pow` 的 `tsum` 形式；在 $z=1$ 处回落到求和定则（`FCPOIS.fcIntensity_sum_of_generating`）。",
+      "mapping_en": "`FCPOIS.fcIntensity_generating` asserts that for every real $z$ and $S$, $\\sum' v,\\,$ `fcIntensity S v` $\\cdot z^v = e^{S(z-1)}$. It is the `tsum` form of `FCPOIS.hasSum_fcIntensity_mul_pow` and reduces to the sum rule at $z=1$ (`FCPOIS.fcIntensity_sum_of_generating`)."
+    },
+    {
+      "card_statement_zh": "卡片：无量纲位移由 $S=\\lambda/(\\hbar\\omega)=m\\omega(\\Delta q)^2/(2\\hbar)$ 刻画，其中 $\\lambda$ 为重组能。",
+      "card_statement_en": "The card: the dimensionless displacement is characterized by $S=\\lambda/(\\hbar\\omega)=m\\omega(\\Delta q)^2/(2\\hbar)$, where $\\lambda$ is the reorganization energy.",
+      "lean_declaration": "FCPOIS.DisplacedEqualFrequencyModel.huangRhys_displays_agree",
+      "mapping_zh": "`FCPOIS.huangRhysFromGeometry` 与 `FCPOIS.huangRhysFromReorganization` 分别实现卡片两个显示；`FCPOIS.DisplacedEqualFrequencyModel.S_eq_lambda_div` 在 $\\lambda=m\\omega^2(\\Delta q)^2/2$（`reorganizationEnergy`）下证明 $S=\\lambda/(\\hbar\\omega)$，`huangRhys_displays_agree` 把两式对齐，`tsum_mean_eq_geometry` 与 `tsum_mean_eq_reorganization` 把均值分别写成两种显示。",
+      "mapping_en": "`FCPOIS.huangRhysFromGeometry` and `FCPOIS.huangRhysFromReorganization` implement the card's two displays; `FCPOIS.DisplacedEqualFrequencyModel.S_eq_lambda_div` proves $S=\\lambda/(\\hbar\\omega)$ with $\\lambda=m\\omega^2(\\Delta q)^2/2$ (`reorganizationEnergy`), `huangRhys_displays_agree` aligns the two formulas, and `tsum_mean_eq_geometry` and `tsum_mean_eq_reorganization` write the mean in each display."
+    },
+    {
+      "card_statement_zh": "卡片：这些结论要求等频谐振面、无模式混合且仅有平衡位置位移；频率改变或 Duschinsky 转动需采用其他重叠模型。",
+      "card_statement_en": "The card: these results require equal-frequency harmonic surfaces, no mode mixing and a purely displaced equilibrium; different frequencies or Duschinsky rotation require a different overlap model.",
+      "lean_declaration": "FCPOIS.DisplacedEqualFrequencyModel",
+      "mapping_zh": "结构 `FCPOIS.DisplacedEqualFrequencyModel` 把等频（共享 `ω`）、谐振（模型类）、纯位移（`Δq`）与单模（无模式混合）编码为字段与类型；正性字段 `mass_pos`、`omega_pos` 是普通结构字段，并配 `hbar_pos`、`S_nonneg` 等投影。频率不同或 Duschinsky 转动不在模型内，故不在本工件结论范围内。",
+      "mapping_en": "The structure `FCPOIS.DisplacedEqualFrequencyModel` encodes equal frequency (shared `ω`), harmonic surfaces (the model class), pure displacement (`Δq`) and a single mode (no mode mixing) as fields and types; the positivity fields `mass_pos` and `omega_pos` are ordinary structure fields with projections such as `hbar_pos` and `S_nonneg`. Different frequencies or Duschinsky rotation lie outside the model and hence outside the scope of this artifact."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "FCPOIS.nt_delta_at_zero",
+      "kind": "boundary_witness",
+      "detail_zh": "取 $S=0$：$P_0=1$ 且对所有 $v$ 有 $P_{v+1}=0$，强度退化为 $v=0$ 处的 δ 分布。此时求和定则平凡成立（均值与方差均为 $0$），因此一般结论必须在 $S\\neq 0$ 处另行验证——这正说明 `nt_values_at_two` 与 `nt_unit_mean_variance` 的必要性。",
+      "detail_en": "At $S=0$: $P_0=1$ and $P_{v+1}=0$ for every $v$, so the intensities collapse to a delta distribution at $v=0$. The sum rule then holds trivially (and mean and variance vanish), which is exactly why the general statements must also be checked away from $S=0$, as done in `nt_values_at_two` and `nt_unit_mean_variance`."
+    },
+    {
+      "check": "FCPOIS.nt_values_at_two",
+      "kind": "numeric_witness",
+      "detail_zh": "取 $S=2$：算出 $P_0=e^{-2}$、$P_1=2e^{-2}$、$P_2=2e^{-2}$，三个值互不相等且分布在多个振动能级上，说明 Poisson 包络确实依赖 $S$ 而非常数或单点分布；这些数值不是定义展开，而是对定义做算术求值。",
+      "detail_en": "At $S=2$: $P_0=e^{-2}$, $P_1=2e^{-2}$ and $P_2=2e^{-2}$; the three values differ and are spread over several vibrational levels, showing that the Poisson envelope genuinely depends on $S$ rather than being constant or concentrated at one level. These are arithmetic evaluations of the definition, not definitional unfoldings."
+    },
+    {
+      "check": "FCPOIS.nt_unit_mean_variance",
+      "kind": "numeric_witness",
+      "detail_zh": "取 $S=1$：均值与方差都等于 $1$（$\\sum_v vP_v=1$ 且 $\\sum_v(v-1)^2P_v=1$）。这是卡片“Huang–Rhys 因子同时控制平均振动激发数与谱带包络”的具体实例，也说明均值与方差两条恒等式都不是空洞等式。",
+      "detail_en": "At $S=1$: the mean and the variance both equal $1$ ($\\sum_v vP_v=1$ and $\\sum_v(v-1)^2P_v=1$). This is a concrete instance of the card's statement that the Huang–Rhys factor controls both the mean vibrational excitation and the spectral envelope, and it shows that neither the mean nor the variance identity is vacuous."
+    },
+    {
+      "check": "FCPOIS.nt_probability_strict",
+      "kind": "satisfiability_witness",
+      "detail_zh": "取 $S=2$：$0<P_0=e^{-2}<1$，因此概率解释 $0\\le P_v\\le 1$ 的上下界都可实际达到而非空洞约束；结合 `FCPOIS.fcIntensity_pos`（$S>0$ 时所有 $P_v>0$）与 `FCPOIS.fcIntensity_le_one`，说明概率解释的所有前提同时可满足。",
+      "detail_en": "At $S=2$: $0<P_0=e^{-2}<1$, so both bounds of the probability interpretation $0\\le P_v\\le 1$ are actually attained rather than vacuous; together with `FCPOIS.fcIntensity_pos` (all $P_v>0$ for $S>0$) and `FCPOIS.fcIntensity_le_one` this shows that all hypotheses of the probability interpretation are simultaneously satisfiable."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "把卡片的 $P_v=e^{-S}S^v/v!$ 实现为定义 `FCPOIS.fcIntensity`，而不是把重叠积分当作前提字段。卡片把该式作为 Franck–Condon 强度本身陈述，因此把它作为定义最忠实；是否从 Hermite 本征函数推导该式被记录为 `premise_gaps` 第 1 项，而不是藏在结构里。",
+      "decision_en": "Implement the card's $P_v=e^{-S}S^v/v!$ as the definition `FCPOIS.fcIntensity` rather than as a hypothesis field. The card states this formula as the Franck–Condon intensity itself, so treating it as the definition is the most faithful choice; whether to derive it from Hermite eigenfunctions is recorded as `premise_gaps` item 1 rather than hidden in a structure."
+    },
+    {
+      "decision_zh": "把 $S$ 的两种显示实现为两个独立定义 `huangRhysFromGeometry` 与 `huangRhysFromReorganization`，再证明它们在 $\\lambda=m\\omega^2(\\Delta q)^2/2$ 下相等，而不是直接取其中一个为定义。这样卡片两条显示都是可见接口，关系分析可以分别引用。",
+      "decision_en": "Implement the two displays of $S$ as separate definitions `huangRhysFromGeometry` and `huangRhysFromReorganization` and then prove they agree under $\\lambda=m\\omega^2(\\Delta q)^2/2$, rather than silently taking one as the definition. Both card displays are thus visible interfaces that a relation analysis can cite separately."
+    },
+    {
+      "decision_zh": "用普通结构 `FCPOIS.DisplacedEqualFrequencyModel` 承载质量与频率的正性，并显式导出 `hbar_pos`、`S_nonneg` 等投影与实例化定理；没有使用 typeclass 隐藏假设。$\\hbar$ 由 kernel 的 `PhysicalConstants.h` 按 $\\hbar=h/(2\\pi)$ 导出，避免硬编码浮点常数。",
+      "decision_en": "Carry the positivity of mass and frequency in the ordinary structure `FCPOIS.DisplacedEqualFrequencyModel` and export the projections such as `hbar_pos` and `S_nonneg` together with instantiation lemmas; no assumption is hidden in a typeclass. $\\hbar$ is derived from the kernel's `PhysicalConstants.h` via $\\hbar=h/(2\\pi)$, avoiding hard-coded floating-point constants."
+    },
+    {
+      "decision_zh": "均值与方差用级数位移恒等式（`FCPOIS.fcIntensity_succ_mul`、`FCPOIS.fcIntensity_two_succ_mul`）证明，而不是对生成函数求导。这条路线只需 mathlib 的 `hasSum_nat_add_iff` 与 `HasSum` 运算，避免引入逐项求导所需的额外收敛性假设。",
+      "decision_en": "Prove the mean and variance through series shift identities (`FCPOIS.fcIntensity_succ_mul`, `FCPOIS.fcIntensity_two_succ_mul`) rather than by differentiating the generating function. This route needs only mathlib's `hasSum_nat_add_iff` and `HasSum` operations, avoiding extra convergence hypotheses required for term-by-term differentiation."
+    }
+  ],
+  "units_conventions_zh": "SI 单位。Huang–Rhys 因子 $S$ 无量纲；$S=\\lambda/(\\hbar\\omega)=m\\omega(\\Delta q)^2/(2\\hbar)$，其中 $m$ 用 kg、$\\omega$ 用 rad/s、$\\Delta q$ 用 m、$\\lambda$ 用 J、$\\hbar$ 用 J·s。本工件的 $\\hbar$ 由共享 kernel 接口 `ChemLean.Kernel.PhysicalConstants` 的 Planck 常数 $h$ 按 $\\hbar=h/(2\\pi)$ 导出，不硬编码浮点常数。强度 $P_v$ 是无量纲的模方（概率权重），参考态为初始振动基态（零温、无热布居），不需要额外标准态。",
+  "units_conventions_en": "SI units. The Huang–Rhys factor $S$ is dimensionless; $S=\\lambda/(\\hbar\\omega)=m\\omega(\\Delta q)^2/(2\\hbar)$ with $m$ in kg, $\\omega$ in rad/s, $\\Delta q$ in m, $\\lambda$ in J and $\\hbar$ in J·s. The artifact derives $\\hbar$ from the Planck constant $h$ of the shared kernel interface `ChemLean.Kernel.PhysicalConstants` via $\\hbar=h/(2\\pi)$, hard-coding no floating-point constant. The intensity $P_v$ is a dimensionless squared modulus (probability weight), and the reference state is the initial vibrational ground state (zero temperature, no thermal population), so no additional standard state is needed.",
+  "limitations_zh": "本工件只证明卡片给出的 Poisson 强度形式的四条恒等式及其直接概率推论；不从头推导谐振子重叠积分，不证明 Condon 近似下电子跃迁偶极矩的因子化，也不给出跃迁强度的绝对标度（只给出相对分布与归一化）。不建模 Duschinsky 转动、频率改变、多模耦合、非谐修正、转动结构、电子简并或连续谱；卡片明确指出这些情形需要其他重叠模型。只处理零温初始振动基态，不做热布居平均。所有结论对任意实数 $S$ 成立，但概率解释限于 $S\\ge 0$。",
+  "limitations_en": "The artifact proves only the four identities of the card's Poisson intensity form and their immediate probability consequences; it does not derive the harmonic-oscillator overlap integral, does not prove the Condon factorization of the electronic transition dipole, and gives no absolute scale for transition strengths (only the relative distribution and its normalization). It models no Duschinsky rotation, frequency change, multimode coupling, anharmonic corrections, rotational structure, electronic degeneracy or continua, which the card explicitly says require other overlap models. Only the zero-temperature initial vibrational ground state is treated, with no thermal averaging. All results hold for any real $S$, but the probability interpretation is restricted to $S\\ge 0$."
+}
