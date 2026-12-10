@@ -1,0 +1,308 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`#print axioms` was run on the main theorem, every auxiliary lemma, both non-triviality witnesses and the card restatements: the output contains only propext, Classical.choice and Quot.sound. The sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full `import Mathlib`.",
+    "audit_zh": "对主定理、全部辅助引理、两个非平凡性见证与卡片重述运行 `#print axioms`，输出只含 propext、Classical.choice、Quot.sound；源文件无 sorry/admit/native_decide/unsafe/自定义 axiom，也没有 `import Mathlib` 全量导入。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "GILLESPIE.totalRate_pos",
+      "GILLESPIE.survival_closed_form",
+      "GILLESPIE.hazard_rate",
+      "GILLESPIE.weights_sum_one",
+      "GILLESPIE.sum_erase_eq",
+      "GILLESPIE.channel_density_eq",
+      "GILLESPIE.channel_integral",
+      "GILLESPIE.absorbing_no_reaction",
+      "GILLESPIE.jump_species"
+    ],
+    "definitions": [
+      "GILLESPIE.totalRate",
+      "GILLESPIE.survival",
+      "GILLESPIE.channelWeight",
+      "GILLESPIE.channelDensity",
+      "GILLESPIE.jump"
+    ],
+    "main_theorems": [
+      "GILLESPIE.exact_next_reaction",
+      "GILLESPIE.card_direct_method_exact",
+      "GILLESPIE.card_waiting_time_exponential",
+      "GILLESPIE.card_hazard_rate",
+      "GILLESPIE.card_channel_weights",
+      "GILLESPIE.card_channel_probability",
+      "GILLESPIE.card_state_update",
+      "GILLESPIE.card_absorbing"
+    ],
+    "nontriviality_checks": [
+      "GILLESPIE.witness_weights",
+      "GILLESPIE.witness_density"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement_en": "Finitely many reaction channels (index type `ι` with `Fintype ι`, nonempty), each with a strictly positive propensity at the fixed state `x`: `a i > 0`.",
+        "statement_zh": "有限个反应通道（指标集 `ι` 满足 `Fintype ι` 且非空），每个通道在固定状态 `x` 上的 propensity 严格为正：`a i > 0`。"
+      },
+      {
+        "id": "A2",
+        "statement_en": "The channel waiting times are independent and exponentially distributed with densities `aᵢ e^{-aᵢ t}` (`t ≥ 0`). Formally this is the product form of the survival function `∏ᵢ e^{-aᵢ t}` and the factorisation of the joint density.",
+        "statement_zh": "各通道的等待时间相互独立且服从指数分布，密度为 `aᵢ e^{-aᵢ t}`（`t ≥ 0`）。形式化中这体现为生存函数的乘积形式 `∏ᵢ e^{-aᵢ t}` 与联合密度的因子分解。"
+      },
+      {
+        "id": "A3",
+        "statement_en": "Propensities do not change between jumps (the state is fixed), so `a` is independent of `t`; after a jump the state is updated by the stoichiometric vector and the propensities are recomputed.",
+        "statement_zh": "两次跳跃之间 propensity 不随时间改变（状态固定），因此 `a` 与 `t` 无关；跳跃后按化学计量向量更新状态并重新计算 propensity。"
+      },
+      {
+        "id": "A4",
+        "statement_en": "The integral step only needs the Bochner integral over `Ioi 0`; `integral_const_mul` and `integral_exp_mul_Ioi` require no extra integrability hypothesis.",
+        "statement_zh": "库仑型的积分交换只需 `∫ t in Ioi 0` 上的 Bochner 积分；`integral_const_mul` 与 `integral_exp_mul_Ioi` 无需额外的可积性假设。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "GILLESPIE.totalRate",
+        "role_en": "the total propensity `A = ∑ᵣ aᵣ(x)` of the card",
+        "role_zh": "总 propensity `A = ∑ᵣ aᵣ(x)`，卡片中的 `A`",
+        "signature": "GILLESPIE.totalRate [Fintype ι] (a : ι → ℝ) : ℝ := ∑ i, a i",
+        "units_en": "1/time (a rate)",
+        "units_zh": "1/时间（速率的量纲）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "GILLESPIE.survival",
+        "role_en": "survival function of the minimum waiting time, `Pr(T > t) = ∏ᵢ e^{-aᵢ t}`",
+        "role_zh": "最小等待时间的生存函数 `Pr(T > t) = ∏ᵢ e^{-aᵢ t}`",
+        "signature": "GILLESPIE.survival [Fintype ι] (a : ι → ℝ) (t : ℝ) : ℝ := ∏ i, Real.exp (-(a i * t))",
+        "units_en": "dimensionless (a probability)",
+        "units_zh": "无量纲（概率）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "GILLESPIE.channelWeight",
+        "role_en": "the channel selection probability `aⱼ/A`",
+        "role_zh": "通道选择概率 `aⱼ/A`",
+        "signature": "GILLESPIE.channelWeight [Fintype ι] (a : ι → ℝ) (j : ι) : ℝ := a j / totalRate a",
+        "units_en": "dimensionless (a probability)",
+        "units_zh": "无量纲（概率）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "GILLESPIE.channelDensity",
+        "role_en": "joint density of 'channel `j` fires at time `t`', `aⱼ e^{-aⱼ t} ∏_{i≠j} e^{-aᵢ t}`",
+        "role_zh": "「通道 j 在时刻 t 触发」的联合密度 `aⱼ e^{-aⱼ t} ∏_{i≠j} e^{-aᵢ t}`",
+        "signature": "GILLESPIE.channelDensity [Fintype ι] [DecidableEq ι] (a : ι → ℝ) (j : ι) (t : ℝ) : ℝ := a j * Real.exp (-(a j * t)) * ∏ i ∈ Finset.univ.erase j, Real.exp (-(a i * t))",
+        "units_en": "1/time",
+        "units_zh": "1/时间"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "GILLESPIE.jump",
+        "role_en": "state update `x ↦ x + νⱼ`, reusing the kernel's `ReactionStoichiometry.coeff` as the stoichiometric change vector",
+        "role_zh": "状态更新 `x ↦ x + νⱼ`，直接复用内核 `ReactionStoichiometry.coeff` 作为化学计量变化向量",
+        "signature": "GILLESPIE.jump {Species} (S : ChemLean.Kernel.ReactionStoichiometry Species) (x : Species → ℝ) : Species → ℝ := fun i => x i + S.coeff i",
+        "units_en": "same dimension as `x`",
+        "units_zh": "组分量的量纲（与 `x` 相同）"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "GILLESPIE.exact_next_reaction",
+        "proof_type_en": "The five conjuncts come from: `Real.exp_sum` turning the product into `exp(-A t)` (with `Finset.sum_neg_distrib`/`Finset.sum_mul` rearranging the sum), the chain rule giving `S' = -A S`, `Finset.sum_div` giving total weight one, `sum_erase_eq`+`Real.exp_add` factorising the joint density, and `integral_const_mul`+`integral_exp_mul_Ioi` evaluating the integral as `aⱼ/A`.",
+        "proof_type_zh": "五个合取项分别由：`Real.exp_sum` 把乘积化成 `exp(-A t)`（`Finset.sum_neg_distrib`+`Finset.sum_mul` 重排求和）、链式法则给出 `S' = -A S`、`Finset.sum_div` 给出权重和为 1、`sum_erase_eq`+`Real.exp_add` 给出联合密度因子化、`integral_const_mul`+`integral_exp_mul_Ioi` 给出积分等于 `aⱼ/A`。",
+        "signature": "GILLESPIE.exact_next_reaction [Fintype ι] [DecidableEq ι] (a : ι → ℝ) [Nonempty ι] (hpos : ∀ i, 0 < a i) (j : ι) : (∀ t, survival a t = Real.exp (-(totalRate a * t))) ∧ (∀ t, HasDerivAt (survival a) (-(totalRate a) * survival a t) t) ∧ (∑ k, channelWeight a k = 1) ∧ (∀ t, channelDensity a j t = channelWeight a j * (totalRate a * Real.exp (-(totalRate a * t)))) ∧ (∫ t in Set.Ioi 0, channelDensity a j t = channelWeight a j)"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2"
+        ],
+        "name": "GILLESPIE.card_waiting_time_exponential",
+        "proof_type_en": "Direct restatement of `survival_closed_form`: apply `Real.exp_sum` to the product of exponentials and rearrange the exponent into `-(∑ aᵢ) t`.",
+        "proof_type_zh": "`survival_closed_form` 的直接重述：对 `exp` 的乘积使用 `Real.exp_sum`，再把指数里的和重排成 `-(∑ aᵢ) t`。",
+        "signature": "GILLESPIE.card_waiting_time_exponential [Fintype ι] [DecidableEq ι] (a : ι → ℝ) (t : ℝ) : survival a t = Real.exp (-(totalRate a * t))"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2"
+        ],
+        "name": "GILLESPIE.card_hazard_rate",
+        "proof_type_en": "Differentiate the closed form `exp(-A t)` (`HasDerivAt.exp` composed with a linear inner function), then rewrite back through the closed form of `survival`.",
+        "proof_type_zh": "由闭式 `exp(-A t)` 求导（`HasDerivAt.exp` 复合线性内函数），再按 `survival` 的闭式回写。",
+        "signature": "GILLESPIE.card_hazard_rate [Fintype ι] [DecidableEq ι] (a : ι → ℝ) (t : ℝ) : HasDerivAt (survival a) (-(totalRate a) * survival a t) t"
+      },
+      {
+        "explicit_assumptions": [
+          "A1"
+        ],
+        "name": "GILLESPIE.card_channel_weights",
+        "proof_type_en": "`Finset.sum_div` turns `∑ aⱼ/A` into `(∑ aⱼ)/A`, and `totalRate_pos` gives `A ≠ 0` for `div_self`.",
+        "proof_type_zh": "`Finset.sum_div` 把 `∑ aⱼ/A` 化为 `(∑ aⱼ)/A`，再用 `totalRate_pos` 得 `A ≠ 0` 与 `div_self`。",
+        "signature": "GILLESPIE.card_channel_weights [Fintype ι] [DecidableEq ι] (a : ι → ℝ) [Nonempty ι] (hpos : ∀ i, 0 < a i) : ∑ j, channelWeight a j = 1"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "GILLESPIE.card_channel_probability",
+        "proof_type_en": "`channel_density_eq` reduces the joint density to `aⱼ e^{-A t}`; `integral_const_mul` pulls out the constant, `integral_exp_mul_Ioi` gives `∫₀^∞ e^{-A t} = 1/A`, and `field_simp` finishes.",
+        "proof_type_zh": "先由 `channel_density_eq` 把联合密度化为 `aⱼ e^{-A t}`，再 `integral_const_mul` 提出常数、`integral_exp_mul_Ioi` 给出 `∫₀^∞ e^{-A t} = 1/A`，最后 `field_simp` 收尾。",
+        "signature": "GILLESPIE.card_channel_probability [Fintype ι] [DecidableEq ι] (a : ι → ℝ) [Nonempty ι] (hpos : ∀ i, 0 < a i) (j : ι) : ∫ t in Set.Ioi 0, channelDensity a j t = channelWeight a j"
+      },
+      {
+        "explicit_assumptions": [
+          "A3"
+        ],
+        "name": "GILLESPIE.card_state_update",
+        "proof_type_en": "Unfolding the definition of `jump` (`rfl`), aligning the card's state update with the kernel stoichiometric vector.",
+        "proof_type_zh": "`jump` 的定义展开（`rfl`），把卡片的状态更新与内核化学计量向量对上。",
+        "signature": "GILLESPIE.card_state_update {Species} (S : ChemLean.Kernel.ReactionStoichiometry Species) (x : Species → ℝ) (i : Species) : jump S x i = x i + S.coeff i"
+      },
+      {
+        "explicit_assumptions": [
+          "A1"
+        ],
+        "name": "GILLESPIE.card_absorbing",
+        "proof_type_en": "`Finset.sum_eq_zero_iff_of_nonneg` turns `∑ aᵢ = 0` into vanishing of every term.",
+        "proof_type_zh": "`Finset.sum_eq_zero_iff_of_nonneg` 把 `∑ aᵢ = 0` 化为逐项为零。",
+        "signature": "GILLESPIE.card_absorbing [Fintype ι] [DecidableEq ι] (a : ι → ℝ) (hnonneg : ∀ i, 0 ≤ a i) (h : totalRate a = 0) : ∀ i, a i = 0"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "finite index type of the reaction channels (`Fintype ι`, `DecidableEq ι`; nonempty for the main theorem)",
+        "constraint_zh": "反应通道的有限指标类型（`Fintype ι`、`DecidableEq ι`，主定理要求非空）",
+        "name": "ι",
+        "type": "Type"
+      },
+      {
+        "constraint_en": "propensity `aᵢ(x)`; the main theorem requires `0 < a i`",
+        "constraint_zh": "propensity `aᵢ(x)`，主定理要求 `0 < a i`",
+        "name": "a",
+        "type": "ι → ℝ"
+      },
+      {
+        "constraint_en": "time; the survival function and density are interpreted on `t ≥ 0`",
+        "constraint_zh": "时间，生存函数与密度在 `t ≥ 0` 上解释",
+        "name": "t",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "the selected reaction channel",
+        "constraint_zh": "被选中的反应通道",
+        "name": "j",
+        "type": "ι"
+      },
+      {
+        "constraint_en": "kernel stoichiometry record; `S.coeff` is `νⱼ`",
+        "constraint_zh": "内核的化学计量记录，`S.coeff` 即 `νⱼ`",
+        "name": "S",
+        "type": "ChemLean.Kernel.ReactionStoichiometry Species"
+      }
+    ],
+    "units_conventions_en": "Propensities and the total rate are in 1/time; the survival function and channel weights are dimensionless; the joint density is in 1/time; the state update keeps the species units of `x` and `S.coeff`. The formalization is purely symbolic over ℝ and introduces no new unit convention.",
+    "units_conventions_zh": "propensity 与总速率用 1/时间；生存函数与通道权重无量纲；联合密度为 1/时间；状态更新沿用 `x` 与 `S.coeff` 的组分单位。形式化在实数 ℝ 上纯符号进行，不引入任何新单位约定。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Stoichiometry"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "GILLESPIE",
+  "primary_declaration": "GILLESPIE.exact_next_reaction",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "GILLESPIE.totalRate",
+    "GILLESPIE.survival",
+    "GILLESPIE.channelWeight",
+    "GILLESPIE.channelDensity",
+    "GILLESPIE.jump"
+  ],
+  "relation_relevant_results": [
+    "GILLESPIE.exact_next_reaction",
+    "GILLESPIE.card_direct_method_exact",
+    "GILLESPIE.card_waiting_time_exponential",
+    "GILLESPIE.card_hazard_rate",
+    "GILLESPIE.card_channel_weights",
+    "GILLESPIE.card_channel_probability"
+  ],
+  "self_check": {
+    "command": "lake build Theory && lake env lean audit.lean",
+    "commands": [
+      "lake build Theory",
+      "lake env lean audit.lean"
+    ],
+    "exit_code": 0,
+    "result_en": "`lake build Theory` succeeds; the `#print axioms` output of `audit.lean` contains only the three standard axioms; all warnings are mathlib module-system import hints and unused-section-variable notices and do not affect correctness.",
+    "result_zh": "`lake build Theory` 成功；`audit.lean` 的 `#print axioms` 输出仅含三条标准公理；warning 全部是 mathlib module-system 导入提示与未使用 section 变量提示，不影响正确性。",
+    "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; the files import `Mathlib.Analysis.SpecialFunctions.Exp`, `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` and a few tactic modules on demand, and the kernel module `ChemLean.Kernel.Stoichiometry` only.",
+    "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0、mathlib v4.36.0；按需导入 `Mathlib.Analysis.SpecialFunctions.Exp`、`Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` 与若干 tactic 模块，内核模块只导入 `ChemLean.Kernel.Stoichiometry`。",
+    "warnings": 12
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "6fc7e0e7eaf91f30c7d430a4019315f79cfa5893278ed7fbc7177d6e1b0b2f38",
+  "theory_no": "TH-000131",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

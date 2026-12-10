@@ -1,0 +1,176 @@
+{
+ "premise_gaps": [
+  {
+   "category": "applicability",
+   "resolution": "open",
+   "source": "agent",
+   "affected_results": [
+    "GILLESPIE.exact_next_reaction",
+    "GILLESPIE.card_direct_method_exact"
+   ],
+   "description_zh": "卡片声称「重复抽样生成精确连续时间 Markov 链轨道」，本工件只形式化单步的下一反应律（等待时间、通道、联合密度、状态更新），没有把整条轨迹与迭代构造形式化：那需要概率空间上的 Markov 链语义（轨迹 σ-代数、转移核的复合），超出卡片陈述的统计内容。",
+   "description_en": "The card claims that iterating the sampler generates exact continuous-time Markov-chain paths. This artifact formalizes only the single-step next-reaction law (waiting time, channel, joint density, state update); the trajectory and its iteration are not formalized, which would need Markov-chain semantics on a probability space (trajectory σ-algebra, composition of transition kernels) beyond the statistical content of the card statement."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "card",
+   "affected_results": [
+    "GILLESPIE.survival_closed_form",
+    "GILLESPIE.channel_density_eq"
+   ],
+   "description_zh": "「各通道时钟相互独立」在卡片中是必要假设。形式化把它落成生存函数的乘积形式与联合密度的因子分解（假设 A2），并未从独立随机变量构造中推出乘积形式；独立性因此是条件性前提而非定理。",
+   "description_en": "'The competing clocks are independent' is an essential hypothesis in the card. The formalization encodes it as the product form of the survival function and the factorisation of the joint density (assumption A2) and does not derive the product form from a construction of independent random variables; independence is therefore a conditional premise, not a theorem."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "card",
+   "affected_results": [
+    "GILLESPIE.exact_next_reaction"
+   ],
+   "description_zh": "「跳跃间 propensity 不变」是另一必要假设（A3）：形式化把 `a` 当作与 `t` 无关的固定函数，状态更新只以 `x ↦ x + νⱼ` 出现；把 `a` 依赖状态 `x` 的完整反馈（每次跳跃后重算 propensity）未形式化为一条定理。",
+   "description_en": "'Propensities are time-invariant between jumps' is another essential hypothesis (A3): the formalization treats `a` as a fixed function independent of `t`, and the state update appears only as `x ↦ x + νⱼ`; the full feedback in which `a` depends on the state `x` and is recomputed after each jump is not formalized as a theorem."
+  },
+  {
+   "category": "applicability",
+   "resolution": "open",
+   "source": "agent",
+   "affected_results": [
+    "GILLESPIE.absorbing_no_reaction"
+   ],
+   "description_zh": "「吸收态 `A = 0` 不再发生反应」被形式化为「`A = 0` 时每个 propensity 为零」；严格意义上的「不再发生反应」涉及无事件轨迹的概率，本工件未涉及。",
+   "description_en": "'An absorbing state with `A = 0` produces no further reaction' is formalized as 'when `A = 0` every propensity vanishes'; the strict statement about the probability of an event-free trajectory is not treated here."
+  }
+ ],
+ "formalization_kind": "substantive",
+ "main_result": {
+  "declaration": "GILLESPIE.exact_next_reaction",
+  "kind": "substantive",
+  "assumptions_zh": [
+   "有限非空通道集与正 propensity（A1）",
+   "各通道等待时间独立且指数分布（A2）",
+   "跳跃间 propensity 不变（A3）",
+   "积分交换只需 Bochner 积分（A4）"
+  ],
+  "assumptions_en": [
+   "finitely many nonempty channels with positive propensities (A1)",
+   "independent exponential waiting times per channel (A2)",
+   "propensities time-invariant between jumps (A3)",
+   "the integral step needs only the Bochner integral (A4)"
+  ],
+  "summary_zh": "主定理 `GILLESPIE.exact_next_reaction` 同时给出 Gillespie 直接法的五个精确统计事实：① 生存函数闭式 `∏ᵢ e^{-aᵢ t} = e^{-A t}`（指数最小律）；② 其导数 `S' = -A S`，即常数风险率等于总 propensity；③ 通道权重 `aⱼ/A` 构成概率向量（和为 1）；④ 联合密度因子分解 `aⱼ e^{-aᵢ t} ∏_{i≠j} e^{-aᵢ t} = (aⱼ/A)(A e^{-A t})`，即等待时间与通道独立、通道条件概率恒为 `aⱼ/A`；⑤ 联合密度的积分等于 `aⱼ/A`。此外 `card_state_update` 把状态更新与内核化学计量向量 `νⱼ` 对齐，`card_absorbing` 给出 `A = 0 ⇒ 所有 propensity 为零`。所有结论在实数上纯符号成立，不依赖时间离散化。",
+  "summary_en": "The main theorem `GILLESPIE.exact_next_reaction` states the five exact statistical facts behind the Gillespie direct method: (i) the closed survival form `∏ᵢ e^{-aᵢ t} = e^{-A t}` (exponential minimum law); (ii) its derivative `S' = -A S`, i.e. a constant hazard equal to the total propensity; (iii) the channel weights `aⱼ/A` form a probability vector (sum one); (iv) the joint density factorises, `aⱼ e^{-aⱼ t} ∏_{i≠j} e^{-aᵢ t} = (aⱼ/A)(A e^{-A t})`, so the waiting time and the channel are independent and the conditional channel probability is constantly `aⱼ/A`; (v) the integral of the joint density equals `aⱼ/A`. In addition `card_state_update` aligns the state update with the kernel stoichiometric vector `νⱼ`, and `card_absorbing` gives `A = 0 ⇒ all propensities vanish`. Everything holds symbolically over the reals and relies on no time discretisation."
+ },
+ "statement_mapping": [
+  {
+   "lean_declaration": "GILLESPIE.card_waiting_time_exponential",
+   "card_statement_zh": "若独立 `Tᵣ ∼ Exp(aᵣ)`，则 `T = minᵣ Tᵣ ∼ Exp(A)`，即 `Pr(T > t) = e^{-At}`。",
+   "card_statement_en": "If the `Tᵣ ∼ Exp(aᵣ)` are independent, then `T = minᵣ Tᵣ ∼ Exp(A)`, i.e. `Pr(T > t) = e^{-At}`.",
+   "mapping_zh": "`survival a t` 就是乘积形式 `∏ᵢ e^{-aᵢ t}`（即 `Pr(T > t)` 的密度乘积表达），结论把指数化为 `e^{-A t}`，与卡片字面一致。",
+   "mapping_en": "`survival a t` is exactly the product `∏ᵢ e^{-aᵢ t}` (the density-product expression of `Pr(T > t)`), and the conclusion collapses the exponent to `e^{-A t}`, matching the card verbatim."
+  },
+  {
+   "lean_declaration": "GILLESPIE.card_channel_probability",
+   "card_statement_zh": "通道 `j` 取得最小等待时间的概率为 `Pr(Tⱼ = T) = aⱼ/A`。",
+   "card_statement_en": "The probability that channel `j` gives the minimum is `Pr(Tⱼ = T) = aⱼ/A`.",
+   "mapping_zh": "`∫ t in Ioi 0, channelDensity a j t` 是「通道 `j` 在某个时刻触发」的总概率，结论等于 `channelWeight a j = aⱼ/A`。",
+   "mapping_en": "`∫ t in Ioi 0, channelDensity a j t` is the total probability that channel `j` fires at some time, and the conclusion is `channelWeight a j = aⱼ/A`."
+  },
+  {
+   "lean_declaration": "GILLESPIE.channel_density_eq",
+   "card_statement_zh": "等待时间与所选通道相互独立：联合密度是「通道权重」乘「等待时间密度」。",
+   "card_statement_en": "The waiting time and the selected channel are independent: the joint density is the channel weight times the density of the waiting time.",
+   "mapping_zh": "`channelDensity a j t = (aⱼ/A) · (A e^{-A t})` 就是因子分解式；主定理把这一项与其余四项并列陈述。",
+   "mapping_en": "`channelDensity a j t = (aⱼ/A) · (A e^{-A t})` is exactly the factorisation, and the main theorem states it alongside the other four items."
+  },
+  {
+   "lean_declaration": "GILLESPIE.card_state_update",
+   "card_statement_zh": "状态更新为 `x ↦ x + νⱼ`，`νⱼ` 是化学计量变化向量。",
+   "card_statement_en": "The state update is `x ↦ x + νⱼ`, where `νⱼ` is the stoichiometric change vector.",
+   "mapping_zh": "`jump S x i = x i + S.coeff i`，其中 `S.coeff` 就是内核 `ReactionStoichiometry` 的化学计量向量。",
+   "mapping_en": "`jump S x i = x i + S.coeff i`, where `S.coeff` is the kernel `ReactionStoichiometry` change vector."
+  },
+  {
+   "lean_declaration": "GILLESPIE.card_absorbing",
+   "card_statement_zh": "吸收态有 `A = 0` 且不再发生反应。",
+   "card_statement_en": "Absorbing states have `A = 0` and produce no further reaction.",
+   "mapping_zh": "形式化为「`A = 0` ⇒ 所有 propensity 为零」，即没有任何通道能触发；无事件轨迹的概率陈述见 premise_gaps。",
+   "mapping_en": "Formalized as '`A = 0` ⇒ all propensities vanish', i.e. no channel can fire; the probability statement about event-free trajectories is recorded in premise_gaps."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "GILLESPIE.witness_weights",
+   "kind": "concrete_instance_value",
+   "detail_zh": "两通道例子 `a = (3, 1)`：`channelWeight a2 0 = 3/4`、`channelWeight a2 1 = 1/4`（`norm_num` 求值），说明权重和为 1 的前提可满足且非退化。",
+   "detail_en": "Two-channel example `a = (3, 1)`: `channelWeight a2 0 = 3/4` and `channelWeight a2 1 = 1/4` (evaluated by `norm_num`), so the hypotheses of the weight-sum theorem are satisfiable and non-degenerate."
+  },
+  {
+   "check": "GILLESPIE.witness_density",
+   "kind": "concrete_instance_value",
+   "detail_zh": "同一例子的联合密度：`channelDensity a2 0 t = 3 · e^{-4t}`，与 `a₀ = 3`、`A = 4` 一致，说明因子分解式在主定理的具体实例上取到非平凡值。",
+   "detail_en": "Joint density for the same example: `channelDensity a2 0 t = 3 · e^{-4t}`, consistent with `a₀ = 3` and `A = 4`, so the factorisation takes a non-trivial value on a concrete instance of the main theorem."
+  },
+  {
+   "check": "GILLESPIE.channel_integral",
+   "kind": "analytic_identity",
+   "detail_zh": "积分 `∫₀^∞ aⱼ e^{-A t} dt = aⱼ/A` 需要 `A > 0` 与 `integral_exp_mul_Ioi`，结果依赖参数而非纯定义展开。",
+   "detail_en": "The integral `∫₀^∞ aⱼ e^{-A t} dt = aⱼ/A` needs `A > 0` and `integral_exp_mul_Ioi`; the result depends on the parameters and is not a definitional unfolding."
+  }
+ ],
+ "kernel_gaps": [
+  {
+   "id": "K1",
+   "signature": "GILLESPIE.totalRate : (ι → ℝ) → ℝ",
+   "status": "closed_by_local_definition",
+   "concept_zh": "内核没有 propensity/总速率的记录类型（`Kinetics` 只有 `RateLaw`、`ArrheniusInterface`、`rateConstant`），本工件在本地定义总速率与生存函数，未与内核 `RateLaw` 打通。",
+   "concept_en": "The kernel has no propensity/total-rate record (`Kinetics` only provides `RateLaw`, `ArrheniusInterface`, `rateConstant`); this artifact defines the total rate and survival function locally and does not connect them to the kernel `RateLaw`."
+  },
+  {
+   "id": "K2",
+   "signature": "GILLESPIE.jump : ChemLean.Kernel.ReactionStoichiometry Species → (Species → ℝ) → Species → ℝ",
+   "status": "reused",
+   "concept_zh": "状态更新直接复用内核 `ReactionStoichiometry.coeff` 作为 `νⱼ`，无需新增化学计量结构。",
+   "concept_en": "The state update reuses the kernel `ReactionStoichiometry.coeff` as `νⱼ`; no new stoichiometric structure was added."
+  }
+ ],
+ "definition_decisions": [
+  {
+   "decision_zh": "生存函数取乘积形式 `∏ᵢ e^{-aᵢ t}` 而非概率空间上的 `Pr(T > t)`：卡片本身给出的就是乘积密度，乘积形式使独立性假设可见（A2），且避免引入测度论概率空间。",
+   "decision_en": "The survival function is the product `∏ᵢ e^{-aᵢ t}` rather than `Pr(T > t)` on a probability space: the card itself supplies the product density, the product makes the independence assumption visible (A2), and no measure-theoretic probability space is needed."
+  },
+  {
+   "decision_zh": "通道选择用联合密度 `channelDensity` 表述（`aⱼ e^{-aⱼ t} ∏_{i≠j} e^{-aᵢ t}`），它同时承载「通道概率」与「与时间独立」两条卡片断言；除以总密度即得条件概率 `aⱼ/A`。",
+   "decision_en": "Channel selection is expressed through the joint density `channelDensity` (`aⱼ e^{-aⱼ t} ∏_{i≠j} e^{-aᵢ t}`), which carries both the 'channel probability' and the 'independent of time' assertions of the card; dividing by the total density gives the conditional probability `aⱼ/A`."
+  },
+  {
+   "decision_zh": "`∏_{i≠j}` 用 `Finset.univ.erase j` 实现，因此 `channelDensity` 需要 `DecidableEq ι`；这与 `Fintype` 一起构成最小实例要求。",
+   "decision_en": "`∏_{i≠j}` is implemented with `Finset.univ.erase j`, so `channelDensity` needs `DecidableEq ι`; together with `Fintype` this is the minimal instance requirement."
+  },
+  {
+   "decision_zh": "状态更新复用内核 `ReactionStoichiometry.coeff` 作为 `νⱼ`，不新造化学计量类型，保证 `card_state_update` 与内核语义一致。",
+   "decision_en": "The state update reuses the kernel `ReactionStoichiometry.coeff` as `νⱼ` instead of inventing a new stoichiometric type, so `card_state_update` stays consistent with the kernel semantics."
+  },
+  {
+   "decision_zh": "「无时间离散化」不作为定理陈述（那是对算法实现的性质），而由「闭式指数律 + 精确通道概率」体现：卡片要求的正是这两条统计事实的精确性。",
+   "decision_en": "'No time discretisation' is not stated as a theorem (it is a property of an implementation), but is witnessed by the closed-form exponential law plus the exact channel probability: these are precisely the statistical facts the card requires to be exact."
+  }
+ ],
+ "units_conventions_zh": "propensity 与总速率取 1/时间；生存函数、通道权重无量纲；联合密度 1/时间；状态更新沿用 `x`、`S.coeff` 的组分单位。形式化纯符号，不引入新单位约定。",
+ "units_conventions_en": "Propensities and the total rate are in 1/time; the survival function and channel weights are dimensionless; the joint density is in 1/time; the state update keeps the species units of `x` and `S.coeff`. The formalization is purely symbolic and introduces no new unit convention.",
+ "limitations": [
+  {
+   "limitation_zh": "只形式化单步下一反应律，不含轨迹构造、Markov 链迭代与模拟算法。",
+   "limitation_en": "Only the single-step next-reaction law is formalized; trajectory construction, Markov-chain iteration and the simulation algorithm are not included."
+  },
+  {
+   "limitation_zh": "独立性以乘积密度形式作为假设，未从随机变量构造中导出。",
+   "limitation_en": "Independence enters as a product-density hypothesis and is not derived from a construction of random variables."
+  },
+  {
+   "limitation_zh": "未与内核 `Kinetics.RateLaw`/`ArrheniusInterface` 打通 propensity 的具体形式（如质量作用定律）。",
+   "limitation_en": "The concrete form of the propensity (e.g. mass action) is not connected to the kernel `Kinetics.RateLaw`/`ArrheniusInterface`."
+  }
+ ]
+}
