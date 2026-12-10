@@ -1,0 +1,310 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000088",
+  "theory_version": 3,
+  "statement_hash": "67988818cc716ed7ea7b2898d3481c2d28325191f14e4feb07711d2fafecb73e",
+  "module": "Theory",
+  "namespace": "TRK",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "provisional_definitions": [
+    "TRK.dipoleWeight",
+    "TRK.doubleCommutatorDiag",
+    "TRK.oscillatorStrength",
+    "TRK.trkSum",
+    "TRK.CanonicalCommutator",
+    "TRK.HermitianElements"
+  ],
+  "primary_declaration": "TRK.Card.card_trk_sum_rule",
+  "formalization_kind": "substantive",
+  "declarations": {
+    "definitions": [
+      "TRK.dipoleWeight",
+      "TRK.doubleCommutatorDiag",
+      "TRK.oscillatorStrength",
+      "TRK.trkSum",
+      "TRK.CanonicalCommutator",
+      "TRK.HermitianElements"
+    ],
+    "main_theorems": [
+      "TRK.Card.card_trk_sum_rule",
+      "TRK.Card.card_double_commutator",
+      "TRK.Card.card_trk_total_independent",
+      "TRK.Card.card_trk_isotropic_3d"
+    ],
+    "auxiliary_theorems": [
+      "TRK.trk_sum_rule",
+      "TRK.trkSum_eq",
+      "TRK.double_commutator_diag_eq",
+      "TRK.trk_total_independent",
+      "TRK.trk_isotropic_3d",
+      "TRK.energy_in_joule"
+    ],
+    "nontriviality_checks": [
+      "TRK.witness_two_level",
+      "TRK.witness_truncated_fails"
+    ]
+  },
+  "interface": {
+    "definitions": [
+      {
+        "name": "TRK.dipoleWeight",
+        "signature": "TRK.dipoleWeight (E : Fin N → ℝ) (x : Fin N → Fin N → ℝ) (n : Fin N) : ℝ := ∑ k, (E k - E n) * (x k n) ^ 2",
+        "role_zh": "求和定则核 ∑ₖ (E_k - E_n)|x_kn|²，即对角双对易子的一半；卡片中 ω_kn|x_kn|² 求和去掉常数因子后的对象",
+        "role_en": "Sum-rule kernel ∑ₖ (E_k - E_n)|x_kn|², half the diagonal double commutator; the card's ∑ ω_kn|x_kn|² with the constant factor stripped",
+        "units_zh": "能量乘位置平方（焦耳·米²），经内核 SIUnit.joule 解读能量部分",
+        "units_en": "energy times position squared (joule·m²), the energy part read through the kernel SIUnit.joule",
+        "assumption_ids": [
+          "A1"
+        ]
+      },
+      {
+        "name": "TRK.doubleCommutatorDiag",
+        "signature": "TRK.doubleCommutatorDiag (E : Fin N → ℝ) (x : Fin N → Fin N → ℝ) (n : Fin N) : ℝ := 2 * dipoleWeight E x n",
+        "role_zh": "对角矩阵元 ⟨n|[x̂,[Ĥ,x̂]]|n⟩ = 2∑ₖ (E_k - E_n)|x_kn|²，在能量本征基中计算",
+        "role_en": "Diagonal matrix element ⟨n|[x̂,[Ĥ,x̂]]|n⟩ = 2∑ₖ (E_k - E_n)|x_kn|², computed in the energy eigenbasis",
+        "units_zh": "能量的平方乘位置平方（焦耳²·米²）",
+        "units_en": "energy squared times position squared (joule²·m²)",
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ]
+      },
+      {
+        "name": "TRK.oscillatorStrength",
+        "signature": "TRK.oscillatorStrength (me hbarSq : ℝ) (E : Fin N → ℝ) (x : Fin N → Fin N → ℝ) (k n : Fin N) : ℝ := 2 * me * ((E k - E n) * (x k n) ^ 2) / hbarSq",
+        "role_zh": "跃迁 n → k 的振子强度 f_kn = 2mₑ(E_k - E_n)|x_kn|²/ℏ²；与卡片的 2mₑω_kn|⟨k|x̂|n⟩|²/ℏ 等价（ω = ΔE/ℏ）",
+        "role_en": "Oscillator strength of the transition n → k, f_kn = 2mₑ(E_k - E_n)|x_kn|²/ℏ²; equivalent to the card's 2mₑω_kn|⟨k|x̂|n⟩|²/ℏ since ω = ΔE/ℏ",
+        "units_zh": "无量纲",
+        "units_en": "dimensionless",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ]
+      },
+      {
+        "name": "TRK.trkSum",
+        "signature": "TRK.trkSum (me hbarSq : ℝ) (E : Fin N → ℝ) (x : Fin N → Fin N → ℝ) (n : Fin N) : ℝ := ∑ k, oscillatorStrength me hbarSq E x k n",
+        "role_zh": "从态 n 出发对全部末态求和的振子强度 ∑ₖ f_kn，即求和定则的左边",
+        "role_en": "Total oscillator strength out of state n, ∑ₖ f_kn, the left-hand side of the sum rule",
+        "units_zh": "无量纲",
+        "units_en": "dimensionless",
+        "assumption_ids": [
+          "A1"
+        ]
+      },
+      {
+        "name": "TRK.CanonicalCommutator",
+        "signature": "TRK.CanonicalCommutator (me hbarSq : ℝ) (E : Fin N → ℝ) (x : Fin N → Fin N → ℝ) (n : Fin N) : Prop := doubleCommutatorDiag E x n = hbarSq / me",
+        "role_zh": "正则对易关系给出的输入 ⟨n|[x̂,[Ĥ,x̂]]|n⟩ = ℏ²/mₑ；卡片由此推出求和定则",
+        "role_en": "The canonical-commutator input ⟨n|[x̂,[Ĥ,x̂]]|n⟩ = ℏ²/mₑ from which the card derives the sum rule",
+        "units_zh": "命题，两侧为焦耳²·米²",
+        "units_en": "proposition; both sides carry joule²·m²",
+        "assumption_ids": [
+          "A2"
+        ]
+      },
+      {
+        "name": "TRK.HermitianElements",
+        "signature": "TRK.HermitianElements (x : Fin N → Fin N → ℝ) : Prop := ∀ k n, x n k = x k n",
+        "role_zh": "位置矩阵元的实厄米性 x_nk = x_kn，使双对易子的两个交叉项合并为 2∑(E_k - E_n)|x_kn|²",
+        "role_en": "Real hermiticity of the position matrix elements, x_nk = x_kn, which merges the two cross terms of the double commutator into 2∑(E_k - E_n)|x_kn|²",
+        "units_zh": "命题，无量纲",
+        "units_en": "proposition, dimensionless",
+        "assumption_ids": [
+          "A1"
+        ]
+      }
+    ],
+    "main_results": [
+      {
+        "name": "TRK.Card.card_trk_sum_rule",
+        "signature": "TRK.Card.card_trk_sum_rule {me hbarSq : ℝ} {E : Fin N → ℝ} {x : Fin N → Fin N → ℝ} {n : Fin N} (hme : me ≠ 0) (hh : hbarSq ≠ 0) (hcanon : CanonicalCommutator me hbarSq E x n) : trkSum me hbarSq E x n = 1",
+        "proof_type_zh": "先把 ∑ f_kn 写成 2mₑ·dipoleWeight/ℏ²（Finset.sum_mul 与 Finset.mul_sum 的两次重排），再由 hcanon: 2·dipoleWeight = ℏ²/mₑ 解出 dipoleWeight = ℏ²/(2mₑ)（field_simp + linarith），代回即得 1",
+        "proof_type_en": "First ∑ f_kn is rewritten as 2mₑ·dipoleWeight/ℏ² (two Finset.sum_mul/Finset.mul_sum rearrangements), then hcanon: 2·dipoleWeight = ℏ²/mₑ gives dipoleWeight = ℏ²/(2mₑ) (field_simp + linarith), and substituting back yields 1",
+        "explicit_assumptions_zh": [
+          "完备正交归一本征基与实厄米位置矩阵（A1）",
+          "正则双对易子值 ℏ²/mₑ（A2）",
+          "mₑ ≠ 0、ℏ² ≠ 0（A4）"
+        ],
+        "explicit_assumptions_en": [
+          "complete orthonormal eigenbasis with real hermitian position matrix (A1)",
+          "canonical double-commutator value ℏ²/mₑ (A2)",
+          "mₑ ≠ 0 and ℏ² ≠ 0 (A4)"
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "TRK.Card.card_double_commutator",
+        "signature": "TRK.Card.card_double_commutator {E : Fin N → ℝ} {x : Fin N → Fin N → ℝ} {n : Fin N} (hx : HermitianElements x) : (∑ k, (x n k * ((E k - E n) * x k n) - ((E n - E k) * x n k) * x k n)) = 2 * dipoleWeight E x n",
+        "proof_type_zh": "把 [Ĥ,x̂]_kn = (E_k - E_n)x_kn 代入 ⟨n|[x̂,[Ĥ,x̂]]|n⟩ 的两个交叉项，用厄米性 x_nk = x_kn 与 ring 把每项化为 2(E_k - E_n)x_kn²，再用 Finset.sum_congr 逐项对齐、Finset.mul_sum 提出常数 2",
+        "proof_type_en": "Substituting [Ĥ,x̂]_kn = (E_k - E_n)x_kn into the two cross terms of ⟨n|[x̂,[Ĥ,x̂]]|n⟩, hermiticity x_nk = x_kn and ring reduce each term to 2(E_k - E_n)x_kn², then Finset.sum_congr matches them term by term and Finset.mul_sum factors out the constant 2",
+        "explicit_assumptions_zh": [
+          "能量本征基中的对易子矩阵元（A1）",
+          "位置矩阵的实厄米性（A1）"
+        ],
+        "explicit_assumptions_en": [
+          "commutator matrix elements in the energy eigenbasis (A1)",
+          "real hermiticity of the position matrix (A1)"
+        ],
+        "assumption_ids": [
+          "A1"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "TRK.Card.card_trk_total_independent",
+        "signature": "TRK.Card.card_trk_total_independent {N : ℕ} {me hbarSq : ℝ} (hme : me ≠ 0) (hh : hbarSq ≠ 0) {E : Fin N → Fin N → ℝ} {x : Fin N → Fin N → Fin N → ℝ} {n : Fin N} (hcanon : ∀ i, CanonicalCommutator me hbarSq (E i) (x i) n) : ∑ i, trkSum me hbarSq (E i) (x i) n = (N : ℝ)",
+        "proof_type_zh": "对每个电子 i 用主定理得 trkSum = 1，再对 Fin N 求和得 N 个 1 之和等于 N（simp 展开 Finset.sum_const 与 card_univ）",
+        "proof_type_en": "The main theorem gives trkSum = 1 for each electron i; summing over Fin N gives N ones, which simp reduces with Finset.sum_const and card_univ",
+        "explicit_assumptions_zh": [
+          "每个电子各自的完备基与正则值（A1、A2）",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "a complete basis and canonical value for each electron (A1, A2)",
+          "A4"
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "TRK.Card.card_trk_isotropic_3d",
+        "signature": "TRK.Card.card_trk_isotropic_3d {me hbarSq : ℝ} (hme : me ≠ 0) (hh : hbarSq ≠ 0) {E : Fin 3 → Fin 3 → ℝ} {x : Fin 3 → Fin 3 → Fin 3 → ℝ} {n : Fin 3} (hcanon : ∀ d, CanonicalCommutator me hbarSq (E d) (x d) n) : ∑ d, trkSum me hbarSq (E d) (x d) n = 3",
+        "proof_type_zh": "各向同性三维体系三个笛卡尔方向各自满足求和定则，逐个方向用主定理得 1，求和得 3",
+        "proof_type_en": "Each of the three Cartesian directions of an isotropic three-dimensional system saturates the sum rule; applying the main theorem direction by direction gives 1 each and the total 3",
+        "explicit_assumptions_zh": [
+          "三个方向各自的完备基与正则值（A1、A2）",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "a complete basis and canonical value for each direction (A1, A2)",
+          "A4"
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement_zh": "完备正交归一本征基：能量本征态取有限指标集 Fin N，位置矩阵元为实厄米矩阵 x_kn = x_nk，对易子矩阵元为 [Ĥ,x̂]_kn = (E_k - E_n)x_kn；无限维完备基以“对所有 k 求和”体现，基的完备性本身是卡片的前提。",
+        "statement_en": "Complete orthonormal eigenbasis: the energy eigenstates are indexed by the finite set Fin N, the position matrix elements form a real hermitian matrix x_kn = x_nk, and the commutator matrix elements are [Ĥ,x̂]_kn = (E_k - E_n)x_kn; the infinite complete basis is represented by summing over all k, with completeness itself a premise of the card.",
+        "source": "card"
+      },
+      {
+        "id": "A2",
+        "statement_zh": "正则双对易子值：⟨n|[x̂,[Ĥ,x̂]]|n⟩ = ℏ²/mₑ，由 [x̂,p̂] = iℏ 与 Ĥ = p̂²/(2mₑ) + V(x̂) 得到；包内把它作为显式假设 CanonicalCommutator，而非从算符代数推出。",
+        "statement_en": "Canonical double-commutator value: ⟨n|[x̂,[Ĥ,x̂]]|n⟩ = ℏ²/mₑ, obtained from [x̂,p̂] = iℏ and Ĥ = p̂²/(2mₑ) + V(x̂); the package carries it as the explicit hypothesis CanonicalCommutator rather than deriving it from operator algebra.",
+        "source": "card"
+      },
+      {
+        "id": "A3",
+        "statement_zh": "模型假设：非相对论运动、速度无关的定域势；因此动能只以 p̂²/(2mₑ) 出现，双对易子不含速度相关的修正项。",
+        "statement_en": "Model assumption: nonrelativistic motion and a velocity-independent local potential, so the kinetic term is only p̂²/(2mₑ) and the double commutator carries no velocity-dependent corrections.",
+        "source": "card"
+      },
+      {
+        "id": "A4",
+        "statement_zh": "mₑ ≠ 0 且 ℏ² ≠ 0，使 ℏ²/mₑ 与 f 的分母有意义；卡片默认了这两个物理常数非零但未显式写出。",
+        "statement_en": "mₑ ≠ 0 and ℏ² ≠ 0, so that ℏ²/mₑ and the denominators of f are meaningful; the card presupposes these constants nonzero without stating it.",
+        "source": "gap"
+      }
+    ],
+    "units_conventions_zh": "能量与 ℏ² 按焦耳解读：经内核 ChemLean.Kernel.Units.SIUnit.joule 的换算往返（valueIn ∘ ofValue = id）读成 SI 焦耳；位置以米为单位，振子强度与求和结果是无量纲数。",
+    "units_conventions_en": "Energies and ℏ² are read in joules through the kernel roundtrip (valueIn ∘ ofValue = id) of ChemLean.Kernel.Units.SIUnit.joule; positions are in metres, and the oscillator strengths and their sums are dimensionless.",
+    "model_parameters": [
+      {
+        "name": "N",
+        "type": "ℕ",
+        "constraint_zh": "能量本征基的维数（有限截断）；对 N 个独立电子另有 N 个电子指标",
+        "constraint_en": "dimension of the energy eigenbasis (finite truncation); for N independent electrons the same N also indexes the electrons"
+      },
+      {
+        "name": "E",
+        "type": "Fin N → ℝ",
+        "constraint_zh": "本征能量 E_k，任意实数；只以差 E_k - E_n 出现",
+        "constraint_en": "eigenenergies E_k, arbitrary reals; they enter only through the differences E_k - E_n"
+      },
+      {
+        "name": "x",
+        "type": "Fin N → Fin N → ℝ",
+        "constraint_zh": "位置矩阵元 x_kn，要求实厄米 x_nk = x_kn（HermitianElements）",
+        "constraint_en": "position matrix elements x_kn, required to be real hermitian, x_nk = x_kn (HermitianElements)"
+      },
+      {
+        "name": "me, hbarSq",
+        "type": "ℝ",
+        "constraint_zh": "电子质量与 ℏ²，要求均非零；ℏ² 直接作为参数以避免平方根",
+        "constraint_en": "electron mass and ℏ², both required nonzero; ℏ² is passed directly as a parameter to avoid square roots"
+      }
+    ]
+  },
+  "relation_relevant_results": [
+    "TRK.Card.card_trk_sum_rule",
+    "TRK.Card.card_double_commutator",
+    "TRK.Card.card_trk_total_independent",
+    "TRK.Card.card_trk_isotropic_3d"
+  ],
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe",
+      "import Mathlib"
+    ],
+    "audit_zh": "对全部主定理、辅助引理、两个非平凡性见证与内核单位往返引理运行 #print axioms，输出只含 propext、Classical.choice、Quot.sound；源文件无 sorry/admit/native_decide/unsafe/自定义 axiom，也无 import Mathlib 全量导入。",
+    "audit_en": "#print axioms was run on every main theorem, the auxiliary lemmas, both nontriviality witnesses and the kernel unit roundtrip lemma; the output contains only propext, Classical.choice and Quot.sound. The sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full import Mathlib."
+  },
+  "self_check": {
+    "commands": [
+      "lake build Theory",
+      "lake env lean audit.lean"
+    ],
+    "command": "lake build Theory && lake env lean audit.lean",
+    "exit_code": 0,
+    "warnings": 22,
+    "result_zh": "lake build Theory 成功（2154 jobs）；audit.lean 的 #print axioms 输出仅含三条标准公理；warning 全部是 mathlib module-system 导入提示，不影响正确性。",
+    "result_en": "lake build Theory succeeds (2154 jobs) and the #print axioms output of audit.lean contains only the three standard axioms; all warnings are mathlib module-system import hints and do not affect correctness.",
+    "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0，mathlib v4.36.0；按需导入 Mathlib.Basic.Real.Basic、Mathlib.Algebra.BigOperators.Ring.Finset、Mathlib.Algebra.BigOperators.Fin、Mathlib.Algebra.BigOperators.Group.Finset.Basic、Mathlib.Tactic.Ring、Mathlib.Tactic.Linarith、Mathlib.Tactic.NormNum、Mathlib.Tactic.FieldSimp 与内核 ChemLean.Kernel.Units。",
+    "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; the minimal modules Mathlib.Basic.Real.Basic, Mathlib.Algebra.BigOperators.Ring.Finset, Mathlib.Algebra.BigOperators.Fin, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.FieldSimp and the kernel module ChemLean.Kernel.Units are imported."
+  },
+  "agent_disclosure": {
+    "model_id": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown"
+  }
+}
