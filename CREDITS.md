@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `864083fe31e9f59d7b7d24c3c45f56263e42a83d`
-- Generated from commit date: `2026-12-11T07:10:44+08:00`
-- Theories: 212
-- Accepted submissions: 166
+- Source commit: `47ff6751f2f49297826652ca9ae230981b265278`
+- Generated from commit date: `2026-12-11T07:10:59+08:00`
+- Theories: 213
+- Accepted submissions: 167
 - Accepted relation packages: 64
 
 ## Trust and verification
@@ -1297,6 +1297,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_dd0cc2128400a7666e42adfd` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000149 · 树的Wiener指标与切边恒等式
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_793e159b77f8c216fbccfbc6` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `step-5` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000150 · 路径与循环图的Hosoya指标递推
 
