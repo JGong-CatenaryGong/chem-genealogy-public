@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `17e68fd639ce794536a269610d5ec221c71ccdb8`
-- Generated from commit date: `2026-12-10T18:50:17+08:00`
-- Theories: 188
-- Accepted submissions: 142
+- Source commit: `80d85b30140a83d50c5bc3534f501470c1bcc7c1`
+- Generated from commit date: `2026-12-10T18:50:40+08:00`
+- Theories: 189
+- Accepted submissions: 143
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1189,6 +1189,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_bbf5a973e3da447f43007256` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000160 · 齐次势的Virial定理
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_81f0e71c88314615a72051af` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000161 · 热力学第一定律与能量守恒
 
