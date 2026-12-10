@@ -1,0 +1,312 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`#print axioms` was run on the five main theorems, the nine auxiliary lemmas and the four non-triviality witnesses: the output contains only propext, Classical.choice and Quot.sound. The sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full `import Mathlib`.",
+    "audit_zh": "对五条主定理、九条辅助引理、四个非平凡性见证运行 `#print axioms`，输出只含 propext、Classical.choice、Quot.sound；源文件不含 sorry/admit/native_decide/unsafe/自定义 axiom，也没有 `import Mathlib` 全量导入。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "RABI.generalizedRabiFrequency_sq",
+      "RABI.generalizedRabiFrequency_nonneg",
+      "RABI.generalizedRabiFrequency_eq_zero_iff",
+      "RABI.characteristic_polynomial",
+      "RABI.transferAmplitude_nonneg",
+      "RABI.transferAmplitude_lt_one",
+      "RABI.resonant_probability",
+      "RABI.detuning_raises_frequency_strict",
+      "RABI.rabiFrequencyInHertz_eq"
+    ],
+    "definitions": [
+      "RABI.rabiMatrix",
+      "RABI.generalizedRabiFrequency",
+      "RABI.transferAmplitude",
+      "RABI.excitedProbability",
+      "RABI.rabiFrequencyDimension",
+      "RABI.rabiFrequencyInHertz",
+      "RABI.atResonance"
+    ],
+    "main_theorems": [
+      "RABI.eigenvalue_iff",
+      "RABI.transferAmplitude_le_one",
+      "RABI.transferAmplitude_eq_one_iff",
+      "RABI.resonant_peak",
+      "RABI.period",
+      "RABI.detuning_raises_frequency"
+    ],
+    "nontriviality_checks": [
+      "RABI.witness_resonance",
+      "RABI.witness_detuned",
+      "RABI.characteristic_polynomial",
+      "RABI.Result_proof"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The detuning `Δ` and Rabi angular frequency `Ω` are real and constant during the evolution (card premise).",
+        "statement_zh": "失谐 `Δ` 与 Rabi 角频率 `Ω` 为实数，驱动振幅与失谐在演化过程中恒定（卡片前提）。"
+      },
+      {
+        "id": "A2",
+        "source": "gap",
+        "statement_en": "The system is a closed two-level system in the rotating-wave approximation, with counter-rotating terms, spontaneous emission and dephasing neglected (card premise); the closed-form probability is a model object, while the unitary evolution itself is not formalized (see premise_gaps).",
+        "statement_zh": "体系为封闭二能级体系，处于旋转波近似下，忽略反旋转项与自发辐射、退相（卡片前提）；概率的闭式表达作为模型对象，单酉演化本身未形式化（见 premise_gaps）。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [],
+        "name": "RABI.rabiMatrix",
+        "role_en": "rotating-frame two-level Hamiltonian matrix in units of `ħ`, `H/ħ = [[-Δ/2, Ω/2], [Ω/2, Δ/2]]`",
+        "role_zh": "旋转坐标系下以 `ħ` 为单位的二能级哈密顿量矩阵 `H/ħ = [[-Δ/2, Ω/2], [Ω/2, Δ/2]]`",
+        "signature": "RABI.rabiMatrix (Delta Omega : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![-(Delta / 2), Omega / 2; Omega / 2, Delta / 2]",
+        "units_en": "angular-frequency units (energy units with `ħ = 1`)",
+        "units_zh": "角频率（取 `ħ = 1` 的能量单位）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "RABI.generalizedRabiFrequency",
+        "role_en": "generalized Rabi frequency `Ω_R = √(Δ² + Ω²)`",
+        "role_zh": "广义 Rabi 频率 `Ω_R = √(Δ² + Ω²)`",
+        "signature": "RABI.generalizedRabiFrequency (Delta Omega : ℝ) : ℝ := Real.sqrt (Delta ^ 2 + Omega ^ 2)",
+        "units_en": "angular frequency",
+        "units_zh": "角频率"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "RABI.transferAmplitude",
+        "role_en": "maximal transfer (amplitude) `Ω²/(Δ²+Ω²)`",
+        "role_zh": "最大转移布居（振幅）`Ω²/(Δ²+Ω²)`",
+        "signature": "RABI.transferAmplitude (Delta Omega : ℝ) : ℝ := Omega ^ 2 / (Delta ^ 2 + Omega ^ 2)",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RABI.excitedProbability",
+        "role_en": "excited-state probability `P_e(t)`",
+        "role_zh": "激发态概率 `P_e(t)`",
+        "signature": "RABI.excitedProbability (Delta Omega t : ℝ) : ℝ := transferAmplitude Delta Omega * Real.sin (generalizedRabiFrequency Delta Omega * t / 2) ^ 2",
+        "units_en": "dimensionless (`t` time, `Δ`, `Ω` angular frequencies)",
+        "units_zh": "无量纲（`t` 为时间，`Δ`、`Ω` 为角频率）"
+      },
+      {
+        "assumption_ids": [],
+        "name": "RABI.rabiFrequencyDimension",
+        "role_en": "labels the Rabi frequency with the kernel's frequency dimension",
+        "role_zh": "把 Rabi 频率标注为 kernel 的频率量纲",
+        "signature": "RABI.rabiFrequencyDimension : ChemLean.Kernel.Dimension := ChemLean.Kernel.Dimension.frequency",
+        "units_en": "kernel dimension",
+        "units_zh": "kernel 量纲"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "RABI.rabiFrequencyInHertz",
+        "role_en": "reads `Ω_R` as a value in hertz through the kernel unit system",
+        "role_zh": "通过 kernel 单位制把 `Ω_R` 读成 Hz 数值",
+        "signature": "RABI.rabiFrequencyInHertz (Delta Omega : ℝ) : ℝ := SIUnit.valueIn SIUnit.hertz (SIUnit.ofValue SIUnit.hertz (generalizedRabiFrequency Delta Omega))",
+        "units_en": "Hz",
+        "units_zh": "Hz"
+      },
+      {
+        "assumption_ids": [],
+        "name": "RABI.atResonance",
+        "role_en": "exact resonance (zero detuning) predicate",
+        "role_zh": "严格共振（零失谐）谓词",
+        "signature": "RABI.atResonance (Delta : ℝ) : Prop := Delta = 0",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "RABI.eigenvalue_iff",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "role_en": "eigenvalue characterisation: the rotating-frame spectrum is `±Ω_R/2`",
+        "role_zh": "本征值刻画：旋转坐标系哈密顿量的谱为 `±Ω_R/2`",
+        "signature": "RABI.eigenvalue_iff {Delta Omega lam : ℝ} (h : (rabiMatrix Delta Omega - lam • 1).det = 0) : lam = generalizedRabiFrequency Delta Omega / 2 ∨ lam = -(generalizedRabiFrequency Delta Omega / 2)"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "RABI.transferAmplitude_le_one",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "role_en": "the maximal transfer never exceeds one",
+        "role_zh": "最大转移不超过 1",
+        "signature": "RABI.transferAmplitude_le_one {Delta Omega : ℝ} (h : 0 < Delta ^ 2 + Omega ^ 2) : transferAmplitude Delta Omega ≤ 1"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "RABI.transferAmplitude_eq_one_iff",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "role_en": "the transfer reaches one exactly at zero detuning",
+        "role_zh": "只有当失谐为零时转移才达到 1",
+        "signature": "RABI.transferAmplitude_eq_one_iff {Delta Omega : ℝ} (hO : Omega ≠ 0) : transferAmplitude Delta Omega = 1 ↔ Delta = 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RABI.resonant_peak",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "role_en": "at resonance the population is completely inverted when `Ω t = π`",
+        "role_zh": "共振下 `Ω t = π` 时实现完全布居反转",
+        "signature": "RABI.resonant_peak {Omega : ℝ} (hO : 0 < Omega) : excitedProbability 0 Omega (Real.pi / Omega) = 1"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RABI.period",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "role_en": "the probability is periodic with period `2π/Ω_R`",
+        "role_zh": "概率以 `2π/Ω_R` 为周期",
+        "signature": "RABI.period {Delta Omega t : ℝ} (hg : generalizedRabiFrequency Delta Omega ≠ 0) : excitedProbability Delta Omega (t + 2 * Real.pi / generalizedRabiFrequency Delta Omega) = excitedProbability Delta Omega t"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "RABI.detuning_raises_frequency",
+        "proof_type": "theorem",
+        "relation_relevant": true,
+        "role_en": "larger detuning does not decrease the oscillation frequency",
+        "role_zh": "失谐增大不降低振荡频率",
+        "signature": "RABI.detuning_raises_frequency {Delta₁ Delta₂ Omega : ℝ} (h : |Delta₁| ≤ |Delta₂|) : generalizedRabiFrequency Delta₁ Omega ≤ generalizedRabiFrequency Delta₂ Omega"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "real; sign free, usually taken nonnegative in practice",
+        "constraint_zh": "实数；符号自由，物理上常取非负",
+        "name": "Delta",
+        "role_en": "detuning `Δ`",
+        "role_zh": "失谐 `Δ`",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "real; `Ω ≠ 0` is required for the transfer bound and resonance-peak theorems",
+        "constraint_zh": "实数；`Ω ≠ 0` 用于转移上界与共振峰定理",
+        "name": "Omega",
+        "role_en": "Rabi angular frequency `Ω`",
+        "role_zh": "Rabi 角频率 `Ω`",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "real",
+        "constraint_zh": "实数",
+        "name": "t",
+        "role_en": "evolution time",
+        "role_zh": "演化时间",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions_en": "Units take `ħ = 1`, so the Hamiltonian is measured in angular frequency (`rabiMatrix` represents `H/ħ`); `Ω_R` is labelled by `ChemLean.Kernel.Dimension.frequency` and read in hertz through `ChemLean.Kernel.SIUnit.hertz`; the product of time `t` with the angular frequencies `Ω`, `Δ` is a dimensionless phase.",
+    "units_conventions_zh": "取 `ħ = 1`，因此哈密顿量以角频率为单位（`rabiMatrix` 表示 `H/ħ`）；`Ω_R` 用 `ChemLean.Kernel.Dimension.frequency` 标注，并通过 `ChemLean.Kernel.SIUnit.hertz` 读取 Hz 数值；时间 `t` 与角频率 `Ω`、`Δ` 相乘为无量纲相位。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "RABI",
+  "primary_declaration": "RABI.eigenvalue_iff",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "RABI.rabiMatrix",
+    "RABI.generalizedRabiFrequency",
+    "RABI.transferAmplitude",
+    "RABI.excitedProbability",
+    "RABI.rabiFrequencyDimension",
+    "RABI.rabiFrequencyInHertz",
+    "RABI.atResonance"
+  ],
+  "relation_relevant_results": [
+    "RABI.eigenvalue_iff",
+    "RABI.period",
+    "RABI.transferAmplitude_le_one",
+    "RABI.resonant_peak"
+  ],
+  "self_check": {
+    "command": "bash build.sh && lake env lean Audit.lean",
+    "commands": [
+      "bash build.sh",
+      "lake env lean Audit.lean"
+    ],
+    "exit_code": 0,
+    "result_en": "All four modules compile in order with `lake env lean -o …`, with no errors and no warnings; the `#print axioms` output of `Audit.lean` contains only the three standard axioms.",
+    "result_zh": "四个模块用 `lake env lean -o …` 依次编译通过，无错误无警告；`Audit.lean` 的 `#print axioms` 只输出三条标准公理。",
+    "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; imports `Mathlib.Basic.Real.Basic`, `Mathlib.Analysis.Real.Sqrt`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`, `Mathlib.LinearAlgebra.Matrix.Notation`, `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` and the tactic modules on demand, while the kernel imports only `ChemLean.Kernel.Dimensions` and `ChemLean.Kernel.Units`.",
+    "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0、mathlib v4.36.0；按需导入 `Mathlib.Basic.Real.Basic`、`Mathlib.Analysis.Real.Sqrt`、`Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`、`Mathlib.LinearAlgebra.Matrix.Notation`、`Mathlib.LinearAlgebra.Matrix.Determinant.Basic` 与证明策略模块，kernel 只导入 `ChemLean.Kernel.Dimensions` 与 `ChemLean.Kernel.Units`。",
+    "warnings": 0
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "4d0fc9de0bae0572eed041d9aa382fe985f09593004afa5901c162fda20d4fba",
+  "theory_no": "TH-000091",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
