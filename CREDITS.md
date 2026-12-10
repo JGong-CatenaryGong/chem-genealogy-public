@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `bc9ee598d0fad1603004ce8a5454ee4b5f755804`
-- Generated from commit date: `2026-12-11T05:33:42+08:00`
-- Theories: 208
-- Accepted submissions: 162
+- Source commit: `cc8dfcaa9862a88cdcea2bb5efb3b8b77775f6b4`
+- Generated from commit date: `2026-12-11T05:33:57+08:00`
+- Theories: 209
+- Accepted submissions: 163
 - Accepted relation packages: 59
 
 ## Trust and verification
@@ -964,6 +964,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_a8781a6f7e15c32f7fdfab00` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
+
+### TH-000110 · Euler齐次关系与Gibbs–Duhem方程
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ff1025d55dc1396cd3b54011` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000111 · Carnot定理与可逆热机效率
 
