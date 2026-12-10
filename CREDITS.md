@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `591486905a4c411d16c9662ae9df0fc8026a80ff`
-- Generated from commit date: `2026-12-10T18:53:40+08:00`
-- Theories: 200
-- Accepted submissions: 154
+- Source commit: `7b527d31052afa12348cb276361872b171553689`
+- Generated from commit date: `2026-12-10T19:29:00+08:00`
+- Theories: 201
+- Accepted submissions: 155
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1072,6 +1072,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1bcac689d662ea84bb485c5b` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000128 · 细致平衡的Wegscheider循环条件
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_7d9f4422b47da4715b90e53a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode unknown` | mismatch |
 
 ### TH-000129 · 弱可逆网络的Deficiency Zero定理
 
