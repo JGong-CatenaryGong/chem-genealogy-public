@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `6f8cadf3e2a6c0c1c33e919d812164d750bf4bba`
-- Generated from commit date: `2026-12-11T05:33:07+08:00`
-- Theories: 207
-- Accepted submissions: 161
+- Source commit: `bc9ee598d0fad1603004ce8a5454ee4b5f755804`
+- Generated from commit date: `2026-12-11T05:33:42+08:00`
+- Theories: 208
+- Accepted submissions: 162
 - Accepted relation packages: 59
 
 ## Trust and verification
@@ -793,6 +793,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3f289519daa44883c7873701` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000091 · 二能级体系的Rabi振荡
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2200b49e0f4a5e0b5365297a` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000092 · 光学Bloch方程的稳态饱和
 
