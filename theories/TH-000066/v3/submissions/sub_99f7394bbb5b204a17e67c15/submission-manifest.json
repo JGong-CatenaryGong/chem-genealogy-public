@@ -1,0 +1,319 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`#print axioms` was run on the main theorem, the particle-hole symmetry, two concrete values, the closed-shell uniqueness and the kernel dimension lemma: the output contains only propext, Classical.choice and Quot.sound (csfCount_dimensionless depends on no axiom at all). The sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full `import Mathlib`.",
+    "audit_zh": "对主定理、电子-空穴对称、两个具体取值、闭壳层唯一性与内核维度引理运行 `#print axioms`，输出只含 propext、Classical.choice、Quot.sound（csfCount_dimensionless 甚至不依赖任何公理）；源文件中没有 sorry/admit/native_decide/unsafe/自定义 axiom，也没有 `import Mathlib` 全量导入。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "CICOUNT.csfDimension_eq",
+      "CICOUNT.csfDimensionFactorial_symm",
+      "CICOUNT.cast_factorial_succ",
+      "CICOUNT.cast_factorial_ne_zero",
+      "CICOUNT.csfDimension_two_one",
+      "CICOUNT.csfDimension_three_one",
+      "CICOUNT.csfDimension_five_one",
+      "CICOUNT.csfDimensionFactorial_two_one",
+      "CICOUNT.csfDimensionFactorial_three_symm",
+      "CICOUNT.closedShell_zero",
+      "CICOUNT.closedShell_full",
+      "CICOUNT.csfCount_dimensionless"
+    ],
+    "definitions": [
+      "CICOUNT.nElectrons",
+      "CICOUNT.csfDimensionFactorial",
+      "CICOUNT.csfDimensionBinomial",
+      "CICOUNT.closedShellCount",
+      "CICOUNT.minOrbitals"
+    ],
+    "main_theorems": [
+      "CICOUNT.Card.card_csf_closed_form",
+      "CICOUNT.Card.card_csf_symmetry",
+      "CICOUNT.Card.card_csf_two_one",
+      "CICOUNT.Card.card_csf_three_one",
+      "CICOUNT.Card.card_csf_five_one",
+      "CICOUNT.Card.card_closed_shell_full"
+    ],
+    "nontriviality_checks": [
+      "CICOUNT.Card.witness_csf_two_one",
+      "CICOUNT.Card.witness_csf_three_symm"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Parameter range: K ≥ 1 and 0 ≤ m ≤ K, i.e. at least one spatial orbital and at most one electron pair per orbital.",
+        "statement_zh": "参数范围：K ≥ 1 且 0 ≤ m ≤ K，即至少一个空间轨道，且每个轨道至多贡献一对电子。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The count refers to the complete singlet CSF space, before frozen-core, active-space, symmetry or excitation-level restrictions.",
+        "statement_zh": "计数针对完整单重态 CSF 空间，即尚未施加冻核、活性空间、对称性或激发级次限制。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "Identifying the counted objects with spin-adapted singlet CSFs is the card's physical reading; Slater determinants and spin coupling are not constructed here.",
+        "statement_zh": "被计数对象与自旋匹配单重态 CSF 的等同采用卡片的物理读法，本包不构造 Slater 行列式与自旋耦合。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CICOUNT.nElectrons",
+        "role_en": "Electron number N = 2m of the closed-shell singlet, making the at-most-one-pair-per-orbital reading explicit at the type level",
+        "role_zh": "闭壳层单重态的电子数 N = 2m，使“每个空间轨道最多容纳一对电子”在类型层面显式可见",
+        "signature": "CICOUNT.nElectrons (m : ℕ) : ℕ := 2 * m",
+        "units_en": "dimensionless (electron count)",
+        "units_zh": "无量纲（电子计数）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "CICOUNT.csfDimensionFactorial",
+        "role_en": "Factorial closed form of the singlet CSF count, defined over the rationals so that no divisibility premise is needed",
+        "role_zh": "单重态 CSF 计数的阶乘闭式，定义在有理数上以避免除法整除性前提",
+        "signature": "CICOUNT.csfDimensionFactorial (K m : ℕ) : ℚ := K! * (K+1)! / (m! * (m+1)! * (K-m)! * (K-m+1)!)",
+        "units_en": "dimensionless (ratio of counts)",
+        "units_zh": "无量纲（计数之比）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "CICOUNT.csfDimensionBinomial",
+        "role_en": "Binomial closed form of the same count, displaying the C(K+1,m)C(K+1,m+1)/(K+1) structure directly",
+        "role_zh": "同一计数的二项式闭式，直接显示 C(K+1,m)C(K+1,m+1)/(K+1) 结构",
+        "signature": "CICOUNT.csfDimensionBinomial (K m : ℕ) : ℚ := (1 / (K+1)) * ((K+1).choose m : ℚ) * ((K+1).choose (m+1) : ℚ)",
+        "units_en": "dimensionless (ratio of counts)",
+        "units_zh": "无量纲（计数之比）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CICOUNT.closedShellCount",
+        "role_en": "Closed-shell determinant count: choose m doubly occupied orbitals out of K, separating determinants from spin-adapted CSFs",
+        "role_zh": "闭壳层行列式计数：K 个空间轨道中挑 m 个双占据，区分“行列式”与“自旋匹配 CSF”",
+        "signature": "CICOUNT.closedShellCount (K m : ℕ) : ℕ := K.choose m",
+        "units_en": "dimensionless (count)",
+        "units_zh": "无量纲（计数）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CICOUNT.minOrbitals",
+        "role_en": "Lower bound K ≥ 1 of the model parameter, i.e. at least one spatial orbital",
+        "role_zh": "模型参数下界 K ≥ 1，对应至少一个空间轨道",
+        "signature": "CICOUNT.minOrbitals : ℕ := 1",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "K ≥ 1 (A1)",
+          "m ≤ K (A1)",
+          "the count refers to the complete singlet space (A2)"
+        ],
+        "explicit_assumptions_zh": [
+          "K ≥ 1（A1）",
+          "m ≤ K（A1）",
+          "计数针对完整单重态空间（A2）"
+        ],
+        "name": "CICOUNT.Card.card_csf_closed_form",
+        "proof_type_en": "The binomial form is expanded into factorial ratios with Nat.cast_choose, reduced by (n+1)! = (n+1)·n! in numerator and denominator, then cleared by field_simp and normalised by ring; the two truncated-subtraction index identities are supplied explicitly through Nat.sub_eq_of_eq_add",
+        "proof_type_zh": "把二项式闭式用 Nat.cast_choose 展开为阶乘比值，用 (n+1)! = (n+1)·n! 归约分子分母，再 field_simp 清分母并 ring 归一；截断减法的两个索引等式由 Nat.sub_eq_of_eq_add 显式给出",
+        "relation_relevant": true,
+        "signature": "CICOUNT.Card.card_csf_closed_form (K m : ℕ) (hK : 1 ≤ K) (hm : m ≤ K) : csfDimensionFactorial K m = csfDimensionBinomial K m"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "m ≤ K (A1)"
+        ],
+        "explicit_assumptions_zh": [
+          "m ≤ K（A1）"
+        ],
+        "name": "CICOUNT.Card.card_csf_symmetry",
+        "proof_type_en": "Particle-hole symmetry: Nat.sub_sub_self reduces K - (K - m) to m, after which the rational product is reordered",
+        "proof_type_zh": "电子-空穴对称：用 Nat.sub_sub_self 把 K - (K - m) 归约为 m，再对有理数乘积重排",
+        "relation_relevant": true,
+        "signature": "CICOUNT.Card.card_csf_symmetry (K m : ℕ) (hm : m ≤ K) : csfDimensionFactorial K m = csfDimensionFactorial K (K - m)"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "the instance satisfies K ≥ 1 and m ≤ K"
+        ],
+        "explicit_assumptions_zh": [
+          "实例满足 K ≥ 1、m ≤ K"
+        ],
+        "name": "CICOUNT.Card.card_csf_two_one",
+        "proof_type_en": "Concrete value: D = 3 for K = 2, m = 1, evaluated by norm_num on the binomial form",
+        "proof_type_zh": "具体取值：K = 2、m = 1 时 D = 3，由 norm_num 对二项式求值",
+        "relation_relevant": true,
+        "signature": "CICOUNT.Card.card_csf_two_one : csfDimensionBinomial 2 1 = 3"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "the instance satisfies K ≥ 1 and m ≤ K"
+        ],
+        "explicit_assumptions_zh": [
+          "实例满足 K ≥ 1、m ≤ K"
+        ],
+        "name": "CICOUNT.Card.card_csf_three_one",
+        "proof_type_en": "Concrete value: D = 6 for K = 3, m = 1",
+        "proof_type_zh": "具体取值：K = 3、m = 1 时 D = 6",
+        "relation_relevant": false,
+        "signature": "CICOUNT.Card.card_csf_three_one : csfDimensionBinomial 3 1 = 6"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "the instance satisfies K ≥ 1 and m ≤ K"
+        ],
+        "explicit_assumptions_zh": [
+          "实例满足 K ≥ 1、m ≤ K"
+        ],
+        "name": "CICOUNT.Card.card_csf_five_one",
+        "proof_type_en": "Concrete value: D = 15 for K = 5, m = 1",
+        "proof_type_zh": "具体取值：K = 5、m = 1 时 D = 15",
+        "relation_relevant": true,
+        "signature": "CICOUNT.Card.card_csf_five_one : csfDimensionBinomial 5 1 = 15"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "closed-shell determinants are modelled as sets of doubly occupied orbitals (A1)"
+        ],
+        "explicit_assumptions_zh": [
+          "闭壳层行列式按“双占据轨道集合”建模（A1）"
+        ],
+        "name": "CICOUNT.Card.card_closed_shell_full",
+        "proof_type_en": "The fully occupied closed-shell determinant is unique: Nat.choose_self gives K.choose K = 1",
+        "proof_type_zh": "全占据闭壳层行列式唯一：Nat.choose_self 给出 K.choose K = 1",
+        "relation_relevant": false,
+        "signature": "CICOUNT.Card.card_closed_shell_full (K : ℕ) : closedShellCount K K = 1"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "number of spatial orbitals, K ≥ 1; instantiated at 2, 3, 5",
+        "constraint_zh": "空间轨道数，取值 K ≥ 1；实例分别取 2、3、5",
+        "name": "K",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "number of electron pairs with 0 ≤ m ≤ K; N = 2m is the electron number",
+        "constraint_zh": "电子对数，满足 0 ≤ m ≤ K；N = 2m 为电子数",
+        "name": "m",
+        "type": "ℕ"
+      }
+    ],
+    "units_conventions_en": "Dimensionless throughout: K, m and N are pure counts, D is a ratio of counts (a rational number), and no physical units occur.",
+    "units_conventions_zh": "无量纲：K、m、N 为纯计数，D 为计数之比（有理数），不涉及物理单位。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "CICOUNT",
+  "primary_declaration": "CICOUNT.Card.card_csf_closed_form",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "CICOUNT.nElectrons",
+    "CICOUNT.csfDimensionFactorial",
+    "CICOUNT.csfDimensionBinomial",
+    "CICOUNT.closedShellCount",
+    "CICOUNT.minOrbitals"
+  ],
+  "relation_relevant_results": [
+    "CICOUNT.Card.card_csf_closed_form",
+    "CICOUNT.Card.card_csf_symmetry",
+    "CICOUNT.Card.card_csf_two_one",
+    "CICOUNT.Card.card_csf_five_one"
+  ],
+  "self_check": {
+    "command": "lake build Theory && lake env lean audit.lean",
+    "commands": [
+      "lake build Theory",
+      "lake env lean audit.lean"
+    ],
+    "exit_code": 0,
+    "result_en": "`lake build Theory` succeeded on 2056 jobs and the `#print axioms` output of `audit.lean` contains only the three standard axioms. All 18 warnings are mathlib module-system import hints and do not affect correctness.",
+    "result_zh": "`lake build Theory` 在 2056 个 job 上成功完成；`audit.lean` 的 `#print axioms` 输出仅含三条标准公理。18 条 warning 全部是 mathlib 的 module-system 导入提示，不影响正确性。",
+    "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; only minimal modules are imported (Data.Nat.Choose.Basic, Data.Nat.Choose.Cast, Data.Nat.Factorial.Basic, Tactic.Ring, Tactic.Linarith, Tactic.FieldSimp, Tactic.Positivity, Tactic.NormNum, and the kernel module Kernel.Dimensions).",
+    "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0，mathlib v4.36.0，按需导入最小模块（Data.Nat.Choose.Basic、Data.Nat.Choose.Cast、Data.Nat.Factorial.Basic、Tactic.Ring、Tactic.Linarith、Tactic.FieldSimp、Tactic.Positivity、Tactic.NormNum 与内核 Kernel.Dimensions）。",
+    "warnings": 18
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "dbe01a3aebcd12b78c73e4a4e08fd14a7661544c81d5e76bc70516cc2fc8f452",
+  "theory_no": "TH-000066",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
