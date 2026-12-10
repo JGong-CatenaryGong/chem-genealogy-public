@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `47ff6751f2f49297826652ca9ae230981b265278`
-- Generated from commit date: `2026-12-11T07:10:59+08:00`
-- Theories: 213
-- Accepted submissions: 167
+- Source commit: `b2b1979df434ebee61028d57780cb09224fc0ec7`
+- Generated from commit date: `2026-12-11T07:11:13+08:00`
+- Theories: 214
+- Accepted submissions: 168
 - Accepted relation packages: 64
 
 ## Trust and verification
@@ -1459,6 +1459,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_f7fc592a8ed7b46f0d1120ab` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000169 · Fermi–Dirac与Bose–Einstein占据分布
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0958754ca1616a7ca1a22fb5` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000170 · Debye–Hückel极限定律与离子强度
 
