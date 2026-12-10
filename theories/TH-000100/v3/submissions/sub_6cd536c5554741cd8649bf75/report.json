@@ -1,0 +1,225 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把谱平均与带积分写成对 $\\tilde\\nu$ 与 $\\ln\\tilde\\nu$ 的积分（$\\int\\tilde\\nu^{-3}F\\,d\\tilde\\nu$、$\\int\\varepsilon\\,d\\ln\\tilde\\nu$），但没有给出谱带的可积性、光滑性或积分收敛条件。本工件把宽谱带模型化为有限个振动分量（`N ≥ 1` 个波数 $\\tilde\\nu_i>0$ 的分量），两个积分取为对这些分量的求积和（`SB.avgInvCube`、`SB.integratedAbsorption`）。因此带恒等式是求积层面的精确结论；由求积到连续积分的收敛（分量数 $N\\to\\infty$、步长细化）未形式化。",
+      "description_en": "The card writes the spectral average and the band integral as integrals over $\\tilde\\nu$ and $\\ln\\tilde\\nu$ ($\\int\\tilde\\nu^{-3}F\\,d\\tilde\\nu$, $\\int\\varepsilon\\,d\\ln\\tilde\\nu$) but gives no integrability, smoothness or convergence hypotheses. This artifact models the broad band as finitely many vibronic components (`N ≥ 1` components with wavenumbers $\\tilde\\nu_i>0$) and reads both integrals as quadrature sums over them (`SB.avgInvCube`, `SB.integratedAbsorption`). The band identity is therefore exact at the quadrature level; the convergence from the quadrature to the continuous integral ($N\\to\\infty$, refining the mesh) is not formalised.",
+      "affected_results": [
+        "SB.bandRate_eq_sum_lineRates",
+        "SB.bandRate_eq_sum_lineRates_constFun",
+        "SB.strickler_berg_theorem",
+        "SB.strickler_berg_theorem_assembled",
+        "SB.sb_card_assembled"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只说「电子跃迁矩近似不依赖核坐标」，并未说明发射谱形 $F$ 与吸收带的关系。本工件把该假设具体化为两条可检验条件：(i) 每个分量的带积分贡献相同（`SB.ConstantTransitionMoment`），(ii) 归一化发射谱形正比于 $\\tilde\\nu^3$（`SB.constMomentShape`，因为恒定矩下 $A_i\\propto\\tilde\\nu_i^3$）。在这两条成立时带恒等式是精确的；对一般谱形 $F$，卡片公式只是近似估计。$F$ 的实质性由 `SB.demo_flat_ne_constMomentShape` 证明：同一示例带取平坦权重与取 $\\tilde\\nu^3$ 权重给出不同谱平均（$9.45\\times10^{-14}$ 与 $8.4656\\times10^{-14}\\,\\mathrm{cm^3}$，差约 $11.6\\%$）。",
+      "description_en": "The card only says that the electronic transition moment is approximately independent of nuclear coordinates; it does not relate the emission shape $F$ to the absorption band. This artifact makes that hypothesis concrete as two checkable conditions: (i) every component carries the same band-integral contribution (`SB.ConstantTransitionMoment`), and (ii) the normalized emission shape is proportional to $\\tilde\\nu^3$ (`SB.constMomentShape`, since $A_i\\propto\\tilde\\nu_i^3$ at constant moment). When both hold the band identity is exact; for a general shape $F$ the card's formula is only an estimate. That the shape matters is proved by `SB.demo_flat_ne_constMomentShape`: on the same demo band, flat weights and $\\tilde\\nu^3$ weights give different spectral averages ($9.45\\times10^{-14}$ versus $8.4656\\times10^{-14}\\,\\mathrm{cm^3}$, about $11.6\\%$ apart).",
+      "affected_results": [
+        "SB.bandRate_eq_sum_lineRates",
+        "SB.bandRate_eq_sum_lineRates_constFun",
+        "SB.avgInvCube_constMomentShape",
+        "SB.avgInvCube_constMomentShape_inv",
+        "SB.demo_flat_ne_constMomentShape"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片声明采用「上述折射率与局域场约定」并只写 $n^2$，但没有说明 $n^2$ 与 Lorentz 局域场因子 $((n^2+2)/3)^2$ 的关系，也没有把前因子 $2.880\\times10^{-9}$ 从基本常数（$c$、$N_A$、$\\varepsilon_0$、$h$、$\\ln 10$）推出。本工件把 $2.880\\times10^{-9}$ 作为精确有理数 `SB.kappaSB = 288/10^11` 固定（A5），并用 `SB.sbRate_wavenumber_rescale` 证明前因子与波数单位绑定：把谱带改写到 $\\mathrm{m^{-1}}$（$s=100$）时同一关系的前因子变为 $2.880\\times10^{-15}$。局域场因子从 $n^2$ 到 Lorentz 形式的替换不在形式化范围内。",
+      "description_en": "The card declares the 'stated refractive-index and local-field convention' and writes only $n^2$, but does not relate $n^2$ to the Lorentz local-field factor $((n^2+2)/3)^2$, nor derive the prefactor $2.880\\times10^{-9}$ from fundamental constants ($c$, $N_A$, $\\varepsilon_0$, $h$, $\\ln 10$). This artifact fixes $2.880\\times10^{-9}$ as the exact rational `SB.kappaSB = 288/10^11` (A5) and proves with `SB.sbRate_wavenumber_rescale` that the prefactor is tied to the wavenumber unit: rewriting the band in $\\mathrm{m^{-1}}$ ($s=100$) turns the prefactor into $2.880\\times10^{-15}$. The replacement of $n^2$ by the Lorentz form is outside the formalisation.",
+      "affected_results": [
+        "SB.kappaSB",
+        "SB.sbRate_wavenumber_rescale",
+        "SB.avgInvCube_scale"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片说 $\\tau_0$ 是辐射寿命、存在非辐射衰减时不等于实测寿命，但没有给出实测寿命或非辐射速率的表达式，也没有定义荧光量子产率。本工件定义 `SB.radiativeLifetime kr = kr⁻¹`、`SB.observedLifetime kr knr = (kr+knr)⁻¹` 与 `SB.fluorescenceYield kr knr = kr/(kr+knr)`，并把卡片的告诫形式化为 $k_{nr}>0\\Rightarrow\\tau<\\tau_0$（`SB.observedLifetime_lt_radiativeLifetime`）以及等号刻画 $\\tau=\\tau_0\\Leftrightarrow k_{nr}=0$（`SB.observedLifetime_eq_radiativeLifetime_iff`）。这是本工件的定义选择，卡片未作相反陈述。",
+      "description_en": "The card says that $\\tau_0$ is the radiative lifetime and differs from the observed lifetime when nonradiative decay is present, but gives neither an expression for the observed lifetime or the nonradiative rate, nor a definition of the fluorescence quantum yield. This artifact defines `SB.radiativeLifetime kr = kr⁻¹`, `SB.observedLifetime kr knr = (kr+knr)⁻¹` and `SB.fluorescenceYield kr knr = kr/(kr+knr)`, and formalises the card's caveat as $k_{nr}>0\\Rightarrow\\tau<\\tau_0$ (`SB.observedLifetime_lt_radiativeLifetime`) together with the equality characterisation $\\tau=\\tau_0\\Leftrightarrow k_{nr}=0$ (`SB.observedLifetime_eq_radiativeLifetime_iff`). These are definitional choices of this artifact; the card states nothing to the contrary.",
+      "affected_results": [
+        "SB.radiativeLifetime",
+        "SB.observedLifetime",
+        "SB.fluorescenceYield",
+        "SB.observedLifetime_lt_radiativeLifetime",
+        "SB.observedLifetime_eq_radiativeLifetime_iff"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片的适用域（强允许跃迁、宽分子谱带、稀溶液、跃迁矩不随核坐标变化）在本工件中只落实为「正参数 + 有限分量带 + 恒定矩谱形」，没有建模谱线展宽机制、吸收与发射谱的重叠（自吸收/再吸收）、溶剂效应或浓度效应。因此结论对真实体系只是模型内结论：一旦出现谱带重叠或跃迁矩随核坐标显著变化，带恒等式不再自动成立（`SB.demo_flat_ne_constMomentShape` 给出形状敏感性的定量示例），需要逐体系重新检验。",
+      "description_en": "The card's domain (strongly allowed transition, broad molecular band, dilute solution, nuclear-coordinate-independent transition moment) is realised here only as 'positive parameters + a finite-component band + the constant-moment shape'; line-broadening mechanisms, absorption-emission overlap (self-absorption/reabsorption), solvent and concentration effects are not modelled. The conclusions are therefore model-internal: once bands overlap or the transition moment varies appreciably with nuclear coordinates, the band identity no longer holds automatically (`SB.demo_flat_ne_constMomentShape` quantifies the shape sensitivity), and each system must be re-checked.",
+      "affected_results": [
+        "SB.bandRate_eq_sum_lineRates",
+        "SB.strickler_berg_theorem_assembled"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片的带积分写作 $\\int\\varepsilon(\\tilde\\nu)\\,d\\ln\\tilde\\nu$，而 $\\varepsilon$ 是以 10 为底的摩尔消光系数；因子 $\\ln 10$ 已包含在数值前因子 $2.880\\times10^{-9}$ 中，故本工件的 `SB.integratedAbsorption` 直接对各分量的 $\\varepsilon_i$ 求和，不另外引入对数因子。同理，求积权重 $d\\ln\\tilde\\nu$ 的步长被吸收进 $\\varepsilon_i$ 的数值中。",
+      "description_en": "The card writes the band integral as $\\int\\varepsilon(\\tilde\\nu)\\,d\\ln\\tilde\\nu$ while $\\varepsilon$ is the decadic molar extinction coefficient; the factor $\\ln 10$ is already contained in the numerical prefactor $2.880\\times10^{-9}$, so `SB.integratedAbsorption` sums the per-component $\\varepsilon_i$ directly and introduces no further logarithmic factor. Likewise, the quadrature step of $d\\ln\\tilde\\nu$ is absorbed into the numerical values of $\\varepsilon_i$.",
+      "affected_results": [
+        "SB.integratedAbsorption",
+        "SB.integratedAbsorption_const",
+        "SB.bandRate_eq_sum_lineRates"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "SB.bandRate_eq_sum_lineRates",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "`hN : 0 < N`：谱带至少含一个振动分量（非空带）。",
+      "`hnu : ∀ i, 0 < nu i`：各分量波数 $\\tilde\\nu_i$ 严格为正（$\\mathrm{cm^{-1}}$）。",
+      "`hmoment : ConstantTransitionMoment eps`：所有振动分量具有相同的带积分贡献，即恒定电子跃迁矩（卡片「电子跃迁矩近似不依赖核坐标」）。",
+      "发射谱形取 `constMomentShape nu`，即归一化权重正比于 $\\tilde\\nu_i^3$；这是恒定矩下 $A_i\\propto\\tilde\\nu_i^3$ 的谱形（见 `premise_gaps` 第 2 条）。",
+      "数值前因子按卡片约定固定（A5），但带恒等式对任意前因子 `kappa` 都成立，故前因子的具体数值不影响该结论。"
+    ],
+    "assumptions_en": [
+      "`hN : 0 < N`: the band has at least one vibronic component (nonempty band).",
+      "`hnu : ∀ i, 0 < nu i`: the component wavenumbers $\\tilde\\nu_i$ are strictly positive ($\\mathrm{cm^{-1}}$).",
+      "`hmoment : ConstantTransitionMoment eps`: all vibronic components share the same band-integral contribution, i.e. a constant electronic transition moment (the card's 'approximately nuclear-coordinate-independent transition moment').",
+      "The emission shape is `constMomentShape nu`, i.e. normalized weights proportional to $\\tilde\\nu_i^3$; this is the shape implied by $A_i\\propto\\tilde\\nu_i^3$ at constant moment (see `premise_gaps` item 2).",
+      "The numerical prefactor is fixed by the card's convention (A5), but the band identity holds for every prefactor `kappa`, so its value does not affect the result."
+    ],
+    "summary_zh": "对非空、波数为正的振动电子带，若各分量共享同一电子跃迁矩（带积分贡献相同 `g`）且归一化发射谱形正比于 $\\tilde\\nu^3$，则卡片的带公式 $k_r=\\kappa n^2\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}^{-1}(g_l/g_u)\\int\\varepsilon\\,d\\ln\\tilde\\nu$ 精确等于各分量单线速率之和 $\\sum_i\\kappa n^2(g_l/g_u)g\\,\\tilde\\nu_i^3$。证明的关键是恒定矩谱形下 $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}=N/\\sum_j\\tilde\\nu_j^3$，其倒数 $\\sum_j\\tilde\\nu_j^3/N$ 与 $\\sum_{i=1}^N g=Ng$ 中的分量数 $N$ 相消，这正是「宽谱带下的 Einstein 吸收–发射联系」的数学内容，而不是定义展开。",
+    "summary_en": "For a nonempty vibronic band with positive wavenumbers, if all components share one electronic transition moment (the same band-integral contribution `g`) and the normalized emission shape is proportional to $\\tilde\\nu^3$, then the card's band formula $k_r=\\kappa n^2\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}^{-1}(g_l/g_u)\\int\\varepsilon\\,d\\ln\\tilde\\nu$ equals exactly the sum of the component single-line rates $\\sum_i\\kappa n^2(g_l/g_u)g\\,\\tilde\\nu_i^3$. The proof turns on the constant-moment closed form $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}=N/\\sum_j\\tilde\\nu_j^3$, whose reciprocal $\\sum_j\\tilde\\nu_j^3/N$ cancels the component count $N$ in $\\sum_{i=1}^N g=Ng$; that cancellation is the mathematical content of extending Einstein's absorption–emission connection to broad bands, not a definition unfolding."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "常用波数形式 $k_r=\\tau_0^{-1}=2.880\\times10^{-9}n^2\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}^{-1}(g_l/g_u)\\int\\varepsilon(\\tilde\\nu)\\,d\\ln\\tilde\\nu$。",
+      "card_statement_en": "The conventional wavenumber form $k_r=\\tau_0^{-1}=2.880\\times10^{-9}n^2\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}^{-1}(g_l/g_u)\\int\\varepsilon(\\tilde\\nu)\\,d\\ln\\tilde\\nu$.",
+      "lean_declaration": "SB.sbRate",
+      "mapping_zh": "`SB.sbRate kappa n gl gu avgCubed integratedAbs = kappa * n^2 * avgCubed⁻¹ * (gl/gu) * integratedAbs`，因子的顺序与卡片一致；定义展开由 `SB.sbRate_expanded` 记录，数值前因子由 `SB.kappaSB = 288/10^11 = 2.880\\times10^{-9}` 给出（`SB.kappaSB_eq`）。",
+      "mapping_en": "`SB.sbRate kappa n gl gu avgCubed integratedAbs = kappa * n^2 * avgCubed⁻¹ * (gl/gu) * integratedAbs`, with the factors in the card's order; the unfolding is recorded by `SB.sbRate_expanded` and the numerical prefactor by `SB.kappaSB = 288/10^11 = 2.880\\times10^{-9}` (`SB.kappaSB_eq`)."
+    },
+    {
+      "card_statement_zh": "其中归一化发射谱形 $F$ 满足 $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}=\\int\\tilde\\nu^{-3}F(\\tilde\\nu)\\,d\\tilde\\nu/\\int F(\\tilde\\nu)\\,d\\tilde\\nu$。",
+      "card_statement_en": "Where, for the normalized emission shape $F$, $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}=\\int\\tilde\\nu^{-3}F(\\tilde\\nu)\\,d\\tilde\\nu/\\int F(\\tilde\\nu)\\,d\\tilde\\nu$.",
+      "lean_declaration": "SB.avgInvCube",
+      "mapping_zh": "`SB.avgInvCube nu F = (∑ i, F i / (nu i)^3) / ∑ i, F i` 是同一比值的带求积形式；`SB.avgInvCube_smul` 说明整体标度无关（只有形状进入），`SB.avgInvCube_scale` 说明单位换标下的 $s^{-3}$ 协变律。",
+      "mapping_en": "`SB.avgInvCube nu F = (∑ i, F i / (nu i)^3) / ∑ i, F i` is the band-quadrature form of the same ratio; `SB.avgInvCube_smul` shows an overall scale is irrelevant (only the shape enters) and `SB.avgInvCube_scale` gives the $s^{-3}$ covariance under a unit rescaling."
+    },
+    {
+      "card_statement_zh": "该关系在电子跃迁矩近似不变的条件下，把 Einstein 的吸收–发射联系推广到宽振动电子谱带。",
+      "card_statement_en": "Under an approximately constant electronic transition moment, the relation extends Einstein's absorption–emission connection to broad vibronic bands.",
+      "lean_declaration": "SB.bandRate_eq_sum_lineRates",
+      "mapping_zh": "主定理：恒定矩带（`SB.ConstantTransitionMoment`）配恒定矩谱形（`SB.constMomentShape`）时，卡片公式在带上取值恰等于各分量单线速率之和；无结构版本是 `SB.bandRate_eq_sum_lineRates_constFun`，卡片式入口是 `SB.strickler_berg_theorem`。",
+      "mapping_en": "Main theorem: for a constant-moment band (`SB.ConstantTransitionMoment`) with the constant-moment shape (`SB.constMomentShape`), the card's formula evaluated on the band equals exactly the sum of the component single-line rates; the structure-free version is `SB.bandRate_eq_sum_lineRates_constFun` and the card-facing entry is `SB.strickler_berg_theorem`."
+    },
+    {
+      "card_statement_zh": "谱平均的倒数是 $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}^{-1}$；对单分量带它退化为 $\\tilde\\nu^3$。",
+      "card_statement_en": "The reciprocal spectral average is $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}^{-1}$; for a single-component band it degenerates to $\\tilde\\nu^3$.",
+      "lean_declaration": "SB.lineRate_eq_sbRate_singleLine",
+      "mapping_zh": "`SB.lineRate kappa n gl gu eps nut = sbRate kappa n gl gu (singleLineAvg nut) eps`，把单线速率写成卡片公式在 $N=1$（`SB.singleLineAvg nut = (nut^3)⁻¹`）时的实例，保证「线速率」与「带公式」是同一公式的两个层次。",
+      "mapping_en": "`SB.lineRate kappa n gl gu eps nut = sbRate kappa n gl gu (singleLineAvg nut) eps` writes the single-line rate as the card's formula at $N=1$ (`SB.singleLineAvg nut = (nut^3)⁻¹`), so that 'line rate' and 'band formula' are two levels of the same formula."
+    },
+    {
+      "card_statement_zh": "$k_r=\\tau_0^{-1}$：$\\tau_0$ 是辐射寿命。",
+      "card_statement_en": "$k_r=\\tau_0^{-1}$: $\\tau_0$ is the radiative lifetime.",
+      "lean_declaration": "SB.radiativeLifetime_mul_rate",
+      "mapping_zh": "`SB.radiativeLifetime kr = kr⁻¹`（`SB.RadiativeLifetimeStatement kr` 同时断言 $\\tau_0=kr^{-1}$ 与 $\\tau_0k_r=1$）；`SB.radiativeLifetime_mul_rate` 在 $k_r\\ne0$ 下证明乘积为 $1$，`SB.radiativeLifetime_pos` 在 $k_r>0$ 下给出正寿命。",
+      "mapping_en": "`SB.radiativeLifetime kr = kr⁻¹` (`SB.RadiativeLifetimeStatement kr` asserts both $\\tau_0=kr^{-1}$ and $\\tau_0k_r=1$); `SB.radiativeLifetime_mul_rate` proves the product is $1$ for $k_r\\ne0$, and `SB.radiativeLifetime_pos` gives a positive lifetime for $k_r>0$."
+    },
+    {
+      "card_statement_zh": "存在非辐射衰减时 $\\tau_0$ 不等于实测寿命。",
+      "card_statement_en": "In the presence of nonradiative decay, $\\tau_0$ is not the observed lifetime.",
+      "lean_declaration": "SB.observedLifetime_lt_radiativeLifetime",
+      "mapping_zh": "取实测寿命 $\\tau=(k_r+k_{nr})^{-1}$（`SB.observedLifetime`）：$k_r>0$ 且 $k_{nr}>0$ 时严格有 $\\tau<\\tau_0$；等号成立当且仅当 $k_{nr}=0$（`SB.observedLifetime_eq_radiativeLifetime_iff`），并且此时 $\\Phi_f=k_r\\tau<1$（`SB.fluorescenceYield_lt_one`）。",
+      "mapping_en": "With the observed lifetime $\\tau=(k_r+k_{nr})^{-1}$ (`SB.observedLifetime`): for $k_r>0$ and $k_{nr}>0$ we have strictly $\\tau<\\tau_0$; equality holds iff $k_{nr}=0$ (`SB.observedLifetime_eq_radiativeLifetime_iff`), and then $\\Phi_f=k_r\\tau<1$ (`SB.fluorescenceYield_lt_one`)."
+    },
+    {
+      "card_statement_zh": "$n$ 为折射率，$g_l,g_u$ 为低、高电子态简并度（以比值 $g_l/g_u$ 进入）。",
+      "card_statement_en": "$n$ is the refractive index and $g_l,g_u$ are the lower and upper state degeneracies (entering as the ratio $g_l/g_u$).",
+      "lean_declaration": "SB.sbRate_degeneracy_swap",
+      "mapping_zh": "`SB.degeneracyRatio gl gu = gl/gu`；`SB.sbRate_degeneracy_swap` 证明交换 $g_l,g_u$ 使速率取倒数因子，两速率乘积为等简并度速率的平方——把 $(g_l/g_u)$ 锁定为真正的简并度权重（对应 Einstein 细致平衡 $g_lB_{lu}=g_uB_{ul}$）。$n^2$ 的二次标度由 `SB.sbRate_two_mul_n` 记录。",
+      "mapping_en": "`SB.degeneracyRatio gl gu = gl/gu`; `SB.sbRate_degeneracy_swap` proves that swapping $g_l,g_u$ inverts the degeneracy factor and that the two rates multiply to the square of the equal-degeneracy rate — pinning $(g_l/g_u)$ as a genuine degeneracy weight (the counterpart of Einstein detailed balance $g_lB_{lu}=g_uB_{ul}$). The quadratic $n^2$ scaling is recorded by `SB.sbRate_two_mul_n`."
+    },
+    {
+      "card_statement_zh": "数值前因子采用标准约定：以 $\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$ 为单位的摩尔消光系数与以 $\\mathrm{cm^{-1}}$ 为单位的波数，$k_r$ 单位 $\\mathrm{s^{-1}}$。",
+      "card_statement_en": "The numerical prefactor uses the standard convention: decadic molar extinction coefficient in $\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$, wavenumber in $\\mathrm{cm^{-1}}$, $k_r$ in $\\mathrm{s^{-1}}$.",
+      "lean_declaration": "SB.sbRate_wavenumber_rescale",
+      "mapping_zh": "`SB.kappaSB` 固定 $2.880\\times10^{-9}$，`SB.wavenumberUnit`/`SB.rateUnit` 复用 kernel 的 $\\mathrm{cm^{-1}}$ 与 $\\mathrm{s^{-1}}$ 单位；`SB.sbRate_wavenumber_rescale` 证明前因子必须随波数单位三次方缩放（$\\mathrm{m^{-1}}$ 下为 $2.880\\times10^{-15}$），故数值前因子不是无量纲普适常数而是带单位的约定。",
+      "mapping_en": "`SB.kappaSB` fixes $2.880\\times10^{-9}$ and `SB.wavenumberUnit`/`SB.rateUnit` reuse the kernel's $\\mathrm{cm^{-1}}$ and $\\mathrm{s^{-1}}$ units; `SB.sbRate_wavenumber_rescale` proves the prefactor must scale as the cube of the wavenumber unit ($2.880\\times10^{-15}$ in $\\mathrm{m^{-1}}$), so the number is a unit-bearing convention rather than a universal dimensionless constant."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "SB.nontriviality",
+      "kind": "witness",
+      "detail_zh": "显式给出模型类成员并做数值检查：前因子为正（`SB.kappaSB_pos`）；示例带 `demoNu = ![20000, 25000]` 的全部波数为正；恒定矩谱平均满足 $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}\\cdot\\sum_j\\tilde\\nu_j^3=2$（即 $N=2$，见 `SB.demo_avgInvCube`：值为 $1/11812500000000\\approx8.4656\\times10^{-14}\\,\\mathrm{cm^3}$）；并且在该示例带上卡片速率严格为正（`SB.bandRate_pos`，参数 $\\kappa=2.880\\times10^{-9}$、$n=7/5$、$g_l=g_u=1$、$\\varepsilon_i=1$）。假设集非空、结论非空真。",
+      "detail_en": "Explicit members of the model class are exhibited and checked numerically: the prefactor is positive (`SB.kappaSB_pos`); every wavenumber of the demo band `demoNu = ![20000, 25000]` is positive; the constant-moment spectral average satisfies $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}\\cdot\\sum_j\\tilde\\nu_j^3=2$ (i.e. $N=2$, see `SB.demo_avgInvCube`: the value is $1/11812500000000\\approx8.4656\\times10^{-14}\\,\\mathrm{cm^3}$); and the card's rate is strictly positive on that band (`SB.bandRate_pos` with $\\kappa=2.880\\times10^{-9}$, $n=7/5$, $g_l=g_u=1$, $\\varepsilon_i=1$). The hypothesis set is nonempty and the conclusions are not vacuously true."
+    },
+    {
+      "check": "SB.bandRate_eq_sum_lineRates_constFun",
+      "kind": "non_definitional",
+      "detail_zh": "主定理不是定义展开（不是 `rfl`）：证明必须先用 `SB.avgInvCube_constMomentShape` 算出 $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}=N/\\sum_j\\tilde\\nu_j^3$（对 $N$ 项的加权平均求和），再用 `SB.avgInvCube_constMomentShape_inv` 取倒数得到 $\\sum_j\\tilde\\nu_j^3/N$，用 `SB.integratedAbsorption_const` 得到 $\\sum_{i=1}^N g=Ng$，最后靠 $N\\ne0$ 与 $\\sum_j\\tilde\\nu_j^3\\ne0$ 把 $N$ 消去（`field_simp`）。若把谱形换成平坦权重，等式即失效（`SB.demo_flat_ne_constMomentShape`），说明该恒等式依赖恒定矩谱形这一实质假设。",
+      "detail_en": "The main theorem is not a definition unfolding (not `rfl`): the proof must first compute $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}=N/\\sum_j\\tilde\\nu_j^3$ via `SB.avgInvCube_constMomentShape` (a weighted sum over $N$ terms), then take the reciprocal $\\sum_j\\tilde\\nu_j^3/N$ via `SB.avgInvCube_constMomentShape_inv`, then get $\\sum_{i=1}^N g=Ng$ from `SB.integratedAbsorption_const`, and finally cancel $N$ using $N\\ne0$ and $\\sum_j\\tilde\\nu_j^3\\ne0$ (`field_simp`). Replacing the shape by flat weights breaks the identity (`SB.demo_flat_ne_constMomentShape`), showing that the result depends on the substantive constant-moment shape assumption."
+    },
+    {
+      "check": "SB.demo_avgInvCube_ne_naive",
+      "kind": "sharpness",
+      "detail_zh": "谱平均不是「平均波数的反三次方」：对 `demoNu`，$\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}=8.4656\\times10^{-14}\\,\\mathrm{cm^3}$，而 $\\tilde\\nu_{\\mathrm{mean}}^{-3}=(22500)^{-3}=8.7791\\times10^{-14}\\,\\mathrm{cm^3}$，相差 $3.7\\%$。因此卡片用反三次方加权平均而不是单一有效波数，是有可检验后果的实质选择。",
+      "detail_en": "The spectral average is not the reciprocal cube of the mean wavenumber: for `demoNu`, $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}=8.4656\\times10^{-14}\\,\\mathrm{cm^3}$ whereas $\\tilde\\nu_{\\mathrm{mean}}^{-3}=(22500)^{-3}=8.7791\\times10^{-14}\\,\\mathrm{cm^3}$, a $3.7\\%$ difference. The card's inverse-cube weighted average rather than a single effective wavenumber is thus a substantive choice with checkable consequences."
+    },
+    {
+      "check": "SB.demo_flat_ne_constMomentShape",
+      "kind": "sharpness",
+      "detail_zh": "形状敏感性的定量证据：同一示例带上平坦权重给出 $9.45\\times10^{-14}\\,\\mathrm{cm^3}$，恒定矩（$\\propto\\tilde\\nu^3$）权重给出 $8.4656\\times10^{-14}\\,\\mathrm{cm^3}$，相差 $11.6\\%$。这证明 `constMomentShape` 不是装饰性假设：换谱形会改变谱平均，从而改变卡片公式的数值。",
+      "detail_en": "Quantitative evidence of shape sensitivity: on the same demo band, flat weights give $9.45\\times10^{-14}\\,\\mathrm{cm^3}$ while constant-moment ($\\propto\\tilde\\nu^3$) weights give $8.4656\\times10^{-14}\\,\\mathrm{cm^3}$, an $11.6\\%$ difference. This proves that `constMomentShape` is not decorative: changing the shape changes the spectral average, hence the numerical value of the card's formula."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "复用 kernel 的 `ChemLean.Kernel.QuantityConvention` 记录单位/参考约定，复用 `ChemLean.Kernel.SIUnit.invCentimeter` 与 `SIUnit.hertz` 作为 $\\mathrm{cm^{-1}}$ 与 $\\mathrm{s^{-1}}$ 的单位载体（`SB.wavenumberUnit`、`SB.rateUnit`），并用 `SB.wavenumberUnit_toSI`、`SB.wavenumberUnit_dim` 把它们与 $L^{-1}$ 量纲和换算因子 $100$ 绑定；因此 `kernel_imports` 只含 `ChemLean.Kernel.Dimensions` 与 `ChemLean.Kernel.Units`。",
+      "decision_en": "The kernel's `ChemLean.Kernel.QuantityConvention` records the unit/reference convention, and `ChemLean.Kernel.SIUnit.invCentimeter` and `SIUnit.hertz` carry the $\\mathrm{cm^{-1}}$ and $\\mathrm{s^{-1}}$ units (`SB.wavenumberUnit`, `SB.rateUnit`), tied to the $L^{-1}$ dimension and the conversion factor $100$ by `SB.wavenumberUnit_toSI` and `SB.wavenumberUnit_dim`; hence `kernel_imports` contains only `ChemLean.Kernel.Dimensions` and `ChemLean.Kernel.Units`."
+    },
+    {
+      "decision_zh": "宽谱带的连续积分用有限分量求积表示（`SB.avgInvCube`、`SB.integratedAbsorption`），并把求积步长吸收进 $\\varepsilon_i$ 的数值；这样做的代价是「求积→积分」的收敛性未形式化，已记入 `premise_gaps` 第 1 条。",
+      "decision_en": "The continuous band integrals are represented by finite-component quadrature (`SB.avgInvCube`, `SB.integratedAbsorption`), with the quadrature step absorbed into the numerical values of $\\varepsilon_i$; the price is that the quadrature-to-integral convergence is not formalised, recorded as `premise_gaps` item 1."
+    },
+    {
+      "decision_zh": "谱形假设显式化为定义 `SB.constMomentShape`（权重 $\\propto\\tilde\\nu_i^3$）与谓词 `SB.ConstantTransitionMoment`（各分量带积分相同），而不是把两者藏进结构体；所有定理因此逐条列出「正波数 + 常带积分 + 常矩谱形」的假设，无需解包结构。",
+      "decision_en": "The shape hypothesis is made explicit as the definition `SB.constMomentShape` (weights $\\propto\\tilde\\nu_i^3$) and the predicate `SB.ConstantTransitionMoment` (equal per-component band integrals) rather than hidden in a structure; every theorem therefore lists 'positive wavenumbers + constant band integral + constant-moment shape' explicitly, with no structure to unpack."
+    },
+    {
+      "decision_zh": "卡片公式本身作为定义 `SB.sbRate`（展开由 `SB.sbRate_expanded` 记录，属定义性引理）；实质定理是 `SB.bandRate_eq_sum_lineRates`，其 `formalization_kind` 为 `substantive`。$\\tau_0$ 与实测寿命分别定义为 `SB.radiativeLifetime`、`SB.observedLifetime`，非辐射速率 $k_{nr}$ 作为独立参数而非由机理导出。",
+      "decision_en": "The card's formula itself is the definition `SB.sbRate` (its unfolding, `SB.sbRate_expanded`, is a definitional lemma); the substantive theorem is `SB.bandRate_eq_sum_lineRates`, whose `formalization_kind` is `substantive`. $\\tau_0$ and the observed lifetime are defined as `SB.radiativeLifetime` and `SB.observedLifetime`, with the nonradiative rate $k_{nr}$ an independent parameter rather than a mechanistic output."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "波数 $\\tilde\\nu$ 与 $\\tilde\\nu_i$ 取 $\\mathrm{cm^{-1}}$（kernel 单位 `SIUnit.invCentimeter`，换算因子 $100$）；谱平均取 $\\mathrm{cm^{3}}$；以 10 为底的摩尔消光系数与其带积分取 $\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$；$k_r$、$k_{nr}$ 与 $\\tau_0^{-1}$ 取 $\\mathrm{s^{-1}}$（kernel 单位 `SIUnit.hertz`）；寿命取 $\\mathrm{s}$；$n$、$g_l$、$g_u$、$\\Phi_f$ 与谱形权重无量纲。本理论无热力学参考态（不涉及 298.15 K / 1 bar），也无辐射活度单位；全部对象以裸实数表示，单位只通过 `SB.sbConvention` 与 kernel 单位类型记录。",
+    "units_conventions_en": "The wavenumber $\\tilde\\nu$ and $\\tilde\\nu_i$ are in $\\mathrm{cm^{-1}}$ (kernel unit `SIUnit.invCentimeter`, conversion factor $100$); the spectral average is in $\\mathrm{cm^{3}}$; the decadic molar extinction coefficient and its band integral are in $\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$; $k_r$, $k_{nr}$ and $\\tau_0^{-1}$ are in $\\mathrm{s^{-1}}$ (kernel unit `SIUnit.hertz`); lifetimes are in $\\mathrm{s}$; $n$, $g_l$, $g_u$, $\\Phi_f$ and the shape weights are dimensionless. The theory has no thermodynamic reference state (no 298.15 K / 1 bar) and no radioactivity unit; all objects are bare reals, with units recorded only through `SB.sbConvention` and the kernel unit types."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "未形式化「求积 → 连续积分」的极限：连续谱带的积分定义、Riemann 可积性与收敛速率都在范围之外，带恒等式只在有限分量求积层面成立。",
+      "limitation_en": "The quadrature-to-integral limit is not formalised: the integral definition for a continuous band, Riemann integrability and convergence rates are out of scope, and the band identity holds at the finite-component quadrature level only."
+    },
+    {
+      "limitation_zh": "未从基本常数推出 $2.880\\times10^{-9}$，也未建模 Lorentz 局域场因子：只把它作为精确有理数固定，并用单位协变定理说明其单位依赖性。",
+      "limitation_en": "The value $2.880\\times10^{-9}$ is not derived from fundamental constants and the Lorentz local-field factor is not modelled: the number is fixed as an exact rational, with its unit dependence captured by the covariance theorem."
+    },
+    {
+      "limitation_zh": "未建模谱线展宽、吸收–发射谱重叠与再吸收、溶剂/浓度效应；这些效应会让真实体系的 $F$ 偏离 $\\tilde\\nu^3$ 谱形，从而改变带恒等式的数值（但恒等式的代数形式仍适用于任何选定的谱形）。",
+      "limitation_en": "Line broadening, absorption–emission overlap with reabsorption, and solvent/concentration effects are not modelled; such effects make the actual $F$ deviate from the $\\tilde\\nu^3$ shape and change the numerical value of the band identity (though its algebraic form still applies to any chosen shape)."
+    },
+    {
+      "limitation_zh": "未证明 $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}$ 与单线有效波数之间的 Jensen 型不等式（「带平均速率不超过平均波数处的单线速率」的一般形式）；只在示例带上给出具体数值比较（`SB.demo_avgInvCube_ne_naive`）。",
+      "limitation_en": "The Jensen-type inequality between $\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}$ and an effective single-line wavenumber (the general 'band-averaged rate does not exceed the single-line rate at the mean wavenumber') is not proved; only a concrete numerical comparison on the demo band is given (`SB.demo_avgInvCube_ne_naive`)."
+    },
+    {
+      "limitation_zh": "非辐射速率 $k_{nr}$ 是给定参数，未与具体无辐射机理（内转换、系间窜越、猝灭）联系，也未讨论温度依赖。",
+      "limitation_en": "The nonradiative rate $k_{nr}$ is a given parameter, not tied to a specific mechanism (internal conversion, intersystem crossing, quenching), and temperature dependence is not discussed."
+    }
+  ]
+}
