@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b4149f891c2b3386d17d763b9e6ed05a2d5db0db`
-- Generated from commit date: `2026-12-11T07:29:56+08:00`
-- Theories: 218
-- Accepted submissions: 172
+- Source commit: `efcf2a7afd49046640256c6201abe6e30fdef74e`
+- Generated from commit date: `2026-12-11T07:38:02+08:00`
+- Theories: 219
+- Accepted submissions: 173
 - Accepted relation packages: 64
 
 ## Trust and verification
@@ -775,6 +775,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_cbab1bf4c504ccb61df4d3fc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
+
+### TH-000087 · Franck–Condon因子与Huang–Rhys Poisson分布
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_04525a6ce697185b75ba959f` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000088 · Thomas–Reiche–Kuhn振子强度求和定则
 
