@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `e69984b452424e41b5a9bbd8c37f30113fd54aba`
-- Generated from commit date: `2026-12-10T20:09:24+08:00`
+- Source commit: `04c99fc1f87bbc0520cf037e0a67fa53fa07d551`
+- Generated from commit date: `2026-12-10T20:12:01+08:00`
 - Theories: 206
 - Accepted submissions: 160
-- Accepted relation packages: 55
+- Accepted relation packages: 56
 
 ## Trust and verification
 
@@ -1859,6 +1859,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_b1a2dde3f8ab58d4f6e018f6` | `TH-000019` ↔ `TH-000020` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_82ed59a4eb2066f98d82f83c` | `TH-000019` ↔ `TH-000022` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_b748df5924b3854585235bdb` | `TH-000020` ↔ `TH-000022` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+| `sub_4aa751e211a72b3c346114aa` | `TH-000025` ↔ `TH-000027` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_bd4a62e4fefa00da2c891e66` | `TH-000025` ↔ `TH-000035` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_994f34734aef77db18848667` | `TH-000025` ↔ `TH-000039` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 | `sub_a2adfc83c22a291c9470fde8` | `TH-000025` ↔ `TH-000101` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `unknown unknown` | mismatch |
