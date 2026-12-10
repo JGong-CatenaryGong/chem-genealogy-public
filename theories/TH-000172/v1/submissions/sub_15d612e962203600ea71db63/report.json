@@ -1,0 +1,137 @@
+{
+ "theory_no": "TH-000172",
+ "theory_version": 1,
+ "task_id": "job_cb264657be94feca16ed6fea",
+ "formalization_kind": "substantive",
+ "premise_gaps": [
+  {
+   "category": "convention",
+   "description_zh": "卡片以非降序列出 $E_1\\le\\cdots\\le E_N$，而 Mathlib 的 `LinearMap.IsSymmetric.eigenvalues` 按非增序排列。形式化定义 `energy hA p = lam hA (N-p)` 把非增序 $\\lambda_0\\ge\\cdots\\ge\\lambda_{N-1}$ 转为卡片的非降序列表；该约定由 `energy_eq` 显式记录，不改变任何本征值或不等式内容。",
+   "description_en": "The card lists $E_1\\le\\cdots\\le E_N$ nondecreasingly, while Mathlib's `LinearMap.IsSymmetric.eigenvalues` is ordered nonincreasingly. The definition `energy hA p = lam hA (N-p)` converts the decreasing sequence $\\lambda_0\\ge\\cdots\\ge\\lambda_{N-1}$ into the card's nondecreasing list; this convention is recorded explicitly by `energy_eq` and changes neither the eigenvalues nor the content of the inequalities.",
+   "affected_results": [
+    "ChemLean.WeylHerm.energy",
+    "ChemLean.WeylHerm.energy_eq",
+    "ChemLean.WeylHerm.weyl_upper",
+    "ChemLean.WeylHerm.weyl_lower"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "definition",
+   "description_zh": "卡片的 $E_k(H)$ 只在 $1\\le k\\le N$ 时有定义。形式化把 `energy hA p` 与 `lamN` 写成在越界处取 `0` 的总函数；所有主定理都显式假设指标在 $1\\le p,q,k\\le N$ 内，因此越界补值从不进入结论。该定义选择使 `energy` 成为总函数而不引入额外数学前提。",
+   "description_en": "The card's $E_k(H)$ is defined only for $1\\le k\\le N$. The formalization makes `energy hA p` and `lamN` total functions with value `0` outside the range; every main theorem explicitly assumes the indices lie in $1\\le p,q,k\\le N$, so the out-of-range default never enters a conclusion. This definitional choice makes `energy` total without introducing an additional mathematical premise.",
+   "affected_results": [
+    "ChemLean.WeylHerm.lamN",
+    "ChemLean.WeylHerm.energy"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "convention",
+   "description_zh": "卡片规定所有能量以 Hartree 原子单位（$E_\\mathrm{h}$）表示。形式化把能量作为实数携带，并复用 kernel 的 `ChemLean.Kernel.QuantityConvention` 记录单位与参考态（`energyConvention`）；由于所有结论只比较同一单位下的实能量，单位换算不改变定理内容。",
+   "description_en": "The card specifies that all energies are expressed in Hartree atomic units ($E_\\mathrm{h}$). The formalization carries energies as real numbers and records the unit and reference state in the kernel's `ChemLean.Kernel.QuantityConvention` (`energyConvention`); since all conclusions only compare real energies in the same unit, a unit conversion does not change the theorem content.",
+   "affected_results": [
+    "ChemLean.WeylHerm.energyConvention",
+    "ChemLean.WeylHerm.spectralModel"
+   ],
+   "resolution": "resolved"
+  }
+ ],
+ "main_result": {
+  "declaration": "ChemLean.WeylHerm.weyl_upper",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`hA : A.IsHermitian`、`hB : B.IsHermitian`：$H_0$ 与 $H'$ 是同一 $N$ 维复 Hilbert 空间上的 Hermitian 矩阵（A1）。",
+   "`1 ≤ p`、`p ≤ N`、`1 ≤ q`、`q ≤ N` 与卡片条件 `p + q ≤ N + 1`（A2）。",
+   "能量以 Hartree 实数携带；不假设 $H'$ 很小、不要求非简并、不使用微扰级数（A3）。",
+   "半正定/半负定（在其余主定理中）按卡片逐点内积定义（A4）。"
+  ],
+  "assumptions_en": [
+   "`hA : A.IsHermitian`, `hB : B.IsHermitian`: $H_0$ and $H'$ are Hermitian matrices on the same $N$-dimensional complex Hilbert space (A1).",
+   "`1 ≤ p`, `p ≤ N`, `1 ≤ q`, `q ≤ N` and the card's condition `p + q ≤ N + 1` (A2).",
+   "Energies are carried as Hartree real numbers; no smallness of $H'$, no nondegeneracy, and no perturbation series is used (A3).",
+   "Positive/negative semidefiniteness (in the other main theorems) is the card's pointwise inner-product definition (A4)."
+  ],
+  "summary_zh": "主定理是卡片不等式 (i)：在同一个有限维复 Hilbert 空间上，对任意 Hermitian 矩阵 $H_0,H'$ 与 $1\\le p,q\\le N$，若 $p+q\\le N+1$，则 $E_p(H_0)+E_q(H') \\le E_{p+q-1}(H_0+H')$。配合 `weyl_lower`（不等式 (ii)），这给出有序谱在任意 Hermitian 微扰下的双侧界限与 Lipschitz 稳定性。",
+  "summary_en": "The primary theorem is card inequality (i): on the same finite-dimensional complex Hilbert space, for arbitrary Hermitian matrices $H_0,H'$ and $1\\le p,q\\le N$, if $p+q\\le N+1$ then $E_p(H_0)+E_q(H') \\le E_{p+q-1}(H_0+H')$. Together with `weyl_lower` (inequality (ii)), this yields two-sided bounds on the ordered spectrum under an arbitrary Hermitian perturbation and its Lipschitz stability."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "则对任意整数 $1\\le p,q\\le n$，(i) 若 $p+q\\le n+1$，则 $E_p(H_0)+E_q(H') \\le E_{p+q-1}(H_0+H')$。",
+   "card_statement_en": "Then for all integers $1\\le p,q\\le n$, (i) if $p+q\\le n+1$, then $E_p(H_0)+E_q(H') \\le E_{p+q-1}(H_0+H')$.",
+   "lean_declaration": "ChemLean.WeylHerm.weyl_upper",
+   "mapping_zh": "`weyl_upper` 的结论与卡片 (i) 逐字对应：`energy hA p + energy hB q ≤ energy (hA.add hB) (p + q - 1)`，其中 `energy hA p = E_p(H_0)`、`energy hB q = E_q(H')`、`energy (hA.add hB) (p+q-1) = E_{p+q-1}(H_0+H')`；指标条件由 `hp1`、`hpN`、`hq1`、`hqN`、`hpq` 显式给出。",
+   "mapping_en": "The conclusion of `weyl_upper` matches card (i) verbatim: `energy hA p + energy hB q ≤ energy (hA.add hB) (p + q - 1)`, where `energy hA p = E_p(H_0)`, `energy hB q = E_q(H')`, and `energy (hA.add hB) (p+q-1) = E_{p+q-1}(H_0+H')`; the index conditions are the explicit hypotheses `hp1`, `hpN`, `hq1`, `hqN`, `hpq`."
+  },
+  {
+   "card_statement_zh": "(ii) 若 $p+q\\ge n+1$，则 $E_{p+q-n}(H_0+H') \\le E_p(H_0)+E_q(H')$。",
+   "card_statement_en": "(ii) if $p+q\\ge n+1$, then $E_{p+q-n}(H_0+H') \\le E_p(H_0)+E_q(H')$.",
+   "lean_declaration": "ChemLean.WeylHerm.weyl_lower",
+   "mapping_zh": "`weyl_lower` 的结论与卡片 (ii) 逐字对应：`energy (hA.add hB) (p + q - N) ≤ energy hA p + energy hB q`，条件 `N + 1 ≤ p + q` 由 `hpq` 显式给出。",
+   "mapping_en": "The conclusion of `weyl_lower` matches card (ii) verbatim: `energy (hA.add hB) (p + q - N) ≤ energy hA p + energy hB q`, with the condition `N + 1 ≤ p + q` supplied explicitly as `hpq`."
+  },
+  {
+   "card_statement_zh": "特别地，$E_1(H_0+H') \\ge E_1(H_0)+E_1(H')$，且 $E_n(H_0+H') \\le E_n(H_0)+E_n(H')$。",
+   "card_statement_en": "In particular, $E_1(H_0+H') \\ge E_1(H_0)+E_1(H')$ and $E_n(H_0+H') \\le E_n(H_0)+E_n(H')$.",
+   "lean_declaration": "ChemLean.WeylHerm.weyl_ground",
+   "mapping_zh": "`weyl_ground` 给出 $E_1(H_0+H')\\ge E_1(H_0)+E_1(H')$（由 `weyl_upper` 取 $p=q=1$）；`weyl_top` 给出 $E_N(H_0+H')\\le E_N(H_0)+E_N(H')$（由 `weyl_lower` 取 $p=q=N$）。两者分别覆盖卡片“特别地”的两个端点结论。",
+   "mapping_en": "`weyl_ground` gives $E_1(H_0+H')\\ge E_1(H_0)+E_1(H')$ (from `weyl_upper` with $p=q=1$); `weyl_top` gives $E_N(H_0+H')\\le E_N(H_0)+E_N(H')$ (from `weyl_lower` with $p=q=N$). Together they cover the two endpoint conclusions in the card's \"in particular\" sentence."
+  },
+  {
+   "card_statement_zh": "若 $H'$ 半正定，即对任意非零向量 $\\psi$ 有 $\\langle\\psi|H'|\\psi\\rangle\\ge0$，则对每个 $k$ 有 $E_k(H_0+H')\\ge E_k(H_0)$。",
+   "card_statement_en": "If $H'$ is positive semidefinite, i.e. $\\langle\\psi|H'|\\psi\\rangle\\ge0$ for every nonzero vector $\\psi$, then $E_k(H_0+H')\\ge E_k(H_0)$ for every $k$.",
+   "lean_declaration": "ChemLean.WeylHerm.weyl_psd",
+   "mapping_zh": "`IsPosSemidef B` 逐点编码卡片的半正定条件（所有 $\\psi$，含 $\\psi=0$ 时值为 $0$，故等价）；`weyl_psd` 的结论 `energy hA k ≤ energy (hA.add hB) k` 即 $E_k(H_0)\\le E_k(H_0+H')$。",
+   "mapping_en": "`IsPosSemidef B` encodes the card's pointwise positive semidefiniteness (for all $\\psi$; at $\\psi=0$ the value is $0$, so this is equivalent); the conclusion of `weyl_psd`, `energy hA k ≤ energy (hA.add hB) k`, is $E_k(H_0)\\le E_k(H_0+H')$."
+  },
+  {
+   "card_statement_zh": "若 $H'$ 半负定，则对每个 $k$ 有 $E_k(H_0+H')\\le E_k(H_0)$。",
+   "card_statement_en": "If $H'$ is negative semidefinite, then $E_k(H_0+H')\\le E_k(H_0)$ for every $k$.",
+   "lean_declaration": "ChemLean.WeylHerm.weyl_nsd",
+   "mapping_zh": "`IsNegSemidef B` 逐点编码卡片的半负定条件；`weyl_nsd` 的结论 `energy (hA.add hB) k ≤ energy hA k` 即 $E_k(H_0+H')\\le E_k(H_0)$。",
+   "mapping_en": "`IsNegSemidef B` encodes the card's pointwise negative semidefiniteness; the conclusion of `weyl_nsd`, `energy (hA.add hB) k ≤ energy hA k`, is $E_k(H_0+H')\\le E_k(H_0)$."
+  },
+  {
+   "card_statement_zh": "由此对每个 $k$ 有 $|E_k(H_0+H')-E_k(H_0)|\\le\\|H'\\|_{\\mathrm{op}}$，其中 $\\|H'\\|_{\\mathrm{op}}=\\max(|E_1(H')|,|E_n(H')|)$。",
+   "card_statement_en": "Consequently, $|E_k(H_0+H')-E_k(H_0)|\\le\\|H'\\|_{\\mathrm{op}}$ for every $k$, where $\\|H'\\|_{\\mathrm{op}}=\\max(|E_1(H')|,|E_n(H')|)$.",
+   "lean_declaration": "ChemLean.WeylHerm.weyl_norm",
+   "mapping_zh": "`opNorm hB` 按卡片定义为 `max |energy hB 1| |energy hB N| = max(|E_1(H')|,|E_N(H')|)`；`weyl_norm` 的结论即 $|E_k(H_0+H')-E_k(H_0)|\\le\\|H'\\|_{\\mathrm{op}}$。",
+   "mapping_en": "`opNorm hB` is the card's `max |energy hB 1| |energy hB N| = max(|E_1(H')|,|E_N(H')|)`; the conclusion of `weyl_norm` is exactly $|E_k(H_0+H')-E_k(H_0)|\\le\\|H'\\|_{\\mathrm{op}}$."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "ChemLean.WeylHerm.OneDim.psd_witness_ineq",
+   "kind": "concrete_instance",
+   "detail_zh": "在一维模型上实例化 `weyl_psd`：$H_0$ 取 `mat 0`、$H'$ 取 `mat 1`（一维半正定），得到 $E_1(H_0)\\le E_1(H_0+H')$。该结论不是定义展开：`mat 1` 的半正定性由 `isPosSemidef_mat` 通过内积逐点计算证明，且 `weyl_psd` 的证明调用了非平凡的计数引理 `lam_le_add`。",
+   "detail_en": "Instantiates `weyl_psd` on a one-dimensional model: $H_0$ is `mat 0` and $H'$ is `mat 1` (one-dimensional positive semidefinite), giving $E_1(H_0)\\le E_1(H_0+H')$. This is not definition unfolding: positive semidefiniteness of `mat 1` is proved pointwise by `isPosSemidef_mat`, and the proof of `weyl_psd` invokes the non-trivial counting lemma `lam_le_add`."
+  },
+  {
+   "check": "ChemLean.WeylHerm.OneDim.psd_witness_values",
+   "kind": "numerical_evaluation",
+   "detail_zh": "计算上述实例的两端：`energy (hA.add hB) 1 = 1` 与 `energy hA 1 = 0`，即不等式实际为 $0\\le1$，排除了空洞或退化实例。计算依赖一维本征值恒等式 `lam_one`（唯一本征值等于实对角元）与矩阵相等的 `energy_congr` 传输。",
+   "detail_en": "Evaluates both sides of the instance: `energy (hA.add hB) 1 = 1` and `energy hA 1 = 0`, so the inequality is actually $0\\le1$, ruling out a vacuous or degenerate instance. The computation relies on the one-dimensional eigenvalue identity `lam_one` (the unique eigenvalue is the real diagonal entry) and the transport `energy_congr` along matrix equality."
+  },
+  {
+   "check": "ChemLean.WeylHerm.OneDim.nsd_counterexample",
+   "kind": "hypothesis_necessity",
+   "detail_zh": "取 $H_0=$ `mat 0` 与 $H'=$ `mat (-1)`：`mat (-1)` 不是半正定（在单位向量上内积为 $-1$），而 $E_1(H_0+H')=-1<0=E_1(H_0)$，即 `weyl_psd` 的单调性结论在缺少半正定假设时确实失效。这证明半正定前提不是冗余的。",
+   "detail_en": "Takes $H_0=$ `mat 0` and $H'=$ `mat (-1)`: `mat (-1)` is not positive semidefinite (its inner product at the unit vector is $-1$), and $E_1(H_0+H')=-1<0=E_1(H_0)$, i.e. the monotonicity conclusion of `weyl_psd` genuinely fails without the positive-semidefinite hypothesis. This shows the hypothesis is not redundant."
+  }
+ ],
+ "kernel_gaps": [
+  {
+   "id": "hermitian_eigenvalue_ordering",
+   "concept_zh": "Hermitian 矩阵/算符的有序本征值接口：本征值的非增序排列、按代数重数重复计数、极值本征值以及 Hermitian 微扰下的 Weyl 型谱界，是量子化学、分子光谱与微扰理论共享的基础概念。kernel-1.0.0 的 `ChemLean.Kernel.Spectral` 只有抽象离散能级 `SpectralModel`（能量 `ℕ → ℝ`），没有 Hermitian 矩阵谱接口；本工件用 `toSymm`、`lam`、`energy` 作本地 provisional 定义，并把有序谱实例化为 `SpectralModel`（`spectralModel`）。",
+   "concept_en": "Ordered eigenvalue interface for Hermitian matrices/operators: the nonincreasing eigenvalue ordering, repetition according to algebraic multiplicity, extremal eigenvalues and Weyl-type spectral bounds under Hermitian perturbations are shared foundational concepts of quantum chemistry, molecular spectroscopy and perturbation theory. `ChemLean.Kernel.Spectral` in kernel-1.0.0 only provides the abstract discrete level structure `SpectralModel` (energy `ℕ → ℝ`) and has no Hermitian-matrix spectral interface; this artifact uses `toSymm`, `lam`, `energy` as local provisional definitions and instantiates the ordered spectrum as `SpectralModel` (`spectralModel`).",
+   "signature": "ChemLean.WeylHerm.lam : (A : Matrix (Fin N) (Fin N) ℂ) → A.IsHermitian → (i : ℕ) → i < N → ℝ (decreasing); ChemLean.WeylHerm.energy : (A : Matrix (Fin N) (Fin N) ℂ) → A.IsHermitian → ℕ → ℝ (increasing, one-based)",
+   "status": "local_provisional"
+  }
+ ],
+ "definition_decisions_zh": "`lam` 采用 Mathlib `LinearMap.IsSymmetric.eigenvalues` 的非增序（`Antitone`），`energy` 通过 `lam hA (N-p)` 转成卡片的非降序单基列表；两者以 `energy_eq`、`lam_congr` 连接，证明只使用 `lam` 的序性质与谱定理。半正定/半负定没有复用 Mathlib 的 `Matrix.PosSemidef`（后者在复数域上需要 `ComplexOrder` 的偏序实例，且携带 Hermitian 性字段），而按卡片逐点内积定义 `IsPosSemidef`、`IsNegSemidef`；这与卡片文字一致，且使极值本征值的证明直接由本征方程给出。",
+ "definition_decisions_en": "`lam` uses Mathlib's nonincreasing `LinearMap.IsSymmetric.eigenvalues` (`Antitone`), and `energy` converts it into the card's nondecreasing one-based list via `lam hA (N-p)`; the two are connected by `energy_eq` and `lam_congr`, and the proofs use only the order properties of `lam` and the spectral theorem. Positive/negative semidefiniteness does not reuse Mathlib's `Matrix.PosSemidef` (which on the complex field requires the `ComplexOrder` partial-order instance and carries a Hermitian field); instead `IsPosSemidef` and `IsNegSemidef` follow the card's pointwise inner-product definition. This matches the card's wording and makes the extremal-eigenvalue proofs immediate from the eigenvector equation.",
+ "units_conventions_zh": "能量为实数，单位 Hartree（$E_\\mathrm{h}$）；本征值按非降序并按代数重数重复计数。复数内积取标准约定，半正定判定使用内积的实部。全部结论只比较同一单位下的实能量。",
+ "units_conventions_en": "Energies are real numbers in Hartree ($E_\\mathrm{h}$); eigenvalues are ordered nondecreasingly and repeated by algebraic multiplicity. The complex inner product is the standard one and the semidefiniteness predicates use its real part. All conclusions compare real energies in the same unit.",
+ "limitations_zh": "本工件仅覆盖卡片声明的有限维复 Hilbert 空间与 Hermitian 矩阵/算符；不覆盖无界或无限维哈密顿量、非 Hermitian 有效哈密顿量（复标度/开放系统）、本征矢混合与能级交叉的对应问题，也不覆盖 Weyl 不等式的奇异值形式或多矩阵求和形式。证明不使用微扰级数或小扰动量假设。",
+ "limitations_en": "This artifact covers only the card's finite-dimensional complex Hilbert space and Hermitian matrices/operators; it does not cover unbounded or infinite-dimensional Hamiltonians, non-Hermitian effective Hamiltonians (complex scaling/open systems), eigenvector mixing or level-crossing assignments, nor the singular-value form of Weyl's inequality or extensions to sums of more than two matrices. The proof uses neither a perturbation series nor a small-perturbation assumption."
+}
