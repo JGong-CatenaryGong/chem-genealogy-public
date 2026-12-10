@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `d1b44b089da45659983aefcb2d912121837d74fa`
-- Generated from commit date: `2026-12-10T18:52:25+08:00`
-- Theories: 195
-- Accepted submissions: 149
+- Source commit: `3311b3ebb1889255033e085b21c328ea11ce5efe`
+- Generated from commit date: `2026-12-10T18:52:45+08:00`
+- Theories: 196
+- Accepted submissions: 150
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1171,6 +1171,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8e9a5c6fb98732d87df74256` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
+
+### TH-000141 · 两体α衰变的反冲能量分配
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_3f4983f270f1daf636989e8b` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000145 · Patterson自相关与相位信息损失
 
