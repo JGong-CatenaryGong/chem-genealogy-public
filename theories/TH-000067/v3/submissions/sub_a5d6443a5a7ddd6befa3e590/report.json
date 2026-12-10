@@ -1,0 +1,288 @@
+{
+  "theory_no": "TH-000067",
+  "theory_version": 3,
+  "task_id": "job_c1853b6cdac669ca1c32a521",
+  "statement_hash": "3ceae3c4417981c68344994b24a872a9b1cf885e78733bf55b80636c9384c5a7",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "形式化把正则 HF 轨道能 `ε_p` 与反对称化双电子积分 `⟨ab||ij⟩` 作为原始模型数据，直接从它们定义 `E²`；没有从 N 电子 Hilbert 空间、二次量子化 Hamiltonian 或 Slater–Condon 规则推导二级微扰公式。卡片明确提到 Slater–Condon 规则，但本工件只形式化了“二级求和只涉及两个不同占据与两个不同虚轨道的二重替换”这一组合内容（对角替换项由反对称性为零），没有形式化 Brillouin 定理（单激发项消失）或三重/四重激发项消失的完整选择规则。",
+      "description_en": "The formalization takes the canonical HF orbital energies `ε_p` and antisymmetrized two-electron integrals `⟨ab||ij⟩` as primitive model data and defines `E²` from them; it does not derive the second-order perturbation formula from an N-electron Hilbert space, a second-quantized Hamiltonian, or the Slater–Condon rules. The card explicitly mentions the Slater–Condon rules, but this artifact only formalizes the combinatorial content that the second-order sum runs over double replacements with two distinct occupied and two distinct virtual spin orbitals (diagonal replacement terms vanish by antisymmetry); it does not formalize Brillouin's theorem (vanishing of single excitations) or the full selection rules for triples and quadruples.",
+      "affected_results": [
+        "MP2.Model.secondOrderEnergy_eq_doubleExcitationSum",
+        "MP2.Model.secondOrderEnergy_nonpos",
+        "MP2.Model.mp2_main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "非正性、MP2 总能量不超过 HF 能量以及冻核非正性都需要标准能隙条件 `∀ i∈occ, a∈vir, ε_i < ε_a`。卡片没有把该条件单独列为前提；形式化把它作为显式假设 `HasGap`（或价轨道的对应条件）加入相应定理。",
+      "description_en": "Nonpositivity, the bound of the total MP2 energy by the HF energy, and frozen-core nonpositivity all require the canonical gap condition `∀ i∈occ, a∈vir, ε_i < ε_a`. The card does not list this condition as a separate premise; the formalization adds it as the explicit hypothesis `HasGap` (or the corresponding valence condition) to the relevant theorems.",
+      "affected_results": [
+        "MP2.Model.secondOrderEnergy_nonpos",
+        "MP2.Model.mp2TotalEnergy_le_hartreeFock",
+        "MP2.Model.frozenCoreEnergy_nonpos",
+        "MP2.Model.mp2_main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "形式化把 Hartree–Fock 能量定义为 `E_HF = E⁰ + E¹ = ∑ ε_i - ½∑⟨ij||ij⟩`，而没有从 HF 行列式的 Hamiltonian 期望值推导这一表达式；因此“一级修正把未微扰能量化为 HF 能量”在本模型中是定义恒等式（`hartreeFockEnergy_eq_zeroth_add_first`），不是从 Slater 行列式能量泛函导出的定理。",
+      "description_en": "The formalization defines the Hartree–Fock energy as `E_HF = E⁰ + E¹ = ∑ ε_i - ½∑⟨ij||ij⟩` rather than deriving this expression from the Hamiltonian expectation value of the HF determinant; hence “the first-order correction converts the unperturbed energy into the HF energy” is a definitional identity in this model (`hartreeFockEnergy_eq_zeroth_add_first`), not a theorem derived from the Slater-determinant energy functional.",
+      "affected_results": [
+        "MP2.Model.hartreeFockEnergy_eq_zeroth_add_first",
+        "MP2.Model.perturbationInterface_approxEnergy_one",
+        "MP2.Model.mp2_main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "模型只处理有限自旋轨道集与有限求和；没有形式化基组极限、基组完备性或 MP2 能量的收敛性。所有结论对给定的有限轨道模型成立。",
+      "description_en": "The model treats only finite spin-orbital sets and finite sums; it does not formalize the basis-set limit, basis-set completeness, or convergence of the MP2 energy. All conclusions hold for the given finite orbital model.",
+      "affected_results": [
+        "MP2.Model.secondOrderEnergy_eq_doubleExcitationSum",
+        "MP2.Model.secondOrderEnergy_nonpos",
+        "MP2.Model.secondOrderEnergy_eq_fragment_add",
+        "MP2.Model.frozenCoreEnergy_eq_of_agrees_on_valence"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "冻核 MP2(FC) 的价占据集 `val` 是显式参数；形式化不提供从核/价能级或化学直觉选择 `val` 的判据，也不声称该选择在物理上最优。",
+      "description_en": "The valence occupied set `val` of frozen-core MP2(FC) is an explicit parameter; the formalization provides no criterion for choosing `val` from core/valence energy levels or chemical intuition, and does not claim that the choice is physically optimal.",
+      "affected_results": [
+        "MP2.Model.frozenCoreEnergy_nonpos",
+        "MP2.Model.frozenCoreEnergy_eq_of_agrees_on_valence"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "尺寸一致性被形式化为 MP2 相关能对非耦合片段的可加性：混合片段反对称化积分为零。形式化没有同时证明 HF 能量对片段的加性，也没有给出“非相互作用片段”的一般定义；因此该定理覆盖 MP2 相关部分，而不是完整的超体系尺寸一致性。",
+      "description_en": "Size consistency is formalized as additivity of the MP2 correlation energy over decoupled fragments with vanishing mixed-fragment antisymmetrized integrals. The formalization does not also prove additivity of the HF energy and does not give a general definition of “non-interacting fragments”; the theorem therefore covers the MP2 correlation part rather than full supersystem size consistency.",
+      "affected_results": [
+        "MP2.Model.secondOrderEnergy_eq_fragment_add"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "other",
+      "description_zh": "“MP2 非变分”在本工件中由 `E² ≤ 0` 与 `E_MP2 ≤ E_HF` 定量体现；这不是“MP2 不是某个变分泛函的期望值”的完整证明，也不声称 MP2 总能量一定低于真实基态能量（后者需要变分原理与精确基态能量作为额外输入）。",
+      "description_en": "“MP2 is nonvariational” is captured quantitatively in this artifact by `E² ≤ 0` and `E_MP2 ≤ E_HF`; this is not a full proof that MP2 is not the expectation value of a variational functional, nor does it claim that the total MP2 energy necessarily lies below the true ground-state energy (the latter would require the variational principle and the exact ground-state energy as additional inputs).",
+      "affected_results": [
+        "MP2.Model.secondOrderEnergy_nonpos",
+        "MP2.Model.mp2TotalEnergy_le_hartreeFock"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片的有序对公式使用 `i<j` 与 `a<b`，因此需要在指标类型上选择线性序。形式化用无序对（四分之一求和）定义 `E²`，并证明对任意线性序它等于有序对公式；线性序本身不影响数值。",
+      "description_en": "The card's ordered-pair formula uses `i<j` and `a<b`, so a linear order on the index type must be chosen. The formalization defines `E²` in unordered-pair (quarter-sum) form and proves that it equals the ordered-pair formula for any linear order; the choice of linear order does not affect the value.",
+      "affected_results": [
+        "MP2.Model.secondOrderEnergy_eq_doubleExcitationSum",
+        "MP2.Model.mp2_main"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "premise_gaps_note_zh": "以上条目只记录数学/物理推导缺失的前提或建模边界；不包含文献、DOI、作者或历史出处问题。",
+  "premise_gaps_note_en": "The entries above record only missing mathematical/physical premises or modeling boundaries; they do not concern literature, DOI, authorship, or historical provenance.",
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "MP2.Model.mp2_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`ι` 是有限自旋轨道指标类型，带 `[Fintype ι] [DecidableEq ι]`（假设 A1）。",
+      "`ι` 带线性序 `[LinearOrder ι]`，用于卡片中的有序对公式（假设 A8）。",
+      "`M : MP2.Model ι` 提供轨道能 `eps`、反对称化积分 `eri`、占据集 `occ`、虚集 `vir` 与不交性（假设 A2、A3）。",
+      "`hgap : M.HasGap`，即每个占据轨道能严格低于每个虚轨道能（假设 A4）。",
+      "没有假设 Slater–Condon 规则的完整推导、基组完备性、冻核划分的物理最优性或 MP2 与精确基态能量的比较。"
+    ],
+    "assumptions_en": [
+      "`ι` is a finite spin-orbital index type with `[Fintype ι] [DecidableEq ι]` (assumption A1).",
+      "`ι` carries a linear order `[LinearOrder ι]`, used for the card's ordered-pair formula (assumption A8).",
+      "`M : MP2.Model ι` supplies orbital energies `eps`, antisymmetrized integrals `eri`, occupied set `occ`, virtual set `vir`, and disjointness (assumptions A2 and A3).",
+      "`hgap : M.HasGap`: every occupied orbital energy is strictly below every virtual orbital energy (assumption A4).",
+      "No full derivation of the Slater–Condon rules, basis-set completeness, physical optimality of the frozen-core split, or comparison of MP2 with the exact ground-state energy is assumed."
+    ],
+    "summary_zh": "主定理把四个结果组合起来：无序对（四分之一求和）形式的 MP2 相关能等于卡片的有序对双激发求和；共享 kernel 的微扰接口在 `λ = 1` 处给出 MP2 总能量；相关能非正；MP2 总能量不高于 HF 能量。其证明不是定义展开，而是依赖有限和重排、反对称性、分母符号与 kernel 接口展开。",
+    "summary_en": "The main theorem combines four results: the MP2 correlation energy in unordered-pair (quarter-sum) form equals the card's ordered-pair double-excitation sum; the shared kernel perturbation interface at `λ = 1` gives the total MP2 energy; the correlation energy is nonpositive; and the total MP2 energy is at most the HF energy. Its proof is not a definitional unfolding but relies on finite-sum rearrangement, antisymmetry, the sign of denominators, and the kernel interface unfolding."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "未微扰 Hamiltonian 为 Fock 算符之和 `H₀ = ∑_{i=1}^N f(i)`，微扰为涨落势 `H' = H - H₀`。",
+      "card_statement_en": "The unperturbed Hamiltonian is the sum of Fock operators `H₀ = ∑_{i=1}^N f(i)`, and the perturbation is the fluctuation potential `H' = H - H₀`.",
+      "lean_declaration": "MP2.Model.zerothOrderEnergy",
+      "mapping_zh": "`zerothOrderEnergy M = ∑_{i∈occ} ε_i` 是 Fock 算符之和在 HF 参考行列式上的本征值；`firstOrderEnergy M = -½∑_{ij∈occ}⟨ij||ij⟩` 是涨落势的一级修正；`perturbationInterface M` 把 `(E⁰,E¹,E²)` 打包为 kernel 的 `PerturbationInterface`。",
+      "mapping_en": "`zerothOrderEnergy M = ∑_{i∈occ} ε_i` is the eigenvalue of the sum of Fock operators on the HF reference determinant; `firstOrderEnergy M = -½∑_{ij∈occ}⟨ij||ij⟩` is the first-order correction of the fluctuation potential; `perturbationInterface M` packages `(E⁰,E¹,E²)` into the kernel `PerturbationInterface`."
+    },
+    {
+      "card_statement_zh": "一级修正把未微扰能量化为 Hartree–Fock 能量。",
+      "card_statement_en": "The first-order correction converts the unperturbed energy into the Hartree–Fock energy.",
+      "lean_declaration": "MP2.Model.hartreeFockEnergy_eq_zeroth_add_first",
+      "mapping_zh": "`hartreeFockEnergy M = zerothOrderEnergy M + firstOrderEnergy M`；`hartreeFockEnergy_eq_zeroth_add_first` 陈述 `E_HF = E⁰ + E¹`，`perturbationInterface_approxEnergy_one` 进一步说明 kernel 接口在 `λ=1` 处给出 `E_HF + E²`。",
+      "mapping_en": "`hartreeFockEnergy M = zerothOrderEnergy M + firstOrderEnergy M`; `hartreeFockEnergy_eq_zeroth_add_first` states `E_HF = E⁰ + E¹`, and `perturbationInterface_approxEnergy_one` further shows that the kernel interface at `λ=1` gives `E_HF + E²`."
+    },
+    {
+      "card_statement_zh": "主要相关修正是二级（MP2）能量 `E^{(2)} = ∑_{i<j}^{occ}∑_{a<b}^{vir} |⟨ab||ij⟩|²/(ε_i+ε_j-ε_a-ε_b)`。",
+      "card_statement_en": "The leading correlation correction is the second-order (MP2) energy `E^{(2)} = ∑_{i<j}^{occ}∑_{a<b}^{vir} |⟨ab||ij⟩|²/(ε_i+ε_j-ε_a-ε_b)`.",
+      "lean_declaration": "MP2.Model.secondOrderEnergy_eq_doubleExcitationSum",
+      "mapping_zh": "`secondOrderEnergy M` 用无序对（四分之一求和）形式定义 `E² = ¼∑_{i,j∈occ}∑_{a,b∈vir}|⟨ab||ij⟩|²/Δ_{ij}^{ab}`；`doubleExcitationSum M` 是卡片的有序对求和；`secondOrderEnergy_eq_doubleExcitationSum` 证明二者相等。",
+      "mapping_en": "`secondOrderEnergy M` defines `E² = ¼∑_{i,j∈occ}∑_{a,b∈vir}|⟨ab||ij⟩|²/Δ_{ij}^{ab}` in unordered-pair (quarter-sum) form; `doubleExcitationSum M` is the card's ordered-pair sum; `secondOrderEnergy_eq_doubleExcitationSum` proves that the two coincide."
+    },
+    {
+      "card_statement_zh": "由 Slater–Condon 规则，只有二重激发有贡献。",
+      "card_statement_en": "Only double excitations contribute because of the Slater–Condon rules.",
+      "lean_declaration": "MP2.Model.secondOrderEnergy_eq_doubleExcitationSum",
+      "mapping_zh": "形式化把二级求和写成两个不同占据指标与两个不同虚指标的替换；对角项 `i=j` 或 `a=b` 由 `eri_self_occupied`/`eri_self_virtual`（即 `⟨ab||ii⟩ = 0 = ⟨aa||ij⟩`）消失，因而是真正的二重替换。完整的 Slater–Condon 选择规则（Brillouin 定理与三重/四重项消失）未形式化，已记入 `premise_gaps`。",
+      "mapping_en": "The formalization writes the second-order sum over replacements with two distinct occupied indices and two distinct virtual indices; diagonal terms `i=j` or `a=b` vanish by `eri_self_occupied`/`eri_self_virtual` (i.e. `⟨ab||ii⟩ = 0 = ⟨aa||ij⟩`), so the sum is over genuine double replacements. The full Slater–Condon selection rules (Brillouin's theorem and vanishing of triples/quadruples) are not formalized and are recorded in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "MP2 具有尺寸一致性。",
+      "card_statement_en": "MP2 is size-consistent.",
+      "lean_declaration": "MP2.Model.secondOrderEnergy_eq_fragment_add",
+      "mapping_zh": "定理 `secondOrderEnergy_eq_fragment_add` 证明：若片段外积分为零，则 `E²(M) = E²(M|_p) + E²(M|_{¬p})`；见证模型 `model8` 给出两个非零片段 `-1/800 + -1/800 = -1/400` 的具体实例。",
+      "mapping_en": "`secondOrderEnergy_eq_fragment_add` proves `E²(M) = E²(M|_p) + E²(M|_{¬p})` when inter-fragment integrals vanish; the witness model `model8` gives the concrete instance `-1/800 + -1/800 = -1/400` with two nonzero fragments."
+    },
+    {
+      "card_statement_zh": "MP2 非变分。",
+      "card_statement_en": "MP2 is nonvariational.",
+      "lean_declaration": "MP2.Model.secondOrderEnergy_nonpos",
+      "mapping_zh": "`secondOrderEnergy_nonpos` 在能隙条件下证明 `E² ≤ 0`；`mp2TotalEnergy_le_hartreeFock` 证明 `E_MP2 ≤ E_HF`。这是非变分性的定量表现；更强解释已记入 `premise_gaps`。",
+      "mapping_en": "`secondOrderEnergy_nonpos` proves `E² ≤ 0` under the gap condition; `mp2TotalEnergy_le_hartreeFock` proves `E_MP2 ≤ E_HF`. This is the quantitative manifestation of nonvariationality; stronger interpretations are recorded in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "其冻核形式 MP2(FC) 只关联价电子。",
+      "card_statement_en": "Its frozen-core variant MP2(FC) correlates only valence electrons.",
+      "lean_declaration": "MP2.Model.frozenCoreEnergy_eq_of_agrees_on_valence",
+      "mapping_zh": "`frozenCoreEnergy M val hval` 只在价占据集 `val` 上求和；`frozenCoreEnergy_eq_of_agrees_on_valence` 证明核心（冻结核）轨道的能量与积分不影响结果；`frozenCoreEnergy_nonpos` 给出价能隙下的非正性。",
+      "mapping_en": "`frozenCoreEnergy M val hval` sums only over the valence occupied set `val`; `frozenCoreEnergy_eq_of_agrees_on_valence` proves that core (frozen-core) orbital energies and integrals do not affect the result; `frozenCoreEnergy_nonpos` gives nonpositivity under the valence gap condition."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "MP2.Witness.model_secondOrderEnergy",
+      "kind": "concrete_computation",
+      "detail_zh": "四自旋轨道见证模型（占据 `{0,1}`、虚 `{2,3}`，唯一非零积分 `⟨23||01⟩ = 1/20`）的 MP2 相关能被 `norm_num` 具体算为 `-1/800`，不是定义展开。",
+      "detail_en": "The four-spin-orbital witness model (occupied `{0,1}`, virtual `{2,3}`, single nonzero integral `⟨23||01⟩ = 1/20`) has MP2 correlation energy computed by `norm_num` to be exactly `-1/800`; this is not a definitional unfolding."
+    },
+    {
+      "check": "MP2.Witness.model_doubleExcitationSum",
+      "kind": "cross_check",
+      "detail_zh": "同一见证模型的有序对双激发和也由 `norm_num` 算为 `-1/800`，与无序对定义一致，验证 `secondOrderEnergy_eq_doubleExcitationSum` 的具体实例。",
+      "detail_en": "The ordered-pair double-excitation sum of the same witness model is also computed by `norm_num` to be `-1/800`, agreeing with the unordered-pair definition and verifying a concrete instance of `secondOrderEnergy_eq_doubleExcitationSum`."
+    },
+    {
+      "check": "MP2.Witness.model_secondOrderEnergy_neg",
+      "kind": "strict_inequality",
+      "detail_zh": "见证模型的 `secondOrderEnergy < 0` 严格成立（`-1/800 < 0`），说明 `secondOrderEnergy_nonpos` 的结论不是恒为零的平凡情形。",
+      "detail_en": "The witness model satisfies `secondOrderEnergy < 0` strictly (`-1/800 < 0`), showing that the conclusion of `secondOrderEnergy_nonpos` is not the trivial identically-zero case."
+    },
+    {
+      "check": "MP2.Witness.zeroModel_secondOrderEnergy",
+      "kind": "boundary_case",
+      "detail_zh": "零积分模型（相同轨道能与占据结构、所有 `eri = 0`）的相关能为 `0`，说明非正性界可以取等号，因此该界不是空泛的严格不等式。",
+      "detail_en": "The zero-integral model (same orbital energies and occupation pattern, all `eri = 0`) has correlation energy `0`, showing that the nonpositivity bound can be attained and is not a vacuous strict inequality."
+    },
+    {
+      "check": "MP2.Witness.model_mp2TotalEnergy_lt_hartreeFock",
+      "kind": "strict_inequality",
+      "detail_zh": "见证模型的 MP2 总能量严格低于 HF 能量，验证 `mp2TotalEnergy_le_hartreeFock` 的非平凡实例。",
+      "detail_en": "The total MP2 energy of the witness model is strictly below the HF energy, verifying a nontrivial instance of `mp2TotalEnergy_le_hartreeFock`."
+    },
+    {
+      "check": "MP2.Witness.model_frozenCoreEnergy",
+      "kind": "concrete_computation",
+      "detail_zh": "见证模型的冻核变体（价集 `{0}`）只有一个价占据轨道，没有二重激发，冻核相关能由 `norm_num` 算为 `0`。",
+      "detail_en": "The frozen-core variant of the witness model (valence set `{0}`) has only one valence occupied orbital, hence no double excitations, and its frozen-core correlation energy is computed by `norm_num` to be `0`."
+    },
+    {
+      "check": "MP2.Witness.model8_secondOrderEnergy",
+      "kind": "concrete_computation",
+      "detail_zh": "双片段见证模型（8 个自旋轨道、两个互不耦合的四轨道块）的总 MP2 相关能由 `norm_num` 算为 `-1/400`。",
+      "detail_en": "The total MP2 correlation energy of the two-fragment witness model (8 spin orbitals, two decoupled four-orbital blocks) is computed by `norm_num` to be `-1/400`."
+    },
+    {
+      "check": "MP2.Witness.model8_fragment_add",
+      "kind": "cross_check",
+      "detail_zh": "尺寸一致性定理在双片段见证模型上的实例：`model8.secondOrderEnergy = -1/400`，两个片段各为 `-1/800`，故 `-1/400 = -1/800 + -1/800`；两个片段都非零，排除了空片段造成的平凡情形。",
+      "detail_en": "An instance of the size-consistency theorem on the two-fragment witness model: `model8.secondOrderEnergy = -1/400`, each fragment contributes `-1/800`, hence `-1/400 = -1/800 + -1/800`; both fragments are nonzero, ruling out the trivial case of an empty fragment."
+    },
+    {
+      "check": "MP2.Model.secondOrderEnergy_eq_doubleExcitationSum",
+      "kind": "statement_instantiation",
+      "detail_zh": "主等式在见证模型上给出 `secondOrderEnergy = doubleExcitationSum = -1/800`，同时 `secondOrderEnergy_eq_doubleExcitationSum` 的一般证明对任意有限线性序模型成立。",
+      "detail_en": "On the witness model the main identity gives `secondOrderEnergy = doubleExcitationSum = -1/800`, while `secondOrderEnergy_eq_doubleExcitationSum` proves the general statement for every finite linearly ordered model."
+    }
+  ],
+  "kernel_gaps": [],
+  "kernel_gaps_note_zh": "未登记 kernel 缺口：本工件复用共享 kernel 的 `PerturbationInterface` 与 `QuantityConvention`；MP2 专用的轨道数据与积分张量属于本理论的 provisional 定义，尚未达到跨理论复用标准，因此不塞入 `kernel_gaps`。",
+  "kernel_gaps_note_en": "No kernel gap is registered: the artifact reuses the shared kernel `PerturbationInterface` and `QuantityConvention`; the MP2-specific orbital data and integral tensor are provisional definitions of this theory and have not reached the cross-theory reuse threshold, so they are not pushed into `kernel_gaps`.",
+  "definition_decisions": [
+    {
+      "decision_zh": "MP2 相关能采用无序对（四分之一求和）形式作为定义，因为它在任意有限指标类型上良定义；有序对形式 `doubleExcitationSum` 单独定义，并通过 `secondOrderEnergy_eq_doubleExcitationSum` 证明二者在任意线性序下相等。",
+      "decision_en": "The MP2 correlation energy is defined in unordered-pair (quarter-sum) form because it is well-defined on any finite index type; the ordered-pair form `doubleExcitationSum` is defined separately and `secondOrderEnergy_eq_doubleExcitationSum` proves that the two agree for any linear order."
+    },
+    {
+      "decision_zh": "反对称化积分的反对称性作为 `OrbitalData` 的结构字段显式声明，而不是隐藏的 typeclass 或 axiom；对角项为零由此推出。",
+      "decision_en": "The antisymmetry of the antisymmetrized integrals is declared explicitly as structure fields of `OrbitalData` rather than hidden in a typeclass or axiom; the vanishing of diagonal terms is derived from it."
+    },
+    {
+      "decision_zh": "Hartree–Fock 能量定义为 `E⁰ + E¹`，与卡片“一级修正把未微扰能量化为 HF 能量”一致；该定义选择及其与 HF 行列式能量泛函的关系记入 `premise_gaps`。",
+      "decision_en": "The Hartree–Fock energy is defined as `E⁰ + E¹`, consistent with the card's “first-order correction converts the unperturbed energy into the HF energy”; this definitional choice and its relation to the HF-determinant energy functional are recorded in `premise_gaps`."
+    }
+  ],
+  "units_conventions_zh": "所有轨道能 `ε_p`、反对称化积分 `⟨ab||ij⟩`、分母 `Δ_{ij}^{ab}` 与能量 `E⁰, E¹, E_HF, E², E_MP2` 使用同一能量单位：hartree 或相干 SI 焦耳；本工件不进行 hartree 与焦耳之间的数值换算。积分采用物理学家习惯 `⟨ab||ij⟩ = ⟨ab|ij⟩ - ⟨ab|ji⟩`，指标 `i,j` 为占据自旋轨道、`a,b` 为虚自旋轨道。不引入标准态温度/压力（如 298.15 K / 1 bar）、标准生成焓、活度系数或溶剂参考态；MP2 相关能是能量，不是无量纲量。kernel 的 `PerturbationInterface` 约定 `E(λ) = E0 + λE1 + λ²E2`。",
+  "units_conventions_en": "All orbital energies `ε_p`, antisymmetrized integrals `⟨ab||ij⟩`, denominators `Δ_{ij}^{ab}`, and energies `E⁰, E¹, E_HF, E², E_MP2` use one common energy unit: hartree or coherent SI joule; the artifact performs no numerical conversion between hartree and joule. Integrals use the physicist's convention `⟨ab||ij⟩ = ⟨ab|ij⟩ - ⟨ab|ji⟩`, with `i,j` occupied spin orbitals and `a,b` virtual spin orbitals. No standard-state temperature/pressure (such as 298.15 K / 1 bar), standard formation enthalpy, activity coefficient, or solvent reference state is introduced; the MP2 correlation energy is an energy, not a dimensionless quantity. The kernel `PerturbationInterface` convention is `E(λ) = E0 + λE1 + λ²E2`.",
+  "limitations": [
+    {
+      "limitation_zh": "有限维代数模型：只处理有限自旋轨道集、有限占据/虚集与有限求和，不覆盖基组极限或连续谱。",
+      "limitation_en": "Finite-dimensional algebraic model: only finite spin-orbital sets, finite occupied/virtual sets, and finite sums are treated; the basis-set limit and continuous spectra are not covered."
+    },
+    {
+      "limitation_zh": "不包含从 N 电子 Hamiltonian 或二次量子化推导 MP2 公式与 Slater–Condon 规则；这些作为模型输入或显式假设。",
+      "limitation_en": "No derivation of the MP2 formula or the Slater–Condon rules from an N-electron Hamiltonian or second quantization is included; these are model inputs or explicit hypotheses."
+    },
+    {
+      "limitation_zh": "不声称数值精度、计算成本、基组选择、冻核划分的最优性或与实验数据的比较。",
+      "limitation_en": "No claim is made about numerical accuracy, computational cost, basis-set choice, optimality of the frozen-core split, or comparison with experimental data."
+    },
+    {
+      "limitation_zh": "尺寸一致性只覆盖 MP2 相关能对非耦合片段的可加性，不覆盖 HF 能量加性或一般非相互作用片段的定义。",
+      "limitation_en": "Size consistency covers only additivity of the MP2 correlation energy over decoupled fragments, not additivity of the HF energy or a general definition of non-interacting fragments."
+    }
+  ],
+  "non_claims": [
+    {
+      "non_claim_zh": "不声称从第一性原理推导 MP2 能量公式或 Slater–Condon 选择规则。",
+      "non_claim_en": "No claim of a first-principles derivation of the MP2 energy formula or the Slater–Condon selection rules."
+    },
+    {
+      "non_claim_zh": "不声称 MP2 的数值精度、计算成本或基组完备性。",
+      "non_claim_en": "No claim about MP2 numerical accuracy, computational cost, or basis-set completeness."
+    },
+    {
+      "non_claim_zh": "不声称冻核划分 `val` 在物理上唯一或最优。",
+      "non_claim_en": "No claim that the frozen-core split `val` is physically unique or optimal."
+    },
+    {
+      "non_claim_zh": "不声称 MP2 总能量必然低于真实基态能量；非变分性只由 `E² ≤ 0` 与 `E_MP2 ≤ E_HF` 定量体现。",
+      "non_claim_en": "No claim that the total MP2 energy necessarily lies below the true ground-state energy; nonvariationality is captured quantitatively only by `E² ≤ 0` and `E_MP2 ≤ E_HF`."
+    }
+  ],
+  "bridge_targets": [
+    {
+      "target_zh": "共享 kernel 的 `ChemLean.Kernel.PerturbationInterface`：通过 `perturbationInterface` 把 `(E⁰,E¹,E²)` 接入 Rayleigh–Schrödinger 展开接口。",
+      "target_en": "The shared kernel `ChemLean.Kernel.PerturbationInterface`: `perturbationInterface` connects `(E⁰,E¹,E²)` to the Rayleigh–Schrödinger expansion interface."
+    },
+    {
+      "target_zh": "共享 kernel 的 `ChemLean.Kernel.QuantityConvention`：登记轨道能与双电子积分的单位/参考约定。",
+      "target_en": "The shared kernel `ChemLean.Kernel.QuantityConvention`: registers the unit/reference conventions for orbital energies and two-electron integrals."
+    }
+  ]
+}
