@@ -1,0 +1,163 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "闭壳层（限制性）Hartree–Fock 限制：每个空间轨道占据两个电子，密度矩阵取 `densityMatrix C = 2 • (C * Cᵀ)`；开壳层与自旋极化情形不在形式化范围内。",
+      "description_en": "Closed-shell (restricted) Hartree–Fock restriction: each spatial orbital hosts two electrons and the density matrix is `densityMatrix C = 2 • (C * Cᵀ)`; open-shell and spin-polarized cases are outside the formalization.",
+      "affected_results": [
+        "ChemLean.Theory.RoothaanHall.roothaanHall_scf_theorem",
+        "ChemLean.Theory.RoothaanHall.densityMatrix_idempotent",
+        "ChemLean.Theory.RoothaanHall.closedShellEnergy_decomposition"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "LCAO 展开与有限基组：只形式化有限基组下的代数层结论；从 HF 积分–微分方程经 LCAO 代入得到矩阵方程这一步（含基组完备性讨论）未在 Lean 中推导，而是作为理论卡的给定背景。",
+      "description_en": "LCAO expansion and finite basis: only the algebraic level for a finite basis is formalized; the step from the HF integro-differential equations to the matrix equations via LCAO substitution (including basis-completeness issues) is not derived in Lean but taken as given background of the theory card.",
+      "affected_results": [
+        "ChemLean.Theory.RoothaanHall.roothaanHall_matrixForm",
+        "ChemLean.Theory.RoothaanHall.roothaanHall_scf_theorem"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "双电子积分八重置换对称性：Fock 矩阵对称性与 `G` 的自伴性（进而精确二阶展开）需要 `eri a b c d = eri b a c d`、`eri a b c d = eri a b d c`、`eri a b c d = eri c d a b` 三条显式假设，理论卡未声明，已作为定理参数保留。",
+      "description_en": "Eight-fold permutational symmetry of the two-electron integrals: Fock-matrix symmetry and self-adjointness of `G` (hence the exact second-order expansion) require the three explicit hypotheses `eri a b c d = eri b a c d`, `eri a b c d = eri a b d c` and `eri a b c d = eri c d a b`; the theory card does not state them, so they are kept as theorem parameters.",
+      "affected_results": [
+        "ChemLean.Theory.RoothaanHall.fockMatrix_symmetric",
+        "ChemLean.Theory.RoothaanHall.coulombExchange_selfAdjoint",
+        "ChemLean.Theory.RoothaanHall.closedShellEnergy_taylor"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "只建模占据轨道块：密度矩阵与闭壳层能量只涉及占据指标，虚轨道、虚轨道能量与能隙不进入形式化；`RoothaanHallMatrix` 只陈述占据列满足 `FC = SCE`。",
+      "description_en": "Only the occupied block is modelled: the density matrix and the closed-shell energy involve occupied indices only; virtual orbitals, virtual orbital energies and gaps are not formalized, and `RoothaanHallMatrix` states `FC = SCE` for the occupied columns alone.",
+      "affected_results": [
+        "ChemLean.Theory.RoothaanHall.roothaanHall_scf_theorem",
+        "ChemLean.Theory.RoothaanHall.orbitalEnergy_rayleigh"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "SCF 迭代的收敛性未形式化：`IsSelfConsistent` 只刻画自洽条件（不动点方程），`scfFockMap` 只定义迭代映射；不声称该映射对任意初值收敛，也不涉及收敛速率或 DIIS 等加速方案。",
+      "description_en": "Convergence of the SCF iteration is not formalized: `IsSelfConsistent` only characterizes the self-consistency condition (a fixed-point equation) and `scfFockMap` only defines the iteration map; no claim is made that the map converges from arbitrary initial data, nor about convergence rates or acceleration schemes such as DIIS.",
+      "affected_results": [
+        "ChemLean.Theory.RoothaanHall.isSelfConsistent_iff",
+        "ChemLean.Theory.RoothaanHall.roothaanHall_scf_theorem"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "convention",
+      "description_zh": "单位与能量零点约定：采用 Hartree 原子单位与化学家记号的双电子积分；闭壳层能量 `closedShellEnergy` 为电子能量 `½ Tr[P (H + F)]`，不含核–核排斥，能量零点取核固定、电子分离静止的参考态。",
+      "description_en": "Units and energy-zero convention: Hartree atomic units and chemists' notation for two-electron integrals are used; `closedShellEnergy` is the electronic energy `½ Tr[P (H + F)]` without nuclear repulsion, with the zero of energy at clamped nuclei and separated electrons at rest.",
+      "affected_results": [
+        "ChemLean.Theory.RoothaanHall.closedShellEnergy_decomposition",
+        "ChemLean.Theory.RoothaanHall.ToyModel.energy_C1"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ChemLean.Theory.RoothaanHall.roothaanHall_scf_theorem",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`A1` 闭壳层限制性 HF，密度矩阵 `densityMatrix C = 2 • (C * Cᵀ)`",
+      "`A2` 有限基组下的 LCAO 展开（代数层）",
+      "`A3` 双电子积分八重置换对称性（三条显式假设 `h1`/`h2`/`h3`）",
+      "`A5` 占据轨道块的 S-正交归一性 `SOrthonormal S C`",
+      "`A6` 只建模占据轨道块",
+      "`A7` 实数算术与 Hartree 原子单位，能量不含核–核排斥",
+      "附加显式假设：`horth : SOrthonormal S C`、`hRH : RoothaanHallEquations S (fockMatrix H eri (densityMatrix C)) C ε`、`hH : ∀ a b, H a b = H b a`"
+    ],
+    "assumptions_en": [
+      "`A1` Closed-shell restricted HF with density matrix `densityMatrix C = 2 • (C * Cᵀ)`",
+      "`A2` LCAO expansion in a finite basis (algebraic level)",
+      "`A3` Eight-fold permutational symmetry of two-electron integrals (three explicit hypotheses `h1`/`h2`/`h3`)",
+      "`A5` S-orthonormality of the occupied block `SOrthonormal S C`",
+      "`A6` Only the occupied block is modelled",
+      "`A7` Real arithmetic and Hartree atomic units; energy excludes nuclear repulsion",
+      "Additional explicit hypotheses: `horth : SOrthonormal S C`, `hRH : RoothaanHallEquations S (fockMatrix H eri (densityMatrix C)) C ε`, `hH : ∀ a b, H a b = H b a`"
+    ],
+    "summary_zh": "对每个自洽的闭壳层 LCAO 解，证明 Roothaan–Hall 定理包 `RoothaanHallStatement`：逐元素方程蕴含矩阵方程 `FC = SCE`；密度矩阵幂等 `P S P = 2 P`；Fock 矩阵对称；本征值 ε_i 等于 Fock 矩阵在占据轨道上的 Rayleigh 商 `c_iᵀ F c_i`；能量分解为 `E = ⟨P,H⟩ + ½⟨P,G(P)⟩`；且 SCF 能量有精确二阶展开 `E(P+Q) = E(P) + ⟨Q,F(P)⟩ + ½⟨Q,G(Q)⟩`，即 Fock 矩阵是能量泛函的梯度。",
+    "summary_en": "For every self-consistent closed-shell LCAO solution, the Roothaan–Hall package `RoothaanHallStatement` is proved: the elementwise equations imply the matrix equation `FC = SCE`; the density matrix is idempotent, `P S P = 2 P`; the Fock matrix is symmetric; the eigenvalues ε_i are the Rayleigh quotients `c_iᵀ F c_i` of the Fock matrix over the occupied orbitals; the energy decomposes as `E = ⟨P,H⟩ + ½⟨P,G(P)⟩`; and the SCF energy admits the exact second-order expansion `E(P+Q) = E(P) + ⟨Q,F(P)⟩ + ½⟨Q,G(Q)⟩`, i.e. the Fock matrix is the gradient of the energy functional."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "将每个分子轨道按有限基组作 LCAO 展开后，Hartree–Fock 方程化为矩阵方程 \\(\\sum_\\nu F_{\\mu\\nu}c_{\\nu i} = \\varepsilon_i \\sum_\\nu S_{\\mu\\nu}c_{\\nu i}\\)，即 \\(FC = SCE\\)。",
+      "card_statement_en": "After LCAO expansion of each molecular orbital in a finite basis, the Hartree–Fock equations become the matrix equations \\(\\sum_\\nu F_{\\mu\\nu}c_{\\nu i} = \\varepsilon_i \\sum_\\nu S_{\\mu\\nu}c_{\\nu i}\\), i.e. \\(FC = SCE\\).",
+      "lean_declaration": "ChemLean.Theory.RoothaanHall.roothaanHall_matrixForm",
+      "mapping_zh": "`MatrixFormStatement S F C ε` 定义为 `RoothaanHallEquations S F C ε → RoothaanHallMatrix S F C ε`：`RoothaanHallEquations` 是逐元素求和式，`RoothaanHallMatrix` 是 `F * C = S * C * diagonal ε`。`roothaanHall_iff_matrix` 进一步证明二者等价（双向），`roothaanHall_matrixForm` 取出所需方向。",
+      "mapping_en": "`MatrixFormStatement S F C ε` is defined as `RoothaanHallEquations S F C ε → RoothaanHallMatrix S F C ε`, where `RoothaanHallEquations` is the elementwise sum and `RoothaanHallMatrix` is `F * C = S * C * diagonal ε`. `roothaanHall_iff_matrix` proves the two forms equivalent in both directions and `roothaanHall_matrixForm` extracts the needed direction."
+    },
+    {
+      "card_statement_zh": "Fock 矩阵元 \\(F_{\\mu\\nu} = H^{\\mathrm{core}}_{\\mu\\nu} + \\sum_{\\lambda\\sigma}P_{\\lambda\\sigma}[(\\mu\\nu|\\lambda\\sigma) - \\tfrac12(\\mu\\lambda|\\nu\\sigma)]\\) 由占据轨道的密度矩阵 P 构成（闭壳层情形）。",
+      "card_statement_en": "Fock-matrix elements \\(F_{\\mu\\nu} = H^{\\mathrm{core}}_{\\mu\\nu} + \\sum_{\\lambda\\sigma}P_{\\lambda\\sigma}[(\\mu\\nu|\\lambda\\sigma) - \\tfrac12(\\mu\\lambda|\\nu\\sigma)]\\) are built from the density matrix P of the occupied orbitals (closed-shell case).",
+      "lean_declaration": "ChemLean.Theory.RoothaanHall.fockMatrix",
+      "mapping_zh": "`fockMatrix H eri P = H + coulombExchange eri P`，其中 `coulombExchange eri P μ ν = ∑ l, ∑ s, P l s * (eri μ ν l s - (1/2) * eri μ l ν s)` 正是卡片中的方括号收缩；`densityMatrix C = 2 • (C * Cᵀ)` 给出 `P_λσ = 2∑_i C_λi C_σi`；`coulombExchange_decomp` 把它拆成库仑项减 ½ 交换项。",
+      "mapping_en": "`fockMatrix H eri P = H + coulombExchange eri P`, where `coulombExchange eri P μ ν = ∑ l, ∑ s, P l s * (eri μ ν l s - (1/2) * eri μ l ν s)` is exactly the bracketed contraction of the card; `densityMatrix C = 2 • (C * Cᵀ)` gives `P_λσ = 2∑_i C_λi C_σi`; `coulombExchange_decomp` splits it into the Coulomb term minus one half of the exchange term."
+    },
+    {
+      "card_statement_zh": "由于 F 依赖于 P，方程须迭代求解至密度与能量收敛（SCF）。",
+      "card_statement_en": "Because F depends on P, the equations must be solved iteratively until density and energy converge (SCF).",
+      "lean_declaration": "ChemLean.Theory.RoothaanHall.isSelfConsistent_iff",
+      "mapping_zh": "`IsSelfConsistent H eri S C ε` 把“自洽”刻画为：用 `C` 自身密度重建的 `fockMatrix H eri (densityMatrix C)` 满足 Roothaan–Hall 方程，且 `C` 为 S-正交归一；`scfFockMap H eri C = fockMatrix H eri (densityMatrix C)` 是迭代映射；`isSelfConsistent_iff` 将其等价改写为矩阵形式 `RoothaanHallMatrix S (fockMatrix H eri (densityMatrix C)) C ε ∧ SOrthonormal S C`。收敛性本身不作为结论（见 premise_gaps）。",
+      "mapping_en": "`IsSelfConsistent H eri S C ε` characterizes self-consistency as: the Fock matrix rebuilt from the density of `C`, `fockMatrix H eri (densityMatrix C)`, satisfies the Roothaan–Hall equations and `C` is S-orthonormal; `scfFockMap H eri C = fockMatrix H eri (densityMatrix C)` is the iteration map; `isSelfConsistent_iff` rewrites this in matrix form `RoothaanHallMatrix S (fockMatrix H eri (densityMatrix C)) C ε ∧ SOrthonormal S C`. Convergence itself is not claimed (see premise_gaps)."
+    },
+    {
+      "card_statement_zh": "本征值 ε_i 即轨道能量。",
+      "card_statement_en": "The eigenvalues ε_i are the orbital energies.",
+      "lean_declaration": "ChemLean.Theory.RoothaanHall.orbitalEnergy_rayleigh",
+      "mapping_zh": "`OrbitalEnergyStatement S F C ε` 断言：若 `(C, ε)` 满足 Roothaan–Hall 方程且占据轨道按 S 归一（`∑_μ∑_ν C_μi S_μν C_νi = 1`），则 `ε i = ∑_μ∑_ν C_μi F_μν C_νi`，即 ε_i 是 Fock 矩阵在占据轨道上的 Rayleigh 商；`sOrthonormal_diag` 从 `SOrthonormal` 提供归一条件。",
+      "mapping_en": "`OrbitalEnergyStatement S F C ε` asserts: if `(C, ε)` solves the Roothaan–Hall equations and the occupied orbitals are S-normalized (`∑_μ∑_ν C_μi S_μν C_νi = 1`), then `ε i = ∑_μ∑_ν C_μi F_μν C_νi`, i.e. ε_i is the Rayleigh quotient of the Fock matrix over the occupied orbital; `sOrthonormal_diag` supplies the normalization from `SOrthonormal`."
+    },
+    {
+      "card_statement_zh": "能量与密度收敛的 SCF 解满足 `FC = SCE`，且闭壳层能量由密度矩阵与 Fock 矩阵给出。",
+      "card_statement_en": "An SCF solution with converged density and energy satisfies `FC = SCE`, and the closed-shell energy is given by the density and Fock matrices.",
+      "lean_declaration": "ChemLean.Theory.RoothaanHall.roothaanHall_scf_theorem",
+      "mapping_zh": "主定理把六项结论打包为 `RoothaanHallStatement H eri S C ε`：矩阵形式、密度幂等 `P S P = 2 P`、Fock 对称、轨道能量的 Rayleigh 商、能量分解 `E = ⟨P,H⟩ + ½⟨P,G(P)⟩`、以及精确二阶展开 `E(P+Q) = E(P) + ⟨Q,F(P)⟩ + ½⟨Q,G(Q)⟩`（`closedShellEnergy_taylor`）。",
+      "mapping_en": "The main theorem packages six conclusions as `RoothaanHallStatement H eri S C ε`: the matrix form, density idempotence `P S P = 2 P`, Fock symmetry, orbital energies as Rayleigh quotients, the energy decomposition `E = ⟨P,H⟩ + ½⟨P,G(P)⟩`, and the exact second-order expansion `E(P+Q) = E(P) + ⟨Q,F(P)⟩ + ½⟨Q,G(Q)⟩` (`closedShellEnergy_taylor`)."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.Theory.RoothaanHall.ToyModel.selfConsistent_C1",
+      "kind": "model",
+      "detail_zh": "在 `Fin 1` 单函数模型（`H1 h`、全 `J` 的 `ERI1 J`、`S1 = 1`、`C1 = 1`、`eps1 h J = h + J`）中显式构造自洽解：`density_C1` 给出 `P = 2`，`fock_C1` 给出 `F = h + J`，`orthonormal_C1` 给出 `Cᵀ S C = 1`，`selfConsistent_C1` 验证 `IsSelfConsistent` 成立；`energy_C1` 算出 `E = 2h + J`。这证明假设集非空且主定理的结论在该模型中被真正实例化，而非纯定义展开。",
+      "detail_en": "In the one-function model on `Fin 1` (`H1 h`, `ERI1 J` with all entries `J`, `S1 = 1`, `C1 = 1`, `eps1 h J = h + J`) a self-consistent solution is constructed explicitly: `density_C1` gives `P = 2`, `fock_C1` gives `F = h + J`, `orthonormal_C1` gives `Cᵀ S C = 1`, and `selfConsistent_C1` verifies `IsSelfConsistent`; `energy_C1` computes `E = 2h + J`. This shows the hypothesis set is inhabited and the main conclusions are genuinely instantiated, not merely definitional unfoldings."
+    },
+    {
+      "check": "ChemLean.Theory.RoothaanHall.ToyModel.fock_C1_ne",
+      "kind": "separation",
+      "detail_zh": "当 `J ≠ 0` 时 `fockMatrix (H1 h) (ERI1 J) (densityMatrix C1) ≠ H1 h`：两电子贡献确实改变了 Fock 矩阵，排除“G 恒为零/结论可由定义直接读出”的退化情形。",
+      "detail_en": "For `J ≠ 0`, `fockMatrix (H1 h) (ERI1 J) (densityMatrix C1) ≠ H1 h`: the two-electron contribution genuinely changes the Fock matrix, ruling out the degenerate case where `G` vanishes identically and the conclusions would be read off from definitions."
+    },
+    {
+      "check": "ChemLean.Theory.RoothaanHall.roothaanHall_iff_matrix",
+      "kind": "proof_structure",
+      "detail_zh": "逐元素方程与 `FC = SCE` 的等价性是双向的真证明：正向用 `Matrix.mul_diagonal` 与 `Matrix.mul_apply` 计算 `(S * C * diagonal ε) μ i = (∑_ν S_μν C_νi) * ε_i`，再用元素等式与乘法交换律；反向从矩阵等式取元素。两个方向都不是 `rfl`，且 `MatrixFormStatement` 取的是蕴含方向，主定理必须真正使用 `hRH`。",
+      "detail_en": "The equivalence between the elementwise equations and `FC = SCE` is a genuine two-direction proof: the forward direction computes `(S * C * diagonal ε) μ i = (∑_ν S_μν C_νi) * ε_i` via `Matrix.mul_diagonal` and `Matrix.mul_apply` and then uses the elementwise identities and commutativity; the reverse direction extracts entries from the matrix identity. Neither direction is `rfl`, and since `MatrixFormStatement` is the implication, the main theorem genuinely consumes `hRH`."
+    },
+    {
+      "check": "ChemLean.Theory.RoothaanHall.closedShellEnergy_taylor",
+      "kind": "algebraic_content",
+      "detail_zh": "精确二阶展开不是定义展开：它需要 `coulombExchange_add`（G 对密度的仿射性）、`coulombExchange_selfAdjoint`（由 `contraction_swap` 与积分对称性得到的自伴性）以及 `traceProduct` 的线性性；余项 `½⟨Q,G(Q)⟩` 在 `Q ≠ 0` 时一般非零，这使 `F(P)` 成为能量泛函的梯度。",
+      "detail_en": "The exact second-order expansion is not a definitional unfolding: it requires `coulombExchange_add` (affinity of `G` in the density), `coulombExchange_selfAdjoint` (self-adjointness obtained from `contraction_swap` and integral symmetries) and linearity of `traceProduct`; the remainder `½⟨Q,G(Q)⟩` is generally nonzero for `Q ≠ 0`, which makes `F(P)` the gradient of the energy functional."
+    }
+  ],
+  "kernel_gaps": [],
+  "units_conventions": {
+    "units_conventions_zh": "Hartree 原子单位（长度 Bohr、能量 Hartree）；双电子积分用化学家记号；重叠矩阵与系数无量纲。",
+    "units_conventions_en": "Hartree atomic units (Bohr for length, Hartree for energy); chemists' notation for two-electron integrals; overlap matrix and coefficients dimensionless."
+  },
+  "limitations": {
+    "limitation_zh": "形式化覆盖 Roothaan–Hall 方程的代数层：矩阵等价、密度幂等、Fock 对称、轨道能量的 Rayleigh 商、能量分解与二阶展开。不覆盖：从 HF 积分–微分方程的推导、SCF 迭代收敛性、虚轨道与激发、核–核排斥与核梯度（Pulay 力）、以及解析积分计算。",
+    "limitation_en": "The formalization covers the algebraic layer of the Roothaan–Hall equations: matrix equivalence, density idempotence, Fock symmetry, Rayleigh quotients for orbital energies, energy decomposition and the second-order expansion. It does not cover the derivation from the HF integro-differential equations, SCF convergence, virtual orbitals and excitations, nuclear repulsion and nuclear gradients (Pulay forces), or the evaluation of analytic integrals."
+  }
+}
