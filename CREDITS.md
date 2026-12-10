@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `bbf31cd3018c83112370455a076cf61d8eb1059f`
-- Generated from commit date: `2026-12-10T18:48:46+08:00`
-- Theories: 184
-- Accepted submissions: 138
+- Source commit: `38789c2efb13cb944cdb03a1fcd8a4579ac86fc1`
+- Generated from commit date: `2026-12-10T18:49:09+08:00`
+- Theories: 185
+- Accepted submissions: 139
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -829,6 +829,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_0b8345d206e860a9345c67ff` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
+
+### TH-000100 · Strickler–Berg积分吸收-发射关系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_6cd536c5554741cd8649bf75` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000101 · Kramers–Kronig因果光学响应关系
 
