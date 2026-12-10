@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `38789c2efb13cb944cdb03a1fcd8a4579ac86fc1`
-- Generated from commit date: `2026-12-10T18:49:09+08:00`
-- Theories: 185
-- Accepted submissions: 139
+- Source commit: `7a914cd079a032efb850cd529e7448805f268754`
+- Generated from commit date: `2026-12-10T18:49:42+08:00`
+- Theories: 186
+- Accepted submissions: 140
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -865,6 +865,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e1aa5cc317e3da144baede88` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `Tencent Hunyuan Hy` | `codebuddy unknown` | mismatch |
+
+### TH-000104 · Purcell自发辐射增强
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_7b87d379db2c8656c2627211` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000106 · Marcus–Levich–Jortner振动态分辨振动电子速率
 
