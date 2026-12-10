@@ -1,0 +1,367 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "#print axioms was run on every main theorem, the auxiliary lemmas, both nontriviality witnesses and the kernel unit roundtrip lemma; the output contains only propext, Classical.choice and Quot.sound. The sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full import Mathlib.",
+    "audit_zh": "对全部主定理、辅助引理、两个非平凡性见证与内核单位往返引理运行 #print axioms，输出只含 propext、Classical.choice、Quot.sound；源文件无 sorry/admit/native_decide/unsafe/自定义 axiom，也无 import Mathlib 全量导入。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "HK.energy_diff_eq_sum",
+      "HK.energy_shift_of_potential_shift",
+      "HK.sandwich",
+      "HK.ground_states_coincide",
+      "HK.potential_const_of_eigenpair",
+      "HK.hk_potential_const",
+      "HK.hk_main",
+      "HK.energy_difference_density_only",
+      "HK.potential_difference_in_joule"
+    ],
+    "definitions": [
+      "HK.Amplitude",
+      "HK.Potential",
+      "HK.density",
+      "HK.energy",
+      "HK.IsGround",
+      "HK.UniqueGround",
+      "HK.EigenPair",
+      "HK.DifferByConstant"
+    ],
+    "main_theorems": [
+      "HK.Card.card_hk_potential_unique",
+      "HK.Card.card_hk_differ_by_constant",
+      "HK.Card.card_hk_energy_functional",
+      "HK.Card.card_hk_ground_states_coincide",
+      "HK.Card.card_hk_energy_shift",
+      "HK.Card.card_hk_sandwich"
+    ],
+    "nontriviality_checks": [
+      "HK.Card.witness_shift_energy",
+      "HK.Card.card_witness_density_necessary"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Model class: an additive energy functional E_v[φ] = F φ + ∑ₓ v(x)ρ(x) on a finite grid X with ρ = φ², where the internal functional F (kinetic plus electron-electron) is common, so two Hamiltonians differ only in the external one-electron potential.",
+        "statement_zh": "模型类：有限网格 X 上的加性能量泛函 E_v[φ] = F φ + ∑ₓ v(x)ρ(x)，ρ = φ²，内部泛函 F（动能加电子-电子）对所有外势相同，因此两个哈密顿量只在外部单电子势上不同。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Nondegenerate ground states: each potential has at most one ground state (UniqueGround), the card's nondegeneracy premise.",
+        "statement_zh": "非简并基态：每个外势至多一个基态（UniqueGround），对应卡片的非简并前提。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "Common eigenstructure: one amplitude φ satisfies the stationary eigenvalue equation of both potentials, the internal operator G is shared, and φ is nowhere zero; it carries the physical bridge 'same density ⇒ same wavefunction up to phase'.",
+        "statement_zh": "共同本征结构：同一振幅 φ 同时满足两个势的定态本征方程，内部算符 G 相同，且 φ 处处非零；它承担“同一密度 ⇒ 同一波函数（相差相位）”的物理桥梁。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HK.Amplitude",
+        "role_en": "Single-particle amplitude φ on a finite grid X, playing the role of the wavefunction in the many-electron theory",
+        "role_zh": "有限网格 X 上的单粒子振幅 φ，承担多电子理论中波函数的角色",
+        "signature": "HK.Amplitude (X : Type*) : Type* := X → ℝ",
+        "units_en": "dimensionless; its square is the density weight",
+        "units_zh": "无量纲；其平方为密度权重"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HK.Potential",
+        "role_en": "External one-electron potential v_ext; the two Hamiltonians differ only in this term",
+        "role_zh": "外部单电子势 v_ext；两个哈密顿量只在这一项上不同",
+        "signature": "HK.Potential (X : Type*) : Type* := X → ℝ",
+        "units_en": "energy (joule, read through the kernel SIUnit.joule)",
+        "units_zh": "能量（焦耳，经内核 SIUnit.joule 解读）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HK.density",
+        "role_en": "Electron density ρ(x) = |φ(x)|², the fundamental variable ρ₀ of the card",
+        "role_zh": "电子密度 ρ(x) = |φ(x)|²，即卡片的基本变量 ρ₀",
+        "signature": "HK.density (φ : Amplitude X) : X → ℝ := fun x => φ x ^ 2",
+        "units_en": "dimensionless grid weight (discretised per-point density)",
+        "units_zh": "无量纲网格权重（离散化的每点密度）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HK.energy",
+        "role_en": "Energy functional: internal (kinetic plus electron-electron) part F φ plus the external term ∑ v(x)ρ(x)",
+        "role_zh": "能量泛函：内部（动能加电子-电子）部分 F φ 加外势项 ∑ v(x)ρ(x)",
+        "signature": "HK.energy (F : Amplitude X → ℝ) (v : Potential X) (φ : Amplitude X) : ℝ := F φ + ∑ x, v x * density φ x",
+        "units_en": "energy (joule)",
+        "units_zh": "能量（焦耳）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HK.IsGround",
+        "role_en": "Ground state: the minimal-energy state for a given potential; the variational principle is a definition here, not derived",
+        "role_zh": "基态：给定外势下能量最小的态；变分原理在此是定义而非推导结果",
+        "signature": "HK.IsGround (F : Amplitude X → ℝ) (v : Potential X) (φ : Amplitude X) : Prop := ∀ ψ, energy F v φ ≤ energy F v ψ",
+        "units_en": "proposition, dimensionless",
+        "units_zh": "命题，无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "HK.UniqueGround",
+        "role_en": "Nondegeneracy hypothesis: each potential has at most one ground state (the card's nondegeneracy premise)",
+        "role_zh": "非简并基态假设：每个外势至多一个基态（卡片的非简并前提）",
+        "signature": "HK.UniqueGround (F : Amplitude X → ℝ) : Prop := ∀ v φ ψ, IsGround F v φ → IsGround F v ψ → φ = ψ",
+        "units_en": "proposition, dimensionless",
+        "units_zh": "命题，无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "HK.EigenPair",
+        "role_en": "Eigenvalue equation H_v φ = E φ; the action of the internal operator G (kinetic plus electron-electron) on a fixed amplitude is abstracted as a function that cancels on subtraction",
+        "role_zh": "本征方程 H_v φ = E φ；内部算符 G（动能加电子-电子）对同一振幅的作用被抽象为函数，相减时自动消去",
+        "signature": "HK.EigenPair (G : Amplitude X → X → ℝ) (v : Potential X) (E : ℝ) (φ : Amplitude X) : Prop := ∀ x, G φ x + v x * φ x = E * φ x",
+        "units_en": "G φ and E are energies (joule)",
+        "units_zh": "G φ 与 E 均为能量（焦耳）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "HK.DifferByConstant",
+        "role_en": "Two potentials differ by an additive constant, the 'up to an additive constant' of the card",
+        "role_zh": "两个外势相差一个可加常数，即卡片结论中的 up to an additive constant",
+        "signature": "HK.DifferByConstant (va vb : Potential X) : Prop := ∃ c : ℝ, ∀ x, va x - vb x = c",
+        "units_en": "the constant c is an energy (joule)",
+        "units_zh": "常数 c 为能量（焦耳）"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "finite-grid additive energy functional (A1)",
+          "one amplitude satisfies both eigenvalue equations and is nowhere zero (A3)"
+        ],
+        "explicit_assumptions_zh": [
+          "有限网格加性能量泛函（A1）",
+          "同一振幅满足两条本征方程且处处非零（A3）"
+        ],
+        "name": "HK.Card.card_hk_potential_unique",
+        "proof_type_en": "Subtracting the two eigenvalue equations cancels the common term G φ, giving (va - vb)φ = (Ea - Eb)φ; where φ ≠ 0 this is rewritten as ((va-vb)-(Ea-Eb))φ = 0, the amplitude is cancelled with mul_eq_zero and hφ, and linarith closes the goal",
+        "proof_type_zh": "相减两条本征方程消去公共项 G φ，得 (va - vb)φ = (Ea - Eb)φ；在 φ ≠ 0 处化为 ((va-vb)-(Ea-Eb))φ = 0，用 mul_eq_zero 与 hφ 消去振幅，linarith 收尾",
+        "relation_relevant": true,
+        "signature": "HK.Card.card_hk_potential_unique (G : Amplitude X → X → ℝ) (va vb : Potential X) (Ea Eb : ℝ) (φ : Amplitude X) (hφ : ∀ x, φ x ≠ 0) (ha : EigenPair G va Ea φ) (hb : EigenPair G vb Eb φ) : ∀ x, va x - vb x = Ea - Eb"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "A1",
+          "A3"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "A3"
+        ],
+        "name": "HK.Card.card_hk_differ_by_constant",
+        "proof_type_en": "Packages the pointwise identity into an existential constant c = Ea - Eb: the potential is determined only up to an additive constant",
+        "proof_type_zh": "把逐点等式打包为存在常数 c = Ea - Eb 的形式：势只被决定到一个可加常数",
+        "relation_relevant": true,
+        "signature": "HK.Card.card_hk_differ_by_constant (G : Amplitude X → X → ℝ) (va vb : Potential X) (Ea Eb : ℝ) (φ : Amplitude X) (hφ : ∀ x, φ x ≠ 0) (ha : EigenPair G va Ea φ) (hb : EigenPair G vb Eb φ) : DifferByConstant va vb"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "additive form of the energy functional (A1)",
+          "the two states share one density (card premise)"
+        ],
+        "explicit_assumptions_zh": [
+          "能量泛函的加性形式（A1）",
+          "两个态密度相同（卡片前提）"
+        ],
+        "name": "HK.Card.card_hk_energy_functional",
+        "proof_type_en": "Two applications of energy_diff_eq_sum reduce both sides to ∑(va - vb)ρ and the equal-density hypothesis hd aligns the densities",
+        "proof_type_zh": "两次 energy_diff_eq_sum 把两侧都化为 ∑(va - vb)ρ，再用等密度假设 hd 对齐密度",
+        "relation_relevant": true,
+        "signature": "HK.Card.card_hk_energy_functional (F : Amplitude X → ℝ) (va vb : Potential X) (φa φb : Amplitude X) (hd : density φa = density φb) : energy F va φa - energy F vb φa = energy F va φb - energy F vb φb"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "A1",
+          "nondegenerate ground states (A2)",
+          "equal densities (card premise)"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "非简并基态（A2）",
+          "等密度（卡片前提）"
+        ],
+        "name": "HK.Card.card_hk_ground_states_coincide",
+        "proof_type_en": "Variational sandwich: ha and hb give inequalities in both directions, equal densities make their sum termwise identical (ring), and linarith concludes both are tight; hence φb is a ground state of va too and nondegeneracy gives φa = φb",
+        "proof_type_zh": "变分夹逼：ha、hb 给出双向不等式，等密度使两式相加后左右逐项相同（ring），linarith 判定两不等式同时取等号；于是 φb 也是 va 的基态，非简并性给出 φa = φb",
+        "relation_relevant": true,
+        "signature": "HK.Card.card_hk_ground_states_coincide (F : Amplitude X → ℝ) (va vb : Potential X) (φa φb : Amplitude X) (huniq : UniqueGround F) (ha : IsGround F va φa) (hb : IsGround F vb φb) (hd : density φa = density φb) : φa = φb"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "A1",
+          "the two potentials differ by the constant c"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "两个势相差常数 c"
+        ],
+        "name": "HK.Card.card_hk_energy_shift",
+        "proof_type_en": "Substituting va = vb + c pointwise, Finset.mul_sum and Finset.sum_add_distrib split ∑(vb + c)ρ into ∑vb ρ + c∑ρ and ring finishes: a constant potential only shifts the energy and leaves the density unchanged",
+        "proof_type_zh": "逐点代入 va = vb + c，用 Finset.mul_sum 与 Finset.sum_add_distrib 把 ∑(vb + c)ρ 拆成 ∑vb ρ + c∑ρ，ring 收尾：常数势只平移能量、不改密度",
+        "relation_relevant": false,
+        "signature": "HK.Card.card_hk_energy_shift (F : Amplitude X → ℝ) (va vb : Potential X) (φ : Amplitude X) (c : ℝ) (h : ∀ x, va x = vb x + c) : energy F va φ = energy F vb φ + c * ∑ x, density φ x"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "A1",
+          "each state is a ground state of its own potential",
+          "equal densities"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "两个态分别是各自势下的基态",
+          "等密度"
+        ],
+        "name": "HK.Card.card_hk_sandwich",
+        "proof_type_en": "Adding the two ground-state inequalities, equal densities make both sides termwise identical (ring), and linarith concludes each inequality is tight",
+        "proof_type_zh": "两条基态不等式相加后，等密度使两端逐项相同（ring），linarith 由此判定每个不等式取等号",
+        "relation_relevant": false,
+        "signature": "HK.Card.card_hk_sandwich (F : Amplitude X → ℝ) (va vb : Potential X) (φa φb : Amplitude X) (ha : IsGround F va φa) (hb : IsGround F vb φb) (hd : density φa = density φb) : energy F va φa = energy F va φb ∧ energy F vb φb = energy F vb φa"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "finite grid standing for a discretisation of continuous space r; instantiated at Fin 2",
+        "constraint_zh": "有限网格点集，代表连续空间 r 的离散化；实例取 Fin 2",
+        "name": "X",
+        "type": "Type with Fintype"
+      },
+      {
+        "constraint_en": "internal functional and eigen-operator, fixed for all potentials; their concrete form never enters the theorem and cancels on subtraction",
+        "constraint_zh": "内部泛函与本征算符，对所有外势固定；其具体形式不进入定理，只在相减时消去",
+        "name": "F, G",
+        "type": "Amplitude X → ℝ and Amplitude X → X → ℝ"
+      }
+    ],
+    "units_conventions_en": "Energies, potentials and eigenvalues are read in joules: real values are converted to coherent-SI joule quantities through the kernel roundtrip (valueIn ∘ ofValue = id) of ChemLean.Kernel.Units.SIUnit.joule; amplitudes are dimensionless and densities are dimensionless grid weights, so ∑ₓ ρ(x) is the electron-number weight N.",
+    "units_conventions_zh": "能量、外势与本征值按焦耳解读：取值为 ℝ，经内核 ChemLean.Kernel.Units.SIUnit.joule 的换算往返（valueIn ∘ ofValue = id）读成 SI 焦耳；振幅无量纲，密度为无量纲网格权重，∑ₓ ρ(x) 为电子数权重 N。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "HK",
+  "primary_declaration": "HK.Card.card_hk_potential_unique",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "HK.Amplitude",
+    "HK.Potential",
+    "HK.density",
+    "HK.energy",
+    "HK.IsGround",
+    "HK.UniqueGround",
+    "HK.EigenPair",
+    "HK.DifferByConstant"
+  ],
+  "relation_relevant_results": [
+    "HK.Card.card_hk_potential_unique",
+    "HK.Card.card_hk_differ_by_constant",
+    "HK.Card.card_hk_energy_functional"
+  ],
+  "self_check": {
+    "command": "lake build Theory && lake env lean audit.lean",
+    "commands": [
+      "lake build Theory",
+      "lake env lean audit.lean"
+    ],
+    "exit_code": 0,
+    "result_en": "lake build Theory succeeds (2146 jobs) and the #print axioms output of audit.lean contains only the three standard axioms; the warnings are mathlib module-system import hints plus one Real.Basic deprecation notice and do not affect correctness.",
+    "result_zh": "lake build Theory 成功（2146 jobs）；audit.lean 的 #print axioms 输出仅含三条标准公理；warning 均为 mathlib module-system 导入提示与一条 Real.Basic 弃用提示，不影响正确性。",
+    "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; the minimal modules Mathlib.Algebra.BigOperators.Ring.Finset, Mathlib.Algebra.BigOperators.Fin, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Basic.Real.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum and the kernel module ChemLean.Kernel.Units are imported.",
+    "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0，mathlib v4.36.0；按需导入 Mathlib.Algebra.BigOperators.Ring.Finset、Mathlib.Algebra.BigOperators.Fin、Mathlib.Algebra.BigOperators.Group.Finset.Basic、Mathlib.Basic.Real.Basic、Mathlib.Tactic.Ring、Mathlib.Tactic.Linarith、Mathlib.Tactic.NormNum 与内核 ChemLean.Kernel.Units。",
+    "warnings": 8
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "fbf73f21337120861e6fbcdc5152e562ec89a25df7fac8505a00833640911ba3",
+  "theory_no": "TH-000072",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
