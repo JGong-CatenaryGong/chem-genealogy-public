@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `9e17dece5bd84364f58f4914884e4d68d7b2d0d8`
-- Generated from commit date: `2026-12-11T07:22:01+08:00`
-- Theories: 215
-- Accepted submissions: 169
+- Source commit: `b241a066617a92cdafdbc3b3eedf20464021f219`
+- Generated from commit date: `2026-12-11T07:29:18+08:00`
+- Theories: 216
+- Accepted submissions: 170
 - Accepted relation packages: 64
 
 ## Trust and verification
@@ -1216,6 +1216,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1912a29cf54ac289a452220a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
+
+### TH-000137 · Bateman衰变链方程与矩阵指数解
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_4192eb4a38aa83d03fd1523d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000138 · 母子体瞬态平衡与长期平衡
 
