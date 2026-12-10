@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b0983e71e1b89c553616de75a7d4316d0c303b28`
-- Generated from commit date: `2026-12-10T18:47:43+08:00`
-- Theories: 181
-- Accepted submissions: 135
+- Source commit: `7a75a90552e376cfd2d0266c6c09badc4ceb30ce`
+- Generated from commit date: `2026-12-10T18:48:06+08:00`
+- Theories: 182
+- Accepted submissions: 136
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -748,6 +748,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_292b4459d0e79bd249270a80` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000089 · Wigner–Eckart定理与电偶极选择定则
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_451c730d70e47bfc769a932a` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000090 · 光子吸收的Fermi黄金定则
 
