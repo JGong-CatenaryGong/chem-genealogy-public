@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `ff5144be5a960d21d8cf594b1e8d0205299bd14f`
-- Generated from commit date: `2026-12-10T19:36:20+08:00`
-- Theories: 203
-- Accepted submissions: 157
+- Source commit: `1f1c3e402265276c14506d8ed81be530d36cf246`
+- Generated from commit date: `2026-12-10T19:46:17+08:00`
+- Theories: 204
+- Accepted submissions: 158
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -721,6 +721,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_cb017cfe5c39773f978b3cc8` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000083 · 零微分重叠半经验方法
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_6b1fe17e7d61b7f78e3ef410` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 
 ### TH-000085 · 分子力学力场
 
