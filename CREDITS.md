@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `f247a13dc2f37aa01eb9b1371d47004874fb3031`
-- Generated from commit date: `2026-12-10T18:52:13+08:00`
-- Theories: 194
-- Accepted submissions: 148
+- Source commit: `d1b44b089da45659983aefcb2d912121837d74fa`
+- Generated from commit date: `2026-12-10T18:52:25+08:00`
+- Theories: 195
+- Accepted submissions: 149
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1153,6 +1153,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_bb308ac87e306311cb3ee959` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
+
+### TH-000139 · 指数衰减的无记忆性与唯一性
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_918c33957c0d4fc022dedc99` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000140 · 独立核衰变的二项统计
 
