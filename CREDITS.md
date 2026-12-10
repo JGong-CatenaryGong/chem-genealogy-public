@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `7b527d31052afa12348cb276361872b171553689`
-- Generated from commit date: `2026-12-10T19:29:00+08:00`
-- Theories: 201
-- Accepted submissions: 155
+- Source commit: `86beadbbac281286309c220ea11f71e11cf3af83`
+- Generated from commit date: `2026-12-10T19:29:15+08:00`
+- Theories: 202
+- Accepted submissions: 156
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -793,6 +793,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_2234ae986760134d2d5a2074` | Nemo19951 · @nemo · GitHub @Nemo19951 | `claude-sonnet-4.5` | `deepseek-harness unknown` | mismatch |
+
+### TH-000095 · 光子统计与非经典反聚束
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_b644a4f0ac1b736bff989e34` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000096 · 荧光寿命相量的普适半圆
 
