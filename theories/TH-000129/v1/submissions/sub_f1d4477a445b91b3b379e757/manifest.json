@@ -1,0 +1,340 @@
+{
+ "protocol_version": 1,
+ "discipline_version": "v2",
+ "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+ "theory_no": "TH-000129",
+ "theory_version": 1,
+ "statement_hash": "83e10120714e7f8f6d9e449f97c1de0c948ca6882b1ef2c57594482a14f3ea39",
+ "module": "Theory",
+ "namespace": "D0T",
+ "entry_file": "Theory.lean",
+ "files": [
+  "Definitions.lean",
+  "Proofs.lean",
+  "Statements.lean",
+  "Theory.lean",
+  "manifest.json",
+  "report.json"
+ ],
+ "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+ "kernel_release_id": "kernel-1.0.0",
+ "kernel_imports": [
+  "ChemLean.Kernel.Kinetics"
+ ],
+ "provisional_definitions": [
+  "D0T.NetworkData",
+  "D0T.deficiency",
+  "D0T.ComplexNetwork",
+  "D0T.flowRate",
+  "D0T.inFlow",
+  "D0T.outFlow",
+  "D0T.netFlow",
+  "D0T.ComplexBalanced",
+  "D0T.weightedFlux",
+  "D0T.firstOrderRateLaw",
+  "D0T.twoStateNetwork"
+ ],
+ "primary_declaration": "D0T.Result",
+ "formalization_kind": "substantive",
+ "declarations": {
+  "definitions": [
+   "D0T.NetworkData",
+   "D0T.deficiency",
+   "D0T.ComplexNetwork",
+   "D0T.flowRate",
+   "D0T.inFlow",
+   "D0T.outFlow",
+   "D0T.netFlow",
+   "D0T.ComplexBalanced",
+   "D0T.weightedFlux",
+   "D0T.firstOrderRateLaw",
+   "D0T.twoStateNetwork"
+  ],
+  "main_theorems": [
+   "D0T.deficiency_eq_zero_iff",
+   "D0T.deficiency_pos_iff",
+   "D0T.deficiency_zero_of_eq",
+   "D0T.deficiency_le",
+   "D0T.sum_fiber_snd",
+   "D0T.sum_fiber_fst",
+   "D0T.flow_divergence",
+   "D0T.complex_balanced_stationary",
+   "D0T.single_reaction_flux_eq",
+   "D0T.Result",
+   "D0T.Theory_result"
+  ],
+  "auxiliary_theorems": [
+   "D0T.twoState_witness"
+  ]
+ },
+ "interface": {
+  "definitions": [
+   {
+    "name": "D0T.NetworkData",
+    "signature": "D0T.NetworkData : Type := { m : ℕ // complexes } × { ell : ℕ } × { s : ℕ } with rank_le : s + ell ≤ m",
+    "role_zh": "网络结构数据：复合物数 m、linkage class 数 ℓ、净化学计量矩阵的秩 s，并携带 Feinberg 秩不等式 s + ℓ ≤ m",
+    "role_en": "Structural network data: the number of complexes m, of linkage classes ell and the rank s of the net stoichiometric matrix, carrying Feinberg's inequality s + ell ≤ m",
+    "units_zh": "无量纲计数（m、ℓ、s 均为自然数）",
+    "units_en": "dimensionless counts (m, ell, s are natural numbers)",
+    "assumption_ids": [
+     "A2",
+     "A3"
+    ]
+   },
+   {
+    "name": "D0T.deficiency",
+    "signature": "D0T.deficiency (N : NetworkData) : ℕ := N.m - N.ell - N.s",
+    "role_zh": "Feinberg deficiency δ = m − ℓ − s",
+    "role_en": "Feinberg's deficiency δ = m − ℓ − s",
+    "units_zh": "无量纲整数",
+    "units_en": "dimensionless integer",
+    "assumption_ids": [
+     "A2"
+    ]
+   },
+   {
+    "name": "D0T.ComplexNetwork",
+    "signature": "D0T.ComplexNetwork (ι : Type) [Fintype ι] [DecidableEq ι] : Type := { reactions : Finset (ι × ι), rateLaw : ι × ι → ChemLean.Kernel.RateLaw }",
+    "role_zh": "有限复合物类型上的反应网络：有向反应对 (source, target) 的有限集与每条反应的速率律（复用内核 RateLaw 接口）",
+    "role_en": "A reaction network over a finite complex type: a finite set of directed reaction pairs (source, target) plus a rate law per reaction (reusing the kernel RateLaw interface)",
+    "units_zh": "反应对为索引；速率律取值 mol/(L·s)（内核约定）",
+    "units_en": "reaction pairs as indices; rate laws valued in mol/(L·s) (kernel convention)",
+    "assumption_ids": [
+     "A1",
+     "A3",
+     "A4"
+    ]
+   },
+   {
+    "name": "D0T.flowRate",
+    "signature": "D0T.flowRate (N : ComplexNetwork ι) (x : ι → ℝ) (r : ι × ι) : ℝ := (N.rateLaw r).rate (x r.1)",
+    "role_zh": "反应 r 在浓度向量 x 下的速率，对源复合物一阶",
+    "role_en": "Rate of reaction r at concentration vector x, first order in the source complex",
+    "units_zh": "浓度（mol/L）经速率律映射为反应速率（mol/(L·s)）",
+    "units_en": "concentration (mol/L) mapped through the rate law to a reaction rate (mol/(L·s))",
+    "assumption_ids": [
+     "A1",
+     "A4"
+    ]
+   },
+   {
+    "name": "D0T.inFlow",
+    "signature": "D0T.inFlow (N) (x) (c) : ℝ := (N.reactions.filter (fun r => r.2 = c)).sum (fun r => flowRate N x r)",
+    "role_zh": "流入复合物 c 的总速率",
+    "role_en": "Total rate flowing into complex c",
+    "units_zh": "反应速率（mol/(L·s)）",
+    "units_en": "reaction rate (mol/(L·s))",
+    "assumption_ids": [
+     "A1"
+    ]
+   },
+   {
+    "name": "D0T.outFlow",
+    "signature": "D0T.outFlow (N) (x) (c) : ℝ := (N.reactions.filter (fun r => r.1 = c)).sum (fun r => flowRate N x r)",
+    "role_zh": "流出复合物 c 的总速率",
+    "role_en": "Total rate flowing out of complex c",
+    "units_zh": "反应速率（mol/(L·s)）",
+    "units_en": "reaction rate (mol/(L·s))",
+    "assumption_ids": [
+     "A1"
+    ]
+   },
+   {
+    "name": "D0T.netFlow",
+    "signature": "D0T.netFlow (N) (x) (c) : ℝ := inFlow N x c - outFlow N x c",
+    "role_zh": "复合物 c 的净流量（流入减流出），即复数平衡的偏差量",
+    "role_en": "Net complex flow at c (inflow minus outflow), the deviation from complex balance",
+    "units_zh": "反应速率（mol/(L·s)）",
+    "units_en": "reaction rate (mol/(L·s))",
+    "assumption_ids": [
+     "A1"
+    ]
+   },
+   {
+    "name": "D0T.ComplexBalanced",
+    "signature": "D0T.ComplexBalanced (N) (x) : Prop := ∀ c, inFlow N x c = outFlow N x c",
+    "role_zh": "复数平衡条件：每个复合物的流入等于流出",
+    "role_en": "Complex balance: every complex has as much inflow as outflow",
+    "units_zh": "命题（无单位）",
+    "units_en": "proposition (no units)",
+    "assumption_ids": [
+     "A1"
+    ]
+   },
+   {
+    "name": "D0T.weightedFlux",
+    "signature": "D0T.weightedFlux (N) (w : ι → ℝ) (x : ι → ℝ) : ℝ := N.reactions.sum (fun r => (w r.2 - w r.1) * flowRate N x r)",
+    "role_zh": "净化学计量矩阵与反应速率的配对 ∑_r (w_{t(r)} − w_{s(r)}) v_r，w 为权重（可理解为化学计量权重）",
+    "role_en": "Pairing of the net stoichiometric matrix with the reaction rates, ∑_r (w_{t(r)} − w_{s(r)}) v_r, with weights w",
+    "units_zh": "权重×反应速率（w 无量纲时即 mol/(L·s)）",
+    "units_en": "weight times reaction rate (mol/(L·s) when w is dimensionless)",
+    "assumption_ids": [
+     "A1"
+    ]
+   },
+   {
+    "name": "D0T.firstOrderRateLaw",
+    "signature": "D0T.firstOrderRateLaw (k : ℝ) : ChemLean.Kernel.RateLaw := { rate := fun a => k * a }",
+    "role_zh": "一阶速率律 v = k·a，包装为内核 RateLaw",
+    "role_en": "First-order rate law v = k·a wrapped as a kernel RateLaw",
+    "units_zh": "k 为 1/s 量级常数，a 为浓度",
+    "units_en": "k a rate constant of order 1/s, a a concentration",
+    "assumption_ids": [
+     "A4"
+    ]
+   },
+   {
+    "name": "D0T.twoStateNetwork",
+    "signature": "D0T.twoStateNetwork (kf kb : ℝ) : ComplexNetwork (Fin 2) with reactions {(0,1),(1,0)}",
+    "role_zh": "两复合物可逆网络 A ⇌ B，前向速率常数 kf、逆向 kb；deficiency 为零的最小例子",
+    "role_en": "The two-complex reversible network A ⇌ B with forward constant kf and backward constant kb; the minimal deficiency-zero example",
+    "units_zh": "速率常数 1/s",
+    "units_en": "rate constants in 1/s",
+    "assumption_ids": [
+     "A3",
+     "A4"
+    ]
+   }
+  ],
+  "main_results": [
+   {
+    "name": "D0T.deficiency_eq_zero_iff",
+    "signature": "deficiency N = 0 ↔ N.m ≤ N.ell + N.s",
+    "role_zh": "δ = 0 当且仅当复合物数被 linkage class 数与秩覆盖",
+    "role_en": "δ = 0 exactly when the complexes are covered by linkage classes plus rank"
+   },
+   {
+    "name": "D0T.deficiency_pos_iff",
+    "signature": "0 < deficiency N ↔ N.ell + N.s < N.m",
+    "role_zh": "δ > 0 当且仅当 ℓ + s 严格小于 m",
+    "role_en": "δ > 0 exactly when ell + s is strictly smaller than m"
+   },
+   {
+    "name": "D0T.flow_divergence",
+    "signature": "(∑ c, w c * netFlow N x c) = weightedFlux N w x",
+    "role_zh": "离散散度恒等式：复合物净流的加权和等于化学计量配对",
+    "role_en": "Discrete divergence identity: the weighted sum of net complex flows equals the stoichiometric pairing"
+   },
+   {
+    "name": "D0T.complex_balanced_stationary",
+    "signature": "ComplexBalanced N x → weightedFlux N w x = 0",
+    "role_zh": "复数平衡的浓度使加权总流量为零，即 mass-action ODE 的驻点",
+    "role_en": "A complex-balanced concentration makes the weighted total flux vanish, i.e. it is a stationary point of the mass-action ODE"
+   },
+   {
+    "name": "D0T.single_reaction_flux_eq",
+    "signature": "weightedFlux (single A→B) (fun i => i) (fun _ => 1) = k",
+    "role_zh": "加权流量非恒零：单反应 A→B 在权重 (0,1)、单位浓度下等于速率 k",
+    "role_en": "The weighted flux is not identically zero: a single reaction A→B with weights (0,1) and unit concentrations equals its rate k"
+   },
+   {
+    "name": "D0T.twoState_witness",
+    "signature": "weightedFlux (twoStateNetwork 2 3) (fun i => i) (fun i => if i = 0 then 3 else 2) = 0",
+    "role_zh": "两复合物网络 A ⇌ B（kf = 2，kb = 3）在 x = (3,2) 处复数平衡，加权流量为零",
+    "role_en": "The two-complex network A ⇌ B (kf = 2, kb = 3) is complex balanced at x = (3,2) and its weighted flux vanishes"
+   }
+  ],
+  "assumptions": [
+   {
+    "id": "A1",
+    "statement_zh": "确定性 mass-action 动力学：每条反应的速率只依赖其源复合物的浓度，且对源复合物为一阶（卡片要求确定性 mass-action 速率律）。",
+    "statement_en": "Deterministic mass-action kinetics: each reaction rate depends only on the concentration of its source complex and is first order in that complex (the card requires a deterministic mass-action rate law)."
+   },
+   {
+    "id": "A2",
+    "statement_zh": "结构数据满足 Feinberg 秩不等式 s + ℓ ≤ m，因此 deficiency δ = m − ℓ − s 不被自然数截断影响。",
+    "statement_en": "The structural data satisfy Feinberg's rank inequality s + ell ≤ m, so the deficiency δ = m − ell − s is unaffected by natural-number truncation."
+   },
+   {
+    "id": "A3",
+    "statement_zh": "复合物集合有限（`Fintype ι`、`DecidableEq ι`），反应集合为有限集。",
+    "statement_en": "The complex set is finite (`Fintype ι`, `DecidableEq ι`) and the reaction set is a finite set."
+   },
+   {
+    "id": "A4",
+    "statement_zh": "速率律以共享内核接口 `ChemLean.Kernel.RateLaw` 给出；形式化不假设速率常数为正（正性只在具体见证中使用具体数值）。",
+    "statement_en": "Rate laws are given through the shared kernel interface `ChemLean.Kernel.RateLaw`; the formalization does not assume positivity of rate constants (positivity appears only as concrete values in the witness)."
+   },
+   {
+    "id": "A5",
+    "statement_zh": "形式化只覆盖卡片的代数骨架（deficiency 算术与复数平衡⇒驻点）；弱可逆性蕴含平衡存在唯一性与类内渐近稳定性不在本包中证明，已列入 premise_gaps。",
+    "statement_en": "The formalization covers only the algebraic skeleton of the card (deficiency arithmetic and complex balance ⇒ stationarity); weak reversibility implying existence, uniqueness and stability within a compatibility class is not proved here and is listed under premise_gaps."
+   }
+  ],
+  "model_parameters": [
+   {
+    "name": "m",
+    "kind": "structural count",
+    "constraint_zh": "m : ℕ，不同复合物的个数",
+    "constraint_en": "m : ℕ, the number of distinct complexes"
+   },
+   {
+    "name": "ell",
+    "kind": "structural count",
+    "constraint_zh": "ell : ℕ，linkage class 的个数",
+    "constraint_en": "ell : ℕ, the number of linkage classes"
+   },
+   {
+    "name": "s",
+    "kind": "structural count",
+    "constraint_zh": "s : ℕ，净化学计量矩阵的秩，满足 s + ell ≤ m",
+    "constraint_en": "s : ℕ, the rank of the net stoichiometric matrix, with s + ell ≤ m"
+   },
+   {
+    "name": "k",
+    "kind": "rate constant",
+    "constraint_zh": "k : ℝ，一阶速率常数（见证中取 k = 2、3 等具体值）",
+    "constraint_en": "k : ℝ, a first-order rate constant (witness uses concrete values such as 2 and 3)"
+   },
+   {
+    "name": "x",
+    "kind": "concentration vector",
+    "constraint_zh": "x : ι → ℝ，各复合物的浓度",
+    "constraint_en": "x : ι → ℝ, the concentration of each complex"
+   }
+  ],
+  "units_conventions_zh": "浓度以 mol/L、反应速率以 mol/(L·s)、速率常数以 1/s 计；m、ℓ、s 与 deficiency 为无量纲自然数；形式化本身只用 ℝ 上的实数值，单位由内核 `ChemLean.Kernel.RateLaw` 的 QuantityConvention 记录。",
+  "units_conventions_en": "Concentrations in mol/L, reaction rates in mol/(L·s) and rate constants in 1/s; m, ell, s and the deficiency are dimensionless natural numbers. The formalization itself works with real values on ℝ; units are recorded by the QuantityConvention of the kernel `ChemLean.Kernel.RateLaw`."
+ },
+ "relation_relevant_results": [
+  "D0T.deficiency_eq_zero_iff",
+  "D0T.complex_balanced_stationary",
+  "D0T.flow_divergence",
+  "D0T.twoState_witness"
+ ],
+ "axioms_policy": {
+  "allowed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "forbidden": [
+   "sorry",
+   "admit",
+   "axiom",
+   "native_decide",
+   "unsafe",
+   "import Mathlib"
+  ],
+  "audit_zh": "对全部主定理与见证运行 #print axioms，输出只含 propext、Classical.choice、Quot.sound；源文件无 sorry/admit/native_decide/unsafe/自定义 axiom，无 import Mathlib 全量导入。",
+  "audit_en": "#print axioms was run on every main theorem and every witness; the output contains only propext, Classical.choice and Quot.sound. The sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full import Mathlib."
+ },
+ "self_check": {
+  "commands": [
+   "lake build Theory",
+   "lake env lean Audit.lean"
+  ],
+  "command": "lake build Theory && lake env lean Audit.lean",
+  "exit_code": 0,
+  "warnings": 14,
+  "result_zh": "lake build Theory 成功；Audit.lean 的 #print axioms 只输出三条标准公理；warning 全部是 mathlib 与内核模块的 module-system 导入提示，不影响正确性。",
+  "result_en": "lake build Theory succeeds; the #print axioms output of Audit.lean contains only the three standard axioms; all warnings are mathlib/kernel module-system import hints and do not affect correctness.",
+  "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0、mathlib v4.36.0；按需导入 Mathlib.Algebra.BigOperators.Group.Finset.Basic、Mathlib.Data.Finset.Prod、Mathlib.Tactic.Ring、Mathlib.Tactic.Linarith 与内核 ChemLean.Kernel.Kinetics。",
+  "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; minimal imports Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Finset.Prod, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith and the kernel module ChemLean.Kernel.Kinetics."
+ },
+ "agent_disclosure": {
+  "model_id": "unknown",
+  "harness": "deepseek-harness",
+  "harness_version": "unknown"
+ }
+}
