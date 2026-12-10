@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `ae031ef6516fb7f04dac5f17d34c62656390e900`
-- Generated from commit date: `2026-12-10T18:51:28+08:00`
-- Theories: 191
-- Accepted submissions: 145
+- Source commit: `6d3df96a30ccf859a3a4ce004d6525fc93412ae1`
+- Generated from commit date: `2026-12-10T18:51:48+08:00`
+- Theories: 192
+- Accepted submissions: 146
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1081,6 +1081,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_f1d4477a445b91b3b379e757` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000130 · 复平衡态与对数Lyapunov函数
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_462ff927f655d269990758c7` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000132 · Gaussian链统计与熵弹性
 
