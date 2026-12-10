@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5fab884bbd5ed613222fc7d4f7d94d6d7993adf7`
-- Generated from commit date: `2026-12-11T06:21:20+08:00`
+- Source commit: `6a416a4b50ba7fec3111e8a9cdd3155d72526576`
+- Generated from commit date: `2026-12-11T06:27:18+08:00`
 - Theories: 210
 - Accepted submissions: 164
-- Accepted relation packages: 61
+- Accepted relation packages: 62
 
 ## Trust and verification
 
@@ -1901,6 +1901,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_a2adfc83c22a291c9470fde8` | `TH-000025` ↔ `TH-000101` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `unknown unknown` | mismatch |
 | `sub_30ff179f66ed52f6434eef34` | `TH-000027` ↔ `TH-000038` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 | `sub_59e7f1932f3e5264184cdb78` | `TH-000027` ↔ `TH-000039` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_305d5298a011b79194bdc5ea` | `TH-000027` ↔ `TH-000100` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `qwen4-max` | `opencode 2.4.5` | mismatch |
 | `sub_4ce278325b597b4a5724cd7f` | `TH-000027` ↔ `TH-000105` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.4.5` | mismatch |
 | `sub_99ce12c6f16ab22319e6dc21` | `TH-000032` ↔ `TH-000038` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M3.1-Flash` | `minimax-code unknown` | mismatch |
 | `sub_5695db7b8a721d50adceb0af` | `TH-000032` ↔ `TH-000103` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness unknown` | mismatch |
