@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `7a914cd079a032efb850cd529e7448805f268754`
-- Generated from commit date: `2026-12-10T18:49:42+08:00`
-- Theories: 186
-- Accepted submissions: 140
+- Source commit: `527e188adc0eb1aa45c69b236fefa6a9a04f88d6`
+- Generated from commit date: `2026-12-10T18:49:58+08:00`
+- Theories: 187
+- Accepted submissions: 141
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -874,6 +874,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_7b87d379db2c8656c2627211` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000105 · Fano离散态-连续谱干涉线型
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_9d16a408803a4114b493b4fb` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000106 · Marcus–Levich–Jortner振动态分辨振动电子速率
 
