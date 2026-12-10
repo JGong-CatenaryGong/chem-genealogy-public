@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `54a63f6478fe1356467feb17466fe2cb6b49e9f6`
-- Generated from commit date: `2026-12-10T18:52:59+08:00`
-- Theories: 197
-- Accepted submissions: 151
+- Source commit: `780a53dd4c69c1dc7bb97bbf833c145307ae13d4`
+- Generated from commit date: `2026-12-10T18:53:15+08:00`
+- Theories: 198
+- Accepted submissions: 152
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1189,6 +1189,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_7e7b3adff530b6928c0e2a3a` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000144 · Friedel定律与衍射强度中心对称性
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_3a675a4d05d563b7613b46db` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000145 · Patterson自相关与相位信息损失
 
