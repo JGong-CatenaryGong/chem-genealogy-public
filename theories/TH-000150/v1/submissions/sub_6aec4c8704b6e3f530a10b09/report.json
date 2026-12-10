@@ -1,0 +1,204 @@
+{
+  "premise_gaps": [
+    {
+      "category": "applicability",
+      "description_zh": "卡片对循环图 $C_n$ 未写下界，只写「对 $n \\ge 3$ 的循环 $C_n$」。在**简单图**语义下 $C_1$ 与 $C_2$ 是退化的：$C_1$ 只有自环（简单图不允许），$C_2$ 作为多重图有两条平行边、而作为简单图只剩一条边，两种读法给出不同的匹配数（简单图 $Z = 2$，多重图 $Z = 3$）。本工件把 `Hosoya.cycleGraph n` 定义为 `Fin n` 上「与 $i+1 \\bmod n$ 相邻且 $i \\ne j$」的关系（$n \\le 2$ 时仍无环），并把全部循环结论（`Hosoya.hosoyaIndex_cycleGraph_eq`、`Hosoya.hosoyaIndex_cycleGraph`、`Hosoya.hosoyaIndex_cycleGraph_lucas`、`Hosoya.cycleSplit`）都置于显式假设 `3 ≤ n` 之下，因此没有对退化情形作任何断言。",
+      "description_en": "The card gives no lower bound for the cycle $C_n$ beyond 'for $n \\ge 3$'. In the **simple graph** reading $C_1$ and $C_2$ are degenerate: $C_1$ would need a loop (forbidden in a simple graph), and $C_2$ has two parallel edges as a multigraph but only one edge as a simple graph, so the two readings give different matching counts ($Z = 2$ for the simple graph, $Z = 3$ for the multigraph). This artifact defines `Hosoya.cycleGraph n` as 'adjacent to $i+1 \\bmod n$ and $i \\ne j$' on `Fin n` (still loopless for $n \\le 2$) and places every cycle result (`Hosoya.hosoyaIndex_cycleGraph_eq`, `Hosoya.hosoyaIndex_cycleGraph`, `Hosoya.hosoyaIndex_cycleGraph_lucas`, `Hosoya.cycleSplit`) under the explicit hypothesis `3 ≤ n`, so nothing is asserted about the degenerate cases.",
+      "affected_results": [
+        "Hosoya.hosoya_cycle_theorem",
+        "Hosoya.hosoyaIndex_cycleGraph_eq",
+        "Hosoya.hosoyaIndex_cycleGraph",
+        "Hosoya.hosoyaIndex_cycleGraph_lucas",
+        "Hosoya.cycleSplit",
+        "Hosoya.cycleLucas"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片的「匹配」只说「任何两条边不共享顶点」。本工件把它实现为 `Finset (Sym2 V)` 上的谓词 `Hosoya.EdgeDisjoint`：任意两条**不同的**成员不共享顶点；由于 `Sym2` 里可能出现 $\\{a,a\\}$ 这样的退化对，实际取边时用 `Hosoya.edgePairs G`，它只包含 $G.\\mathrm{Adj}\\,a\\,b$ 成立的 `Sym2.mk a b`，而 `SimpleGraph.Adj` 无环，故退化对不会进入边集。这样「匹配」既是集合（每条边至多一次），又自动排除自环；`Hosoya.edgeDisjoint_singleton` 表明任何单独一条边都构成匹配，因此计数覆盖全部基数。",
+      "description_en": "The card's 'matching' is only specified as 'any two edges share no vertex'. This artifact implements it as the predicate `Hosoya.EdgeDisjoint` on `Finset (Sym2 V)`: any two **distinct** members share no vertex. Since `Sym2` admits degenerate pairs $\\{a,a\\}$, edges are taken from `Hosoya.edgePairs G`, which contains only those `Sym2.mk a b` with $G.\\mathrm{Adj}\\,a\\,b$; `SimpleGraph.Adj` is loopless, so degenerate pairs never enter the edge set. A matching is thereby a set (each edge at most once) and loops are excluded automatically; `Hosoya.edgeDisjoint_singleton` shows that every single edge is a matching, so all cardinalities are covered.",
+      "affected_results": [
+        "Hosoya.EdgeDisjoint",
+        "Hosoya.edgePairs",
+        "Hosoya.hosoyaIndex",
+        "Hosoya.chainMatchFrom"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片把 $Z(P_0) = Z(P_1) = 1$ 写作**设定**（初值）。本工件不把它当公设，而作为**定理**推出：`Hosoya.pathGraph 0` 是 `Fin 0` 上的空图、`hosoyaIndex (pathGraph 0) = 1`，`hosoyaIndex (pathGraph 1) = 1`（合成于 `Hosoya.hosoyaIndex_pathGraph_zero` / `_one` / `Hosoya.pathBase`），并在更一般的形式上证明无边图恰有一个匹配（`Hosoya.hosoyaIndex_bot`、`Hosoya.emptyMatching`）。因此「空匹配恰计入一次」是被检验的结论而非额外假设。",
+      "description_en": "The card states $Z(P_0) = Z(P_1) = 1$ as a **normalisation** (base cases). This artifact does not postulate it but **derives** it: `Hosoya.pathGraph 0` is the empty graph on `Fin 0` with `hosoyaIndex (pathGraph 0) = 1`, and `hosoyaIndex (pathGraph 1) = 1` (assembled in `Hosoya.hosoyaIndex_pathGraph_zero`, `_one` and `Hosoya.pathBase`), and it proves the general form 'an edgeless graph has exactly one matching' (`Hosoya.hosoyaIndex_bot`, `Hosoya.emptyMatching`). Hence 'the empty matching is counted exactly once' is a checked consequence rather than an extra assumption.",
+      "affected_results": [
+        "Hosoya.pathBase",
+        "Hosoya.hosoyaIndex_pathGraph_zero",
+        "Hosoya.hosoyaIndex_pathGraph_one",
+        "Hosoya.hosoyaIndex_bot",
+        "Hosoya.emptyMatching"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片的范围声明说这些递推「不计数完美匹配，除非 $n$ 为偶数且只保留最大基数的匹配」。本工件严格遵循这一点：`Hosoya.hosoyaIndex` 对**全部**匹配（一切基数，含空匹配）求和，任何定理都不声明完美匹配数或最大基数匹配数；`Hosoya.nontriviality` 的示例值 $Z(P_4) = 5$、$Z(C_4) = 7$ 也确实是全部匹配的计数（例如 $P_2$ 的完美匹配数为 1，而其全部匹配数为 2）。",
+      "description_en": "The card's scope note says these recurrences 'do not count perfect matchings unless $n$ is even and only maximum-cardinality matchings are retained'. This artifact follows that strictly: `Hosoya.hosoyaIndex` sums over **all** matchings (every cardinality, empty one included) and no theorem asserts a perfect-matching or maximum-matching count; the sample values in `Hosoya.nontriviality`, $Z(P_4) = 5$ and $Z(C_4) = 7$, are indeed all-matching counts (for instance $P_2$ has one perfect matching but two matchings in total).",
+      "affected_results": [
+        "Hosoya.hosoyaIndex",
+        "Hosoya.hosoya_theorem",
+        "Hosoya.nontriviality"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "Hosoya.hosoya_theorem",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "`Hosoya.hosoyaIndex G = ((edgePairs G).powerset.filter EdgeDisjoint).card`：匹配被实现为互不相交的边族，空匹配恰计入一次（建模约定 A1，见缺口 G2）。",
+      "图是无赋权简单图（A2）；边集由 `Hosoya.edgePairs` 给出，不含自环、不含重边。",
+      "路径图 $P_n$ 编码为 `Fin n` 上「编号相差 1」（A3）；循环图 $C_n$ 额外要求 $i \\ne j$，且所有循环结论都带 `3 ≤ n`（A4，见缺口 G1）。",
+      "Fibonacci/Lucas 取卡片归一化 $F_1 = F_2 = 1$、$L_n = F_{n-1} + F_{n+1}$（A5）。",
+      "不含任何关于完美匹配或最大基数匹配的断言（缺口 G4）。"
+    ],
+    "assumptions_en": [
+      "`Hosoya.hosoyaIndex G = ((edgePairs G).powerset.filter EdgeDisjoint).card`: a matching is a family of pairwise disjoint edges and the empty matching is counted exactly once (modelling convention A1, gap G2).",
+      "Graphs are unweighted and simple (A2); the edge set is `Hosoya.edgePairs`, with no loops and no multiple edges.",
+      "The path $P_n$ is encoded as 'labels differ by one' on `Fin n` (A3); the cycle $C_n$ additionally requires $i \\ne j$, and every cycle result carries `3 ≤ n` (A4, gap G1).",
+      "Fibonacci/Lucas use the card's normalisation $F_1 = F_2 = 1$, $L_n = F_{n-1} + F_{n+1}$ (A5).",
+      "No assertion is made about perfect or maximum-cardinality matchings (gap G4)."
+    ],
+    "summary_zh": "把 Hosoya 指标 $Z(G)$ 实现为「互不相交边族」的计数后，全部组合工作先在 $\\mathbb{N}$ 的边槽链上完成：把 $k+2$ 个槽拆成前 $k$ 个与顶端边，用显式双射（擦除/插入）得到 `chainMatchFrom a (k+2) = chainMatchFrom a (k+1) + chainMatchFrom a k`（`Hosoya.chainMatchFrom_succ_succ`，即卡片「按最后一条边是否使用分类」），再以 `Nat.twoStepInduction` 解出 `chainMatchFrom a k = F_{k+2}`（`Hosoya.chainMatchFrom_eq_fib`）。随后用沿 `Sym2.map (Fin.val)` 的双射运输引理 `Hosoya.card_matchings_transport` 把计数搬回 $P_n$，得 $Z(P_n) = F_{n+1}$；对 $C_n$ 则先由 `Hosoya.mem_edgePairs_cycleGraph` 把边集刻画为「$n-1$ 个链槽 + 闭合边 $\\{0,n-1\\}$」，按闭合边是否被选做分解 `Hosoya.powerset_insert_closing_card = chainMatchFrom 0 (n-1) + chainMatchFrom 1 (n-3)`，得 $Z(C_n) = F_{n+1} + F_{n-1} = L_n$。主定理是这些结果的合取，证明不是定义展开：核心是链递推的显式双射与两次运输双射。",
+    "summary_en": "After implementing the Hosoya index $Z(G)$ as a count of pairwise disjoint edge families, all combinatorial work is done first on the edge-slot chain inside $\\mathbb{N}$: splitting $k+2$ slots into the first $k$ plus the top edge and building an explicit bijection (erase/insert) yields `chainMatchFrom a (k+2) = chainMatchFrom a (k+1) + chainMatchFrom a k` (`Hosoya.chainMatchFrom_succ_succ`, the card's conditioning on the last edge), which `Nat.twoStepInduction` solves as `chainMatchFrom a k = F_{k+2}` (`Hosoya.chainMatchFrom_eq_fib`). The bijective transport lemma `Hosoya.card_matchings_transport` along `Sym2.map (Fin.val)` then carries the count back to $P_n$, giving $Z(P_n) = F_{n+1}$. For $C_n$, `Hosoya.mem_edgePairs_cycleGraph` describes the edge set as '$n-1$ chain slots plus the closing edge $\\{0,n-1\\}$', and splitting on that edge gives `Hosoya.powerset_insert_closing_card = chainMatchFrom 0 (n-1) + chainMatchFrom 1 (n-3)`, hence $Z(C_n) = F_{n+1} + F_{n-1} = L_n$. The main theorem is the conjunction of these results, and its proof is not a definition unfolding: the content lies in the explicit bijection behind the chain recurrence and in the two transport bijections."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "令 $Z(G)$ 为图 $G$ 的匹配数（全部匹配，空匹配恰计入一次）。",
+      "card_statement_en": "Let $Z(G)$ be the number of matchings in $G$ (all matchings, the empty one counted exactly once).",
+      "lean_declaration": "Hosoya.hosoyaIndex",
+      "mapping_zh": "`Hosoya.hosoyaIndex G = ((Hosoya.edgePairs G).powerset.filter EdgeDisjoint).card`：对边集的幂集按「逐点互不相交」筛选后取基数；空族属于任何幂集且自动满足谓词，故空匹配恰计入一次（`Hosoya.edgeDisjoint_empty`、`Hosoya.hosoyaIndex_bot`）。",
+      "mapping_en": "`Hosoya.hosoyaIndex G = ((Hosoya.edgePairs G).powerset.filter EdgeDisjoint).card`: filter the powerset of the edge set by pointwise disjointness and take the cardinality; the empty family belongs to every powerset and satisfies the predicate, so the empty matching is counted exactly once (`Hosoya.edgeDisjoint_empty`, `Hosoya.hosoyaIndex_bot`)."
+    },
+    {
+      "card_statement_zh": "$Z(P_0) = Z(P_1) = 1$。",
+      "card_statement_en": "$Z(P_0) = Z(P_1) = 1$.",
+      "lean_declaration": "Hosoya.pathBase",
+      "mapping_zh": "由 `Hosoya.hosoyaIndex_pathGraph_zero`（空图只有一个匹配）与 `Hosoya.hosoyaIndex_pathGraph_one`（两个顶点无边）合成；两式都是定理而非假设。",
+      "mapping_en": "Assembled from `Hosoya.hosoyaIndex_pathGraph_zero` (the empty graph has exactly one matching) and `Hosoya.hosoyaIndex_pathGraph_one` (two vertices, no edge); both are theorems, not assumptions."
+    },
+    {
+      "card_statement_zh": "按最后一条边是否使用分类，得 $n \\ge 2$ 时 $Z(P_n) = Z(P_{n-1}) + Z(P_{n-2})$。",
+      "card_statement_en": "Conditioning on whether the last edge is used gives $Z(P_n) = Z(P_{n-1}) + Z(P_{n-2})$ for $n \\ge 2$.",
+      "lean_declaration": "Hosoya.pathRecurrence",
+      "mapping_zh": "卡片递推在移位形式 `PathRecurrenceStatement`（$\\forall n,\\ Z(P_{n+2}) = Z(P_{n+1}) + Z(P_n)$）中给出；其组合核心是链式版本 `Hosoya.chainMatchFrom_succ_succ`，那里「分类」被实现为擦除/插入顶端边的显式双射。",
+      "mapping_en": "The card's recurrence is given in the shifted form `PathRecurrenceStatement` ($\\forall n,\\ Z(P_{n+2}) = Z(P_{n+1}) + Z(P_n)$); its combinatorial core is the chain version `Hosoya.chainMatchFrom_succ_succ`, where the case split is realised as an explicit bijection erasing/inserting the top edge."
+    },
+    {
+      "card_statement_zh": "取 $F_1 = F_2 = 1$，则 $Z(P_n) = F_{n+1}$。",
+      "card_statement_en": "With $F_1 = F_2 = 1$ this yields $Z(P_n) = F_{n+1}$.",
+      "lean_declaration": "Hosoya.hosoyaIndex_pathGraph",
+      "mapping_zh": "`Hosoya.hosoyaIndex_pathGraph n : hosoyaIndex (pathGraph n) = Nat.fib (n + 1)`，经 `Hosoya.hosoyaIndex_pathGraph_eq`（$= $ `chainMatchFrom 0 (n-1)`）、`Hosoya.chainMatchFrom_eq_fib` 与 `Hosoya.card_matchings_transport` 得到；入口文件中的卡片式别名是 `Hosoya.hosoya_path_theorem`。",
+      "mapping_en": "`Hosoya.hosoyaIndex_pathGraph n : hosoyaIndex (pathGraph n) = Nat.fib (n + 1)`, obtained via `Hosoya.hosoyaIndex_pathGraph_eq` (equal to `chainMatchFrom 0 (n-1)`), `Hosoya.chainMatchFrom_eq_fib` and `Hosoya.card_matchings_transport`; the card-facing alias in the entry file is `Hosoya.hosoya_path_theorem`."
+    },
+    {
+      "card_statement_zh": "对 $n \\ge 3$ 的循环 $C_n$，按一条边分类得 $Z(C_n) = Z(P_n) + Z(P_{n-2})$。",
+      "card_statement_en": "For a cycle $C_n$ with $n \\ge 3$, conditioning on one edge gives $Z(C_n) = Z(P_n) + Z(P_{n-2})$.",
+      "lean_declaration": "Hosoya.cycleSplit",
+      "mapping_zh": "`Hosoya.cycleSplit : CycleSplitStatement`，即 $\\forall n,\\ 3 \\le n \\to Z(C_n) = Z(P_n) + Z(P_{n-2})$；中间步骤是两链分解 `Hosoya.hosoyaIndex_cycleGraph_eq` 与链匹配数的偏移无关性 `Hosoya.chainMatchFrom_shift`。",
+      "mapping_en": "`Hosoya.cycleSplit : CycleSplitStatement`, i.e. $\\forall n,\\ 3 \\le n \\to Z(C_n) = Z(P_n) + Z(P_{n-2})$; the intermediate steps are the two-chain decomposition `Hosoya.hosoyaIndex_cycleGraph_eq` and offset-independence of chain counts `Hosoya.chainMatchFrom_shift`."
+    },
+    {
+      "card_statement_zh": "$Z(C_n) = Z(P_n) + Z(P_{n-2}) = F_{n+1} + F_{n-1} = L_n$，其中 Lucas 数列满足 $L_1 = 1$、$L_2 = 3$。",
+      "card_statement_en": "$Z(C_n) = Z(P_n) + Z(P_{n-2}) = F_{n+1} + F_{n-1} = L_n$, where the Lucas sequence has $L_1 = 1$, $L_2 = 3$.",
+      "lean_declaration": "Hosoya.hosoyaIndex_cycleGraph_lucas",
+      "mapping_zh": "`Hosoya.hosoyaIndex_cycleGraph_lucas n hn : hosoyaIndex (cycleGraph n) = lucas n`，其中 `Hosoya.lucas n = Nat.fib (n-1) + Nat.fib (n+1)`；等号中段由 `Hosoya.hosoyaIndex_cycleGraph`（$= F_{n+1} + F_{n-1}$）给出，入口文件中的别名是 `Hosoya.hosoya_cycle_theorem`。",
+      "mapping_en": "`Hosoya.hosoyaIndex_cycleGraph_lucas n hn : hosoyaIndex (cycleGraph n) = lucas n`, where `Hosoya.lucas n = Nat.fib (n-1) + Nat.fib (n+1)`; the middle identity is `Hosoya.hosoyaIndex_cycleGraph` ($= F_{n+1} + F_{n-1}$), and the entry-file alias is `Hosoya.hosoya_cycle_theorem`."
+    },
+    {
+      "card_statement_zh": "空匹配恰计入一次。",
+      "card_statement_en": "Empty matchings are included exactly once.",
+      "lean_declaration": "Hosoya.emptyMatching",
+      "mapping_zh": "`Hosoya.emptyMatching : EmptyMatchingStatement`，即无边图（$\\mathrm{Fin}\\,0$ 与 $\\mathrm{Fin}\\,2$ 上的 $\\bot$）上 $Z = 1$：幂集只有一个元素（空族），它满足 `EdgeDisjoint`，故被计入且只计入一次。一般形式见 `Hosoya.hosoyaIndex_bot`。",
+      "mapping_en": "`Hosoya.emptyMatching : EmptyMatchingStatement`, i.e. $Z = 1$ for the edgeless graphs ($\\bot$ on $\\mathrm{Fin}\\,0$ and $\\mathrm{Fin}\\,2$): the powerset is the singleton of the empty family, which satisfies `EdgeDisjoint`, so it is counted exactly once. The general form is `Hosoya.hosoyaIndex_bot`."
+    },
+    {
+      "card_statement_zh": "这些递推适用于无赋权简单图；若只保留最大基数匹配，则仅在顶点数为偶数时对应完美匹配计数。",
+      "card_statement_en": "These are recurrences for unweighted simple graphs and do not count perfect matchings unless $n$ is even and only maximum-cardinality matchings are retained.",
+      "lean_declaration": "Hosoya.hosoya_theorem",
+      "mapping_zh": "范围声明由主定理的形态体现：`Hosoya.hosoya_theorem` 只断言全匹配计数（$Z(P_n)$、$Z(C_n)$、两条递推与初值），不含任何完美匹配/最大基数匹配的断言；`Hosoya.hosoyaIndex` 定义在无赋权简单图上（缺口 G4 记录这一适用域边界）。",
+      "mapping_en": "The scope note is reflected in the shape of the main theorem: `Hosoya.hosoya_theorem` asserts only all-matching counts ($Z(P_n)$, $Z(C_n)$, both recurrences and the base cases) and contains no perfect-matching or maximum-matching claim; `Hosoya.hosoyaIndex` is defined for unweighted simple graphs (gap G4 records this applicability boundary)."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Hosoya.nontriviality",
+      "kind": "witness",
+      "detail_zh": "定义在具体小图上**可计算**并与经典值一致：$Z(P_4) = 5 = F_5$、$Z(P_5) = 8 = F_6$、$Z(C_3) = 4 = L_3$、$Z(C_5) = 11 = L_5$，全部由 `decide` 核验（`Hosoya.hosoyaIndex` 与 `Hosoya.edgePairs` 不借助 `noncomputable`，`Decidable` 实例是显式写出的）。这说明匹配枚举不是空对空：它确实数出了三角形有 4 个匹配（$\\varnothing$ 与三条单边）、五边形有 11 个匹配。",
+      "detail_en": "On concrete small graphs the definition **computes** and agrees with the classical values: $Z(P_4) = 5 = F_5$, $Z(P_5) = 8 = F_6$, $Z(C_3) = 4 = L_3$, $Z(C_5) = 11 = L_5$, all checked by `decide` (`Hosoya.hosoyaIndex` and `Hosoya.edgePairs` avoid `noncomputable`, and the `Decidable` instances are written out explicitly). The enumeration is therefore not vacuous: a triangle really has 4 matchings ($\\varnothing$ plus the three single edges) and a pentagon has 11."
+    },
+    {
+      "check": "Hosoya.chainMatchFrom_succ_succ",
+      "kind": "non_definitional",
+      "detail_zh": "链递推不是 `rfl`：它需要一个真正的双射论证——把 $k+2$ 个边槽的匹配按「是否含顶端边」分成两类，含顶端边者经 `erase` 映到 $k$ 个槽的匹配，不含者经 `insert` 回到 $k+1$ 个槽，两条互逆性用 `Finset.card_nbij'` 证明。这一步排除了「递推只是定义换写」的可能。",
+      "detail_en": "The chain recurrence is not `rfl`: it needs a genuine bijection argument — matchings of $k+2$ slots are split by whether they contain the top edge, the ones containing it are mapped by `erase` to matchings of the $k$ slots, the others come back from $k+1$ slots by `insert`, and both inverse laws are proved with `Finset.card_nbij'`. This rules out the possibility that the recurrence is merely a rewriting of the definition."
+    },
+    {
+      "check": "Hosoya.card_matchings_transport",
+      "kind": "non_definitional",
+      "detail_zh": "图与链之间的等计数不是定义相等：`Fin n` 上的匹配族与 $\\mathbb{N}$ 上落在给定边集内的匹配族是两个不同的 `Finset` 类型，`Hosoya.card_matchings_transport` 用 `Finset.image`/`Finset.preimage` 沿 `Sym2.map (Fin.val)` 构造双射（互逆性依赖 `Sym2.map` 的单射性与 `hE` 的满射性）才能把 `chainMatchFrom` 的闭式搬到 $P_n$、$C_n$ 上。",
+      "detail_en": "Equality of the counts on graphs and chains is not definitional: matchings over `Fin n` and matchings over $\\mathbb{N}$ lying in a given edge family are two different `Finset` types, and `Hosoya.card_matchings_transport` builds a bijection along `Sym2.map (Fin.val)` with `Finset.image`/`Finset.preimage` (the inverse laws use injectivity of `Sym2.map` and surjectivity onto the family, `hE`) before the chain closed form can be transferred to $P_n$ and $C_n$."
+    },
+    {
+      "check": "Hosoya.hosoyaIndex_cycleGraph",
+      "kind": "consistency",
+      "detail_zh": "循环闭式与路径闭式互为校验：$n = 3$ 时 $Z(C_3) = F_4 + F_2 = 3 + 1 = 4$，与 `decide` 直接算出的 4 一致；$n = 4$ 时 $F_5 + F_3 = 5 + 2 = 7$，$n = 5$ 时 $F_6 + F_4 = 8 + 3 = 11$，都与 `Hosoya.nontriviality` 的 `decide` 结果一致。两个独立来源（递推闭式与穷举计数）在小 $n$ 上相符，说明编码没有系统性偏差。",
+      "detail_en": "The cycle closed form cross-checks the path one: for $n = 3$, $Z(C_3) = F_4 + F_2 = 3 + 1 = 4$, matching the direct `decide` value 4; for $n = 4$, $F_5 + F_3 = 5 + 2 = 7$; for $n = 5$, $F_6 + F_4 = 8 + 3 = 11$, all agreeing with the `decide` results in `Hosoya.nontriviality`. Two independent sources (the recurrence closed form and brute-force enumeration) agree at small $n$, so the encoding shows no systematic bias."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "共享 kernel（`ChemLean.Kernel.*`）只覆盖量纲、单位、化学计量、响应、热力学、电化学、动力学、谱学、统计力学与对称性，没有任何图论/组合计数概念，故 `kernel_imports` 为 `[]`，图、匹配与 Hosoya 指标全部作为本地 provisional 定义（列于 manifest 的 `provisional_definitions`）。",
+      "decision_en": "The shared kernel (`ChemLean.Kernel.*`) covers dimensions, units, stoichiometry, response, thermodynamics, electrochemistry, kinetics, spectroscopy, statistical mechanics and symmetry only, with no graph-theoretic or combinatorial-counting notion; hence `kernel_imports` is `[]` and graphs, matchings and the Hosoya index are all local provisional definitions (listed in `provisional_definitions`)."
+    },
+    {
+      "decision_zh": "两层设计：`Hosoya.hosoyaIndex` 定义在任意有限简单图上；但全部组合工作放在 $\\mathbb{N}$ 的边槽链 `Hosoya.chainMatchFrom` 上完成（插入/删除顶端边就是普通的 `Finset.erase`/`insert`，不需要搬运顶点类型），最后用 `Hosoya.card_matchings_transport` 沿 `Sym2.map (Fin.val)` 把计数搬回图。",
+      "decision_en": "Two-layer design: `Hosoya.hosoyaIndex` is defined on an arbitrary finite simple graph, while all combinatorial work happens on the edge-slot chain `Hosoya.chainMatchFrom` inside $\\mathbb{N}$ (inserting or erasing the top edge is an ordinary `Finset.erase`/`insert`, with no vertex-type transport), and `Hosoya.card_matchings_transport` carries the count back to graphs along `Sym2.map (Fin.val)`."
+    },
+    {
+      "decision_zh": "边集用 `Hosoya.edgePairs`（`Finset (V × V)` 过滤邻接后取 `Sym2.mk`）而不是 `G.edgeFinset`：后者需要 `Fintype G.edgeSet` 且是 `noncomputable`，会破坏 `decide` 校验；`Hosoya.edgePairs_eq_edgeFinset` 证明二者成员相同，故语义不变而可计算性保留。",
+      "decision_en": "The edge set is `Hosoya.edgePairs` (filter the adjacent pairs in `Finset (V × V)` and map to `Sym2.mk`) rather than `G.edgeFinset`: the latter needs `Fintype G.edgeSet` and is `noncomputable`, which would break the `decide` checks; `Hosoya.edgePairs_eq_edgeFinset` shows the two have the same members, so the semantics is unchanged while computability is preserved."
+    },
+    {
+      "decision_zh": "`EdgeDisjoint` 写成纯 `Prop` 形式并手写 `Decidable` 实例（`instDecidableEdgeDisjoint`、`instDecidablePredEdgeDisjoint`），因为该 Mathlib 版本没有 `Finset.all` 且类型类不会自动展开 `def`；这是让 `decide` 能直接核算小图匹配数的前提。",
+      "decision_en": "`EdgeDisjoint` is written as a plain `Prop` with hand-written `Decidable` instances (`instDecidableEdgeDisjoint`, `instDecidablePredEdgeDisjoint`), because this Mathlib version lacks `Finset.all` and the typeclass search does not unfold a `def`; this is what makes `decide` able to compute matching counts on small graphs directly."
+    },
+    {
+      "decision_zh": "循环结论带 `3 ≤ n`：$C_n$ 用「$i$ 与 $i+1 \\bmod n$ 相邻且 $i \\ne j$」编码（`Hosoya.cycleGraph`），该关系对所有 $n$ 无环，但 $n \\le 2$ 时与多重图意义的 $C_n$ 不一致，故不作断言（见缺口 G1）。",
+      "decision_en": "Cycle results carry `3 ≤ n`: $C_n$ is encoded as 'adjacent to $i+1 \\bmod n$ and $i \\ne j$' (`Hosoya.cycleGraph`), which is loopless for every $n$ but disagrees with the multigraph reading of $C_n$ for $n \\le 2$, so nothing is asserted there (gap G1)."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "本理论没有物理单位：顶点数 $n$、边槽数 $k$ 与匹配数 $Z(G)$、$F_n$、$L_n$ 都是无量纲自然数；图是无赋权简单图，边不带权重、不带长度，也没有热力学参考态（298.15 K / 1 bar）或浓度单位。所有等式都是 $\\mathbb{N}$ 中的精确等式，不做数值近似或单位换算。",
+    "units_conventions_en": "The theory has no physical units: the number of vertices $n$, the number of edge slots $k$, and the matching counts $Z(G)$, $F_n$, $L_n$ are all dimensionless natural numbers; the graphs are unweighted simple graphs, so edges carry no weight and no length, and there is no thermodynamic reference state (298.15 K / 1 bar) or concentration unit. All identities are exact identities in $\\mathbb{N}$, with no numerical approximation or unit conversion."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "只覆盖无赋权简单图：不加权（不做匹配多项式/生成函数）、不允许重边与自环，因此多重图 $C_2$ 或加权匹配的推广不在本工件范围内。",
+      "limitation_en": "Only unweighted simple graphs are covered: no weights (hence no matching polynomial or generating function) and no multiple edges or loops, so multigraph $C_2$ or weighted-matching generalisations are outside this artifact."
+    },
+    {
+      "limitation_zh": "不构造「完美匹配数」或「最大基数匹配数」的独立计数：卡片明确声明这些递推不计数完美匹配（$n$ 为偶数且只保留最大基数匹配时才行），本工件只在缺口 G4 中记录这一适用域边界，未形式化相应条件定理。",
+      "limitation_en": "No separate count of perfect or maximum-cardinality matchings is constructed: the card explicitly says these recurrences do not count perfect matchings (only when $n$ is even and maximum-cardinality matchings are retained), and this artifact records that applicability boundary in gap G4 without formalising the corresponding conditional theorem."
+    },
+    {
+      "limitation_zh": "未形式化「$C_n$ 作为多重图」的读法，也未讨论 $n \\le 2$ 的退化情形：这些情形下卡片的结论本身不成立或需要额外约定，故循环结论一律带 `3 ≤ n`。",
+      "limitation_en": "The multigraph reading of $C_n$ is not formalised, and the degenerate cases $n \\le 2$ are not discussed: there the card's conclusion either fails or needs extra conventions, so every cycle result carries `3 ≤ n`."
+    },
+    {
+      "limitation_zh": "未形式化「近似/渐近」内容：$Z(P_n) \\sim \\varphi^{n+1}/\\sqrt5$ 之类的增长估计不在卡片陈述范围内，本工件只给出精确递推与闭式。",
+      "limitation_en": "No approximation or asymptotic content is formalised: growth estimates such as $Z(P_n) \\sim \\varphi^{n+1}/\\sqrt5$ are outside the card's statement, and only the exact recurrences and closed forms are provided."
+    }
+  ]
+}
