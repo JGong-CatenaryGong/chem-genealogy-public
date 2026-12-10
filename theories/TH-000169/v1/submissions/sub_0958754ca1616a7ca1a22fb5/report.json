@@ -1,0 +1,244 @@
+{
+  "theory_no": "TH-000169",
+  "theory_version": 1,
+  "task_id": "job_5e491ca44849a379eed32b56",
+  "language": "Lean 4",
+  "formalization_kind": "substantive",
+  "formalization_summary_zh": "本工件把理论卡中的两种量子占据分布形式化为无量纲函数 $f_{FD}(x)=1/(e^x+1)$、$f_{BE}(x)=1/(e^x-1)$ 与 Maxwell–Boltzmann 因子 $f_{MB}(x)=e^{-x}$，其中 $x=\\beta(\\varepsilon-\\mu)$，并再以物理变量 $\\beta,\\varepsilon,\\mu$ 定义 `fFD`、`fBE`、`fMB`。主定理 `FDBE.fdbe_main` 打包证明：$0\\le f_{FD}\\le1$；在玻色分母为正时 $f_{BE}>0$；$f_{BE}$ 在允许区域上没有有限上界；稀薄极限 $x\\to+\\infty$ 下 $f_{FD}/f_{MB}\\to1$ 与 $f_{BE}/f_{MB}\\to1$。工件还证明精确误差恒等式 $f_{FD}-f_{MB}=-z^2/(1+z)$ 与 $f_{BE}-f_{MB}=z^2/(1-z)$（$z=e^{-x}$），并把费米子占据实例化为共享 kernel 的二态有限正则系综 `ChemLean.Kernel.DiscreteEnsemble (Fin 2)` 的占据态概率与平均占据数。",
+  "formalization_summary_en": "This artifact formalizes the two quantum occupation distributions of the theory card as the dimensionless functions $f_{FD}(x)=1/(e^x+1)$, $f_{BE}(x)=1/(e^x-1)$, and the Maxwell–Boltzmann factor $f_{MB}(x)=e^{-x}$, where $x=\\beta(\\varepsilon-\\mu)$, and then defines `fFD`, `fBE`, and `fMB` on the physical variables $\\beta,\\varepsilon,\\mu$. The primary theorem `FDBE.fdbe_main` packages the proofs that $0\\le f_{FD}\\le1$; that $f_{BE}>0$ whenever the bosonic denominator is positive; that $f_{BE}$ has no finite upper bound on the allowed region; and that in the dilute limit $x\\to+\\infty$ both $f_{FD}/f_{MB}\\to1$ and $f_{BE}/f_{MB}\\to1$. The artifact also proves the exact error identities $f_{FD}-f_{MB}=-z^2/(1+z)$ and $f_{BE}-f_{MB}=z^2/(1-z)$ with $z=e^{-x}$, and realises the fermionic occupation as the occupied-state probability and mean occupation number of the shared-kernel two-state finite canonical ensemble `ChemLean.Kernel.DiscreteEnsemble (Fin 2)`.",
+  "main_result": {
+    "declaration": "FDBE.fdbe_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`hβ : 0 < β`，即正逆温度（A1）",
+      "占据函数取理论卡给出的闭式 $f_{FD}(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}+1)$ 与 $f_{BE}(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}-1)$（A2、A3）",
+      "玻色正性只在 `0 < boseDenom β ε μ` 下断言（A4）",
+      "稀薄极限解释为 `x = β(ε-μ) → +∞`，并以比值趋于 1 形式化（A5）",
+      "不声称任意多体本征态、相互作用体系或动力学（A3 的适用范围）"
+    ],
+    "assumptions_en": [
+      "`hβ : 0 < β`, i.e. positive inverse temperature (A1)",
+      "the occupation functions are the card's closed forms $f_{FD}(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}+1)$ and $f_{BE}(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}-1)$ (A2, A3)",
+      "bosonic positivity is asserted only under `0 < boseDenom β ε μ` (A4)",
+      "the dilute limit is interpreted as `x = β(ε-μ) → +∞` and formalized as ratios tending to one (A5)",
+      "no claim is made about arbitrary many-body eigenstates, interacting systems, or dynamics (scope of A3)"
+    ],
+    "summary_zh": "证明 Fermi–Dirac 占据位于 $[0,1]$，Bose–Einstein 占据在正分母下为正且在允许区域无有限上界，并且两者在稀薄极限下都趋于 Maxwell–Boltzmann 因子。",
+    "summary_en": "Proves that the Fermi–Dirac occupation lies in $[0,1]$, that the Bose–Einstein occupation is positive under a positive denominator and has no finite upper bound on the allowed region, and that both approach the Maxwell–Boltzmann factor in the dilute limit."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "费米子平均占据为 $f_{FD}(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}+1)$。",
+      "card_statement_en": "The fermionic mean occupation is $f_{FD}(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}+1)$.",
+      "lean_declaration": "FDBE.fFD",
+      "mapping_zh": "`FDBE.fFD β ε μ` 定义为 `fdX (β * (ε - μ))`，而 `FDBE.fdX x` 就是 $1/(e^x+1)$，因此逐字对应卡片公式。",
+      "mapping_en": "`FDBE.fFD β ε μ` is defined as `fdX (β * (ε - μ))`, and `FDBE.fdX x` is $1/(e^x+1)$, so this is literally the card's formula."
+    },
+    {
+      "card_statement_zh": "玻色子平均占据为 $f_{BE}(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}-1)$。",
+      "card_statement_en": "The bosonic mean occupation is $f_{BE}(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}-1)$.",
+      "lean_declaration": "FDBE.fBE",
+      "mapping_zh": "`FDBE.fBE β ε μ` 定义为 `beX (β * (ε - μ))`，而 `FDBE.beX x` 就是 $1/(e^x-1)$；分母另命名为 `boseDenom`。",
+      "mapping_en": "`FDBE.fBE β ε μ` is defined as `beX (β * (ε - μ))`, and `FDBE.beX x` is $1/(e^x-1)$; the denominator is separately named `boseDenom`."
+    },
+    {
+      "card_statement_zh": "从而 $0\\le f_{FD}\\le1$。",
+      "card_statement_en": "Consequently $0\\le f_{FD}\\le1$.",
+      "lean_declaration": "FDBE.fd_bounds",
+      "mapping_zh": "`FDBE.fd_bounds β ε μ` 断言 `0 ≤ fFD β ε μ ∧ fFD β ε μ ≤ 1`；证明由 `fdX_nonneg` 与 `fdX_le_one` 完成。",
+      "mapping_en": "`FDBE.fd_bounds β ε μ` asserts `0 ≤ fFD β ε μ ∧ fFD β ε μ ≤ 1`; the proof uses `fdX_nonneg` and `fdX_le_one`."
+    },
+    {
+      "card_statement_zh": "在所选化学势使分母为正时，$f_{BE}>0$。",
+      "card_statement_en": "For the chosen chemical potential making the denominator positive, $f_{BE}>0$.",
+      "lean_declaration": "FDBE.be_pos",
+      "mapping_zh": "`FDBE.be_pos β ε μ (h : 0 < boseDenom β ε μ)` 证明 `0 < fBE β ε μ`；`FDBE.be_pos_of_lt` 进一步在 `0 < β` 与 `μ < ε` 下给出同一结论。",
+      "mapping_en": "`FDBE.be_pos β ε μ (h : 0 < boseDenom β ε μ)` proves `0 < fBE β ε μ`; `FDBE.be_pos_of_lt` derives the same conclusion under `0 < β` and `μ < ε`."
+    },
+    {
+      "card_statement_zh": "而 $f_{BE}>0$ 无有限上界。",
+      "card_statement_en": "Whereas $f_{BE}>0$ has no finite upper bound.",
+      "lean_declaration": "FDBE.be_unbounded",
+      "mapping_zh": "`FDBE.be_unbounded β μ hβ` 断言对每个 `C` 都存在 `ε > μ` 使 `C < fBE β ε μ`，即 $f_{BE}$ 在允许区域上无有限上界；证明给出显式能量见证。",
+      "mapping_en": "`FDBE.be_unbounded β μ hβ` asserts that for every `C` there is `ε > μ` with `C < fBE β ε μ`, i.e. $f_{BE}$ has no finite upper bound on the allowed region; the proof supplies an explicit energy witness."
+    },
+    {
+      "card_statement_zh": "在稀薄极限 $e^{\\beta(\\varepsilon-\\mu)}\\gg1$ 下，两者均趋于 Maxwell–Boltzmann 形式 $e^{-\\beta(\\varepsilon-\\mu)}$。",
+      "card_statement_en": "In the dilute limit $e^{\\beta(\\varepsilon-\\mu)}\\gg1$, both approach the Maxwell–Boltzmann form $e^{-\\beta(\\varepsilon-\\mu)}$.",
+      "lean_declaration": "FDBE.dilute_fd_ratio",
+      "mapping_zh": "`FDBE.dilute_fd_ratio` 与 `FDBE.dilute_be_ratio` 分别断言 $f_{FD}/f_{MB}\\to1$ 与 $f_{BE}/f_{MB}\\to1$（当 $x\\to+\\infty$）；`FDBE.dilute_fd_abs_tendsto` 与 `FDBE.dilute_be_abs_tendsto` 同时给出绝对差趋于 0。`FDBE.dilute_fd_difference` 与 `FDBE.dilute_be_difference` 给出精确的 $O(z^2)$ 误差恒等式。",
+      "mapping_en": "`FDBE.dilute_fd_ratio` and `FDBE.dilute_be_ratio` assert $f_{FD}/f_{MB}\\to1$ and $f_{BE}/f_{MB}\\to1$ as $x\\to+\\infty$; `FDBE.dilute_fd_abs_tendsto` and `FDBE.dilute_be_abs_tendsto` also show that the absolute differences tend to zero. `FDBE.dilute_fd_difference` and `FDBE.dilute_be_difference` give the exact $O(z^2)$ error identities."
+    },
+    {
+      "card_statement_zh": "Maxwell–Boltzmann 形式为 $e^{-\\beta(\\varepsilon-\\mu)}$。",
+      "card_statement_en": "The Maxwell–Boltzmann form is $e^{-\\beta(\\varepsilon-\\mu)}$.",
+      "lean_declaration": "FDBE.fMB",
+      "mapping_zh": "`FDBE.fMB β ε μ` 定义为 `mbX (β * (ε - μ))`，而 `FDBE.mbX x` 就是 $e^{-x}$，故对应卡片中的 Maxwell–Boltzmann 形式。",
+      "mapping_en": "`FDBE.fMB β ε μ` is defined as `mbX (β * (ε - μ))`, and `FDBE.mbX x` is $e^{-x}$, matching the card's Maxwell–Boltzmann form."
+    },
+    {
+      "card_statement_zh": "这些是平衡平均占据数，并非对任意多体本征态或相互作用体系的限制。",
+      "card_statement_en": "These are equilibrium mean occupations, not constraints on arbitrary many-body eigenstates or interacting systems.",
+      "lean_declaration": "FDBE.fdbe_main",
+      "mapping_zh": "`FDBE.fdbe_main` 只对理论卡给出的闭式平均占据函数陈述并证明性质；工件没有建立多体本征态或相互作用模型，因此不对其作任何断言。该范围限制记录在 `premise_gaps` 与 `limitations` 中。",
+      "mapping_en": "`FDBE.fdbe_main` states and proves properties only of the closed-form mean-occupation functions supplied by the card; the artifact builds no many-body eigenstate or interacting model and therefore asserts nothing about them. This scope restriction is recorded in `premise_gaps` and `limitations`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "FDBE.fdX_zero",
+      "kind": "value_check",
+      "detail_zh": "`fdX 0 = 1/2`，说明 Fermi–Dirac 占据在有限点取到严格位于 $(0,1)$ 内部的值，$[0,1]$ 界不是退化端点陈述。",
+      "detail_en": "`fdX 0 = 1/2`, showing that the Fermi–Dirac occupation attains a value strictly inside $(0,1)$ at a finite point, so the $[0,1]$ bound is not a degenerate endpoint statement."
+    },
+    {
+      "check": "FDBE.beX_log_two",
+      "kind": "value_check",
+      "detail_zh": "`beX (log 2) = 1`，说明 Bose–Einstein 占据取有限正值，正性结论非空。",
+      "detail_en": "`beX (log 2) = 1`, showing that the Bose–Einstein occupation takes a finite positive value, so the positivity result is non-vacuous."
+    },
+    {
+      "check": "FDBE.beX_log_three_halves",
+      "kind": "value_check",
+      "detail_zh": "`beX (log(3/2)) = 2`，说明 Bose–Einstein 占据可以超过 Fermi–Dirac 的上界 1，故“无有限上界”与 $f_{FD}\\le1$ 有实质区别。",
+      "detail_en": "`beX (log(3/2)) = 2`, showing that the Bose–Einstein occupation can exceed the Fermi–Dirac upper bound 1, so 'no finite upper bound' is substantively different from $f_{FD}\\le1$."
+    },
+    {
+      "check": "FDBE.nontriviality_be_exceeds_one",
+      "kind": "witness_check",
+      "detail_zh": "由 `beX_unbounded 1` 得到显式 `x > 0` 使 `1 < beX x`，直接见证上界不存在。",
+      "detail_en": "Applies `beX_unbounded 1` to obtain an explicit `x > 0` with `1 < beX x`, directly witnessing the absence of an upper bound."
+    },
+    {
+      "check": "FDBE.nontriviality_fd_below_mb",
+      "kind": "separation_check",
+      "detail_zh": "`fdX 0 < mbX 0`（即 $1/2<1$），说明在非稀薄区域 Fermi–Dirac 与 Maxwell–Boltzmann 确实不同。",
+      "detail_en": "`fdX 0 < mbX 0` (i.e. $1/2<1$), showing that Fermi–Dirac and Maxwell–Boltzmann really differ away from the dilute region."
+    },
+    {
+      "check": "FDBE.nontriviality_mb_below_be",
+      "kind": "separation_check",
+      "detail_zh": "`mbX (log 2) < beX (log 2)`（即 $1/2<1$），说明在非稀薄区域 Bose–Einstein 与 Maxwell–Boltzmann 确实不同。",
+      "detail_en": "`mbX (log 2) < beX (log 2)` (i.e. $1/2<1$), showing that Bose–Einstein and Maxwell–Boltzmann really differ away from the dilute region."
+    },
+    {
+      "check": "FDBE.nontriviality_ratio_at_zero",
+      "kind": "limit_content_check",
+      "detail_zh": "`fdX 0 / mbX 0 = 1/2 ≠ 1`，说明比值极限不是恒等陈述，稀薄极限确有内容。",
+      "detail_en": "`fdX 0 / mbX 0 = 1/2 ≠ 1`, showing that the ratio limit is not an identity and that the dilute-limit statement has content."
+    },
+    {
+      "check": "FDBE.nontriviality_denom_pos",
+      "kind": "satisfiability_check",
+      "detail_zh": "`boseDenom 1 (log 2) 0 = 1 > 0`，说明玻色正性定理的分母正性假设可满足。",
+      "detail_en": "`boseDenom 1 (log 2) 0 = 1 > 0`, showing that the positive-denominator hypothesis of the bosonic positivity theorem is satisfiable."
+    }
+  ],
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "理论卡把逆温度写成 $\\beta=(k_BT)^{-1}$，但未显式声明温度 $T>0$，因此也未显式声明 $\\beta>0$。工件把 `hβ : 0 < β` 作为主定理与所有需要它的定理的显式假设，没有隐藏进结构或类型类。",
+      "description_en": "The card writes the inverse temperature as $\\beta=(k_BT)^{-1}$ but does not explicitly state $T>0$, hence does not explicitly state $\\beta>0$. The artifact carries `hβ : 0 < β` as an explicit hypothesis of the main theorem and of every theorem that needs it, not hidden in a structure or typeclass.",
+      "affected_results": [
+        "FDBE.fdbe_main",
+        "FDBE.be_pos_of_lt",
+        "FDBE.be_unbounded",
+        "FDBE.boseDenom_pos_iff",
+        "FDBE.fermionEnsemble_prob_one",
+        "FDBE.fermionEnsemble_avg_eq_fd"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "工件把理论卡给出的闭式 $1/(e^{\\beta(\\varepsilon-\\mu)}\\pm1)$ 直接作为平均占据的定义，未从巨正则配分函数或与粒子库平衡的密度算符推导这些公式。该建模层面由理论卡提供，工件只证明这些闭式函数的数学性质。",
+      "description_en": "The artifact takes the card's closed forms $1/(e^{\\beta(\\varepsilon-\\mu)}\\pm1)$ directly as the definitions of the mean occupations and does not derive them from a grand-canonical partition function or a density operator for equilibrium with a particle reservoir. This modelling layer is supplied by the card; the artifact proves mathematical properties of these closed-form functions only.",
+      "affected_results": [
+        "FDBE.fFD",
+        "FDBE.fBE",
+        "FDBE.fdbe_main"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "玻色表达式只在分母为正时为正。工件把 `0 < boseDenom β ε μ` 作为 `be_pos` 的显式假设，并证明它在 `β>0` 时等价于 `μ<ε`；不对分母非正的区域作任何正性断言。",
+      "description_en": "The bosonic expression is positive only when its denominator is positive. The artifact carries `0 < boseDenom β ε μ` as an explicit hypothesis of `be_pos` and proves that, for `β>0`, it is equivalent to `μ<ε`; it asserts no positivity outside the positive-denominator region.",
+      "affected_results": [
+        "FDBE.be_pos",
+        "FDBE.be_pos_of_lt",
+        "FDBE.be_unbounded",
+        "FDBE.boseDenom_pos_iff"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "理论卡的稀薄条件 $e^{\\beta(\\varepsilon-\\mu)}\\gg1$ 是渐近记号。工件把它解释为 $x=\\beta(\\varepsilon-\\mu)\\to+\\infty$，并以 $f_{FD}/f_{MB}\\to1$、$f_{BE}/f_{MB}\\to1$ 与绝对差趋于 0 形式化；这采用了标准滤波极限约定。",
+      "description_en": "The card's dilute condition $e^{\\beta(\\varepsilon-\\mu)}\\gg1$ is asymptotic notation. The artifact interprets it as $x=\\beta(\\varepsilon-\\mu)\\to+\\infty$ and formalizes it as $f_{FD}/f_{MB}\\to1$, $f_{BE}/f_{MB}\\to1$, and absolute differences tending to zero; this uses the standard filter-limit convention.",
+      "affected_results": [
+        "FDBE.dilute_fd_ratio",
+        "FDBE.dilute_be_ratio",
+        "FDBE.dilute_fd_abs_tendsto",
+        "FDBE.dilute_be_abs_tendsto",
+        "FDBE.fdbe_main"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "$k_B$ 与 $T$ 没有分别建模；工件以 $\\beta$ 为原始正实参数，因此不包含 $k_B$ 的数值、单位或 $\\beta=(k_BT)^{-1}$ 的热力学推导。所有占据公式只依赖无量纲组合 $\\beta(\\varepsilon-\\mu)$。",
+      "description_en": "$k_B$ and $T$ are not modelled separately; the artifact takes $\\beta$ as a primitive positive real parameter and therefore contains neither the numerical value or units of $k_B$ nor a thermodynamic derivation of $\\beta=(k_BT)^{-1}$. All occupation formulas depend only on the dimensionless combination $\\beta(\\varepsilon-\\mu)$.",
+      "affected_results": [
+        "FDBE.fFD",
+        "FDBE.fBE",
+        "FDBE.fMB",
+        "FDBE.fdbe_main"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "理论卡明确指出这些是平衡平均占据数，并非对任意多体本征态或相互作用体系的限制。工件没有建立多体 Hilbert 空间、本征态、相互作用或动力学，因此只对闭式占据函数作陈述，不对上述对象作任何声称。",
+      "description_en": "The card states explicitly that these are equilibrium mean occupations, not constraints on arbitrary many-body eigenstates or interacting systems. The artifact builds no many-body Hilbert space, eigenstates, interactions, or dynamics, so it makes statements only about the closed-form occupation functions and asserts nothing about those objects.",
+      "affected_results": [
+        "FDBE.fdbe_main",
+        "FDBE.fd_bounds",
+        "FDBE.be_pos",
+        "FDBE.be_unbounded"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "先在无量纲变量 $x=\\beta(\\varepsilon-\\mu)$ 上定义 `fdX`、`beX`、`mbX`，再在物理变量上定义 `fFD`、`fBE`、`fMB`，使稀薄极限可直接表述为 $x\\to+\\infty$。",
+      "decision_en": "Define `fdX`, `beX`, and `mbX` first on the dimensionless variable $x=\\beta(\\varepsilon-\\mu)$, then define `fFD`, `fBE`, and `fMB` on the physical variables, so that the dilute limit can be stated directly as $x\\to+\\infty$."
+    },
+    {
+      "decision_zh": "把玻色分母单独命名为 `boseDenom`，以便把理论卡要求的正性条件显式写入定理假设。",
+      "decision_en": "Give the bosonic denominator its own name `boseDenom` so that the card's positivity requirement can be written explicitly as a theorem hypothesis."
+    },
+    {
+      "decision_zh": "以共享 kernel 的 `DiscreteEnsemble (Fin 2)` 桥接费米子占据；玻色情形涉及无限占据数求和，未强行塞入有限 kernel，而是在 limitations 中说明。",
+      "decision_en": "Bridge the fermionic occupation with the shared-kernel `DiscreteEnsemble (Fin 2)`; the bosonic case involves an infinite sum over occupation numbers and is not forced into the finite kernel, but is documented in limitations."
+    }
+  ],
+  "units_conventions_zh": "占据数与比值无量纲。$\\varepsilon$ 与 $\\mu$ 取一致能量单位，$\\beta$ 取该能量单位的倒数，因此 $\\beta(\\varepsilon-\\mu)$ 无量纲。工件不引入标准态、参考态、$k_B$ 数值或 $T$ 的单独表示。",
+  "units_conventions_en": "Occupations and ratios are dimensionless. $\\varepsilon$ and $\\mu$ use coherent energy units, and $\\beta$ uses the reciprocal of that energy unit, so $\\beta(\\varepsilon-\\mu)$ is dimensionless. The artifact introduces no standard state, reference state, numerical value of $k_B$, or separate representation of $T$.",
+  "limitations": [
+    {
+      "limitation_zh": "工件没有从巨正则配分函数推导占据公式，而是把理论卡给出的闭式作为定义；因此不包含配分函数、态密度或热力学势的计算。",
+      "limitation_en": "The artifact does not derive the occupation formulas from a grand-canonical partition function; it takes the card's closed forms as definitions and therefore contains no computation of partition functions, densities of states, or thermodynamic potentials."
+    },
+    {
+      "limitation_zh": "玻色情形没有对应的有限 kernel 实例化，因为 `DiscreteEnsemble` 是有限状态空间而玻色巨正则求和是无限的；玻色结果以闭式函数的直接分析给出。",
+      "limitation_en": "There is no finite kernel instantiation for the bosonic case, because `DiscreteEnsemble` is a finite state space whereas the bosonic grand-canonical sum is infinite; the bosonic results are obtained by direct analysis of the closed-form function."
+    },
+    {
+      "limitation_zh": "工件只处理非相互作用平衡平均占据，不涉及相互作用、多体本征态、动力学、输运或可测量热力学量。",
+      "limitation_en": "The artifact treats only noninteracting equilibrium mean occupations and does not address interactions, many-body eigenstates, dynamics, transport, or measured thermodynamic quantities."
+    }
+  ]
+}
