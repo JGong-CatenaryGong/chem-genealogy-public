@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `3c3e6d92a395059a07a69f028925fb048e2aeb34`
-- Generated from commit date: `2026-12-11T07:29:39+08:00`
-- Theories: 217
-- Accepted submissions: 171
+- Source commit: `b4149f891c2b3386d17d763b9e6ed05a2d5db0db`
+- Generated from commit date: `2026-12-11T07:29:56+08:00`
+- Theories: 218
+- Accepted submissions: 172
 - Accepted relation packages: 64
 
 ## Trust and verification
@@ -1306,6 +1306,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c4861847665d4ac5fb45af32` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+
+### TH-000147 · Matrix–Tree定理与生成树枚举
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_5d527735ea21214fa3b807c2` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 
 ### TH-000148 · Kasteleyn定向与完美匹配计数
 
