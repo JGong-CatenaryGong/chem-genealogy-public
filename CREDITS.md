@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `86beadbbac281286309c220ea11f71e11cf3af83`
-- Generated from commit date: `2026-12-10T19:29:15+08:00`
-- Theories: 202
-- Accepted submissions: 156
+- Source commit: `ff5144be5a960d21d8cf594b1e8d0205299bd14f`
+- Generated from commit date: `2026-12-10T19:36:20+08:00`
+- Theories: 203
+- Accepted submissions: 157
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1387,6 +1387,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_f6dda921a63db07d1081750c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `codebuddy unknown` | mismatch |
+
+### TH-000172 · Hermitian哈密顿量的Weyl不等式
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_15d612e962203600ea71db63` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
