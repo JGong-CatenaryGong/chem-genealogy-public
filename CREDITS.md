@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `fa656e21416b2b55f8c63870cfca9794813286d9`
-- Generated from commit date: `2026-12-10T18:46:24+08:00`
-- Theories: 178
-- Accepted submissions: 132
+- Source commit: `51d0cb1e3d323d1dac82b23f7b13618ed4bcf58a`
+- Generated from commit date: `2026-12-10T18:47:06+08:00`
+- Theories: 179
+- Accepted submissions: 133
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -595,6 +595,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_b1d813788cebaeafb890cc4a` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `unknown` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000066 · 全CI单重态组态空间维数
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_99f7394bbb5b204a17e67c15` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000068 · 耦合簇理论
 
