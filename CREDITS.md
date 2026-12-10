@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `3b99ae6af1e189966d805a175c340462c2a7c255`
-- Generated from commit date: `2026-12-10T18:52:01+08:00`
-- Theories: 193
-- Accepted submissions: 147
+- Source commit: `f247a13dc2f37aa01eb9b1371d47004874fb3031`
+- Generated from commit date: `2026-12-10T18:52:13+08:00`
+- Theories: 194
+- Accepted submissions: 148
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1144,6 +1144,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1912a29cf54ac289a452220a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
+
+### TH-000138 · 母子体瞬态平衡与长期平衡
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_bb308ac87e306311cb3ee959` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000140 · 独立核衰变的二项统计
 
