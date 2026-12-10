@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b241a066617a92cdafdbc3b3eedf20464021f219`
-- Generated from commit date: `2026-12-11T07:29:18+08:00`
-- Theories: 216
-- Accepted submissions: 170
+- Source commit: `3c3e6d92a395059a07a69f028925fb048e2aeb34`
+- Generated from commit date: `2026-12-11T07:29:39+08:00`
+- Theories: 217
+- Accepted submissions: 171
 - Accepted relation packages: 64
 
 ## Trust and verification
@@ -1297,6 +1297,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_666b5833a8eb8b3f8877bd4b` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000146 · Laue对称性与反射轨道计数
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c4861847665d4ac5fb45af32` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000148 · Kasteleyn定向与完美匹配计数
 
