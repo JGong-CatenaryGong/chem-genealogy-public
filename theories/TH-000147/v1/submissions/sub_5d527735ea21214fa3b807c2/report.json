@@ -1,0 +1,90 @@
+{
+  "premise_gaps": [],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "MatrixTree.matrix_tree_determinant",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`V` 为有限类型，`G` 为 `V` 上的简单无向图。",
+      "`G.Connected` 保证生成树存在且计数为正。",
+      "`v : V` 为任意顶点；余子式删除其对应行和列。",
+      "Laplacian 使用实对称矩阵 `SimpleGraph.lapMatrix ℝ`。"
+    ],
+    "assumptions_en": [
+      "`V` is finite and `G` is a simple undirected graph on `V`.",
+      "`G.Connected` guarantees existence of a spanning tree and a positive count.",
+      "`v : V` is arbitrary; the cofactor deletes its corresponding row and column.",
+      "The Laplacian is the real symmetric matrix `SimpleGraph.lapMatrix ℝ`."
+    ],
+    "summary_zh": "对任意连通有限简单无向图和任意顶点 `v`，生成树总数等于 Laplacian 删除第 `v` 行、第 `v` 列后的行列式。",
+    "summary_en": "For every connected finite simple undirected graph and every vertex `v`, the number of spanning trees equals the determinant of the Laplacian with row and column `v` deleted."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对连通简单无向图，任意顶点的 Laplacian 主余子式行列式等于生成树数。",
+      "card_statement_en": "For a connected simple undirected graph, the principal Laplacian cofactor at any vertex equals the number of spanning trees.",
+      "lean_declaration": "MatrixTree.matrix_tree_determinant",
+      "mapping_zh": "`spanningTreeCount` 按子图 `H ≤ G ∧ H.IsTree` 计数，`reducedLaplacian G v` 删除指定行、列；定理给出二者相等。",
+      "mapping_en": "`spanningTreeCount` counts subgraphs with `H ≤ G ∧ H.IsTree`, and `reducedLaplacian G v` deletes the specified row and column; the theorem identifies them."
+    },
+    {
+      "card_statement_zh": "生成树数等于非零 Laplacian 本征值乘积除以顶点数。",
+      "card_statement_en": "The number of spanning trees equals the product of the nonzero Laplacian eigenvalues divided by the number of vertices.",
+      "lean_declaration": "MatrixTree.matrix_tree_eigenvalue",
+      "mapping_zh": "`lapEigenvalues` 以 `Fin (Fintype.card V)` 升序枚举本征值；删除零本征值索引后求乘积，并乘以 `1 / Fintype.card V`。",
+      "mapping_en": "`lapEigenvalues` enumerates eigenvalues in ascending order on `Fin (Fintype.card V)`; the theorem erases the zero-eigenvalue index, takes the product, and multiplies by `1 / Fintype.card V`."
+    },
+    {
+      "card_statement_zh": "非负赋权图的赋权生成树总和等于赋权 Laplacian 的任一主余子式。",
+      "card_statement_en": "For a nonnegative-weighted graph, the weighted spanning-tree sum equals any principal cofactor of the weighted Laplacian.",
+      "lean_declaration": "MatrixTree.weighted_matrix_tree_connected",
+      "mapping_zh": "`weightedDegMatrix` 累加关联边权，`weightedAdjMatrix` 存储边权，`weightedLapMatrix = D - A`；`weightedSpanningTreeSum` 对生成树边权乘积求和。",
+      "mapping_en": "`weightedDegMatrix` sums incident edge weights, `weightedAdjMatrix` stores edge weights, and `weightedLapMatrix = D - A`; `weightedSpanningTreeSum` sums edge-weight products over spanning trees."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "MatrixTree.reducedLaplacian_det_pos",
+      "kind": "strict_positivity_witness",
+      "detail_zh": "该定理不是定义展开：它使用连通图存在生成树的定理，把正计数通过主定理转化为任意主余子式行列式严格为正。",
+      "detail_en": "This is not a definitional unfolding: it uses the theorem that a connected finite graph has a spanning tree and transfers the positive count through the main theorem to strict positivity of every principal cofactor."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "生成树采用 Mathlib 的 `SimpleGraph.IsTree`，并要求子图 `H ≤ G`；这与卡片中的连通无向生成树语义一致。",
+      "decision_en": "A spanning tree uses Mathlib's `SimpleGraph.IsTree` together with `H ≤ G`, matching the connected undirected spanning-tree semantics of the card."
+    },
+    {
+      "decision_zh": "赋权树的总权重定义为树边权的乘积，再对所有生成树求和；非赋权情形取所有权为一。",
+      "decision_en": "The total weight of a weighted tree is the product of its edge weights, summed over all spanning trees; the unweighted case assigns weight one to every edge."
+    },
+    {
+      "decision_zh": "本征值枚举使用 Mathlib 的降序 `eigenvalues₀` 再反转索引，得到卡片所需的升序排列；连通性用于证明首个本征值为零。",
+      "decision_en": "The eigenvalue enumeration reverses Mathlib's antitone `eigenvalues₀`, giving the ascending order required by the card; connectivity proves that the first eigenvalue is zero."
+    },
+    {
+      "decision_zh": "Cauchy–Binet 与关联矩阵子式证明适配自 Juan Pablo Traverso Gianini 的 Apache-2.0 项目 `jtraverso/matrix-tree`；原版权声明和许可证保留在 `Proofs/MatrixTree.lean` 与 `Proofs/License.lean`。",
+      "decision_en": "The Cauchy–Binet and incidence-minor proof is adapted from Juan Pablo Traverso Gianini's Apache-2.0 project `jtraverso/matrix-tree`; the original copyright and license are retained in `Proofs/MatrixTree.lean` and `Proofs/License.lean`."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "全部量无量纲；生成树计数为自然数，边权、矩阵元、行列式和本征值为实数；无单位换算或参考态。",
+    "units_conventions_en": "All quantities are dimensionless; spanning-tree counts are natural numbers, and edge weights, matrix entries, determinants, and eigenvalues are real numbers; there are no unit conversions or reference states."
+  },
+  "proof_provenance": {
+    "summary_zh": "组合证明使用标准 Cauchy–Binet 路线：`L = NNᵀ`，展开约化 Laplacian 行列式为方阵关联子式的平方和，并证明平方为一当且仅当对应边集生成树，否则为零。赋权推广通过 `√w` 列缩放实现；谱公式通过实对称谱定理和特征多项式一次项系数实现。",
+    "summary_en": "The combinatorial proof follows the standard Cauchy–Binet route: `L = NNᵀ`, the reduced Laplacian determinant expands as a sum of squares of square incidence minors, and each square is one exactly when its edge set is a spanning tree and zero otherwise. The weighted extension uses `√w` column scaling; the spectral formula uses the real symmetric spectral theorem and the linear characteristic-polynomial coefficient."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "本工件只处理有限简单无向图；不包含有向图、多重图、无限图或带符号边权。",
+      "limitation_en": "This artifact treats only finite simple undirected graphs; directed graphs, multigraphs, infinite graphs, and signed edge weights are excluded."
+    },
+    {
+      "limitation_zh": "赋权定理允许零边权；零权生成树对赋权总和的贡献为零。连通性用于正计数和谱公式的零本征值 simplicity 语义。",
+      "limitation_en": "The weighted theorem permits zero edge weights; a zero-weight spanning tree contributes zero to the weighted sum. Connectivity is used for positive counts and the zero-eigenvalue semantics of the spectral formula."
+    }
+  ]
+}
