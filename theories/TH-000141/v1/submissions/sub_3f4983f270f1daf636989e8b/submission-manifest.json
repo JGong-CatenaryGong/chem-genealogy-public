@@ -1,0 +1,382 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "#print axioms was run on every main theorem, the auxiliary lemmas, both nontriviality witnesses and the kernel unit roundtrip lemma; the output contains only propext, Classical.choice and Quot.sound. The sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full import Mathlib.",
+    "audit_zh": "对全部主定理、辅助引理、两个非平凡性见证与内核单位往返引理运行 #print axioms，输出只含 propext、Classical.choice、Quot.sound；源文件无 sorry/admit/native_decide/unsafe/自定义 axiom，也无 import Mathlib 全量导入。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "RECOIL.momentum_sq_eq_of_conservation",
+      "RECOIL.alpha_energy",
+      "RECOIL.daughter_energy",
+      "RECOIL.recoil_partition",
+      "RECOIL.energy_sum",
+      "RECOIL.energy_ratio",
+      "RECOIL.fractions_sum_one",
+      "RECOIL.alpha_energy_eq_fraction",
+      "RECOIL.daughter_energy_eq_fraction",
+      "RECOIL.decay_energy_in_joule"
+    ],
+    "definitions": [
+      "RECOIL.kineticEnergy",
+      "RECOIL.totalMass",
+      "RECOIL.alphaFraction",
+      "RECOIL.recoilFraction",
+      "RECOIL.MomentumConservation",
+      "RECOIL.DisintegrationEnergy"
+    ],
+    "main_theorems": [
+      "RECOIL.Card.card_recoil_partition",
+      "RECOIL.Card.card_alpha_energy",
+      "RECOIL.Card.card_daughter_energy",
+      "RECOIL.Card.card_energy_ratio",
+      "RECOIL.Card.card_energy_sum",
+      "RECOIL.Card.card_momentum_conservation",
+      "RECOIL.Card.card_fractions_sum_one"
+    ],
+    "nontriviality_checks": [
+      "RECOIL.witness_uranium_238",
+      "RECOIL.witness_equal_masses"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Model class: nonrelativistic two-body decay. The final state contains only the daughter and the alpha particle, kinetic energies are p²/(2m) and their sum is the disintegration energy Q; relativistic kinematics, electronic excitation, photon recoil and additional emitted particles are outside the model.",
+        "statement_zh": "模型类：非相对论两体衰变。末态只有子核与 α 粒子两个物体，动能取 p²/(2m)，总动能即衰变能 Q；相对论运动学、电子激发、光子反冲与额外粒子发射都在模型之外。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The parent starts at rest and one-dimensional momentum conservation gives p_R + p_α = 0, so the two final momentum magnitudes are equal, written p; equivalently the card's m_R v_R = m_α v_α.",
+        "statement_zh": "母核初始静止，一维动量守恒 p_R + p_α = 0，故两个末态动量大小相同，记作 p；等价于卡片的 m_R v_R = m_α v_α。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "Both final masses are positive, m_R > 0 and m_α > 0, so the total mass is nonzero and the fraction denominators are meaningful; the card presupposes positive physical masses without stating it explicitly.",
+        "statement_zh": "两个末态质量为正：m_R > 0 且 m_α > 0，从而总质量非零、份额分母有意义；卡片默认了物理质量为正但未显式写出。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "RECOIL.kineticEnergy",
+        "role_en": "Nonrelativistic kinetic energy E = p²/(2m), the kinetic term of both final bodies in the card",
+        "role_zh": "非相对论动能 E = p²/(2m)，卡片中两个末态体的动能项",
+        "signature": "RECOIL.kineticEnergy (m p : ℝ) : ℝ := p ^ 2 / (2 * m)",
+        "units_en": "energy (joule, read through the kernel SIUnit.joule)",
+        "units_zh": "能量（焦耳，经内核 SIUnit.joule 解读）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "RECOIL.totalMass",
+        "role_en": "Total final mass m_R + m_α, the common denominator of the two partition fractions",
+        "role_zh": "末态总质量 m_R + m_α，即两个分配比例的分母",
+        "signature": "RECOIL.totalMass (mR ma : ℝ) : ℝ := mR + ma",
+        "units_en": "mass (a real value in one common mass unit)",
+        "units_zh": "质量（同一质量单位下的实数值）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "RECOIL.alphaFraction",
+        "role_en": "Energy share of the alpha particle, m_R/(m_R+m_α)",
+        "role_zh": "α 粒子所占能量份额 m_R/(m_R+m_α)",
+        "signature": "RECOIL.alphaFraction (mR ma : ℝ) : ℝ := mR / (mR + ma)",
+        "units_en": "dimensionless fraction",
+        "units_zh": "无量纲比例"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "RECOIL.recoilFraction",
+        "role_en": "Energy share of the recoiling daughter, m_α/(m_R+m_α)",
+        "role_zh": "反冲子核所占能量份额 m_α/(m_R+m_α)",
+        "signature": "RECOIL.recoilFraction (mR ma : ℝ) : ℝ := ma / (mR + ma)",
+        "units_en": "dimensionless fraction",
+        "units_zh": "无量纲比例"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "RECOIL.MomentumConservation",
+        "role_en": "One-dimensional momentum conservation: the parent is at rest, so the signed final momenta sum to zero (equivalent to m_R v_R = m_α v_α)",
+        "role_zh": "一维动量守恒：母核静止，两个末态动量的带号和为零（等价于 m_R v_R = m_α v_α）",
+        "signature": "RECOIL.MomentumConservation (pR pa : ℝ) : Prop := pR + pa = 0",
+        "units_en": "momentum (a real value in one common momentum unit)",
+        "units_zh": "动量（同一动量单位下的实数值）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RECOIL.DisintegrationEnergy",
+        "role_en": "The disintegration energy Q equals the sum of the two final kinetic energies, both bodies sharing the same momentum magnitude p",
+        "role_zh": "衰变能 Q 等于两个末态动能之和，两个末态共用同一动量大小 p",
+        "signature": "RECOIL.DisintegrationEnergy (mR ma p Q : ℝ) : Prop := Q = kineticEnergy mR p + kineticEnergy ma p",
+        "units_en": "energy (joule)",
+        "units_zh": "能量（焦耳）"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "nonrelativistic kinetic energy p²/(2m) (A1)",
+          "equal momentum magnitudes for the two final bodies (A2)",
+          "both masses positive (A3)"
+        ],
+        "explicit_assumptions_zh": [
+          "非相对论动能 p²/(2m)（A1）",
+          "两末态动量大小相同（A2）",
+          "两个质量为正（A3）"
+        ],
+        "name": "RECOIL.Card.card_recoil_partition",
+        "proof_type_en": "Starting from Q = p²/(2m_R) + p²/(2m_α), field_simp clears denominators and nlinarith solves for p²/(2m_α) and p²/(2m_R): the two shares are fixed by the mass ratio alone",
+        "proof_type_zh": "从 Q = p²/(2m_R) + p²/(2m_α) 出发，field_simp 清分母后用 nlinarith 解出 p²/(2m_α) 与 p²/(2m_R)：两个份额由质量比唯一确定",
+        "relation_relevant": true,
+        "signature": "RECOIL.Card.card_recoil_partition {mR ma p Q : ℝ} (hmR : 0 < mR) (hma : 0 < ma) (hQ : DisintegrationEnergy mR ma p Q) : kineticEnergy ma p = Q * mR / (mR + ma) ∧ kineticEnergy mR p = Q * ma / (mR + ma)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "RECOIL.Card.card_alpha_energy",
+        "proof_type_en": "The same elimination, projected on the alpha component: E_α = Q m_R/(m_R+m_α)",
+        "proof_type_zh": "同一线性代数消元只取 α 分量：E_α = Q m_R/(m_R+m_α)",
+        "relation_relevant": true,
+        "signature": "RECOIL.Card.card_alpha_energy {mR ma p Q : ℝ} (hmR : 0 < mR) (hma : 0 < ma) (hQ : DisintegrationEnergy mR ma p Q) : kineticEnergy ma p = Q * mR / (mR + ma)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "RECOIL.Card.card_daughter_energy",
+        "proof_type_en": "The same elimination, projected on the daughter component: E_R = Q m_α/(m_R+m_α), the card's statement that the recoil energy takes the alpha-mass share of Q",
+        "proof_type_zh": "同一线性代数消元只取子核分量：E_R = Q m_α/(m_R+m_α)，这正是卡片强调的“反冲能量按 α 质量占比分配”",
+        "relation_relevant": true,
+        "signature": "RECOIL.Card.card_daughter_energy {mR ma p Q : ℝ} (hmR : 0 < mR) (hma : 0 < ma) (hQ : DisintegrationEnergy mR ma p Q) : kineticEnergy mR p = Q * ma / (mR + ma)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "A1",
+          "positive masses (A3)",
+          "nonzero momentum (p ≠ 0, i.e. the decay actually happens)"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "质量为正（A3）",
+          "动量非零（p ≠ 0，即衰变确实发生）"
+        ],
+        "name": "RECOIL.Card.card_energy_ratio",
+        "proof_type_en": "In the ratio of the two kinetic energies p² and the factor 1/2 cancel together; field_simp clears denominators leaving m_α/m_R, so the recoil-to-alpha energy ratio is the inverse mass ratio",
+        "proof_type_zh": "两个动能之比中 p² 与因子 1/2 同时约去，field_simp 清分母后只剩 m_α/m_R：反冲能与 α 能之比等于质量反比",
+        "relation_relevant": true,
+        "signature": "RECOIL.Card.card_energy_ratio {mR ma p : ℝ} (hmR : 0 < mR) (hma : 0 < ma) (hp : p ≠ 0) : kineticEnergy mR p / kineticEnergy ma p = ma / mR"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_zh": [
+          "A1",
+          "A2"
+        ],
+        "name": "RECOIL.Card.card_energy_sum",
+        "proof_type_en": "Uses the disintegration-energy definition hQ : Q = E_R + E_α in the reverse direction to get E_R + E_α = Q",
+        "proof_type_zh": "把衰变能定义 hQ : Q = E_R + E_α 反向使用，得到 E_R + E_α = Q",
+        "relation_relevant": false,
+        "signature": "RECOIL.Card.card_energy_sum {mR ma p Q : ℝ} (hQ : DisintegrationEnergy mR ma p Q) : kineticEnergy mR p + kineticEnergy ma p = Q"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "one-dimensional momentum conservation (A2)"
+        ],
+        "explicit_assumptions_zh": [
+          "一维动量守恒（A2）"
+        ],
+        "name": "RECOIL.Card.card_momentum_conservation",
+        "proof_type_en": "From p_R + p_α = 0 we get p_R = -p_α (linarith); squaring gives equal momentum magnitudes, the kinetic-side premise behind the card's m_R v_R = m_α v_α",
+        "proof_type_zh": "由 p_R + p_α = 0 得 p_R = -p_α（linarith），两边平方即得动量大小相等；这是卡片 m_R v_R = m_α v_α 的动能侧前提",
+        "relation_relevant": true,
+        "signature": "RECOIL.Card.card_momentum_conservation {pR pa : ℝ} (h : MomentumConservation pR pa) : pR ^ 2 = pa ^ 2"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "A3"
+        ],
+        "explicit_assumptions_zh": [
+          "A3"
+        ],
+        "name": "RECOIL.Card.card_fractions_sum_one",
+        "proof_type_en": "The two shares have a common denominator; after field_simp the numerators add to m_R + m_α and cancel against the denominator, giving 1: the partition is complete",
+        "proof_type_zh": "两个份额同分母，field_simp 后分子相加即 m_R + m_α，与分母相消得 1：能量分配是完备的",
+        "relation_relevant": false,
+        "signature": "RECOIL.Card.card_fractions_sum_one {mR ma : ℝ} (hmR : 0 < mR) (hma : 0 < ma) : alphaFraction mR ma + recoilFraction mR ma = 1"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "daughter mass, required positive; the numeric example uses 234 (the ²³⁴Th mass number)",
+        "constraint_zh": "子核质量，要求 m_R > 0；数值例中取 234（²³⁴Th 质量数）",
+        "name": "mR",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "alpha-particle mass, required positive; the numeric example uses 4 (the ⁴He mass number)",
+        "constraint_zh": "α 粒子质量，要求 m_α > 0；数值例中取 4（⁴He 质量数）",
+        "name": "ma",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "common momentum magnitude of the two final bodies; the energy-ratio theorem additionally requires p ≠ 0",
+        "constraint_zh": "两个末态共用的动量大小；能量比定理额外要求 p ≠ 0",
+        "name": "p",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "disintegration energy (total released kinetic energy); the algebraic result holds for any real Q, while physically Q > 0",
+        "constraint_zh": "衰变能（释放的总动能）；代数结论对任意实数 Q 成立，物理上要求 Q > 0",
+        "name": "Q",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions_en": "Masses and momenta are real values in one consistent unit system (for instance atomic mass units u and the matching MeV/c), while energies, Q and kinetic energies are read in joules through the kernel roundtrip (valueIn ∘ ofValue = id) of ChemLean.Kernel.Units.SIUnit.joule; the two shares are dimensionless fractions.",
+    "units_conventions_zh": "质量与动量取同一单位制下的实数值（例如原子质量单位 u 与相应的 MeV/c），能量、Q 与动能按焦耳解读：经内核 ChemLean.Kernel.Units.SIUnit.joule 的换算往返（valueIn ∘ ofValue = id）读成 SI 焦耳；两个份额是无量纲比例。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "RECOIL",
+  "primary_declaration": "RECOIL.Card.card_recoil_partition",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "RECOIL.kineticEnergy",
+    "RECOIL.totalMass",
+    "RECOIL.alphaFraction",
+    "RECOIL.recoilFraction",
+    "RECOIL.MomentumConservation",
+    "RECOIL.DisintegrationEnergy"
+  ],
+  "relation_relevant_results": [
+    "RECOIL.Card.card_recoil_partition",
+    "RECOIL.Card.card_daughter_energy",
+    "RECOIL.Card.card_energy_ratio",
+    "RECOIL.Card.card_momentum_conservation"
+  ],
+  "self_check": {
+    "command": "lake build Theory && lake env lean audit.lean",
+    "commands": [
+      "lake build Theory",
+      "lake env lean audit.lean"
+    ],
+    "exit_code": 0,
+    "result_en": "lake build Theory succeeds (1850 jobs) and the #print axioms output of audit.lean contains only the three standard axioms; all warnings are mathlib module-system import hints (each import point reported twice) and do not affect correctness.",
+    "result_zh": "lake build Theory 成功（1850 jobs）；audit.lean 的 #print axioms 输出仅含三条标准公理；warning 全部是 mathlib module-system 导入提示（每个导入点出现两次），不影响正确性。",
+    "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; the minimal modules Mathlib.Basic.Real.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith, Mathlib.Tactic.NormNum, Mathlib.Tactic.FieldSimp and the kernel module ChemLean.Kernel.Units are imported.",
+    "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0，mathlib v4.36.0；按需导入 Mathlib.Basic.Real.Basic、Mathlib.Tactic.Ring、Mathlib.Tactic.Linarith、Mathlib.Tactic.NormNum、Mathlib.Tactic.FieldSimp 与内核 ChemLean.Kernel.Units。",
+    "warnings": 14
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "924f19920e9c5f9be3268824fcb8d2369aaa04e1d35e73d62f602c7a398bb7c7",
+  "theory_no": "TH-000141",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
