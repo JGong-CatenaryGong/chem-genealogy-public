@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `ba3e5e2410f9d46154a5768d35d132153af9a539`
-- Generated from commit date: `2026-12-10T14:29:02+08:00`
-- Theories: 175
-- Accepted submissions: 129
+- Source commit: `1a0f1096d3b81577a0148e321511bc9e9dd54b68`
+- Generated from commit date: `2026-12-10T18:45:40+08:00`
+- Theories: 176
+- Accepted submissions: 130
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -505,6 +505,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_486271f762cdc88390575969` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+
+### TH-000056 · Roothaan–Hall自洽场方程
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_4caf59b0c4db3328c074de65` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000057 · Koopmans定理
 
