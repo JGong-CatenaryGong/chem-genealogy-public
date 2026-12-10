@@ -1,0 +1,180 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "连续 Patterson 积分 P(u)=∫ρ(r)ρ(r+u)dμ 假定对每个 u 的自相关函数可积（有限值）；Lean 中 Bochner 积分对任意函数都有定义，但可积性/有限性未作为显式假设加进定理。",
+      "description_en": "The continuous Patterson integral P(u)=∫ρ(r)ρ(r+u)dμ assumes that the autocorrelation is integrable (finite) for every u; in Lean the Bochner integral is defined for every function, but integrability/finiteness is not carried as an explicit hypothesis in the theorems.",
+      "affected_results": [
+        "Patterson.patterson_neg",
+        "Patterson.patterson_translate",
+        "Patterson.patterson_zero_eq",
+        "Patterson.patterson_zero_nonneg",
+        "Patterson.patterson_neg_euclidean3"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "Fourier 卷积定理 F[P](G)=|F(G)|² 在理想点原子（有限原子、实权重）模型中形式化；一般连续密度的 L¹/L² Fourier 卷积定理（Fubini 与可积性条件）未在 Lean 中形式化。",
+      "description_en": "The Fourier convolution theorem F[P](G)=|F(G)|² is formalised in the ideal point-atom model (finitely many atoms, real weights); the general continuous L¹/L² Fourier convolution theorem (Fubini and integrability conditions) is not formalised in Lean.",
+      "affected_results": [
+        "Patterson.AtomicModel.pattersonFourier_eq_absSq",
+        "Patterson.AtomicModel.pattersonPairSum_eq_structureFactor_mul_conj",
+        "Patterson.AtomicModel.pattersonFourier_eq_pairSum"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "测度取为任意平移不变（Haar）测度 μ，未固定归一化常数；应用中取 ℝ³ 上的 Lebesgue 测度，并已在 `Fin 3 → ℝ` 的乘积测度上实例化。",
+      "description_en": "The measure is taken to be any translation-invariant (Haar) measure μ with no fixed normalisation constant; in applications it is Lebesgue measure on ℝ³, instantiated here on the product measure on `Fin 3 → ℝ`.",
+      "affected_results": [
+        "Patterson.patterson_neg",
+        "Patterson.patterson_translate",
+        "Patterson.patterson_neg_euclidean3"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "点原子模型不含原子形状因子、热运动（Debye–Waller 因子）与实验噪声，因此 Patterson 峰位于理想几何差矢量处、峰高为权重乘积；真实晶体的展宽与背景不在形式化范围内。",
+      "description_en": "The point-atom model contains no atomic form factors, thermal motion (Debye–Waller factors) or experimental noise, so Patterson peaks sit at ideal geometric difference vectors with weights given by products of atomic weights; peak broadening and background of real crystals are outside the formalised scope.",
+      "affected_results": [
+        "Patterson.AtomicModel.pattersonMap",
+        "Patterson.AtomicModel.pattersonFourier_eq_absSq"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "零矢量峰包含全部自身配对的单调性结论 `self_pair_le_pattersonMap_zero` 需要原子权重非负 w_i ≥ 0；这是该引理的显式假设，主定理不使用。",
+      "description_en": "The monotonicity result `self_pair_le_pattersonMap_zero` that the zero-vector peak contains all self-pairs requires non-negative atomic weights w_i ≥ 0; this is an explicit hypothesis of that lemma and is not used by the main theorem.",
+      "affected_results": [
+        "Patterson.AtomicModel.self_pair_le_pattersonMap_zero"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "Patterson.AtomicModel.pattersonFourier_eq_absSq",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`ι` 为有限原子指标类型，`E` 为实内积空间（应用中为 ℝ³）",
+      "理想点原子模型 `M : AtomicModel ι E`：有限原子、实权重、无热运动与形状因子",
+      "`G : E` 为任意倒易矢量；结果对每个 `G` 成立"
+    ],
+    "assumptions_en": [
+      "`ι` is a finite atom index type and `E` a real inner-product space (ℝ³ in applications)",
+      "Ideal point-atom model `M : AtomicModel ι E`: finitely many atoms, real weights, no thermal motion or form factors",
+      "`G : E` is an arbitrary reciprocal vector; the identity holds for every `G`"
+    ],
+    "summary_zh": "Patterson 图 P 的 Fourier 系数等于结构因子模方：Σ_u P(u)exp(i⟨G,u⟩) = F(G)·conj F(G) = |F(G)|²。因此 Patterson 数据只含振幅平方、不含 F 的相位；配合平移只把 F 乘以单位模相位而保持 P 与 |F| 不变，说明不同（平移相关或反演相关）的电子密度可以共享同一 Patterson 图。",
+    "summary_en": "The Fourier coefficients of the Patterson map P equal the squared structure-factor amplitude: Σ_u P(u)exp(i⟨G,u⟩) = F(G)·conj F(G) = |F(G)|². Hence Patterson data contain only squared amplitudes and no phase of F; together with the fact that translation multiplies F by a unit-modulus phase while preserving both P and |F|, this shows that distinct (translation- or inversion-related) densities can share the same Patterson map."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对实电子密度 ρ，定义 P(u)=∫ρ(r)ρ(r+u)d³r。",
+      "card_statement_en": "For a real electron density ρ, define P(u)=∫ρ(r)ρ(r+u)d³r.",
+      "lean_declaration": "Patterson.patterson",
+      "mapping_zh": "`Patterson.patterson μ ρ u` 直接以 Bochner 积分定义该自相关，μ 为平移不变测度（ℝ³ 上取 Lebesgue 测度）。",
+      "mapping_en": "`Patterson.patterson μ ρ u` defines this autocorrelation as a Bochner integral, with μ a translation-invariant measure (Lebesgue measure on ℝ³)."
+    },
+    {
+      "card_statement_zh": "若 F(G)=∫ρ(r)e^{iG·r}d³r，由 Fourier 卷积定理得 F[P](G)=|F(G)|²。",
+      "card_statement_en": "If F(G)=∫ρ(r)e^{iG·r}d³r, the Fourier convolution theorem gives F[P](G)=|F(G)|².",
+      "lean_declaration": "Patterson.AtomicModel.pattersonFourier_eq_absSq",
+      "mapping_zh": "在理想点原子模型中，`M.pattersonFourier G`（P 的有限支撑上的 Fourier 系数）被证明等于 `M.structureFactor G * conj (M.structureFactor G)`；连续情形的卷积定理未形式化，见 premise_gaps。",
+      "mapping_en": "In the ideal point-atom model, `M.pattersonFourier G` (the Fourier coefficient over the finite support of P) is proved equal to `M.structureFactor G * conj (M.structureFactor G)`; the continuous convolution theorem is not formalised, see premise_gaps."
+    },
+    {
+      "card_statement_zh": "由定义直接可得 P(−u)=P(u)。",
+      "card_statement_en": "Inversion symmetry follows directly: P(−u)=P(u).",
+      "lean_declaration": "Patterson.patterson_neg",
+      "mapping_zh": "连续情形由积分换元 `r ↦ r − u`（`integral_sub_right_eq_self`）证明；离散情形见 `Patterson.AtomicModel.pattersonMap_neg`（对有序对重指标求和）。",
+      "mapping_en": "The continuous case is proved by the change of variables `r ↦ r − u` (`integral_sub_right_eq_self`); the discrete case is `Patterson.AtomicModel.pattersonMap_neg` (reindexing the sum over ordered pairs)."
+    },
+    {
+      "card_statement_zh": "位于 u=r_i−r_j 的 Patterson 峰表示原子间矢量，零矢量峰包含全部自身配对。",
+      "card_statement_en": "A Patterson peak at u=r_i−r_j represents an interatomic vector, while the zero vector contains all self-pairs.",
+      "lean_declaration": "Patterson.AtomicModel.pattersonMap",
+      "mapping_zh": "`pattersonMap M u` 定义为所有满足 `pos j − pos i = u` 的有序对权重和，峰位即原子间差矢量；零矢量处包含全部 i=j 的自身配对，其下界由 `self_pair_le_pattersonMap_zero`（权重非负时 Σ w_i² ≤ P(0)）与连续的 `patterson_zero_eq`（P(0)=∫ρ²）给出。",
+      "mapping_en": "`pattersonMap M u` is defined as the total weight of ordered pairs with `pos j − pos i = u`, so peaks sit at interatomic difference vectors; the zero vector collects all self-pairs i=j, with lower bound `self_pair_le_pattersonMap_zero` (Σ w_i² ≤ P(0) for non-negative weights) and the continuous `patterson_zero_eq` (P(0)=∫ρ²)."
+    },
+    {
+      "card_statement_zh": "由于仅知 |F|²，F 的相位不能确定，平移或其他相位不同的密度也可以对应同一个 P。",
+      "card_statement_en": "Because only |F|² is known, the phase of F is not determined and translationally shifted or otherwise phase-distinct densities may be consistent with the same P.",
+      "lean_declaration": "Patterson.AtomicModel.structureFactor_shift",
+      "mapping_zh": "`structureFactor_shift` 证明平移 t 使 F ↦ exp(i⟨G,t⟩)·F（单位模相位），`norm_structureFactor_shift` 证明 ‖F‖ 不变，`pattersonMap_shift` 与 `patterson_translate` 证明 P 不变；`exists_distinct_models_same_patterson` 进一步给出两个不同模型共享同一 P 的显式见证。",
+      "mapping_en": "`structureFactor_shift` proves that translating by t sends F ↦ exp(i⟨G,t⟩)·F (a unit-modulus phase), `norm_structureFactor_shift` proves ‖F‖ is unchanged, and `pattersonMap_shift`/`patterson_translate` prove P is unchanged; `exists_distinct_models_same_patterson` exhibits two distinct models sharing the same P."
+    },
+    {
+      "card_statement_zh": "该陈述采用理想无噪声密度，不断言仅凭 Patterson 图即可唯一确定晶体结构。",
+      "card_statement_en": "The statement assumes an ideal noiseless density and does not assert uniqueness of a crystal structure from the Patterson map alone.",
+      "lean_declaration": "Patterson.AtomicModel.exists_distinct_models_same_patterson",
+      "mapping_zh": "非唯一性被显式证明（而非仅不断言）：单位原子模型 `pointMass 0` 与平移后的 `pointMass t`（t≠0）具有相同的 Patterson 图但作为模型不相等；因此形式化结果与卡片一致，不蕴含唯一性。",
+      "mapping_en": "Non-uniqueness is proved explicitly rather than merely not asserted: the unit-atom models `pointMass 0` and the translated `pointMass t` (t≠0) have the same Patterson map but are distinct models; the formalisation therefore agrees with the card and implies no uniqueness claim."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Patterson.AtomicModel.pointMass_pattersonMap_zero",
+      "kind": "witness_computation",
+      "detail_zh": "单位原子在原点处的 Patterson 图取值 P(0)=1，说明 `pattersonMap` 不是恒零、定义非空。",
+      "detail_en": "The Patterson map of a unit atom at the origin takes the value P(0)=1, so `pattersonMap` is not identically zero and the definition is non-vacuous."
+    },
+    {
+      "check": "Patterson.AtomicModel.pointMass_structureFactor_zero",
+      "kind": "witness_computation",
+      "detail_zh": "单位原子在原点、G=0 处的结构因子 F(0)=1，确认结构因子定义给出正确的归一化。",
+      "detail_en": "The structure factor of a unit atom at the origin at G=0 equals 1, confirming the structure-factor definition has the correct normalisation."
+    },
+    {
+      "check": "Patterson.AtomicModel.pointMass_pattersonFourier_zero",
+      "kind": "consistency_check",
+      "detail_zh": "同一模型上 `pattersonFourier 0 = 1 = |F(0)|²`，说明主定理在具体实例上给出非平凡且自洽的数值。",
+      "detail_en": "On the same model `pattersonFourier 0 = 1 = |F(0)|²`, so the main theorem yields a non-trivial, consistent value on a concrete instance."
+    },
+    {
+      "check": "Patterson.AtomicModel.exists_distinct_models_same_patterson",
+      "kind": "noninjectivity_witness",
+      "detail_zh": "给出两个不同模型（相差非零平移）具有逐点相同的 Patterson 图，证明 Patterson 映射不是单射、结论不可能由定义展开得到。",
+      "detail_en": "Exhibits two distinct models (differing by a non-zero translation) with pointwise identical Patterson maps, proving the Patterson map is not injective and that the result cannot be obtained by unfolding definitions."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "topic_zh": "结构因子符号约定",
+      "topic_en": "Structure-factor sign convention",
+      "decision_zh": "采用 F(G)=∫ρ(r)e^{+i⟨G,r⟩}dr（晶体学常用的 e^{iG·r} 约定），因此 P 的 Fourier 系数为 F·conj F = |F|²；若采用 e^{−iG·r} 约定，共轭位置互换但结论不变。",
+      "decision_en": "We use F(G)=∫ρ(r)e^{+i⟨G,r⟩}dr (the crystallographic e^{iG·r} convention), so the Fourier coefficient of P is F·conj F = |F|²; the opposite convention only swaps the conjugation and leaves the conclusion unchanged."
+    },
+    {
+      "topic_zh": "Fourier 系数的求和范围",
+      "topic_en": "Summation range of the Fourier coefficient",
+      "decision_zh": "`pattersonFourier` 在 P 的有限支撑（所有原子差矢量组成的有限集）上求和，这与离散 Patterson 图作为有限测度的 Fourier 变换一致；`pattersonFourier_eq_pairSum` 证明它等于有序对求和。",
+      "decision_en": "`pattersonFourier` sums over the finite support of P (the finite set of atom difference vectors), matching the Fourier transform of the discrete Patterson map viewed as a finite measure; `pattersonFourier_eq_pairSum` shows it equals the ordered-pair sum."
+    },
+    {
+      "topic_zh": "ℝ³ 的实例化",
+      "topic_en": "Instantiation of ℝ³",
+      "decision_zh": "抽象定理对任意带平移不变测度的实内积空间成立；ℝ³ 以 `Fin 3 → ℝ` 上的乘积 Lebesgue 测度实例化（`patterson_neg_euclidean3`），因为该类型在 Mathlib 中直接具备可测结构与平移不变体积测度。",
+      "decision_en": "The abstract theorems hold for any real inner-product space with a translation-invariant measure; ℝ³ is instantiated as `Fin 3 → ℝ` with product Lebesgue measure (`patterson_neg_euclidean3`), since that type carries the measurable structure and translation-invariant volume measure directly in Mathlib."
+    },
+    {
+      "topic_zh": "kernel 复用",
+      "topic_en": "Kernel reuse",
+      "decision_zh": "复用了 `ChemLean.Kernel.Symmetry` 的 `IsInvariantObservable`：`patterson_isInvariantObservable` 证明固定 u 的 Patterson 函数是平移作用下的不变可观测量；其余概念（自相关、结构因子、点原子模型）kernel 未提供，属理论专用定义，已在接口中完整导出。",
+      "decision_en": "We reuse `IsInvariantObservable` from `ChemLean.Kernel.Symmetry`: `patterson_isInvariantObservable` proves that the Patterson function at fixed u is a translation-invariant observable. The remaining notions (autocorrelation, structure factor, point-atom model) are not provided by the kernel and are theory-specific definitions, fully exported in the interface."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "ρ 以单位体积电子数计；P(u) 的量纲为电子密度平方乘体积；⟨G,r⟩ 为无量纲相位，G 为倒易矢量（长度倒数）；F 与 |F|² 采用同一任意标度。",
+    "units_conventions_en": "ρ is an electron count per unit volume; P(u) has dimensions of electron-density squared times volume; ⟨G,r⟩ is a dimensionless phase with G a reciprocal vector (inverse length); F and |F|² share one arbitrary scale."
+  },
+  "limitations": {
+    "limitations_zh": "未形式化连续 L¹/L² Fourier 卷积定理；未涉及原子形状因子、热运动与实验噪声；未断言 Patterson 图对晶体结构的唯一性（相反，已给出非唯一性见证）。",
+    "limitations_en": "The continuous L¹/L² Fourier convolution theorem is not formalised; atomic form factors, thermal motion and experimental noise are not modelled; no uniqueness of crystal structure from the Patterson map is asserted (on the contrary, a non-uniqueness witness is provided)."
+  }
+}
