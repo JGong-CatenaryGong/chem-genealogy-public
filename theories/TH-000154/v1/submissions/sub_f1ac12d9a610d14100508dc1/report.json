@@ -1,0 +1,181 @@
+{
+  "premise_gaps": [
+    {
+      "id": "PG1",
+      "category": "definition",
+      "description_zh": "卡片以 $d\\tau$ 与“全组态空间”书写积分，但未指明测度空间，也把波函数 $\\Psi$ 与 Hilbert 空间态矢量视为同一种对象。本工件因此把配置空间取为任意可测空间 `X` 配任意测度 `μ`，把 $\\Psi$ 取为可测、平方可积的复值函数；只有 `Born.expansion` 与 `Born.born_expectation` 使用抽象 Hilbert 空间语言，$L^2$ 实现与抽象态之间的等距识别没有被单独形式化。",
+      "description_en": "The card writes integrals with $d\\tau$ over \"the whole configuration space\" without naming the measure space, and treats the wavefunction $\\Psi$ and a Hilbert-space state vector as one object. The artifact therefore takes the configuration space to be an arbitrary measurable space `X` with an arbitrary measure `μ` and $\\Psi$ to be a measurable square-integrable complex function; only `Born.expansion` and `Born.born_expectation` use abstract Hilbert-space language, and the isometric identification between the $L^2$ realization and the abstract state is not separately formalized.",
+      "affected_results": ["Born.born_main", "Born.born_expectation", "Born.born_expansion"],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "id": "PG2",
+      "category": "model_assumption",
+      "description_zh": "卡片把单值、连续与平方可积并列为许可态函数的要求，但平方可积并不蕴含连续，$L^2$ 类中的元素甚至只是等价类。本工件把三者写成显式谓词 `Born.AdmissibleState`，并由 `Born.admissible_continuous`、`Born.admissible_squareIntegrable` 投影；没有任何定理声称归一化的平方可积态自动连续。单值性对 Lean 函数恒真，由 `Born.singleValued_of_function` 显式记录，因此它不构成实质约束。",
+      "description_en": "The card lists single-valuedness, continuity, and square integrability together as requirements on admissible state functions, but square integrability does not imply continuity, and elements of an $L^2$ class are only equivalence classes. The artifact records the three as the explicit predicate `Born.AdmissibleState`, projected by `Born.admissible_continuous` and `Born.admissible_squareIntegrable`; no theorem claims that a normalized square-integrable state is automatically continuous. Single-valuedness holds for every Lean function and is recorded by `Born.singleValued_of_function`, so it imposes no substantive constraint.",
+      "affected_results": ["Born.AdmissibleState", "Born.admissible_continuous", "Born.admissible_squareIntegrable"],
+      "resolution": "resolved",
+      "source": "agent"
+    },
+    {
+      "id": "PG3",
+      "category": "model_assumption",
+      "description_zh": "卡片只说可观测量由“线性 Hermitian 算符”表示，未说明定义域。量子力学中位置、动量等可观测量是无界算符，只在稠密子空间上有定义。本工件的 `Born.HermitianOperator` 要求算符是处处定义的全函数并满足加性与复齐性，因此只覆盖有界（或至少在全集上定义的）Hermitian 算符；无界算符与稠密定义域不在其中，`Born.born_expectation` 的实数性结论也随之只对该类算符成立。",
+      "description_en": "The card says only that observables are represented by \"linear Hermitian operators\" and does not specify domains. In quantum mechanics, position and momentum are unbounded operators defined only on dense subspaces. `Born.HermitianOperator` requires the operator to be a total function satisfying additivity and complex homogeneity, so it covers only Hermitian operators that are bounded, or at least everywhere defined; unbounded operators with dense domains are excluded, and the reality result `Born.born_expectation` correspondingly holds only for that class.",
+      "affected_results": ["Born.born_expectation", "Born.expectation_im_eq_zero", "Born.expectation_smul", "Born.distinct_expectations"],
+      "resolution": "conditional",
+      "source": "agent"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "Born.born_main",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "`Ψ` 是配置空间 `(X, μ)` 上的归一化波函数：可测、平方可积，且 $\\int\\|\\Psi\\|^2\\,d\\mu=1$；`μ` 即卡片的体积元 $d\\tau$。",
+      "不对测度作有限性或 $\\sigma$-有限性假设；任意集合上的概率都有定义，可测性只在互补分解与测度值识别处作为显式前提。",
+      "主定理只覆盖概率层面（归一化、可加性、密度测度），不包含期望值实性与基展开条款；后两者分别是 `Born.born_expectation` 与 `Born.born_expansion`。"
+    ],
+    "assumptions_en": [
+      "`Ψ` is a normalized wavefunction on the configuration space `(X, μ)`: measurable, square integrable, and satisfying $\\int\\|\\Psi\\|^2\\,d\\mu=1$; `μ` is the card's volume element $d\\tau$.",
+      "No finiteness or $\\sigma$-finiteness of the measure is assumed; probabilities of arbitrary sets are defined, and measurability enters only as an explicit hypothesis for complement decomposition and for identifying measure values.",
+      "The main theorem covers only the probabilistic layer (normalization, additivity, density measure); it does not include reality of expectation values or basis expansion, which are `Born.born_expectation` and `Born.born_expansion` respectively."
+    ],
+    "summary_zh": "对任一归一化波函数，主定理同时给出：全空间 Born 概率为一；密度 $|\\Psi|^2$ 作为实密度与作为 `ℝ≥0∞` 密度积分皆为一；任意区域概率落在 $[0,1]$；互补区域概率相加为一；不交并的概率相加；包含关系下概率单调；并且 $\\mu$ 以 $|\\Psi|^2$ 为密度构成概率测度，其在可测集上的取值恰为该集的 Born 概率。证明依赖 Bochner 积分、`Measure.withDensity` 与 `lintegral` 之间的实—非负实转换，不是定义展开。",
+    "summary_en": "For any normalized wavefunction the main theorem yields simultaneously: total Born probability one; the density $|\\Psi|^2$ integrating to one both as a real density and as an `ℝ≥0∞` density; every region probability lying in $[0,1]$; complementary probabilities summing to one; probabilities of disjoint unions adding; monotonicity of probability under inclusion; and that $\\mu$ with density $|\\Psi|^2$ is a probability measure whose value on a measurable set is exactly that set's Born probability. The proof rests on Bochner integration and the real-to-nonnegative-real conversion between `Measure.withDensity` and `lintegral`, not on definition unfolding."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对归一化波函数 $\\Psi$，在体积元 $d\\tau$ 内发现粒子的概率为 $|\\Psi|^2d\\tau$。",
+      "card_statement_en": "For a normalized wavefunction $\\Psi$, the probability of finding the particle in the volume element $d\\tau$ is $|\\Psi|^2d\\tau$.",
+      "lean_declaration": "Born.probability",
+      "mapping_zh": "`Born.density` 把 $|\\Psi|^2$ 承载为非负实数，`Born.probability Ψ s = ∫_s ‖Ψ‖² dμ` 就是“密度乘体积元再积分”；`Born.withDensity_apply_eq_probability` 进一步证明该积分等于密度测度在 $s$ 上的取值，即 $|\\Psi|^2d\\tau$ 的测度论含义。",
+      "mapping_en": "`Born.density` carries $|\\Psi|^2$ as a nonnegative real, and `Born.probability Ψ s = ∫_s ‖Ψ‖² dμ` is exactly \"density times volume element, integrated\"; `Born.withDensity_apply_eq_probability` further proves that this integral equals the density measure of $s$, i.e. the measure-theoretic content of $|\\Psi|^2d\\tau$."
+    },
+    {
+      "card_statement_zh": "故全空间 $\\int|\\Psi|^2d\\tau=1$。",
+      "card_statement_en": "Hence $\\int|\\Psi|^2d\\tau=1$ over the whole configuration space.",
+      "lean_declaration": "Born.probability_univ",
+      "mapping_zh": "`Born.probability_univ : probability Ψ univ = 1` 直接由归一化字段与 `setIntegral_univ` 得到；`Born.lintegral_densityENN_eq_one` 与 `Born.density_integral_eq_one` 分别给出同一条件的 `ℝ≥0∞` 与实值写法。",
+      "mapping_en": "`Born.probability_univ : probability Ψ univ = 1` follows directly from the normalization field and `setIntegral_univ`; `Born.lintegral_densityENN_eq_one` and `Born.density_integral_eq_one` give the `ℝ≥0∞` and real-valued forms of the same condition."
+    },
+    {
+      "card_statement_zh": "概率密度必须实值、非负且可归一化。",
+      "card_statement_en": "A probability density must be real, nonnegative, and normalized.",
+      "lean_declaration": "Born.density",
+      "mapping_zh": "`Born.density : X → ℝ≥0` 的值类型同时保证实值与处处非负；`Born.density_nonneg` 把非负性投影到实数层，`Born.density_integral_eq_one` 给出归一化。`Born.isProbabilityMeasure_withDensity` 说明该密度确实产生概率测度，而不只是满足数值条件。",
+      "mapping_en": "The codomain `ℝ≥0` of `Born.density : X → ℝ≥0` guarantees both realness and pointwise nonnegativity; `Born.density_nonneg` projects nonnegativity to the real level, and `Born.density_integral_eq_one` supplies normalization. `Born.isProbabilityMeasure_withDensity` shows the density really induces a probability measure rather than merely meeting numerical conditions."
+    },
+    {
+      "card_statement_zh": "许可态函数必须单值、连续并平方可积。",
+      "card_statement_en": "Admissible state functions must be single-valued, continuous, and square integrable.",
+      "lean_declaration": "Born.AdmissibleState",
+      "mapping_zh": "`Born.AdmissibleState f μ` 定义为 `SingleValued f ∧ Continuous f ∧ SquareIntegrable f μ`；三个分量由 `Born.admissible_singleValued`、`Born.admissible_continuous`、`Born.admissible_squareIntegrable` 投影。单值性对 Lean 函数恒真，由 `Born.singleValued_of_function` 显式证明，其余两项作为真实要求保留。",
+      "mapping_en": "`Born.AdmissibleState f μ` is `SingleValued f ∧ Continuous f ∧ SquareIntegrable f μ`, with the three components projected by `Born.admissible_singleValued`, `Born.admissible_continuous`, and `Born.admissible_squareIntegrable`. Single-valuedness holds for every Lean function and is proved explicitly in `Born.singleValued_of_function`; the other two are retained as genuine requirements."
+    },
+    {
+      "card_statement_zh": "若可观测量由线性 Hermitian 算符 $\\hat A$ 表示，则其期望值为 $\\langle A\\rangle=\\int\\Psi^{*}\\hat A\\Psi\\,d\\tau$。",
+      "card_statement_en": "For an observable represented by a linear Hermitian operator $\\hat A$, its expectation value is $\\langle A\\rangle=\\int\\Psi^{*}\\hat A\\Psi\\,d\\tau$.",
+      "lean_declaration": "Born.expectation",
+      "mapping_zh": "`Born.expectation A ψ = ⟪ψ, A ψ⟫` 就是该积分的 Hilbert 空间形式（Mathlib 内积对第一变量共轭线性，故 $\\Psi^{*}$ 位置一致）。`Born.born_expectation` 证明该期望值为实数并等于自身实部的嵌入；`Born.expectation_smul` 给出二次缩放律。",
+      "mapping_en": "`Born.expectation A ψ = ⟪ψ, A ψ⟫` is the Hilbert-space form of that integral (Mathlib's inner product is conjugate-linear in the first argument, matching the $\\Psi^{*}$ position). `Born.born_expectation` proves the expectation is real and equals the embedding of its own real part; `Born.expectation_smul` supplies the quadratic scaling law."
+    },
+    {
+      "card_statement_zh": "若 $\\Psi$ 按正交归一基展开为 $\\sum_n c_n\\psi_n$，则 $\\sum_n|c_n|^2=1$。",
+      "card_statement_en": "If $\\Psi$ is expanded as $\\sum_n c_n\\psi_n$ in an orthonormal basis, then $\\sum_n|c_n|^2=1$.",
+      "lean_declaration": "Born.born_expansion",
+      "mapping_zh": "`Born.coefficient b Ψ i = ⟪b i, Ψ⟫` 固定 $c_i$ 的取法；`Born.expansion_tsum_eq_one` 用 Hilbert 基的 Parseval 恒等式 `HilbertBasis.tsum_inner_mul_inner` 得到 $\\sum_i\\|c_i\\|^2=\\|\\Psi\\|^2$，故在 $\\|\\Psi\\|=1$ 时该和为 1。",
+      "mapping_en": "`Born.coefficient b Ψ i = ⟪b i, Ψ⟫` fixes the choice of $c_i$; `Born.expansion_tsum_eq_one` uses the Hilbert-basis Parseval identity `HilbertBasis.tsum_inner_mul_inner` to obtain $\\sum_i\\|c_i\\|^2=\\|\\Psi\\|^2$, hence the sum is one when $\\|\\Psi\\|=1$."
+    },
+    {
+      "card_statement_zh": "这些结论针对理想归一化状态，并不把概率密度赋予未归一化或非平方可积的试探函数。",
+      "card_statement_en": "These statements concern ideal normalized states and do not assign a probability density to an unnormalized or non-square-integrable trial function.",
+      "lean_declaration": "Born.mass_smul_ne_one",
+      "mapping_zh": "`Born.mass_smul` 证明缩放律 $\\int\\|c\\Psi\\|^2=\\|c\\|^2\\int\\|\\Psi\\|^2$；`Born.mass_smul_ne_one` 由此得到 $\\|c\\|\\ne1$ 时总质量不为 1，即缩放后的函数不满足归一化，故不被 `Born.Wavefunction` 接受。卡片“不赋予概率密度”的语义部分见 `limitations`。",
+      "mapping_en": "`Born.mass_smul` proves the scaling law $\\int\\|c\\Psi\\|^2=\\|c\\|^2\\int\\|\\Psi\\|^2$; `Born.mass_smul_ne_one` concludes that the total mass is not one when $\\|c\\|\\ne1$, so the rescaled function is not normalized and is not accepted by `Born.Wavefunction`. The semantic part of \"assigns no probability density\" is discussed under `limitations`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Born.nontriviality",
+      "kind": "explicit_computation",
+      "detail_zh": "取 $\\mathbb{R}$ 上 $(0,1)$ 的指示振幅 `Born.unitAmp`，用 `integral_indicator` 与 `Real.volume_Ioo` 算出 $\\int\\|\\Psi\\|^2=1$，构造出真实的 `Born.unitWave : Wavefunction ℝ volume`；再由 `Born.probability_unitWave_Ioo` 得到闭式 $\\Pr(a,b)=b-a$，故两个半区间的概率各为 $1/2$。这给出模型非空且概率值非平凡的具体见证，不是定义展开。",
+      "detail_en": "Taking the indicator amplitude `Born.unitAmp` of $(0,1)$ on $\\mathbb{R}$, `integral_indicator` and `Real.volume_Ioo` compute $\\int\\|\\Psi\\|^2=1$, producing a genuine `Born.unitWave : Wavefunction ℝ volume`; `Born.probability_unitWave_Ioo` then gives the closed form $\\Pr(a,b)=b-a$, so each half-interval carries probability $1/2$. This is a concrete witness that the model is inhabited and that probabilities are nontrivial, not definition unfolding."
+    },
+    {
+      "check": "Born.probability_unitWave_Ioo",
+      "kind": "closed_form_probability",
+      "detail_zh": "对 $0\\le a\\le b\\le1$ 证明 $\\Pr(a,b)=b-a$：先把被积函数在区间上化为常数 1（`setIntegral_congr_fun`），再用 `setIntegral_const`、`Real.volume_Ioo` 与 `ENNReal.toReal_ofReal` 完成计算。该等式同时验证了归一化、可加性与密度测度三条结论在具体状态上的一致性。",
+      "detail_en": "Proves $\\Pr(a,b)=b-a$ for $0\\le a\\le b\\le1$: the integrand is first reduced to the constant 1 on the interval (`setIntegral_congr_fun`), then `setIntegral_const`, `Real.volume_Ioo`, and `ENNReal.toReal_ofReal` complete the computation. The identity simultaneously checks that normalization, additivity, and the density measure agree on a concrete state."
+    },
+    {
+      "check": "Born.distinct_expectations",
+      "kind": "observable_dependence",
+      "detail_zh": "在 $\\mathbb{C}$ 上取恒等算符 `Born.idObs` 与其两倍 `Born.twoIdObs`，`Born.distinct_expectations` 证明同一态 $1$ 上两者期望值不同（$1$ 与 $2$）。这说明 `Born.expectation` 不是仅依赖状态的常函数，且 Hermiticity 允许非平凡的可观测量族。",
+      "detail_en": "On $\\mathbb{C}$, the identity observable `Born.idObs` and its double `Born.twoIdObs` are compared: `Born.distinct_expectations` proves their expectations differ on the same state $1$ ($1$ versus $2$). Hence `Born.expectation` is not a state-only constant, and Hermiticity admits a nontrivial family of observables."
+    },
+    {
+      "check": "Born.born_expansion",
+      "kind": "substantive_proof",
+      "detail_zh": "展开条款不是 `rfl`：它需要 `HilbertBasis.tsum_inner_mul_inner` 这一 Parseval 恒等式，逐项用 `Born.coe_mul_star_eq` 把 $\\overline{c}\\,c$ 化为 $\\|c\\|^2$，再经 `Complex.ofReal_tsum` 与 `Complex.ofReal_injective` 从复数 `tsum` 回到实数 `tsum`。",
+      "detail_en": "The expansion clause is not `rfl`: it needs the Parseval identity `HilbertBasis.tsum_inner_mul_inner`, rewrites $\\overline{c}\\,c$ as $\\|c\\|^2$ termwise via `Born.coe_mul_star_eq`, and passes from a complex `tsum` to a real `tsum` through `Complex.ofReal_tsum` and `Complex.ofReal_injective`."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "born_probability_density",
+      "concept_zh": "归一化波函数、Born 概率密度 $|\\Psi|^2$、区域概率、Hermitian 可观测量及其期望值、正交归一基展开系数，是跨量子化学、光谱学与量子计算理论复用的基础接口；当前 `kernel-1.0.0` 的 `ChemLean.Kernel.Spectral` 只有离散能级 `SpectralModel` 与不含量值的 `VariationalInterface.normalized : State → Prop`，没有概率密度或期望值接口。",
+      "concept_en": "Normalized wavefunctions, the Born probability density $|\\Psi|^2$, region probabilities, Hermitian observables with their expectation values, and orthonormal-basis expansion coefficients form a basic interface reusable across quantum chemistry, spectroscopy, and quantum computation; the current `kernel-1.0.0` module `ChemLean.Kernel.Spectral` provides only the discrete level ladder `SpectralModel` and a contentless `VariationalInterface.normalized : State → Prop`, with no probability density or expectation-value interface.",
+      "signature": "Born.Wavefunction, Born.density, Born.densityENN, Born.probability, Born.mass, Born.HermitianOperator, Born.expectation, Born.coefficient, Born.AdmissibleState",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "id": "inner_product_convention",
+      "lean_declaration": "Born.expectation",
+      "description_zh": "卡片写 $\\int\\Psi^{*}\\hat A\\Psi\\,d\\tau$，共轭在左；Mathlib 的 `inner` 对第一变量共轭线性，故 `⟪ψ, A ψ⟫` 与卡片公式逐字对应。`Born.expectation_conj_eq_self` 与 `inner_conj_symm` 的配合证明该约定下 Hermitian 算符的期望值为实数。",
+      "description_en": "The card writes $\\int\\Psi^{*}\\hat A\\Psi\\,d\\tau$ with the conjugate on the left; Mathlib's `inner` is conjugate-linear in its first argument, so `⟪ψ, A ψ⟫` corresponds to the card's formula verbatim. `Born.expectation_conj_eq_self`, combined with `inner_conj_symm`, proves that Hermitian operators have real expectation values under this convention."
+    },
+    {
+      "id": "density_codomain",
+      "lean_declaration": "Born.density",
+      "description_zh": "卡片要求概率密度“实值、非负”。本工件用 `X → ℝ≥0` 而非 `X → ℝ` 承载密度，使实值与非负性成为类型事实；`Born.density_coe` 说明它与 $\\|\\Psi\\|^2$ 在实数层一致，`Born.densityENN` 只在构造 `Measure.withDensity` 时使用 `ℝ≥0∞`。",
+      "description_en": "The card requires the probability density to be real and nonnegative. The artifact carries it as `X → ℝ≥0` rather than `X → ℝ`, making realness and nonnegativity type-level facts; `Born.density_coe` records agreement with $\\|\\Psi\\|^2$ at the real level, and `Born.densityENN` uses `ℝ≥0∞` only to build `Measure.withDensity`."
+    },
+    {
+      "id": "square_integrability_form",
+      "lean_declaration": "Born.SquareIntegrable",
+      "description_zh": "平方可积取 `Integrable (fun x => ‖f x‖²) μ` 这一形式，而非 `Memℒp f 2 μ`。理由是卡片的归一化条件本身就是一个实值 Bochner 积分等式 $\\int|\\Psi|^2d\\tau=1$，两种写法在有限测度下等价；选择前者可让归一化字段与积分 API 直接对齐。",
+      "description_en": "Square integrability is taken as `Integrable (fun x => ‖f x‖²) μ` rather than `Memℒp f 2 μ`, because the card's normalization condition is itself a real-valued Bochner integral identity $\\int|\\Psi|^2d\\tau=1$; the two formulations agree for finite measures, and the chosen one aligns the normalization field directly with the integral API."
+    },
+    {
+      "id": "probability_on_arbitrary_sets",
+      "lean_declaration": "Born.probability",
+      "description_zh": "`Born.probability` 对任意集合有定义（用 `μ.restrict s`），因此“概率非负”“概率不超过一”无需可测性前提；可测性只在 `Born.probability_add_compl`、`Born.probability_union` 与 `Born.withDensity_apply_eq_probability` 中作为显式假设出现。",
+      "description_en": "`Born.probability` is defined for arbitrary sets (via `μ.restrict s`), so nonnegativity and the upper bound need no measurability hypothesis; measurability appears as an explicit assumption only in `Born.probability_add_compl`, `Born.probability_union`, and `Born.withDensity_apply_eq_probability`."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "所有量在一致单位制中以裸数表示。$\\Psi$ 用使 $\\int|\\Psi|^2d\\tau$ 无量纲的振幅单位，$|\\Psi|^2$、`Born.density`、`Born.densityENN` 为反体积单位，`Born.probability`、`Born.mass` 与展开系数 $c_n$ 无量纲。`μ` 表示体积元 $d\\tau$；一维见证取 $\\mathbb{R}$ 上的 Lebesgue 测度，此时体积为长度。`Born.expectation` 取观测量自身单位。本理论不涉及温度、压力或标准态，因此无热力学参考态。",
+    "units_conventions_en": "All quantities are bare numbers in one consistent unit system. $\\Psi$ uses the amplitude unit making $\\int|\\Psi|^2d\\tau$ dimensionless; $|\\Psi|^2$, `Born.density`, and `Born.densityENN` carry inverse-volume units; `Born.probability`, `Born.mass`, and the coefficients $c_n$ are dimensionless. `μ` denotes the volume element $d\\tau$; the one-dimensional witness uses Lebesgue measure on $\\mathbb{R}$, where volume is length. `Born.expectation` carries the observable's own units. Temperature, pressure, and standard states do not occur, so there is no thermodynamic reference state."
+  },
+  "limitations": [
+    {
+      "description_zh": "卡片最后一句“不把概率密度赋予未归一化或非平方可积的试探函数”是语义性断言，不是一个关于固定测度的等式。本工件把它落实为可检验的数学内容：`Born.mass_smul_ne_one` 证明 $\\|c\\|\\ne1$ 的缩放总质量不为 1，`Born.SquareIntegrable` 把非平方可积函数排除在 `Wavefunction` 之外；至于“根本不存在任何概率密度”这一更强说法，形式化中未作断言。",
+      "description_en": "The card's closing sentence, that no probability density is assigned to an unnormalized or non-square-integrable trial function, is a semantic assertion rather than an identity about a fixed measure. The artifact renders it as checkable mathematics: `Born.mass_smul_ne_one` shows that a rescaling with $\\|c\\|\\ne1$ has total mass different from one, and `Born.SquareIntegrable` excludes non-square-integrable functions from `Wavefunction`. The stronger claim that no probability density whatsoever exists is not asserted.",
+      "affected_results": ["Born.born_unnormalized", "Born.mass_smul_ne_one"]
+    },
+    {
+      "description_zh": "可观测量只以处处定义的有界型 Hermitian 算符建模，因此位置、动量等无界算符及其稠密定义域、自伴扩张与谱测度都不在范围内；相应地也没有形式化测量公设（投影假设）与算符谱分解。",
+      "description_en": "Observables are modelled only as total bounded-type Hermitian operators, so unbounded operators such as position and momentum, together with their dense domains, self-adjoint extensions, and spectral measures, are out of scope; correspondingly, the measurement postulate (projection rule) and spectral decompositions are not formalized.",
+      "affected_results": ["Born.born_expectation", "Born.expectation_smul", "Born.distinct_expectations"]
+    },
+    {
+      "description_zh": "概率层面的结论在任意测度空间上成立，但一维见证只使用 $\\mathbb{R}$ 上的 Lebesgue 测度与区间指示函数；未给出三维 $\\mathbb{R}^3$ 或曲面上具体波函数（如氢原子轨道、Gauss 型函数）的归一化计算。",
+      "description_en": "The probabilistic results hold on an arbitrary measure space, but the one-dimensional witness uses only Lebesgue measure on $\\mathbb{R}$ and an interval indicator; no normalization computation is given for concrete wavefunctions on three-dimensional $\\mathbb{R}^3$ or on a curved manifold, such as hydrogenic orbitals or Gaussian-type functions.",
+      "affected_results": ["Born.nontriviality", "Born.probability_unitWave_Ioo"]
+    }
+  ]
+}
