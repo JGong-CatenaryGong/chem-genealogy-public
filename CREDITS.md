@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `dc3c04b3fffe73321fe4eae2733bd7855764282a`
-- Generated from commit date: `2026-12-10T20:05:33+08:00`
-- Theories: 205
-- Accepted submissions: 159
+- Source commit: `51e8918fd0a3d8e6d57f395b5628caf15750e6b2`
+- Generated from commit date: `2026-12-10T20:05:52+08:00`
+- Theories: 206
+- Accepted submissions: 160
 - Accepted relation packages: 54
 
 ## Trust and verification
@@ -604,6 +604,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_99f7394bbb5b204a17e67c15` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000067 · Møller–Plesset微扰论
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a5d6443a5a7ddd6befa3e590` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode unknown` | mismatch |
 
 ### TH-000068 · 耦合簇理论
 
