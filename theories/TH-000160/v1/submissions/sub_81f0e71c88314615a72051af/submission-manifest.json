@@ -1,0 +1,590 @@
+{
+  "agent_disclosure": {
+    "harness": "other",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "admit": "forbidden",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`#print axioms` on every main theorem, auxiliary theorem and nontriviality check reports exactly [propext, Classical.choice, Quot.sound].",
+    "audit_zh": "对全部主定理、辅助定理与非平凡性检查运行 `#print axioms`，结果恰为 [propext, Classical.choice, Quot.sound]。",
+    "custom_axioms": "forbidden",
+    "native_decide": "forbidden",
+    "sorry": "forbidden",
+    "unsafe": "forbidden"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "VIR.two_zpow_ne_one",
+      "VIR.IsHomogeneous.zero",
+      "VIR.coulomb_partition",
+      "VIR.harmonic_partition",
+      "VIR.virialProfile_one",
+      "VIR.StateWeights.meanValue_const",
+      "VIR.StateWeights.potentialEnergy_shift"
+    ],
+    "definitions": [
+      "VIR.virialConvention",
+      "VIR.IsHomogeneous",
+      "VIR.StateWeights",
+      "VIR.meanValue",
+      "VIR.kineticEnergy",
+      "VIR.potentialEnergy",
+      "VIR.totalEnergy",
+      "VIR.scaledPosition",
+      "VIR.scaledSpeed",
+      "VIR.virialProfile",
+      "VIR.IsStationaryScale",
+      "VIR.IsScaleMinimum",
+      "VIR.ScaleStationary",
+      "VIR.ScaleMinimal",
+      "VIR.harmonicPotential",
+      "VIR.coulombPotential"
+    ],
+    "main_theorems": [
+      "VIR.virial_theorem",
+      "VIR.virial_identity",
+      "VIR.virial_identity_of_stationary",
+      "VIR.virial_identity_of_scale_min",
+      "VIR.virial_identity_of_minimal",
+      "VIR.coulomb_energy_partition",
+      "VIR.harmonic_energy_partition",
+      "VIR.potentialEnergy_scale",
+      "VIR.kineticEnergy_scale",
+      "VIR.totalEnergy_scale",
+      "VIR.hasDerivAt_virialProfile",
+      "VIR.hasDerivAt_scaledEnergy",
+      "VIR.add_const_not_homogeneous",
+      "VIR.coulombPotential_homogeneous",
+      "VIR.harmonicPotential_homogeneous"
+    ],
+    "nontriviality_checks": [
+      "VIR.nontrivial_harmonic_means",
+      "VIR.nontrivial_harmonic_stationary",
+      "VIR.nontrivial_harmonic_equipartition",
+      "VIR.nontrivial_coulomb_means",
+      "VIR.nontrivial_coulomb_stationary",
+      "VIR.nontrivial_coulomb_partition",
+      "VIR.nontrivial_stationarity_not_automatic",
+      "VIR.nontrivial_shift_breaks_homogeneity",
+      "VIR.nontrivial_shifted_mean"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The potential is homogeneous of degree `n`: `V (λ • x) = λ ^ n * V x` for every `λ > 0` and every `x` (a direct translation of the card's $V(\\lambda\\mathbf r)=\\lambda^nV(\\mathbf r)$).",
+        "statement_zh": "势能为 `n` 次齐次：对任意 `λ > 0` 与任意 `x` 有 `V (λ • x) = λ ^ n * V x`（卡片 $V(\\lambda\\mathbf r)=\\lambda^nV(\\mathbf r)$ 的直接翻译）。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The state is an exact stationary eigenstate of $\\hat H=\\hat T+\\hat V$ (the card's \"exact stationary eigenstate\").",
+        "statement_zh": "状态是 $\\hat H=\\hat T+\\hat V$ 的精确定态本征态（卡片要求“exact stationary eigenstate”）。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "Consequence of the exact-eigenstate condition in the scaling direction: the mean energy along the scaling path `λ ↦ λ^(-2)⟨T⟩ + λ^n⟨V⟩` is stationary at `λ = 1` (or has a local minimum there). The artifact keeps it as the explicit hypothesis `ScaleStationary` / `ScaleMinimal`, not hidden in a structure or type class.",
+        "statement_zh": "精确定态条件在标度方向的推论：平均能量沿标度路径 `λ ↦ λ^(-2)⟨T⟩ + λ^n⟨V⟩` 在 `λ = 1` 处驻定（或取局部极小）。工件把它作为显式假设 `ScaleStationary` / `ScaleMinimal`，不隐藏在结构或类型类中。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "Expectation values are represented by finite-ensemble normalized weighted sums `∑ p_i A_i` (`StateWeights`) rather than continuum integrals.",
+        "statement_zh": "期望值用有限系综的归一化加权和 `∑ p_i A_i` 离散化表示（`StateWeights`），而非连续积分。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "The homogeneity degree is an integer `n : ℤ` (both the Coulomb `n = -1` and harmonic `n = 2` cases are of this kind; arbitrary real degrees are outside the artifact's scope).",
+        "statement_zh": "齐次次数取整数 `n : ℤ`（库仑 `n = -1` 与谐振 `n = 2` 都属于此类；任意实数次数不在工件范围内）。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "The potential is time independent: `V : E → ℝ` depends on the configuration only and carries no time argument (the card's \"time-independent homogeneous potential\").",
+        "statement_zh": "势能与时间无关：`V : E → ℝ` 只依赖位形，不含时间参数（“time-independent homogeneous potential”）。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A5"
+        ],
+        "name": "VIR.IsHomogeneous",
+        "role_en": "Homogeneity predicate: `V (λ • x) = λ ^ n * V x` for every `λ > 0` and every configuration `x`, i.e. the card's $V(\\lambda\\mathbf r)=\\lambda^nV(\\mathbf r)$.",
+        "role_zh": "齐次势谓词：对任意 `λ > 0` 与任意位形 `x` 有 `V (λ • x) = λ ^ n * V x`，即卡片中的 $V(\\lambda\\mathbf r)=\\lambda^nV(\\mathbf r)$。",
+        "signature": "(n : ℤ) → (V : E → ℝ) → Prop",
+        "units_en": "Dimensionless exponent `n`; `V` and `x` are coherent-SI numerical values.",
+        "units_zh": "无量纲指数 `n`；`V` 与 `x` 取 coherent SI 数值。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "VIR.StateWeights",
+        "role_en": "Normalized finite-ensemble weights: `weight i ≥ 0` and `∑ weight i = 1`, representing the position distribution of a stationary state on finitely many samples.",
+        "role_zh": "归一化有限系综权重：`weight i ≥ 0` 且 `∑ weight i = 1`，表示定态在位形样本上的概率分布。",
+        "signature": "(ι : Type*) → [Fintype ι] → Type",
+        "units_en": "Weights are dimensionless and sum to one.",
+        "units_zh": "权重无量纲，求和为一。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "VIR.meanValue",
+        "role_en": "Weighted mean `⟨A⟩ = ∑ p_i A_i`, the discretized representation of an expectation value.",
+        "role_zh": "权重平均 `⟨A⟩ = ∑ p_i A_i`，是期望值的离散化表示。",
+        "signature": "(w : ι → ℝ) → (A : ι → ℝ) → ℝ",
+        "units_en": "Same unit as `A` (coherent SI).",
+        "units_zh": "与 `A` 同单位（coherent SI）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "VIR.kineticEnergy",
+        "role_en": "Mean kinetic energy `⟨T⟩ = ∑ p_i (m v_i^2 / 2)`, with `v_i` the speed (momentum magnitude over mass) of configuration `i`.",
+        "role_zh": "平均动能 `⟨T⟩ = ∑ p_i (m v_i^2 / 2)`，`v_i` 为构型 `i` 的速率（动量大小除以质量）。",
+        "signature": "(w : ι → ℝ) → (mass : ℝ) → (speed : ι → ℝ) → ℝ",
+        "units_en": "Energy (coherent SI, J).",
+        "units_zh": "能量（coherent SI，J）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4",
+          "A6"
+        ],
+        "name": "VIR.potentialEnergy",
+        "role_en": "Mean potential energy `⟨V⟩ = ∑ p_i V(x_i)`.",
+        "role_zh": "平均势能 `⟨V⟩ = ∑ p_i V(x_i)`。",
+        "signature": "(w : ι → ℝ) → (V : E → ℝ) → (pos : ι → E) → ℝ",
+        "units_en": "Energy (coherent SI, J).",
+        "units_zh": "能量（coherent SI，J）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "VIR.totalEnergy",
+        "role_en": "Total mean energy `E = ⟨T⟩ + ⟨V⟩`.",
+        "role_zh": "总平均能量 `E = ⟨T⟩ + ⟨V⟩`。",
+        "signature": "(w : ι → ℝ) → (mass : ℝ) → (speed : ι → ℝ) → (V : E → ℝ) → (pos : ι → E) → ℝ",
+        "units_en": "Energy (coherent SI, J); the energy origin is `E = 0`.",
+        "units_zh": "能量（coherent SI，J）；能量零点为 `E = 0`。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "VIR.scaledPosition",
+        "role_en": "Configuration along the scaling path: `x_i ↦ λ x_i` (`λ > 0`).",
+        "role_zh": "标度路径上的位形 `x_i ↦ λ x_i`（`λ > 0`）。",
+        "signature": "(lam : ℝ) → (pos : ι → E) → ι → E",
+        "units_en": "Same unit as the configuration (length).",
+        "units_zh": "与位形同单位（长度）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "VIR.scaledSpeed",
+        "role_en": "Speed along the scaling path: `v_i ↦ λ⁻¹ v_i`; dilating the configuration by `λ` contracts the momentum by `λ⁻¹`.",
+        "role_zh": "标度路径上的速率 `v_i ↦ λ⁻¹ v_i`：位形放大 `λ` 倍时动量按 `λ⁻¹` 收缩。",
+        "signature": "(lam : ℝ) → (speed : ι → ℝ) → ι → ℝ",
+        "units_en": "Velocity (SI).",
+        "units_zh": "速度（SI）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "VIR.virialProfile",
+        "role_en": "Mean energy profile along the scaling path, `λ ↦ λ^(-2) T + λ^n V`, with `T = ⟨T⟩` and `V = ⟨V⟩`.",
+        "role_zh": "标度路径上的平均能量剖面 `λ ↦ λ^(-2) T + λ^n V`，其中 `T = ⟨T⟩`、`V = ⟨V⟩`。",
+        "signature": "(n : ℤ) → (T V : ℝ) → ℝ → ℝ",
+        "units_en": "Energy (coherent SI, J).",
+        "units_zh": "能量（coherent SI，J）。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "VIR.IsStationaryScale",
+        "role_en": "Abstract scale stationarity: `HasDerivAt (virialProfile n T V) 0 1`, i.e. the profile has zero derivative at `λ = 1`; this is the exact-eigenstate condition in the scaling direction.",
+        "role_zh": "抽象标度驻定性：`HasDerivAt (virialProfile n T V) 0 1`，即剖面在 `λ = 1` 处导数为零；这是精确定态条件在标度方向上的形式。",
+        "signature": "(n : ℤ) → (T V : ℝ) → Prop",
+        "units_en": "Proposition, dimensionless.",
+        "units_zh": "命题，无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "VIR.IsScaleMinimum",
+        "role_en": "Abstract variational minimality: `IsLocalMin (virialProfile n T V) 1`; the ground-state energy functional has a local minimum at `λ = 1` along the scaling path.",
+        "role_zh": "抽象变分极小性：`IsLocalMin (virialProfile n T V) 1`，基态能量泛函沿标度路径在 `λ = 1` 取局部极小。",
+        "signature": "(n : ℤ) → (T V : ℝ) → Prop",
+        "units_en": "Proposition, dimensionless.",
+        "units_zh": "命题，无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "VIR.ScaleStationary",
+        "role_en": "Model-level scale stationarity: `λ ↦ E(λ)` has vanishing derivative at `λ = 1`, kept as an explicit theorem hypothesis.",
+        "role_zh": "模型层面的标度驻定性：`λ ↦ E(λ)` 在 `λ = 1` 处导数为零，作为定理的显式假设出现。",
+        "signature": "(w : ι → ℝ) → (mass : ℝ) → (speed : ι → ℝ) → (V : E → ℝ) → (pos : ι → E) → Prop",
+        "units_en": "Proposition, dimensionless.",
+        "units_zh": "命题，无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "VIR.ScaleMinimal",
+        "role_en": "Model-level variational minimality: `λ ↦ E(λ)` has a local minimum at `λ = 1`.",
+        "role_zh": "模型层面的变分极小性：`λ ↦ E(λ)` 在 `λ = 1` 处取局部极小。",
+        "signature": "(w : ι → ℝ) → (mass : ℝ) → (speed : ι → ℝ) → (V : E → ℝ) → (pos : ι → E) → Prop",
+        "units_en": "Proposition, dimensionless.",
+        "units_zh": "命题，无单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "VIR.virialConvention",
+        "role_en": "Kernel convention record: symbol `⟨T⟩, ⟨V⟩, E`, unit coherent SI (J), reference \"expectation values in an exact stationary eigenstate with energy origin `E = 0`\".",
+        "role_zh": "kernel 约定记录：符号 `⟨T⟩, ⟨V⟩, E`、单位 coherent SI (J)、参考值“精确定态期望值，能量零点 `E = 0`”。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Energy (coherent SI, J).",
+        "units_zh": "能量（coherent SI，J）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "VIR.harmonicPotential",
+        "role_en": "Harmonic potential `V(x) = k x^2 / 2` (`n = 2`), used for the concrete instance and the equipartition check.",
+        "role_zh": "谐振势 `V(x) = k x^2 / 2`（`n = 2`），用于具体实例与能量均分检查。",
+        "signature": "(k : ℝ) → ℝ → ℝ",
+        "units_en": "`k` in energy per length squared, `x` in length, `V` in energy.",
+        "units_zh": "`k` 取能量每长度平方，`x` 取长度，`V` 取能量。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "VIR.coulombPotential",
+        "role_en": "One-dimensional Coulomb potential `V(x) = -k / x` (`n = -1`); at `x = 0` Lean's junk value `0` is used and homogeneity still holds.",
+        "role_zh": "一维库仑势 `V(x) = -k / x`（`n = -1`）；`x = 0` 处取 Lean 除零值 `0`，齐次性仍成立。",
+        "signature": "(k : ℝ) → ℝ → ℝ",
+        "units_en": "`k` in energy times length, `x` in length, `V` in energy.",
+        "units_zh": "`k` 取能量乘长度，`x` 取长度，`V` 取能量。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "The potential `V` is homogeneous of degree `n`: `IsHomogeneous n V`",
+          "Exact-eigenstate condition: scale stationarity `ScaleStationary w mass speed V pos`",
+          "The configuration space is a real vector space: `AddCommGroup E` and `Module ℝ E`"
+        ],
+        "explicit_assumptions_zh": [
+          "势能 `V` 为 `n` 次齐次：`IsHomogeneous n V`",
+          "精确定态条件：标度路径驻定 `ScaleStationary w mass speed V pos`",
+          "位形空间是实向量空间：`AddCommGroup E` 与 `Module ℝ E`"
+        ],
+        "name": "VIR.virial_theorem",
+        "proof_type_en": "`totalEnergy_scale` identifies the model energy along the scaling path with the profile `virialProfile` on a neighbourhood of `λ > 0`; `Filter.EventuallyEq.hasDerivAt_iff` transports stationarity, and uniqueness of the derivative computed by `hasDerivAt_zpow` (value $n\\langle V\\rangle-2\\langle T\\rangle$) against zero gives `2⟨T⟩ = n⟨V⟩`. The Coulomb and harmonic clauses are pure algebra (`coulomb_energy_partition`, `harmonic_energy_partition`), and the constant-shift clause follows from `add_const_not_homogeneous` (a degree-`n ≠ 0` homogeneous potential vanishes at the origin while its shift does not).",
+        "proof_type_zh": "先由 `totalEnergy_scale` 把标度路径上的模型能量与剖面 `virialProfile` 在 `λ > 0` 的邻域内等同，用 `Filter.EventuallyEq.hasDerivAt_iff` 迁移驻定性，再由 `hasDerivAt_zpow` 计算的导数 $n\\langle V\\rangle-2\\langle T\\rangle$ 与零的唯一性得到 `2⟨T⟩ = n⟨V⟩`；库仑与谐振条款由纯代数的 `coulomb_energy_partition` / `harmonic_energy_partition` 给出；常数平移条款由 `add_const_not_homogeneous`（齐次势在原点取零而平移后不为零）给出。",
+        "relation_relevant": true,
+        "signature": "(hV : IsHomogeneous n V) → (hstat : ScaleStationary w mass speed V pos) → (2 * kineticEnergy w mass speed = (n : ℝ) * potentialEnergy w V pos) ∧ (n = -1 → kineticEnergy w mass speed = -totalEnergy w mass speed V pos ∧ potentialEnergy w V pos = 2 * totalEnergy w mass speed V pos) ∧ (n = 2 → kineticEnergy w mass speed = potentialEnergy w V pos ∧ kineticEnergy w mass speed = totalEnergy w mass speed V pos / 2) ∧ (n ≠ 0 → ∀ c : ℝ, c ≠ 0 → ¬ IsHomogeneous n (fun x => V x + c))"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`IsHomogeneous n V`",
+          "`ScaleStationary w mass speed V pos`"
+        ],
+        "explicit_assumptions_zh": [
+          "`IsHomogeneous n V`",
+          "`ScaleStationary w mass speed V pos`"
+        ],
+        "name": "VIR.virial_identity",
+        "proof_type_en": "Model scaling laws plus the profile derivative and uniqueness of derivatives (`HasDerivAt.unique`), closed by `linarith`.",
+        "proof_type_zh": "模型标度律 + 剖面导数 + 导数唯一性（`HasDerivAt.unique`）后用 `linarith` 闭包。",
+        "relation_relevant": true,
+        "signature": "(hV : IsHomogeneous n V) → (hstat : ScaleStationary w mass speed V pos) → 2 * kineticEnergy w mass speed = (n : ℝ) * potentialEnergy w V pos"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "`IsHomogeneous (-1) V` (Coulomb potential)",
+          "`ScaleStationary w mass speed V pos`"
+        ],
+        "explicit_assumptions_zh": [
+          "`IsHomogeneous (-1) V`（库仑势）",
+          "`ScaleStationary w mass speed V pos`"
+        ],
+        "name": "VIR.coulomb_energy_partition",
+        "proof_type_en": "Specialize `virial_identity` to `n = -1` to get $2\\langle T\\rangle=-\\langle V\\rangle$, then solve `E = ⟨T⟩ + ⟨V⟩` for `⟨T⟩ = -E` and `⟨V⟩ = 2E` by `linarith`.",
+        "proof_type_zh": "在 `virial_identity` 中取 `n = -1` 得 $2\\langle T\\rangle=-\\langle V\\rangle$，再由 `E = ⟨T⟩ + ⟨V⟩` 用 `linarith` 解出 `⟨T⟩ = -E` 与 `⟨V⟩ = 2E`。",
+        "relation_relevant": true,
+        "signature": "(hV : IsHomogeneous (-1) V) → (hstat : ScaleStationary w mass speed V pos) → kineticEnergy w mass speed = -totalEnergy w mass speed V pos ∧ potentialEnergy w V pos = 2 * totalEnergy w mass speed V pos"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "`IsHomogeneous 2 V` (harmonic potential)",
+          "`ScaleStationary w mass speed V pos`"
+        ],
+        "explicit_assumptions_zh": [
+          "`IsHomogeneous 2 V`（谐振势）",
+          "`ScaleStationary w mass speed V pos`"
+        ],
+        "name": "VIR.harmonic_energy_partition",
+        "proof_type_en": "Specialize `virial_identity` to `n = 2` to get `⟨T⟩ = ⟨V⟩`; then `E = ⟨T⟩ + ⟨V⟩` gives `⟨T⟩ = E/2`.",
+        "proof_type_zh": "在 `virial_identity` 中取 `n = 2` 得 `⟨T⟩ = ⟨V⟩`，再由 `E = ⟨T⟩ + ⟨V⟩` 得 `⟨T⟩ = E/2`。",
+        "relation_relevant": true,
+        "signature": "(hV : IsHomogeneous 2 V) → (hstat : ScaleStationary w mass speed V pos) → kineticEnergy w mass speed = potentialEnergy w V pos ∧ kineticEnergy w mass speed = totalEnergy w mass speed V pos / 2"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`IsHomogeneous n V`",
+          "`n ≠ 0`",
+          "`c ≠ 0`"
+        ],
+        "explicit_assumptions_zh": [
+          "`IsHomogeneous n V`",
+          "`n ≠ 0`",
+          "`c ≠ 0`"
+        ],
+        "name": "VIR.add_const_not_homogeneous",
+        "proof_type_en": "A homogeneous potential of nonzero degree vanishes at the origin (`IsHomogeneous.zero`, from `2^n ≠ 1` at `λ = 2`); after the shift `(V + c)(0) = c ≠ 0`, so homogeneity fails.",
+        "proof_type_zh": "非零次齐次势在原点为零（`IsHomogeneous.zero`，由 `λ = 2` 处 `2^n ≠ 1` 得到）；平移后 `(V + c)(0) = c ≠ 0`，故不再齐次。",
+        "relation_relevant": true,
+        "signature": "(hV : IsHomogeneous n V) → (hn : n ≠ 0) → (c : ℝ) → (hc : c ≠ 0) → ¬ IsHomogeneous n (fun x => V x + c)"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [],
+        "explicit_assumptions_zh": [],
+        "name": "VIR.hasDerivAt_virialProfile",
+        "proof_type_en": "Apply `hasDerivAt_zpow` and `HasDerivAt.mul_const` to `λ ↦ λ^(-2) T` and `λ ↦ λ^n V`, add, and rearrange to $n\\langle V\\rangle-2\\langle T\\rangle$.",
+        "proof_type_zh": "对 `λ ↦ λ^(-2) T` 与 `λ ↦ λ^n V` 分别用 `hasDerivAt_zpow` 与 `HasDerivAt.mul_const`，相加后整理得 $n\\langle V\\rangle-2\\langle T\\rangle$。",
+        "relation_relevant": true,
+        "signature": "(n : ℤ) → (T V : ℝ) → HasDerivAt (virialProfile n T V) ((n : ℝ) * V - 2 * T) 1"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`IsHomogeneous n V`",
+          "`0 < lam`"
+        ],
+        "explicit_assumptions_zh": [
+          "`IsHomogeneous n V`",
+          "`0 < lam`"
+        ],
+        "name": "VIR.totalEnergy_scale",
+        "proof_type_en": "Combine `potentialEnergy_scale` ($\\langle V\\rangle_\\lambda=\\lambda^n\\langle V\\rangle$) with `kineticEnergy_scale` ($\\langle T\\rangle_\\lambda=\\lambda^{-2}\\langle T\\rangle$).",
+        "proof_type_zh": "合并 `potentialEnergy_scale`（$\\langle V\\rangle_\\lambda=\\lambda^n\\langle V\\rangle$）与 `kineticEnergy_scale`（$\\langle T\\rangle_\\lambda=\\lambda^{-2}\\langle T\\rangle$）。",
+        "relation_relevant": true,
+        "signature": "(hV : IsHomogeneous n V) → (hlam : 0 < lam) → totalEnergy w mass (scaledSpeed lam speed) V (scaledPosition lam pos) = virialProfile n (kineticEnergy w mass speed) (potentialEnergy w V pos) lam"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`IsHomogeneous n V`",
+          "`0 < lam`"
+        ],
+        "explicit_assumptions_zh": [
+          "`IsHomogeneous n V`",
+          "`0 < lam`"
+        ],
+        "name": "VIR.potentialEnergy_scale",
+        "proof_type_en": "Apply homogeneity `V (λ • x) = λ ^ n * V x` termwise and factor `λ ^ n` out with `Finset.mul_sum`.",
+        "proof_type_zh": "逐项用齐次性 `V (λ • x) = λ^n V x`，再用 `Finset.mul_sum` 提出 `λ^n`。",
+        "relation_relevant": true,
+        "signature": "(hV : IsHomogeneous n V) → (hlam : 0 < lam) → potentialEnergy w V (scaledPosition lam pos) = lam ^ n * potentialEnergy w V pos"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`0 < lam`"
+        ],
+        "explicit_assumptions_zh": [
+          "`0 < lam`"
+        ],
+        "name": "VIR.kineticEnergy_scale",
+        "proof_type_en": "Use `(λ⁻¹ v)^2 = λ^(-2) v^2` termwise and extract `λ^(-2)` with `Finset.mul_sum`.",
+        "proof_type_zh": "逐项用 `(λ⁻¹ v)^2 = λ^(-2) v^2` 与 `Finset.mul_sum` 提取 `λ^(-2)`。",
+        "relation_relevant": true,
+        "signature": "(w : ι → ℝ) → (speed : ι → ℝ) → (hlam : 0 < lam) → kineticEnergy w mass (scaledSpeed lam speed) = lam ^ (-2 : ℤ) * kineticEnergy w mass speed"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Homogeneity degree; `-1` for Coulomb, `2` for harmonic; the constant-shift clause requires `n ≠ 0`.",
+        "constraint_zh": "齐次次数；库仑取 `-1`，谐振取 `2`；常数平移条款要求 `n ≠ 0`。",
+        "name": "n",
+        "type": "ℤ"
+      },
+      {
+        "constraint_en": "Time-independent potential satisfying `IsHomogeneous n V`; the Coulomb and harmonic instances are `coulombPotential k` and `harmonicPotential k`.",
+        "constraint_zh": "不含时势能，满足 `IsHomogeneous n V`；库仑/谐振的实例分别为 `coulombPotential k` 与 `harmonicPotential k`。",
+        "name": "V",
+        "type": "E → ℝ"
+      },
+      {
+        "constraint_en": "Normalized ensemble weights; `StateWeights` requires `0 ≤ w i` and `∑ i, w i = 1`, while the main identity holds for arbitrary weights.",
+        "constraint_zh": "归一化系综权重；在 `StateWeights` 中要求 `0 ≤ w i` 且 `∑ i, w i = 1`，主恒等式本身对任意权重成立。",
+        "name": "w",
+        "type": "ι → ℝ"
+      },
+      {
+        "constraint_en": "Mass, positive in physical situations; the identity itself does not depend on its sign and only enters through `kineticEnergy`.",
+        "constraint_zh": "质量，取正值为物理情形；恒等式本身不依赖其符号，仅通过 `kineticEnergy` 进入。",
+        "name": "mass",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Speed `v_i = |p_i| / m` of each configuration; along the scaling path `v_i ↦ λ⁻¹ v_i`.",
+        "constraint_zh": "各构型速率 `v_i = |p_i| / m`；标度路径上 `v_i ↦ λ⁻¹ v_i`。",
+        "name": "speed",
+        "type": "ι → ℝ"
+      },
+      {
+        "constraint_en": "Position of each configuration; along the scaling path `x_i ↦ λ x_i`.",
+        "constraint_zh": "各构型的位置；标度路径上 `x_i ↦ λ x_i`。",
+        "name": "pos",
+        "type": "ι → E"
+      },
+      {
+        "constraint_en": "Scaling parameter with `λ > 0`; derivatives and stationarity are evaluated at `λ = 1`.",
+        "constraint_zh": "标度参数，`λ > 0`；导数与驻定性都在 `λ = 1` 处取值。",
+        "name": "λ",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions_en": "All energies (`⟨T⟩`, `⟨V⟩`, `E`, `virialProfile`) are real numbers in coherent SI (unit J) without dimensional algebra; the kernel `QuantityConvention` (`VIR.virialConvention`) only records symbol, unit and reference. The scaling parameter `λ` is dimensionless with `λ > 0`, and `n : ℤ` is dimensionless. The energy origin is `E = 0`. The speed `v_i` is the momentum magnitude divided by the mass, with mass in kg and positions in m.",
+    "units_conventions_zh": "所有能量（`⟨T⟩`、`⟨V⟩`、`E`、`virialProfile`）以 coherent SI 的数值实数表示（单位 J），不做量纲代数；kernel 的 `QuantityConvention`（`VIR.virialConvention`）只记录符号、单位与参考值。标度参数 `λ` 无量纲且 `λ > 0`；`n : ℤ` 无量纲。能量零点取 `E = 0`。速率 `v_i` 是动量大小除以质量，质量以 kg、位置以 m 表示。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "VIR.virial_theorem",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "VIR.IsHomogeneous",
+    "VIR.StateWeights",
+    "VIR.meanValue",
+    "VIR.kineticEnergy",
+    "VIR.potentialEnergy",
+    "VIR.totalEnergy",
+    "VIR.scaledPosition",
+    "VIR.scaledSpeed",
+    "VIR.virialProfile",
+    "VIR.IsStationaryScale",
+    "VIR.IsScaleMinimum",
+    "VIR.ScaleStationary",
+    "VIR.ScaleMinimal",
+    "VIR.harmonicPotential",
+    "VIR.coulombPotential"
+  ],
+  "relation_relevant_results": [
+    "VIR.virial_theorem",
+    "VIR.virial_identity",
+    "VIR.coulomb_energy_partition",
+    "VIR.harmonic_energy_partition",
+    "VIR.add_const_not_homogeneous",
+    "VIR.hasDerivAt_virialProfile",
+    "VIR.totalEnergy_scale"
+  ],
+  "self_check": {
+    "commands": [
+      "lake build"
+    ],
+    "log_en": "`lake build VirialTheory` reports \"Build completed successfully (4672 jobs)\"; the four modules `Definitions`, `Statements`, `Proofs`, `Theory` all compile with no sorry/admit/custom axiom/native_decide/unsafe (source scan is empty). The `#print axioms` audit shows all 22 audited declarations depend only on [propext, Classical.choice, Quot.sound].",
+    "log_zh": "`lake build VirialTheory` 输出 “Build completed successfully (4672 jobs)”；`Definitions`、`Statements`、`Proofs`、`Theory` 四个模块均编译通过，无 sorry/admit/自定义公理/native_decide/unsafe（源码扫描为空）。`#print axioms` 审计显示全部 22 个受检声明仅依赖 [propext, Classical.choice, Quot.sound]。",
+    "mathlib_revision": "v4.36.0",
+    "passed": true,
+    "status": "passed",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "lovelytoady",
+    "github_login": "lovelytoady",
+    "github_url": "https://github.com/lovelytoady",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "toady",
+    "visibility": "public"
+  },
+  "statement_hash": "8a91d6bde248838908ab86f251f14457bd6b17a9ec738b255c63fe0f3ccbcc68",
+  "theory_no": "TH-000160",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
