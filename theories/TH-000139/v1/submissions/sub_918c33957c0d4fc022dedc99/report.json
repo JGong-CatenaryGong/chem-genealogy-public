@@ -1,0 +1,218 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把 $S(t)=\\Pr(T>t)$ 读作生存函数，却没有把「概率值域上界 $S(t)\\le 1$」列入前提清单。只假设 $[0,\\infty)$ 上的连续性、全支撑 $S(t)>0$ 与无记忆方程并不足以定出风险率的符号：$S(t)=e^{ct}$（$c>0$）同样满足这三条，却对应 $\\lambda<0$ 的增长型「生存函数」。本工件把 $S(t)\\le1$ 作为 `MemFree.SurvivalLaw.prob_le_one` 字段显式保留（而非藏在结构里不导出：`MemFree.SurvivalLaw.apply_le_one`、`MemFree.SurvivalLaw.apply_mono` 把它投影出来），主定理中的 $\\lambda\\ge0$ 依赖它。",
+      "description_en": "The card reads $S(t)=\\Pr(T>t)$ as a survival function but does not list the probability bound $S(t)\\le 1$ among its premises. Continuity on $[0,\\infty)$, full support $S(t)>0$ and the memoryless equation alone do not fix the sign of the rate: $S(t)=e^{ct}$ with $c>0$ satisfies all three and corresponds to $\\lambda<0$. This artifact keeps $S(t)\\le 1$ as the explicit field `MemFree.SurvivalLaw.prob_le_one` (projected back out by `MemFree.SurvivalLaw.apply_le_one` and `MemFree.SurvivalLaw.apply_mono`, never hidden), and the $\\lambda\\ge0$ half of the main theorem depends on it.",
+      "affected_results": [
+        "MemFree.unique_exponential",
+        "MemFree.unique_exponential_of_hypotheses",
+        "MemFree.logSurvival_nonneg",
+        "MemFree.SurvivalLaw.apply_mono",
+        "MemFree.lambda_pos_of_proper"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片称「完整支撑进一步要求 $\\lambda>0$」，但在只假设连续性、正性与无记忆性时，$\\lambda=0$（即 $S\\equiv1$）也是一致的解；$\\lambda>0$ 需要额外的正规性（非退化）条件，即该寿命分布是正规概率分布而不是无限寿命。本工件把它形式化为`MemFree.ProperLifetimeStatement L`（存在 $t_0>0$ 使 $S(t_0)<1$），并另行证明二分法 `MemFree.lambda_zero_iff`：$\\lambda=0\\iff S\\equiv1$。因此 $\\lambda>0$ 只作为 `MemFree.lambda_pos_of_proper` 的条件结论出现，主定理只断言 $\\lambda\\ge0$。",
+      "description_en": "The card asserts that 'full support further forces $\\lambda>0$', but with only continuity, positivity and the memoryless equation the case $\\lambda=0$ (i.e. $S\\equiv1$) is a consistent solution; $\\lambda>0$ needs an extra properness (non-degeneracy) hypothesis, namely that the lifetime law is a genuine probability law rather than the improper infinite lifetime. This artifact formalises that as `MemFree.ProperLifetimeStatement L` (there is $t_0>0$ with $S(t_0)<1$) and proves the dichotomy `MemFree.lambda_zero_iff`: $\\lambda=0\\iff S\\equiv1$. Consequently $\\lambda>0$ appears only as the conditional statement `MemFree.lambda_pos_of_proper`, while the main theorem asserts $\\lambda\\ge0$.",
+      "affected_results": [
+        "MemFree.lambda_zero_iff",
+        "MemFree.lambda_pos_of_proper",
+        "MemFree.survival_eq_one_of_logSurvival_one_eq_zero"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片使用「密度 $f(t)$」与「风险率 $f(t)/S(t)$」，但在仅有连续性假设的模型类中 $S$ 未必可微，也未必是某个密度的积分。本工件把风险率定义为导数形式 $h(t)=-S'(t)/S(t)$（`MemFree.hazardRate`），把密度定义为 $f(t)=\\lambda e^{-\\lambda t}$（`MemFree.expDensity`），并且只在指数族上证明 $f=-S'$（`MemFree.expSurvival_hasDerivAt`）与 $f/S=\\lambda$（`MemFree.hazard_constant`）；对一般生存函数不作任何密度断言。",
+      "description_en": "The card speaks of 'the density $f(t)$' and 'the hazard rate $f(t)/S(t)$', but in a model class that only assumes continuity $S$ need not be differentiable and need not be the integral of a density. This artifact defines the hazard rate in derivative form, $h(t)=-S'(t)/S(t)$ (`MemFree.hazardRate`), defines the density as $f(t)=\\lambda e^{-\\lambda t}$ (`MemFree.expDensity`), and proves $f=-S'$ (`MemFree.expSurvival_hasDerivAt`) and $f/S=\\lambda$ (`MemFree.hazard_constant`) only for the exponential family; no density claim is made for a general survival function.",
+      "affected_results": [
+        "MemFree.hazard_constant",
+        "MemFree.hazardRate_expSurvival",
+        "MemFree.expSurvival_hasDerivAt",
+        "MemFree.expDensity_eq_mul_survival"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "「连续」解释为在 $[0,\\infty)$ 上的连续性（`ContinuousOn S (Set.Ici 0)`），而不是全实轴连续。这与卡片「$T$ 定义在 $[0,\\infty)$ 上」的表述一致：半直线之外的取值不参与任何定义或结论，因此这一约定不改变定理内容。",
+      "description_en": "'Continuous' is read as continuity on $[0,\\infty)$ (`ContinuousOn S (Set.Ici 0)`), not on the whole real line. This matches the card's '$T$ is defined on $[0,\\infty)$': values off the half-line enter no definition or statement, so the convention does not change the theorem.",
+      "affected_results": [
+        "MemFree.unique_exponential",
+        "MemFree.additive_continuous_linear",
+        "MemFree.logSurvival_continuousOn"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "MemFree.unique_exponential",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "`L.cont : ContinuousOn L.S (Set.Ici 0)`：$S$ 在 $[0,\\infty)$ 上连续（卡片假设 A1）。",
+      "`L.pos : ∀ t, 0 ≤ t → 0 < L.S t`：完整支撑，$S(t)=\\Pr(T>t)>0$（卡片假设 A2）。",
+      "`L.memoryless : ∀ s t, 0 ≤ s → 0 ≤ t → L.S (s+t) = L.S s * L.S t`：无记忆方程（卡片假设 A4）。",
+      "`L.prob_le_one : ∀ t, 0 ≤ t → L.S t ≤ 1`：概率值域上界，卡片未列出，作为结构字段显式保留（缺口 A3，由 `MemFree.SurvivalLaw.apply_le_one` 投影）。"
+    ],
+    "assumptions_en": [
+      "`L.cont : ContinuousOn L.S (Set.Ici 0)`: $S$ is continuous on $[0,\\infty)$ (card assumption A1).",
+      "`L.pos : ∀ t, 0 ≤ t → 0 < L.S t`: full support, $S(t)=\\Pr(T>t)>0$ (card assumption A2).",
+      "`L.memoryless : ∀ s t, 0 ≤ s → 0 ≤ t → L.S (s+t) = L.S s * L.S t`: the memoryless equation (card assumption A4).",
+      "`L.prob_le_one : ∀ t, 0 ≤ t → L.S t ≤ 1`: probability bound, not listed by the card, kept as an explicit field (gap A3, projected by `MemFree.SurvivalLaw.apply_le_one`)."
+    ],
+    "summary_zh": "对任一满足上述条件的生存函数，存在唯一的 $\\lambda\\ge0$ 使 $S(t)=e^{-\\lambda t}$：经 $g=-\\ln S$ 化为 Cauchy 方程 $g(s+t)=g(s)+g(t)$，再用 `MemFree.additive_continuous_linear` （半直线上连续可加即线性）得到 $g(t)=t\\,g(1)$，最后取指数并证明速率唯一。主定理的证明不是定义展开：其核心是非平凡的连续性线性化引理。",
+    "summary_en": "For every survival function satisfying the hypotheses there is a unique $\\lambda\\ge0$ with $S(t)=e^{-\\lambda t}$: the log-survival $g=-\\ln S$ turns memorylessness into Cauchy's equation $g(s+t)=g(s)+g(t)$, `MemFree.additive_continuous_linear` (continuous additive on the half-line implies linear) gives $g(t)=t\\,g(1)$, and exponentiating yields the claim with a unique rate. The proof is not a definition unfolding: its core is the non-trivial linearisation lemma."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "$T$ 是定义在 $[0,\\infty)$ 上的连续寿命随机变量，$S(t)=\\Pr(T>t)>0$ 对所有有限 $t$ 成立。",
+      "card_statement_en": "$T$ is a continuous lifetime on $[0,\\infty)$ with survival function $S(t)=\\Pr(T>t)>0$ for all finite $t$.",
+      "lean_declaration": "MemFree.unique_exponential_of_hypotheses",
+      "mapping_zh": "该定理把连续性 `hcont`、全支撑 `hpos`、无记忆方程 `hmem` 与概率上界 `hle` 逐条写成显式假设，再调用结构版主定理，保证没有前提藏在 `SurvivalLaw` 里。",
+      "mapping_en": "The theorem states continuity `hcont`, full support `hpos`, the memoryless equation `hmem` and the probability bound `hle` as explicit hypotheses and then invokes the structure version, so no assumption stays hidden inside `SurvivalLaw`."
+    },
+    {
+      "card_statement_zh": "无记忆性：任意 $s,t\\ge0$ 有 $S(s+t)=S(s)S(t)$。",
+      "card_statement_en": "Memorylessness: $S(s+t)=S(s)S(t)$ for all $s,t\\ge0$.",
+      "lean_declaration": "MemFree.SurvivalLaw.memoryless",
+      "mapping_zh": "即结构字段 `MemFree.SurvivalLaw.memoryless`；逆向（指数族满足它）由 `MemFree.expSurvival_add` 证明。",
+      "mapping_en": "This is the structure field `MemFree.SurvivalLaw.memoryless`; the converse (the exponential family satisfies it) is `MemFree.expSurvival_add`."
+    },
+    {
+      "card_statement_zh": "无记忆性等价于 $\\Pr(T>s+t\\mid T>s)=\\Pr(T>t)$，即条件生存比 $S(s+t)/S(s)$ 与年龄 $s$ 无关。",
+      "card_statement_en": "Memorylessness is equivalent to $\\Pr(T>s+t\\mid T>s)=\\Pr(T>t)$, i.e. the conditional survival ratio $S(s+t)/S(s)$ does not depend on the age $s$.",
+      "lean_declaration": "MemFree.residualRatio_iff_memoryless",
+      "mapping_zh": "`MemFree.residualRatio L s t = L.S (s+t)/L.S s` 就是 $\\Pr(T>s+t\\mid T>s)$；该定理给出它与无记忆方程的等价，`MemFree.residualRatio_eq_survival` 给出卡片方向。",
+      "mapping_en": "`MemFree.residualRatio L s t = L.S (s+t)/L.S s` is $\\Pr(T>s+t\\mid T>s)$; the theorem proves its equivalence with the memoryless equation and `MemFree.residualRatio_eq_survival` gives the card's direction."
+    },
+    {
+      "card_statement_zh": "（隐含）$S(0)=\\Pr(T>0)=1$。",
+      "card_statement_en": "(Implicit) $S(0)=\\Pr(T>0)=1$.",
+      "lean_declaration": "MemFree.SurvivalLaw.apply_zero",
+      "mapping_zh": "该引理从无记忆方程与全支撑**推出** $S(0)=1$（$S(0)=S(0)^2$ 且 $S(0)>0$），因此 $S(0)=1$ 不是额外假设。",
+      "mapping_en": "The lemma **derives** $S(0)=1$ from the memoryless equation and full support ($S(0)=S(0)^2$ and $S(0)>0$), so $S(0)=1$ is not an extra assumption."
+    },
+    {
+      "card_statement_zh": "令 $g=-\\ln S$，则 $g(s+t)=g(s)+g(t)$。",
+      "card_statement_en": "Setting $g=-\\ln S$ gives $g(s+t)=g(s)+g(t)$.",
+      "lean_declaration": "MemFree.logSurvival_add",
+      "mapping_zh": "`MemFree.logSurvival L t = -Real.log (L.S t)`，证明用 `Real.log_mul` 与正性把乘法方程变为加法方程；`MemFree.logSurvival_zero` 给出 $g(0)=0$。",
+      "mapping_en": "`MemFree.logSurvival L t = -Real.log (L.S t)`; the proof uses `Real.log_mul` and positivity to turn the multiplicative equation into an additive one, with `MemFree.logSurvival_zero` giving $g(0)=0$."
+    },
+    {
+      "card_statement_zh": "由连续性可得 $g(t)=\\lambda t$，其中 $\\lambda\\ge0$。",
+      "card_statement_en": "Continuity then forces $g(t)=\\lambda t$ for some $\\lambda\\ge0$.",
+      "lean_declaration": "MemFree.additive_continuous_linear",
+      "mapping_zh": "该引理只假设半直线上的可加性与连续性，就得到 $f(t)=t\\,f(1)$（对任意 $t\\ge0$），不假设单调性或可微性；$\\lambda=g(1)\\ge0$ 由 `MemFree.logSurvival_nonneg`（即 $S\\le1$）给出。",
+      "mapping_en": "The lemma assumes only additivity and continuity on the half-line and concludes $f(t)=t\\,f(1)$ for every $t\\ge0$, with no monotonicity or differentiability; $\\lambda=g(1)\\ge0$ comes from `MemFree.logSurvival_nonneg` (i.e. $S\\le1$)."
+    },
+    {
+      "card_statement_zh": "因此 $S(t)=e^{-\\lambda t}$。",
+      "card_statement_en": "Hence $S(t)=e^{-\\lambda t}$.",
+      "lean_declaration": "MemFree.unique_exponential",
+      "mapping_zh": "主定理：存在**唯一**的 $\\lambda\\ge0$ 使 $S(t)=e^{-\\lambda t}$（`MemFree.expSurvival lam t = exp (-(lam*t))`）；唯一性通过取 $t=1$ 与 `Real.exp_injective` 得到。",
+      "mapping_en": "The main theorem: there is a **unique** $\\lambda\\ge0$ with $S(t)=e^{-\\lambda t}$ (`MemFree.expSurvival lam t = exp (-(lam*t))`); uniqueness follows by evaluating at $t=1$ and using `Real.exp_injective`."
+    },
+    {
+      "card_statement_zh": "密度为 $f(t)=\\lambda e^{-\\lambda t}$，且 $f=-S'$。",
+      "card_statement_en": "The density is $f(t)=\\lambda e^{-\\lambda t}$, and $f=-S'$.",
+      "lean_declaration": "MemFree.expSurvival_hasDerivAt",
+      "mapping_zh": "该定理给出 `HasDerivAt (expSurvival lam) (-(expDensity lam t)) t`，即 $S'=-f$；`MemFree.expDensity_eq_mul_survival` 说明 $f=\\lambda S$。",
+      "mapping_en": "The theorem gives `HasDerivAt (expSurvival lam) (-(expDensity lam t)) t`, i.e. $S'=-f$; `MemFree.expDensity_eq_mul_survival` records $f=\\lambda S$."
+    },
+    {
+      "card_statement_zh": "风险率 $f(t)/S(t)=\\lambda$ 恒定。",
+      "card_statement_en": "The hazard rate $f(t)/S(t)=\\lambda$ is constant.",
+      "lean_declaration": "MemFree.hazard_constant",
+      "mapping_zh": "`MemFree.ConstantHazardStatement lam` 断言两个版本：导数形式 `hazardRate (expSurvival lam) t = lam`（$t>0$）与密度形式 `expDensity lam t / expSurvival lam t = lam`（任意 $t$）。",
+      "mapping_en": "`MemFree.ConstantHazardStatement lam` asserts both versions: the derivative form `hazardRate (expSurvival lam) t = lam` for $t>0$ and the density form `expDensity lam t / expSurvival lam t = lam` for all $t$."
+    },
+    {
+      "card_statement_zh": "$\\lambda=0$ 对应非正规的无限寿命，而不是正常概率分布。",
+      "card_statement_en": "$\\lambda=0$ corresponds to an improper infinite lifetime rather than a proper probability distribution.",
+      "lean_declaration": "MemFree.lambda_zero_iff",
+      "mapping_zh": "二分法：唯一的速率 $\\lambda=g(1)$ 为零当且仅当 $S\\equiv1$（此时 $S$ 不是概率分布）；配合 `MemFree.lambda_pos_of_proper` 得到「正态寿命 $\\Rightarrow\\lambda>0$」。",
+      "mapping_en": "Dichotomy: the unique rate $\\lambda=g(1)$ vanishes iff $S\\equiv1$ (in which case $S$ is not a probability law); together with `MemFree.lambda_pos_of_proper` this yields 'proper lifetime $\\Rightarrow\\lambda>0$'."
+    },
+    {
+      "card_statement_zh": "完整支撑（配合正规性）给出 $\\lambda>0$。",
+      "card_statement_en": "The full-support requirement (together with properness) gives $\\lambda>0$.",
+      "lean_declaration": "MemFree.lambda_pos_of_proper",
+      "mapping_zh": "在 `MemFree.ProperLifetimeStatement L`（存在 $t_0>0$，$S(t_0)<1$）下，速率严格为正；这正是把卡片的「$\\lambda>0$」精确化为可检验的条件（见缺口 A5）。",
+      "mapping_en": "Under `MemFree.ProperLifetimeStatement L` (there is $t_0>0$ with $S(t_0)<1$) the rate is strictly positive; this is the checkable form of the card's '$\\lambda>0$' (see gap A5)."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "MemFree.nontriviality",
+      "kind": "witness",
+      "detail_zh": "显式给出模型类的成员与退化成员：$\\lambda=1$ 时 `expSurvivalLaw 1` 是合法生存函数且 $S(1)=e^{-1}\\neq1$；$\\lambda=0$ 时 $S(5)=1$ 且 `hazardRate (expSurvival 0) 3 = 0`。故假设集非空、结论非空真，且 $\\lambda=0$ 分支确实存在，说明排除它是实质约束。",
+      "detail_en": "Explicit members of the model class are exhibited: for $\\lambda=1$, `expSurvivalLaw 1` is a legitimate survival law with $S(1)=e^{-1}\\neq1$; for $\\lambda=0$, $S(5)=1$ and `hazardRate (expSurvival 0) 3 = 0`. The hypothesis set is therefore nonempty, the conclusions are not vacuously true, and the $\\lambda=0$ branch really exists, so excluding it is a substantive constraint."
+    },
+    {
+      "check": "MemFree.expSurvival_injective",
+      "kind": "injectivity",
+      "detail_zh": "速率映射 $\\lambda\\mapsto e^{-\\lambda\\cdot}$ 是单射：不同速率给出不同生存函数，故主定理的「唯一性」不是编码造成的伪唯一，而是真的把 $\\lambda$ 定死（取 $t=1$ 并用 `Real.exp_injective`）。",
+      "detail_en": "The rate map $\\lambda\\mapsto e^{-\\lambda\\cdot}$ is injective: distinct rates give distinct survival functions, so the uniqueness in the main theorem is not an artefact of the encoding but pins $\\lambda$ down genuinely (evaluate at $t=1$ and use `Real.exp_injective`)."
+    },
+    {
+      "check": "MemFree.additive_continuous_linear",
+      "kind": "non_definitional",
+      "detail_zh": "主定理不是定义展开：其内容由该线性化引理承载——半直线上连续可加的函数必为线性，这排除了 Cauchy 方程的病态（非线性）解，并需要 $\\varepsilon$-$\\delta$ 论证（用 $k/m$ 型有理点逼近任意 $t$ 加连续性）。`unique_exponential` 通过它而非 `rfl` 得到。",
+      "detail_en": "The main theorem is not a definition unfolding: its content is carried by the linearisation lemma — a continuous additive function on the half-line is linear, which rules out the wild (non-linear) solutions of Cauchy's equation and needs an $\\varepsilon$-$\\delta$ argument (approximating any $t$ by rationals of the form $k/m$ plus continuity). `unique_exponential` is obtained through it, not by `rfl`."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "survival_hazard_interface",
+      "concept_zh": "生存函数 $S(t)=\\Pr(T>t)$ 与风险率 $h(t)=-S'(t)/S(t)$ 的接口（含全支撑、概率上界与无记忆方程）：kernel 的 `ChemLean.Kernel.Kinetics` 只有浓度轨迹 `ConcentrationTrajectory` 与 `RateLaw`，没有概率型生存/风险率概念，故本工件用 `MemFree.SurvivalLaw`、`MemFree.hazardRate`、`MemFree.expSurvival` 作临时定义。",
+      "concept_en": "Interface for the survival function $S(t)=\\Pr(T>t)$ and the hazard rate $h(t)=-S'(t)/S(t)$ (with full support, the probability bound and the memoryless equation): the kernel's `ChemLean.Kernel.Kinetics` only provides the concentration trajectory `ConcentrationTrajectory` and `RateLaw`, with no probabilistic survival/hazard notion, so this artifact uses the provisional definitions `MemFree.SurvivalLaw`, `MemFree.hazardRate` and `MemFree.expSurvival`.",
+      "signature": "SurvivalLaw, SurvivalLaw.S, SurvivalLaw.cont, SurvivalLaw.pos, SurvivalLaw.memoryless, SurvivalLaw.prob_le_one, hazardRate, expSurvival, expDensity",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision_zh": "复用 kernel 的 `ChemLean.Kernel.Kinetics.ConcentrationTrajectory` 承载一阶浓度轨迹 $c(t)=c_0e^{-kt}$，并复用 `ChemLean.Kernel.ArrheniusInterface.firstOrderHalfLife`（$t_{1/2}=\\ln2/k$）作为半衰期，故 `kernel_imports` 只含 `ChemLean.Kernel.Kinetics`。",
+      "decision_en": "The kernel's `ChemLean.Kernel.Kinetics.ConcentrationTrajectory` carries the first-order concentration trajectory $c(t)=c_0e^{-kt}$, and `ChemLean.Kernel.ArrheniusInterface.firstOrderHalfLife` ($t_{1/2}=\\ln2/k$) supplies the half-life; hence `kernel_imports` contains only `ChemLean.Kernel.Kinetics`."
+    },
+    {
+      "decision_zh": "Lean 4 中 `λ` 是 lambda 记号，不能作标识符，故速率记作 `lam`（对应卡片 $\\lambda$），文档与 `units_conventions` 中已说明。",
+      "decision_en": "In Lean 4 `λ` is the lambda token and cannot be an identifier, so the rate is written `lam` (the card's $\\lambda$); the docstrings and `units_conventions` record this."
+    },
+    {
+      "decision_zh": "唯一性用 `∃!` 直接编码在 `MemFree.UniquenessStatement` 中（而非另立「两速率相等」引理），`MemFree.exists_rate` 投影出存在性半边供下游关系分析使用。",
+      "decision_en": "Uniqueness is encoded directly with `∃!` in `MemFree.UniquenessStatement` (rather than as a separate 'two rates agree' lemma), and `MemFree.exists_rate` projects out the existence half for downstream relation analysis."
+    },
+    {
+      "decision_zh": "风险率取导数形式 $h=-S'/S$（`MemFree.hazardRate`），而不是测度论密度：模型类只假设连续性，$S$ 未必可微；密度断言仅限指数族（`MemFree.expDensity`）。",
+      "decision_en": "The hazard rate is taken in derivative form $h=-S'/S$ (`MemFree.hazardRate`) rather than as a measure-theoretic density: the model class only assumes continuity, so $S$ need not be differentiable; density claims are confined to the exponential family (`MemFree.expDensity`)."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "时间变量 $t,s$ 取秒（$\\mathrm{s}$）；速率 $\\lambda,k$ 取 $\\mathrm{s}^{-1}$；生存函数 $S$ 与条件生存比 $S(s+t)/S(s)$ 无量纲（概率）；密度 $f$ 与风险率 $h$ 取 $\\mathrm{s}^{-1}$；一阶轨迹的浓度取 $\\mathrm{mol\\,L^{-1}}$。全部对象以裸实数表示，不做任何单位换算，也不引入辐射活度（Bq）或热力学标准态（298.15 K, 1 bar）等参考态；本理论无热力学参考态。",
+    "units_conventions_en": "Time variables $t,s$ are in seconds ($\\mathrm{s}$); rates $\\lambda,k$ in $\\mathrm{s}^{-1}$; the survival function $S$ and the conditional survival ratio $S(s+t)/S(s)$ are dimensionless (probabilities); the density $f$ and the hazard rate $h$ are in $\\mathrm{s}^{-1}$; concentrations of the first-order trajectory are in $\\mathrm{mol\\,L^{-1}}$. All objects are bare real numbers with no unit conversion, and no radioactivity (Bq) or thermodynamic reference state (298.15 K, 1 bar) is introduced; the theory has no thermodynamic reference state."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "未单独构造 Cauchy 方程的病态（非连续、非线性）解来证明「不连续解被排除」：本工件把连续性当作卡片的显式假设 A1，并用 `MemFree.additive_continuous_linear` 说明连续性足以线性化；反例方向只在 `nontriviality` 的说明中提及，未形式化。",
+      "limitation_en": "No pathological (discontinuous, non-linear) solution of Cauchy's equation is constructed to prove that discontinuous solutions are excluded: continuity is kept as the card's explicit assumption A1, and `MemFree.additive_continuous_linear` shows it suffices for linearisation; the counterexample direction is only discussed in the `nontriviality` notes, not formalised."
+    },
+    {
+      "limitation_zh": "只覆盖一维时间、与年龄无关的风险率；年龄依赖风险率或多状态生存模型不在范围内。",
+      "limitation_en": "Only one-dimensional time and age-independent hazard rates are covered; age-dependent hazards and multi-state survival models are out of scope."
+    },
+    {
+      "limitation_zh": "密度是导数意义下的密度（$f=-S'$），不是测度论意义下的 Radon–Nikodym 导数；「非正规分布」只用 $S\\equiv1$ 刻画，未在测度论层面定义 proper/improper 概率测度。",
+      "limitation_en": "The density is a derivative-level density ($f=-S'$), not a measure-theoretic Radon–Nikodym derivative; 'improper distribution' is characterised only by $S\\equiv1$, without a measure-theoretic definition of proper/improper probability measures."
+    },
+    {
+      "limitation_zh": "化学侧只给出一阶衰减的两个推论（份额与年龄无关、半衰期减半），不涉及具体核素、反应机理或温度依赖（Arrhenius 形式另有 kernel 接口）。",
+      "limitation_en": "On the chemistry side only two first-order corollaries are provided (age-independent surviving fraction and half-life halving); no specific nuclide, mechanism or temperature dependence is treated (the Arrhenius form lives in another kernel interface)."
+    }
+  ]
+}
