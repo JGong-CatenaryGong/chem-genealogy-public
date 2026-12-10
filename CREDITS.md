@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `756f22ec13f84108ffbb11e7ddd15a9a20b3079e`
-- Generated from commit date: `2026-12-10T18:50:54+08:00`
-- Theories: 190
-- Accepted submissions: 144
+- Source commit: `ae031ef6516fb7f04dac5f17d34c62656390e900`
+- Generated from commit date: `2026-12-10T18:51:28+08:00`
+- Theories: 191
+- Accepted submissions: 145
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1072,6 +1072,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1bcac689d662ea84bb485c5b` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000129 · 弱可逆网络的Deficiency Zero定理
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f1d4477a445b91b3b379e757` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000132 · Gaussian链统计与熵弹性
 
