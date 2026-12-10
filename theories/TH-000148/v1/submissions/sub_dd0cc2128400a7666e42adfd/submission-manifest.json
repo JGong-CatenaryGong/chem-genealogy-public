@@ -1,0 +1,469 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`#print axioms` on the main theorem, the four-dimensional Pfaffian identity, the odd-order vanishing, the 4-cycle identity and both nondegeneracy witnesses returns only propext, Classical.choice and Quot.sound; the sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full `import Mathlib`.",
+    "audit_zh": "对主定理、四维 Pfaffian 恒等式、奇数阶消失性、四边形恒等式与两个非平凡性证人运行 `#print axioms`，输出只含 propext、Classical.choice、Quot.sound；源文件中没有 sorry/admit/native_decide/unsafe/自定义 axiom，也无 `import Mathlib` 全量导入。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "PFAFF.skew_entry",
+      "PFAFF.skew_diag",
+      "PFAFF.pfaffian2_sq_eq_det",
+      "PFAFF.pfaffian4_sq_eq_det",
+      "PFAFF.det_eq_zero_of_odd",
+      "PFAFF.faceC4_clockwise",
+      "PFAFF.C4_isKasteleyn",
+      "PFAFF.C4_det",
+      "PFAFF.C4_pfaffian",
+      "PFAFF.K_C4",
+      "PFAFF.singleEdge_det",
+      "PFAFF.singleEdge_pfaffian",
+      "PFAFF.K_singleEdge",
+      "PFAFF.kasteleyn_C4",
+      "PFAFF.kasteleyn_single_edge",
+      "PFAFF.det_relabel"
+    ],
+    "definitions": [
+      "PFAFF.Mat",
+      "PFAFF.IsSkew",
+      "PFAFF.pfaffian2",
+      "PFAFF.pfaffian4",
+      "PFAFF.clockwiseCount",
+      "PFAFF.IsKasteleyn",
+      "PFAFF.IsPerf",
+      "PFAFF.matchings",
+      "PFAFF.K",
+      "PFAFF.faceC4",
+      "PFAFF.c4Edges",
+      "PFAFF.C4",
+      "PFAFF.s2Edges",
+      "PFAFF.singleEdge"
+    ],
+    "main_theorems": [
+      "PFAFF.Card.card_kasteleyn",
+      "PFAFF.Card.card_det_sq_pfaffian4",
+      "PFAFF.Card.card_det_sq_pfaffian2",
+      "PFAFF.Card.card_odd_vanishing",
+      "PFAFF.Card.card_c4_determinant_square",
+      "PFAFF.Card.card_c4_count",
+      "PFAFF.Card.card_c4_kasteleyn_orientation",
+      "PFAFF.Card.card_single_edge_square"
+    ],
+    "nontriviality_checks": [
+      "PFAFF.Card.witness_pfaffian4_C4",
+      "PFAFF.Card.witness_odd_three"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The signed adjacency matrix is skew: Aᵀ = -A, equivalently A j i = -A i j entrywise with zero diagonal.",
+        "statement_zh": "赋号邻接矩阵反对称：Aᵀ = -A，等价的逐元形式为 A j i = -A i j 且对角为零。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Face-sign condition of a Pfaffian orientation: every listed face has an odd number of clockwise edges in cyclic order.",
+        "statement_zh": "Pfaffian 定向的面符号条件：所列每个面沿循环顺序的顺时针边数为奇数。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "Perfect matchings are modelled by edge sets: M is a perfect matching of G iff M ⊆ G, every edge lists its smaller endpoint first, and every vertex is covered exactly once.",
+        "statement_zh": "完美匹配按边集建模：M 是图 G 的完美匹配当且仅当 M ⊆ G、每条边写作小端点在前、且每个顶点恰被覆盖一次。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [],
+        "name": "PFAFF.Mat",
+        "role_en": "Integer square-matrix carrier: the signed adjacency matrix on n vertices",
+        "role_zh": "整数方阵载体：n 个顶点上的赋号邻接矩阵",
+        "signature": "PFAFF.Mat (n : ℕ) : Type := Matrix (Fin n) (Fin n) ℤ",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "PFAFF.IsSkew",
+        "role_en": "Skew symmetry, the defining constraint of a signed adjacency matrix",
+        "role_zh": "反对称性，即赋号邻接矩阵的基本约束",
+        "signature": "PFAFF.IsSkew {n : ℕ} (A : Mat n) : Prop := Aᵀ = -A",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "PFAFF.pfaffian2",
+        "role_en": "Two-dimensional Pfaffian: the single upper entry",
+        "role_zh": "二维 Pfaffian：唯一上三角元",
+        "signature": "PFAFF.pfaffian2 (A : Mat 2) : ℤ := A 0 1",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "PFAFF.pfaffian4",
+        "role_en": "Four-dimensional Pfaffian: the three-term alternating sum",
+        "role_zh": "四维 Pfaffian：三项交替和",
+        "signature": "PFAFF.pfaffian4 (A : Mat 4) : ℤ := A 0 1 * A 2 3 - A 0 2 * A 1 3 + A 0 3 * A 1 2",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PFAFF.clockwiseCount",
+        "role_en": "Number of edges of face f oriented clockwise",
+        "role_zh": "面 f 上顺时针定向的边数",
+        "signature": "PFAFF.clockwiseCount {n : ℕ} (A : Mat n) (f : List (Fin n)) : ℕ := (f.zip (f.rotate 1)).countP (fun p => A p.1 p.2 == 1)",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "PFAFF.IsKasteleyn",
+        "role_en": "Face-sign condition: every listed face carries an odd number of clockwise edges",
+        "role_zh": "面符号条件：每个列出面的顺时针边数为奇数",
+        "signature": "PFAFF.IsKasteleyn {n : ℕ} (faces : List (List (Fin n))) (A : Mat n) : Prop := ∀ f ∈ faces, clockwiseCount A f % 2 = 1",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "PFAFF.IsPerf",
+        "role_en": "Edge set M is a perfect matching of the graph G",
+        "role_zh": "边集 M 是图 G 的完美匹配",
+        "signature": "PFAFF.IsPerf {n : ℕ} (G M : Finset (Fin n × Fin n)) : Prop := M ⊆ G ∧ (∀ e ∈ M, e.1 < e.2) ∧ (∀ v : Fin n, (M.filter (fun e => e.1 = v ∨ e.2 = v)).card = 1)",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "PFAFF.matchings",
+        "role_en": "The finite set of all perfect matchings of G",
+        "role_zh": "图 G 的全部完美匹配构成的有限集",
+        "signature": "PFAFF.matchings {n : ℕ} (G : Finset (Fin n × Fin n)) : Finset (Finset (Fin n × Fin n)) := G.powerset.filter (fun M => decide (IsPerf G M))",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "PFAFF.K",
+        "role_en": "K(G): the number of perfect matchings",
+        "role_zh": "K(G)：完美匹配数",
+        "signature": "PFAFF.K {n : ℕ} (G : Finset (Fin n × Fin n)) : ℕ := (matchings G).card",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PFAFF.faceC4",
+        "role_en": "The single face of the square, in cyclic order",
+        "role_zh": "四边形的唯一面，按循环顺序",
+        "signature": "PFAFF.faceC4 : List (Fin 4) := [0, 1, 2, 3]",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PFAFF.c4Edges",
+        "role_en": "The edge set of the 4-cycle",
+        "role_zh": "四边形的边集",
+        "signature": "PFAFF.c4Edges : Finset (Fin 4 × Fin 4) := {(0, 1), (1, 2), (2, 3), (0, 3)}",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "PFAFF.C4",
+        "role_en": "Signed adjacency matrix of the 4-cycle in a Kasteleyn orientation",
+        "role_zh": "四边形在 Kasteleyn 定向下的赋号邻接矩阵",
+        "signature": "PFAFF.C4 : Mat 4 := !![(0 : ℤ), -1, 0, -1; 1, 0, 1, 0; 0, -1, 0, 1; 1, 0, -1, 0]",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [],
+        "name": "PFAFF.s2Edges",
+        "role_en": "The edge set of the single-edge graph",
+        "role_zh": "单边图的边集",
+        "signature": "PFAFF.s2Edges : Finset (Fin 2 × Fin 2) := {(0, 1)}",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "PFAFF.singleEdge",
+        "role_en": "Signed adjacency matrix of a single edge",
+        "role_zh": "单边的赋号邻接矩阵",
+        "signature": "PFAFF.singleEdge : Mat 2 := !![(0 : ℤ), 1; -1, 0]",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "The signed 4-cycle matrix is skew (A1) and satisfies the face-sign condition (A2)",
+          "Matching counts use the edge-set model of perfect matchings (A3)",
+          "Pfaffian means the explicit formula, with n restricted to 2 and 4"
+        ],
+        "explicit_assumptions_zh": [
+          "四边形赋号矩阵反对称（A1）且满足面符号条件（A2）",
+          "匹配数按完美匹配的边集模型计数（A3）",
+          "Pfaffian 取显式公式，n 限制为 2 与 4"
+        ],
+        "name": "PFAFF.Card.card_kasteleyn",
+        "proof_type_en": "The main theorem conjoins four facts: det = K² for the 4-cycle, the face-sign condition, the four-dimensional Pfaffian square identity, and the vanishing of odd-dimensional skew determinants",
+        "proof_type_zh": "主定理是四项内容的合取：四边形上 det = K²、面符号条件成立、四维 Pfaffian 平方恒等式、奇数阶反对称矩阵行列式为零",
+        "relation_relevant": true,
+        "signature": "PFAFF.Card.card_kasteleyn : C4.det = (K c4Edges : ℤ) ^ 2 ∧ IsKasteleyn [faceC4] C4 ∧ (∀ A : Mat 4, IsSkew A → A.det = (pfaffian4 A) ^ 2) ∧ (∀ (n : ℕ) (A : Mat n), Odd n → IsSkew A → A.det = 0)"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "A is skew"
+        ],
+        "explicit_assumptions_zh": [
+          "A 反对称"
+        ],
+        "name": "PFAFF.Card.card_det_sq_pfaffian4",
+        "proof_type_en": "Four-dimensional case: the determinant of any skew 4x4 integer matrix equals the square of its Pfaffian (expansion along the first column)",
+        "proof_type_zh": "四维情形：任意反对称 4×4 整数矩阵的行列式等于其 Pfaffian 的平方（上一行展开）",
+        "relation_relevant": true,
+        "signature": "PFAFF.Card.card_det_sq_pfaffian4 (A : Mat 4) (h : IsSkew A) : A.det = (pfaffian4 A) ^ 2"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "A is skew"
+        ],
+        "explicit_assumptions_zh": [
+          "A 反对称"
+        ],
+        "name": "PFAFF.Card.card_det_sq_pfaffian2",
+        "proof_type_en": "Two-dimensional case: the determinant of a skew 2x2 matrix is the Pfaffian squared",
+        "proof_type_zh": "二维情形：反对称 2×2 矩阵行列式为 Pfaffian 平方",
+        "relation_relevant": true,
+        "signature": "PFAFF.Card.card_det_sq_pfaffian2 (A : Mat 2) (h : IsSkew A) : A.det = (pfaffian2 A) ^ 2"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "n is odd",
+          "A is skew"
+        ],
+        "explicit_assumptions_zh": [
+          "n 为奇数",
+          "A 反对称"
+        ],
+        "name": "PFAFF.Card.card_odd_vanishing",
+        "proof_type_en": "Skew matrices of odd size are singular, matching K(G) = 0 for graphs with an odd number of vertices",
+        "proof_type_zh": "奇数阶反对称矩阵奇异，对应顶点数为奇数的图 K(G)=0",
+        "relation_relevant": true,
+        "signature": "PFAFF.Card.card_odd_vanishing {n : ℕ} (hn : Odd n) (A : Mat n) (h : IsSkew A) : A.det = 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "C4 is a Kasteleyn orientation",
+          "K counts by the edge-set model"
+        ],
+        "explicit_assumptions_zh": [
+          "C4 为 Kasteleyn 定向",
+          "K 按边集模型计数"
+        ],
+        "name": "PFAFF.Card.card_c4_determinant_square",
+        "proof_type_en": "Kasteleyn identity for the 4-cycle instance",
+        "proof_type_zh": "四边形实例的 Kasteleyn 恒等式",
+        "relation_relevant": true,
+        "signature": "PFAFF.Card.card_c4_determinant_square : C4.det = (K c4Edges : ℤ) ^ 2"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "edge-set model"
+        ],
+        "explicit_assumptions_zh": [
+          "边集模型"
+        ],
+        "name": "PFAFF.Card.card_c4_count",
+        "proof_type_en": "The 4-cycle has exactly two perfect matchings (computed)",
+        "proof_type_zh": "四边形恰有两个完美匹配（计算得出）",
+        "relation_relevant": true,
+        "signature": "PFAFF.Card.card_c4_count : K c4Edges = 2"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "the face is listed in cyclic order"
+        ],
+        "explicit_assumptions_zh": [
+          "面按循环顺序列出"
+        ],
+        "name": "PFAFF.Card.card_c4_kasteleyn_orientation",
+        "proof_type_en": "The displayed orientation satisfies the face-sign condition",
+        "proof_type_zh": "所给定向满足面符号条件",
+        "relation_relevant": true,
+        "signature": "PFAFF.Card.card_c4_kasteleyn_orientation : IsKasteleyn [faceC4] C4"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "edge-set model"
+        ],
+        "explicit_assumptions_zh": [
+          "边集模型"
+        ],
+        "name": "PFAFF.Card.card_single_edge_square",
+        "proof_type_en": "Minimal instance of a single edge: det = 1 = K²",
+        "proof_type_zh": "单边图的最小实例：det = 1 = K²",
+        "relation_relevant": true,
+        "signature": "PFAFF.Card.card_single_edge_square : singleEdge.det = (K s2Edges : ℤ) ^ 2"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "vertex count instantiated at 2 and 4; the odd-order vanishing holds for every odd n",
+        "constraint_zh": "顶点数取 2 或 4 的实例，奇数阶结论对任意奇数 n 成立",
+        "name": "n",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "face cycles are supplied as data and are required to be the actual faces of the graph studied",
+        "constraint_zh": "作为数据给出的面循环序列，要求为所研究图的真实面",
+        "name": "faces",
+        "type": "List (List (Fin n))"
+      }
+    ],
+    "units_conventions_en": "All objects are dimensionless: signed adjacency entries are 0 or ±1, determinants and matching counts are integers.",
+    "units_conventions_zh": "全部对象无量纲：赋号邻接矩阵元取 0 或 ±1，行列式与匹配数为整数。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Symmetry"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "PFAFF",
+  "primary_declaration": "PFAFF.Card.card_kasteleyn",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "PFAFF.Mat",
+    "PFAFF.IsSkew",
+    "PFAFF.pfaffian2",
+    "PFAFF.pfaffian4",
+    "PFAFF.clockwiseCount",
+    "PFAFF.IsKasteleyn",
+    "PFAFF.IsPerf",
+    "PFAFF.matchings",
+    "PFAFF.K",
+    "PFAFF.faceC4",
+    "PFAFF.c4Edges",
+    "PFAFF.C4",
+    "PFAFF.s2Edges",
+    "PFAFF.singleEdge"
+  ],
+  "relation_relevant_results": [
+    "PFAFF.Card.card_kasteleyn",
+    "PFAFF.Card.card_det_sq_pfaffian4",
+    "PFAFF.Card.card_odd_vanishing",
+    "PFAFF.Card.card_c4_determinant_square"
+  ],
+  "self_check": {
+    "command": "lake build Theory && lake env lean audit.lean",
+    "commands": [
+      "lake build Theory",
+      "lake env lean audit.lean"
+    ],
+    "exit_code": 0,
+    "result_en": "`lake build Theory` succeeded on 3208 jobs and the `#print axioms` output of `audit.lean` contains only the three standard axioms. All 21 warnings are mathlib module-system import hints and do not affect correctness.",
+    "result_zh": "`lake build Theory` 在 3208 个 job 上成功完成；`audit.lean` 的 `#print axioms` 输出仅含三条标准公理。21 条 warning 全部是 mathlib 的 module-system 导入提示，不影响正确性。",
+    "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; only minimal modules are imported (Matrix.Determinant.Basic, Finset.Powerset, Fintype.Pi, List.Count, ...).",
+    "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0，mathlib v4.36.0，按需导入最小模块（Matrix.Determinant.Basic、Finset.Powerset、Fintype.Pi、List.Count 等）。",
+    "warnings": 21
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "06c0f3adb121f9dccf70c20714aef076c13c2dbf5843ea126d7d77f31a4d983a",
+  "theory_no": "TH-000148",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
