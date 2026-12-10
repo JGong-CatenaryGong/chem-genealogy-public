@@ -1,0 +1,543 @@
+{
+  "agent_disclosure": {
+    "harness": "pi",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "The primary declaration `NOETHER.noether_charge_conserved` and all public main results audited with `#print axioms` depend only on `[propext, Classical.choice, Quot.sound]`; there is no `sorry`/`admit`/custom `axiom`/`native_decide`/`unsafe`.",
+    "audit_result_zh": "主声明 `NOETHER.noether_charge_conserved` 与所有公开主要结果经 `#print axioms` 审计仅依赖 `[propext, Classical.choice, Quot.sound]`；无 `sorry`/`admit`/自定义 `axiom`/`native_decide`/`unsafe`。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "NOETHER.fderiv_constantGenerator",
+      "NOETHER.partialQ_free",
+      "NOETHER.partialV_free",
+      "NOETHER.partialQ_linearPotential",
+      "NOETHER.partialV_linearPotential"
+    ],
+    "definitions": [
+      "NOETHER.Cfg",
+      "NOETHER.partialQ",
+      "NOETHER.partialV",
+      "NOETHER.NoetherCharge",
+      "NOETHER.totalMomentum",
+      "NOETHER.constantGenerator",
+      "NOETHER.EulerLagrange",
+      "NOETHER.InfinitesimalSymmetry",
+      "NOETHER.FreeLagrangian",
+      "NOETHER.LinearPotentialLagrangian"
+    ],
+    "main_theorems": [
+      "NOETHER.noether_charge_conserved",
+      "NOETHER.translation_symmetry_momentum_conserved",
+      "NOETHER.free_particle_charge_conserved",
+      "NOETHER.linear_potential_breaks_translation",
+      "NOETHER.card_noether_charge_conserved",
+      "NOETHER.card_translation_momentum_conserved",
+      "NOETHER.card_free_particle_charge",
+      "NOETHER.card_linear_potential_no_translation"
+    ],
+    "nontriviality_checks": [
+      "NOETHER.free_particle_charge_conserved",
+      "NOETHER.linear_potential_breaks_translation"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Noether.lean",
+    "Proofs/Examples.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The configuration space is the finite-dimensional real vector space `Fin n → ℝ`; `n` is an arbitrary natural number.",
+        "statement_zh": "位形空间是有限维实向量空间 `Fin n → ℝ`；`n` 为任意自然数。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The Lagrangian `L(q, q̇, t)` is differentiable in the coordinate and velocity slots along the trajectory; this is carried explicitly as `hLq` and `hLv`.",
+        "statement_zh": "拉格朗日量 `L(q, q̇, t)` 沿轨道在坐标槽位与速度槽位上可微；形式化中显式携带为 `hLq` 与 `hLv`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The trajectory `q : ℝ → Cfg n` is differentiable and `v` is its time derivative: `∀ t, HasDerivAt q (v t) t`.",
+        "statement_zh": "轨道 `q : ℝ → Cfg n` 可微，速度 `v` 是其时间导数：`∀ t, HasDerivAt q (v t) t`。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "`q` satisfies the Euler–Lagrange equations: `∀ t i, d/dt(∂L/∂q̇_i) = ∂L/∂q_i` (`EulerLagrange L q v`).",
+        "statement_zh": "`q` 满足 Euler–Lagrange 方程：`∀ t i, d/dt(∂L/∂q̇_i) = ∂L/∂q_i`（`EulerLagrange L q v`）。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "`X` is a time-independent infinitesimal variational symmetry of the action, in exact form `δL = Σ_i (∂L/∂q_i) X_i + Σ_i (∂L/∂q̇_i) (∂X_i/∂q · q̇) = 0` (`InfinitesimalSymmetry L X`).",
+        "statement_zh": "`X` 是作用量的不含时无穷小变分对称性，精确形式为 `δL = Σ_i (∂L/∂q_i) X_i + Σ_i (∂L/∂q̇_i) (∂X_i/∂q · q̇) = 0`（`InfinitesimalSymmetry L X`）。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "The generator `X` is differentiable along the trajectory: `∀ t, HasFDerivAt X (fderiv ℝ X (q t)) (q t)`.",
+        "statement_zh": "生成元 `X` 沿轨道可微：`∀ t, HasFDerivAt X (fderiv ℝ X (q t)) (q t)`。"
+      },
+      {
+        "id": "A7",
+        "source": "gap",
+        "statement_en": "The formalization uses exact pointwise invariance `δL=0` rather than quasi-invariance `δL = dF/dt`; the integral action and boundary terms themselves are not constructed in Lean (see `premise_gaps`).",
+        "statement_zh": "形式化采用精确点态不变性 `δL=0`，而非准不变性 `δL = dF/dt`；积分作用量与边界项本身未在 Lean 中构造（见 `premise_gaps`）。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "NOETHER.Cfg",
+        "role_en": "Finite-dimensional configuration space `Fin n → ℝ`.",
+        "role_zh": "有限维位形空间 `Fin n → ℝ`。",
+        "signature": "(n : ℕ) : Type := Fin n → ℝ",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "NOETHER.partialQ",
+        "role_en": "Partial derivative `∂L/∂q_i`, defined as the Fréchet derivative evaluated on the coordinate direction `Pi.single i 1`.",
+        "role_zh": "对 `q_i` 的偏导数 `∂L/∂q_i`，取为 Fréchet 导数在坐标方向 `Pi.single i 1` 上的值。",
+        "signature": "(L : Cfg n → Cfg n → ℝ → ℝ) (q v : Cfg n) (t : ℝ) (i : Fin n) : ℝ",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "NOETHER.partialV",
+        "role_en": "Partial derivative `∂L/∂q̇_i`, defined as the Fréchet derivative evaluated on the coordinate direction `Pi.single i 1`.",
+        "role_zh": "对 `q̇_i` 的偏导数 `∂L/∂q̇_i`，取为 Fréchet 导数在坐标方向 `Pi.single i 1` 上的值。",
+        "signature": "(L : Cfg n → Cfg n → ℝ → ℝ) (q v : Cfg n) (t : ℝ) (i : Fin n) : ℝ",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "name": "NOETHER.NoetherCharge",
+        "role_en": "The Noether charge `Q = Σ_i (∂L/∂q̇_i) X_i(q)`.",
+        "role_zh": "Noether 荷 `Q = Σ_i (∂L/∂q̇_i) X_i(q)`。",
+        "signature": "(L : Cfg n → Cfg n → ℝ → ℝ) (X : Cfg n → Cfg n) (q v : Cfg n) (t : ℝ) : ℝ",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "NOETHER.totalMomentum",
+        "role_en": "Total canonical momentum `Σ_i ∂L/∂q̇_i`, the charge of the translation generator.",
+        "role_zh": "总正则动量 `Σ_i ∂L/∂q̇_i`，即平移生成元的荷。",
+        "signature": "(L : Cfg n → Cfg n → ℝ → ℝ) (q v : Cfg n) (t : ℝ) : ℝ",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "NOETHER.constantGenerator",
+        "role_en": "The constant infinitesimal generator `q ↦ q + ε c`.",
+        "role_zh": "常值无穷小生成元 `q ↦ q + ε c`。",
+        "signature": "(c : Cfg n) : Cfg n → Cfg n",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4"
+        ],
+        "name": "NOETHER.EulerLagrange",
+        "role_en": "Euler–Lagrange equations in first-order form: `d/dt(∂L/∂q̇_i) = ∂L/∂q_i` along the trajectory.",
+        "role_zh": "Euler–Lagrange 方程的一阶形式：`d/dt(∂L/∂q̇_i) = ∂L/∂q_i` 沿轨道成立。",
+        "signature": "(L : Cfg n → Cfg n → ℝ → ℝ) (q v : ℝ → Cfg n) : Prop",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "name": "NOETHER.InfinitesimalSymmetry",
+        "role_en": "Exact infinitesimal variational invariance `δL = Σ_i (∂L/∂q_i) X_i + Σ_i (∂L/∂q̇_i) (∂X_i/∂q · q̇) = 0`.",
+        "role_zh": "精确无穷小变分不变性 `δL = Σ_i (∂L/∂q_i) X_i + Σ_i (∂L/∂q̇_i) (∂X_i/∂q · q̇) = 0`。",
+        "signature": "(L : Cfg n → Cfg n → ℝ → ℝ) (X : Cfg n → Cfg n) : Prop",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "NOETHER.FreeLagrangian",
+        "role_en": "Free-particle Lagrangian `L = Σ_i q̇_i²` (mass 2).",
+        "role_zh": "自由粒子拉格朗日量 `L = Σ_i q̇_i²`（质量 2）。",
+        "signature": "Cfg n → Cfg n → ℝ → ℝ",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "NOETHER.LinearPotentialLagrangian",
+        "role_en": "Linear-potential Lagrangian `L = Σ_i a_i q_i`, used to construct a translation-breaking example.",
+        "role_zh": "线性势拉格朗日量 `L = Σ_i a_i q_i`，用于构造破坏平移不变性的例子。",
+        "signature": "(a : Cfg n) : Cfg n → Cfg n → ℝ → ℝ",
+        "units_en": "Real-valued (no fixed physical unit)",
+        "units_zh": "实数（无固定物理单位）"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`L` is differentiable in `q` and `q̇` along the trajectory (`hLq`, `hLv`).",
+          "`q` satisfies the Euler–Lagrange equations (`hEL`).",
+          "`X` is a time-independent infinitesimal variational symmetry (`hsym`).",
+          "`X` is differentiable along `q` (`hX`).",
+          "`q` is differentiable with derivative `v` (`hq`)."
+        ],
+        "explicit_assumptions_zh": [
+          "`L` 沿轨道对 `q` 与 `q̇` 可微（`hLq`、`hLv`）。",
+          "`q` 满足 Euler–Lagrange 方程（`hEL`）。",
+          "`X` 是不含时的无穷小变分对称性（`hsym`）。",
+          "`X` 沿 `q` 可微（`hX`）。",
+          "`q` 可微且导数为 `v`（`hq`）。"
+        ],
+        "name": "NOETHER.noether_charge_conserved",
+        "proof_type_en": "Theorem (complete proof; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`). For each coordinate `i`, the proof combines the Euler–Lagrange equation `d/dt(∂L/∂q̇_i)=∂L/∂q_i` with the chain rule `d/dt X_i(q(t)) = ∂X_i/∂q · v` by the product rule, then sums over `i` and uses `InfinitesimalSymmetry` to collapse the sum to zero; the axiom audit contains only `[propext, Classical.choice, Quot.sound]`.",
+        "proof_type_zh": "定理（完整证明，无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`）。证明对每个坐标 `i` 用乘积法则组合 Euler–Lagrange 方程 `d/dt(∂L/∂q̇_i)=∂L/∂q_i` 与链式法则 `d/dt X_i(q(t)) = ∂X_i/∂q · v`，再对 `i` 求和并用 `InfinitesimalSymmetry` 把和化为零；公理审计只含 `[propext, Classical.choice, Quot.sound]`。",
+        "relation_relevant": true,
+        "signature": "(n : ℕ) (L : Cfg n → Cfg n → ℝ → ℝ) (X : Cfg n → Cfg n) (q v : ℝ → Cfg n) (hLq : ∀ t, DifferentiableAt ℝ (fun x => L x (v t) t) (q t)) (hLv : ∀ t, DifferentiableAt ℝ (fun y => L (q t) y t) (v t)) (hEL : EulerLagrange L q v) (hsym : InfinitesimalSymmetry L X) (hX : ∀ t, HasFDerivAt X (fderiv ℝ X (q t)) (q t)) (hq : ∀ t, HasDerivAt q (v t) t) (t : ℝ) : HasDerivAt (fun s => NoetherCharge L X (q s) (v s) s) 0 t",
+        "summary_en": "Along every Euler–Lagrange solution, `Q = Σ_i (∂L/∂q̇_i) X_i(q)` has vanishing time derivative.",
+        "summary_zh": "沿每个 Euler–Lagrange 解，`Q = Σ_i (∂L/∂q̇_i) X_i(q)` 的时间导数为零。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`L` is differentiable in `q` and `q̇` along the trajectory.",
+          "`q` satisfies the Euler–Lagrange equations.",
+          "`Σ_i ∂L/∂q_i = 0` for every `(q,v,t)`.",
+          "`q` is differentiable with derivative `v`."
+        ],
+        "explicit_assumptions_zh": [
+          "`L` 沿轨道对 `q` 与 `q̇` 可微。",
+          "`q` 满足 Euler–Lagrange 方程。",
+          "`Σ_i ∂L/∂q_i = 0` 对每个 `(q,v,t)` 成立。",
+          "`q` 可微且导数为 `v`。"
+        ],
+        "name": "NOETHER.translation_symmetry_momentum_conserved",
+        "proof_type_en": "Corollary: substitute the constant generator `X = 1` into `noether_charge_conserved`; the Fréchet derivative of a constant generator is zero and `NoetherCharge` reduces to `totalMomentum`.",
+        "proof_type_zh": "推论：把常值生成元 `X = 1` 代入 `noether_charge_conserved`；常值生成元的 Fréchet 导数为零，`NoetherCharge` 化为 `totalMomentum`。",
+        "relation_relevant": true,
+        "signature": "(n : ℕ) (L : Cfg n → Cfg n → ℝ → ℝ) (q v : ℝ → Cfg n) (hLq : ∀ t, DifferentiableAt ℝ (fun x => L x (v t) t) (q t)) (hLv : ∀ t, DifferentiableAt ℝ (fun y => L (q t) y t) (v t)) (hEL : EulerLagrange L q v) (htrans : ∀ q v t, ∑ i, partialQ L q v t i = 0) (hq : ∀ t, HasDerivAt q (v t) t) (t : ℝ) : HasDerivAt (fun s => totalMomentum L (q s) (v s) s) 0 t",
+        "summary_en": "Translation invariance `Σ_i ∂L/∂q_i = 0` yields conservation of the total canonical momentum `Σ_i ∂L/∂q̇_i`.",
+        "summary_zh": "平移不变性 `Σ_i ∂L/∂q_i = 0` 给出总正则动量 `Σ_i ∂L/∂q̇_i` 守恒。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`n : ℕ` arbitrary; `p u : Cfg n`.",
+          "The trajectory is `q(t)=p+t u` with constant velocity `u`.",
+          "The generator is the constant `X=1`."
+        ],
+        "explicit_assumptions_zh": [
+          "`n : ℕ` 任意；`p u : Cfg n`。",
+          "轨迹为 `q(t)=p+t u`，速度为常值 `u`。",
+          "生成元为常值 `X=1`。"
+        ],
+        "name": "NOETHER.free_particle_charge_conserved",
+        "proof_type_en": "Explicit instance: compute `∂L/∂q_i = 0` and `∂L/∂q̇_i = q̇_i + q̇_i`, verify that the straight-line trajectory `q(t)=p+t u` satisfies the Euler–Lagrange and symmetry hypotheses, then apply the main theorem.",
+        "proof_type_zh": "显式实例：计算 `∂L/∂q_i = 0`、`∂L/∂q̇_i = q̇_i + q̇_i`，验证直线轨道 `q(t)=p+t u` 满足 Euler–Lagrange 方程与对称性假设，再应用主定理。",
+        "relation_relevant": true,
+        "signature": "(n : ℕ) (p u : Cfg n) (t : ℝ) : HasDerivAt (fun s => NoetherCharge FreeLagrangian (constantGenerator (1 : Cfg n)) (p + s • u) u s) 0 t",
+        "summary_en": "The Noether charge of the free particle `L=Σ q̇_i²` is conserved along a straight-line trajectory, so the main theorem's hypotheses are consistent and its conclusion is non-vacuous.",
+        "summary_zh": "自由粒子 `L=Σ q̇_i²` 的 Noether 荷沿直线轨道守恒，主定理假设相容且结论非空。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`a : Cfg n` satisfies `Σ_i a_i ≠ 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`a : Cfg n` 满足 `Σ_i a_i ≠ 0`。"
+        ],
+        "name": "NOETHER.linear_potential_breaks_translation",
+        "proof_type_en": "Counterexample check: compute `∂L/∂q_i = a_i` and `∂L/∂q̇_i = 0`; at `q=v=0` the symmetry equation reduces to `Σ_i a_i = 0`, contradicting `ha`.",
+        "proof_type_zh": "反例检查：计算 `∂L/∂q_i = a_i`、`∂L/∂q̇_i = 0`，在 `q=v=0` 处对称性方程化为 `Σ_i a_i = 0`，与 `ha` 矛盾。",
+        "relation_relevant": true,
+        "signature": "(n : ℕ) (a : Cfg n) (ha : (∑ i, a i) ≠ 0) : ¬ InfinitesimalSymmetry (LinearPotentialLagrangian a) (constantGenerator (1 : Cfg n))",
+        "summary_en": "A linear potential with nonzero total slope is not translation invariant, so the symmetry hypothesis is not automatic.",
+        "summary_zh": "非零总斜率的线性势不是平移不变的，说明对称性假设不是自动成立。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "Same as `NOETHER.noether_charge_conserved`."
+        ],
+        "explicit_assumptions_zh": [
+          "同 `NOETHER.noether_charge_conserved`。"
+        ],
+        "name": "NOETHER.card_noether_charge_conserved",
+        "proof_type_en": "Card-level restatement, directly calling the main theorem.",
+        "proof_type_zh": "卡片级重述，直接调用主定理。",
+        "relation_relevant": true,
+        "signature": "同 `NOETHER.noether_charge_conserved`",
+        "summary_en": "Maps the card's action-symmetry statement to a Lean theorem.",
+        "summary_zh": "将理论卡的作用量对称性陈述映射为 Lean 定理。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "Same as `NOETHER.translation_symmetry_momentum_conserved`."
+        ],
+        "explicit_assumptions_zh": [
+          "同 `NOETHER.translation_symmetry_momentum_conserved`。"
+        ],
+        "name": "NOETHER.card_translation_momentum_conserved",
+        "proof_type_en": "Card-level restatement, directly calling the translation/momentum corollary.",
+        "proof_type_zh": "卡片级重述，直接调用平移/动量推论。",
+        "relation_relevant": true,
+        "signature": "同 `NOETHER.translation_symmetry_momentum_conserved`",
+        "summary_en": "Formalizes the momentum part of the card's \"common origin of energy, momentum and angular-momentum conservation\".",
+        "summary_zh": "把“能量、动量、角动量守恒的共同来源”中的动量部分形式化。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "Same as `NOETHER.free_particle_charge_conserved`."
+        ],
+        "explicit_assumptions_zh": [
+          "同 `NOETHER.free_particle_charge_conserved`。"
+        ],
+        "name": "NOETHER.card_free_particle_charge",
+        "proof_type_en": "Card-level non-vacuity check, directly calling the free-particle instance.",
+        "proof_type_zh": "卡片级非空性检查，直接调用自由粒子实例。",
+        "relation_relevant": true,
+        "signature": "同 `NOETHER.free_particle_charge_conserved`",
+        "summary_en": "Provides a concrete conserved charge, ruling out vacuity.",
+        "summary_zh": "给出一个具体守恒荷，排除空真。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "Same as `NOETHER.linear_potential_breaks_translation`."
+        ],
+        "explicit_assumptions_zh": [
+          "同 `NOETHER.linear_potential_breaks_translation`。"
+        ],
+        "name": "NOETHER.card_linear_potential_no_translation",
+        "proof_type_en": "Card-level separation check, directly calling the linear-potential counterexample.",
+        "proof_type_zh": "卡片级可分离性检查，直接调用线性势反例。",
+        "relation_relevant": true,
+        "signature": "同 `NOETHER.linear_potential_breaks_translation`",
+        "summary_en": "Shows that the symmetry premise is substantive, not tautological.",
+        "summary_zh": "说明对称性前提是实质性的，而非恒真。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Dimension of configuration space; may be `0` (all sums are then zero and the theorem still holds).",
+        "constraint_zh": "位形空间维数；可为 `0`（此时所有和为零，定理仍成立）。",
+        "name": "n",
+        "type": "ℕ",
+        "unit_en": "Dimensionless",
+        "unit_zh": "无量纲"
+      },
+      {
+        "constraint_en": "Lagrangian `L(q, q̇, t)`; it must be differentiable in `q` and `q̇` along the trajectory (`hLq`, `hLv`).",
+        "constraint_zh": "拉格朗日量 `L(q, q̇, t)`；沿轨道需对 `q`、`q̇` 可微（`hLq`、`hLv`）。",
+        "name": "L",
+        "type": "Cfg n → Cfg n → ℝ → ℝ",
+        "unit_en": "Energy (joule in SI)",
+        "unit_zh": "能量（SI 中为焦耳）"
+      },
+      {
+        "constraint_en": "Time-independent infinitesimal generator; it must be differentiable along the trajectory (`hX`) and satisfy `InfinitesimalSymmetry L X`.",
+        "constraint_zh": "不含时无穷小生成元；需沿轨道可微（`hX`）且满足 `InfinitesimalSymmetry L X`。",
+        "name": "X",
+        "type": "Cfg n → Cfg n",
+        "unit_en": "Same unit as the generalized coordinate",
+        "unit_zh": "与广义坐标同单位"
+      },
+      {
+        "constraint_en": "Trajectory; it must be differentiable with derivative `v` (`hq`) and satisfy `EulerLagrange L q v`.",
+        "constraint_zh": "轨迹；需可微且导数等于 `v`（`hq`），并满足 `EulerLagrange L q v`。",
+        "name": "q",
+        "type": "ℝ → Cfg n",
+        "unit_en": "Generalized-coordinate unit",
+        "unit_zh": "广义坐标单位"
+      },
+      {
+        "constraint_en": "Velocity trajectory; in the theorem it is the time derivative of `q`.",
+        "constraint_zh": "速度轨迹；在定理中是 `q` 的时间导数。",
+        "name": "v",
+        "type": "ℝ → Cfg n",
+        "unit_en": "Generalized coordinate per time",
+        "unit_zh": "广义坐标 / 时间"
+      },
+      {
+        "constraint_en": "Time parameter; the theorem gives `dQ/dt = 0` at every `t`.",
+        "constraint_zh": "时间参数；定理对每个 `t` 给出 `dQ/dt = 0`。",
+        "name": "t",
+        "type": "ℝ",
+        "unit_en": "Time (second in SI)",
+        "unit_zh": "时间（SI 中为秒）"
+      }
+    ],
+    "units_conventions_en": "All quantities are real-valued and no physical unit is fixed. `q_i` is a generalized coordinate, `q̇_i` its time derivative, `L` an energy, `∂L/∂q̇_i` a conjugate momentum, and `Q` the product of a conjugate momentum with the generator `X_i`; in SI these correspond to metre/radian (depending on the coordinate), metre per second, joule, kilogram metre per second, and momentum times generator units, respectively. The theorem is a differential identity and is independent of unit conversions.",
+    "units_conventions_zh": "所有量取为实数，不固定物理单位。`q_i` 是广义坐标，`q̇_i` 是其时间导数，`L` 是能量，`∂L/∂q̇_i` 是共轭动量，`Q` 是共轭动量与生成元 `X_i` 的乘积；在 SI 中分别对应米/弧度（视坐标而定）、米/秒、焦耳、千克·米/秒、以及动量乘生成元单位。定理是微分恒等式，不依赖单位换算。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "NOETHER.noether_charge_conserved",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "NOETHER.Cfg",
+    "NOETHER.partialQ",
+    "NOETHER.partialV",
+    "NOETHER.NoetherCharge",
+    "NOETHER.totalMomentum",
+    "NOETHER.constantGenerator",
+    "NOETHER.EulerLagrange",
+    "NOETHER.InfinitesimalSymmetry",
+    "NOETHER.FreeLagrangian",
+    "NOETHER.LinearPotentialLagrangian"
+  ],
+  "relation_relevant_results": [
+    "NOETHER.noether_charge_conserved",
+    "NOETHER.translation_symmetry_momentum_conserved",
+    "NOETHER.free_particle_charge_conserved",
+    "NOETHER.linear_potential_breaks_translation"
+  ],
+  "self_check": {
+    "commands": [
+      "./selfcheck.sh",
+      "lean -o .build/lib/lean/Definitions.olean Definitions.lean",
+      "lean -o .build/lib/lean/Proofs/Noether.olean Proofs/Noether.lean",
+      "lean -o .build/lib/lean/Proofs/Examples.olean Proofs/Examples.lean",
+      "lean -o .build/lib/lean/Proofs.olean Proofs.lean",
+      "lean -o .build/lib/lean/Statements.olean Statements.lean",
+      "lean -o .build/lib/lean/Theory.olean Theory.lean",
+      "lean -o .build/lib/lean/Audit.olean Audit.lean"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "mathlib_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/packages",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "log_file": "self_check.log",
+    "result_en": "PASS: all modules compile; forbidden-construct and umbrella-Mathlib scans are clean; the axiom audit shows only `[propext, Classical.choice, Quot.sound]`.",
+    "result_zh": "PASS：所有模块编译成功；禁止构造与全量 Mathlib 导入扫描干净；公理审计仅显示 `[propext, Classical.choice, Quot.sound]`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "05d9e810f4bdc17dbb60155f1943968a656c1f6b27c5a04431287ab8ec09a8c8",
+  "theory_no": "TH-000167",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

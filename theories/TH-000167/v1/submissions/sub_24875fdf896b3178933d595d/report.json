@@ -1,0 +1,164 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡以积分作用量 `S[q] = ∫ L(q, q̇, t) dt` 及其一阶变分为出发点。本工件形式化的是该变分条件的局部微分形式：用 Fréchet 偏导数 `∂L/∂q_i`、`∂L/∂q̇_i` 与沿轨道的 `HasDerivAt` 表示 `δL`，而没有在 Lean 中构造区间积分泛函、变分导数或边界项。对光滑轨道与光滑变分，这与卡片的局部内容是等价的；积分层面的整体表述未被形式化。",
+      "description_en": "The card starts from the integral action `S[q] = ∫ L(q, q̇, t) dt` and its first variation. This artifact formalizes the local differential form of that variational condition: it represents `δL` using Fréchet partials `∂L/∂q_i`, `∂L/∂q̇_i` and `HasDerivAt` along the trajectory, but does not construct an interval-integral functional, variational derivative, or boundary terms in Lean. For smooth trajectories and smooth variations this is equivalent to the local content of the card; the integral-level global formulation is not formalized.",
+      "affected_results": [
+        "NOETHER.noether_charge_conserved",
+        "NOETHER.card_noether_charge_conserved",
+        "NOETHER.translation_symmetry_momentum_conserved"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片说“边界项为零”，本工件将其读作拉格朗日量的精确点态不变性 `δL = 0`（`InfinitesimalSymmetry`）。标准 Noether 定理还允许准不变性 `δL = dF/dt`，此时守恒荷需加上边界函数 `F` 的修正；本工件没有覆盖 `F ≠ 0` 的准不变情形。对于卡片所写的未修正荷 `Q = Σ_i (∂L/∂q̇_i) X_i`，精确不变性是使其守恒的充分条件。",
+      "description_en": "The card says \"boundary terms vanish\"; this artifact reads that as exact pointwise invariance of the Lagrangian, `δL = 0` (`InfinitesimalSymmetry`). The standard Noether theorem also allows quasi-invariance `δL = dF/dt`, in which case the conserved charge needs a correction by the boundary function `F`; this artifact does not cover the quasi-invariant case `F ≠ 0`. For the uncorrected charge `Q = Σ_i (∂L/∂q̇_i) X_i` written in the card, exact invariance is a sufficient condition for its conservation.",
+      "affected_results": [
+        "NOETHER.noether_charge_conserved",
+        "NOETHER.translation_symmetry_momentum_conserved"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "definition",
+      "description_zh": "偏导数用 Mathlib 的总函数 `fderiv` 定义：若函数在该点不可微，`fderiv` 仍有默认值（通常为 0）。主定理显式假设 `L` 沿轨道在坐标与速度槽位上可微（`hLq`、`hLv`），因此沿轨道 `partialQ`/`partialV` 是真正的偏导数；`fderiv` 的默认值不会在定理假设覆盖的区域内造成歧义。",
+      "description_en": "Partial derivatives are defined using Mathlib's total `fderiv`: if the function is not differentiable at a point, `fderiv` still has a default value (usually 0). The main theorem explicitly assumes that `L` is differentiable in the coordinate and velocity slots along the trajectory (`hLq`, `hLv`), so along the trajectory `partialQ`/`partialV` are genuine partial derivatives; the default value of `fderiv` causes no ambiguity inside the region covered by the theorem's hypotheses.",
+      "affected_results": [
+        "NOETHER.partialQ",
+        "NOETHER.partialV",
+        "NOETHER.noether_charge_conserved"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "本工件把位形空间固定为有限维 `Fin n → ℝ`，并且只处理不含时的生成元 `X(q)`。卡片陈述的正是有限自由度力学与不含时变换；无穷维场论、显含时的生成元以及规范对称性不在本工件范围内。",
+      "description_en": "This artifact fixes the configuration space to the finite-dimensional `Fin n → ℝ` and treats only time-independent generators `X(q)`. The card states finite-degree-of-freedom mechanics with time-independent transformations; infinite-dimensional field theory, explicitly time-dependent generators, and gauge symmetries are outside the scope of this artifact.",
+      "affected_results": [
+        "NOETHER.noether_charge_conserved",
+        "NOETHER.card_noether_charge_conserved"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "NOETHER.noether_charge_conserved",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "位形空间为 `Cfg n = Fin n → ℝ`。",
+      "`L : Cfg n → Cfg n → ℝ → ℝ` 沿轨道对坐标与速度可微（`hLq`、`hLv`）。",
+      "`q : ℝ → Cfg n` 可微且速度为 `v`（`hq`）。",
+      "`q` 满足 Euler–Lagrange 方程 `∀ t i, d/dt(∂L/∂q̇_i) = ∂L/∂q_i`（`hEL`）。",
+      "`X : Cfg n → Cfg n` 是不含时无穷小变分对称性，`δL = 0`（`hsym`）。",
+      "`X` 沿 `q` 可微（`hX`）。"
+    ],
+    "assumptions_en": [
+      "The configuration space is `Cfg n = Fin n → ℝ`.",
+      "`L : Cfg n → Cfg n → ℝ → ℝ` is differentiable in the coordinate and velocity slots along the trajectory (`hLq`, `hLv`).",
+      "`q : ℝ → Cfg n` is differentiable with velocity `v` (`hq`).",
+      "`q` satisfies the Euler–Lagrange equations `∀ t i, d/dt(∂L/∂q̇_i) = ∂L/∂q_i` (`hEL`).",
+      "`X : Cfg n → Cfg n` is a time-independent infinitesimal variational symmetry, `δL = 0` (`hsym`).",
+      "`X` is differentiable along `q` (`hX`)."
+    ],
+    "summary_zh": "在 Euler–Lagrange 方程的解上，Noether 荷 `Q = Σ_i (∂L/∂q̇_i) X_i(q)` 的时间导数为零。证明逐坐标使用乘积法则、链式法则与 Euler–Lagrange 方程，再对坐标求和并用无穷小对称性 `δL=0` 消去。",
+    "summary_en": "On solutions of the Euler–Lagrange equations, the Noether charge `Q = Σ_i (∂L/∂q̇_i) X_i(q)` has zero time derivative. The proof uses the product rule, the chain rule and the Euler–Lagrange equation coordinate by coordinate, then sums over coordinates and cancels the sum using the infinitesimal symmetry identity `δL=0`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对可微作用量，设不含时无穷小变换 `q_i ↦ q_i + ε X_i(q)` 使作用量在一阶近似下不变、`q̇_i ↦ q̇_i + ε Ẋ_i(q)` 且边界项为零，则在 Euler–Lagrange 方程的每个解上 `Q = Σ_i (∂L/∂q̇_i) X_i(q)` 守恒。",
+      "card_statement_en": "For a differentiable action, suppose a time-independent infinitesimal transformation `q_i ↦ q_i + ε X_i(q)` leaves the action invariant to first order, with `q̇_i ↦ q̇_i + ε Ẋ_i(q)` and vanishing boundary terms. Then `Q = Σ_i (∂L/∂q̇_i) X_i(q)` is conserved along every solution of the Euler–Lagrange equations.",
+      "lean_declaration": "NOETHER.card_noether_charge_conserved",
+      "mapping_zh": "`card_noether_charge_conserved` 直接调用 `noether_charge_conserved`。`InfinitesimalSymmetry L X` 编码 `δL = Σ_i (∂L/∂q_i) X_i + Σ_i (∂L/∂q̇_i) (∂X_i/∂q · q̇) = 0`，即卡片的一阶不变性；`EulerLagrange L q v` 编码 Euler–Lagrange 方程；`NoetherCharge` 是卡片中的 `Q`。",
+      "mapping_en": "`card_noether_charge_conserved` directly calls `noether_charge_conserved`. `InfinitesimalSymmetry L X` encodes `δL = Σ_i (∂L/∂q_i) X_i + Σ_i (∂L/∂q̇_i) (∂X_i/∂q · q̇) = 0`, the card's first-order invariance; `EulerLagrange L q v` encodes the Euler–Lagrange equations; `NoetherCharge` is the card's `Q`."
+    },
+    {
+      "card_statement_zh": "Noether 定理给出能量、动量和角动量守恒的共同来源。",
+      "card_statement_en": "Noether's theorem provides the common origin of energy, momentum and angular-momentum conservation.",
+      "lean_declaration": "NOETHER.card_translation_momentum_conserved",
+      "mapping_zh": "本工具体形式化其中的平移/动量部分：若 `Σ_i ∂L/∂q_i = 0`，则常值生成元 `X=1` 是变分对称性，`translation_symmetry_momentum_conserved` 证明总正则动量 `Σ_i ∂L/∂q̇_i` 守恒。能量与角动量需要时间平移生成元与旋转生成元，未在本工件中展开。",
+      "mapping_en": "This artifact formalizes the translation/momentum part: if `Σ_i ∂L/∂q_i = 0`, then the constant generator `X=1` is a variational symmetry, and `translation_symmetry_momentum_conserved` proves conservation of the total canonical momentum `Σ_i ∂L/∂q̇_i`. Energy and angular momentum require time-translation and rotation generators and are not developed in this artifact."
+    },
+    {
+      "card_statement_zh": "定理要求 `L` 及变分对称性连续可微，而不是仅要求 Lagrange 密度在孤立点上不变。",
+      "card_statement_en": "The theorem requires continuous differentiability of `L` and of the variational symmetry, not merely invariance of the Lagrangian density at isolated points.",
+      "lean_declaration": "NOETHER.card_noether_charge_conserved",
+      "mapping_zh": "可微性由 `hLq`、`hLv`、`hX`、`hq` 显式携带；`InfinitesimalSymmetry` 要求对所有 `(q,v,t)` 成立，而不是只在孤立点成立。非空性检查 `free_particle_charge_conserved` 与分离检查 `linear_potential_breaks_translation` 进一步说明这些假设可以同时满足，也可以被违反。",
+      "mapping_en": "Differentiability is carried explicitly by `hLq`, `hLv`, `hX`, and `hq`; `InfinitesimalSymmetry` is required for all `(q,v,t)`, not merely at isolated points. The non-vacuity check `free_particle_charge_conserved` and the separation check `linear_potential_breaks_translation` further show that these hypotheses can be simultaneously satisfied and can also fail."
+    },
+    {
+      "card_statement_zh": "规范对称性和离散对称性需另行处理。",
+      "card_statement_en": "Gauge and discrete symmetries require separate treatments.",
+      "lean_declaration": "NOETHER.card_noether_charge_conserved",
+      "mapping_zh": "本工件只覆盖连续、不含时的无穷小变分对称性；这句话作为非声明保留。`card_noether_charge_conserved` 不声称覆盖规范对称性或离散对称性，报告中也不把这类对称性作为已形式化的结论。",
+      "mapping_en": "This artifact covers only continuous, time-independent infinitesimal variational symmetries; the sentence is retained as a non-claim. `card_noether_charge_conserved` does not claim to cover gauge or discrete symmetries, and the report does not present such symmetries as formalized conclusions."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "NOETHER.noether_charge_conserved",
+      "kind": "non-definitional proof using product rule, chain rule, Euler–Lagrange equations, and symmetry",
+      "detail_zh": "主定理不是定义展开：对每个坐标 `i`，证明用 `hEL` 把 `d/dt(∂L/∂q̇_i)` 换成 `∂L/∂q_i`，用 `hasFDerivAt_apply` 与 `HasFDerivAt.comp_hasDerivAt` 得到 `d/dt X_i(q(t)) = (∂X_i/∂q) v`，再用 `HasDerivAt.mul` 组合两项；最后用 `Finset.sum_add_distrib` 与 `InfinitesimalSymmetry` 把和化为零。",
+      "detail_en": "The main theorem is not a definitional unfolding: for each coordinate `i`, the proof uses `hEL` to replace `d/dt(∂L/∂q̇_i)` by `∂L/∂q_i`, uses `hasFDerivAt_apply` and `HasFDerivAt.comp_hasDerivAt` to obtain `d/dt X_i(q(t)) = (∂X_i/∂q) v`, and then combines the two terms with `HasDerivAt.mul`; finally `Finset.sum_add_distrib` and `InfinitesimalSymmetry` collapse the sum to zero."
+    },
+    {
+      "check": "NOETHER.free_particle_charge_conserved",
+      "kind": "explicit non-vacuous model",
+      "detail_zh": "自由拉格朗日量 `L=Σ_i q̇_i²` 与直线轨道 `q(t)=p+t u` 满足所有假设：`∂L/∂q_i=0`、`∂L/∂q̇_i=q̇_i+q̇_i`、`EulerLagrange` 成立、常值生成元 `X=1` 是精确对称性。因此定理给出一个具体的守恒荷 `Q=Σ_i (u_i+u_i)`，排除空真。",
+      "detail_en": "The free Lagrangian `L=Σ_i q̇_i²` and the straight-line trajectory `q(t)=p+t u` satisfy all hypotheses: `∂L/∂q_i=0`, `∂L/∂q̇_i=q̇_i+q̇_i`, `EulerLagrange` holds, and the constant generator `X=1` is an exact symmetry. The theorem therefore produces a concrete conserved charge `Q=Σ_i (u_i+u_i)`, ruling out vacuity."
+    },
+    {
+      "check": "NOETHER.linear_potential_breaks_translation",
+      "kind": "separating counterexample for the symmetry hypothesis",
+      "detail_zh": "对 `L=Σ_i a_i q_i`，计算得 `∂L/∂q_i=a_i`、`∂L/∂q̇_i=0`。若 `Σ_i a_i ≠ 0`，在 `q=v=0` 处 `InfinitesimalSymmetry L (X=1)` 化为 `Σ_i a_i=0`，矛盾。故平移对称性假设不是自动成立的；定理的对称性前提承担实质内容。",
+      "detail_en": "For `L=Σ_i a_i q_i`, the computations give `∂L/∂q_i=a_i` and `∂L/∂q̇_i=0`. If `Σ_i a_i ≠ 0`, then at `q=v=0` the condition `InfinitesimalSymmetry L (X=1)` reduces to `Σ_i a_i=0`, a contradiction. Hence translation symmetry is not automatic; the symmetry hypothesis carries substantive content."
+    },
+    {
+      "check": "NOETHER.translation_symmetry_momentum_conserved",
+      "kind": "substantive corollary",
+      "detail_zh": "平移推论不是主定理的平凡重命名：它需要证明常值生成元的 Fréchet 导数为零、`InfinitesimalSymmetry` 对 `X=1` 成立，并把 `NoetherCharge` 识别为 `totalMomentum`。这条推论对应卡片中“动量和能量、角动量守恒的共同来源”的动量部分。",
+      "detail_en": "The translation corollary is not a trivial renaming of the main theorem: it proves that the Fréchet derivative of the constant generator is zero, that `InfinitesimalSymmetry` holds for `X=1`, and identifies `NoetherCharge` with `totalMomentum`. It corresponds to the momentum part of the card's \"common origin of energy, momentum and angular-momentum conservation\"."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "`partialQ`/`partialV` 用 `fderiv` 在坐标方向 `Pi.single i 1` 上取值；`EulerLagrange` 与 `InfinitesimalSymmetry` 直接用 `HasDerivAt` 表述沿轨道的全时间导数，因此不需要在定理内部再做链式法则展开。",
+      "decision_en": "`partialQ`/`partialV` evaluate `fderiv` on the coordinate direction `Pi.single i 1`; `EulerLagrange` and `InfinitesimalSymmetry` state the total time derivatives along the trajectory directly with `HasDerivAt`, so the theorem does not need a further chain-rule expansion internally."
+    },
+    {
+      "decision_zh": "本工件不构造区间积分作用量，而把“作用量一阶不变且边界项为零”实现为拉格朗日量的精确点态变分恒等式 `δL=0`。这是局部化的标准做法；准不变性 `δL=dF/dt` 未覆盖。",
+      "decision_en": "The artifact does not construct an interval-integral action; it implements \"the action is invariant to first order with vanishing boundary terms\" as the exact pointwise variational identity `δL=0` for the Lagrangian. This is the standard localization; quasi-invariance `δL=dF/dt` is not covered."
+    },
+    {
+      "decision_zh": "生成元 `X : Cfg n → Cfg n` 不含时，与卡片一致；若 `X` 显含时，`δL` 中会出现 `∂X/∂t` 项，需另行处理。",
+      "decision_en": "The generator `X : Cfg n → Cfg n` is time-independent, matching the card; if `X` depended explicitly on time, a `∂X/∂t` term would appear in `δL` and would require separate treatment."
+    }
+  ],
+  "units_conventions_zh": "所有量为实数，不固定物理单位。`q_i` 是广义坐标，`q̇_i` 是其时间导数，`L` 是能量，`∂L/∂q̇_i` 是共轭动量，`Q` 是共轭动量与生成元 `X_i` 的乘积。定理为微分恒等式，不依赖单位换算。",
+  "units_conventions_en": "All quantities are real-valued and no physical unit is fixed. `q_i` is a generalized coordinate, `q̇_i` its time derivative, `L` an energy, `∂L/∂q̇_i` a conjugate momentum, and `Q` the product of a conjugate momentum with the generator `X_i`. The theorem is a differential identity and is independent of unit conversions.",
+  "limitations": [
+    {
+      "limitation_zh": "只覆盖有限维 `Fin n → ℝ` 位形空间，不覆盖场论或无穷维变分问题。",
+      "limitation_en": "Only finite-dimensional configuration spaces `Fin n → ℝ` are covered; field theory and infinite-dimensional variational problems are not."
+    },
+    {
+      "limitation_zh": "只覆盖不含时的连续无穷小生成元，不覆盖显含时生成元、规范对称性或离散对称性。",
+      "limitation_en": "Only time-independent continuous infinitesimal generators are covered; explicitly time-dependent generators, gauge symmetries and discrete symmetries are not."
+    },
+    {
+      "limitation_zh": "采用精确不变性 `δL=0`，不覆盖准不变性 `δL=dF/dt` 或带非零边界项的修正荷。",
+      "limitation_en": "The exact invariance `δL=0` is used; quasi-invariance `δL=dF/dt` and corrected charges with nonzero boundary terms are not covered."
+    },
+    {
+      "limitation_zh": "Euler–Lagrange 方程作为假设，而不是从作用量驻值原理在 Lean 中推导出来。",
+      "limitation_en": "The Euler–Lagrange equations are assumed rather than derived from the stationary-action principle in Lean."
+    },
+    {
+      "limitation_zh": "能量与角动量守恒没有作为独立定理展开；只形式化了平移/动量这一特例。",
+      "limitation_en": "Energy and angular-momentum conservation are not developed as separate theorems; only the translation/momentum special case is formalized."
+    }
+  ]
+}
