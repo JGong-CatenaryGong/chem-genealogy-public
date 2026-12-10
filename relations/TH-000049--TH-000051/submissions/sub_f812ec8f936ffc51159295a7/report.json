@@ -1,0 +1,214 @@
+{
+ "premise_gaps": [
+  {
+   "id": "G1",
+   "category": "model_assumption",
+   "affected_results": [
+    "ChemRelation.relation_holds",
+    "ChemRelation.hylleraas_ge"
+   ],
+   "description_zh": "两侧的谱结构假设不同：左端 `VAR.ExpansionModel` 允许以 `ℕ` 索引的无穷能级并用 `expectation_summable` 承担收敛性，右端要求 `Fintype ι` 的有限正交归一基。桥只在有限指标集上建立，未证明无穷谱下的收敛性。",
+   "description_en": "The two sides assume different spectral structures: left `VAR.ExpansionModel` allows an infinite `ℕ`-indexed ladder and carries convergence in `expectation_summable`, while right requires a finite `Fintype ι` orthonormal basis. The bridge is established only for finite index sets; convergence for infinite spectra is not proved.",
+   "resolution": "conditional"
+  },
+  {
+   "id": "G2",
+   "category": "model_assumption",
+   "affected_results": [
+    "ChemRelation.relation_holds",
+    "ChemRelation.hylleraas_sub_secondOrder",
+    "ChemRelation.firstOrderCoeffReal_eq"
+   ],
+   "description_zh": "右端的耦合矩阵元是复数；桥前提 B3 要求它们为实，才能把 `‖⟨m|V|n⟩‖²` 写成 `(Re⟨m|V|n⟩)²` 并完成配方。该前提来自自伴性（右端 premise gap 中已记为条件性缺口），本包把它保留为显式假设 `hreal`。",
+   "description_en": "Right's coupling matrix elements are complex; bridge premise B3 requires them to be real so that `‖⟨m|V|n⟩‖²` becomes `(Re⟨m|V|n⟩)²` and the square can be completed. The premise comes from self-adjointness (already a conditional gap on the right side) and is kept here as the explicit hypothesis `hreal`.",
+   "resolution": "conditional"
+  },
+  {
+   "id": "G3",
+   "category": "definition",
+   "affected_results": [
+    "ChemRelation.hylleraas_complement_invariant",
+    "ChemRelation.relation_holds"
+   ],
+   "description_zh": "右端一级波函数有归一化自由度，本包采用中间归一化（`⟨ψ_n⁰|t⟩ = 0`），与右端 `firstOrderState_orthogonal` 一致；Hylleraas 泛函只依赖正交补坐标（`hylleraas_complement_invariant`），故结论与参考态分量无关。",
+   "description_en": "Right's first-order wavefunction has a normalisation freedom; this package uses intermediate normalisation (`⟨ψ_n⁰|t⟩ = 0`), consistent with right's `firstOrderState_orthogonal`. The Hylleraas functional depends only on complement coordinates (`hylleraas_complement_invariant`), so the conclusion is independent of the reference-state component.",
+   "resolution": "resolved"
+  },
+  {
+   "id": "G4",
+   "category": "applicability",
+   "affected_results": [
+    "ChemRelation.relation_holds",
+    "ChemRelation.secondOrderEnergy_nonpos_via_variational"
+   ],
+   "description_zh": "右端“微扰矩阵元远小于能级间距”的适用条件在组合中未被使用：下界与极小值结论只依赖能级顺序与间距非零，不需要小耦合。因此本关系不覆盖强耦合区，也不声称级数收敛。",
+   "description_en": "Right's small-coupling applicability condition is not used in the composition: the bound and the minimum only need the level ordering and nonzero gaps, not small coupling. The relation therefore does not cover the strong-coupling regime and makes no claim about series convergence.",
+   "resolution": "open"
+  }
+ ],
+ "candidate_space": {
+  "description": "Finite-index variational/perturbative structure on a discrete spectrum with a distinguished ground level; the relation is the variational principle restricted to the orthogonal complement of the reference state.",
+  "description_zh": "候选空间：以基态能级为参照的离散谱上的一阶/二阶变分结构。左端 `VAR.ExpansionModel` 把试探态写成能级占据权重之和并给出 `E_φ ≥ E_0`；右端非简并微扰论在同一组未微扰本征态上给出 `ψ_n⁽¹⁾` 与 `E_n⁽²⁾`。候选关系限定为：左端变分下界原理作用在参考态的正交补上，是否恰好给出右端二级修正的极值结构。",
+  "description_en": "Candidate space: the first/second-order variational structure on a discrete spectrum with a distinguished ground level. Left `VAR.ExpansionModel` expands a trial state into level occupations and proves `E_φ ≥ E_0`; right nondegenerate perturbation theory gives `ψ_n⁽¹⁾` and `E_n⁽²⁾` on the same unperturbed eigenbasis. The candidate relation is: does the left variational principle, restricted to the orthogonal complement of the reference state, reproduce exactly the extremal structure of the right second-order correction?",
+  "assumptions_zh": [
+   "参考能级为基态：`∀ m, E n ≤ E m`（kernel `SpectralModel.ground_le` 的同一条前提）",
+   "参考能级非简并：`∀ m ≠ n, E m ≠ E n`",
+   "耦合矩阵元为实：`Im⟨m|Ĥ'|n⟩ = 0`（自伴微扰 + 实基）",
+   "指标集有限（右端 `Fintype ι`）"
+  ],
+  "assumptions_en": [
+   "Reference level is the ground level: `∀ m, E n ≤ E m` (the same premise as kernel `SpectralModel.ground_le`)",
+   "Reference level is nondegenerate: `∀ m ≠ n, E m ≠ E n`",
+   "Coupling matrix elements are real: `Im⟨m|Ĥ'|n⟩ = 0` (self-adjoint perturbation on a real basis)",
+   "The index set is finite (right `Fintype ι`)"
+  ],
+  "exclusions_zh": [
+   "简并参考能级（左端有 `NonDegenerateGround` 变体，右端要求 `NondegenerateAt`，两侧都不覆盖简并微扰）",
+   "无穷离散谱与级数收敛性（左端用 `expectation_summable`，右端用 `Fintype`，桥未证明二者的统一）",
+   "三阶及以上修正、时间依赖微扰、强耦合区",
+   "非中间归一化的一级波函数约定"
+  ],
+  "exclusions_en": [
+   "Degenerate reference levels (left has a `NonDegenerateGround` variant, right requires `NondegenerateAt`; neither covers degenerate perturbation theory)",
+   "Infinite discrete spectra and series convergence (left uses `expectation_summable`, right uses `Fintype`; the bridge does not unify them)",
+   "Third and higher orders, time-dependent perturbations, strong coupling",
+   "First-order wavefunctions in normalisations other than intermediate normalisation"
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "`VAR.ExpansionModel.weight φ n`（占据权重 `|c_n|²`）",
+   "right": "`‖NDPT.matrixElement V b m n‖ ^ 2`（耦合模方）",
+   "mapping_zh": "两者都是非负权重，与能级间距相乘后给出非负的间隙项；左端 `gap_term_nonneg` 与右端配方中的 `(E_m − E_n) t_m² ≥ 0` 是同一模式。",
+   "mapping_en": "Both are nonnegative weights that multiply a level gap to give a nonnegative gap term; left's `gap_term_nonneg` and the `(E_m − E_n) t_m² ≥ 0` term of the completed square here are the same pattern."
+  },
+  {
+   "left": "`M.energy n - M.energy 0`（相对基态的能量间隙）",
+   "right": "`NDPT.levelGap E n m = E n - E m`（未微扰能级间距）",
+   "mapping_zh": "左端间隙以基态为参照，右端间隙以参考能级 `n` 为参照；桥前提 B1 把参照点识别为基态。",
+   "mapping_en": "Left's gap is measured from the ground level, right's from the reference level `n`; bridge premise B1 identifies the reference point with the ground level."
+  },
+  {
+   "left": "`VAR.variational_upper_bound`（`E_φ ≥ E_0`）",
+   "right": "`NDPT.secondOrderEnergy_nonpos_ground`（`E_n⁽²⁾ ≤ 0`）",
+   "mapping_zh": "本包证明后者是前者在正交补上的特例：`secondOrderEnergy_nonpos_via_variational` 用 Hylleraas 下界加零测试向量重新推出非正性。",
+   "mapping_en": "This package proves the latter is the former restricted to the complement: `secondOrderEnergy_nonpos_via_variational` re-derives nonpositivity from the Hylleraas bound plus the zero test vector."
+  },
+  {
+   "left": "变分极小点（基态本征子空间的占据结构）",
+   "right": "`NDPT.firstOrderState` 的实系数 `Re⟨m|Ĥ'|n⟩/(E_n⁰ − E_m⁰)`",
+   "mapping_zh": "`firstOrderCoeffReal_eq` 证明一级波函数系数的实部恰为 Hylleraas 泛函的极小点 `hylMinimiser`。",
+   "mapping_en": "`firstOrderCoeffReal_eq` proves the real part of the first-order coefficients is exactly the Hylleraas minimiser `hylMinimiser`."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "B1",
+   "statement_zh": "参考能级是基态：`∀ m, E n ≤ E m`，即 kernel `ChemLean.Kernel.SpectralModel.ground_le` 在参照指标处的实例化。",
+   "statement_en": "The reference level is the ground level: `∀ m, E n ≤ E m`, i.e. the kernel `ChemLean.Kernel.SpectralModel.ground_le` instantiated at the reference index.",
+   "source": "kernel ChemLean.Kernel.SpectralModel.ground_le; right hypothesis hground of NDPT.secondOrderEnergy_nonpos_ground",
+   "status": "assumed",
+   "discharged_by": "hypothesis `hground` of `ChemRelation.relation_holds`"
+  },
+  {
+   "id": "B2",
+   "statement_zh": "参考能级非简并：`∀ m ≠ n, E m ≠ E n`（等价于右端 `NDPT.NondegenerateAt E n` 的写法）。",
+   "statement_en": "The reference level is nondegenerate: `∀ m ≠ n, E m ≠ E n` (the same content as right's `NDPT.NondegenerateAt E n`).",
+   "source": "right NDPT.NondegenerateAt",
+   "status": "assumed",
+   "discharged_by": "hypothesis `hnd` of `ChemRelation.relation_holds`"
+  },
+  {
+   "id": "B3",
+   "statement_zh": "耦合矩阵元为实：`∀ m, Im⟨ψ_m⁰|Ĥ'|ψ_n⁰⟩ = 0`，使 `‖⟨m|Ĥ'|n⟩‖² = (Re⟨m|Ĥ'|n⟩)²`。",
+   "statement_en": "Coupling matrix elements are real: `∀ m, Im⟨ψ_m⁰|Ĥ'|ψ_n⁰⟩ = 0`, so that `‖⟨m|Ĥ'|n⟩‖² = (Re⟨m|Ĥ'|n⟩)²`.",
+   "source": "right premise gap on self-adjointness of `Ĥ'` (V.IsSymmetric)",
+   "status": "assumed",
+   "discharged_by": "hypothesis `hreal` of `ChemRelation.relation_holds`, used through `ChemRelation.crossReal_sq_of_im_zero`"
+  },
+  {
+   "id": "B4",
+   "statement_zh": "试探向量取在参考态的正交补上（中间归一化 `⟨ψ_n⁰|t⟩ = 0`），右端由 `NDPT.firstOrderState_orthogonal` 保证一级态满足该约束。",
+   "statement_en": "Trial vectors lie in the orthogonal complement of the reference state (intermediate normalisation `⟨ψ_n⁰|t⟩ = 0`); right's `NDPT.firstOrderState_orthogonal` guarantees the first-order state satisfies it.",
+   "source": "right NDPT.firstOrderState_orthogonal",
+   "status": "proved",
+   "discharged_by": "`ChemRelation.hylleraas_complement_invariant` and `ChemRelation.zero_in_complement`"
+  },
+  {
+   "id": "B5",
+   "statement_zh": "Hylleraas 泛函在正交补上的极小值等于右端二级能量，且极小点就是右端一级波函数的实系数。",
+   "statement_en": "The minimum of the Hylleraas functional on the complement equals right's second-order energy, attained exactly at the real coefficients of right's first-order state.",
+   "source": "derived in this package from NDPT.secondOrderEnergy and NDPT.firstOrderState",
+   "status": "proved",
+   "discharged_by": "`ChemRelation.hylleraas_at_minimiser` and `ChemRelation.firstOrderCoeffReal_eq`"
+  }
+ ],
+ "assumption_compatibility": {
+  "matrix": [
+   {
+    "left": "有限/无穷谱与 `expectation_summable`",
+    "right": "`Fintype ι` + 正交归一基",
+    "status": "conditional",
+    "note_zh": "只在有限指标集上兼容；无穷谱的收敛性未统一（见 G1）。",
+    "note_en": "Compatible only on finite index sets; convergence for infinite spectra is not unified (see G1)."
+   },
+   {
+    "left": "`NonDegenerateGround`（字面当且仅当版本所需）",
+    "right": "`NondegenerateAt E n`",
+    "status": "compatible",
+    "note_zh": "两者都是“其它能级严格高于参考能级”，语义一致。",
+    "note_en": "Both say every other level lies strictly above the reference level; semantically identical."
+   },
+   {
+    "left": "归一化 `∑|c_n|² = 1`",
+    "right": "中间归一化 `⟨ψ_n⁰|ψ_n⁽¹⁾⟩ = 0`",
+    "status": "conditional",
+    "note_zh": "左端约束零阶态，右端约束一阶态；桥用正交补坐标把二者衔接（见 G3）。",
+    "note_en": "Left constrains the zeroth-order state, right the first-order state; the bridge links them through complement coordinates (see G3)."
+   },
+   {
+    "left": "无自伴性假设",
+    "right": "矩阵元为实（自伴性缺口）",
+    "status": "conditional",
+    "note_zh": "桥前提 B3 显式补上实性；未补时只能得到含 `Im` 项的配方恒等式。",
+    "note_en": "Bridge premise B3 adds reality explicitly; without it only a completed-square identity with an `Im` term is available."
+   },
+   {
+    "left": "小耦合无关",
+    "right": "要求矩阵元远小于能级间距",
+    "status": "compatible",
+    "note_zh": "桥的结论不依赖小耦合，因此右端要求被放宽而非冲突（见 G4）。",
+    "note_en": "The bridge conclusion does not depend on small coupling, so right's requirement is relaxed rather than contradicted (see G4)."
+   }
+  ]
+ },
+ "kernel_compatibility": "same",
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.relation_holds",
+  "assumptions_used": [
+   "左端：`VAR.variational_upper_bound` 与 `VAR.ExpansionModel.gap_term_nonneg`（变分下界与间隙项非负性）",
+   "右端：`NDPT.secondOrderEnergy`、`NDPT.firstOrderState`、`NDPT.NondegenerateAt`、`NDPT.secondOrderEnergy_nonpos_ground`",
+   "桥前提 B1–B5（见 `bridge_premises`）"
+  ],
+  "assumptions_zh": [
+   "左端：`VAR.variational_upper_bound` 与 `VAR.ExpansionModel.gap_term_nonneg`，即“能量期望 ≥ 基态能级”与“间隙项非负”。",
+   "右端：`NDPT.secondOrderEnergy`、`NDPT.firstOrderState`、`NDPT.NondegenerateAt` 与 `NDPT.secondOrderEnergy_nonpos_ground`。",
+   "桥前提 B1–B5：基态参照、非简并、实耦合、正交补、Hylleraas 极小值识别。"
+  ],
+  "assumptions_en": [
+   "Left: `VAR.variational_upper_bound` and `VAR.ExpansionModel.gap_term_nonneg`, i.e. 'energy expectation ≥ ground level' and 'gap terms are nonnegative'.",
+   "Right: `NDPT.secondOrderEnergy`, `NDPT.firstOrderState`, `NDPT.NondegenerateAt` and `NDPT.secondOrderEnergy_nonpos_ground`.",
+   "Bridge premises B1–B5: ground reference, nondegeneracy, real coupling, complement, identification of the Hylleraas minimum."
+  ],
+  "summary_zh": "组合结论成立：在基态参照、非简并与实耦合前提下，右端二级能量恰是 Hylleraas 泛函 `H[t] = Σ_{m≠n}((E_m−E_n)t_m² + 2 t_m Re⟨m|V|n⟩)` 在参考态正交补上的极小值，极小点就是右端一级波函数系数的实部；于是左端变分下界原理给出 `E_n⁽²⁾ ≤ H[0] = 0`，右端 `secondOrderEnergy_nonpos_ground` 成为该原理的零测试向量特例。前提失效时可区分：若 B1（基态参照）失效，间隙变号，`E_n⁽²⁾` 可以为正，Hylleraas 泛函不再有下界（对应激发态的鞍点），此时两侧结论明显分离；若 B3 失效，配方中出现 `Im` 交叉项，极小值需用复系数版本，`|c|²` 与 `(Re c)²` 不再相等。",
+  "summary_en": "The composition holds: under a ground reference level, nondegeneracy and real coupling, right's second-order energy is exactly the minimum of the Hylleraas functional `H[t] = Σ_{m≠n}((E_m−E_n)t_m² + 2 t_m Re⟨m|V|n⟩)` on the complement of the reference state, attained at the real part of right's first-order coefficients. Left's variational bound then gives `E_n⁽²⁾ ≤ H[0] = 0`, so right's `secondOrderEnergy_nonpos_ground` is the zero-test-vector case of the variational principle. The two sides are distinguishable when the premises fail: if B1 fails the gaps change sign, `E_n⁽²⁾` can be positive and the Hylleraas functional is no longer bounded below (a saddle for excited states), separating the two conclusions; if B3 fails an `Im` cross term survives the completion of the square, and `|c|²` is no longer `(Re c)²`.",
+  "witness": "`ChemRelation.witness_two_level_bound`（两级实例 `t²+2t ≥ −1`，取等号于 `t = −1`）、`ChemRelation.witness_two_level_attained`、`ChemRelation.witness_two_level_zero` 与 `ChemRelation.witness_complement_nonempty`（正交补非空）。",
+  "witness_en": "`ChemRelation.witness_two_level_bound` (two-level instance `t²+2t ≥ −1`, equality at `t = −1`), `ChemRelation.witness_two_level_attained`, `ChemRelation.witness_two_level_zero` and `ChemRelation.witness_complement_nonempty` (the complement is inhabited)."
+ },
+ "limitations_zh": "关系只在有限指标集、实耦合、非简并基态参照下证明；无穷谱收敛性、简并微扰、三阶及以上修正与时间依赖情形均未覆盖。",
+ "limitations_en": "The relation is proved only for finite index sets, real coupling and a nondegenerate ground reference; infinite-spectrum convergence, degenerate perturbation theory, third and higher orders and time-dependent cases are not covered.",
+ "review_notes_zh": "两侧各自的主定理（左端上界、右端非正性）都不是本包新构造成立的对象，桥的实质内容是 Hylleraas 配方恒等式与极小点识别（`hylleraas_sub_secondOrder`、`hylleraas_at_minimiser`、`firstOrderCoeffReal_eq`）。",
+ "review_notes_en": "Neither side's main theorem is newly created here; the substantive content of the bridge is the Hylleraas completed-square identity and the identification of its minimiser (`hylleraas_sub_secondOrder`, `hylleraas_at_minimiser`, `firstOrderCoeffReal_eq`)."
+}
