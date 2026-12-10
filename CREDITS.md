@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `1fcfcfc6c392f77256b9f3463e6917a4bff2a2e4`
-- Generated from commit date: `2026-12-10T18:46:05+08:00`
-- Theories: 177
-- Accepted submissions: 131
+- Source commit: `fa656e21416b2b55f8c63870cfca9794813286d9`
+- Generated from commit date: `2026-12-10T18:46:24+08:00`
+- Theories: 178
+- Accepted submissions: 132
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -550,6 +550,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c3f583fcfd183798c75321d8` | chen ting ruei · @emo314 · ORCID 0009-0004-3345-1171 · GitHub @emo314 | `gpt-6` | `codex 0.169.0-alpha.11.1` | mismatch |
+
+### TH-000061 · Slater–Condon规则
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0ced0eb9e0a5a31069b79e0f` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000062 · Mulliken布居分析
 
