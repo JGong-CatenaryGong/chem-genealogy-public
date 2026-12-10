@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `50765fda0bbfbfc78daa1c71c558d46ed2cb90b4`
-- Generated from commit date: `2026-12-10T18:53:28+08:00`
-- Theories: 199
-- Accepted submissions: 153
+- Source commit: `591486905a4c411d16c9662ae9df0fc8026a80ff`
+- Generated from commit date: `2026-12-10T18:53:40+08:00`
+- Theories: 200
+- Accepted submissions: 154
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1216,6 +1216,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_dd0cc2128400a7666e42adfd` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000150 · 路径与循环图的Hosoya指标递推
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_6aec4c8704b6e3f530a10b09` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000151 · Pólya–Burnside轨道计数与化学异构枚举
 
