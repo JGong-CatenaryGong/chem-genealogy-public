@@ -1,0 +1,440 @@
+{
+ "discipline_version": "v2",
+ "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+ "task_id": "job_62c31759c4b6fbd374930db5",
+ "relation_kind": "conditionalComposition",
+ "candidate_space": {
+  "description_zh": "候选空间由四部分组成。(i) 左端：所有 `FluorPhos.LevelScheme`（五个非负速率常数、$k_F>0$、$k_F+k_{ISC}+k_{IC}>0$、$k_P+k_{NR}>0$）及其 S₁ 分支量 $\\Phi_F,\\Phi_{ISC},\\Phi_{IC},\\Phi_P,\\Phi_P/\\Phi_F$；搜索了改变 $k_{IC}$ 的公共乘性扰动、$k_{ISC}=0$ 与 $k_P=0$ 的退化点，以及荧光产率与 S₁ 总速率的关系。(ii) 右端：所有纯动态猝灭参数 $(k_0,k_q,q)$（$k_0\\ne0$）及其模型比值 `SternVolmer.sternVolmerRatio`、常数 $K_{SV}=k_q/k_0$、零浓度截距与两点斜率；搜索了 $k_q,q$ 的符号、$k_0=0$ 的反例以及寿命读数。(iii) 显式桥：把右端 $k_0$ 识别为左端 S₁ 总速率 $K=k_F+k_{ISC}+k_{IC}$，并假设纯动态猝灭只给 S₁ 总速率加伪一级通道 $k_q q$；桥由 `ChemRelation.QuenchingBridge` 的字段显式携带。(iv) 被搜索并否证的候选桥/候选关系：字面同一 $k_0=k_F$、$k_0=k_F+k_{ISC}$、只用 $\\Phi_F$ 确定 $K_{SV}$、以及不加入任何猝灭通道就希望得到 Stern–Volmer 关系的尝试；`naive_k0_eq_kF_fails`、`fluorescence_yield_insufficient_for_sv` 与 `phosphorescence_not_determined_by_sv` 分别给出具体反例。",
+  "description_en": "The candidate space has four parts. (i) Left: all `FluorPhos.LevelScheme`s (five nonnegative rate constants, $k_F>0$, $k_F+k_{ISC}+k_{IC}>0$, $k_P+k_{NR}>0$) and their S₁ branching quantities $\\Phi_F,\\Phi_{ISC},\\Phi_{IC},\\Phi_P,\\Phi_P/\\Phi_F$; the search covers the common multiplicative perturbation under a change of $k_{IC}$, the degenerate points $k_{ISC}=0$ and $k_P=0$, and the relation between the fluorescence yield and the S₁ total rate. (ii) Right: all purely dynamic quenching parameters $(k_0,k_q,q)$ with $k_0\\ne0$, their model ratio `SternVolmer.sternVolmerRatio`, the constant $K_{SV}=k_q/k_0$, the zero-concentration intercept and the two-point slope; the search covers the signs of $k_q,q$, the $k_0=0$ counterexample and the lifetime reading. (iii) The explicit bridge: identify the right $k_0$ with the left S₁ total rate $K=k_F+k_{ISC}+k_{IC}$ and assume that purely dynamic quenching only adds a pseudo-first-order channel $k_q q$ to the S₁ total rate; the bridge is carried explicitly by the fields of `ChemRelation.QuenchingBridge`. (iv) Candidate bridges/relations that were searched and refuted: the literal identifications $k_0=k_F$ and $k_0=k_F+k_{ISC}$, using $\\Phi_F$ alone to determine $K_{SV}$, and attempts to obtain a Stern–Volmer relation without adding any quenching channel; `naive_k0_eq_kF_fails`, `fluorescence_yield_insufficient_for_sv` and `phosphorescence_not_determined_by_sv` give concrete counterexamples.",
+  "description": "The candidate space consists of all left `FluorPhos.LevelScheme`s and their S1 branching quantities, all purely dynamic quenching parameters (k0, kq, q) with the right model ratio, the explicit bridge k0 = kF + kISC + kIC with a single S1 quenching channel kq q, and the candidate bridges refuted by concrete counterexamples (k0 = kF, Phi_F-only, and bridge-free attempts). / 候选空间由左端全部 `FluorPhos.LevelScheme` 及其 S1 分支量、右端全部纯动态猝灭参数 (k0,kq,q) 与模型比值、显式桥 k0 = kF+kISC+kIC 加单条 S1 猝灭通道 kq q，以及被具体反例否证的候选桥（k0=kF、只用 Phi_F、以及无桥尝试）组成。",
+  "assumptions_zh": [
+   "左端卡片假设：五个速率常数非负、$k_F>0$、S₁ 与 T₁ 总衰变率严格为正；量子产率按分支比 $k_i/K_{\\text{total}}$ 定义；两态顺序分支方案；速率是与时间无关的一级（准一级）常数；声明的能级方案不含双分子猝灭、T₁→S₁ 反向系间窜越或延迟荧光。",
+   "右端卡片假设：纯动态猝灭、单一荧光团群体、$k_0\\ne0$；主恒等式只需 $k_0\\ne0$，方向性与单调性另需 $k_0>0,k_q>0,q>0$；静态猝灭与可及/不可及混合群体被排除。",
+   "桥 B1（速率识别）：右端本征衰变率等于左端 S₁ 总速率，$k_0=k_F+k_{ISC}+k_{IC}$；由 `QuenchingBridge.k0_eq` 显式携带。",
+   "桥 B2（猝灭通道）：纯动态猝灭只给 S₁ 总速率加伪一级项 $k_q q$，不改变 $k_F,k_{ISC},k_{IC},k_P,k_{NR}$，不产生静态复合物、不猝灭 T₁、不引入激发态反应；由 `QuenchingBridge.kq_nonneg`、`q_nonneg`、`quench_channel` 与猝灭产率定义携带。",
+   "桥 B3（观测识别）：稳态强度比 $I_0/I$ 由右端卡片识别为总衰变率比；把该模型比值进一步读作左端荧光产率比 $\\Phi_F(0)/\\Phi_F(q)$ 需要同一检测效率、单一发光物种与稳态条件；Lean 中比较的是模型比值，不涉及绝对强度或寿命测量。",
+   "参考态约定：$q=0$ 对应未猝灭的左端方案；此时 Stern–Volmer 比值为 1，猝灭荧光产率回到 $\\Phi_F$（`quenchedYieldRatio_zero`、`quenchedFluorescenceYield_zero`）。"
+  ],
+  "assumptions_en": [
+   "Left card assumptions: five nonnegative rate constants, $k_F>0$, both S₁ and T₁ total decay rates strictly positive; quantum yields defined as branching ratios $k_i/K_{\\text{total}}$; the two-state sequential branching scheme; time-independent first-order (pseudo-first-order) rates; the declared level scheme contains no bimolecular quenching, no T₁→S₁ back intersystem crossing and no delayed fluorescence.",
+   "Right card assumptions: purely dynamic quenching of a single fluorophore population with $k_0\\ne0$; the main identity needs only $k_0\\ne0$, while direction and monotonicity additionally need $k_0>0,k_q>0,q>0$; static quenching and mixtures of accessible and inaccessible populations are excluded.",
+   "Bridge B1 (rate identification): the right intrinsic decay rate equals the left S₁ total rate, $k_0=k_F+k_{ISC}+k_{IC}$; carried by `QuenchingBridge.k0_eq`.",
+   "Bridge B2 (quenching channel): purely dynamic quenching only adds the pseudo-first-order term $k_q q$ to the S₁ total rate, leaving $k_F,k_{ISC},k_{IC},k_P,k_{NR}$ unchanged, with no static complex, no triplet quenching and no excited-state reaction; carried by `QuenchingBridge.kq_nonneg`, `q_nonneg`, `quench_channel` and the definitions of the quenched yields.",
+   "Bridge B3 (observation identification): the right card identifies the steady-state intensity ratio $I_0/I$ with the total decay-rate ratio; reading that model ratio as the left fluorescence-yield ratio $\\Phi_F(0)/\\Phi_F(q)$ additionally requires a common detection efficiency, a single emitting species and steady-state conditions. Lean compares model ratios only, not absolute intensities or lifetime readings.",
+   "Reference-state convention: $q=0$ corresponds to the unperturbed left scheme; there the Stern–Volmer ratio is 1 and the quenched fluorescence yield returns to $\\Phi_F$ (`quenchedYieldRatio_zero`, `quenchedFluorescenceYield_zero`)."
+  ],
+  "exclusions_zh": [
+   "不声称两张卡片之间存在无条件的蕴含、模型等价或结果等价：左端主结果是 $\\Phi_P/\\Phi_F$，右端主结果是 $I_0/I(q)$，二者没有共同的卡片级参数。",
+   "不覆盖静态猝灭、T₁ 猝灭、延迟荧光、光漂白、激基复合物或激发态反应；这些通道会改变公共缩放律，甚至使 $\\Phi_P/\\Phi_F$ 不再是猝灭不变量。",
+   "不声称 Stern–Volmer 数据可以确定磷光产率或三重态参数：`phosphorescence_not_determined_by_sv` 给出共享全部 S₁ 数据但 $\\Phi_P$ 不同的具体反例。",
+   "不声称单独的荧光产率 $\\Phi_F$ 可以确定 $K_{SV}$：`fluorescence_yield_insufficient_for_sv` 给出 $\\Phi_F$ 相同而 $K_{SV}$ 不同的具体反例。",
+   "不声称绝对稳态强度、单指数寿命、多荧光团群体或可及/不可及混合体系满足本关系；只认证模型比值层面的条件组合。",
+   "不预测任何真实分子的速率常数、温度依赖或溶剂效应；两张卡片的非声称范围保持不变。"
+  ],
+  "exclusions_en": [
+   "No unconditional implication, model equivalence or result equivalence between the two cards is claimed: the left headline is $\\Phi_P/\\Phi_F$ and the right headline is $I_0/I(q)$, and they share no card-level parameter.",
+   "Static quenching, triplet quenching, delayed fluorescence, photobleaching, exciplexes and excited-state reactions are not covered; these channels would change the common scaling law and could destroy the invariance of $\\Phi_P/\\Phi_F$.",
+   "No claim that Stern–Volmer data determine the phosphorescence yield or the triplet parameters: `phosphorescence_not_determined_by_sv` gives a concrete pair sharing all S₁ data but having different $\\Phi_P$.",
+   "No claim that the fluorescence yield $\\Phi_F$ alone determines $K_{SV}$: `fluorescence_yield_insufficient_for_sv` gives a concrete pair with the same $\\Phi_F$ but different $K_{SV}$.",
+   "No claim about absolute steady-state intensities, single-exponential lifetimes, multiple fluorophore populations or accessible/inaccessible mixtures; only the model-ratio conditional composition is certified.",
+   "No prediction of real-molecule rate constants, temperature dependence or solvent effects; the non-claims of both cards are preserved."
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "`FluorPhos.LevelScheme.s1Total` ($K=k_F+k_{ISC}+k_{IC}$)",
+   "right": "`SternVolmer.totalDecayRate k0 kq 0` / `k0`",
+   "mapping_zh": "桥 B1：右端本征衰变率取为左端 S₁ 总速率，$k_0=K$。这是本关系唯一的速率识别；两张卡片都没有声明它。",
+   "mapping_en": "Bridge B1: the right intrinsic decay rate is taken to be the left S₁ total rate, $k_0=K$. This is the only rate identification in the relation; neither card asserts it."
+  },
+  {
+   "left": "`FluorPhos.LevelScheme.fluorescenceYield` ($\\Phi_F=k_F/K$)",
+   "right": "`SternVolmer.sternVolmerRatio` ($I_0/I=(k_0+k_q q)/k_0$)",
+   "mapping_zh": "桥 B2/B3：给 S₁ 总速率加 $k_q q$ 后，左端未猝灭/猝灭荧光产率之比为 $(K+k_q q)/K$，恰等于右端 Stern–Volmer 比值；`quenchedYieldRatio_eq_sternVolmer` 与 `bridge_agreement` 证明该恒等。",
+   "mapping_en": "Bridges B2/B3: after adding $k_q q$ to the S₁ total rate, the left unquenched/quenched fluorescence-yield ratio is $(K+k_q q)/K$, exactly the right Stern–Volmer ratio; `quenchedYieldRatio_eq_sternVolmer` and `bridge_agreement` prove the identity."
+  },
+  {
+   "left": "`kq` 与 `q`（本工件新增的猝灭参数）",
+   "right": "`SternVolmer.totalDecayRate` 中的 `kq` 与 `q`",
+   "mapping_zh": "同一对猝灭参数：$k_q$ 是双分子猝灭速率常数（M⁻¹·s⁻¹），$q$ 是猝灭剂浓度（M）；桥 B2 要求 $k_q,q\\ge0$，使扩大后的 S₁ 速率保持为正。",
+   "mapping_en": "The same quenching parameters: $k_q$ is the bimolecular quenching rate constant (M⁻¹·s⁻¹) and $q$ the quencher concentration (M); bridge B2 requires $k_q,q\\ge0$ so that the enlarged S₁ rate stays positive."
+  },
+  {
+   "left": "`SternVolmer.sternVolmerConstant` 在桥下的像",
+   "right": "`kq / (kF + kISC + kIC)`",
+   "mapping_zh": "桥 B1 的直接推论：$K_{SV}=k_q/k_0=k_q/(k_F+k_{ISC}+k_{IC})$（`bridge_constant_eq`）。$K_{SV}$ 依赖 S₁ 总速率，而不是单独的 $\\Phi_F$。",
+   "mapping_en": "Direct consequence of bridge B1: $K_{SV}=k_q/k_0=k_q/(k_F+k_{ISC}+k_{IC})$ (`bridge_constant_eq`). $K_{SV}$ depends on the S₁ total rate, not on $\\Phi_F$ alone."
+  },
+  {
+   "left": "`FluorPhos.LevelScheme.phosphorescenceYield` ($\\Phi_P$)",
+   "right": "右端接口无对应量（not established）",
+   "mapping_zh": "右端接口没有 $k_P,k_{NR}$，不能确定 $\\Phi_P$；本关系只证明在无 T₁ 猝灭时 $\\Phi_P(q)=\\Phi_P\\cdot K/(K+k_q q)$，从而 $\\Phi_P/\\Phi_F$ 不变。`phosphorescence_not_determined_by_sv` 明确记录右端数据不能反推 $\\Phi_P$。",
+   "mapping_en": "The right interface has no $k_P,k_{NR}$ and cannot determine $\\Phi_P$; the relation only proves that, absent triplet quenching, $\\Phi_P(q)=\\Phi_P\\cdot K/(K+k_q q)$, so $\\Phi_P/\\Phi_F$ is invariant. `phosphorescence_not_determined_by_sv` records that the right data cannot recover $\\Phi_P$."
+  },
+  {
+   "left": "`FluorPhos.LevelScheme.kP`、`FluorPhos.LevelScheme.kNR`",
+   "right": "无对应量（not established）",
+   "mapping_zh": "三重态参数在右端模型中不出现；右端卡片的纯动态猝灭模型也不描述磷光。任何从 $(k_0,k_q,q)$ 到 $(k_P,k_{NR})$ 的函数都需要卡片之外的桥，本工件不发明它。",
+   "mapping_en": "The triplet parameters do not occur in the right model, and the right card's purely dynamic quenching model does not describe phosphorescence. Any function from $(k_0,k_q,q)$ to $(k_P,k_{NR})$ would require a bridge outside both cards; this artifact does not invent one."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "B1",
+   "statement_zh": "速率识别桥：右端本征衰变率取为左端 S₁ 总速率，$k_0=k_F+k_{ISC}+k_{IC}=K$。两张卡片都没有声明该识别；它是 `ChemRelation.QuenchingBridge.k0_eq` 的显式字段，并进入每条关系定理的假设。",
+   "statement_en": "Rate-identification bridge: the right intrinsic decay rate is taken to be the left S₁ total rate, $k_0=k_F+k_{ISC}+k_{IC}=K$. Neither card asserts this identification; it is the explicit field `ChemRelation.QuenchingBridge.k0_eq` and enters every relation theorem as a hypothesis.",
+   "source": "relation-analysis (model identification; neither card asserts it)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.QuenchingBridge.k0_eq`; `ChemRelation.canonicalBridge`; `ChemRelation.bridge_agreement`"
+  },
+  {
+   "id": "B2",
+   "statement_zh": "猝灭通道桥：纯动态猝灭只给 S₁ 总速率加伪一级项 $k_q q$，不改变 $k_F,k_{ISC},k_{IC},k_P,k_{NR}$，不形成静态复合物、不猝灭 T₁、不引入激发态反应；$k_q,q\\ge0$ 保证扩大后的 S₁ 速率仍为正。由 `QuenchingBridge.kq_nonneg`、`q_nonneg`、`quench_channel` 与猝灭产率定义携带。",
+   "statement_en": "Quenching-channel bridge: purely dynamic quenching only adds the pseudo-first-order term $k_q q$ to the S₁ total rate, leaves $k_F,k_{ISC},k_{IC},k_P,k_{NR}$ unchanged, forms no static complex, does not quench T₁ and introduces no excited-state reaction; $k_q,q\\ge0$ keep the enlarged S₁ rate positive. Carried by `QuenchingBridge.kq_nonneg`, `q_nonneg`, `quench_channel` and the definitions of the quenched yields.",
+   "source": "relation-analysis (model extension; left card explicitly excludes bimolecular quenching)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.QuenchingBridge.kq_nonneg`; `ChemRelation.QuenchingBridge.q_nonneg`; `ChemRelation.QuenchingBridge.quench_channel`; `ChemRelation.canonicalBridge`; `ChemRelation.quenchedS1Rate_pos`"
+  },
+  {
+   "id": "B3",
+   "statement_zh": "观测识别桥：右端卡片把 $I_0/I$ 识别为总衰变率比；要把该模型比值读作左端荧光产率比 $\\Phi_F(0)/\\Phi_F(q)$，还需同一检测效率、单一发光物种与稳态条件。Lean 中比较的是模型比值，不是绝对强度或寿命读数；该约定记录在 `Definitions.lean` 与 report 中，不是 Lean 结构字段。",
+   "statement_en": "Observation-identification bridge: the right card identifies $I_0/I$ with the total decay-rate ratio; reading that model ratio as the left fluorescence-yield ratio $\\Phi_F(0)/\\Phi_F(q)$ additionally requires a common detection efficiency, a single emitting species and steady-state conditions. Lean compares model ratios, not absolute intensities or lifetime readings; the convention is documented in `Definitions.lean` and the report, not as a Lean structure field.",
+   "source": "relation-analysis (model assumption inherited from the right card)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "model-level equality `ChemRelation.bridge_agreement`; documented in `Definitions.lean`; not a Lean structure field (absolute-intensity reading is not claimed)"
+  },
+  {
+   "id": "B4",
+   "statement_zh": "零浓度参考态：$q=0$ 对应未猝灭的左端方案；此时 $I_0/I=1$，猝灭荧光产率回到 $\\Phi_F$。该前提由主声明与零浓度引理解包，不是隐藏假设。",
+   "statement_en": "Zero-concentration reference state: $q=0$ corresponds to the unperturbed left scheme; there $I_0/I=1$ and the quenched fluorescence yield returns to $\\Phi_F$. The premise is unpacked by the main declaration and the zero-concentration lemmas, not hidden.",
+   "source": "derived (discharged bridge-consistency premise)",
+   "status": "discharged",
+   "discharged_by": "`ChemRelation.quenchedYieldRatio_zero`; `ChemRelation.quenchedFluorescenceYield_zero`; `ChemRelation.Result`"
+  },
+  {
+   "id": "B5",
+   "statement_zh": "无 T₁ 猝灭：猝灭剂不打开或关闭三重态通道，因此猝灭后磷光产率为 $\\Phi_P(q)=\\Phi_P\\cdot K/(K+k_q q)$，且 $\\Phi_P/\\Phi_F$ 不变。若存在 T₁ 猝灭或延迟荧光，该公共缩放律与不变量结论失效。",
+   "statement_en": "No triplet quenching: the quencher neither opens nor closes triplet channels, so the quenched phosphorescence yield is $\\Phi_P(q)=\\Phi_P\\cdot K/(K+k_q q)$ and $\\Phi_P/\\Phi_F$ is unchanged. If triplet quenching or delayed fluorescence is present, the common scaling law and the invariant conclusion fail.",
+   "source": "relation-analysis (scope restriction on the left triplet sector)",
+   "status": "explicit_hypothesis",
+   "discharged_by": "`ChemRelation.quenchedPhosphorescenceYield_eq_scale`; `ChemRelation.quenchedPhosphorescenceRatio_eq`"
+  }
+ ],
+ "assumption_compatibility": {
+  "matrix": [
+   {
+    "left": "两态 S₁/T₁ 顺序分支方案（`FluorPhos.LevelScheme`），不含双分子猝灭。",
+    "right": "单一荧光团群体的纯动态猝灭模型（`SternVolmer.totalDecayRate`）。",
+    "status": "conditional",
+    "note_zh": "两个模型对象不同。关系只在把左端 S₁ 总速率扩展为 $K+k_q q$ 的交集内成立；左端卡片声明的能级方案本身不含猝灭通道，因此这是对左端的显式外延，而不是左端卡片在其原范围内的定理。",
+    "note_en": "The model objects differ. The relation holds only in the intersection obtained by extending the left S₁ total rate to $K+k_q q$; the left card's declared level scheme contains no quenching channel, so this is an explicit extension of the left side, not a theorem inside the card's original scope."
+   },
+   {
+    "left": "五个非负一级（准一级）速率常数；$k_F>0$；$K>0$。",
+    "right": "$k_0\\ne0$（主恒等式）；方向性与单调性另需 $k_0>0,k_q>0,q>0$。",
+    "status": "compatible",
+    "note_zh": "桥 B1/B2 给出 $k_0=K>0$ 与 $k_q,q\\ge0$，满足右端全部正性/非零需求；左端的非负速率读法也保留。",
+    "note_en": "Bridges B1/B2 supply $k_0=K>0$ and $k_q,q\\ge0$, satisfying all positivity/nonvanishing requirements of the right side; the left nonnegative-rate reading is preserved."
+   },
+   {
+    "left": "premise gap（A6）：声明方案忽略 T₁→S₁ 反向系间窜越、双分子猝灭、延迟荧光、光漂白等。",
+    "right": "模型只覆盖纯动态猝灭；静态猝灭与可及/不可及混合群体不在陈述内。",
+    "status": "conditional",
+    "note_zh": "两侧排除项在核心交集上一致：都排除静态猝灭、混合群体与附加光物理通道；本关系额外加入纯动态 S₁ 猝灭通道，并把这一点记入 B2 与 premise_gaps。",
+    "note_en": "The two exclusion lists agree on the core intersection: both exclude static quenching, mixed populations and additional photophysical channels; this relation additionally adds a purely dynamic S₁ quenching channel and records it in B2 and the premise gaps."
+   },
+   {
+    "left": "量子产率按分支比 $k_i/K_{\\text{total}}$ 定义（定义性读法，resolved）。",
+    "right": "$I_0/I$ 按总衰变率比定义；把它读作稳态强度是建模假设（conditional）。",
+    "status": "conditional",
+    "note_zh": "桥 B3 把右端的模型比值与左端的荧光产率比对齐。Lean 只证明模型比值相等；绝对强度、检测效率与寿命读数不被本关系识别。",
+    "note_en": "Bridge B3 aligns the right model ratio with the left fluorescence-yield ratio. Lean proves only the equality of model ratios; absolute intensities, detection efficiencies and lifetime readings are not identified by this relation."
+   },
+   {
+    "left": "三重态参数 $k_P,k_{NR}$ 与磷光产率 $\\Phi_P$。",
+    "right": "右端接口无三重态参数；纯动态猝灭模型不描述磷光。",
+    "status": "not_comparable",
+    "note_zh": "右端数据不能确定 $\\Phi_P$（`phosphorescence_not_determined_by_sv`）。本关系只在不发生 T₁ 猝灭的额外前提下证明 $\\Phi_P(q)/\\Phi_F(q)=\\Phi_P/\\Phi_F$，不把右端参数映射到三重态参数。",
+    "note_en": "The right data cannot determine $\\Phi_P$ (`phosphorescence_not_determined_by_sv`). The relation proves $\\Phi_P(q)/\\Phi_F(q)=\\Phi_P/\\Phi_F$ only under the additional no-triplet-quenching premise, and does not map right-hand parameters to triplet parameters."
+   },
+   {
+    "left": "速率单位约定为 s⁻¹，产率与比值为无量纲。",
+    "right": "$k_0$ 为 s⁻¹，$k_q$ 为 M⁻¹·s⁻¹，$q$ 为 M，$K_{SV}$ 为 M⁻¹，$I_0/I$ 无量纲。",
+    "status": "compatible",
+    "note_zh": "在桥下 $k_q q$ 与 $K$ 同为 s⁻¹，$K_{SV}=k_q/K$ 为 M⁻¹；单位一致，无需换算。",
+    "note_en": "Under the bridge, $k_q q$ and $K$ are both in s⁻¹ and $K_{SV}=k_q/K$ is in M⁻¹; the units are coherent and no conversion is needed."
+   },
+   {
+    "left": "非声称：不预测各速率常数本身，不覆盖反向系间窜越、双分子猝灭或延迟荧光。",
+    "right": "非声称：不覆盖静态猝灭或可及/不可及混合群体。",
+    "status": "compatible",
+    "note_zh": "两张卡片的非声称范围彼此兼容；本工件把额外桥前提写入 `bridge_premises` 与 `premise_gaps`，原样保留双方边界。",
+    "note_en": "The non-claims of the two cards are mutually compatible; this artifact records the extra bridge premises in `bridge_premises` and `premise_gaps` and preserves both boundaries unchanged."
+   }
+  ]
+ },
+ "premise_gaps": [
+  {
+   "category": "definition",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.bridge_agreement",
+    "ChemRelation.bridge_constant_eq"
+   ],
+   "description_zh": "桥 B1：右端本征衰变率被识别为左端 S₁ 总速率 $k_0=k_F+k_{ISC}+k_{IC}$。两张卡片都没有声明该识别；它是 `QuenchingBridge.k0_eq` 的显式字段。没有该识别，右端比值与左端产率比一般相差一个由 $k_{ISC}+k_{IC}$ 决定的偏移（`naive_k0_eq_kF_fails`）。",
+   "description_en": "Bridge B1: the right intrinsic decay rate is identified with the left S₁ total rate $k_0=k_F+k_{ISC}+k_{IC}$. Neither card asserts this identification; it is the explicit field `QuenchingBridge.k0_eq`. Without it, the right ratio and the left yield ratio generally differ by an offset controlled by $k_{ISC}+k_{IC}$ (`naive_k0_eq_kF_fails`)."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.quenchedFluorescenceYield_eq_scale",
+    "ChemRelation.quenchedPhosphorescenceYield_eq_scale"
+   ],
+   "description_zh": "桥 B2：纯动态猝灭只给 S₁ 总速率加伪一级项 $k_q q$，不改变五个速率，不形成静态复合物、不猝灭 T₁、不引入激发态反应。左端卡片的声明方案明确不含双分子猝灭，因此这是对左端模型的外延，而不是其原范围定理；静态猝灭或 T₁ 猝灭会改变公共缩放律。",
+   "description_en": "Bridge B2: purely dynamic quenching only adds the pseudo-first-order term $k_q q$ to the S₁ total rate, leaves the five rates unchanged, forms no static complex, does not quench T₁ and introduces no excited-state reaction. The left card's declared scheme explicitly excludes bimolecular quenching, so this is an extension of the left model, not a theorem in its original scope; static or triplet quenching would change the common scaling law."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.bridge_agreement",
+    "ChemRelation.quenchedYieldRatio_eq_sternVolmer"
+   ],
+   "description_zh": "桥 B3：右端卡片把 $I_0/I$ 识别为总衰变率比；本关系进一步把该模型比值读作左端荧光产率比 $\\Phi_F(0)/\\Phi_F(q)$。后者需要同一检测效率、单一发光物种与稳态条件；Lean 只证明模型比值相等，不声称绝对强度或寿命测量满足该等式。",
+   "description_en": "Bridge B3: the right card identifies $I_0/I$ with the total decay-rate ratio; this relation further reads that model ratio as the left fluorescence-yield ratio $\\Phi_F(0)/\\Phi_F(q)$. The latter requires a common detection efficiency, a single emitting species and steady-state conditions; Lean proves only the equality of model ratios and does not claim that absolute intensities or lifetime measurements satisfy it."
+  },
+  {
+   "category": "applicability",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.QuenchingBridge",
+    "ChemRelation.canonicalBridge",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "范围外延：左端卡片的两态顺序方案不含双分子猝灭、反向系间窜越、延迟荧光或光漂白；右端卡片只覆盖纯动态猝灭。本关系只在“左端 S₁ 分支方案 + 单一纯动态猝灭通道”的交集内成立，不覆盖静态猝灭、激基复合物、T₁ 猝灭或多荧光团群体。",
+   "description_en": "Scope extension: the left card's two-state sequential scheme contains no bimolecular quenching, back intersystem crossing, delayed fluorescence or photobleaching, while the right card covers purely dynamic quenching only. The relation holds only in the intersection 'left S₁ branching scheme plus a single purely dynamic quenching channel' and does not cover static quenching, exciplexes, triplet quenching or multiple fluorophore populations."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.quenchedS1Rate_pos",
+    "ChemRelation.quenchedYieldRatio_strictMono_nonneg"
+   ],
+   "description_zh": "正性与非零分母：右端主恒等式只要求 $k_0\\ne0$，但本关系为使用猝灭产率与单调性，显式要求 $k_q\\ge0$、$q\\ge0$，从而扩大后的 S₁ 速率 $K+k_q q$ 严格为正；桥 B1 又给出 $k_0=K>0$。这些条件作为 `QuenchingBridge` 字段或定理假设出现，不隐藏在定义中。",
+   "description_en": "Positivity and nonzero denominators: the right main identity needs only $k_0\\ne0$, but this relation explicitly requires $k_q\\ge0$ and $q\\ge0$ in order to use the quenched yields and monotonicity, so that the enlarged S₁ rate $K+k_q q$ is strictly positive; bridge B1 then gives $k_0=K>0$. These conditions appear as `QuenchingBridge` fields or theorem hypotheses and are not hidden in definitions."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.quenchedPhosphorescenceYield_eq_scale",
+    "ChemRelation.quenchedPhosphorescenceRatio_eq"
+   ],
+   "description_zh": "无 T₁ 猝灭：猝灭后磷光产率取为 $(k_{ISC}/(K+k_q q))(k_P/(k_P+k_{NR}))$，即只有 S₁ 总速率被扩大，三重态参数与通道保持不变。若猝灭剂也作用于 T₁（三重态猝灭、延迟荧光等），公共缩放律与 $\\Phi_P/\\Phi_F$ 不变性都失效；这一边界记入桥 B5。",
+   "description_en": "No triplet quenching: the quenched phosphorescence yield is taken as $(k_{ISC}/(K+k_q q))(k_P/(k_P+k_{NR}))$, i.e. only the S₁ total rate is enlarged while the triplet parameters and channels stay fixed. If the quencher also acts on T₁ (triplet quenching, delayed fluorescence, etc.), the common scaling law and the invariance of $\\Phi_P/\\Phi_F$ fail; this boundary is recorded in bridge B5."
+  },
+  {
+   "category": "convention",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.bridge_constant_eq"
+   ],
+   "description_zh": "单位与参考态：速率取 s⁻¹，$k_q$ 取 M⁻¹·s⁻¹，$q$ 取 M，$K_{SV}$ 取 M⁻¹，产率与比值无量纲；$q=0$ 为未猝灭参考态。桥下 $k_q q$ 与 $K$ 同为 s⁻¹，无需单位换算；本工件不做活度系数或标准态修正。",
+   "description_en": "Units and reference state: rates in s⁻¹, $k_q$ in M⁻¹·s⁻¹, $q$ in M, $K_{SV}$ in M⁻¹, and yields/ratios dimensionless; $q=0$ is the unquenched reference state. Under the bridge $k_q q$ and $K$ are both in s⁻¹, so no unit conversion is needed; this artifact performs no activity-coefficient or standard-state correction."
+  }
+ ],
+ "kernel_compatibility": "same",
+ "kernel_compatibility_detail_zh": "两侧已接受工件均使用 kernel-1.0.0 与 leanprover/lean4:v4.36.0（mathlib v4.36.0）；右端 import 共享模块 `ChemLean.Kernel.Response`（`AffineResponse`、`QuantityConvention`），左端不 import kernel 模块，二者可同时编译。",
+ "kernel_compatibility_detail_en": "Both accepted artifacts use kernel-1.0.0 and leanprover/lean4:v4.36.0 (mathlib v4.36.0); the right side imports the shared module `ChemLean.Kernel.Response` (`AffineResponse`, `QuantityConvention`) while the left side uses no kernel module, and the two compile together.",
+ "units_conventions_zh": "左端：五个速率常数取同一时间单位下的一级（准一级）速率（约定 s⁻¹），产率与比值无量纲。右端：$k_0$ 为 s⁻¹，$k_q$ 为 M⁻¹·s⁻¹，$q$ 为 M，$K_{SV}=k_q/k_0$ 为 M⁻¹，$I_0/I$ 无量纲。桥 B1/B2 下 $k_q q$ 与 $K$ 同为 s⁻¹，$q=0$ 为未猝灭参考态；不做单位换算、活度系数或标准态修正。",
+ "units_conventions_en": "Left: the five rate constants are first-order (pseudo-first-order) rates in one common time unit (conventionally s⁻¹); yields and ratios are dimensionless. Right: $k_0$ in s⁻¹, $k_q$ in M⁻¹·s⁻¹, $q$ in M, $K_{SV}=k_q/k_0$ in M⁻¹, and $I_0/I$ dimensionless. Under bridges B1/B2, $k_q q$ and $K$ are both in s⁻¹ and $q=0$ is the unquenched reference state; no unit conversion, activity-coefficient or standard-state correction is performed.",
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.Result",
+  "supporting_declarations": [
+   "ChemRelation.s1Total_ne_zero",
+   "ChemRelation.quenchedS1Rate_pos",
+   "ChemRelation.quenchedS1Rate_eq",
+   "ChemRelation.quenchedS1Rate_ne_zero",
+   "ChemRelation.quenchedFluorescenceYield_eq",
+   "ChemRelation.quenchedFluorescenceYield_pos",
+   "ChemRelation.quenchedFluorescenceYield_zero",
+   "ChemRelation.quenchedFluorescenceYield_eq_scale",
+   "ChemRelation.quenchedYieldRatio_eq",
+   "ChemRelation.quenchedYieldRatio_eq_sternVolmer",
+   "ChemRelation.quenchedYieldRatio_eq_one_add",
+   "ChemRelation.quenchedYieldRatio_zero",
+   "ChemRelation.quenchedYieldRatio_strictMono_nonneg",
+   "ChemRelation.bridge_k0_ne_zero",
+   "ChemRelation.bridge_agreement",
+   "ChemRelation.bridge_constant_eq",
+   "ChemRelation.quenchedPhosphorescenceYield_eq",
+   "ChemRelation.quenchedPhosphorescenceYield_eq_scale",
+   "ChemRelation.quenchedPhosphorescenceRatio_eq",
+   "ChemRelation.sternVolmerRatio_mul_survivingS1Fraction",
+   "ChemRelation.naive_k0_eq_kF_fails",
+   "ChemRelation.phosphorescence_not_determined_by_sv",
+   "ChemRelation.fluorescence_yield_insufficient_for_sv",
+   "ChemRelation.bridge_necessity",
+   "ChemRelation.Examples.witness_agreement",
+   "ChemRelation.Examples.witness_zero",
+   "ChemRelation.Examples.witness_phosphorescence_ratio",
+   "ChemRelation.Examples.witness_Result"
+  ],
+  "assumptions_used": [
+   "left endpoint: `FluorPhos.LevelScheme` fields (five nonnegative rates, `kF_pos`, `s1Total_pos`, `t1Total_pos`) and the branching definitions of `fluorescenceYield`, `phosphorescenceYield`; no bimolecular quenching is present in the left card's declared scheme",
+   "right endpoint: `SternVolmer.sternVolmer_ratio_eq` and `SternVolmer.sternVolmer_intercept`, used at $k_0=B.k0$ with `bridge_k0_ne_zero`",
+   "bridge B1: `B.k0 = L.s1Total` (`QuenchingBridge.k0_eq`)",
+   "bridge B2: `0 ≤ B.kq`, `0 ≤ B.q` and `quenchedS1Rate L B.kq B.q = B.k0 + B.kq*B.q` (`QuenchingBridge.kq_nonneg`, `q_nonneg`, `quench_channel`)",
+   "bridge B3: model-ratio reading of `I0/I` as the fluorescence-yield ratio (documented convention, not a Lean field)",
+   "bridge B5: no triplet quenching, so `quenchedPhosphorescenceYield` keeps `kP`, `kNR` fixed and only enlarges the S₁ denominator"
+  ],
+  "assumptions_zh": [
+   "左端：`FluorPhos.LevelScheme` 的五个非负速率字段、`kF_pos`、`s1Total_pos`、`t1Total_pos`，以及 `fluorescenceYield`、`phosphorescenceYield` 的分支比定义；左端卡片声明的能级方案本身不含双分子猝灭。",
+   "右端：在 $k_0=B.k0$ 处使用 `SternVolmer.sternVolmer_ratio_eq` 与 `SternVolmer.sternVolmer_intercept`；$k_0\\ne0$ 由 `bridge_k0_ne_zero` 提供。",
+   "桥 B1：`B.k0 = L.s1Total`（`QuenchingBridge.k0_eq`）。",
+   "桥 B2：`0 ≤ B.kq`、`0 ≤ B.q`，且 `quenchedS1Rate L B.kq B.q = B.k0 + B.kq*B.q`（`QuenchingBridge.kq_nonneg`、`q_nonneg`、`quench_channel`）。",
+   "桥 B3：把 $I_0/I$ 的模型比值读作荧光产率比的约定（文档化，不是 Lean 字段）。",
+   "桥 B5：无 T₁ 猝灭，故 `quenchedPhosphorescenceYield` 保持 `kP`、`kNR` 不变，只扩大 S₁ 分母。"
+  ],
+  "assumptions_en": [
+   "Left: the five nonnegative rate fields of `FluorPhos.LevelScheme`, `kF_pos`, `s1Total_pos`, `t1Total_pos`, and the branching definitions of `fluorescenceYield`, `phosphorescenceYield`; the left card's declared level scheme contains no bimolecular quenching.",
+   "Right: `SternVolmer.sternVolmer_ratio_eq` and `SternVolmer.sternVolmer_intercept` at $k_0=B.k0$; $k_0\\ne0$ is supplied by `bridge_k0_ne_zero`.",
+   "Bridge B1: `B.k0 = L.s1Total` (`QuenchingBridge.k0_eq`).",
+   "Bridge B2: `0 ≤ B.kq`, `0 ≤ B.q`, and `quenchedS1Rate L B.kq B.q = B.k0 + B.kq*B.q` (`QuenchingBridge.kq_nonneg`, `q_nonneg`, `quench_channel`).",
+   "Bridge B3: the convention reading the model ratio $I_0/I$ as the fluorescence-yield ratio (documented, not a Lean field).",
+   "Bridge B5: no triplet quenching, so `quenchedPhosphorescenceYield` keeps `kP`, `kNR` fixed and only enlarges the S₁ denominator."
+  ],
+  "summary_zh": "两理论之间的严格关系是**条件组合**（`conditionalComposition`）：在显式桥下，Stern–Volmer 比值恰是 FluorPhos 荧光产率在加入纯动态猝灭通道后的未猝灭/猝灭比。具体地，取 $k_0=k_F+k_{ISC}+k_{IC}=K$ 并假设猝灭只给 S₁ 总速率加 $k_q q$，则$I_0/I=(K+k_q q)/K=\\Phi_F(0)/\\Phi_F(q)$，$K_{SV}=k_q/K$；`ChemRelation.Result` 证明该恒等、$q=0$ 处的截距 1、猝灭荧光产率 $k_F/(K+k_q q)$ 以及猝灭后磷光/荧光比仍等于 $\\Phi_P/\\Phi_F$。化学上，猝灭通道与荧光、系间窜越、内转换竞争，把 $\\Phi_F$ 与 $\\Phi_P$ 按同一因子 $K/(K+k_q q)$ 缩小，因此左端卡片的标志性比值不变，而 Stern–Volmer 测量的正是这个公共缩放因子的倒数（`quenchedPhosphorescenceRatio_eq`、`sternVolmerRatio_mul_survivingS1Fraction`）。桥前提失效时两侧可区分：若把 $k_0$ 取为 $k_F$ 而不是 $K$，右端比值为 $7$ 而左端为 $5/2$（`naive_k0_eq_kF_fails`）；若只给荧光产率而不给 S₁ 总速率，$K_{SV}$ 不能确定（`fluorescence_yield_insufficient_for_sv`）；若试图从 Stern–Volmer 数据反推磷光产率，共享全部 S₁ 数据的方案 A 与 C 给出 $\\Phi_P=1/8$ 与 $1/16$（`phosphorescence_not_determined_by_sv`）。因此本工件只认证桥条件下的组合，不认证无条件蕴含、模型等价或结果等价。",
+  "summary_en": "The rigorous relation between the two theories is a **conditional composition** (`conditionalComposition`): under the explicit bridge, the Stern–Volmer ratio is exactly the unquenched/quenched ratio of the FluorPhos fluorescence yield after a purely dynamic quenching channel is added. Concretely, with $k_0=k_F+k_{ISC}+k_{IC}=K$ and with quenching only adding $k_q q$ to the S₁ total rate, $I_0/I=(K+k_q q)/K=\\Phi_F(0)/\\Phi_F(q)$ and $K_{SV}=k_q/K$; `ChemRelation.Result` proves this identity, the intercept 1 at $q=0$, the quenched fluorescence yield $k_F/(K+k_q q)$, and that the quenched phosphorescence/fluorescence ratio still equals $\\Phi_P/\\Phi_F$. Chemically, the quenching channel competes with fluorescence, intersystem crossing and internal conversion and scales both $\\Phi_F$ and $\\Phi_P$ by the same factor $K/(K+k_q q)$; the left card's headline ratio is therefore unchanged, while Stern–Volmer measures the reciprocal of this common scaling factor (`quenchedPhosphorescenceRatio_eq`, `sternVolmerRatio_mul_survivingS1Fraction`). If the bridge premises fail, the two sides are distinguishable: taking $k_0=k_F$ instead of $K$ gives the right ratio 7 versus the left ratio 5/2 (`naive_k0_eq_kF_fails`); giving only the fluorescence yield without the S₁ total rate leaves $K_{SV}$ undetermined (`fluorescence_yield_insufficient_for_sv`); and trying to recover the phosphorescence yield from Stern–Volmer data fails, since schemes A and C sharing all S₁ data give $\\Phi_P=1/8$ versus $1/16$ (`phosphorescence_not_determined_by_sv`). The artifact therefore certifies only the bridge-conditional composition, not an unconditional implication, model equivalence or result equivalence.",
+  "witness": {
+   "description_zh": "非空具体见证：方案 A 取 $k_F=1,k_{ISC}=1,k_{IC}=2,k_P=1,k_{NR}=1$，故 $K=4$、$\\Phi_F=1/4$、$\\Phi_P=1/8$。取 $k_q=2,q=3$ 的规范桥，$k_0=4$：猝灭后 S₁ 总速率为 $10$，猝灭荧光产率为 $1/10$，未猝灭/猝灭比为 $5/2$；Stern–Volmer 比值为 $(4+2\\cdot3)/4=5/2$，$K_{SV}=1/2$。$q=0$ 时两端比值都回到 1，猝灭荧光产率回到 $1/4$。方案 C（$k_{NR}=3$）与 A 共享全部 S₁ 数据但 $\\Phi_P=1/16$；朴素 $k_0=k_F=1$ 的 Stern–Volmer 比值为 $7\\ne5/2$。",
+   "description_en": "Concrete nonempty witness: scheme A has $k_F=1,k_{ISC}=1,k_{IC}=2,k_P=1,k_{NR}=1$, hence $K=4$, $\\Phi_F=1/4$ and $\\Phi_P=1/8$. At $k_q=2,q=3$ the canonical bridge has $k_0=4$: the quenched S₁ total rate is $10$, the quenched fluorescence yield is $1/10$, and the unquenched/quenched ratio is $5/2$; the Stern–Volmer ratio is $(4+2\\cdot3)/4=5/2$ with $K_{SV}=1/2$. At $q=0$ both ratios return to 1 and the quenched fluorescence yield returns to $1/4$. Scheme C ($k_{NR}=3$) shares all S₁ data with A but has $\\Phi_P=1/16$; the naive $k_0=k_F=1$ Stern–Volmer ratio is $7\\ne5/2$.",
+   "declarations": [
+    "ChemRelation.Examples.bridgeA",
+    "ChemRelation.Examples.witness_s1Total",
+    "ChemRelation.Examples.witness_fluorescenceYield",
+    "ChemRelation.Examples.witness_phosphorescenceYield",
+    "ChemRelation.Examples.witness_quenchedFluorescenceYield",
+    "ChemRelation.Examples.witness_ratio",
+    "ChemRelation.Examples.witness_sternVolmer",
+    "ChemRelation.Examples.witness_agreement",
+    "ChemRelation.Examples.witness_zero",
+    "ChemRelation.Examples.witness_phosphorescence_ratio",
+    "ChemRelation.Examples.witness_Result",
+    "ChemRelation.naive_k0_eq_kF_fails",
+    "ChemRelation.phosphorescence_not_determined_by_sv",
+    "ChemRelation.fluorescence_yield_insufficient_for_sv"
+   ],
+   "values": {
+    "schemeA": {
+     "kF": 1,
+     "kISC": 1,
+     "kIC": 2,
+     "kP": 1,
+     "kNR": 1
+    },
+    "schemeC": {
+     "kF": 1,
+     "kISC": 1,
+     "kIC": 2,
+     "kP": 1,
+     "kNR": 3
+    },
+    "schemeD": {
+     "kF": 1,
+     "kISC": 1,
+     "kIC": 0,
+     "kP": 1,
+     "kNR": 1
+    },
+    "schemeE": {
+     "kF": 2,
+     "kISC": 1,
+     "kIC": 1,
+     "kP": 1,
+     "kNR": 1
+    },
+    "schemeA_s1Total": "4",
+    "schemeA_fluorescenceYield": "1/4",
+    "schemeA_phosphorescenceYield": "1/8",
+    "schemeC_phosphorescenceYield": "1/16",
+    "kq": 2,
+    "q": 3,
+    "bridgeA_k0": "4",
+    "quenchedS1Rate": "10",
+    "quenchedFluorescenceYield": "1/10",
+    "quenchedYieldRatio": "5/2",
+    "K_SV": "1/2",
+    "sternVolmerRatio_at_q3": "5/2",
+    "sternVolmerRatio_at_q0": "1",
+    "naive_k0_eq_kF_ratio": "7",
+    "schemeD_K_SV": "1/2",
+    "schemeE_K_SV": "1/4"
+   }
+  }
+ },
+ "not_established": [
+  {
+   "description_zh": "没有建立两张卡片主结果之间的无条件蕴含、模型等价或结果等价。左端主结果是 $\\Phi_P/\\Phi_F$，右端主结果是 $I_0/I(q)$，二者没有共同的卡片级参数；关系只在显式桥 B1/B2 下成立。",
+   "description_en": "No unconditional implication, model equivalence or result equivalence between the two card-level headline results is established. The left headline is $\\Phi_P/\\Phi_F$ and the right headline is $I_0/I(q)$; they share no card-level parameter, and the relation holds only under the explicit bridges B1/B2.",
+   "evidence_zh": "`ChemRelation.bridge_necessity` 汇总三类失败：朴素 $k_0=k_F$ 的具体失败（`naive_k0_eq_kF_fails`，$7$ vs $5/2$）、Stern–Volmer 数据不能确定 $\\Phi_P$（`phosphorescence_not_determined_by_sv`）、$\\Phi_F$ 不能确定 $K_{SV}$（`fluorescence_yield_insufficient_for_sv`）。",
+   "evidence_en": "`ChemRelation.bridge_necessity` collects three failure classes: the concrete failure of the naive $k_0=k_F$ bridge (`naive_k0_eq_kF_fails`, $7$ vs $5/2$), the inability of Stern–Volmer data to determine $\\Phi_P$ (`phosphorescence_not_determined_by_sv`), and the inability of $\\Phi_F$ to determine $K_{SV}$ (`fluorescence_yield_insufficient_for_sv`)."
+  },
+  {
+   "description_zh": "没有建立从右端 $(k_0,k_q,q)$ 反推三重态参数 $(k_P,k_{NR})$ 或磷光产率 $\\Phi_P$ 的映射。右端接口没有三重态信息，且存在共享全部 S₁ 数据但 $\\Phi_P$ 不同的具体方案对。",
+   "description_en": "No map from the right parameters $(k_0,k_q,q)$ back to the triplet parameters $(k_P,k_{NR})$ or the phosphorescence yield $\\Phi_P$ is established. The right interface has no triplet information, and there are concrete scheme pairs sharing all S₁ data but having different $\\Phi_P$.",
+   "evidence_zh": "`phosphorescence_not_determined_by_sv`：方案 A（$k_{NR}=1$，$\\Phi_P=1/8$）与方案 C（$k_{NR}=3$，$\\Phi_P=1/16$）共享 $k_F,k_{ISC},k_{IC}$，故对任意非负 $k_q,q$ 有相同的 $I_0/I$，但 $\\Phi_P$ 不同。",
+   "evidence_en": "`phosphorescence_not_determined_by_sv`: scheme A ($k_{NR}=1$, $\\Phi_P=1/8$) and scheme C ($k_{NR}=3$, $\\Phi_P=1/16$) share $k_F,k_{ISC},k_{IC}$, hence have the same $I_0/I$ for every nonnegative $k_q,q$, but different $\\Phi_P$."
+  },
+  {
+   "description_zh": "没有建立静态猝灭、T₁ 猝灭、延迟荧光、光漂白、激基复合物或激发态反应的组合。这些通道需要额外的动力学方程，双方卡片均未形式化；本工件不发明它们。",
+   "description_en": "No composition covering static quenching, triplet quenching, delayed fluorescence, photobleaching, exciplexes or excited-state reactions is established. Those channels would require additional kinetic equations that neither card formalizes; this artifact does not invent them.",
+   "evidence_zh": "`QuenchingBridge` 只含一条 S₁ 通道 $k_q q$；`quenchedPhosphorescenceYield` 保持 $k_P,k_{NR}$ 不变。报告 `premise_gaps` 把静态/T₁ 猝灭与附加通道记为 conditional 边界。",
+   "evidence_en": "`QuenchingBridge` contains only the S₁ channel $k_q q$, and `quenchedPhosphorescenceYield` keeps $k_P,k_{NR}$ fixed. The report's `premise_gaps` records static/triplet quenching and additional channels as conditional boundaries."
+  },
+  {
+   "description_zh": "没有建立绝对稳态强度、单指数寿命、多荧光团群体或可及/不可及混合体系的定量关系。本关系只认证模型比值层面的条件组合。",
+   "description_en": "No quantitative relation for absolute steady-state intensities, single-exponential lifetimes, multiple fluorophore populations or accessible/inaccessible mixtures is established. The relation certifies only the model-ratio conditional composition.",
+   "evidence_zh": "`Result` 与 `bridge_agreement` 的陈述都使用 `SternVolmer.sternVolmerRatio` / `quenchedYieldRatio` 这类模型比值；没有引入绝对强度、寿命或群体加权。右端卡片的寿命恒等式 `SternVolmer.sternVolmer_lifetime_ratio_eq` 未被用作桥。",
+   "evidence_en": "The statements of `Result` and `bridge_agreement` use model ratios such as `SternVolmer.sternVolmerRatio` / `quenchedYieldRatio`; no absolute intensity, lifetime or population weighting is introduced. The right card's lifetime identity `SternVolmer.sternVolmer_lifetime_ratio_eq` is not used as a bridge."
+  }
+ ],
+ "limitations_zh": "本关系是显式桥下的**条件组合**，不是两张卡片的无条件等价或物理同一性。桥 B1 把右端本征衰变率识别为左端 S₁ 总速率；桥 B2 给 S₁ 增加一条纯动态猝灭通道；桥 B3 把模型强度比读作荧光产率比。只有这些前提同时成立时，Stern–Volmer 比值才等于左端未猝灭/猝灭荧光产率比。右端接口不含三重态参数，不能确定 $\\Phi_P$；左端接口不含猝灭参数，不能产生 $K_{SV}$。静态猝灭、T₁ 猝灭、延迟荧光、多荧光团群体与绝对强度/寿命测量均不在范围内。",
+ "limitations_en": "The relation is a **conditional composition** under an explicit bridge, not an unconditional equivalence or physical identity of the two cards. Bridge B1 identifies the right intrinsic decay rate with the left S₁ total rate, bridge B2 adds one purely dynamic quenching channel to S₁, and bridge B3 reads the model intensity ratio as a fluorescence-yield ratio. Only when all these premises hold does the Stern–Volmer ratio equal the left unquenched/quenched fluorescence-yield ratio. The right interface has no triplet parameters and cannot determine $\\Phi_P$; the left interface has no quenching parameter and cannot produce $K_{SV}$. Static quenching, triplet quenching, delayed fluorescence, multiple fluorophore populations and absolute intensity/lifetime measurements are outside the scope.",
+ "review_notes_zh": "关键判断：(1) 关系类型取 `conditionalComposition` 而不是 `implication` 或 `resultEquivalence`：两张卡片的主结果分别是 $\\Phi_P/\\Phi_F$ 与 $I_0/I(q)$，没有共同的卡片级参数；只有加入猝灭通道并识别 $k_0=K$ 后，Stern–Volmer 关系才是左端分支模型的推论。(2) 桥前提是实质性的：`naive_k0_eq_kF_fails`、`fluorescence_yield_insufficient_for_sv` 与 `phosphorescence_not_determined_by_sv` 分别证明遗漏 $k_{ISC}+k_{IC}$、只用 $\\Phi_F$、或希望反推 $\\Phi_P$ 都会失败。(3) 左侧卡片的标志性比值 $\\Phi_P/\\Phi_F$ 在无 T₁ 猝灭时对纯动态猝灭不变，这是本关系额外的化学内容，而 Stern–Volmer 只测量公共缩放因子；两者并不互相替代。(4) 所有具体数值见证由 Lean 证明（`Examples`），不是手工声称。",
+ "review_notes_en": "Key judgements: (1) the relation kind is `conditionalComposition`, not `implication` or `resultEquivalence`, because the two card-level headlines are $\\Phi_P/\\Phi_F$ and $I_0/I(q)$ with no shared card-level parameter; only after adding the quenching channel and identifying $k_0=K$ is the Stern–Volmer relation a consequence of the left branching model. (2) The bridge premises are substantive: `naive_k0_eq_kF_fails`, `fluorescence_yield_insufficient_for_sv` and `phosphorescence_not_determined_by_sv` show that omitting $k_{ISC}+k_{IC}$, using only $\\Phi_F$, or hoping to recover $\\Phi_P$ all fail. (3) The left card's headline ratio $\\Phi_P/\\Phi_F$ is invariant under purely dynamic quenching when there is no triplet quenching; this is extra chemical content of the relation, while Stern–Volmer measures only the common scaling factor — the two do not replace each other. (4) All concrete numerical witnesses are proved in Lean (`Examples`), not asserted by hand.",
+ "self_check": {
+  "no_sorry": true,
+  "no_umbrella_mathlib_import": true,
+  "interfaces_preserved": true,
+  "bridge_premises_explicit": true,
+  "concrete_witness_nonempty": true,
+  "bilingual_free_text": true,
+  "no_custom_foundational_declaration": true,
+  "axiom_audit": "[propext, Classical.choice, Quot.sound]",
+  "compile_modules": [
+   "Proofs.LeftInterface",
+   "Proofs.RightInterface",
+   "Definitions",
+   "Proofs",
+   "Statements",
+   "Theory"
+  ]
+ }
+}
