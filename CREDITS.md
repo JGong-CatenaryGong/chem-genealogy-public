@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `527e188adc0eb1aa45c69b236fefa6a9a04f88d6`
-- Generated from commit date: `2026-12-10T18:49:58+08:00`
-- Theories: 187
-- Accepted submissions: 141
+- Source commit: `17e68fd639ce794536a269610d5ec221c71ccdb8`
+- Generated from commit date: `2026-12-10T18:50:17+08:00`
+- Theories: 188
+- Accepted submissions: 142
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1018,6 +1018,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_28788ee57654fb0d27784a9e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+
+### TH-000122 · Joule–Thomson系数与反转条件
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2e3dd8908b91f7edb937576e` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000123 · Boltzmann–Gibbs统计熵
 
