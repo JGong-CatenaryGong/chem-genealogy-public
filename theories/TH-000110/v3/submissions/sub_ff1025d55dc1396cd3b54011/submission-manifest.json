@@ -1,0 +1,282 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_en": "`#print axioms` was run on the three main theorems, every auxiliary lemma and the four non-triviality witnesses: the output contains only propext, Classical.choice and Quot.sound. The sources contain no sorry/admit/native_decide/unsafe/custom axiom and no full `import Mathlib`.",
+    "audit_zh": "对三条主定理、全部辅助引理、四个非平凡性见证运行 `#print axioms`，输出只含 propext、Classical.choice、Quot.sound；源文件不含 sorry/admit/native_decide/unsafe/自定义 axiom，也没有 `import Mathlib` 全量导入。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "EulerGD.gibbs_duhem_isothermal_isobaric",
+      "EulerGD.euler_identity_statement",
+      "EulerGD.gibbs_energy_statement"
+    ],
+    "definitions": [
+      "EulerGD.State",
+      "EulerGD.entropy",
+      "EulerGD.volume",
+      "EulerGD.amount",
+      "EulerGD.HomogeneousOne",
+      "EulerGD.eulerRHS",
+      "EulerGD.gibbsDuhemForm",
+      "EulerGD.pathEulerRHS"
+    ],
+    "main_theorems": [
+      "EulerGD.euler_identity",
+      "EulerGD.gibbs_energy_equals_mu_sum",
+      "EulerGD.gibbs_duhem"
+    ],
+    "nontriviality_checks": [
+      "EulerGD.linU_homogeneous",
+      "EulerGD.linU_euler",
+      "EulerGD.linU_ray",
+      "EulerGD.linU_euler_end_to_end"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement_en": "The internal energy `U` is homogeneous of degree one in `(S, V, n)`: for every `λ > 0` and every state `x`, `U (λ • x) = λ * U x` (`HomogeneousOne U`).",
+        "statement_zh": "内能 `U` 对 `(S, V, n)` 一次齐次：对任意 `λ > 0` 与任意状态 `x` 有 `U (λ • x) = λ * U x`（`HomogeneousOne U`）。"
+      },
+      {
+        "id": "A2",
+        "statement_en": "Gibbs ray relation: the derivative of `U` along the ray `λ ↦ λ • x` at `λ = 1` equals `T S − p V + Σ_i μ_i n_i`, i.e. the chain rule combined with `T = ∂U/∂S`, `p = −∂U/∂V` and `μ_i = ∂U/∂n_i`.",
+        "statement_zh": "Gibbs 射线关系：沿射线 `λ ↦ λ • x` 在 `λ = 1` 处 `U` 的导数等于 `T S − p V + Σ_i μ_i n_i`，即链式法则与 `T = ∂U/∂S`、`p = −∂U/∂V`、`μ_i = ∂U/∂n_i` 合并后的结果。"
+      },
+      {
+        "id": "A3",
+        "statement_en": "Along a differentiable path `t ↦ (S(t), V(t), n(t))`, the functions `T, p, S, V, μ_i, n_i` and `U` are differentiable at `t₀`, and the Gibbs relation supplies `U'(t₀)` (`hGibbs`).",
+        "statement_zh": "沿可微路径 `t ↦ (S(t), V(t), n(t))`，`T, p, S, V, μ_i, n_i` 与 `U` 在 `t₀` 处均可微，且 Gibbs 关系给出 `U'(t₀)`（`hGibbs`）。"
+      },
+      {
+        "id": "A4",
+        "statement_en": "A single homogeneous phase in internal equilibrium: there are no interfacial contributions and no long-range interactions that would break extensivity.",
+        "statement_zh": "单一均匀相且内部平衡：不存在界面贡献，也不存在使广延性失效的长程相互作用。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [],
+        "name": "EulerGD.State",
+        "role_en": "phase state space: entropy `S`, volume `V`, and amounts `n` of `N` components",
+        "role_zh": "相状态空间：熵 `S`、体积 `V` 与 `N` 个组分的物质的量 `n`",
+        "signature": "EulerGD.State (N : ℕ) : Type := ℝ × ℝ × (Fin N → ℝ)",
+        "units_en": "components carry entropy, volume and amount units as fixed by the user",
+        "units_zh": "各分量为熵、体积与物质的量的单位，由使用者约定"
+      },
+      {
+        "assumption_ids": [],
+        "name": "EulerGD.entropy",
+        "role_en": "entropy projection `S`",
+        "role_zh": "熵投影 `S`",
+        "signature": "EulerGD.entropy {N : ℕ} (x : State N) : ℝ := x.1",
+        "units_en": "entropy units",
+        "units_zh": "熵单位"
+      },
+      {
+        "assumption_ids": [],
+        "name": "EulerGD.volume",
+        "role_en": "volume projection `V`",
+        "role_zh": "体积投影 `V`",
+        "signature": "EulerGD.volume {N : ℕ} (x : State N) : ℝ := x.2.1",
+        "units_en": "volume units",
+        "units_zh": "体积单位"
+      },
+      {
+        "assumption_ids": [],
+        "name": "EulerGD.amount",
+        "role_en": "amount projection `n_i` of component `i`",
+        "role_zh": "组分 `i` 的物质的量投影 `n_i`",
+        "signature": "EulerGD.amount {N : ℕ} (i : Fin N) (x : State N) : ℝ := x.2.2 i",
+        "units_en": "amount units",
+        "units_zh": "物质的量单位"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "EulerGD.HomogeneousOne",
+        "role_en": "degree-one homogeneity (extensivity)",
+        "role_zh": "一次齐次性（广延性）",
+        "signature": "EulerGD.HomogeneousOne {E} [AddCommGroup E] [Module ℝ E] (U : E → ℝ) : Prop := ∀ λ, 0 < λ → ∀ x, U (λ • x) = λ * U x",
+        "units_en": "dimensionless predicate",
+        "units_zh": "无量纲判据"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "EulerGD.eulerRHS",
+        "role_en": "Euler right-hand side `T S − p V + Σ_i μ_i n_i`",
+        "role_zh": "Euler 右端 `T S − p V + Σ_i μ_i n_i`",
+        "signature": "EulerGD.eulerRHS (T p : State N → ℝ) (mu : Fin N → State N → ℝ) (x : State N) : ℝ := T x * entropy x - p x * volume x + ∑ i, mu i x * amount i x",
+        "units_en": "energy",
+        "units_zh": "能量"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "EulerGD.pathEulerRHS",
+        "role_en": "path version of the Euler right-hand side",
+        "role_zh": "路径版本 Euler 右端",
+        "signature": "EulerGD.pathEulerRHS (T p S V : ℝ → ℝ) (mu n : Fin N → ℝ → ℝ) (t : ℝ) : ℝ := T t * S t - p t * V t + ∑ i, mu i t * n i t",
+        "units_en": "energy",
+        "units_zh": "能量"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "EulerGD.gibbsDuhemForm",
+        "role_en": "Gibbs–Duhem combination `S Ṫ − V ṗ + Σ_i n_i μ̇_i`",
+        "role_zh": "Gibbs–Duhem 组合 `S Ṫ − V ṗ + Σ_i n_i μ̇_i`",
+        "signature": "EulerGD.gibbsDuhemForm (S V : ℝ → ℝ) (n : Fin N → ℝ → ℝ) (Tdot pdot : ℝ) (muDot : Fin N → ℝ) (t : ℝ) : ℝ := S t * Tdot - V t * pdot + ∑ i, n i t * muDot i",
+        "units_en": "energy/time",
+        "units_zh": "能量/时间"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2"
+        ],
+        "name": "EulerGD.euler_identity",
+        "proof_type_en": "Uniqueness of the derivative along the ray: homogeneity gives `U (λ • x) = λ U x` near `λ = 1`, so the derivative of `λ ↦ U(λ•x)` is `U x`; equating it with the derivative in `hray` yields Euler's identity.",
+        "proof_type_zh": "沿射线的导数唯一性：一次齐次性给出 `U (λ • x) = λ U x` 在 `λ = 1` 附近成立，故 `λ ↦ U(λ•x)` 的导数为 `U x`；与 `hray` 的导数相等即得 Euler 关系。",
+        "signature": "EulerGD.euler_identity (hhom : HomogeneousOne U) (hray : ∀ x, HasDerivAt (fun λ => U (λ • x)) (eulerRHS T p mu x) 1) (x) : U x = eulerRHS T p mu x"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "EulerGD.gibbs_energy_equals_mu_sum",
+        "proof_type_en": "Reuses the kernel `ThermodynamicPotentials`: `G = H − T S`, `H = U + P V`; substituting the Euler identity cancels `T S` and `P V` linearly.",
+        "proof_type_zh": "复用内核 `ThermodynamicPotentials`：`G = H − T S`、`H = U + P V`，代入 Euler 关系后线性消去 `T S` 与 `P V`。",
+        "signature": "EulerGD.gibbs_energy_equals_mu_sum (st : ThermoState) (hp : ThermodynamicPotentials st) (muSum : ℝ) (hEulerU : st.U = st.T * st.S - st.P * st.V + muSum) : st.G = muSum"
+      },
+      {
+        "explicit_assumptions": [
+          "A3",
+          "A4"
+        ],
+        "name": "EulerGD.gibbs_duhem",
+        "proof_type_en": "Differentiate both sides of the Euler identity along the path: the product rule gives `d/dt(T S − p V + Σ μ n)`; comparing with `hGibbs` cancels `T Ṡ − p V̇ + Σ μ ṅ`, leaving `S Ṫ − V ṗ + Σ n μ̇ = 0`.",
+        "proof_type_zh": "对 Euler 恒等式两边沿路径求导：乘积法则给出 `d/dt(T S − p V + Σ μ n)`，与 `hGibbs` 比较后 `T Ṡ − p V̇ + Σ μ ṅ` 相消，剩下 `S Ṫ − V ṗ + Σ n μ̇ = 0`。",
+        "signature": "EulerGD.gibbs_duhem (hEuler : ∀ t, U t = pathEulerRHS T p S V mu n t) (hU hT hp hS hV : HasDerivAt …) (hmu hn) (hGibbs : Udot = T t0 * Sdot - p t0 * Vdot + ∑ i, mu i t0 * nDot i) : gibbsDuhemForm S V n Tdot pdot muDot t0 = 0"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "number of components (may be zero; results hold for every `N`)",
+        "constraint_zh": "组分数目（可为 0，结论对任意 `N` 成立）",
+        "name": "N",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "degree-one homogeneous internal energy (A1) satisfying the Gibbs ray relation (A2)",
+        "constraint_zh": "一次齐次的内能函数（A1），并满足 Gibbs 射线关系（A2）",
+        "name": "U",
+        "type": "State N → ℝ"
+      },
+      {
+        "constraint_en": "temperature and pressure fields, appearing as `T` and `p` in the Euler identity",
+        "constraint_zh": "温度与压强场，Euler 关系中分别对应 `T` 与 `p`",
+        "name": "T, p",
+        "type": "State N → ℝ"
+      },
+      {
+        "constraint_en": "chemical potential fields `μ_i`",
+        "constraint_zh": "化学势场 `μ_i`",
+        "name": "mu",
+        "type": "Fin N → State N → ℝ"
+      }
+    ],
+    "units_conventions_en": "State components carry entropy, volume and amount units; `eulerRHS` and `U` are energies; `gibbsDuhemForm` is energy/time. The formalization is purely symbolic over ℝ and introduces no new unit convention.",
+    "units_conventions_zh": "状态分量沿用熵、体积、物质的量的单位；`eulerRHS` 与 `U` 为能量；`gibbsDuhemForm` 为能量/时间。形式化在实数 ℝ 上纯符号进行，不引入新单位约定。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Thermo"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "EulerGD",
+  "primary_declaration": "EulerGD.euler_identity",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "EulerGD.State",
+    "EulerGD.entropy",
+    "EulerGD.volume",
+    "EulerGD.amount",
+    "EulerGD.HomogeneousOne",
+    "EulerGD.eulerRHS",
+    "EulerGD.gibbsDuhemForm",
+    "EulerGD.pathEulerRHS"
+  ],
+  "relation_relevant_results": [
+    "EulerGD.euler_identity",
+    "EulerGD.gibbs_energy_equals_mu_sum",
+    "EulerGD.gibbs_duhem"
+  ],
+  "self_check": {
+    "command": "bash build.sh && lake env lean Audit.lean",
+    "commands": [
+      "bash build.sh",
+      "lake env lean Audit.lean"
+    ],
+    "exit_code": 0,
+    "result_en": "All four modules compile in order with `lake env lean -o …`, with no errors and no warnings; the `#print axioms` output of `Audit.lean` contains only the three standard axioms.",
+    "result_zh": "四个模块用 `lake env lean -o …` 依次编译通过，无错误无警告；`Audit.lean` 的 `#print axioms` 只输出三条标准公理。",
+    "toolchain_note_en": "Toolchain leanprover/lean4:v4.36.0 with mathlib v4.36.0; imports `Mathlib.Analysis.Calculus.Deriv.Mul`, `Mathlib.Analysis.Calculus.Deriv.Add` and `Mathlib.Analysis.Calculus.Deriv.Basic` on demand, and only `ChemLean.Kernel.Thermo` from the kernel.",
+    "toolchain_note_zh": "工具链 leanprover/lean4:v4.36.0、mathlib v4.36.0；按需导入 `Mathlib.Analysis.Calculus.Deriv.Mul`、`Mathlib.Analysis.Calculus.Deriv.Add` 与 `Mathlib.Analysis.Calculus.Deriv.Basic`，内核只导入 `ChemLean.Kernel.Thermo`。",
+    "warnings": 0
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "fec6eb752328a3dc33e2148e22c4f64271a46956c966438ceb5b5a5116e48299",
+  "theory_no": "TH-000110",
+  "theory_version": 3,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
