@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `1a0f1096d3b81577a0148e321511bc9e9dd54b68`
-- Generated from commit date: `2026-12-10T18:45:40+08:00`
-- Theories: 176
-- Accepted submissions: 130
+- Source commit: `1fcfcfc6c392f77256b9f3463e6917a4bff2a2e4`
+- Generated from commit date: `2026-12-10T18:46:05+08:00`
+- Theories: 177
+- Accepted submissions: 131
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1027,6 +1027,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8e9a5c6fb98732d87df74256` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
+
+### TH-000145 · Patterson自相关与相位信息损失
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_666b5833a8eb8b3f8877bd4b` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000151 · Pólya–Burnside轨道计数与化学异构枚举
 
