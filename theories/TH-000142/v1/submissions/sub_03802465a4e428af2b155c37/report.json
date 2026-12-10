@@ -1,0 +1,163 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "理论卡使用物理波长符号 `λ` 并写出 `2π/λ`，但未显式声明 `λ > 0`。为保证波长意义、除法与 Bragg 代数，工作件在 `ElasticScattering` 中设置导出字段 `wavelength_pos : 0 < lam`；所有相关主定理均以该结构或显式假设保留此条件。",
+      "description_en": "The card uses the physical wavelength symbol `λ` in `2π/λ` but does not explicitly state `λ > 0`. To give the wavelength its physical meaning and justify division and Bragg algebra, the artifact includes the exported field `wavelength_pos : 0 < lam` in `ElasticScattering`; all affected main theorems retain this condition through that structure or an explicit hypothesis.",
+      "affected_results": [
+        "RECIP.laue_norm_theorem",
+        "RECIP.first_order_bragg_theorem",
+        "RECIP.higher_order_bragg_theorem",
+        "RECIP.reciprocal_lattice_theorem"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片给出 `d_{hkl}=2π/|G|`，但未显式写出 `G ≠ 0`。当 `G=0`（即 `(000)` 倒易矢量）时该式无定义，因此一阶与高阶 Bragg 面间距结果显式要求 `G ≠ 0`；Laue 相位与倒易对偶结论不要求此条件。",
+      "description_en": "The card gives `d_{hkl}=2π/|G|` but does not explicitly state `G ≠ 0`. For `G=0` (the `(000)` reciprocal vector) this expression is undefined, so the first- and higher-order Bragg-spacing results explicitly require `G ≠ 0`; the Laue phase and reciprocal-duality results do not.",
+      "affected_results": [
+        "RECIP.first_order_bragg_theorem",
+        "RECIP.higher_order_bragg_theorem",
+        "RECIP.reciprocal_lattice_theorem"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片称 `θ` 为 Bragg 角，但未把几何关系写成公式。工作件采用标准定义 `0 ≤ θ ≤ π/2` 与 `angle kᵢ k_f = 2θ`，并将二者作为 `BraggAngle` 的导出字段；这是显式几何约定，不是隐藏的物理桥前提。",
+      "description_en": "The card calls `θ` the Bragg angle but does not write the geometric relation as a formula. The artifact uses the standard definition `0 ≤ θ ≤ π/2` and `angle kᵢ k_f = 2θ`, both exported fields of `BraggAngle`; this is an explicit geometric convention, not a hidden physical bridge premise.",
+      "affected_results": [
+        "RECIP.laue_norm_theorem",
+        "RECIP.first_order_bragg_theorem",
+        "RECIP.higher_order_bragg_theorem",
+        "RECIP.reciprocal_lattice_theorem"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "RECIP.reciprocal_lattice_theorem",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`C : PrimitiveBasis` 包含原胞基矢并满足 `V_c > 0`。",
+      "`E : ElasticScattering lam kᵢ k_f` 导出 `λ > 0`、`|kᵢ| = |k_f| = 2π/λ`。",
+      "`B : BraggAngle kᵢ k_f` 导出 `0 ≤ θ ≤ π/2` 与 `angle kᵢ k_f = 2θ`。",
+      "`hGrec` 声明 `G` 为倒易点阵矢量，`hL` 声明 `k_f-kᵢ = G`。",
+      "`hG : G ≠ 0` 保证 `d_{hkl}=2π/|G|` 有定义。"
+    ],
+    "assumptions_en": [
+      "`C : PrimitiveBasis` contains the primitive basis vectors and satisfies `V_c > 0`.",
+      "`E : ElasticScattering lam kᵢ k_f` exports `λ > 0` and `|kᵢ| = |k_f| = 2π/λ`.",
+      "`B : BraggAngle kᵢ k_f` exports `0 ≤ θ ≤ π/2` and `angle kᵢ k_f = 2θ`.",
+      "`hGrec` states that `G` is reciprocal and `hL` states `k_f-kᵢ = G`.",
+      "`hG : G ≠ 0` ensures `d_{hkl}=2π/|G|` is defined."
+    ],
+    "summary_zh": "主定理实质性地证明并打包卡片全部公式：倒易基对偶、Laue 相位、弹性散射的两个范数恒等式、一阶 Bragg 条件、倒易点阵对正整数倍的封闭性，以及高阶 Bragg 条件。证明使用三重积恒等式、复指数周期性、余弦定理与二倍角公式，而非定义展开。",
+    "summary_en": "The primary theorem substantively proves and packages all card formulas: reciprocal-basis duality, the Laue phase rule, both elastic-scattering norm identities, first-order Bragg diffraction, closure of the reciprocal lattice under positive integer multiples, and the higher-order Bragg condition. The proof uses scalar-triple-product identities, complex-exponential periodicity, the law of cosines and the double-angle formula, not definitional unfolding."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "定义 `V_c=a₁·(a₂×a₃)>0` 与 `b₁,b₂,b₃`。",
+      "card_statement_en": "Define `V_c=a₁·(a₂×a₃)>0` and `b₁,b₂,b₃`.",
+      "lean_declaration": "RECIP.reciprocalBasis",
+      "mapping_zh": "`cellVolume` 与 `reciprocalBasis` 逐项实现卡片公式；`PrimitiveBasis.volume_pos` 保存 `V_c>0`。",
+      "mapping_en": "`cellVolume` and `reciprocalBasis` implement the card formulas directly; `PrimitiveBasis.volume_pos` stores `V_c>0`."
+    },
+    {
+      "card_statement_zh": "`a_i·b_j=2πδ_ij`。",
+      "card_statement_en": "`a_i·b_j=2πδ_ij`.",
+      "lean_declaration": "RECIP.reciprocal_duality_theorem",
+      "mapping_zh": "Lean 用 `if i=j then 1 else 0` 表示 Kronecker `δ_ij`。",
+      "mapping_en": "Lean represents the Kronecker `δ_ij` by `if i=j then 1 else 0`."
+    },
+    {
+      "card_statement_zh": "`R=n₁a₁+n₂a₂+n₃a₃`、`G=hb₁+kb₂+lb₃` 满足 `exp(iG·R)=1`。",
+      "card_statement_en": "For `R=n₁a₁+n₂a₂+n₃a₃` and `G=hb₁+kb₂+lb₃`, `exp(iG·R)=1`.",
+      "lean_declaration": "RECIP.laue_phase_theorem",
+      "mapping_zh": "`latticeVector`、`reciprocalVector` 与 `phase` 对应卡片记号；定理量化所有整数系数函数 `h,n : Fin 3 → ℤ`。",
+      "mapping_en": "`latticeVector`, `reciprocalVector` and `phase` match the card notation; the theorem quantifies over all integer coefficient functions `h,n : Fin 3 → ℤ`."
+    },
+    {
+      "card_statement_zh": "弹性散射 `q=k_f-k_i=G` 给出 `|q|=2|k_i|sinθ=4πsinθ/λ`。",
+      "card_statement_en": "Elastic scattering with `q=k_f-k_i=G` gives `|q|=2|k_i|sinθ=4πsinθ/λ`.",
+      "lean_declaration": "RECIP.laue_norm_theorem",
+      "mapping_zh": "`LaueCondition` 编码 `q=G`；`ElasticScattering` 编码正波长与等模条件；`BraggAngle` 编码半角关系。结论使用 `‖G‖` 表示 `|q|`。",
+      "mapping_en": "`LaueCondition` encodes `q=G`; `ElasticScattering` encodes positive wavelength and equal norms; `BraggAngle` encodes the half-angle relation. The conclusion writes `|q|` as `‖G‖`."
+    },
+    {
+      "card_statement_zh": "取 `d_{hkl}=2π/|G|` 得一阶 Bragg 条件 `λ=2d_{hkl}sinθ`。",
+      "card_statement_en": "With `d_{hkl}=2π/|G|`, obtain the first-order Bragg condition `λ=2d_{hkl}sinθ`.",
+      "lean_declaration": "RECIP.first_order_bragg_theorem",
+      "mapping_zh": "`FirstOrderBraggCondition` 是 `λ=2d sinθ`；`interplanarSpacing` 是 `2π/‖G‖`，并显式要求 `G≠0`。",
+      "mapping_en": "`FirstOrderBraggCondition` is `λ=2d sinθ`; `interplanarSpacing` is `2π/‖G‖`, with `G≠0` required explicitly."
+    },
+    {
+      "card_statement_zh": "高阶条件由 `G` 的整数倍给出。",
+      "card_statement_en": "Higher orders are given by integer multiples of `G`.",
+      "lean_declaration": "RECIP.higher_order_bragg_theorem",
+      "mapping_zh": "`higherOrderVector G n` 表示 `nG`；定理对正整数 `n` 证明 `nλ=2d_{hkl}sinθ`，另有 `higherOrderVector_isReciprocal` 证明整数倍仍在倒易点阵中。",
+      "mapping_en": "`higherOrderVector G n` denotes `nG`; the theorem proves `nλ=2d_{hkl}sinθ` for positive integer `n`, and `higherOrderVector_isReciprocal` proves that the multiple remains in the reciprocal lattice."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "RECIP.cubic_volume_eq_one",
+      "kind": "explicit_witness",
+      "detail_zh": "标准立方基 `cubicVectors` 的取向体积经坐标计算等于 `1`，给出满足 `V_c>0` 的显式非空见证。",
+      "detail_en": "The oriented volume of the standard cubic basis `cubicVectors` is computed coordinatewise to be `1`, giving an explicit nonempty witness of `V_c>0`."
+    },
+    {
+      "check": "RECIP.cubic_reciprocal_duality",
+      "kind": "theorem_instantiation",
+      "detail_zh": "将实质对偶定理实例化到立方基，得到全部九个 `a_i·b_j=2πδ_ij` 条目；不是 `rfl` 或定义展开。",
+      "detail_en": "Instantiates the substantive duality theorem at the cubic basis, yielding all nine entries `a_i·b_j=2πδ_ij`; this is not `rfl` or definitional unfolding."
+    },
+    {
+      "check": "RECIP.cubic_phase_example",
+      "kind": "theorem_instantiation",
+      "detail_zh": "在立方基上取非零整数系数，实例化 Laue 相位定理得到 `exp(iG·R)=1`，说明相位结论并非仅对零矢量平凡成立。",
+      "detail_en": "At the cubic basis with nonzero integer coefficients, instantiates the Laue phase theorem to obtain `exp(iG·R)=1`, showing the phase result is not merely the trivial zero-vector case."
+    },
+    {
+      "check": "RECIP.exists_nonzero_reciprocal_vector",
+      "kind": "nonvacuity",
+      "detail_zh": "由对偶关系证明每个合格原胞基都有非零倒易矢量，从而面间距定义域非空。",
+      "detail_en": "Uses duality to prove that every admissible primitive basis has a nonzero reciprocal vector, so the spacing definition has a nonempty domain."
+    },
+    {
+      "check": "RECIP.interplanarSpacing_pos",
+      "kind": "positivity_check",
+      "detail_zh": "在 `G≠0` 下证明 `d_{hkl}>0`，这是由 `2π>0` 与 `|G|>0` 得到的实质正性结果。",
+      "detail_en": "For `G≠0`, proves `d_{hkl}>0` from `2π>0` and `|G|>0`, a substantive positivity result."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "共享 kernel 未提供晶体学矢量、倒易基或 Bragg 接口，因此本地定义 `Vec3`、`cross`、`reciprocalBasis` 等；这些是理论专用定义，不登记为跨理论的 `kernel_gaps`。",
+      "decision_en": "The shared kernel provides no crystallographic-vector, reciprocal-basis or Bragg interface, so `Vec3`, `cross`, `reciprocalBasis` and related notions are defined locally; these are theory-specific and are not registered as cross-theory `kernel_gaps`."
+    },
+    {
+      "decision_zh": "`PrimitiveBasis`、`ElasticScattering` 与 `BraggAngle` 只打包显式数据与证明字段，所有字段均可投影访问；主定理仍逐个列出这些结构参数，没有隐藏 typeclass 前提。",
+      "decision_en": "`PrimitiveBasis`, `ElasticScattering` and `BraggAngle` only bundle explicit data and proof fields, all accessible by projection; main theorems still take these structures as parameters, with no hidden typeclass premises."
+    },
+    {
+      "decision_zh": "只形式化卡片明确给出的 Laue 到 Bragg 方向。没有从标量 Bragg 等式 alone 反推向量 Laue 等式；倒易成员资格与方向条件均显式保留。",
+      "decision_en": "Only the card’s explicit Laue-to-Bragg direction is formalized. No vector Laue equality is inferred from the scalar Bragg equation alone; reciprocal membership and directional conditions remain explicit."
+    }
+  ],
+  "units_conventions_zh": "全部几何量以裸实数表示，并采用相干 SI 量纲约定：直接基矢、点阵矢量、波长与面间距为 L；倒易基矢、倒易矢量与波矢为 L⁻¹；`V_c` 为 L³；`G · R`、相位与整数系数无量纲；θ 以弧度计。工作件不做单位换算，也不引入热力学参考态。",
+  "units_conventions_en": "All geometric quantities are bare reals with coherent-SI dimensional conventions: direct basis vectors, lattice vectors, wavelength and spacing have dimension L; reciprocal basis vectors, reciprocal vectors and wavevectors have dimension L⁻¹; `V_c` has dimension L³; `G · R`, phase and integer coefficients are dimensionless; θ is in radians. No unit conversion or thermodynamic reference state is introduced.",
+  "limitations": [
+    {
+      "limitation_zh": "工件处理运动学衍射的相位与 Bragg/Laue 条件，不计算结构因子、原子形状因子、强度、偏振、有限晶体效应或动力学衍射。",
+      "limitation_en": "The artifact treats kinematic diffraction phases and Bragg/Laue conditions; it does not compute structure factors, atomic form factors, intensities, polarization, finite-crystal effects or dynamical diffraction."
+    },
+    {
+      "limitation_zh": "高阶结论使用正整数阶数 `n : ℕ`、`0<n`；负倒易矢量已包含在整数系数 `h,k,l` 中，但不另立负阶数物理结论。",
+      "limitation_en": "Higher-order conclusions use positive integer order `n : ℕ` with `0<n`; negative reciprocal vectors are already covered by integer coefficients `h,k,l`, and no separate negative-order physical claim is made."
+    }
+  ]
+}
