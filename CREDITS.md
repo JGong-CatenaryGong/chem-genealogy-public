@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `938a9d502f24eb29532c38e2451f14c80a4568d6`
-- Generated from commit date: `2026-12-10T18:48:24+08:00`
-- Theories: 183
-- Accepted submissions: 137
+- Source commit: `bbf31cd3018c83112370455a076cf61d8eb1059f`
+- Generated from commit date: `2026-12-10T18:48:46+08:00`
+- Theories: 184
+- Accepted submissions: 138
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -811,6 +811,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_942b2cd465a42e6f0099858c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000098 · 荧光各向异性与Perrin转动扩散关系
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c122910aeee5b899297a9df3` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000099 · Förster取向因子及各向同性平均
 
