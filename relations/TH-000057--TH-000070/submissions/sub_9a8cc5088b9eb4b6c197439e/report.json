@@ -1,0 +1,269 @@
+{
+  "task_id": "job_857c9f8573a42c9aa10c5a24",
+  "discipline_version": "v2",
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "relation_kind": "conditionalComposition",
+  "statement_hash": "cf2dc0defb90d152d4633c3352e35affa41177ddcfeca72561aa1cb6333a014c",
+  "premise_gaps": [
+    {
+      "id": "RG1",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.compositeIonizationEnergy",
+        "ChemRelation.compositeWitness"
+      ],
+      "description_zh": "桥前提 BP1 是语义识别而非定理：左端的 `correlationCorrection` 用精确中性能量定义，右端的 `E n` 是基组相关能；把二者认定为同一序列的两个点，需要“完全基组极限的中性分子相关修正 = 左端基准的 ΔC”这一物理判断。Lean 中它只能作为显式假设 `CBSCorrelationBridge` 保留，不能由两侧接口推出。",
+      "description_en": "Bridge premise BP1 is a semantic identification, not a theorem: the left `correlationCorrection` is defined from the exact neutral energy, while the right `E n` is a basis-set correlation energy; identifying them as two points of one sequence requires the physical judgement that the complete-basis-set limit of the neutral correlation correction equals the left benchmark's ΔC. In Lean this can only be kept as the explicit hypothesis `CBSCorrelationBridge`; it cannot be derived from either interface.",
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "id": "RG2",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.compositeIonizationEnergy"
+      ],
+      "description_zh": "组合把左端基准取成完全基组基准：ε_k 与 ΔR 用该基准自身的值，不再按基组外推。若实际计算只在有限基组上得到 ε_k、ΔR，则组合结论只在这些量已收敛的近似意义上成立；本工件不建模 ε_k 与 ΔR 的基组误差。",
+      "description_en": "The composition takes the left benchmark at the complete-basis-set limit: ε_k and ΔR use that benchmark's own values and are not extrapolated in the basis. If ε_k and ΔR are only available in a finite basis, the composite conclusion holds only in the approximation that these quantities are converged; the artifact does not model their basis-set error.",
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "id": "RG3",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.compositeKoopmansError"
+      ],
+      "description_zh": "只有中性侧相关修正被外推。左端 ΔR = E⁺_exact − E⁺_frozen 同时包含离子轨道弛豫与离子相关能，这部分不被右端模型覆盖；若离子侧相关能也不可忽略且随基组缓慢收敛，组合会把它整体留在 ΔR 中。",
+      "description_en": "Only the neutral-side correlation correction is extrapolated. The left ΔR = E⁺_exact − E⁺_frozen contains both the ionic orbital relaxation and the ion correlation energy, which the right model does not cover; if the ion-side correlation is non-negligible and converges slowly in the basis, the composition leaves it entirely inside ΔR.",
+      "resolution": "open",
+      "source": "agent"
+    },
+    {
+      "id": "RG4",
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.correctionToCorrelationEnergy",
+        "ChemRelation.compositeCorrelationCorrection"
+      ],
+      "description_zh": "两侧的相关能符号约定相反（ΔC = E_HF − E_exact 对 E^corr = E_exact − E_HF）。本工件用显式映射 ΔC = −E^corr 对齐；若改用相反约定，外推公式不变但振幅 A 换号。该约定不影响任何等式的成立。",
+      "description_en": "The two sides use opposite sign conventions for the correlation energy (ΔC = E_HF − E_exact versus E^corr = E_exact − E_HF). The artifact aligns them with the explicit map ΔC = −E^corr; under the opposite convention the extrapolation formula is unchanged while the amplitude A flips sign. The convention affects no identity.",
+      "resolution": "resolved",
+      "source": "agent"
+    },
+    {
+      "id": "RG5",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "description_zh": "组合继承左端的全部前提缺口（TH-000057 的 9 条，含冻结轨道近似、g_symm、g_self 与 A5–A7 的符号/幅度条件）。其中 A5–A7 组合不使用；冻结轨道近似与两条积分性质决定 −ε_k 是否精确，组合只是原样继承。",
+      "description_en": "The composition inherits all premise gaps of the left endpoint (the nine of TH-000057, including the frozen-orbital approximation, g_symm, g_self and the sign/magnitude conditions A5–A7). A5–A7 are not used by the composition; the frozen-orbital approximation and the two integral properties decide whether −ε_k is exact, and the composition inherits them unchanged.",
+      "resolution": "resolved",
+      "source": "agent"
+    },
+    {
+      "id": "RG6",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.ModelIndispensableStatement"
+      ],
+      "description_zh": "右端的三次反幂律是渐近模型，不保证对任意基组或渐近区之外成立；`ChemRelation.modelIndispensable` 用同一基准上的零序列给出反例，说明去掉该前提后组合结论失效。真实分子是否服从 n^{-3} 律不在本工件证明范围之内。",
+      "description_en": "The right inverse-cubic law is an asymptotic model and is not guaranteed for arbitrary basis sets or outside the asymptotic regime; `ChemRelation.modelIndispensable` gives a counterexample with a vanishing sequence on the same benchmark, showing that dropping the premise invalidates the composite conclusion. Whether a real molecule obeys the n^{-3} law is outside the scope of this artifact.",
+      "resolution": "conditional",
+      "source": "agent"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间 = 一个中性闭壳层分子在相关一致基组序列上的“基准族”。左端给出单个基准（在组合中取完全基组基准）的 HF 积分数据 W、占据向量 n、精确中性能量与精确离子能量；右端给出相邻基数 n、n−1 上相关修正的三次反幂两点模型。空间内可比较的对象只有一个：中性分子的电子相关修正 ΔC = E_HF − E_exact 及其完全基组极限。",
+    "description_en": "Candidate space = the family of benchmarks of one neutral closed-shell molecule along a correlation-consistent basis hierarchy. The left endpoint supplies the HF integral data W, the occupation vector n, the exact neutral energy and the exact ion energy of a single benchmark (the complete-basis-set one in the composition); the right endpoint supplies the inverse-cubic two-point model of the correlation correction at the successive cardinals n and n−1. The only object comparable inside the space is the neutral-molecule electron-correlation correction ΔC = E_HF − E_exact and its complete-basis-set limit.",
+    "assumptions_zh": [
+      "左端接口按已接受版本 TH-000057 v3 逐字复制：自旋轨道占据数 n_i ∈ {0,1}、冻结轨道近似（只改变单个占据分量）、积分对称性 g_ij = g_ji 与自相互作用抵消 g_kk = 0。",
+      "右端接口按已接受版本 TH-000070 v3 逐字复制：基数 n ≥ 2，相邻基数 n 与 n−1 具有相同的 CBS 极限 Einf 与相同的三次反幂振幅 A。",
+      "桥前提 BP1：第 j 号基组下的相关修正 c_j 与右端模型中的相关能是同一物理量（相差符号约定 ΔC = −E^corr），且该序列的公共极限恰为左端基准的相关修正 ΔC。",
+      "桥前提 BP3：左端基准取完全基组极限值，只有中性相关修正由有限基组序列外推；离子侧相关能包含在 ΔR 内、不外推。",
+      "两侧在同一 kernel（kernel-1.0.0，Lean 4.36.0 / Mathlib v4.36.0）下编译，接口声明名与签名保持原样。"
+    ],
+    "assumptions_en": [
+      "The left interface is copied verbatim from the accepted version TH-000057 v3: spin-orbital occupations n_i ∈ {0,1}, the frozen-orbital approximation (only one occupation component changes), integral symmetry g_ij = g_ji and self-interaction cancellation g_kk = 0.",
+      "The right interface is copied verbatim from the accepted version TH-000070 v3: cardinal n ≥ 2, and the successive cardinals n and n−1 share the same CBS limit Einf and the same inverse-cubic amplitude A.",
+      "Bridge premise BP1: the correlation correction c_j in basis cardinal j is the same physical quantity as the right model's correlation energy (up to the sign convention ΔC = −E^corr), and the common limit of that sequence is exactly the left benchmark's correlation correction ΔC.",
+      "Bridge premise BP3: the left benchmark is taken at the complete-basis-set limit; only the neutral correlation correction is extrapolated from the finite-basis sequence, while the ion-side correlation energy sits inside ΔR and is not extrapolated.",
+      "Both sides compile against the same kernel (kernel-1.0.0, Lean 4.36.0 / Mathlib v4.36.0); declaration names and signatures are unchanged."
+    ],
+    "exclusions_zh": [
+      "不声称 ε_k 与 ΔR 与基组无关：组合使用完全基组基准自身的 ε_k 与 ΔR，外推只作用于中性相关修正。",
+      "不声称离子侧相关能（包含在 ΔR 内）服从 n^{-3} 律；它不被外推，也不被单独建模。",
+      "不声称任意基组或渐近区之外的三次反幂律成立：右端模型是显式假设，不是定理。",
+      "不声称对真实分子的数值精度：本工件不构造真实分子积分，只给出两能级见证。",
+      "不声称 Koopmans 误差为零，也不声称两理论互相蕴含、模型内等价或结果等价。",
+      "不声称 ΔR 与 ΔC 的符号条件（左端 A5–A7）在组合中必要：组合只用加性分解，不用符号或幅度假设。"
+    ],
+    "exclusions_en": [
+      "No claim that ε_k and ΔR are basis-set independent: the composition uses the complete-basis-set benchmark's own ε_k and ΔR, and extrapolates only the neutral correlation correction.",
+      "No claim that the ion-side correlation energy (inside ΔR) obeys an n^{-3} law; it is neither extrapolated nor modelled separately.",
+      "No claim that the inverse-cubic law holds for arbitrary basis sets or outside the asymptotic regime: the right model is an explicit hypothesis, not a theorem.",
+      "No claim of numerical accuracy for real molecules: no real molecular integrals are constructed; only a two-level witness is given.",
+      "No claim that the Koopmans error vanishes, and no claim that the two theories imply each other, are model-equivalent, or are result-equivalent.",
+      "No claim that the sign conditions on ΔR and ΔC (left A5–A7) are needed by the composition: it uses only the additive split, never the signs or the magnitude bound."
+    ],
+    "description": "候选空间 = 一个中性闭壳层分子在相关一致基组序列上的“基准族”。左端给出单个基准（在组合中取完全基组基准）的 HF 积分数据 W、占据向量 n、精确中性能量与精确离子能量；右端给出相邻基数 n、n−1 上相关修正的三次反幂两点模型。空间内可比较的对象只有一个：中性分子的电子相关修正 ΔC = E_HF − E_exact 及其完全基组极限。",
+    "assumptions": [
+      "左端接口按已接受版本 TH-000057 v3 逐字复制：自旋轨道占据数 n_i ∈ {0,1}、冻结轨道近似（只改变单个占据分量）、积分对称性 g_ij = g_ji 与自相互作用抵消 g_kk = 0。",
+      "右端接口按已接受版本 TH-000070 v3 逐字复制：基数 n ≥ 2，相邻基数 n 与 n−1 具有相同的 CBS 极限 Einf 与相同的三次反幂振幅 A。",
+      "桥前提 BP1：第 j 号基组下的相关修正 c_j 与右端模型中的相关能是同一物理量（相差符号约定 ΔC = −E^corr），且该序列的公共极限恰为左端基准的相关修正 ΔC。",
+      "桥前提 BP3：左端基准取完全基组极限值，只有中性相关修正由有限基组序列外推；离子侧相关能包含在 ΔR 内、不外推。",
+      "两侧在同一 kernel（kernel-1.0.0，Lean 4.36.0 / Mathlib v4.36.0）下编译，接口声明名与签名保持原样。"
+    ],
+    "exclusions": [
+      "不声称 ε_k 与 ΔR 与基组无关：组合使用完全基组基准自身的 ε_k 与 ΔR，外推只作用于中性相关修正。",
+      "不声称离子侧相关能（包含在 ΔR 内）服从 n^{-3} 律；它不被外推，也不被单独建模。",
+      "不声称任意基组或渐近区之外的三次反幂律成立：右端模型是显式假设，不是定理。",
+      "不声称对真实分子的数值精度：本工件不构造真实分子积分，只给出两能级见证。",
+      "不声称 Koopmans 误差为零，也不声称两理论互相蕴含、模型内等价或结果等价。",
+      "不声称 ΔR 与 ΔC 的符号条件（左端 A5–A7）在组合中必要：组合只用加性分解，不用符号或幅度假设。"
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "Koopmans.KoopmansBenchmark.correlationCorrection（ΔC = E_HF − E_exact）",
+      "right": "CORRCBS.IsCubicTwoPointModel 中的 E n（基组相关能 E^corr = E_exact − E_HF）",
+      "mapping_zh": "同一物理量的两种符号约定：ΔC = −E^corr，映射由 `ChemRelation.correctionToCorrelationEnergy` 给出，只翻转符号、不改变单位与绝对值。因此右端的 n^{-3} 律对 E^corr 成立当且仅当对 ΔC 成立（振幅换号）。这是本关系的核心符号映射。",
+      "mapping_en": "Two sign conventions of one physical quantity: ΔC = −E^corr, implemented by `ChemRelation.correctionToCorrelationEnergy`; the map flips the sign only, changing neither the unit nor the magnitude. Hence the right inverse-cubic law holds for E^corr iff it holds for ΔC (with the opposite amplitude). This is the core symbol mapping of the relation."
+    },
+    {
+      "left": "Koopmans.exactIonizationEnergy（I = E⁺_exact − E_exact）",
+      "right": "CORRCBS 的待外推极限 Einf（作用在相关能上）",
+      "mapping_zh": "不是同一量，而是组合关系：左端把 I 精确分解为 (−ε_k + ΔR) + ΔC，右端给出 ΔC 的 CBS 极限估计，即 Einf 对应 −ΔC_∞。因此右端的外推值进入 I 的相关部分，而不是替代 I 本身。",
+      "mapping_en": "Not the same quantity but a composition relation: the left splits I exactly into (−ε_k + ΔR) + ΔC, and the right estimates the CBS limit of ΔC, so Einf corresponds to −ΔC_∞. The right-hand extrapolated value therefore enters the correlation part of I rather than replacing I."
+    },
+    {
+      "left": "Koopmans.orbitalEnergy ε_k（Fock 矩阵对角元）",
+      "right": "（无对应声明）",
+      "mapping_zh": "not_established：ε_k 是中性分子 Fock 矩阵的对角元（能量），右端的渐近振幅 A 是相关能三次反幂项的系数（也是能量）；两者在代数上都充当仿射斜率，但不是同一物理量，本工件不作映射，也不声称任何数值对应。",
+      "mapping_en": "not_established: ε_k is a diagonal Fock-matrix element of the neutral molecule (an energy), while the right asymptotic amplitude A is the coefficient of the inverse-cubic correlation term (also an energy); both play the algebraic role of an affine slope, but they are not the same physical quantity. No mapping and no numerical correspondence is claimed."
+    },
+    {
+      "left": "占据数 n_i（无量纲计数，取值 0 或 1）",
+      "right": "CORRCBS.cardinalCube n³（基数立方权重，无量纲）",
+      "mapping_zh": "无对应。两者都无量纲但不可通约：一个是轨道占据计数，一个是基组基数的立方权重；本工件不把占据数当作基数使用。",
+      "mapping_en": "No correspondence. Both are dimensionless but not commensurable: one is an orbital occupation count, the other the cube of a basis cardinal number; the artifact never treats occupations as cardinal numbers."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement_zh": "相关能识别：存在相关修正序列 c，它在相邻基数 n、n−1 处满足右端的三次反幂两点模型，公共极限恰为左端基准的相关修正 ΔC，公共振幅为 A。Lean 中即 `ChemRelation.CBSCorrelationBridge B c A n`。",
+      "statement_en": "Correlation-energy identification: there is a correlation-correction sequence c satisfying the right inverse-cubic two-point model at the successive cardinals n, n−1, whose common limit is exactly the left benchmark's correlation correction ΔC with common amplitude A. In Lean this is `ChemRelation.CBSCorrelationBridge B c A n`.",
+      "source": "agent",
+      "status": "assumed",
+      "discharged_by": "ChemRelation.CBSCorrelationBridge —— 作为 `ChemRelation.Result` 的显式前提传入，未被证明，也不隐藏在结构或类型类中"
+    },
+    {
+      "id": "BP2",
+      "statement_zh": "符号约定：左端 ΔC = E_HF − E_exact 与右端 E^corr = E_exact − E_HF 相差一个符号，映射为 ΔC = −E^corr；该约定不改变能量单位、绝对值与外推公式的形式。",
+      "statement_en": "Sign convention: the left ΔC = E_HF − E_exact and the right E^corr = E_exact − E_HF differ by a sign, with mapping ΔC = −E^corr; the convention changes neither the energy unit, nor the magnitude, nor the form of the extrapolation formula.",
+      "source": "agent",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.correctionToCorrelationEnergy / ChemRelation.correlationEnergyToCorrection（定义层，互为逆映射）"
+    },
+    {
+      "id": "BP3",
+      "statement_zh": "基组索引对齐：左端基准 B 取完全基组极限值，ε_k 与 ΔR 用 B 自身的值；只有中性相关修正 ΔC 由有限基组序列外推得到。离子侧相关能包含在 ΔR 内，不外推。",
+      "statement_en": "Basis-index alignment: the left benchmark B is taken at the complete-basis-set limit, with ε_k and ΔR at B's own values; only the neutral correlation correction ΔC is extrapolated from the finite-basis sequence. The ion-side correlation energy sits inside ΔR and is not extrapolated.",
+      "source": "agent",
+      "status": "assumed",
+      "discharged_by": "组合定义 `ChemRelation.compositeIonizationEnergy` 与报告 limitations；Lean 中没有额外的结构假设，该边界由定义位置固定"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "A1（占据数 n_i ∈ {0,1}）",
+        "right": "A2（基数 n ≥ 2，n 为整数）",
+        "status": "compatible",
+        "note_zh": "两个索引结构互不相干：一个是自旋轨道指标，一个是基组基数。见证 `ChemRelation.compositeWitness` 中 n_i 取 (1,0)、基数取 2，二者同时满足。",
+        "note_en": "Two unrelated index structures: a spin-orbital index versus a basis cardinal number. In `ChemRelation.compositeWitness` the occupations are (1,0) and the cardinal is 2, satisfying both at once."
+      },
+      {
+        "left": "A2（冻结轨道：只改变单个占据分量）",
+        "right": "A1（相邻基数的三次反幂两点模型）",
+        "status": "compatible",
+        "note_zh": "两者作用于不同对象（一个是电子结构近似，一个是基组序列的渐近行为），既不互相蕴含也不互相否定；组合只在各自模型内使用其结论。",
+        "note_en": "They act on different objects (an electronic-structure approximation versus the asymptotics of a basis sequence); neither implies nor contradicts the other, and the composition uses each result only inside its own model."
+      },
+      {
+        "left": "A3（g_ij = g_ji）、A4（g_kk = 0）",
+        "right": "A1（E_n = Einf + A n^{-3}，E_{n-1} = Einf + A (n−1)^{-3}）",
+        "status": "orthogonal",
+        "note_zh": "A3/A4 是 HF 积分性质，决定左端恒等式是否精确；它们与相关能随基数的渐近行为没有逻辑联系。组合把 A3/A4 的作用限制在左端 −ε_k 的计算上。",
+        "note_en": "A3/A4 are HF integral properties that decide whether the left identity is exact; they have no logical link to how correlation energy behaves with the cardinal number. The composition confines their role to computing the left-hand −ε_k."
+      },
+      {
+        "left": "A5（ΔR ≤ 0）、A6（ΔC ≥ 0）、A7（|ΔR| ≤ ΔC）",
+        "right": "A1（同一极限与同一振幅的非负/任意符号）",
+        "status": "compatible",
+        "note_zh": "兼容但组合不需要：`ChemRelation.Result` 只用加性分解 I = (−ε_k + ΔR) + ΔC，不用任何符号或幅度条件；A5–A7 只影响左端误差的抵消叙述，不影响组合等式。右端振幅 A 允许任意实数，与 A5–A7 无冲突。",
+        "note_en": "Compatible but not needed: `ChemRelation.Result` uses only the additive split I = (−ε_k + ΔR) + ΔC, with no sign or magnitude condition; A5–A7 only concern the cancellation narrative of the left error and do not affect the composite identity. The right amplitude A may be any real, which does not conflict with A5–A7."
+      },
+      {
+        "left": "符号约定：ΔC = E_HF − E_exact（相关修正取正）",
+        "right": "符号约定：E^corr = E_exact − E_HF（相关能取负）",
+        "status": "convention_flip",
+        "note_zh": "两者相差一个整体符号，由 BP2 显式对齐；外推公式对符号不敏感（振幅随之换号），因此不构成识别障碍。",
+        "note_en": "They differ by an overall sign, aligned explicitly by BP2; the extrapolation formula is sign-insensitive (the amplitude flips accordingly), so this is no obstacle to identification."
+      },
+      {
+        "left": "ε_k（Fock 轨道能量）",
+        "right": "A（三次反幂振幅）",
+        "status": "incompatible_for_identification",
+        "note_zh": "不是逻辑矛盾而是识别失败：两者在代数上都是“仿射斜率”，但物理含义不同（占据轨道的 Fock 对角元 vs 相关能随 n^{-3} 的系数）。本工件不把 ε_k 映射为 A，也不声称二者有数值关系。",
+        "note_en": "Not a logical contradiction but a failed identification: both are \"affine slopes\" algebraically, but their physical meanings differ (a diagonal Fock element of an occupied orbital versus the coefficient of the n^{-3} correlation term). The artifact neither maps ε_k to A nor claims any numerical relation between them."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "Koopmans.exactIonizationEnergy_eq（左端精确分解 I = −ε_k + ΔR + ΔC）",
+      "Koopmans.koopmansError_eq_relaxation_add_correlation（左端误差分解，供误差形式使用）",
+      "Koopmans.KoopmansBenchmark.correlationCorrection / relaxationCorrection / exactIonizationEnergy（左端定义）",
+      "CORRCBS.cubicExtrapolate_eq_of_model（右端消去振幅的核心引理）",
+      "CORRCBS.IsCubicTwoPointModel（右端两点模型谓词）",
+      "ChemRelation.CBSCorrelationBridge（桥前提 BP1，显式假设）",
+      "ChemRelation.compositeIonizationEnergy / compositeCorrelationCorrection（本工件的组合定义）",
+      "Koopmans.KoopmansBenchmark 的两个具体实例（`ChemRelation.underdetermination`：同一 HF 数据、不同精确电离能）"
+    ],
+    "assumptions_zh": [
+      "左端只用精确分解，不用 A5–A7 的任何符号或幅度条件。",
+      "右端只用两点模型的两条方程与 n ≥ 2（分母非零），不用振幅的符号或大小。",
+      "桥前提 BP1（`ChemRelation.CBSCorrelationBridge`）作为显式假设传入，未被证明。"
+    ],
+    "assumptions_en": [
+      "The left side uses only the exact split, none of the sign or magnitude conditions A5–A7.",
+      "The right side uses only the two model equations and n ≥ 2 (nonzero denominator), no sign or size condition on the amplitude.",
+      "Bridge premise BP1 (`ChemRelation.CBSCorrelationBridge`) is passed as an explicit hypothesis and is not proved."
+    ],
+    "witness": "ChemRelation.compositeWitness : ChemRelation.WitnessStatement；ChemRelation.underdetermination : ChemRelation.UnderdeterminationStatement",
+    "witness_zh": "具体见证（两能级模型，全部为闭项可求值）：h = (−1/2, 3/10)、g₀₁ = g₁₀ = 1/5、g₀₀ = g₁₁ = 0、占据 (1,0)、中性精确能量 −3/4、离子精确能量 −3/5。于是 ε₀ = −1/2、ΔC = 1/4、ΔR = −3/5、I = 3/20、Koopmans 误差 −7/20；相关序列 c₂ = 1/2、c₁ = 9/4 在 n = 2 处满足三点反幂两点模型（极限 1/4、振幅 A = 2 ≠ 0），组合预测 = −(−1/2) + (−3/5) + 1/4 = 3/20 = I。前提非平凡同时成立（ΔC ≠ 0、ΔR ≠ 0、c₂ ≠ c₁）。",
+    "witness_en": "Concrete witness (two-level model, all closed terms): h = (−1/2, 3/10), g₀₁ = g₁₀ = 1/5, g₀₀ = g₁₁ = 0, occupations (1,0), neutral exact energy −3/4, ion exact energy −3/5. Hence ε₀ = −1/2, ΔC = 1/4, ΔR = −3/5, I = 3/20, Koopmans error −7/20; the correlation sequence c₂ = 1/2, c₁ = 9/4 satisfies the inverse-cubic two-point model at n = 2 (limit 1/4, amplitude A = 2 ≠ 0), and the composite prediction is −(−1/2) + (−3/5) + 1/4 = 3/20 = I. The hypotheses hold simultaneously and nontrivially (ΔC ≠ 0, ΔR ≠ 0, c₂ ≠ c₁).",
+    "summary_zh": "在声明的候选空间内，Koopmans 定理与三次反幂基组外推构成一个严格可证的**条件组合**：左端 `Koopmans.exactIonizationEnergy_eq` 把精确电离能精确分解为 I = (−ε_k + ΔR) + ΔC，因此左端把 I 确定到“差一个中性电子相关修正 ΔC”；右端 `CORRCBS.cubicCorrelationExtrapolation`（核心 `CORRCBS.cubicExtrapolate_eq_of_model`）在三次反幂两点模型下，由相邻基数 n、n−1 的两个相关修正唯一给出其 CBS 极限（`ChemRelation.uniqueness` 证明该值被模型唯一强制）。组合结论 `ChemRelation.Result`：I = −ε_k + ΔR + (n³c_n − (n−1)³c_{n−1})/(n³ − (n−1)³)，其中 c_j 是桥前提 BP1 下的相关修正序列。具体见证 `ChemRelation.compositeWitness`：两能级模型（h = (−1/2, 3/10)、g₀₁ = g₁₀ = 1/5、g₀₀ = g₁₁ = 0、占据 (1,0)）给出 ΔC = 1/4、ΔR = −3/5、I = 3/20，而 c₂ = 1/2、c₁ = 9/4（振幅 A = 2）使组合预测恰为 3/20。边界：组合对模型是否成立给出精确的缺陷恒等式 `ChemRelation.defect`——组合预测与 I 之差恰等于外推值减 ΔC；模型失效时二者可区分，且 `ChemRelation.modelIndispensable` 在同一基准上用零序列给出组合预测 −1/10 ≠ I = 3/20 的排除点。两侧不互相蕴含、不是模型内等价也不是结果等价：右端不提供 ε_k 与 ΔR，左端不提供 ΔC 的基组外推；只有在中性相关修正被识别为同一序列（BP1）且该序列服从三次反幂律时，组合才成立。组合也不是对左端结论的改写：`ChemRelation.underdetermination` 给出同一 HF 积分数据与同一占据轨道下精确电离能分别为 3/20 与 2/5 的两个基准，说明左端 HF 数据本身不足以确定 I，所缺的正是右端提供的相关修正。",
+    "summary_en": "Inside the declared candidate space, Koopmans' theorem and the cubic correlation-energy basis-set extrapolation form a strictly provable **conditional composition**: the left `Koopmans.exactIonizationEnergy_eq` splits the exact ionization energy exactly as I = (−ε_k + ΔR) + ΔC, so the left determines I up to the neutral electron-correlation correction ΔC; the right `CORRCBS.cubicCorrelationExtrapolation` (core `CORRCBS.cubicExtrapolate_eq_of_model`) determines the CBS limit uniquely from the two successive cardinal correlation corrections under the inverse-cubic two-point model (`ChemRelation.uniqueness` shows the value is forced by the model). The composite result `ChemRelation.Result` reads I = −ε_k + ΔR + (n³c_n − (n−1)³c_{n−1})/(n³ − (n−1)³), with c_j the correlation-correction sequence of bridge premise BP1. Concrete witness `ChemRelation.compositeWitness`: the two-level model (h = (−1/2, 3/10), g₀₁ = g₁₀ = 1/5, g₀₀ = g₁₁ = 0, occupations (1,0)) gives ΔC = 1/4, ΔR = −3/5, I = 3/20, while c₂ = 1/2, c₁ = 9/4 (amplitude A = 2) make the composite prediction exactly 3/20. Boundary: the composition yields the exact defect identity `ChemRelation.defect` — the composite prediction minus I equals the extrapolated value minus ΔC — so when the model fails the two are distinguishable, and `ChemRelation.modelIndispensable` exhibits the exclusion point −1/10 ≠ I = 3/20 with a vanishing sequence on the same benchmark. The two sides neither imply one another nor are model- or result-equivalent: the right supplies no ε_k or ΔR, the left supplies no basis extrapolation of ΔC; the composition holds only when the neutral correlation correction is identified as one sequence (BP1) and that sequence obeys the inverse-cubic law. Nor is the composition a rewording of the left result: `ChemRelation.underdetermination` exhibits two benchmarks with identical HF integral data and the same occupied orbital but exact ionization energies 3/20 and 2/5, so the left HF data alone does not determine I and the missing input is exactly the correlation correction supplied by the right."
+  },
+  "limitations": {
+    "zh": "1) 组合只外推中性侧相关修正；离子侧相关能包含在 ΔR 内，不被外推，也不单独建模。2) ε_k 与 ΔR 取完全基组基准自身的值，本工件不建模它们的基组误差。3) 未构造真实分子积分：见证只是两能级模型，用于证明前提可非平凡满足与公式可求值。4) 三次反幂律是显式假设，不是本工件证明的定理；`ChemRelation.modelIndispensable` 只说明它不可去掉，不说明它对真实基组成立。5) 左端的冻结轨道近似被原样继承，组合不涉及后 HF 的轨道弛豫修正。",
+    "en": "1) The composition extrapolates only the neutral-side correlation correction; the ion-side correlation energy sits inside ΔR, is not extrapolated and is not modelled separately. 2) ε_k and ΔR are taken at the complete-basis-set benchmark; their basis-set error is not modelled. 3) No real molecular integrals are constructed: the witness is a two-level model used to show that the hypotheses are satisfiable nontrivially and that the formula evaluates. 4) The inverse-cubic law is an explicit hypothesis, not a theorem of this artifact; `ChemRelation.modelIndispensable` only shows it cannot be dropped, not that it holds for real basis sets. 5) The left frozen-orbital approximation is inherited unchanged; the composition says nothing about post-HF orbital relaxation."
+  },
+  "review_notes": {
+    "zh": "1) 组合不是对左端结论的改写：`ChemRelation.underdetermination` 用同一 HF 数据下 I = 3/20 与 I = 2/5 的两个基准说明左端 HF 数据本身欠定，所缺正是右端提供的 ΔC。2) 未声称任何更强的等价或蕴含：右端不提供 ε_k 与 ΔR，左端不提供相关能的基组外推；`ChemRelation.modelIndispensable` 说明右端前提不可由左端推出。3) 两侧结论的代数骨架都是“仿射函数的精确有限差/外推”（Koopmans 侧因 g_kk = 0 使 HF 能量对占据数仿射；右端相关能对 n^{-3} 仿射），这是结构观察，本工件不把它作为认证关系，认证的是上面的条件组合。4) 组合正是复合/焦点分析（focal-point）式的做法：HF 部分（含冻结轨道与弛豫）由左端给出，相关部分由右端外推到 CBS；本工件把它写成一条可审计的等式并给出模型失效时的精确缺陷。",
+    "en": "1) The composition is not a rewording of the left result: `ChemRelation.underdetermination` uses two benchmarks with identical HF data and I = 3/20 versus I = 2/5 to show that the left HF data is underdetermined, and what is missing is exactly the right-hand ΔC. 2) No stronger equivalence or implication is claimed: the right supplies no ε_k or ΔR and the left supplies no basis extrapolation of the correlation energy; `ChemRelation.modelIndispensable` shows the right-hand premise cannot be derived from the left. 3) The algebraic skeleton of both results is exact finite-difference/extrapolation of an affine function (on the left g_kk = 0 makes the HF energy affine in the occupation; on the right the correlation energy is affine in n^{-3}); this is a structural observation, not the certified relation — what is certified is the conditional composition above. 4) The composition is exactly the composite/focal-point workflow: the HF part (frozen orbital plus relaxation) comes from the left and the correlation part is extrapolated to the CBS limit by the right; the artifact writes it as one auditable identity and supplies the exact defect when the model fails."
+  }
+}
