@@ -1,0 +1,468 @@
+{
+  "abbreviation": "WIENER",
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "model_id": "step-5",
+    "model_provider": "stepfun"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "The primary theorem, forest theorem, and selected key auxiliary and check declarations audited with `#print axioms` depend only on `propext`, `Classical.choice`, and `Quot.sound`; no forbidden construct or umbrella `import Mathlib` is used.",
+    "audit_result_zh": "主定理、森林定理及若干关键辅助与检查声明经 `#print axioms` 审计，只依赖 `propext`、`Classical.choice`、`Quot.sound`；未使用禁止构造或 `import Mathlib` 全量导入。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom",
+      "import Mathlib"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "Wiener.reachable_endpoint_side_of_walk",
+      "Wiener.reachable_endpoint_side",
+      "Wiener.card_connectedComponent_deleteEdges_eq_two",
+      "Wiener.not_mem_side_iff_reachable_other",
+      "Wiener.separated_iff_crossing_side",
+      "Wiener.mem_path_edges_iff_separated",
+      "Wiener.dist_eq_sum_separated",
+      "Wiener.orientPair_mem_unorderedPairs",
+      "Wiener.orientPair_mem_crossingPairs",
+      "Wiener.orientPair_injOn",
+      "Wiener.crossingPairs_surj",
+      "Wiener.card_crossingPairs",
+      "Wiener.sum_separatedIndicator_eq_edgeContribution",
+      "Wiener.card_separatedPairs_eq_edgeContribution",
+      "Wiener.cutSize_add_card_compl",
+      "Wiener.edgeContribution_eq_cutSize_mul_compl",
+      "Wiener.unorderedPairs_finThree",
+      "Wiener.pathGraph_three_dist_zero_one",
+      "Wiener.pathGraph_three_dist_one_two",
+      "Wiener.pathGraph_three_dist_zero_two"
+    ],
+    "definitions": [
+      "Wiener.connectedComponentFintype",
+      "Wiener.unorderedPairs",
+      "Wiener.wienerIndex",
+      "Wiener.cutSide",
+      "Wiener.endpointSide",
+      "Wiener.cutSize",
+      "Wiener.edgeContribution",
+      "Wiener.Separated",
+      "Wiener.separatedIndicator",
+      "Wiener.separatedPairs",
+      "Wiener.crossingPairs",
+      "Wiener.orientPair",
+      "Wiener.forestIndex",
+      "Wiener.componentWiener"
+    ],
+    "main_theorems": [
+      "Wiener.wiener_edge_cut_identity",
+      "Wiener.forestIndex_eq_sum_componentWiener"
+    ],
+    "nontriviality_checks": [
+      "Wiener.pathGraph_three_wiener",
+      "Wiener.pathGraph_three_edge_sum",
+      "Wiener.finiteTree_nonempty"
+    ]
+  },
+  "description_en": "The artifact proves $W(T)=\\sum_{e\\in E(T)}n_e(N-n_e)$ for finite unweighted trees: unique shortest paths express distance as a sum of separation indicators, and a Cartesian-product bijection counts unordered pairs crossing each cut. It also proves the componentwise decomposition of the forest index when cross-component pairs are omitted.",
+  "description_zh": "工件证明有限无权树的 Wiener 指标满足 $W(T)=\\sum_{e\\in E(T)}n_e(N-n_e)$：唯一最短路把距离写成分离边指标之和，切边两侧的无序点对数由笛卡尔积双射计数。另证明省略跨分量点对后的森林指标逐连通分量相加。",
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Nontriviality.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The primary result is restricted to finite trees and the forest result to finite acyclic graphs. Both `hG : G.IsTree` and `_hG : G.IsAcyclic` are explicit.",
+        "statement_zh": "主结论限定于有限树；森林结论限定于有限无环图。`hG : G.IsTree` 与 `_hG : G.IsAcyclic` 均显式保留。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The model is an unweighted unit-edge graph, with `SimpleGraph.dist` equal to shortest-path edge count, and the Wiener index sums over unordered pairs of distinct vertices.",
+        "statement_zh": "模型为无权单位边长图，`SimpleGraph.dist` 是最短路径的边数；Wiener 指标对无序不同顶点对求和。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "To implement the card's unordered-pair sum, an arbitrary `LinearOrder V` only selects one representative per two-element subset; `DecidableEq` and `DecidableRel G.Adj` are merely computational instances.",
+        "statement_zh": "为实现卡片的无序点对和，任意 `LinearOrder V` 只用于为每个二点子集选择一个代表；`DecidableEq` 与 `DecidableRel G.Adj` 仅是计算实例。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "The forest index omits pairs from different connected components and equals the sum of the per-component Wiener contributions.",
+        "statement_zh": "森林指标省略不同连通分量之间的点对，等于逐分量 Wiener 贡献之和。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "Wiener.connectedComponentFintype",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "Constructs a finite enumeration of connected components from a finite vertex type; it is only a computational interface.",
+        "role_zh": "由有限顶点集构造连通分量的有限枚举实例；仅是计算接口。",
+        "signature": "(G : SimpleGraph V) : Fintype G.ConnectedComponent",
+        "units_en": "Dimensionless counting.",
+        "units_zh": "无量纲计数。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "Wiener.unorderedPairs",
+        "reference_state_en": "The linear order is only an enumeration convention, not a physical reference state.",
+        "reference_state_zh": "线性序只是枚举约定，不是物理参考态。",
+        "role_en": "Uses an arbitrary linear order to select one ordered representative of each unordered two-element vertex subset.",
+        "role_zh": "用任意线性序选出每个无序二点子集的一个有序代表。",
+        "signature": ": Finset (V × V)",
+        "units_en": "Dimensionless vertex labels.",
+        "units_zh": "无量纲顶点标签。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "Wiener.wienerIndex",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "Sums `G.dist` over all unordered pairs of distinct vertices, giving the unit-edge Wiener index.",
+        "role_zh": "对所有无序不同顶点对求和 `G.dist`，即单位边长的 Wiener 指标。",
+        "signature": "(G : SimpleGraph V) : ℕ",
+        "units_en": "Distance is measured in edges, so the index is a dimensionless nonnegative integer.",
+        "units_zh": "距离以边数计，故为无量纲非负整数。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Wiener.cutSide",
+        "reference_state_en": "The quotient-representative choice only swaps the two sides and does not change the product of their sizes.",
+        "reference_state_zh": "商代表的选择只交换两侧，不改变两侧顶点数之积。",
+        "role_en": "The reachable component containing `e.out.1` after deleting edge `e`.",
+        "role_zh": "删除边 `e` 后，包含 `e.out.1` 的可达分量。",
+        "signature": "(G : SimpleGraph V) (e : Sym2 V) : Finset V",
+        "units_en": "Vertex count, dimensionless.",
+        "units_zh": "顶点计数，无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Wiener.endpointSide",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "The side reachable from endpoint `a` after deleting edge `s(a,b)`.",
+        "role_zh": "删除边 `s(a,b)` 后端点 `a` 的可达侧。",
+        "signature": "(G : SimpleGraph V) (a b : V) : Finset V",
+        "units_en": "Vertex count, dimensionless.",
+        "units_zh": "顶点计数，无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Wiener.cutSize",
+        "reference_state_en": "The other side is the complement and has size `N - n_e`.",
+        "reference_state_zh": "另一侧由补集给出，大小为 `N - n_e`。",
+        "role_en": "The number `n_e` of vertices in the selected side of the cut edge.",
+        "role_zh": "所选切边一侧的顶点数 `n_e`。",
+        "signature": "(G : SimpleGraph V) (e : Sym2 V) : ℕ",
+        "units_en": "Dimensionless integer.",
+        "units_zh": "无量纲整数。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Wiener.edgeContribution",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "The edge contribution `n_e * (N - n_e)`.",
+        "role_zh": "切边贡献 `n_e * (N - n_e)`。",
+        "signature": "(G : SimpleGraph V) (e : Sym2 V) : ℕ",
+        "units_en": "Dimensionless integer.",
+        "units_zh": "无量纲整数。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Wiener.Separated",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "`p.1` and `p.2` are unreachable after deleting `e`; in a tree this is equivalent to the unique path using `e`.",
+        "role_zh": "删除 `e` 后 `p.1` 与 `p.2` 不可达；在树上等价于唯一路径使用 `e`。",
+        "signature": "(G : SimpleGraph V) (e : Sym2 V) (p : V × V) : Prop",
+        "units_en": "Dimensionless proposition.",
+        "units_zh": "无量纲命题。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Wiener.separatedIndicator",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "Equals `1` when the separation condition holds and `0` otherwise.",
+        "role_zh": "分离条件成立时为 `1`，否则为 `0`。",
+        "signature": "(G : SimpleGraph V) (e : Sym2 V) (u v : V) : ℕ",
+        "units_en": "Dimensionless integer.",
+        "units_zh": "无量纲整数。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "Wiener.separatedPairs",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "The unordered vertex pairs whose unique path uses edge `e`.",
+        "role_zh": "唯一路径经过边 `e` 的无序顶点对。",
+        "signature": "(G : SimpleGraph V) (e : Sym2 V) : Finset (V × V)",
+        "units_en": "Dimensionless pair count.",
+        "units_zh": "无量纲点对计数。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "Wiener.crossingPairs",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "Unordered pairs with one endpoint in `S` and the other in its complement.",
+        "role_zh": "两端分别位于 `S` 与补集的无序点对。",
+        "signature": "(S : Finset V) : Finset (V × V)",
+        "units_en": "Dimensionless pair count.",
+        "units_zh": "无量纲点对计数。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "Wiener.orientPair",
+        "reference_state_en": "Pure enumeration convention.",
+        "reference_state_zh": "纯枚举约定。",
+        "role_en": "Orients a pair according to the linear order, used to construct the counting bijection.",
+        "role_zh": "将点对按线性序定向，用于构造计数双射。",
+        "signature": "(p : V × V) : V × V",
+        "units_en": "Dimensionless label operation.",
+        "units_zh": "无量纲标签操作。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "Wiener.forestIndex",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "Sums distances only over unordered pairs in the same connected component, omitting cross-component pairs.",
+        "role_zh": "只对同一连通分量中的无序点对求距离和，省略跨分量点对。",
+        "signature": "(G : SimpleGraph V) : ℕ",
+        "units_en": "Distance is measured in edges and is dimensionless.",
+        "units_zh": "距离以边数计，无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "Wiener.componentWiener",
+        "reference_state_en": "No reference state is required.",
+        "reference_state_zh": "无需参考态。",
+        "role_en": "The Wiener contribution of connected component `c`, expressed on the ambient vertex set.",
+        "role_zh": "在环境顶点集上表达的第 `c` 个连通分量的 Wiener 贡献。",
+        "signature": "(G : SimpleGraph V) (c : G.ConnectedComponent) : ℕ",
+        "units_en": "Distance is measured in edges and is dimensionless.",
+        "units_zh": "距离以边数计，无量纲。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "The vertex type `V` is finite, with computational `DecidableEq`, `LinearOrder`, and `DecidableRel G.Adj` instances.",
+          "`hG : G.IsTree`, so the graph is connected and acyclic.",
+          "Every edge has length `1`, and distance is the shortest-path edge count `SimpleGraph.dist`."
+        ],
+        "explicit_assumptions_zh": [
+          "顶点类型 `V` 有限，并带有计算用 `DecidableEq`、`LinearOrder` 与 `DecidableRel G.Adj` 实例。",
+          "`hG : G.IsTree`，即图连通且无环。",
+          "所有边长为 `1`，距离采用 `SimpleGraph.dist` 的最短路径边数。"
+        ],
+        "name": "Wiener.wiener_edge_cut_identity",
+        "proof_type_en": "Unique shortest paths, bridge separation, path-edge indicators, finite-sum exchange, and Cartesian-product counting of crossing pairs; this is not a definitional unfolding.",
+        "proof_type_zh": "唯一最短路、桥分离、路径边指标、有限和交换以及两侧点对笛卡尔积计数；不是定义展开。",
+        "relation_relevant": true,
+        "signature": "(G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.IsTree) : wienerIndex G = ∑ e ∈ G.edgeFinset, edgeContribution G e",
+        "summary_en": "Proves $W(T)=\\sum_{e\\in E(T)}n_e(N-n_e)$ and that each edge separates exactly $n_e(N-n_e)$ unordered pairs.",
+        "summary_zh": "证明 $W(T)=\\sum_{e\\in E(T)}n_e(N-n_e)$，并给出每条边恰好分离 $n_e(N-n_e)$ 个无序点对。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "The vertex type `V` is finite, with computational `DecidableEq` and `LinearOrder` instances.",
+          "`_hG : G.IsAcyclic`, so the graph is a forest.",
+          "The forest index explicitly omits pairs from different connected components."
+        ],
+        "explicit_assumptions_zh": [
+          "顶点类型 `V` 有限，并带有计算用 `DecidableEq` 与 `LinearOrder` 实例。",
+          "`_hG : G.IsAcyclic`，即所考察图是森林。",
+          "森林指标明确省略来自不同连通分量的点对。"
+        ],
+        "name": "Wiener.forestIndex_eq_sum_componentWiener",
+        "proof_type_en": "Partitions the unordered-pair sum by `ConnectedComponent`; cross-component pairs are not both in one component, so their terms vanish.",
+        "proof_type_zh": "按 `ConnectedComponent` 分解无序点对之和；跨分量点对不满足同时属于同一分量，故其项为零。",
+        "relation_relevant": true,
+        "signature": "(G : SimpleGraph V) (_hG : G.IsAcyclic) : forestIndex G = ∑ c : G.ConnectedComponent, componentWiener G c",
+        "summary_en": "Proves that the forest index with cross-component pairs omitted equals the sum of the Wiener contributions of its connected components.",
+        "summary_zh": "证明省略跨分量点对后的森林指标等于各连通分量 Wiener 贡献之和。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "A finite vertex type with `Fintype V`.",
+        "constraint_zh": "有限顶点类型，带 `Fintype V`。",
+        "name": "V",
+        "symbol": "V",
+        "type": "Type*"
+      },
+      {
+        "constraint_en": "The primary theorem requires `G.IsTree`; the forest theorem requires `G.IsAcyclic`.",
+        "constraint_zh": "主定理要求 `G.IsTree`；森林定理要求 `G.IsAcyclic`。",
+        "name": "G",
+        "symbol": "T",
+        "type": "SimpleGraph V"
+      },
+      {
+        "constraint_en": "The total number of vertices, `N = Fintype.card V`.",
+        "constraint_zh": "顶点总数 `N = Fintype.card V`。",
+        "name": "N",
+        "symbol": "N",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Each edge in the primary edge sum satisfies `e ∈ G.edgeFinset`.",
+        "constraint_zh": "主定理边和中的边满足 `e ∈ G.edgeFinset`。",
+        "name": "e",
+        "symbol": "e",
+        "type": "Sym2 V"
+      },
+      {
+        "constraint_en": "An arbitrary linear order used only to select representatives of unordered pairs.",
+        "constraint_zh": "任意线性序，仅用于无序点对代表的选择。",
+        "name": "order",
+        "symbol": "<",
+        "type": "LinearOrder V"
+      }
+    ],
+    "units_conventions_en": "All distances are measured in unit edges; the Wiener index, cut sizes, and pair counts are dimensionless nonnegative integers, with `N = Fintype.card V`. No unit conversion or thermodynamic reference state is needed. Weighted trees are outside this artifact's scope.",
+    "units_conventions_zh": "所有距离以单位边数计，Wiener 指标、切边大小与点对数均为无量纲非负整数；`N = Fintype.card V`。无需单位换算或热力学参考态。赋权树不在本工件范围内。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name_en": "Wiener Index and the Tree Edge-Cut Identity",
+  "name_zh": "树的 Wiener 指标与切边恒等式",
+  "namespace": "Wiener",
+  "primary_declaration": "Wiener.wiener_edge_cut_identity",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "Wiener.connectedComponentFintype",
+    "Wiener.unorderedPairs",
+    "Wiener.wienerIndex",
+    "Wiener.cutSide",
+    "Wiener.endpointSide",
+    "Wiener.cutSize",
+    "Wiener.edgeContribution",
+    "Wiener.Separated",
+    "Wiener.separatedIndicator",
+    "Wiener.separatedPairs",
+    "Wiener.crossingPairs",
+    "Wiener.orientPair",
+    "Wiener.forestIndex",
+    "Wiener.componentWiener"
+  ],
+  "relation_relevant_results": [
+    "Wiener.wiener_edge_cut_identity",
+    "Wiener.forestIndex_eq_sum_componentWiener",
+    "Wiener.dist_eq_sum_separated",
+    "Wiener.card_connectedComponent_deleteEdges_eq_two",
+    "Wiener.card_separatedPairs_eq_edgeContribution"
+  ],
+  "self_check": {
+    "commands": [
+      "./selfcheck.sh"
+    ],
+    "environment": {
+      "kernel_olean_path": "/home/jgong/study/mdlean/platform/kernels/kernel-1.0.0/.lake/build/lib/lean",
+      "kernel_release": "kernel-1.0.0",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_revision": "v4.36.0",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+    },
+    "log_file": "self_check.log",
+    "result_en": "PASS: all five submitted Lean files compile; declaration names resolve; forbidden-construct and full-Mathlib-import scans are empty; the axiom audit contains only the three standard axioms; JSON and bilingual contract checks pass.",
+    "result_zh": "PASS：五个提交 Lean 文件全部编译；声明名可解析；禁止构造与全量 Mathlib 导入扫描为空；公理审计仅含三个标准公理；JSON 字段与双语契约检查通过。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "9869be6c2cdaf03eb7ff6c071043cd5db2ddaa3f277e36dce9f7218d341c6d0f",
+  "task_id": "job_31950ecdefff7884e79205f0",
+  "theory_no": "TH-000149",
+  "theory_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

@@ -1,0 +1,106 @@
+{
+  "premise_gaps": [],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "Wiener.wiener_edge_cut_identity",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`G : SimpleGraph V` 是有限树，显式假设为 `hG : G.IsTree`。",
+      "所有边长为 `1`，距离使用 `SimpleGraph.dist`。",
+      "无序点对由任意线性序各选一个代表；该序不改变数学结论。"
+    ],
+    "assumptions_en": [
+      "`G : SimpleGraph V` is a finite tree, with the explicit hypothesis `hG : G.IsTree`.",
+      "Every edge has length `1`, and distance is `SimpleGraph.dist`.",
+      "An arbitrary linear order selects one representative of each unordered pair; this order does not change the mathematical result."
+    ],
+    "summary_zh": "证明 $W(T)=\\sum_{e\\in E(T)}n_e(N-n_e)$。删除一条树边后两侧大小为 `n_e` 与 `N - n_e`；唯一路径使用该边当且仅当两端被分离，故恰有 $n_e(N-n_e)$ 个无序点对对应该边。",
+    "summary_en": "Proves $W(T)=\\sum_{e\\in E(T)}n_e(N-n_e)$. Deleting a tree edge gives sides of sizes `n_e` and `N - n_e`; the unique path uses the edge exactly when its endpoints are separated, so exactly $n_e(N-n_e)$ unordered pairs correspond to that edge."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对含 $N$ 个顶点的树，$W(T)=\\sum_{\\{u,v\\}\\subseteq V}d_T(u,v)$。",
+      "card_statement_en": "For a tree on $N$ vertices, $W(T)=\\sum_{\\{u,v\\}\\subseteq V}d_T(u,v)$.",
+      "lean_declaration": "Wiener.wienerIndex",
+      "mapping_zh": "`Wiener.unorderedPairs` 每个无序二点子集恰选一个代表，`Wiener.wienerIndex` 对这些代表求 `SimpleGraph.dist` 之和。",
+      "mapping_en": "`Wiener.unorderedPairs` selects exactly one representative of each two-element subset, and `Wiener.wienerIndex` sums `SimpleGraph.dist` over those representatives."
+    },
+    {
+      "card_statement_zh": "删除边 $e$ 后形成大小为 $n_e$ 与 $N-n_e$ 的两个分量。",
+      "card_statement_en": "Deleting edge $e$ produces two components of sizes $n_e$ and $N-n_e$.",
+      "lean_declaration": "Wiener.card_connectedComponent_deleteEdges_eq_two",
+      "mapping_zh": "`Wiener.card_connectedComponent_deleteEdges_eq_two` 证明删除树边后恰有两个连通分量；`Wiener.cutSide` 与补集给出两侧，`Wiener.cutSize_add_card_compl` 给出两侧大小之和为 `Fintype.card V`。",
+      "mapping_en": "`Wiener.card_connectedComponent_deleteEdges_eq_two` proves that deleting a tree edge leaves exactly two connected components; `Wiener.cutSide` and its complement are the two sides, and `Wiener.cutSize_add_card_compl` gives their total size as `Fintype.card V`."
+    },
+    {
+      "card_statement_zh": "恰有 $n_e(N-n_e)$ 个无序顶点对的唯一路径经过 $e$。",
+      "card_statement_en": "Exactly $n_e(N-n_e)$ unordered vertex pairs have their unique path passing through $e$.",
+      "lean_declaration": "Wiener.card_separatedPairs_eq_edgeContribution",
+      "mapping_zh": "`Wiener.mem_path_edges_iff_separated` 将路径经过 $e$ 等价为删除 $e$ 后两端不可达；`Wiener.card_separatedPairs_eq_edgeContribution` 通过两侧点对双射证明其数量为 `edgeContribution`。",
+      "mapping_en": "`Wiener.mem_path_edges_iff_separated` identifies using $e$ with endpoint separation after deletion; `Wiener.card_separatedPairs_eq_edgeContribution` counts these pairs by a bijection with the two cut sides and obtains `edgeContribution`."
+    },
+    {
+      "card_statement_zh": "对所有边求和得 $W(T)=\\sum_{e\\in E(T)}n_e(N-n_e)$。",
+      "card_statement_en": "Summing over all edges gives $W(T)=\\sum_{e\\in E(T)}n_e(N-n_e)$.",
+      "lean_declaration": "Wiener.wiener_edge_cut_identity",
+      "mapping_zh": "`Wiener.dist_eq_sum_separated` 把距离写成分离边指标之和，交换有限和后用 `Wiener.card_separatedPairs_eq_edgeContribution` 得到逐边乘积。",
+      "mapping_en": "`Wiener.dist_eq_sum_separated` writes distance as a sum of separation indicators; after exchanging finite sums, `Wiener.card_separatedPairs_eq_edgeContribution` yields the per-edge product."
+    },
+    {
+      "card_statement_zh": "森林中省略来自不同分量的点对后，指标为 $\\sum_a W(T_a)$。",
+      "card_statement_en": "For a forest, omitting pairs from different components gives the index $\\sum_a W(T_a)$.",
+      "lean_declaration": "Wiener.forestIndex_eq_sum_componentWiener",
+      "mapping_zh": "`Wiener.forestIndex` 只对可达点对求和，`Wiener.componentWiener` 表达逐分量贡献；定理按 `ConnectedComponent` 分解并消去跨分量项。",
+      "mapping_en": "`Wiener.forestIndex` sums only reachable pairs, `Wiener.componentWiener` expresses per-component contributions, and the theorem partitions by `ConnectedComponent` while eliminating cross-component terms."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Wiener.pathGraph_three_wiener",
+      "kind": "concrete_evaluation",
+      "detail_zh": "三顶点路径的三个无序点对距离为 $1,2,1$，直接证明 `wienerIndex (pathGraph 3) = 4`；不是定义展开。",
+      "detail_en": "The three unordered pair distances on the three-vertex path are $1,2,1$, directly proving `wienerIndex (pathGraph 3) = 4`; this is not a definitional unfolding."
+    },
+    {
+      "check": "Wiener.pathGraph_three_edge_sum",
+      "kind": "two_sided_instance",
+      "detail_zh": "将主定理实例化到三顶点路径，证明边切贡献之和也为 $4$，与独立计算的 Wiener 指标一致。",
+      "detail_en": "Instantiates the primary theorem on the three-vertex path and proves that the edge-cut contribution sum is also $4$, matching the independently computed Wiener index."
+    },
+    {
+      "check": "Wiener.finiteTree_nonempty",
+      "kind": "inhabited_model",
+      "detail_zh": "显式给出三顶点路径作为有限树模型的元素，排除了空模型导致的空洞性。",
+      "detail_en": "Explicitly supplies the three-vertex path as an element of the finite-tree model, ruling out vacuity from an empty model."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "description_zh": "无序点对和用 `Finset.offDiag.filter (fun p => p.1 < p.2)` 实现；线性序只选代表，不加入数学前提。",
+      "description_en": "The unordered-pair sum is implemented by `Finset.offDiag.filter (fun p => p.1 < p.2)`; the linear order only selects representatives and is not a mathematical premise."
+    },
+    {
+      "description_zh": "`cutSide` 使用 `Sym2` 的商代表 `e.out.1`。若代表取另一端点，两侧互换；`edgeContribution` 是两侧大小之积，故定义不依赖该选择。",
+      "description_en": "`cutSide` uses the quotient representative `e.out.1` of `Sym2`. Choosing the other endpoint swaps the sides; `edgeContribution` is the product of their sizes and is therefore independent of that choice."
+    },
+    {
+      "description_zh": "距离直接复用 `SimpleGraph.dist`；在树上它等于唯一最短路径的边数，从而保持单位边长模型。",
+      "description_en": "Distance directly reuses `SimpleGraph.dist`; in a tree it equals the edge count of the unique shortest path, preserving the unit-edge model."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "距离以边数计，所有指标、大小与计数均为无量纲非负整数；`N = Fintype.card V`。无单位换算、无热力学参考态。",
+    "units_conventions_en": "Distance is measured in edges; all indices, sizes, and counts are dimensionless nonnegative integers, with `N = Fintype.card V`. There is no unit conversion or thermodynamic reference state."
+  },
+  "limitations": {
+    "limitations_zh": [
+      "只形式化有限无权单位边长树及有限森林；赋权树需要把单位边指示替换为相应边长权重，本工件不声称该推广。",
+      "线性时间复杂度是算法复杂度陈述，本工件只证明有限边和恒等式，不实现或分析线性时间算法。"
+    ],
+    "limitations_en": [
+      "Only finite unweighted unit-edge trees and finite forests are formalized; weighted trees require replacing unit-edge indicators by the corresponding edge-length weights, and no such generalization is claimed.",
+      "Linear time is an algorithmic complexity statement; this artifact proves the finite edge-sum identity but does not implement or analyze a linear-time algorithm."
+    ]
+  }
+}
