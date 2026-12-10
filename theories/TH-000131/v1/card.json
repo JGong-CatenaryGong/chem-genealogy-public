@@ -1,0 +1,94 @@
+{
+  "abbreviation": "GILLESPIE",
+  "credit": {
+    "affiliation": null,
+    "mode": "named",
+    "name": "Platform Admin"
+  },
+  "description": "The Gillespie direct method samples both the waiting time and the channel of the next reaction without time discretization. Competing exponential propensities yield an exponential minimum with the summed rate and a categorical channel choice proportional to each propensity, giving exact continuous-time Markov trajectories.",
+  "description_zh": "Gillespie直接法无需时间离散即可抽样下一反应的等待时间与反应通道。相互竞争的指数propensity给出以总速率为参数的指数最小等待时间,并按各propensity比例选择反应通道,从而生成精确的连续时间Markov轨道。",
+  "domains": [
+    "1606",
+    "3109"
+  ],
+  "name": "Gillespie Direct Method and Exact Next-Reaction Statistics",
+  "name_zh": "Gillespie直接法与精确下一反应统计",
+  "origin_type": "literature_reported",
+  "references": [
+    {
+      "citation": "B. J. Daigle Jr., M. K. Roh, L. R. Petzold, J. Niemi, Accelerated maximum likelihood parameter estimation for stochastic biochemical systems, BMC Bioinformatics 13, 68 (2012) (Methods, Discrete-state stochastic chemical kinetic system and the direct-method implementation) (https://doi.org/10.1186/1471-2105-13-68)",
+      "type": "journal"
+    }
+  ],
+  "reported_status": "reported",
+  "schema_version": "theory-card-v1",
+  "scope": {
+    "assumptions": [],
+    "model_class": "well-stirred continuous-time Markov reaction-jump model",
+    "non_claims": [
+      "No additional claims beyond the submitted statement."
+    ],
+    "non_models": [],
+    "objects": [],
+    "premise_gaps": [
+      {
+        "affected_results": [
+          "GILLESPIE.exact_next_reaction",
+          "GILLESPIE.card_direct_method_exact"
+        ],
+        "category": "applicability",
+        "description_en": "The card claims that iterating the sampler generates exact continuous-time Markov-chain paths. This artifact formalizes only the single-step next-reaction law (waiting time, channel, joint density, state update); the trajectory and its iteration are not formalized, which would need Markov-chain semantics on a probability space (trajectory σ-algebra, composition of transition kernels) beyond the statistical content of the card statement.",
+        "description_zh": "卡片声称「重复抽样生成精确连续时间 Markov 链轨道」，本工件只形式化单步的下一反应律（等待时间、通道、联合密度、状态更新），没有把整条轨迹与迭代构造形式化：那需要概率空间上的 Markov 链语义（轨迹 σ-代数、转移核的复合），超出卡片陈述的统计内容。",
+        "resolution": "open",
+        "source": "agent",
+        "submission_id": "sub_16d19bd40204ce1485f01a65"
+      },
+      {
+        "affected_results": [
+          "GILLESPIE.survival_closed_form",
+          "GILLESPIE.channel_density_eq"
+        ],
+        "category": "model_assumption",
+        "description_en": "'The competing clocks are independent' is an essential hypothesis in the card. The formalization encodes it as the product form of the survival function and the factorisation of the joint density (assumption A2) and does not derive the product form from a construction of independent random variables; independence is therefore a conditional premise, not a theorem.",
+        "description_zh": "「各通道时钟相互独立」在卡片中是必要假设。形式化把它落成生存函数的乘积形式与联合密度的因子分解（假设 A2），并未从独立随机变量构造中推出乘积形式；独立性因此是条件性前提而非定理。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_16d19bd40204ce1485f01a65"
+      },
+      {
+        "affected_results": [
+          "GILLESPIE.exact_next_reaction"
+        ],
+        "category": "model_assumption",
+        "description_en": "'Propensities are time-invariant between jumps' is another essential hypothesis (A3): the formalization treats `a` as a fixed function independent of `t`, and the state update appears only as `x ↦ x + νⱼ`; the full feedback in which `a` depends on the state `x` and is recomputed after each jump is not formalized as a theorem.",
+        "description_zh": "「跳跃间 propensity 不变」是另一必要假设（A3）：形式化把 `a` 当作与 `t` 无关的固定函数，状态更新只以 `x ↦ x + νⱼ` 出现；把 `a` 依赖状态 `x` 的完整反馈（每次跳跃后重算 propensity）未形式化为一条定理。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_16d19bd40204ce1485f01a65"
+      },
+      {
+        "affected_results": [
+          "GILLESPIE.absorbing_no_reaction"
+        ],
+        "category": "applicability",
+        "description_en": "'An absorbing state with `A = 0` produces no further reaction' is formalized as 'when `A = 0` every propensity vanishes'; the strict statement about the probability of an event-free trajectory is not treated here.",
+        "description_zh": "「吸收态 `A = 0` 不再发生反应」被形式化为「`A = 0` 时每个 propensity 为零」；严格意义上的「不再发生反应」涉及无事件轨迹的概率，本工件未涉及。",
+        "resolution": "open",
+        "source": "agent",
+        "submission_id": "sub_16d19bd40204ce1485f01a65"
+      }
+    ],
+    "premises": []
+  },
+  "statement_en": "At a fixed state x, let $a_r(x)>0$ be the propensity of reaction r among finitely many channels and set $A=\\sum_ra_r(x)$. If independent random variables $T_r\\sim\\operatorname{Exp}(a_r)$ have densities $a_re^{-a_rt}$ for $t\\ge0$, then $T=\\min_rT_r\\sim\\operatorname{Exp}(A)$, namely $\\Pr(T>t)=e^{-At}$. The probability that channel j gives the minimum is $\\Pr(T_j=T)=a_j/A$. Moreover T and the selected channel are independent, so the direct method samples $T\\sim\\operatorname{Exp}(A)$ and then selects j with probability $a_j/A$. The state update is $x\\mapsto x+\\nu_j$, where $\\nu_j$ is the stoichiometric change vector. Repeating with propensities recomputed at each new state generates exact continuous-time Markov-chain paths with no time-step approximation. Absorbing states have A=0 and produce no further reaction. Independence of competing clocks and time-invariant propensities between jumps are essential.",
+  "statement_zh": "在固定状态x,设有限个反应通道的propensity为$a_r(x)>0$,并令$A=\\sum_ra_r(x)$。若独立随机变量$T_r\\sim\\operatorname{Exp}(a_r)$在$t\\ge0$上的密度为$a_re^{-a_rt}$,则$T=\\min_rT_r\\sim\\operatorname{Exp}(A)$,即$\\Pr(T>t)=e^{-At}$。通道j取得最小等待时间的概率为$\\Pr(T_j=T)=a_j/A$。等待时间与所选通道相互独立,因此直接法先抽取$T\\sim\\operatorname{Exp}(A)$,再以$a_j/A$的概率选择通道j。随后按化学计量变化向量$\\nu_j$更新$x\\mapsto x+\\nu_j$。每次在新状态重新计算propensity并迭代,即生成无时间步近似的精确连续时间Markov链轨道。吸收态有A=0且不再发生反应。相互独立的竞争时钟及跳跃间propensity不变是必要条件。",
+  "theory_no": "TH-000131",
+  "topics": {
+    "primary": "t18",
+    "secondary": [],
+    "status": "assigned",
+    "taxonomy_version": "topic-v1"
+  },
+  "version": 1,
+  "visibility": "public"
+}
