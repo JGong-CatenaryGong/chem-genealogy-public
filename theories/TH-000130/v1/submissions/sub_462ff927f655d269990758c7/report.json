@@ -1,0 +1,110 @@
+{
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片前提是 $c^*$ 为“正复平衡态”（复平衡：对每个物种 $i$ 有 $\\sum_r \\nu_{r,i}(\\ln F_r-\\ln R_r)=0$）。本工件改用逐反应对相等的配对平衡 $F_r(c^*)=R_r(c^*)$（`CBLYAP.MassActionNetwork.PairBalanced`），它是复平衡的严格加强；复平衡但非配对平衡的网络不在当前假设范围内。",
+   "description_en": "The card assumes that $c^*$ is a positive complex-balanced equilibrium (complex balance: $\\sum_r \\nu_{r,i}(\\ln F_r-\\ln R_r)=0$ for every species $i$). This artefact uses the pair-by-pair balance $F_r(c^*)=R_r(c^*)$ (`CBLYAP.MassActionNetwork.PairBalanced`) instead, which is strictly stronger; networks that are complex-balanced but not pair-balanced fall outside the current hypotheses.",
+   "affected_results": [
+    "CBLYAP.Card.dissipation_nonpos_statement",
+    "CBLYAP.Card.dissipation_eq_zero_statement"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "applicability",
+   "description_zh": "卡片断言“沿同一复平衡体系的任意正轨道 $dV(c(t))/dt\\le0$”。本工件给出的是逐点形式：线导数恒等式 `CBLYAP.Card.lyapunov_line_hasDerivAt` 与瞬时耗散非正 `CBLYAP.Card.dissipation_nonpos_statement`；未对 ODE $\\dot c=N.velocity\\,c$ 的解作存在唯一性与极大区间形式化，故“沿轨道”的时间积分读法依赖标准 ODE 解理论。",
+   "description_en": "The card asserts $dV(c(t))/dt\\le0$ along every positive trajectory of the same complex-balanced system. This artefact provides the pointwise form: the line-derivative identity `CBLYAP.Card.lyapunov_line_hasDerivAt` and nonpositive instantaneous dissipation `CBLYAP.Card.dissipation_nonpos_statement`. Existence, uniqueness and maximal intervals of solutions of $\\dot c=N.velocity\\,c$ are not formalized, so the trajectory-level integrated reading relies on standard ODE solution theory.",
+   "affected_results": [
+    "CBLYAP.Card.dissipation_nonpos_statement",
+    "CBLYAP.Card.lyapunov_line_hasDerivAt"
+   ],
+   "resolution": "open"
+  }
+ ],
+ "formalization_kind": "substantive",
+ "main_result": {
+  "declaration": "CBLYAP.Card.card_lyapunov",
+  "kind": "substantive",
+  "assumptions_zh": [
+   "`hc`：状态各分量严格为正",
+   "`hs`：参考态各分量严格为正"
+  ],
+  "assumptions_en": [
+   "`hc`: every component of the state is positive",
+   "`hs`: every component of the reference state is positive"
+  ],
+  "summary_zh": "在正象限上 $V(c)=\\sum_i[c_i(\\ln c_i-\\ln c_i^*-1)+c_i^*]$ 非负，且 $V(c)=0$ 当且仅当 $c=c^*$；配合 `CBLYAP.Card.partial_derivative`（$\\partial V/\\partial c_j=\\ln(c_j/c_j^*)$）与 `CBLYAP.Card.dissipation_nonpos_statement`（$\\sum_i v_i\\ln(c_i/c_i^*)\\le0$，仅在速度场为零处取等），覆盖卡片的静态断言与微分断言。",
+  "summary_en": "On the positive orthant $V(c)=\\sum_i[c_i(\\ln c_i-\\ln c_i^*-1)+c_i^*]$ is nonnegative and $V(c)=0$ exactly when $c=c^*$; together with `CBLYAP.Card.partial_derivative` ($\\partial V/\\partial c_j=\\ln(c_j/c_j^*)$) and `CBLYAP.Card.dissipation_nonpos_statement` ($\\sum_i v_i\\ln(c_i/c_i^*)\\le0$, with equality only where the velocity field vanishes) this covers both the static and the differential assertions of the card."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "设mass-action网络具有正复平衡态$c^*$,$c(t)$为正象限内轨道。定义$V(c)=\\sum_i[c_i(\\ln c_i-\\ln c_i^*-1)+c_i^*]$。由严格凸性,$V(c)\\ge0$,等号当且仅当$c=c^*$。沿同一复平衡体系的任意正轨道,$dV(c(t))/dt\\le0$,导数为零仅在定常解处出现。此外$\\partial V/\\partial c_i=\\ln(c_i/c_i^*)$,Hessian为对角元$1/c_i>0$的对角矩阵,故V在正象限严格凸。该结论要求同一复平衡mass-action实现,不在零浓度处定义V,也不在缺少进一步论证时断言全局收敛。",
+   "card_statement_en": "Let a mass-action network have a positive complex-balanced equilibrium $c^*$ and a trajectory $c(t)$ in the positive orthant. Define $V(c)=\\sum_i[c_i(\\ln c_i-\\ln c_i^*-1)+c_i^*]$. Strict convexity gives $V(c)\\ge0$, with equality iff $c=c^*$. Along every positive trajectory of the same complex-balanced system, $dV(c(t))/dt\\le0$, with zero derivative only at a stationary solution. Moreover $\\partial V/\\partial c_i=\\ln(c_i/c_i^*)$ and the Hessian is diagonal with entries $1/c_i>0$, so V is strictly convex on the positive orthant. The statement assumes the same complex-balanced mass-action realization and does not define V at zero concentrations or claim global convergence without further arguments.",
+   "lean_declaration": "CBLYAP.Card.card_lyapunov",
+   "mapping_zh": "卡片主断言 $V(c)\\ge0$ 与“等号当且仅当 $c=c^*$”由 `CBLYAP.Card.card_lyapunov` 的合取两项给出（`lyapunov_nonneg` 与 `lyapunov_eq_zero_iff`）；其中 $V$ 的定义（`CBLYAP.lyapunov`、`CBLYAP.relEntropy`）与卡片逐字一致。",
+   "mapping_en": "The main assertion $V(c)\\ge0$ and “equality iff $c=c^*$” is the conjunction proved by `CBLYAP.Card.card_lyapunov` (`lyapunov_nonneg` with `lyapunov_eq_zero_iff`); the definition of $V$ (`CBLYAP.lyapunov`, `CBLYAP.relEntropy`) matches the card verbatim."
+  },
+  {
+   "card_statement_zh": "$\\partial V/\\partial c_i=\\ln(c_i/c_i^*)$，Hessian 为对角元 $1/c_i>0$ 的对角矩阵，故 $V$ 在正象限严格凸。",
+   "card_statement_en": "$\\partial V/\\partial c_i=\\ln(c_i/c_i^*)$ and the Hessian is diagonal with entries $1/c_i>0$, so $V$ is strictly convex on the positive orthant.",
+   "lean_declaration": "CBLYAP.Card.partial_derivative",
+   "mapping_zh": "`CBLYAP.Card.partial_derivative` 给出梯度分量 $\\ln(c_j/c_j^*)$；Hessian 对角元正性由 `CBLYAP.hessian_pos`（$0<1/x$）承担。严格凸性本身未作为 `StrictConvexOn` 命题形式化，见 limitations。",
+   "mapping_en": "`CBLYAP.Card.partial_derivative` yields the gradient component $\\ln(c_j/c_j^*)$; positivity of the Hessian diagonal is `CBLYAP.hessian_pos` ($0<1/x$). Strict convexity itself is not formalized as a `StrictConvexOn` statement, see limitations."
+  },
+  {
+   "card_statement_zh": "沿同一复平衡体系的任意正轨道，$dV(c(t))/dt\\le0$，导数为零仅在定常解处出现。",
+   "card_statement_en": "Along every positive trajectory of the same complex-balanced system, $dV(c(t))/dt\\le0$, with zero derivative only at a stationary solution.",
+   "lean_declaration": "CBLYAP.Card.dissipation_nonpos_statement",
+   "mapping_zh": "以逐点形式给出：$dV/dt=\\sum_i v_i\\ln(c_i/c_i^*)\\le0$（配对平衡假设下）；等号情形由 `CBLYAP.Card.dissipation_eq_zero_statement` 刻划为“速度场为零”。",
+   "mapping_en": "Given pointwise: $dV/dt=\\sum_i v_i\\ln(c_i/c_i^*)\\le0$ under pair balance; the equality case is characterized as “the velocity field vanishes” by `CBLYAP.Card.dissipation_eq_zero_statement`."
+  },
+  {
+   "card_statement_zh": "该结论要求同一复平衡 mass-action 实现，不在零浓度处定义 $V$，也不在缺少进一步论证时断言全局收敛。",
+   "card_statement_en": "The statement assumes the same complex-balanced mass-action realization and does not define $V$ at zero concentrations or claim global convergence without further arguments.",
+   "lean_declaration": "CBLYAP.MassActionNetwork.PairBalanced",
+   "mapping_zh": "“同一复平衡实现”与“不在零浓度处定义 $V$”显式化为假设 A3（配对平衡）与 A1/A2（正性）；全局收敛在任何定理中都未断言，与卡片一致。",
+   "mapping_en": "“Same complex-balanced realization” and “$V$ undefined at zero concentration” become hypotheses A3 (pair balance) and A1/A2 (positivity); global convergence is asserted nowhere, consistent with the card."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "CBLYAP.Card.lyapunov_value_witness",
+   "kind": "concrete_instance_value",
+   "detail_zh": "在 $n=1$、$c^*=1$、$c=2$ 处证明 $V=2\\ln 2-1$：取值既非零也不是由定义恒等给出，说明主结果的非负性与零点刻画有实际内容。",
+   "detail_en": "Proves $V=2\\ln 2-1$ at $n=1$, $c^*=1$, $c=2$: the value is neither zero nor a definitional identity, so the nonnegativity and vanishing content of the main result is real."
+  },
+  {
+   "check": "CBLYAP.Card.lyapunov_nonneg_witness",
+   "kind": "non_vacuous_instantiation",
+   "detail_zh": "把非负性在非平衡点 $(c^*,c)=(1,2)$ 上实例化，排除假设集为空导致定理空洞的可能。",
+   "detail_en": "Instantiates nonnegativity at the non-equilibrium point $(c^*,c)=(1,2)$, ruling out vacuous truth from an empty hypothesis set."
+  }
+ ],
+ "kernel_gaps": [],
+ "definition_decisions": [
+  {
+   "decision_zh": "用“反应对”结构 `CBLYAP.MassActionNetwork` 而不是 kernel 的 `ReactionStoichiometry` 单反应列表：卡片以复平衡（正逆通量成对相消）为核心，成对形式让 $F_r=R_r$ 与 $\\ln F_r-\\ln R_r$ 直接可写，同时 `netStoichiometry` 仍返回 kernel 的 `ReactionStoichiometry` 保持接口兼容。",
+   "decision_en": "A “reaction pair” structure `CBLYAP.MassActionNetwork` is used instead of a flat list of kernel `ReactionStoichiometry` entries: the card's core is complex balance in which forward and reverse fluxes cancel pairwise, so the paired form makes $F_r=R_r$ and $\\ln F_r-\\ln R_r$ directly expressible, while `netStoichiometry` still returns the kernel's `ReactionStoichiometry` for interface compatibility."
+  },
+  {
+   "decision_zh": "通量写成指数形式 $\\exp(\\log k+\\sum_i a_i\\log c_i)$ 而不是 $k\\prod_i c_i^{a_i}$：指数形式使通量恒正（无需 $k>0$）且对数比恒等式成为加法消去，避免引入 `Real.rpow` 的额外分支条件。",
+   "decision_en": "Fluxes are defined in exponential form $\\exp(\\log k+\\sum_i a_i\\log c_i)$ rather than $k\\prod_i c_i^{a_i}$: the exponential is automatically positive (no $k>0$ needed) and log-ratio identities reduce to additivity, avoiding extra case conditions from `Real.rpow`."
+  }
+ ],
+ "units_conventions_zh": "V 与对数项按约定取无量纲：`Real.log` 的参数是浓度比 $c_i/c_i^*$，故状态与参考态使用同一浓度单位（任意，互相约去）。通量以指数形式 $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ 表示，不显式携带单位，只要求速率常数与浓度的量纲相容；参考态取卡片给定的正平衡态 $c^*$。",
+ "units_conventions_en": "V and the logarithmic terms are dimensionless by convention: the argument of `Real.log` is the concentration ratio $c_i/c_i^*$, so state and reference use the same arbitrary concentration unit (it cancels). Fluxes are written in exponential form $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ and carry no explicit unit; only dimensional compatibility of rate constants and concentrations is required. The reference state is the card's positive equilibrium $c^*$.",
+ "limitations": [
+  {
+   "limitation_zh": "$V$ 的严格凸性未作为 `StrictConvexOn` 命题形式化；只给出梯度分量、Hessian 对角元正性，以及非负性与零点刻画。",
+   "limitation_en": "Strict convexity of $V$ is not formalized as a `StrictConvexOn` proposition; only the gradient component, positivity of the Hessian diagonal, and nonnegativity/vanishing are provided."
+  },
+  {
+   "limitation_zh": "复平衡以配对平衡（逐反应对 $F_r(c^*)=R_r(c^*)$）代替，见 premise gap PG-1。",
+   "limitation_en": "Complex balance is replaced by pair balance ($F_r(c^*)=R_r(c^*)$ per pair), see premise gap PG-1."
+  },
+  {
+   "limitation_zh": "ODE 轨道的存在唯一性与全局收敛未形式化，只给出逐点导数结论，见 premise gap PG-2。",
+   "limitation_en": "Existence/uniqueness of ODE trajectories and global convergence are not formalized; only pointwise derivative statements are given, see premise gap PG-2."
+  }
+ ]
+}

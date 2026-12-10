@@ -1,0 +1,368 @@
+{
+ "protocol_version": 1,
+ "discipline_version": "v2",
+ "theory_no": "TH-000130",
+ "theory_version": 1,
+ "statement_hash": "2c479000742808b7b70dd244e540c5f60fadd5495d0ea839e3aa96d0f160b715",
+ "module": "Theory",
+ "namespace": "CBLYAP",
+ "entry_file": "Theory.lean",
+ "files": [
+  "Definitions.lean",
+  "Statements.lean",
+  "Proofs.lean",
+  "Theory.lean",
+  "manifest.json",
+  "report.json"
+ ],
+ "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+ "kernel_release_id": "kernel-1.0.0",
+ "kernel_imports": [
+  "ChemLean.Kernel.Kinetics",
+  "ChemLean.Kernel.Stoichiometry"
+ ],
+ "provisional_definitions": [
+  "CBLYAP.MassActionNetwork",
+  "CBLYAP.flux",
+  "CBLYAP.relEntropy",
+  "CBLYAP.lyapunov"
+ ],
+ "primary_declaration": "CBLYAP.Card.card_lyapunov",
+ "formalization_kind": "substantive",
+ "declarations": {
+  "definitions": [
+   "CBLYAP.MassActionNetwork",
+   "CBLYAP.flux",
+   "CBLYAP.relEntropy",
+   "CBLYAP.lyapunov",
+   "CBLYAP.MassActionNetwork.velocity",
+   "CBLYAP.MassActionNetwork.forwardFlux",
+   "CBLYAP.MassActionNetwork.reverseFlux",
+   "CBLYAP.MassActionNetwork.netStoichiometry",
+   "CBLYAP.MassActionNetwork.PairBalanced"
+  ],
+  "main_theorems": [
+   "CBLYAP.Card.card_lyapunov",
+   "CBLYAP.Card.lyapunov_eq_zero_statement",
+   "CBLYAP.Card.partial_derivative",
+   "CBLYAP.Card.lyapunov_line_hasDerivAt",
+   "CBLYAP.Card.dissipation_nonpos_statement",
+   "CBLYAP.Card.dissipation_eq_zero_statement",
+   "CBLYAP.Card.stoich_dot_log_statement"
+  ],
+  "auxiliary_theorems": [
+   "CBLYAP.flux_pos",
+   "CBLYAP.log_flux",
+   "CBLYAP.relEntropy_eq",
+   "CBLYAP.mul_log_sub_self_add_one_nonneg",
+   "CBLYAP.mul_log_sub_self_add_one_pos",
+   "CBLYAP.relEntropy_nonneg",
+   "CBLYAP.relEntropy_eq_zero_iff",
+   "CBLYAP.hasDerivAt_relEntropy",
+   "CBLYAP.hasDerivAt_log_ratio",
+   "CBLYAP.hessian_pos",
+   "CBLYAP.lyapunov_nonneg",
+   "CBLYAP.lyapunov_eq_zero_iff",
+   "CBLYAP.lyapunov_apply",
+   "CBLYAP.lineHasDerivAt",
+   "CBLYAP.Card.lyapunov_nonneg_statement",
+   "CBLYAP.MassActionNetwork.forwardFlux_pos",
+   "CBLYAP.MassActionNetwork.reverseFlux_pos",
+   "CBLYAP.MassActionNetwork.logFluxRatio",
+   "CBLYAP.MassActionNetwork.fluxLogSum",
+   "CBLYAP.MassActionNetwork.stoich_dot_log",
+   "CBLYAP.MassActionNetwork.dissipation",
+   "CBLYAP.mul_log_div_nonneg",
+   "CBLYAP.mul_log_div_eq_zero_iff",
+   "CBLYAP.MassActionNetwork.dissipation_nonpos",
+   "CBLYAP.MassActionNetwork.dissipation_eq_zero_iff"
+  ],
+  "nontriviality_checks": [
+   "CBLYAP.Card.lyapunov_value_witness",
+   "CBLYAP.Card.lyapunov_nonneg_witness"
+  ]
+ },
+ "interface": {
+  "definitions": [
+   {
+    "name": "CBLYAP.MassActionNetwork",
+    "signature": "MassActionNetwork (n m : ℕ) : Type",
+    "role_zh": "把可逆 mass-action 网络细化为反应对列表：`n` 个物种、`m` 个反应对，每对带正逆速率常数 `kForward`、`kReverse` 与正逆动力学级数 `expForward`、`expReverse`；导出 `velocity`、`forwardFlux`、`reverseFlux`、`netStoichiometry`、`PairBalanced`。",
+    "role_en": "Refines a reversible mass-action network into a list of reaction pairs: `n` species and `m` pairs, each with forward/reverse rate constants `kForward`, `kReverse` and kinetic orders `expForward`, `expReverse`; exports `velocity`, `forwardFlux`, `reverseFlux`, `netStoichiometry`, `PairBalanced`.",
+    "units_zh": "V 与对数项按约定取无量纲：`Real.log` 的参数是浓度比 $c_i/c_i^*$，故状态与参考态使用同一浓度单位（任意，互相约去）。通量以指数形式 $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ 表示，不显式携带单位，只要求速率常数与浓度的量纲相容；参考态取卡片给定的正平衡态 $c^*$。",
+    "units_en": "V and the logarithmic terms are dimensionless by convention: the argument of `Real.log` is the concentration ratio $c_i/c_i^*$, so state and reference use the same arbitrary concentration unit (it cancels). Fluxes are written in exponential form $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ and carry no explicit unit; only dimensional compatibility of rate constants and concentrations is required. The reference state is the card's positive equilibrium $c^*$.",
+    "assumption_ids": [
+     "A1",
+     "A2",
+     "A3"
+    ]
+   },
+   {
+    "name": "CBLYAP.flux",
+    "signature": "flux {n : ℕ} (k : ℝ) (a c : Fin n → ℝ) : ℝ",
+    "role_zh": "对数线性形式的单反应 mass-action 通量 $R=k\\prod_i c_i^{a_i}$，写成 $\\exp(\\log k+\\sum_i a_i\\log c_i)$ 使对数比恒等式可证。",
+    "role_en": "Single-reaction mass-action flux $R=k\\prod_i c_i^{a_i}$ in log-linear form $\\exp(\\log k+\\sum_i a_i\\log c_i)$, which makes the log-ratio identities provable.",
+    "units_zh": "V 与对数项按约定取无量纲：`Real.log` 的参数是浓度比 $c_i/c_i^*$，故状态与参考态使用同一浓度单位（任意，互相约去）。通量以指数形式 $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ 表示，不显式携带单位，只要求速率常数与浓度的量纲相容；参考态取卡片给定的正平衡态 $c^*$。",
+    "units_en": "V and the logarithmic terms are dimensionless by convention: the argument of `Real.log` is the concentration ratio $c_i/c_i^*$, so state and reference use the same arbitrary concentration unit (it cancels). Fluxes are written in exponential form $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ and carry no explicit unit; only dimensional compatibility of rate constants and concentrations is required. The reference state is the card's positive equilibrium $c^*$.",
+    "assumption_ids": [
+     "A1"
+    ]
+   },
+   {
+    "name": "CBLYAP.relEntropy",
+    "signature": "relEntropy (x xs : ℝ) : ℝ",
+    "role_zh": "Lyapunov 函数的逐项式 $x(\\log x-\\log x_s-1)+x_s$，作为对数相对熵非负且仅在 $x=x_s$ 处为零。",
+    "role_en": "Summand $x(\\log x-\\log x_s-1)+x_s$ of the Lyapunov function; nonnegative as a logarithmic relative entropy and zero only at $x=x_s$.",
+    "units_zh": "V 与对数项按约定取无量纲：`Real.log` 的参数是浓度比 $c_i/c_i^*$，故状态与参考态使用同一浓度单位（任意，互相约去）。通量以指数形式 $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ 表示，不显式携带单位，只要求速率常数与浓度的量纲相容；参考态取卡片给定的正平衡态 $c^*$。",
+    "units_en": "V and the logarithmic terms are dimensionless by convention: the argument of `Real.log` is the concentration ratio $c_i/c_i^*$, so state and reference use the same arbitrary concentration unit (it cancels). Fluxes are written in exponential form $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ and carry no explicit unit; only dimensional compatibility of rate constants and concentrations is required. The reference state is the card's positive equilibrium $c^*$.",
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ]
+   },
+   {
+    "name": "CBLYAP.lyapunov",
+    "signature": "lyapunov {n : ℕ} (cs c : Fin n → ℝ) : ℝ",
+    "role_zh": "卡片的 Lyapunov 函数 $V(c)=\\sum_i[c_i(\\ln c_i-\\ln c_i^*-1)+c_i^*]$。",
+    "role_en": "The card's Lyapunov function $V(c)=\\sum_i[c_i(\\ln c_i-\\ln c_i^*-1)+c_i^*]$.",
+    "units_zh": "V 与对数项按约定取无量纲：`Real.log` 的参数是浓度比 $c_i/c_i^*$，故状态与参考态使用同一浓度单位（任意，互相约去）。通量以指数形式 $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ 表示，不显式携带单位，只要求速率常数与浓度的量纲相容；参考态取卡片给定的正平衡态 $c^*$。",
+    "units_en": "V and the logarithmic terms are dimensionless by convention: the argument of `Real.log` is the concentration ratio $c_i/c_i^*$, so state and reference use the same arbitrary concentration unit (it cancels). Fluxes are written in exponential form $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ and carry no explicit unit; only dimensional compatibility of rate constants and concentrations is required. The reference state is the card's positive equilibrium $c^*$.",
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ]
+   },
+   {
+    "name": "CBLYAP.MassActionNetwork.PairBalanced",
+    "signature": "N.PairBalanced (cs : Fin n → ℝ) : Prop",
+    "role_zh": "参考态被网络配对平衡：每个反应对满足 $F_r(c^*)=R_r(c^*)$；这是复平衡的加强形式（见 `report.json` 的 PG-1）。",
+    "role_en": "The reference state pair-balances the network: $F_r(c^*)=R_r(c^*)$ for every reaction pair; the strengthened form of complex balance (see `report.json` PG-1).",
+    "units_zh": "V 与对数项按约定取无量纲：`Real.log` 的参数是浓度比 $c_i/c_i^*$，故状态与参考态使用同一浓度单位（任意，互相约去）。通量以指数形式 $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ 表示，不显式携带单位，只要求速率常数与浓度的量纲相容；参考态取卡片给定的正平衡态 $c^*$。",
+    "units_en": "V and the logarithmic terms are dimensionless by convention: the argument of `Real.log` is the concentration ratio $c_i/c_i^*$, so state and reference use the same arbitrary concentration unit (it cancels). Fluxes are written in exponential form $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ and carry no explicit unit; only dimensional compatibility of rate constants and concentrations is required. The reference state is the card's positive equilibrium $c^*$.",
+    "assumption_ids": [
+     "A3"
+    ]
+   }
+  ],
+  "main_results": [
+   {
+    "name": "CBLYAP.Card.card_lyapunov",
+    "signature": "card_lyapunov {n : ℕ} (cs c : Fin n → ℝ) (hc : ∀ i, 0 < c i) (hs : ∀ i, 0 < cs i) : 0 ≤ lyapunov cs c ∧ (lyapunov cs c = 0 ↔ c = cs)",
+    "proof_type_zh": "由逐项不等式 `mul_log_sub_self_add_one_nonneg` 加和得非负性，由 `relEntropy_eq_zero_iff` 逐分量取等得零点刻画，两者合取闭合。",
+    "proof_type_en": "Nonnegativity is the `Finset` sum of the termwise inequality `mul_log_sub_self_add_one_nonneg`; the vanishing statement is `relEntropy_eq_zero_iff` componentwise; the two are combined into the conjunction.",
+    "explicit_assumptions_zh": [
+     "`hc`：状态各分量严格为正，`log` 才有定义。",
+     "`hs`：参考态各分量严格为正。"
+    ],
+    "explicit_assumptions_en": [
+     "`hc`: every component of the state is positive so that `log` is defined.",
+     "`hs`: every component of the reference state is positive."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "CBLYAP.Card.lyapunov_eq_zero_statement",
+    "signature": "lyapunov_eq_zero_statement {n : ℕ} (cs c : Fin n → ℝ) (hc : ∀ i, 0 < c i) (hs : ∀ i, 0 < cs i) : lyapunov cs c = 0 ↔ c = cs",
+    "proof_type_zh": "逐分量把和为零化为每一项为零（每项非负），再用 `relEntropy_eq_zero_iff` 得到 $c_i=c_i^*$。",
+    "proof_type_en": "Componentwise: a sum of nonnegative terms vanishes iff every term does, then `relEntropy_eq_zero_iff` gives $c_i=c_i^*$.",
+    "explicit_assumptions_zh": [
+     "`hc`、`hs`：两态均为正。"
+    ],
+    "explicit_assumptions_en": [
+     "`hc`, `hs`: both states are positive."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "CBLYAP.Card.partial_derivative",
+    "signature": "partial_derivative {n : ℕ} (cs c : Fin n → ℝ) (hc : ∀ i, 0 < c i) (hs : ∀ i, 0 < cs i) (j : Fin n) : HasDerivAt (fun t : ℝ => lyapunov cs (fun i => c i + t * (if i = j then 1 else 0))) (Real.log (c j / cs j)) 0",
+    "proof_type_zh": "取坐标基方向 $v=e_j$ 代入线导数恒等式 `lineHasDerivAt`，再把和式用 `Finset.sum_eq_single` 收缩为单项。",
+    "proof_type_en": "Specialize the line-derivative identity `lineHasDerivAt` to the coordinate direction $v=e_j$ and collapse the sum with `Finset.sum_eq_single`.",
+    "explicit_assumptions_zh": [
+     "`hc`、`hs`：两态均为正。",
+     "`j`：被求偏导的坐标。"
+    ],
+    "explicit_assumptions_en": [
+     "`hc`, `hs`: both states are positive.",
+     "`j`: the coordinate differentiated."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "CBLYAP.Card.lyapunov_line_hasDerivAt",
+    "signature": "lyapunov_line_hasDerivAt {n : ℕ} (cs c v : Fin n → ℝ) (hc : ∀ i, 0 < c i) (hs : ∀ i, 0 < cs i) : HasDerivAt (fun t : ℝ => lyapunov cs (fun i => c i + t * v i)) (∑ i, v i * Real.log (c i / cs i)) 0",
+    "proof_type_zh": "逐项对 $t\\mapsto c_i+t v_i$ 求导（乘积法则），把 `HasDerivAt.sum` 的函数和与 `lyapunov` 的定义等式对齐。",
+    "proof_type_en": "Differentiate each $t\\mapsto c_i+t v_i$ term by term (product rule) and align the function sum of `HasDerivAt.sum` with the definition of `lyapunov`.",
+    "explicit_assumptions_zh": [
+     "`hc`、`hs`：两态均为正。"
+    ],
+    "explicit_assumptions_en": [
+     "`hc`, `hs`: both states are positive."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "CBLYAP.Card.dissipation_nonpos_statement",
+    "signature": "dissipation_nonpos_statement {n m : ℕ} (N : MassActionNetwork n m) (cs c : Fin n → ℝ) (hc : ∀ i, 0 < c i) (hcs : ∀ i, 0 < cs i) (hbal : N.PairBalanced cs) : ∑ i, N.velocity c i * Real.log (c i / cs i) ≤ 0",
+    "proof_type_zh": "把 $\\sum_i v_i\\log(c_i/c_i^*)$ 用 `stoich_dot_log` 重写为逐反应对的 $-\\sum_r(\\log F_r-\\log R_r-(\\log F_r^*-\\log R_r^*))$，配对平衡使第二项为零，再用 $\\log x\\le x-1$ 得每项非正。",
+    "proof_type_en": "Rewrite $\\sum_i v_i\\log(c_i/c_i^*)$ with `stoich_dot_log` as $-\\sum_r(\\log F_r-\\log R_r-(\\log F_r^*-\\log R_r^*))$; pair balance kills the reference term and $\\log x\\le x-1$ makes every summand nonpositive.",
+    "explicit_assumptions_zh": [
+     "`hc`、`hcs`：两态均为正。",
+     "`hbal`：参考态配对平衡。"
+    ],
+    "explicit_assumptions_en": [
+     "`hc`, `hcs`: both states are positive.",
+     "`hbal`: the reference state pair-balances the network."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "CBLYAP.Card.dissipation_eq_zero_statement",
+    "signature": "dissipation_eq_zero_statement {n m : ℕ} (N : MassActionNetwork n m) (cs c : Fin n → ℝ) (hc : ∀ i, 0 < c i) (hcs : ∀ i, 0 < cs i) (hbal : N.PairBalanced cs) : (∑ i, N.velocity c i * Real.log (c i / cs i) = 0) ↔ N.velocity c = 0",
+    "proof_type_zh": "正向：每项 $v_i\\log(c_i/c_i^*)\\le0$ 且和为零，故每项为零，配对平衡把 $\\log(c_i/c_i^*)=0$ 化成通量相等从而 $v_i=0$；反向直接由 $v=0$ 代入。",
+    "proof_type_en": "Forward: every term $v_i\\log(c_i/c_i^*)\\le0$ and their sum vanishes, hence each vanishes; pair balance turns $\\log(c_i/c_i^*)=0$ into flux equality and then $v_i=0$. Backward: substitute $v=0$.",
+    "explicit_assumptions_zh": [
+     "`hc`、`hcs`：两态均为正。",
+     "`hbal`：参考态配对平衡。"
+    ],
+    "explicit_assumptions_en": [
+     "`hc`, `hcs`: both states are positive.",
+     "`hbal`: the reference state pair-balances the network."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "CBLYAP.Card.stoich_dot_log_statement",
+    "signature": "stoich_dot_log_statement {n m : ℕ} (N : MassActionNetwork n m) (r : Fin m) (cs c : Fin n → ℝ) (hc : ∀ i, 0 < c i) (hcs : ∀ i, 0 < cs i) : ∑ i, (N.netStoichiometry r).coeff i * Real.log (c i / cs i) = -((Real.log (N.forwardFlux c r) - Real.log (N.reverseFlux c r)) - (Real.log (N.forwardFlux cs r) - Real.log (N.reverseFlux cs r)))",
+    "proof_type_zh": "把 $\\log F_r-\\log R_r$ 展开成 $\\sum_i\\nu_{r,i}\\log c_i$（`fluxLogSum` + `logFluxRatio`），与参考态相减后用 `Finset.sum_sub_distrib` 合并，符号由 `ring` 闭合。",
+    "proof_type_en": "Expand $\\log F_r-\\log R_r$ into $\\sum_i\\nu_{r,i}\\log c_i$ (`fluxLogSum`, `logFluxRatio`), subtract the reference expansion, merge with `Finset.sum_sub_distrib` and close the sign with `ring`.",
+    "explicit_assumptions_zh": [
+     "`hc`、`hcs`：两态均为正（保证通量对数有意义）。"
+    ],
+    "explicit_assumptions_en": [
+     "`hc`, `hcs`: both states are positive (flux logarithms are defined)."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ],
+    "relation_relevant": true
+   }
+  ],
+  "assumptions": [
+   {
+    "id": "A1",
+    "statement_zh": "轨迹态 `c` 的每个分量严格为正，$V$ 与 $\\log$ 才有定义。",
+    "statement_en": "Every component of the state `c` is strictly positive, so that $V$ and $\\log$ are defined.",
+    "source": "card"
+   },
+   {
+    "id": "A2",
+    "statement_zh": "参考平衡态 `cs` 的每个分量严格为正。",
+    "statement_en": "Every component of the reference equilibrium `cs` is strictly positive.",
+    "source": "card"
+   },
+   {
+    "id": "A3",
+    "statement_zh": "参考态配对平衡网络：每个反应对满足 $F_r(c^*)=R_r(c^*)$（复平衡的加强形式，登记为 premise gap PG-1）。",
+    "statement_en": "The reference state pair-balances the network: $F_r(c^*)=R_r(c^*)$ for every pair (strengthened complex balance, registered as premise gap PG-1).",
+    "source": "gap"
+   }
+  ],
+  "units_conventions_zh": "V 与对数项按约定取无量纲：`Real.log` 的参数是浓度比 $c_i/c_i^*$，故状态与参考态使用同一浓度单位（任意，互相约去）。通量以指数形式 $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ 表示，不显式携带单位，只要求速率常数与浓度的量纲相容；参考态取卡片给定的正平衡态 $c^*$。",
+  "units_conventions_en": "V and the logarithmic terms are dimensionless by convention: the argument of `Real.log` is the concentration ratio $c_i/c_i^*$, so state and reference use the same arbitrary concentration unit (it cancels). Fluxes are written in exponential form $R=\\exp(\\log k+\\sum_i a_i\\log c_i)$ and carry no explicit unit; only dimensional compatibility of rate constants and concentrations is required. The reference state is the card's positive equilibrium $c^*$.",
+  "model_parameters": [
+   {
+    "name": "n",
+    "type": "ℕ",
+    "constraint_zh": "有限物种数，任意。",
+    "constraint_en": "Finite number of species, arbitrary."
+   },
+   {
+    "name": "m",
+    "type": "ℕ",
+    "constraint_zh": "有限反应对数，任意。",
+    "constraint_en": "Finite number of reaction pairs, arbitrary."
+   },
+   {
+    "name": "kForward, kReverse",
+    "type": "Fin m → ℝ",
+    "constraint_zh": "速率常数取实数值；通量以指数形式定义，故无需额外正性假设。",
+    "constraint_en": "Rate constants are real; fluxes are defined exponentially, so no extra positivity hypothesis is needed."
+   },
+   {
+    "name": "expForward, expReverse",
+    "type": "Fin m → Fin n → ℝ",
+    "constraint_zh": "动力学级数为实数值（mass-action 的推广，不限于整数或正数）。",
+    "constraint_en": "Kinetic orders are real-valued (a generalization of mass action, not restricted to integers or positivity)."
+   }
+  ]
+ },
+ "relation_relevant_results": [
+  "CBLYAP.Card.card_lyapunov",
+  "CBLYAP.Card.dissipation_eq_zero_statement",
+  "CBLYAP.Card.stoich_dot_log_statement",
+  "CBLYAP.Card.partial_derivative"
+ ],
+ "axioms_policy": {
+  "allowed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "forbidden": [
+   "sorry",
+   "admit",
+   "axiom",
+   "native_decide",
+   "unsafe",
+   "import Mathlib"
+  ],
+  "audit_zh": "对 9 个代表声明（全部主定理与两个非平凡性证人）运行 `#print axioms`，输出只涉及 propext、Classical.choice、Quot.sound；源文件中没有 sorry/admit/native_decide/unsafe/自定义 axiom，也没有 `import Mathlib`。",
+  "audit_en": "`#print axioms` was run on 9 representative declarations (all main theorems plus the two nontriviality witnesses); the output mentions only propext, Classical.choice and Quot.sound, and the sources contain no sorry/admit/native_decide/unsafe/custom axiom and no `import Mathlib`."
+ },
+ "self_check": {
+  "commands": [
+   "lake build Theory",
+   "lake env lean audit.lean"
+  ],
+  "command": "lake build Theory && lake env lean audit.lean",
+  "exit_code": 0,
+  "warnings": 3,
+  "result_zh": "`lake build Theory` 在 4444 个 job 上成功完成；`audit.lean` 的 `#print axioms` 输出仅包含三条标准公理。剩余 warning 为 `Proofs.lean` 中两处未使用绑定与 mathlib 的 module-system 提示，不影响正确性。",
+  "result_en": "`lake build Theory` succeeded on 4444 jobs and the `#print axioms` output of `audit.lean` contains only the three standard axioms. The remaining warnings are two unused bindings in `Proofs.lean` and mathlib module-system hints; neither affects correctness.",
+  "toolchain_note_zh": "在 WSL Ubuntu 24.04 中以 `leanprover/lean4:v4.36.0` 与 mathlib `v4.36.0`（`lean-4.36.0-mathlib-v4.36.0`）编译，kernel 模块取自 kernel-1.0.0。",
+  "toolchain_note_en": "Compiled on WSL Ubuntu 24.04 with `leanprover/lean4:v4.36.0` and mathlib `v4.36.0` (`lean-4.36.0-mathlib-v4.36.0`); kernel modules are taken from kernel-1.0.0."
+ },
+ "agent_disclosure": {
+  "model_id": "unknown",
+  "harness": "deepseek-harness",
+  "harness_version": "unknown"
+ }
+}
