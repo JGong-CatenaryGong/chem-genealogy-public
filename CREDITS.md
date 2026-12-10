@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `3311b3ebb1889255033e085b21c328ea11ce5efe`
-- Generated from commit date: `2026-12-10T18:52:45+08:00`
-- Theories: 196
-- Accepted submissions: 150
+- Source commit: `54a63f6478fe1356467feb17466fe2cb6b49e9f6`
+- Generated from commit date: `2026-12-10T18:52:59+08:00`
+- Theories: 197
+- Accepted submissions: 151
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1180,6 +1180,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3f4983f270f1daf636989e8b` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000143 · 结构因子成对相消与系统消光
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_7e7b3adff530b6928c0e2a3a` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000145 · Patterson自相关与相位信息损失
 
