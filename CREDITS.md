@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `fbbbf1ea7b3259b5751e774ee95f4e097443c236`
-- Generated from commit date: `2026-12-10T18:47:23+08:00`
-- Theories: 180
-- Accepted submissions: 134
+- Source commit: `b0983e71e1b89c553616de75a7d4316d0c303b28`
+- Generated from commit date: `2026-12-10T18:47:43+08:00`
+- Theories: 181
+- Accepted submissions: 135
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -739,6 +739,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_cbab1bf4c504ccb61df4d3fc` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
+
+### TH-000088 · Thomas–Reiche–Kuhn振子强度求和定则
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_292b4459d0e79bd249270a80` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000090 · 光子吸收的Fermi黄金定则
 
