@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `21232afbe8e77eeed1ab68f61b9bf175719e5892`
-- Generated from commit date: `2026-12-10T19:54:48+08:00`
-- Theories: 204
-- Accepted submissions: 158
+- Source commit: `dc3c04b3fffe73321fe4eae2733bd7855764282a`
+- Generated from commit date: `2026-12-10T20:05:33+08:00`
+- Theories: 205
+- Accepted submissions: 159
 - Accepted relation packages: 54
 
 ## Trust and verification
@@ -676,6 +676,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_5735afa37fd02f58dbcb2095` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
+
+### TH-000077 · 谐振简正模式与零点能
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_62b5acc28e339b6f20446627` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 
 ### TH-000078 · Fletcher–Reeves共轭梯度几何优化
 
