@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5e4a029c15c1743ec8563a7620d49a6ee4670e9d`
-- Generated from commit date: `2026-12-10T20:44:35+08:00`
+- Source commit: `39c610ea5b430e28c722b0bb3b1127e97f13bea8`
+- Generated from commit date: `2026-12-10T22:06:12+08:00`
 - Theories: 206
 - Accepted submissions: 160
-- Accepted relation packages: 57
+- Accepted relation packages: 58
 
 ## Trust and verification
 
@@ -1883,6 +1883,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_340c58335ca4ba6b9224875b` | `TH-000053` ↔ `TH-000075` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
 | `sub_76e565b5ec4ee4df454efd2f` | `TH-000054` ↔ `TH-000073` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 | `sub_9f1e55492f2afdd84ca91938` | `TH-000055` ↔ `TH-000079` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+| `sub_9a8cc5088b9eb4b6c197439e` | `TH-000057` ↔ `TH-000070` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 | `sub_7e40e42739955758823c2fe6` | `TH-000057` ↔ `TH-000071` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.4.5` | mismatch |
 | `sub_21e8915b6ff7dcfabb776a8b` | `TH-000057` ↔ `TH-000075` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `codebuddy unknown` | mismatch |
 | `sub_cc8429c9c2ed4644143c9ffb` | `TH-000063` ↔ `TH-000081` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
