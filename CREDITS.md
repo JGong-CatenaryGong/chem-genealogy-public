@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b2b1979df434ebee61028d57780cb09224fc0ec7`
-- Generated from commit date: `2026-12-11T07:11:13+08:00`
-- Theories: 214
-- Accepted submissions: 168
+- Source commit: `9e17dece5bd84364f58f4914884e4d68d7b2d0d8`
+- Generated from commit date: `2026-12-11T07:22:01+08:00`
+- Theories: 215
+- Accepted submissions: 169
 - Accepted relation packages: 64
 
 ## Trust and verification
@@ -1378,6 +1378,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ee67700ae4ccfa83b60a5fb0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
+
+### TH-000158 · 量子谐振子与升降算符
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_fa767e8fd382bb71ed531390` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 
 ### TH-000159 · Pauli不相容原理
 
