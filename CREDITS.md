@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `bcb6dac08831ba84f26d631e7a1fd32a853f2180`
-- Generated from commit date: `2026-12-11T01:58:00+08:00`
-- Theories: 206
-- Accepted submissions: 160
+- Source commit: `6f8cadf3e2a6c0c1c33e919d812164d750bf4bba`
+- Generated from commit date: `2026-12-11T05:33:07+08:00`
+- Theories: 207
+- Accepted submissions: 161
 - Accepted relation packages: 59
 
 ## Trust and verification
@@ -1315,6 +1315,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_f4d30867e436f6f89ef2bd01` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000156 · 正则对易关系与Heisenberg不确定性原理
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_b71a7fdcd5b3a5682f8c4528` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000157 · 无限深方势阱中的粒子
 
