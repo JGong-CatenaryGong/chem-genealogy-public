@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `6d3df96a30ccf859a3a4ce004d6525fc93412ae1`
-- Generated from commit date: `2026-12-10T18:51:48+08:00`
-- Theories: 192
-- Accepted submissions: 146
+- Source commit: `3b99ae6af1e189966d805a175c340462c2a7c255`
+- Generated from commit date: `2026-12-10T18:52:01+08:00`
+- Theories: 193
+- Accepted submissions: 147
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1090,6 +1090,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_462ff927f655d269990758c7` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000131 · Gillespie直接法与精确下一反应统计
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_16d19bd40204ce1485f01a65` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000132 · Gaussian链统计与熵弹性
 
