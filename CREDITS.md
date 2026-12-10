@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `780a53dd4c69c1dc7bb97bbf833c145307ae13d4`
-- Generated from commit date: `2026-12-10T18:53:15+08:00`
-- Theories: 198
-- Accepted submissions: 152
+- Source commit: `50765fda0bbfbfc78daa1c71c558d46ed2cb90b4`
+- Generated from commit date: `2026-12-10T18:53:28+08:00`
+- Theories: 199
+- Accepted submissions: 153
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1207,6 +1207,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_666b5833a8eb8b3f8877bd4b` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000148 · Kasteleyn定向与完美匹配计数
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_dd0cc2128400a7666e42adfd` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000151 · Pólya–Burnside轨道计数与化学异构枚举
 
