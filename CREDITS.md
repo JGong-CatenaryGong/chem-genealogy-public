@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `80d85b30140a83d50c5bc3534f501470c1bcc7c1`
-- Generated from commit date: `2026-12-10T18:50:40+08:00`
-- Theories: 189
-- Accepted submissions: 143
+- Source commit: `756f22ec13f84108ffbb11e7ddd15a9a20b3079e`
+- Generated from commit date: `2026-12-10T18:50:54+08:00`
+- Theories: 190
+- Accepted submissions: 144
 - Accepted relation packages: 53
 
 ## Trust and verification
@@ -1162,6 +1162,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ce81fad66d7b7c212f57d974` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000154 · Born统计诠释与归一化
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f1ac12d9a610d14100508dc1` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000155 · Hermitian算符谱定理
 
