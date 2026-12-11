@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `8370df582acde27868b4c213327eadeeb5a3dcc3`
-- Generated from commit date: `2026-12-12T04:56:20+08:00`
-- Theories: 225
-- Accepted submissions: 179
+- Source commit: `b47573d7dbe60e525a0755996441a146047fab04`
+- Generated from commit date: `2026-12-12T04:56:43+08:00`
+- Theories: 226
+- Accepted submissions: 180
 - Accepted relation packages: 76
 
 ## Trust and verification
@@ -1558,6 +1558,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_15d612e962203600ea71db63` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
+
+### TH-000175 · Russell–Saunders项结构与LS耦合简并度
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_4495a56c3a8ae479cb81a015` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000179 · Henry定律与稀溶液渗透压方程
 
