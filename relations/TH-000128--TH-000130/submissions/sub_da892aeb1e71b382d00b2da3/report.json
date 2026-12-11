@@ -1,0 +1,442 @@
+{
+  "task_id": "job_de9e824df73b1811bba79f9e",
+  "discipline_version": "v2",
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "left_theory_no": "TH-000128",
+  "right_theory_no": "TH-000130",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "桥前提 `ChemRelation.IsWegscheiderRealization N W` 不是两卡已断言的结论：左卡片以整数化学计量与浓度幂表述，右卡片以实数动力学级数与对数线性通量表述，二者互为对方的翻译必须显式声明。没有这条桥，两侧没有共同可比对象。",
+      "description_en": "The bridge premise `ChemRelation.IsWegscheiderRealization N W` is not asserted by either card: the left card is phrased with integer stoichiometry and concentration powers, the right card with real kinetic orders and log-linear fluxes, and their mutual translation must be declared explicitly. Without this bridge the two sides have no common comparable object.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.forwardFlux_eq",
+        "ChemRelation.reverseFlux_eq",
+        "ChemRelation.pairBalanced_iff_detailedBalance",
+        "ChemRelation.wegscheider_of_pairBalanced",
+        "ChemRelation.witness_Result"
+      ],
+      "resolution": "conditional",
+      "source": "relation_bridge"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "桥把右理论的实数动力学级数限制为非负整数（$a_{ir}=\\alpha_{ir}\\in\\mathbb{N}$）。右理论本身允许任意实数级数，因此实数级数（非化学计量）网络不在本关系范围内；这是桥对右侧的定义域收缩，不是两卡的结论。",
+      "description_en": "The bridge restricts the right theory's real kinetic orders to nonnegative integers ($a_{ir}=\\alpha_{ir}\\in\\mathbb{N}$). The right theory itself allows arbitrary real orders, so real-order (non-stoichiometric) networks are outside this relation; this is a domain restriction the bridge imposes on the right side, not a consequence of either card.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.netStoich_coeff_eq",
+        "ChemRelation.netDetailedBalance_iff_logRatio_eq_zero"
+      ],
+      "resolution": "conditional",
+      "source": "relation_bridge"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "右卡片文字要求的是**复平衡**（逐复合物平衡 $\\sum_r\\nu_{r,i}(\\ln F_r-\\ln R_r)=0$），而右工件实际形式化的是更强的**逐对平衡** `CBLYAP.MassActionNetwork.PairBalanced`（$F_r=R_r$）。本关系只在逐对平衡下认证；复平衡但非逐对平衡的网络被排除在 `Result` 的假设之外。可补偿的只有单向：左细致平衡（在桥下）蕴含复平衡（`ChemRelation.detailedBalance_implies_complexBalance`）。",
+      "description_en": "The right card's text requires **complex balance** (per-complex balance $\\sum_r\\nu_{r,i}(\\ln F_r-\\ln R_r)=0$), while the right artefact actually formalizes the strictly stronger **pair balance** `CBLYAP.MassActionNetwork.PairBalanced` ($F_r=R_r$). This relation certifies only under pair balance; networks that are complex-balanced but not pair-balanced are excluded from `Result`'s hypotheses. Only the one-way compensation is available: left detailed balance implies complex balance under the bridge (`ChemRelation.detailedBalance_implies_complexBalance`).",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.pairBalanced_implies_complexBalance",
+        "ChemRelation.detailedBalance_implies_complexBalance",
+        "ChemRelation.wegscheider_of_pairBalanced",
+        "ChemRelation.lyapunov_certificate"
+      ],
+      "resolution": "conditional",
+      "source": "right_premise_gap"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "右卡片的轨道级断言 $\\mathrm{d}V(c(t))/\\mathrm{d}t\\le0$ 需要 ODE 解的存在唯一性与极大区间；右工件只给出逐点线导数恒等式与瞬时耗散非正，并已把该缺口标为 open。本关系同样只使用**逐点**耗散不等式 `ChemRelation.lyapunov_certificate`，没有消除该缺口。",
+      "description_en": "The right card's trajectory-level assertion $\\mathrm{d}V(c(t))/\\mathrm{d}t\\le0$ needs existence, uniqueness and maximal intervals for ODE solutions; the right artefact provides only the pointwise line-derivative identity and nonpositive instantaneous dissipation, and already marks that gap as open. This relation likewise uses only the **pointwise** dissipation inequality `ChemRelation.lyapunov_certificate` and does not discharge that gap.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.lyapunov_certificate"
+      ],
+      "resolution": "open",
+      "source": "right_premise_gap"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "左工件的有限性前提（`[Fintype Species] [Fintype R]`）被原样继承：候选空间把指标类型实例化为 `Fin n`、`Fin m`，`∏_i`、`∏_r`、`∑_r` 都是有限运算。无限物种/反应网络不在本关系范围内，桥也不声称此类结论。",
+      "description_en": "The left artefact's finiteness premise (`[Fintype Species] [Fintype R]`) is inherited unchanged: the candidate space instantiates the index types at `Fin n`, `Fin m`, so `∏_i`, `∏_r`, `∑_r` are finite operations. Infinite species/reaction networks are outside this relation, and the bridge claims no such conclusion.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.wegscheider_of_pairBalanced"
+      ],
+      "resolution": "resolved",
+      "source": "left_premise_gap"
+    },
+    {
+      "category": "convention",
+      "description_zh": "左理论用整数幂 `∏_i c_i^{ν_{ir}}`（`zpow`），右理论用 `exp(log k + Σ a_i log c_i)`。二者的互译在 $c_i>0$ 与整数级数下成立（`ChemRelation.forwardFlux_eq`），但两侧对“同一个通量”的书写约定不同；本关系显式记录该约定差并要求正浓度。",
+      "description_en": "The left theory writes integer powers `∏_i c_i^{ν_{ir}}` (`zpow`), the right theory `exp(log k + Σ a_i log c_i)`. Their inter-translation holds for $c_i>0$ and integer orders (`ChemRelation.forwardFlux_eq`), but the two sides spell the \"same flux\" with different conventions; this relation records that convention gap explicitly and requires positive concentrations.",
+      "affected_results": [
+        "ChemRelation.forwardFlux_eq",
+        "ChemRelation.reverseFlux_eq",
+        "ChemRelation.netDetailedBalance_iff_logRatio_eq_zero"
+      ],
+      "resolution": "resolved",
+      "source": "left_convention_and_right_convention_gap"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "Wegscheider 条件的逆命题（由所有整数循环上的 $\\prod_r K_r^{\\lambda_r}=1$ 推出存在正细致平衡浓度）没有被形式化，也不在本关系中声称。该经典逆命题需要循环空间/化学计量矩阵上的有限维线性代数论证（$\\log K$ 落在净化学计量映射的像中），两工件都没有提供，因此本关系不构成“Wegscheider ⟺ 存在平衡态”的等价。",
+      "description_en": "The converse of the Wegscheider conditions (from $\\prod_r K_r^{\\lambda_r}=1$ on every integer cycle to the existence of a positive detailed-balanced concentration) is not formalized and is not claimed here. That classical converse needs a finite-dimensional linear-algebra argument over the cycle space / stoichiometric matrix ($\\log K$ lying in the image of the net-stoichiometry map), which neither artefact provides, so this relation is not an equivalence \"Wegscheider ⟺ existence of a balanced state\".",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.wegscheider_of_pairBalanced"
+      ],
+      "resolution": "open",
+      "source": "candidate_space"
+    },
+    {
+      "category": "definition",
+      "description_zh": "右理论的 Lyapunov 函数 $V$ 与速度场 $N.velocity$ 在左理论中没有对应物（左理论不形式化 ODE 或时间演化），左理论的循环空间与 Wegscheider 乘积在右理论中也没有对应物。因此本关系只能组合两侧在共享平衡前提下的结论，不能把 $K_r$ 与 $V$ 视为同一个对象；两个方向的无对应项都按 `not_established` 记录（见 `symbol_mapping` 的末两项）。",
+      "description_en": "The right theory's Lyapunov function $V$ and velocity field $N.velocity$ have no counterpart in the left theory (which formalizes neither ODEs nor time evolution), and the left theory's cycle space and Wegscheider product have no counterpart in the right theory. Hence this relation can only compose the two sides' conclusions under a shared balance premise; it cannot treat $K_r$ and $V$ as the same object. Both directions of missing counterparts are recorded as `not_established` (last two items of `symbol_mapping`).",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.gradient_pairing_eq_zero",
+        "ChemRelation.lyapunov_certificate"
+      ],
+      "resolution": "resolved",
+      "source": "relation_bridge"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间由三元组 $(W,N,h)$ 与正浓度向量 $c^*,c$ 组成：$W$ 是左理论 `WEG.ReversibleNetwork (Fin n) (Fin m)`（整数化学计量 $\\alpha_{ir},\\beta_{ir}\\in\\mathbb{N}$、正逆速率常数 $k^\\pm_r>0$）；$N$ 是右理论 `CBLYAP.MassActionNetwork n m`（实数级数、对数线性通量）；$h$ 是显式桥前提 `ChemRelation.IsWegscheiderRealization N W`（速率常数逐项相等，$a_{ir}=\\alpha_{ir}$、$b_{ir}=\\beta_{ir}$）。$c^*,c$ 满足 $c_i>0$。空间包含平衡点 `twoSpeciesNetwork`（$k^+=(2,1)$、$k^-=(1,2)$、$c^*=(1,2)$、$\\lambda=(1,1)$、$K_0K_1=1$）与不平衡点 `unbalancedNetwork`（$k^-=(1,1)$、$K_0K_1=2$）。",
+    "description_en": "The candidate space consists of triples $(W,N,h)$ together with positive concentration vectors $c^*,c$: $W$ is a left-theory `WEG.ReversibleNetwork (Fin n) (Fin m)` (integer stoichiometry $\\alpha_{ir},\\beta_{ir}\\in\\mathbb{N}$, positive rate constants $k^\\pm_r>0$); $N$ is a right-theory `CBLYAP.MassActionNetwork n m` (real orders, log-linear fluxes); $h$ is the explicit bridge premise `ChemRelation.IsWegscheiderRealization N W` (termwise equal rate constants, $a_{ir}=\\alpha_{ir}$, $b_{ir}=\\beta_{ir}$). $c^*,c$ satisfy $c_i>0$. The space contains the balanced point `twoSpeciesNetwork` ($k^+=(2,1)$, $k^-=(1,2)$, $c^*=(1,2)$, $\\lambda=(1,1)$, $K_0K_1=1$) and the unbalanced point `unbalancedNetwork` ($k^-=(1,1)$, $K_0K_1=2$).",
+    "description": "Triples (W, N, h) of a left `WEG.ReversibleNetwork (Fin n) (Fin m)`, a right `CBLYAP.MassActionNetwork n m`, and the explicit bridge `ChemRelation.IsWegscheiderRealization N W`, together with positive concentration vectors c*, c. It contains the balanced point twoSpeciesNetwork (K0 K1 = 1) and the unbalanced point unbalancedNetwork (K0 K1 = 2).",
+    "assumptions_zh": [
+      "有限网络：`Fin n` 物种、`Fin m` 反应；左工件 `[Fintype Species] [Fintype R]` 被原样继承。",
+      "整数化学计量：$\\alpha_{ir},\\beta_{ir}\\in\\mathbb{N}$，$\\nu_{ir}\\in\\mathbb{Z}$；右理论实数级数被桥限制为这些整数的实数像。",
+      "速率常数严格为正：$k^\\pm_r>0$，两侧接口的结构字段。",
+      "正浓度：$c_i>0$、$c^*_i>0$。",
+      "桥前提 `IsWegscheiderRealization N W`。",
+      "平衡前提：右理论形式化的逐对平衡 `N.PairBalanced c*`，在桥下等价于左理论 `DetailedBalance c*`。",
+      "理想 mass-action 速率律；无活度系数、无体积变化、无空间非均匀性。",
+      "两侧结论都按逐点（pointwise）方式使用；不引入 ODE 解理论。"
+    ],
+    "assumptions_en": [
+      "Finite networks: `Fin n` species and `Fin m` reactions; the left artefact's `[Fintype Species] [Fintype R]` is inherited unchanged.",
+      "Integer stoichiometry: $\\alpha_{ir},\\beta_{ir}\\in\\mathbb{N}$, $\\nu_{ir}\\in\\mathbb{Z}$; the right theory's real orders are restricted by the bridge to the real images of these integers.",
+      "Strictly positive rate constants: $k^\\pm_r>0$, structure fields of both interfaces.",
+      "Positive concentrations: $c_i>0$, $c^*_i>0$.",
+      "Bridge premise `IsWegscheiderRealization N W`.",
+      "Balance premise: the right formalization's pair balance `N.PairBalanced c*`, equivalent under the bridge to the left `DetailedBalance c*`.",
+      "Ideal mass-action rate law; no activity coefficients, no volume change, no spatial inhomogeneity.",
+      "Both sides' conclusions are used pointwise; no ODE solution theory is introduced."
+    ],
+    "exclusions_zh": [
+      "实数（非整数）动力学级数网络：右理论允许，但桥不覆盖。",
+      "非正或零速率常数：破坏两侧正性字段与 $K_r>0$。",
+      "零或负浓度：对数通量与 Lyapunov 函数无定义。",
+      "复平衡但非逐对平衡的网络：只在单向蕴含中使用，不在 `Result` 的假设内。",
+      "Wegscheider 条件的逆命题（存在正细致平衡态）：未形式化、不声称。",
+      "轨道级积分陈述 $\\mathrm{d}V/\\mathrm{d}t\\le0$：需要 ODE 解理论，只使用逐点形式。",
+      "时间依赖、非理想溶液、活度系数、体积变化、扩散、随机与量子效应。",
+      "把 $K_r$ 与 $V$ 或循环条件与凸性证书直接等同：被排除。",
+      "桥前提失效时（级数非整数、速率常数不匹配）不声称关系；`unbalanced_distinguishable` 给出边界点。"
+    ],
+    "exclusions_en": [
+      "Real (non-integer) kinetic-order networks: allowed by the right theory but not covered by the bridge.",
+      "Non-positive or zero rate constants: they break the positivity fields of both sides and $K_r>0$.",
+      "Zero or negative concentrations: logarithmic fluxes and the Lyapunov function are undefined.",
+      "Networks that are complex-balanced but not pair-balanced: used only in the one-way implication, not within `Result`'s hypotheses.",
+      "The converse of the Wegscheider conditions (existence of a positive detailed-balanced state): not formalized, not claimed.",
+      "The trajectory-level integrated statement $\\mathrm{d}V/\\mathrm{d}t\\le0$: it needs ODE solution theory, so only the pointwise form is used.",
+      "Time dependence, non-ideal solutions, activity coefficients, volume change, diffusion, stochastic and quantum effects.",
+      "Direct identification of $K_r$ with $V$, or of a cycle condition with a convexity certificate: excluded.",
+      "When a bridge premise fails (non-integer orders, mismatched rate constants) no relation is claimed; `unbalanced_distinguishable` exhibits a boundary point."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "WEG.ReversibleNetwork.alpha / WEG.ReversibleNetwork.beta",
+      "right": "CBLYAP.MassActionNetwork.expForward / CBLYAP.MassActionNetwork.expReverse",
+      "mapping_zh": "左理论反应物/产物整数化学计量系数 $\\alpha_{ir},\\beta_{ir}\\in\\mathbb{N}$ 映射为右理论实数动力学级数 $a_{ir},b_{ir}\\in\\mathbb{R}$ 的实数像：$a_{ir}=\\alpha_{ir}$、$b_{ir}=\\beta_{ir}$。由 `ChemRelation.toMassAction` 实现，允许性由 `ChemRelation.IsWegscheiderRealization.expForward_eq`/`expReverse_eq` 承担。",
+      "mapping_en": "The left theory's integer reactant/product stoichiometric coefficients $\\alpha_{ir},\\beta_{ir}\\in\\mathbb{N}$ map to the real images of the right theory's real kinetic orders $a_{ir},b_{ir}\\in\\mathbb{R}$: $a_{ir}=\\alpha_{ir}$, $b_{ir}=\\beta_{ir}$. Implemented by `ChemRelation.toMassAction`; the admissibility is carried by `ChemRelation.IsWegscheiderRealization.expForward_eq`/`expReverse_eq`."
+    },
+    {
+      "left": "WEG.ReversibleNetwork.kForward / WEG.ReversibleNetwork.kReverse",
+      "right": "CBLYAP.MassActionNetwork.kForward / CBLYAP.MassActionNetwork.kReverse",
+      "mapping_zh": "正逆速率常数逐项恒等：$k^+_r$、$k^-_r$ 两侧同名同值，正性证明一并搬运。由 `ChemRelation.IsWegscheiderRealization.kForward_eq`/`kReverse_eq` 承担。",
+      "mapping_en": "The forward/reverse rate constants are identified termwise: $k^+_r$ and $k^-_r$ have the same names and values on both sides, together with their positivity proofs. Carried by `ChemRelation.IsWegscheiderRealization.kForward_eq`/`kReverse_eq`."
+    },
+    {
+      "left": "WEG.ReversibleNetwork.DetailedBalance",
+      "right": "CBLYAP.MassActionNetwork.PairBalanced",
+      "mapping_zh": "左理论的细致平衡 $k^+_r\\prod_i c_i^{\\alpha_{ir}}=k^-_r\\prod_i c_i^{\\beta_{ir}}$（对每个反应）与右理论形式化的逐对平衡 $F_r(c)=R_r(c)$（对每个反应对）在桥下是**同一个谓词**：`ChemRelation.pairBalanced_iff_detailedBalance` 给出双向等价。这是本关系的语义核心。",
+      "mapping_en": "The left theory's detailed balance $k^+_r\\prod_i c_i^{\\alpha_{ir}}=k^-_r\\prod_i c_i^{\\beta_{ir}}$ (for every reaction) and the right formalization's pair balance $F_r(c)=R_r(c)$ (for every reaction pair) are **the same predicate** under the bridge: `ChemRelation.pairBalanced_iff_detailedBalance` gives the two-way equivalence. This is the semantic core of the relation."
+    },
+    {
+      "left": "WEG.ReversibleNetwork.DetailedBalance（通量形式）",
+      "right": "CBLYAP.MassActionNetwork.forwardFlux / reverseFlux（通量值）",
+      "mapping_zh": "通量值本身对齐：$F_r(c)=k^+_r\\prod_i c_i^{\\alpha_{ir}}$、$R_r(c)=k^-_r\\prod_i c_i^{\\beta_{ir}}$，由 `ChemRelation.forwardFlux_eq`/`reverseFlux_eq` 证明（不是定义展开，而是对数/指数换算）。",
+      "mapping_en": "The flux values themselves align: $F_r(c)=k^+_r\\prod_i c_i^{\\alpha_{ir}}$ and $R_r(c)=k^-_r\\prod_i c_i^{\\beta_{ir}}$, proved by `ChemRelation.forwardFlux_eq`/`reverseFlux_eq` (a logarithmic/exponential computation, not a definitional unfolding)."
+    },
+    {
+      "left": "WEG.ReversibleNetwork.netCoeff",
+      "right": "CBLYAP.MassActionNetwork.netStoichiometry",
+      "mapping_zh": "净化学计量系数：$(N.\\text{netStoichiometry}\\,r).\\text{coeff}\\,i=\\nu_{ir}=\\beta_{ir}-\\alpha_{ir}$，由 `ChemRelation.netStoich_coeff_eq` 证明。两侧都落到 kernel 的 `ChemLean.Kernel.ReactionStoichiometry`。",
+      "mapping_en": "Net stoichiometric coefficients: $(N.\\text{netStoichiometry}\\,r).\\text{coeff}\\,i=\\nu_{ir}=\\beta_{ir}-\\alpha_{ir}$, proved by `ChemRelation.netStoich_coeff_eq`. Both sides land in the kernel's `ChemLean.Kernel.ReactionStoichiometry`."
+    },
+    {
+      "left": "WEG.ReversibleNetwork.equilibriumConstant（$K_r=k^+_r/k^-_r$）",
+      "right": "CBLYAP.MassActionNetwork.logFluxRatio 中的 $\\log k^+_r-\\log k^-_r$",
+      "mapping_zh": "左理论的速率常数比 $K_r>0$ 与右理论的对数通量比中的常数项对应：$\\log K_r=\\log k^+_r-\\log k^-_r$。右理论没有名为 $K$ 的定义，本关系不引入新的 $K$，只用两侧已有的量。",
+      "mapping_en": "The left theory's rate-constant ratio $K_r>0$ corresponds to the constant term of the right theory's log flux ratio: $\\log K_r=\\log k^+_r-\\log k^-_r$. The right theory has no definition named $K$; this relation introduces no new $K$ and uses only quantities already present on both sides."
+    },
+    {
+      "left": "WEG.ReversibleNetwork.CycleRelation / wegscheiderProduct / wegscheiderLog",
+      "right": "（无对应项）",
+      "mapping_zh": "**not_established。** 右理论没有循环空间、整数循环关系或 Wegscheider 乘积的对应物。本关系只能把左理论的这些量作为**左理论内部**的结论使用（`ChemRelation.wegscheider_of_pairBalanced` 调用左主定理），不声称右理论形式化了它们。",
+      "mapping_en": "**not_established.** The right theory has no counterpart of the cycle space, integer cycle relations or the Wegscheider product. This relation can only use these left-theory quantities as **left-theory-internal** conclusions (`ChemRelation.wegscheider_of_pairBalanced` invokes the left main theorem); it does not claim that the right theory formalizes them."
+    },
+    {
+      "left": "（无对应项）",
+      "right": "CBLYAP.lyapunov / CBLYAP.MassActionNetwork.velocity / dissipation",
+      "mapping_zh": "**not_established。** 左理论不形式化 ODE、时间演化或 Lyapunov 函数，因此右理论的 $V$ 与速度场在左侧没有对应物。本关系只在右理论内部使用它们（`ChemRelation.lyapunov_certificate`），不声称左理论形式化了动力学。",
+      "mapping_en": "**not_established.** The left theory formalizes neither ODEs, time evolution nor a Lyapunov function, so the right theory's $V$ and velocity field have no left-side counterpart. This relation uses them inside the right theory only (`ChemRelation.lyapunov_certificate`) and does not claim that the left theory formalizes dynamics."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_zh": "**Wegscheider 实现（核心桥）。** 右理论网络 $N$ 与左理论网络 $W$ 是同一物理网络：物种/反应指标类型相同（`Fin n`、`Fin m`），速率常数逐项相等，且实数动力学级数等于整数化学计量系数的实数像。这不是两卡已断言的结论，而是本关系显式引入的桥。",
+      "statement_en": "**Wegscheider realization (the core bridge).** The right-theory network $N$ and the left-theory network $W$ are the same physical network: same species/reaction index types (`Fin n`, `Fin m`), termwise equal rate constants, and real kinetic orders equal to the real images of the integer stoichiometric coefficients. This is not asserted by either card but is the bridge explicitly introduced by this relation.",
+      "source": "left_formalization `WEG.ReversibleNetwork` versus right_formalization `CBLYAP.MassActionNetwork`; neither card fixes the other side's kinetic orders",
+      "status": "explicit_hypothesis",
+      "discharged_by": "`ChemRelation.IsWegscheiderRealization`, an explicit hypothesis of `ChemRelation.Result`; `ChemRelation.isWegscheiderRealization_toMassAction` shows `ChemRelation.toMassAction` satisfies it definitionally"
+    },
+    {
+      "id": "B2",
+      "statement_zh": "**整值性与符号约定。** 桥把右理论实数级数限制为非负整数，净系数取 $\\nu_{ir}=\\beta_{ir}-\\alpha_{ir}\\in\\mathbb{Z}$，遵循 IUPAC 符号约定（反应物负、产物正），从而使整数幂与对数线性通量可互译。",
+      "statement_en": "**Integrality and sign convention.** The bridge restricts the right theory's real orders to nonnegative integers and takes net coefficients $\\nu_{ir}=\\beta_{ir}-\\alpha_{ir}\\in\\mathbb{Z}$ under the IUPAC sign convention (reactants negative, products positive), which makes integer powers and log-linear fluxes inter-translatable.",
+      "source": "left_formalization `WEG.ReversibleNetwork.netCoeff` (ℤ) and right_formalization `CBLYAP.MassActionNetwork.netStoichiometry` (ℝ)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "integrality is part of `ChemRelation.IsWegscheiderRealization`; the translation is `ChemRelation.netStoich_coeff_eq`, `ChemRelation.forwardFlux_eq`, `ChemRelation.reverseFlux_eq`"
+    },
+    {
+      "id": "B3",
+      "statement_zh": "**正性域。** $c_i>0$、$c^*_i>0$：两侧接口都以 `hc : ∀ i, 0 < c i` 显式携带该假设，桥不额外加强。",
+      "statement_en": "**Positivity domain.** $c_i>0$, $c^*_i>0$: both interfaces carry this hypothesis explicitly as `hc : ∀ i, 0 < c i`; the bridge does not strengthen it.",
+      "source": "left_formalization `wegscheider_product` hypothesis `hc`; right_formalization `CBLYAP.Card.*` hypotheses `hc`/`hs`",
+      "status": "discharged",
+      "discharged_by": "the explicit `hc`/`hs` hypotheses of `ChemRelation.Result`; concrete positivity is `WEG.ReversibleNetwork.twoSpeciesConcentration_pos` and `ChemRelation.swappedConcentration_pos`"
+    },
+    {
+      "id": "B4",
+      "statement_zh": "**共享平衡前提。** 取右理论形式化的逐对平衡 `N.PairBalanced c*` 为关系前提；它在桥下等价于左理论 `DetailedBalance c*`。右卡片文字的复平衡更弱且未被右工件使用，本关系只证明“左细致平衡 ⇒ 复平衡”这一方向。",
+      "statement_en": "**Shared balance premise.** The relation's premise is the right formalization's pair balance `N.PairBalanced c*`, equivalent under the bridge to the left `DetailedBalance c*`. The right card's textual complex balance is weaker and is not what the right artefact uses; this relation only proves the direction \"left detailed balance ⇒ complex balance\".",
+      "source": "right_formalization premise gap on `CBLYAP.MassActionNetwork.PairBalanced`; left_formalization `WEG.ReversibleNetwork.DetailedBalance`",
+      "status": "explicit_hypothesis",
+      "discharged_by": "`ChemRelation.pairBalanced_iff_detailedBalance` (two-way predicate equivalence) plus `ChemRelation.pairBalanced_implies_complexBalance` / `ChemRelation.detailedBalance_implies_complexBalance`"
+    },
+    {
+      "id": "B5",
+      "statement_zh": "**有限性与指标类型。** 关系只覆盖有限网络：左理论 `Species`、`R` 实例化为 `Fin n`、`Fin m`，右理论本就以自然数为指标；不声称无限网络上的结论。",
+      "statement_en": "**Finiteness and index types.** The relation covers finite networks only: the left theory's `Species` and `R` are instantiated at `Fin n`, `Fin m`, and the right theory is already indexed by naturals; nothing is claimed for infinite networks.",
+      "source": "left_formalization premise gap on finiteness; right_formalization `CBLYAP.MassActionNetwork (n m : ℕ)`",
+      "status": "discharged",
+      "discharged_by": "the index types `Fin n`, `Fin m` in `ChemRelation.Result`; `Fin n` and `Fin m` carry their `Fintype` instances"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "有限网络：`[Fintype Species] [Fintype R]`",
+        "right": "`MassActionNetwork (n m : ℕ)`，即 `Fin n` 物种、`Fin m` 反应",
+        "status": "compatible",
+        "note_zh": "左理论的有限性前提被桥实例化为 `Fin n`、`Fin m`，与右理论的指标类型一致；无限网络两侧都不覆盖。",
+        "note_en": "The left finiteness premise is instantiated by the bridge at `Fin n`, `Fin m`, matching the right theory's index types; neither side covers infinite networks."
+      },
+      {
+        "left": "整数化学计量 $\\alpha_{ir},\\beta_{ir}\\in\\mathbb{N}$、$\\nu_{ir}\\in\\mathbb{Z}$",
+        "right": "实数动力学级数 $a_{ir},b_{ir}\\in\\mathbb{R}$、净系数 $\\in\\mathbb{R}$",
+        "status": "restricted",
+        "note_zh": "桥把右侧收缩到非负整数值；实数级数网络被排除。这是本关系唯一的定义域收缩，已记入 `premise_gaps`。",
+        "note_en": "The bridge restricts the right side to nonnegative integer values; real-order networks are excluded. This is the relation's only domain restriction and is recorded in `premise_gaps`."
+      },
+      {
+        "left": "速率常数严格为正 $k^\\pm_r>0$（结构字段）",
+        "right": "速率常数严格为正 `kForward_pos`、`kReverse_pos`（结构字段）",
+        "status": "identical",
+        "note_zh": "两侧的正性要求逐字相同，桥只搬运证明项。",
+        "note_en": "The positivity requirements are verbatim the same; the bridge only transports the proof terms."
+      },
+      {
+        "left": "`WEG.ReversibleNetwork.DetailedBalance c`（通量形式）",
+        "right": "`CBLYAP.MassActionNetwork.PairBalanced c`（逐对平衡）",
+        "status": "equivalent_under_bridge",
+        "note_zh": "由 `ChemRelation.forwardFlux_eq`/`reverseFlux_eq` 把两者化为同一等式，`ChemRelation.pairBalanced_iff_detailedBalance` 给出双向等价。",
+        "note_en": "`ChemRelation.forwardFlux_eq`/`reverseFlux_eq` reduce both to the same equation, and `ChemRelation.pairBalanced_iff_detailedBalance` gives the two-way equivalence."
+      },
+      {
+        "left": "`DetailedBalance c*`（桥下）",
+        "right": "右卡片文字的复平衡 `ChemRelation.ComplexBalance N c*`",
+        "status": "left_implies_right",
+        "note_zh": "左细致平衡（经桥）蕴含复平衡（`ChemRelation.detailedBalance_implies_complexBalance`）；反向不成立，复平衡但非逐对平衡的网络被排除。",
+        "note_en": "Left detailed balance (through the bridge) implies complex balance (`ChemRelation.detailedBalance_implies_complexBalance`); the converse fails, and networks that are complex-balanced but not pair-balanced are excluded."
+      },
+      {
+        "left": "无 ODE / 时间演化（只有代数通量平衡）",
+        "right": "速度场 $N.velocity$、逐点耗散与轨道级 $\\mathrm{d}V/\\mathrm{d}t\\le0$",
+        "status": "compatible_pointwise",
+        "note_zh": "本关系只在逐点层面组合（`ChemRelation.lyapunov_certificate` 的非正耗散是逐点不等式）；右卡片的轨道级读法仍依赖未形式化的 ODE 解理论（记入 `premise_gaps`，resolution=open）。",
+        "note_en": "The relation composes only at the pointwise level (the nonpositive dissipation in `ChemRelation.lyapunov_certificate` is a pointwise inequality); the right card's trajectory-level reading still rests on unformalized ODE solution theory (recorded in `premise_gaps`, resolution=open)."
+      },
+      {
+        "left": "无 Lyapunov 函数 / 无循环空间对应物",
+        "right": "Lyapunov 函数 $V$ 与循环空间无对应物",
+        "status": "not_established",
+        "note_zh": "两个方向的无对应项都显式记录为 `not_established`（见 `symbol_mapping` 末两项）；本关系不把它们视为同一对象。",
+        "note_en": "Both directions of missing counterparts are explicitly recorded as `not_established` (last two items of `symbol_mapping`); this relation does not treat them as the same object."
+      },
+      {
+        "left": "kernel-1.0.0 / Lean 4.36.0 / mathlib v4.36.0",
+        "right": "kernel-1.0.0 / Lean 4.36.0 / mathlib v4.36.0",
+        "status": "same",
+        "note_zh": "两侧形式化在同一 kernel 与工具链下编译；`kernel_compatibility` 为 `same`，无需跨版本 bridge。",
+        "note_en": "Both formalizations compile under the same kernel and toolchain; `kernel_compatibility` is `same`, so no cross-version bridge is needed."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_zh": [
+      "桥前提 `ChemRelation.IsWegscheiderRealization N W`（同一网络、速率常数逐项相等、实数级数为整数化学计量的实数像）。",
+      "$N$ 是右理论 `CBLYAP.MassActionNetwork n m`，$W$ 是左理论 `WEG.ReversibleNetwork (Fin n) (Fin m)`。",
+      "正浓度 $c_i>0$ 与 $c^*_i>0$。",
+      "右理论形式化的逐对平衡 `N.PairBalanced c*`（在桥下等价于左理论 `DetailedBalance c*`）。"
+    ],
+    "assumptions_en": [
+      "Bridge premise `ChemRelation.IsWegscheiderRealization N W` (same network, termwise equal rate constants, real orders the real images of the integer stoichiometry).",
+      "$N$ is a right-theory `CBLYAP.MassActionNetwork n m` and $W$ a left-theory `WEG.ReversibleNetwork (Fin n) (Fin m)`.",
+      "Positive concentrations $c_i>0$ and $c^*_i>0$.",
+      "The right formalization's pair balance `N.PairBalanced c*` (equivalent under the bridge to the left `DetailedBalance c*`)."
+    ],
+    "summary_zh": "在显式桥前提下，左理论 `WEG.ReversibleNetwork.DetailedBalance` 与右理论形式化的 `CBLYAP.MassActionNetwork.PairBalanced` 是**同一个谓词**（通量值逐项相等）。因此同一个平衡前提同时给出：(i) 左理论对每个整数循环关系 $\\lambda$ 的 Wegscheider 条件 $\\prod_r K_r^{\\lambda_r}=1$ 与 $\\sum_r\\lambda_r\\ln K_r=0$（经左主定理 `WEG.ReversibleNetwork.weg_main`）；(ii) 右卡片的 Lyapunov 证书 $V(c)\\ge0$、$V(c)=0\\Leftrightarrow c=c^*$、以及逐点耗散非正（经 `CBLYAP.Card.card_lyapunov`、`CBLYAP.Card.dissipation_nonpos_statement`）。右卡片文字的复平衡前提也被同一平衡蕴含，故本组合不是右工件加强前提的假象。结论是**条件组合**，不是结果等价：左理论约束速率常数之比、右理论给出沿轨道的凸性证书，二者离开桥不可互相定义；Wegscheider 条件的逆命题（存在正细致平衡态）未被形式化，轨道级的 $\\mathrm{d}V/\\mathrm{d}t\\le0$ 仍依赖 ODE 解理论。前提失效时两侧可区分：`unbalanced_distinguishable` 中化学计量与循环关系相同但 $K_0K_1=2\\ne1$ 的网络没有正细致平衡态、也没有正逐对平衡态，右理论的耗散证书不可用，而右理论无需平衡前提的凸性结论仍成立。具体见证在左工件已有的两物种两反应循环上给出：$k^+=(2,1)$、$k^-=(1,2)$、$c^*=(1,2)$、$\\lambda=(1,1)$，$K_0K_1=1$，$V((2,1)\\,|\\,(1,2))=\\ln2>0$。",
+    "summary_en": "Under the explicit bridge premise, the left theory's `WEG.ReversibleNetwork.DetailedBalance` and the right formalization's `CBLYAP.MassActionNetwork.PairBalanced` are **the same predicate** (the flux values agree termwise). Hence one and the same balance premise simultaneously yields: (i) the left theory's Wegscheider conditions $\\prod_r K_r^{\\lambda_r}=1$ and $\\sum_r\\lambda_r\\ln K_r=0$ for every integer cycle relation $\\lambda$ (through the left main theorem `WEG.ReversibleNetwork.weg_main`); and (ii) the right card's Lyapunov certificate $V(c)\\ge0$, $V(c)=0\\Leftrightarrow c=c^*$, and pointwise nonpositive dissipation (through `CBLYAP.Card.card_lyapunov` and `CBLYAP.Card.dissipation_nonpos_statement`). The right card's textual complex-balance premise is implied by the same balance, so the composition is not an artefact of the right artefact's stronger hypothesis. The conclusion is a **conditional composition**, not a result equivalence: the left theory constrains rate-constant ratios, the right theory gives a convexity certificate along trajectories, and neither is definable from the other without the bridge; the converse of the Wegscheider conditions (existence of a positive detailed-balanced state) is not formalized, and the trajectory-level $\\mathrm{d}V/\\mathrm{d}t\\le0$ still rests on ODE solution theory. When the premise fails the two sides are distinguishable: in `unbalanced_distinguishable` the network with the same stoichiometry and cycle relation but $K_0K_1=2\\ne1$ has no positive detailed-balanced state and no positive pair-balanced state, so the right dissipation certificate is unavailable while the right theory's premise-free convexity conclusions still hold. The concrete witness is given on the left artefact's existing two-species two-reaction cycle: $k^+=(2,1)$, $k^-=(1,2)$, $c^*=(1,2)$, $\\lambda=(1,1)$, $K_0K_1=1$, and $V((2,1)\\,|\\,(1,2))=\\ln2>0$.",
+    "witness": {
+      "declaration": "ChemRelation.witness_Result",
+      "numeric_declaration": "ChemRelation.witness_numbers",
+      "description_zh": "具体见证：左工件已有的 `WEG.ReversibleNetwork.twoSpeciesNetwork`（$A\\rightleftharpoons B$、$B\\rightleftharpoons A$，$k^+=(2,1)$、$k^-=(1,2)$）经 `ChemRelation.toMassAction` 成为右理论的 `ChemRelation.twoSpeciesMassAction`；参考态 $c^*=(1,2)$ 逐对平衡（由左 `twoSpecies_detailedBalance` 经桥得到），循环系数 $\\lambda=(1,1)$ 给出 $K_0K_1=2\\cdot\\tfrac12=1$ 与 $\\log K_0+\\log K_1=0$，且 $V((2,1)\\,|\\,(1,2))=\\log 2>0$。",
+      "description_en": "Concrete witness: the left artefact's existing `WEG.ReversibleNetwork.twoSpeciesNetwork` ($A\\rightleftharpoons B$, $B\\rightleftharpoons A$, $k^+=(2,1)$, $k^-=(1,2)$) becomes the right-theory network `ChemRelation.twoSpeciesMassAction` through `ChemRelation.toMassAction`; the reference state $c^*=(1,2)$ is pair-balanced (obtained from the left `twoSpecies_detailedBalance` through the bridge), the cycle coefficients $\\lambda=(1,1)$ give $K_0K_1=2\\cdot\\tfrac12=1$ and $\\log K_0+\\log K_1=0$, and $V((2,1)\\,|\\,(1,2))=\\log 2>0$.",
+      "values": {
+        "k_forward": [
+          2,
+          1
+        ],
+        "k_reverse": [
+          1,
+          2
+        ],
+        "equilibrium_constants": [
+          "2",
+          "1/2"
+        ],
+        "cycle_coefficients": [
+          1,
+          1
+        ],
+        "wegscheider_product": "1",
+        "wegscheider_log": "0",
+        "balanced_state": [
+          1,
+          2
+        ],
+        "lyapunov_at_swapped_state": "log 2 > 0"
+      },
+      "value_zh": "$K_0=2$、$K_1=1/2$、$K_0K_1=1$、$\\log K_0+\\log K_1=0$、$V((2,1)\\,|\\,(1,2))=\\log 2\\approx0.693>0$。",
+      "value_en": "$K_0=2$, $K_1=1/2$, $K_0K_1=1$, $\\log K_0+\\log K_1=0$, $V((2,1)\\,|\\,(1,2))=\\log 2\\approx0.693>0$."
+    },
+    "kind": "conditionalComposition",
+    "assumptions_used": [
+      "Bridge premise `ChemRelation.IsWegscheiderRealization N W`: same species/reaction index types (`Fin n`, `Fin m`), termwise equal rate constants, real kinetic orders equal to the real images of the integer stoichiometric coefficients",
+      "$N$ : `CBLYAP.MassActionNetwork n m` (right card's finite reversible mass-action network, log-linear fluxes) and $W$ : `WEG.ReversibleNetwork (Fin n) (Fin m)` (left card's finite reversible network with integer stoichiometry)",
+      "Positive concentrations `hc : ∀ i, 0 < c i` and `hs : ∀ i, 0 < cs i` (the domain of both `DetailedBalance` and `PairBalanced`)",
+      "The right formalization's pair-by-pair balance `hbal : N.PairBalanced cs`, equivalent under the bridge to the left `W.DetailedBalance cs`",
+      "The left card's integer cycle relation `W.CycleRelation lam` (needed only for the Wegscheider components of `ChemRelation.ResultProp`)",
+      "No temperature, standard state, activity coefficient, volume change or ODE solution theory is assumed"
+    ],
+    "witness_declaration": "ChemRelation.witness_Result",
+    "witness_nonempty": true,
+    "nontriviality": [
+      {
+        "check": "ChemRelation.witness_Result",
+        "kind": "witness",
+        "declaration": "ChemRelation.witness_Result",
+        "detail_zh": "非空见证：主声明在具体两物种两反应循环上实例化，五个分量全部成立。",
+        "detail_en": "Nonemptiness witness: the main declaration is instantiated on the concrete two-species two-reaction cycle and all five components hold."
+      },
+      {
+        "check": "ChemRelation.witness_numbers",
+        "kind": "witness",
+        "declaration": "ChemRelation.witness_numbers",
+        "detail_zh": "数值见证：$K_0K_1=1$、$\\log K_0+\\log K_1=0$、$V((2,1)\\,|\\,(1,2))=\\log 2>0$，避免空前提假证明。",
+        "detail_en": "Numeric witness: $K_0K_1=1$, $\\log K_0+\\log K_1=0$, and $V((2,1)\\,|\\,(1,2))=\\log 2>0$, ruling out a vacuous proof."
+      },
+      {
+        "check": "ChemRelation.unbalanced_distinguishable",
+        "kind": "boundary",
+        "declaration": "ChemRelation.unbalanced_distinguishable",
+        "detail_zh": "相容边界：化学计量与循环关系相同但 $K_0K_1=2\\ne1$ 的网络没有正细致平衡态、也没有正逐对平衡态，而右理论无需平衡前提的凸性结论仍成立。",
+        "detail_en": "Compatibility boundary: the network with the same stoichiometry and cycle relation but $K_0K_1=2\\ne1$ has no positive detailed-balanced state and no positive pair-balanced state, while the right theory's premise-free convexity conclusions still hold."
+      }
+    ],
+    "supporting_declarations": [
+      "ChemRelation.isWegscheiderRealization_toMassAction",
+      "ChemRelation.product_zpow_eq_exp_sum",
+      "ChemRelation.log_reactantMonomial",
+      "ChemRelation.forwardFlux_eq",
+      "ChemRelation.reverseFlux_eq",
+      "ChemRelation.pairBalanced_iff_detailedBalance",
+      "ChemRelation.pairBalanced_implies_complexBalance",
+      "ChemRelation.detailedBalance_implies_complexBalance",
+      "ChemRelation.wegscheider_of_pairBalanced",
+      "ChemRelation.lyapunov_certificate",
+      "ChemRelation.netStoich_coeff_eq",
+      "ChemRelation.logRatio_eq_zero_iff",
+      "ChemRelation.netDetailedBalance_iff_logRatio_eq_zero",
+      "ChemRelation.gradient_pairing_eq_zero",
+      "ChemRelation.twoSpeciesMassAction_pairBalanced",
+      "ChemRelation.unbalanced_no_detailedBalance",
+      "ChemRelation.unbalanced_no_pairBalanced"
+    ],
+    "premise_failure_distinguishability_zh": "本关系被判为条件组合而非结果等价，原因是两侧不对同一个量给出同一结果：左理论约束速率常数之比（Wegscheider 条件），右理论给出沿轨道的凸性证书（Lyapunov 函数与耗散）。前提成立时二者同时可用（`ChemRelation.Result`）；前提失效时两侧可区分——`ChemRelation.unbalanced_distinguishable` 中化学计量与循环关系相同但 $K_0K_1=2\\ne1$ 的网络没有任何正细致平衡态（左理论判定失败），也没有任何正逐对平衡态（右理论耗散定理的前提不可满足），而右理论无需平衡前提的凸性结论 $V\\ge0$、$V=0\\Leftrightarrow c=c^*$ 仍成立。若桥前提本身失效（实数级数不等于整数化学计量系数），两侧没有共同可比对象，本形式化不声称任何关系。",
+    "premise_failure_distinguishability_en": "The relation is judged a conditional composition rather than a result equivalence because the two sides do not give the same result for the same quantity: the left theory constrains rate-constant ratios (the Wegscheider conditions), the right theory gives a convexity certificate along trajectories (the Lyapunov function and dissipation). When the premise holds both are available simultaneously (`ChemRelation.Result`); when it fails the two sides are distinguishable — in `ChemRelation.unbalanced_distinguishable` the network with the same stoichiometry and cycle relation but $K_0K_1=2\\ne1$ has no positive detailed-balanced state (the left verdict fails) and no positive pair-balanced state (the right dissipation theorem's hypothesis cannot be met), while the right theory's premise-free convexity conclusions $V\\ge0$, $V=0\\Leftrightarrow c=c^*$ still hold. If the bridge premise itself fails (real orders not equal to the integer stoichiometric coefficients), the two sides have no common comparable object and this formalization claims no relation.",
+    "limitations_zh": [
+      "未证明 Wegscheider 条件的逆命题：由所有整数循环上的 $\\prod_r K_r^{\\lambda_r}=1$ 推出存在正细致平衡浓度。该结论需要循环空间上的有限维线性代数（$\\log K$ 位于净化学计量映射的像中），两工件均未形式化。",
+      "右理论形式化的逐对平衡严格强于其卡片文字的复平衡；本关系只在逐对平衡下认证，复平衡但非逐对平衡的网络被排除。",
+      "右卡片的轨道级 $\\mathrm{d}V(c(t))/\\mathrm{d}t\\le0$ 依赖未形式化的 ODE 解理论；本关系只使用其逐点形式。",
+      "候选空间只覆盖有限网络与整数化学计量；实数级数（非化学计量）网络与无限网络不在范围内。",
+      "两侧对象只通过平衡谓词与通量值对齐，不构成两个理论整体的模型等价，也不构成结果等价。"
+    ],
+    "limitations_en": [
+      "The converse of the Wegscheider conditions is not proved: from $\\prod_r K_r^{\\lambda_r}=1$ on every integer cycle to the existence of a positive detailed-balanced concentration. That needs finite-dimensional linear algebra over the cycle space ($\\log K$ lying in the image of the net-stoichiometry map), which neither artefact formalizes.",
+      "The right formalization's pair balance is strictly stronger than its card's textual complex balance; this relation certifies only under pair balance, and networks that are complex-balanced but not pair-balanced are excluded.",
+      "The right card's trajectory-level $\\mathrm{d}V(c(t))/\\mathrm{d}t\\le0$ rests on unformalized ODE solution theory; this relation uses only the pointwise form.",
+      "The candidate space covers only finite networks with integer stoichiometry; real-order (non-stoichiometric) and infinite networks are out of scope.",
+      "The two sides are aligned only through balance predicates and flux values; this is neither a model equivalence of the two theories as wholes nor a result equivalence."
+    ]
+  },
+  "limitations_zh": [
+    "未证明 Wegscheider 条件的逆命题：由所有整数循环上的 $\\prod_r K_r^{\\lambda_r}=1$ 推出存在正细致平衡浓度。该结论需要循环空间上的有限维线性代数（$\\log K$ 位于净化学计量映射的像中），两工件均未形式化。",
+    "右理论形式化的逐对平衡严格强于其卡片文字的复平衡；本关系只在逐对平衡下认证，复平衡但非逐对平衡的网络被排除。",
+    "右卡片的轨道级 $\\mathrm{d}V(c(t))/\\mathrm{d}t\\le0$ 依赖未形式化的 ODE 解理论；本关系只使用其逐点形式。",
+    "候选空间只覆盖有限网络与整数化学计量；实数级数（非化学计量）网络与无限网络不在范围内。",
+    "两侧对象只通过平衡谓词与通量值对齐，不构成两个理论整体的模型等价，也不构成结果等价。"
+  ],
+  "limitations_en": [
+    "The converse of the Wegscheider conditions is not proved: from $\\prod_r K_r^{\\lambda_r}=1$ on every integer cycle to the existence of a positive detailed-balanced concentration. That needs finite-dimensional linear algebra over the cycle space ($\\log K$ lying in the image of the net-stoichiometry map), which neither artefact formalizes.",
+    "The right formalization's pair balance is strictly stronger than its card's textual complex balance; this relation certifies only under pair balance, and networks that are complex-balanced but not pair-balanced are excluded.",
+    "The right card's trajectory-level $\\mathrm{d}V(c(t))/\\mathrm{d}t\\le0$ rests on unformalized ODE solution theory; this relation uses only the pointwise form.",
+    "The candidate space covers only finite networks with integer stoichiometry; real-order (non-stoichiometric) and infinite networks are out of scope.",
+    "The two sides are aligned only through balance predicates and flux values; this is neither a model equivalence of the two theories as wholes nor a result equivalence."
+  ]
+}
