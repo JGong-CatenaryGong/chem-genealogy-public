@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a8e63917f163201c23725405392f1d2cf5d3d96b`
-- Generated from commit date: `2026-12-11T16:55:08+08:00`
+- Source commit: `abee7fde859035894874962c33d822744d61b590`
+- Generated from commit date: `2026-12-11T17:00:28+08:00`
 - Theories: 224
 - Accepted submissions: 178
-- Accepted relation packages: 67
+- Accepted relation packages: 68
 
 ## Trust and verification
 
@@ -2007,6 +2007,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_445954b9dc856866ad90ca3b` | `TH-000006` ↔ `TH-000123` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 | `sub_9860dc10c7fe4c9e77eecdef` | `TH-000006` ↔ `TH-000124` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_9bb560f2e4e66c30fcce9c51` | `TH-000007` ↔ `TH-000012` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+| `sub_b1ed8955ed1880e96d9fce56` | `TH-000008` ↔ `TH-000061` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
 | `sub_b3589f9d48f48c994388657e` | `TH-000008` ↔ `TH-000076` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `unknown unknown` | mismatch |
 | `sub_29fd3fa6706dad2be52e4652` | `TH-000008` ↔ `TH-000156` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
 | `sub_361b4098cc4dcb7902288f57` | `TH-000009` ↔ `TH-000043` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
