@@ -1,0 +1,173 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把构型熵取为理想形式 $RT[x\\ln x+(1-x)\\ln(1-x)]$，其物理前提是随机混合、分子大小相近、无体积（排除体积）修正。这些前提在连续热力学中不可作为可检验命题形式化，工件中体现为 `entropyShape` 的定义选择：它们是模型类的一部分，而不是定理的假设。",
+      "description_en": "The card takes the configurational entropy in ideal form $RT[x\\ln x+(1-x)\\ln(1-x)]$, whose physical premises are random mixing, comparable molecular sizes and no excluded-volume correction. These premises are not formalizable as testable propositions in continuum thermodynamics; in the artifact they appear as the definition of `entropyShape`, i.e. as part of the model class rather than as hypotheses of theorems.",
+      "affected_results": [
+        "ChemLean.REGSOL.idealMixing",
+        "ChemLean.REGSOL.mixingGibbs",
+        "ChemLean.REGSOL.curvature_formula"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "相互作用能取对称双线性形式 $Wx(1-x)$ 且 $W$ 与组成、温度都无关（一参数 Margules 模型）。真实溶液常有组成依赖的 $W$ 或更高阶项；工件以 `Model.W : ℝ`（无温度参数）与 `interactionMixing` 把该选择固定在类型与定义中，因此所有主定理都只对该模型类成立。",
+      "description_en": "The interaction energy is taken to be the symmetric bilinear form $Wx(1-x)$ with $W$ independent of composition and temperature (one-parameter Margules model). Real solutions often have composition-dependent $W$ or higher-order terms; the artifact fixes this choice in the type and definition (`Model.W : ℝ` with no temperature argument, and `interactionMixing`), so every main theorem holds only for this model class.",
+      "affected_results": [
+        "ChemLean.REGSOL.interactionMixing",
+        "ChemLean.REGSOL.curvature",
+        "ChemLean.REGSOL.spinodal_pair"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "所有热力学量在 Lean 中都是实数标量，单位只按文本约定记录（$g,W,RT,g''$ 为 $\\mathrm{J\\,mol^{-1}}$，$T$ 为 $\\mathrm{K}$，$x$ 无量纲），未使用 kernel 的 `Dimension`/`Quantity` 做依类型量纲检查。因此“$g''$ 可与 $W$ 直接比较”是约定而非类型保证。",
+      "description_en": "All thermodynamic quantities are real scalars in Lean and units are recorded only by textual convention ($g,W,RT,g''$ in $\\mathrm{J\\,mol^{-1}}$, $T$ in $\\mathrm{K}$, $x$ dimensionless); the kernel's `Dimension`/`Quantity` machinery is not used for a dependently typed dimension check. Comparing $g''$ with $W$ directly is therefore a convention, not a type guarantee.",
+      "affected_results": [
+        "ChemLean.REGSOL.curvature",
+        "ChemLean.REGSOL.critical_temperature_exact",
+        "ChemLean.REGSOL.curvature_pos_iff_above_critical"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片的 non-claims 明确排除 Flory–Huggins 聚合物熵模型、公切线双节点（binodal）构造与非对称相图。本工件同样不形式化 binodal：只证明曲率（spinodal）判据与临界点。若要得到共存组成，需要额外的公切线/化学势相等构造，属另一形式化对象。",
+      "description_en": "The card's non-claims explicitly exclude the Flory–Huggins polymer entropy model, the common-tangent binodal construction and asymmetric phase diagrams. This artifact likewise does not formalize the binodal: it proves only the curvature (spinodal) criterion and the critical point. Coexistence compositions would need an additional common-tangent/equal-chemical-potential construction, which is a separate formalization object.",
+      "affected_results": [
+        "ChemLean.REGSOL.spinodal_pair",
+        "ChemLean.REGSOL.curvature_pos_iff_above_critical"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "convention",
+      "description_zh": "对 $W\\le0$ 仍定义 $T_c=W/(2R)$（可能为负或零），此时它没有临界温度的物理含义；工件用 `no_spinodal_of_nonpositive_interaction` 说明该情形下不存在旋节组成，从而不产生上临界分相点，避免把记号误读为结论。",
+      "description_en": "For $W\\le0$ the quantity $T_c=W/(2R)$ is still defined (possibly negative or zero) but has no physical meaning as a critical temperature; `no_spinodal_of_nonpositive_interaction` shows that no spinodal composition exists in that case, hence no upper critical demixing point, preventing the notation from being misread as a conclusion.",
+      "affected_results": [
+        "ChemLean.REGSOL.criticalTemperature",
+        "ChemLean.REGSOL.no_spinodal_of_nonpositive_interaction"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ChemLean.REGSOL.curvature_pos_iff_above_critical",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "模型 `M : Model` 由共享 kernel 的 `PhysicalConstants`（含 $R>0$）与常数 $W$ 组成；相互作用参数满足 $W>0$（显式假设 `hW`）。",
+      "温度 $T$ 为任意实数（不需要 $T>0$；分类本身已强制 $T>T_c>0$ 或非正值）。",
+      "组成变量限制在开区间 $(0,1)$，出现在 `HasPositiveCurvature` 的定义中。"
+    ],
+    "assumptions_en": [
+      "The model `M : Model` bundles the shared-kernel `PhysicalConstants` (with $R>0$) and a constant $W$; the interaction parameter satisfies $W>0$ (explicit hypothesis `hW`).",
+      "The temperature $T$ is an arbitrary real (no $T>0$ needed: the classification itself forces either $T>T_c>0$ or a non-positive value).",
+      "The composition variable ranges over the open interval $(0,1)$, as built into the definition of `HasPositiveCurvature`."
+    ],
+    "summary_zh": "对 $W>0$ 的二元 regular solution，曲率在 $(0,1)$ 上处处为正**当且仅当** $T>T_c=W/(2R)$；结合 `critical_temperature_exact`（$g''(1/2,T)=0\\iff T=T_c$）与 `spinodal_pair`（$0<T<T_c$ 时出现一对关于 $1/2$ 对称的旋节组成），即曲率在精确的上临界温度处变号。",
+    "summary_en": "For a binary regular solution with $W>0$ the curvature is positive everywhere on $(0,1)$ **if and only if** $T>T_c=W/(2R)$; together with `critical_temperature_exact` ($g''(1/2,T)=0\\iff T=T_c$) and `spinodal_pair` (for $0<T<T_c$ a symmetric pair of spinodal compositions about $1/2$ appears), the curvature changes sign at the exact upper critical temperature."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "$g(x,T)=RT[x\\ln x+(1-x)\\ln(1-x)]+Wx(1-x)$，$x\\in(0,1)$，$W$ 与 $R$ 单位相同。",
+      "card_statement_en": "$g(x,T)=RT[x\\ln x+(1-x)\\ln(1-x)]+Wx(1-x)$ with $x\\in(0,1)$ and $W$, $R$ in the same units.",
+      "lean_declaration": "ChemLean.REGSOL.mixingGibbs",
+      "mapping_zh": "`mixingGibbs` 逐项复制卡片公式：`idealMixing` 给出 $RT\\cdot$`entropyShape`，`interactionMixing` 给出 $Wx(1-x)$，$R$ 取自 `PhysicalConstants.R`。",
+      "mapping_en": "`mixingGibbs` reproduces the card's formula term by term: `idealMixing` gives $RT\\cdot$`entropyShape` and `interactionMixing` gives $Wx(1-x)$, with $R$ taken from `PhysicalConstants.R`."
+    },
+    {
+      "card_statement_zh": "$g''(x,T)=RT/[x(1-x)]-2W$。",
+      "card_statement_en": "$g''(x,T)=RT/[x(1-x)]-2W$.",
+      "lean_declaration": "ChemLean.REGSOL.curvature_formula",
+      "mapping_zh": "`curvature_formula` 证明 `(deriv^[2] (mixingGibbs M T)) x = curvature M T x`，其中 `curvature` 就是卡片的闭式；`curvature_formula_explicit` 给出不含辅助定义的纯表达式版本。该等式是**定理**而非定义。",
+      "mapping_en": "`curvature_formula` proves `(deriv^[2] (mixingGibbs M T)) x = curvature M T x`, where `curvature` is exactly the card's closed form; `curvature_formula_explicit` states the pure-expression version without auxiliary definitions. The identity is a **theorem**, not a definition."
+    },
+    {
+      "card_statement_zh": "若 $W>0$，上临界温度为 $T_c=W/(2R)$，临界组成为 $x_c=1/2$。",
+      "card_statement_en": "If $W>0$, the upper critical temperature is $T_c=W/(2R)$ and the critical composition is $x_c=1/2$.",
+      "lean_declaration": "ChemLean.REGSOL.critical_temperature_exact",
+      "mapping_zh": "`criticalTemperature` 定义为 $W/(2R)$，`criticalComposition` 定义为 $1/2$；`critical_temperature_exact` 证明 $g''(1/2,T)=0\\iff T=T_c$，`curvature_strict_min_at_critical_composition` 证明 $1/2$ 是唯一极小点，因此临界组成不依赖 $T$。",
+      "mapping_en": "`criticalTemperature` is defined as $W/(2R)$ and `criticalComposition` as $1/2$; `critical_temperature_exact` proves $g''(1/2,T)=0\\iff T=T_c$, and `curvature_strict_min_at_critical_composition` proves $1/2$ is the unique minimiser, so the critical composition is temperature independent."
+    },
+    {
+      "card_statement_zh": "$4RT-2W$ 是 $g''$ 在组成区间内的最小值（在 $x=1/2$ 处取到）。",
+      "card_statement_en": "$4RT-2W$ is the minimum of $g''$ over the composition interval (attained at $x=1/2$).",
+      "lean_declaration": "ChemLean.REGSOL.curvature_min_at_critical_composition",
+      "mapping_zh": "`curvature_min_at_critical_composition` 证明 $g''(x_c,T)\\le g''(x,T)$；`curvature_ge_four_mul` 给出显式下界 $4RT-2W\\le g''(x,T)$，`curvature_half` 给出端点值 $g''(1/2,T)=4RT-2W$。",
+      "mapping_en": "`curvature_min_at_critical_composition` proves $g''(x_c,T)\\le g''(x,T)$; `curvature_ge_four_mul` supplies the explicit lower bound $4RT-2W\\le g''(x,T)$ and `curvature_half` the endpoint value $g''(1/2,T)=4RT-2W$."
+    },
+    {
+      "card_statement_zh": "当 $T>T_c$ 时处处 $g''>0$，混合自由能严格凸。",
+      "card_statement_en": "For $T>T_c$ one has $g''>0$ everywhere and the mixing free energy is strictly convex.",
+      "lean_declaration": "ChemLean.REGSOL.strictConvex_of_above_critical",
+      "mapping_zh": "`curvature_pos_above_critical` 给出每点正性，`strictConvex_of_above_critical` 用 Mathlib 的 `strictConvexOn_of_deriv2_pos'` 把它升级为 `StrictlyConvexOn ℝ (Ioo 0 1) (mixingGibbs M T)`，即 `StrictlyConvexMixing M T`。",
+      "mapping_en": "`curvature_pos_above_critical` gives pointwise positivity and `strictConvex_of_above_critical` upgrades it, via Mathlib's `strictConvexOn_of_deriv2_pos'`, to `StrictlyConvexOn ℝ (Ioo 0 1) (mixingGibbs M T)`, i.e. `StrictlyConvexMixing M T`."
+    },
+    {
+      "card_statement_zh": "曲率在精确的上临界温度处变号；$W>0$ 时“曲率处处为正”与“$T>T_c$”等价。",
+      "card_statement_en": "The curvature changes sign at the exact upper critical temperature; for $W>0$, \"positive curvature everywhere\" is equivalent to \"$T>T_c$\".",
+      "lean_declaration": "ChemLean.REGSOL.curvature_pos_iff_above_critical",
+      "mapping_zh": "`curvature_pos_iff_above_critical` 证明 `HasPositiveCurvature M T ↔ criticalTemperature M < T`；反方向由 `curvature_neg_at_critical_composition_below` 提供（$T<T_c$ 时 $g''(1/2,T)<0$ 的负号见证）。",
+      "mapping_en": "`curvature_pos_iff_above_critical` proves `HasPositiveCurvature M T ↔ criticalTemperature M < T`; the opposite regime is witnessed by `curvature_neg_at_critical_composition_below` ($g''(1/2,T)<0$ for $T<T_c$)."
+    },
+    {
+      "card_statement_zh": "当 $0<T<T_c$ 时两个旋节点满足 $g''=0$，其组成为 $x_\\pm=[1\\pm\\sqrt{1-T/T_c}]/2$，关于 $1/2$ 对称。",
+      "card_statement_en": "For $0<T<T_c$ the two spinodal points satisfy $g''=0$ and have compositions $x_\\pm=[1\\pm\\sqrt{1-T/T_c}]/2$, symmetric about $1/2$.",
+      "lean_declaration": "ChemLean.REGSOL.spinodal_pair",
+      "mapping_zh": "`spinodalUpper`/`spinodalLower` 取卡片公式；`spinodal_pair` 证明两者都是 `IsSpinodalComposition`（在 $(0,1)$ 内且曲率为零）并满足 $x_-+x_+=1$；`spinodal_symmetric` 单独给出对称性。",
+      "mapping_en": "`spinodalUpper`/`spinodalLower` are the card's formulas; `spinodal_pair` proves both are `IsSpinodalComposition` (inside $(0,1)$ with vanishing curvature) and satisfy $x_-+x_+=1$; `spinodal_symmetric` records the symmetry separately."
+    },
+    {
+      "card_statement_zh": "若 $W\\le0$，任意 $T>0$ 下所有组成均有 $g''>0$，不产生上临界分相点。",
+      "card_statement_en": "If $W\\le0$, then for every $T>0$ all compositions have $g''>0$ and no upper critical demixing point arises.",
+      "lean_declaration": "ChemLean.REGSOL.no_spinodal_of_nonpositive_interaction",
+      "mapping_zh": "`curvature_pos_of_nonpos_interaction` 证明每点曲率为正；`no_spinodal_of_nonpositive_interaction` 由此排除任何 $g''=0$ 的组成，即不存在旋节组成（也就没有上临界分相点）；`main_nonpositive` 把两者组装成合取。",
+      "mapping_en": "`curvature_pos_of_nonpos_interaction` proves pointwise positivity; `no_spinodal_of_nonpositive_interaction` excludes any composition with $g''=0$, i.e. no spinodal composition (hence no upper critical demixing point); `main_nonpositive` bundles both into a conjunction."
+    },
+    {
+      "card_statement_zh": "模型假设随机混合、理想构型熵、$W$ 与组成和温度无关、分子大小相近。",
+      "card_statement_en": "The model assumes random mixing, ideal configurational entropy, a composition- and temperature-independent $W$, and comparable molecular sizes.",
+      "lean_declaration": "ChemLean.REGSOL.Model",
+      "mapping_zh": "`Model` 结构把 $W$ 存成无温度参数的实数，配合 `entropyShape` 与 `interactionMixing` 的固定定义，把上述模型假设固定在类型与定义层面；相应的不可检验性记入 `premise_gaps`。",
+      "mapping_en": "The `Model` structure stores $W$ as a real with no temperature argument, and the fixed definitions of `entropyShape` and `interactionMixing` pin the model assumptions at the level of types and definitions; their untestability is recorded in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "该模型不是 Flory–Huggins 聚合物熵模型，本身也不给出公切线双节点构造或非对称相图。",
+      "card_statement_en": "The model is not the polymer Flory–Huggins entropy model and does not by itself supply the common-tangent binodal construction or asymmetric phase diagrams.",
+      "lean_declaration": "ChemLean.REGSOL.main",
+      "mapping_zh": "工件严格限定在 $RT[x\\ln x+(1-x)\\ln(1-x)]+Wx(1-x)$：没有聚合物链长参数、没有 binodal 构造；`main` 只组装曲率判据与临界点，不涉及共存组成，与卡片 non-claims 一致。",
+      "mapping_en": "The artifact is confined to $RT[x\\ln x+(1-x)\\ln(1-x)]+Wx(1-x)$: no polymer chain-length parameter and no binodal construction; `main` assembles only the curvature criterion and the critical point, never coexistence compositions, matching the card's non-claims."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.REGSOL.unitModel_criticalTemperature",
+      "kind": "witness",
+      "detail_zh": "取 `unitConstants`（全部 kernel 常数 $=1$）与 $W=1$，`norm_num` 验证 $T_c=1/2$，说明临界温度公式可计算、模型类非空。",
+      "detail_en": "With `unitConstants` (all kernel constants $=1$) and $W=1$, `norm_num` verifies $T_c=1/2$, showing the critical-temperature formula is computable and the model class nonempty."
+    },
+    {
+      "check": "ChemLean.REGSOL.unitModel_curvature_hot",
+      "kind": "witness",
+      "detail_zh": "同一模型在 $T=1>T_c$ 的临界组成处给出 $g''=2>0$：高于 $T_c$ 的稳定侧具体可算。",
+      "detail_en": "The same model at $T=1>T_c$ gives $g''=2>0$ at the critical composition, so the stable side above $T_c$ is concretely computable."
+    },
+    {
+      "check": "ChemLean.REGSOL.unitModel_curvature_cold",
+      "kind": "witness",
+      "detail_zh": "同一模型在 $T=2/5<T_c$ 的临界组成处给出 $g''=-2/5<0$：低于 $T_c$ 的不稳定侧具体可算，且与 $T_c$ 的符号翻转在数值上可见。",
+      "detail_en": "The same model at $T=2/5<T_c$ gives $g''=-2/5<0$ at the critical composition: the unstable side below $T_c$ is concretely computable and the sign flip at $T_c$ is numerically visible."
+    },
+    {
+      "check": "ChemLean.REGSOL.unitModel_spinodal_symmetric",
+      "kind": "witness",
+      "detail_zh": "把 `spinodal_symmetric` 实例化到 $T=2/5<T_c$，得到 $x_-+x_+=1$ 的具体对称关系，说明旋节对不是空定义。",
+      "detail_en": "Instantiating `spinodal_symmetric` at $T=2/5<T_c$ yields the concrete symmetry $x_-+x_+=1$, showing the spinodal pair is not a vacuous definition."
+    }
+  ],
+  "kernel_gaps": []
+}
