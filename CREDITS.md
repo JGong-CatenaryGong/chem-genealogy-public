@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `eb1a3091d1b4bbd7054762d23d2c590a96be6095`
-- Generated from commit date: `2026-12-11T16:54:46+08:00`
+- Source commit: `a8e63917f163201c23725405392f1d2cf5d3d96b`
+- Generated from commit date: `2026-12-11T16:55:08+08:00`
 - Theories: 224
 - Accepted submissions: 178
-- Accepted relation packages: 66
+- Accepted relation packages: 67
 
 ## Trust and verification
 
@@ -2035,6 +2035,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_74486593b7a53db8867cf987` | `TH-000033` ↔ `TH-000032` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode unknown` | mismatch |
 | `sub_2d60d9d123502035104db846` | `TH-000033` ↔ `TH-000038` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 | `sub_a57f0b2375893e666044206d` | `TH-000033` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
+| `sub_b330b1cac943e7494673e487` | `TH-000038` ↔ `TH-000039` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `other 19.4.11` | mismatch |
 | `sub_ea3463f034643c8bfd2753c0` | `TH-000038` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_b784c0d89aa60adc51022150` | `TH-000038` ↔ `TH-000166` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 | `sub_71044642e82a77356660bb43` | `TH-000039` ↔ `TH-000100` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `hy4` | `opencode 2.4.5` | mismatch |
