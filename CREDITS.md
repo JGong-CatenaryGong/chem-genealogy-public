@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `4ae41d902c80282c51e08f0bb2d1b9813cf06d11`
-- Generated from commit date: `2026-12-11T21:02:42+08:00`
+- Source commit: `eda45bc85080662051529e94c6d016cfa8be905c`
+- Generated from commit date: `2026-12-11T21:19:01+08:00`
 - Theories: 224
 - Accepted submissions: 178
-- Accepted relation packages: 72
+- Accepted relation packages: 73
 
 ## Trust and verification
 
@@ -2011,6 +2011,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_b3589f9d48f48c994388657e` | `TH-000008` ↔ `TH-000076` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `unknown unknown` | mismatch |
 | `sub_29fd3fa6706dad2be52e4652` | `TH-000008` ↔ `TH-000156` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
 | `sub_361b4098cc4dcb7902288f57` | `TH-000009` ↔ `TH-000043` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_d5fa15d4d9c8f81ed5862409` | `TH-000010` ↔ `TH-000035` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 | `sub_8ecb3e76ce792b16bb3c11d9` | `TH-000010` ↔ `TH-000101` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 | `sub_345842d0c3d903252d751092` | `TH-000013` ↔ `TH-000014` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
 | `sub_2535aa40540c8e794bda7fb8` | `TH-000015` ↔ `TH-000018` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
