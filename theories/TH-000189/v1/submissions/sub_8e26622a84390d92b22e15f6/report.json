@@ -1,0 +1,166 @@
+{
+  "theory_no": "TH-000189",
+  "theory_version": 1,
+  "statement_hash": "b9f05f6e3de4dc0fca02da85ae8a931cc65d2879d0bd7859563920d3bfbfe516",
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "卡片把重均摩尔质量写作 $M_w$ 并断言 $\\mathcal{D}=M_w/M_n=\\mathbb E[X^2]/\\mathbb E[X]^2$。第二个等号依赖于重均的定义（质量分数 $w_i\\propto n_iM_i$，故 $M_w=\\sum_i w_iM_i/\\sum_i w_i=M_n\\,\\mathbb E[X^2]/\\mathbb E[X]$），卡片未给出这一步推导。",
+      "description_en": "The card writes the weight-average molar mass as $M_w$ and asserts $\\mathcal{D}=M_w/M_n=\\mathbb E[X^2]/\\mathbb E[X]^2$. The second equality relies on the weight-fraction definition ($w_i\\propto n_iM_i$, hence $M_w=\\sum_i w_iM_i/\\sum_i w_i=M_n\\,\\mathbb E[X^2]/\\mathbb E[X]$), which the card does not derive.",
+      "affected_results": ["ChemLean.SZD.weightAverageMass", "ChemLean.SZD.dispersity_eq", "ChemLean.SZD.dispersityOfMoments_eq"],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片给出 $f_k(x)=k^kx^{k-1}e^{-kx}/\\Gamma(k)$（$x>0$）并把 $\\mathbb E$ 定义为该密度下的期望，但未说明该表达式在 $x\\le 0$ 上的取值。本工件把 `ChemLean.SZD.numberDensity` 定义在全体实数上，所有期望都取 `Set.Ioi 0` 上的集合积分，因此 $x\\le0$ 处的取值不进入任何结论。",
+      "description_en": "The card gives $f_k(x)=k^kx^{k-1}e^{-kx}/\\Gamma(k)$ for $x>0$ and defines $\\mathbb E$ as the expectation under that density, but says nothing about $x\\le 0$. This artifact defines `ChemLean.SZD.numberDensity` on all of $\\mathbb R$ and takes every expectation as a set integral over `Set.Ioi 0`, so values at $x\\le0$ enter no conclusion.",
+      "affected_results": ["ChemLean.SZD.numberDensity", "ChemLean.SZD.moment"],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片把 $r>-k$ 作为矩公式的适用域；$r\\le -k$ 时积分发散，Lean 中 `ChemLean.SZD.moment` 会取零值。所有涉及矩的定理都显式带有 `-k < r`（或 $r\\in\\{0,1,2\\}$ 的显式正性条件）。",
+      "description_en": "The card restricts the moment formula to $r>-k$; for $r\\le -k$ the integral diverges and `ChemLean.SZD.moment` silently takes Lean's junk value. Every moment theorem therefore carries an explicit `-k < r` hypothesis (or an explicit positivity hypothesis when $r\\in\\{0,1,2\\}$).",
+      "affected_results": ["ChemLean.SZD.moment_formula", "ChemLean.SZD.moment_one", "ChemLean.SZD.moment_two"],
+      "resolution": "conditional"
+    }
+  ],
+  "main_result": {
+    "declaration": "ChemLean.SZD.moment_formula",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`k` 为形状参数且 `0 < k`（即 $k>0$）。",
+      "矩阶 `r` 满足 `-k < r`，保证 $\\int_0^\\infty x^{k+r-1}e^{-kx}\\,dx$ 收敛。"
+    ],
+    "assumptions_en": [
+      "`k` is the shape parameter with `0 < k`, i.e. $k>0$.",
+      "The moment order `r` satisfies `-k < r`, which makes $\\int_0^\\infty x^{k+r-1}e^{-kx}\\,dx$ converge."
+    ],
+    "summary_zh": "在数量分数约定下，Schulz–Zimm 密度的 $r$ 阶矩满足 $\\mathbb E[X^r]=\\Gamma(k+r)/(k^r\\Gamma(k))$（$r>-k$）。证明把它化归为 Mathlib 的 Gamma 积分 $\\int_0^\\infty t^{a-1}e^{-rt}\\,dt=(1/r)^a\\Gamma(a)$，并用 $x^r x^{k-1}=x^{k+r-1}$ 与换元留下的标度因子 $k^k(1/k)^{k+r}=k^{-r}$ 完成代数。取 $r=0,1,2$ 得到归一化、$\\mathbb E[X]=1$、$\\mathbb E[X^2]=(k+1)/k$，进而 $\\operatorname{Var}(X)=1/k$、$\\mathcal{D}=1+1/k$ 及 $k\\to\\infty$ 时 $\\mathcal{D}\\to1$。",
+    "summary_en": "In the number-fraction convention the $r$-th moment of the Schulz–Zimm density is $\\mathbb E[X^r]=\\Gamma(k+r)/(k^r\\Gamma(k))$ for $r>-k$. The proof reduces it to Mathlib's Gamma integral $\\int_0^\\infty t^{a-1}e^{-rt}\\,dt=(1/r)^a\\Gamma(a)$ and closes the algebra with $x^r x^{k-1}=x^{k+r-1}$ and the substitution factor $k^k(1/k)^{k+r}=k^{-r}$. Specializing $r=0,1,2$ yields normalization, $\\mathbb E[X]=1$, $\\mathbb E[X^2]=(k+1)/k$, hence $\\operatorname{Var}(X)=1/k$, $\\mathcal{D}=1+1/k$, and $\\mathcal{D}\\to1$ as $k\\to\\infty$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "$f_k(x)=k^kx^{k-1}e^{-kx}/\\Gamma(k)$，$\\Gamma(k)=\\int_0^\\infty u^{k-1}e^{-u}du$。",
+      "card_statement_en": "$f_k(x)=k^kx^{k-1}e^{-kx}/\\Gamma(k)$ with $\\Gamma(k)=\\int_0^\\infty u^{k-1}e^{-u}du$.",
+      "lean_declaration": "ChemLean.SZD.numberDensity",
+      "mapping_zh": "`ChemLean.SZD.numberDensity k x := k ^ k / Real.Gamma k * x ^ (k - 1) * Real.exp (-(k * x))`，其中 `Real.Gamma` 就是 Mathlib 的 Gamma 函数（与卡片定义的 $\\int_0^\\infty u^{k-1}e^{-u}du$ 一致，见 `Real.Gamma_eq_integral`）。",
+      "mapping_en": "`ChemLean.SZD.numberDensity k x := k ^ k / Real.Gamma k * x ^ (k - 1) * Real.exp (-(k * x))`, where `Real.Gamma` is Mathlib's Gamma function (matching the card's $\\int_0^\\infty u^{k-1}e^{-u}du$, cf. `Real.Gamma_eq_integral`)."
+    },
+    {
+      "card_statement_zh": "$\\int_0^\\infty f_k(x)dx=1$。",
+      "card_statement_en": "$\\int_0^\\infty f_k(x)dx=1$.",
+      "lean_declaration": "ChemLean.SZD.numberDensity_integral_eq_one",
+      "mapping_zh": "`∀ k, 0 < k → ∫ x in Set.Ioi 0, numberDensity k x = 1`，由矩公式在 $r=0$ 处（$k^0=1$、$\\Gamma(k)/\\Gamma(k)=1$）得到。",
+      "mapping_en": "`∀ k, 0 < k → ∫ x in Set.Ioi 0, numberDensity k x = 1`, obtained from the moment formula at $r=0$ ($k^0=1$ and $\\Gamma(k)/\\Gamma(k)=1$)."
+    },
+    {
+      "card_statement_zh": "$\\mathbb E[X^r]=\\Gamma(k+r)/[k^r\\Gamma(k)]$（$r>-k$）。",
+      "card_statement_en": "$\\mathbb E[X^r]=\\Gamma(k+r)/[k^r\\Gamma(k)]$ for $r>-k$.",
+      "lean_declaration": "ChemLean.SZD.moment_formula",
+      "mapping_zh": "`∀ k r, 0 < k → -k < r → moment k r = Real.Gamma (k + r) / (k ^ r * Real.Gamma k)`，`moment k r` 即 $\\int_0^\\infty x^rf_k(x)dx$。",
+      "mapping_en": "`∀ k r, 0 < k → -k < r → moment k r = Real.Gamma (k + r) / (k ^ r * Real.Gamma k)`, where `moment k r` is $\\int_0^\\infty x^rf_k(x)dx$."
+    },
+    {
+      "card_statement_zh": "$\\mathbb E[X]=1$，$\\operatorname{Var}(X)=1/k$，$\\mathbb E[X^2]=(k+1)/k$。",
+      "card_statement_en": "$\\mathbb E[X]=1$, $\\operatorname{Var}(X)=1/k$, $\\mathbb E[X^2]=(k+1)/k$.",
+      "lean_declaration": "ChemLean.SZD.moment_one",
+      "mapping_zh": "三个结论分别是 `ChemLean.SZD.moment_one`（`moment k 1 = 1`）、`ChemLean.SZD.moment_two`（`moment k 2 = (k + 1) / k`）与 `ChemLean.SZD.variance_eq`（`variance k = 1 / k`，`variance` 定义为 `moment k 2 - (moment k 1) ^ 2`）。",
+      "mapping_en": "The three claims are `ChemLean.SZD.moment_one` (`moment k 1 = 1`), `ChemLean.SZD.moment_two` (`moment k 2 = (k + 1) / k`) and `ChemLean.SZD.variance_eq` (`variance k = 1 / k`, with `variance` defined as `moment k 2 - (moment k 1) ^ 2`)."
+    },
+    {
+      "card_statement_zh": "$\\mathcal{D}=M_w/M_n=\\mathbb E[X^2]/\\mathbb E[X]^2=1+1/k$。",
+      "card_statement_en": "$\\mathcal{D}=M_w/M_n=\\mathbb E[X^2]/\\mathbb E[X]^2=1+1/k$.",
+      "lean_declaration": "ChemLean.SZD.dispersity_eq",
+      "mapping_zh": "`∀ Mn k, 0 < Mn → 0 < k → dispersity Mn k = 1 + 1 / k`，其中 `dispersity Mn k = weightAverageMass Mn k / Mn`、`weightAverageMass Mn k = Mn * (moment k 2 / moment k 1)`；矩比形式由 `ChemLean.SZD.dispersityOfMoments_eq` 与 `ChemLean.SZD.dispersity_eq_dispersityOfMoments` 给出。",
+      "mapping_en": "`∀ Mn k, 0 < Mn → 0 < k → dispersity Mn k = 1 + 1 / k`, where `dispersity Mn k = weightAverageMass Mn k / Mn` and `weightAverageMass Mn k = Mn * (moment k 2 / moment k 1)`; the moment-ratio form is supplied by `ChemLean.SZD.dispersityOfMoments_eq` and `ChemLean.SZD.dispersity_eq_dispersityOfMoments`."
+    },
+    {
+      "card_statement_zh": "$k\\to\\infty$ 时 $\\mathcal{D}\\to1$。",
+      "card_statement_en": "$\\mathcal{D}\\to1$ as $k\\to\\infty$.",
+      "lean_declaration": "ChemLean.SZD.dispersity_tendsto_one",
+      "mapping_zh": "`∀ Mn, 0 < Mn → Tendsto (fun k : ℝ => dispersity Mn k) atTop (nhds 1)`，由 $1+1/k\\to1$ 与最终等式得到。",
+      "mapping_en": "`∀ Mn, 0 < Mn → Tendsto (fun k : ℝ => dispersity Mn k) atTop (nhds 1)`, from $1+1/k\\to1$ and eventual equality."
+    },
+    {
+      "card_statement_zh": "质量分数密度 $w_k(x)=xf_k(x)$ 由 $\\mathbb E[X]=1$ 归一化。",
+      "card_statement_en": "The mass-fraction density $w_k(x)=xf_k(x)$ is normalized because $\\mathbb E[X]=1$.",
+      "lean_declaration": "ChemLean.SZD.massDensity_integral_eq_one",
+      "mapping_zh": "`∀ k, 0 < k → ∫ x in Set.Ioi 0, massDensity k x = 1`，证明把该积分识别为 `moment k 1` 再用 `ChemLean.SZD.moment_one`。",
+      "mapping_en": "`∀ k, 0 < k → ∫ x in Set.Ioi 0, massDensity k x = 1`; the proof identifies the integral with `moment k 1` and applies `ChemLean.SZD.moment_one`."
+    },
+    {
+      "card_statement_zh": "在缺少因子 $x$ 时，不能把数量分数密度与质量分数密度混用。",
+      "card_statement_en": "The density convention must not be interchanged with the mass-fraction density without the factor $x$.",
+      "lean_declaration": "ChemLean.SZD.numberDensity_lt_massDensity",
+      "mapping_zh": "`∀ k x, 0 < k → 1 < x → numberDensity k x < massDensity k x`，并由 `ChemLean.SZD.massDensity_ne_numberDensity` 给出不等形式。",
+      "mapping_en": "`∀ k x, 0 < k → 1 < x → numberDensity k x < massDensity k x`, with the inequality form `ChemLean.SZD.massDensity_ne_numberDensity`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.SZD.moment_formula",
+      "kind": "proof_inspection",
+      "detail_zh": "主定理的证明不是定义展开：它调用 Mathlib 的 `Real.integral_rpow_mul_exp_neg_mul_Ioi` 完成一次真实的 Gamma 积分，并用 `Real.rpow_add`、`Real.rpow_neg` 与域运算完成换元代数。把 `numberDensity` 换成任意函数后该等式不成立，因此结论有实质内容。",
+      "detail_en": "The proof is not a definitional unfolding: it invokes Mathlib's `Real.integral_rpow_mul_exp_neg_mul_Ioi` to evaluate a genuine Gamma integral and closes the substitution algebra with `Real.rpow_add`, `Real.rpow_neg` and field arithmetic. Replacing `numberDensity` by an arbitrary function breaks the identity, so the claim is substantive."
+    },
+    {
+      "check": "ChemLean.SZD.dispersity_at_one",
+      "kind": "concrete_instance",
+      "detail_zh": "`k = 1` 时 `dispersity 1 1 = 2`，`k = 4` 时 `dispersity 1 4 = 5/4`（`ChemLean.SZD.dispersity_at_four`）；另有 `ChemLean.SZD.moment_two_at_two`（`moment 2 2 = 3/2`）与 `ChemLean.SZD.variance_at_four`（`variance 4 = 1/4`）。这些闭式数值实例只有在矩公式被真正求值时才可证，可排除空洞的形式化。",
+      "detail_en": "`dispersity 1 1 = 2` at `k = 1` and `dispersity 1 4 = 5/4` at `k = 4` (`ChemLean.SZD.dispersity_at_four`), plus `ChemLean.SZD.moment_two_at_two` (`moment 2 2 = 3/2`) and `ChemLean.SZD.variance_at_four` (`variance 4 = 1/4`). These closed numerical instances can only be proved by actually evaluating the moment formula, ruling out a vacuous formalization."
+    },
+    {
+      "check": "ChemLean.SZD.one_lt_dispersity",
+      "kind": "consistency",
+      "detail_zh": "`∀ Mn k, 0 < Mn → 0 < k → 1 < dispersity Mn k` 表明对每个有限的形状参数 $k$，$\\mathcal{D}$ 严格大于 1；而 `ChemLean.SZD.dispersity_tendsto_one` 表明 $\\mathcal{D}\\to1$ 只在 $k\\to\\infty$ 的极限意义上成立。两者共同排除“分散度恒等于 1”的退化读法。",
+      "detail_en": "`∀ Mn k, 0 < Mn → 0 < k → 1 < dispersity Mn k` shows $\\mathcal{D}$ is strictly larger than one for every finite shape parameter, while `ChemLean.SZD.dispersity_tendsto_one` shows $\\mathcal{D}\\to1$ only in the limit $k\\to\\infty$. Together they exclude the degenerate reading in which the dispersity is identically one."
+    },
+    {
+      "check": "ChemLean.SZD.main",
+      "kind": "bundled_statement",
+      "detail_zh": "`ChemLean.SZD.main : MainStatement` 把卡片九条结论（归一化、矩公式、$\\mathbb E[X]=1$、$\\mathbb E[X^2]$、方差、分散度、极限、质量分数归一化、因子 $x$）打包为一个定理，其中每一项都由独立的定理证明，没有任何一项由 `rfl` 或定义展开得到。",
+      "detail_en": "`ChemLean.SZD.main : MainStatement` bundles the nine card claims (normalization, moment formula, $\\mathbb E[X]=1$, $\\mathbb E[X^2]$, variance, dispersity, limit, mass-fraction normalization, factor $x$) into one theorem, each discharged by a separate theorem and none of them by `rfl` or definitional unfolding."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "molar_mass_dimension",
+      "concept_zh": "摩尔质量量纲 $MN^{-1}$（$\\mathrm{kg\\,mol^{-1}}$）：`ChemLean.Kernel.Dimensions` 提供了 `Dimension.molarVolume`、`Dimension.molarEnergy`、`Dimension.molarEntropy`、`Dimension.molarCharge` 等“每摩尔量”的派生量纲，但没有摩尔质量本身。本工件在 `ChemLean.SZD.molarMassDim` 中本地定义为 `Dimension.mass - Dimension.amount`，并证明其等于 `{M := 1, N := -1}` 以及两个摩尔质量之比为 `Dimension.dimensionless`。",
+      "concept_en": "The molar-mass dimension $MN^{-1}$ ($\\mathrm{kg\\,mol^{-1}}$): `ChemLean.Kernel.Dimensions` provides `Dimension.molarVolume`, `Dimension.molarEnergy`, `Dimension.molarEntropy` and `Dimension.molarCharge`, but not molar mass itself. This artifact defines it locally as `ChemLean.SZD.molarMassDim := Dimension.mass - Dimension.amount` and proves it equals `{M := 1, N := -1}`, together with the dimensionless-ness of a ratio of two molar masses.",
+      "signature": "ChemLean.SZD.molarMassDim : Dimension, ChemLean.SZD.molarMassDim_eq : molarMassDim = {M := 1, N := -1}, ChemLean.SZD.molarMassDim_sub_self : molarMassDim - molarMassDim = Dimension.dimensionless",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision_zh": "把重均摩尔质量定义为 `weightAverageMass Mn k = Mn * (moment k 2 / moment k 1)`，从而 $M_w/M_n=\\mathbb E[X^2]/\\mathbb E[X]$ 是定义，而卡片断言的第二个等号 $=\\mathbb E[X^2]/\\mathbb E[X]^2$ 由 `ChemLean.SZD.moment_one` 提供。",
+      "decision_en": "The weight-average molar mass is defined as `weightAverageMass Mn k = Mn * (moment k 2 / moment k 1)`, so $M_w/M_n=\\mathbb E[X^2]/\\mathbb E[X]$ is definitional while the card's further equality $=\\mathbb E[X^2]/\\mathbb E[X]^2$ is supplied by `ChemLean.SZD.moment_one`."
+    },
+    {
+      "decision_zh": "密度定义在全体实数上而不加 $x>0$ 的分段，所有期望都取 `Set.Ioi 0` 上的集合积分；这样避免在定义里隐藏前提，同时使 $\\int_0^\\infty$ 与 Lean 的集合积分一一对应。",
+      "decision_en": "Densities are defined on all of $\\mathbb R$ without an $x>0$ case split, and every expectation is a set integral over `Set.Ioi 0`. This avoids hiding hypotheses inside definitions and matches $\\int_0^\\infty$ with Lean's set integral."
+    },
+    {
+      "decision_zh": "同时提供两种分散度定义：`dispersityOfMoments`（纯矩比 $\\mathbb E[X^2]/\\mathbb E[X]^2$）与 `dispersity`（$M_w/M_n$，带摩尔质量量纲），并用 `ChemLean.SZD.dispersity_eq_dispersityOfMoments` 证明二者一致。",
+      "decision_en": "Two dispersity definitions are provided: `dispersityOfMoments` (the pure moment ratio $\\mathbb E[X^2]/\\mathbb E[X]^2$) and `dispersity` ($M_w/M_n$, carrying the molar-mass dimension), shown to agree by `ChemLean.SZD.dispersity_eq_dispersityOfMoments`."
+    }
+  ],
+  "units_conventions": [
+    {
+      "units_conventions_zh": "形状参数 $k$ 无量纲；相对链长 $X=M/M_n$ 无量纲；$M_n$ 与 $M_w$ 以 $\\mathrm{kg\\,mol^{-1}}$ 计（量纲 `Dimension.mass - Dimension.amount`）；密度 $f_k$ 与 $w_k$ 的量纲是 $X^{-1}$（无量纲自变量上的概率密度）；矩 $\\mathbb E[X^r]$ 的量纲是 $X^{r}$。",
+      "units_conventions_en": "The shape parameter $k$ is dimensionless; the relative chain length $X=M/M_n$ is dimensionless; $M_n$ and $M_w$ are measured in $\\mathrm{kg\\,mol^{-1}}$ (dimension `Dimension.mass - Dimension.amount`); the densities $f_k$ and $w_k$ carry dimension $X^{-1}$ (probability densities over a dimensionless variable); the moments $\\mathbb E[X^r]$ carry dimension $X^{r}$."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "本工件只处理理想连续 Gamma 集合：不涉及离散链长、特定聚合机理（如自由基聚合的链转移）、或对实验分布的拟合优度。这与卡片 `non_claims` 一致。",
+      "limitation_en": "Only the ideal continuous Gamma ensemble is treated: discrete chain lengths, specific polymerization mechanisms (e.g. chain transfer in radical polymerization) and goodness-of-fit to experimental distributions are out of scope, in agreement with the card's `non_claims`."
+    },
+    {
+      "limitation_zh": "矩公式只对 $r>-k$ 陈述；超出该范围时 `ChemLean.SZD.moment` 取 Lean 的零值，不承载数学含义，定理也不对此作任何断言。",
+      "limitation_en": "The moment formula is stated only for $r>-k$; outside that range `ChemLean.SZD.moment` takes Lean's junk value and carries no mathematical meaning, and no theorem asserts anything about it."
+    }
+  ]
+}
