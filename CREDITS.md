@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `684741d2b3e50f0c5fee8033b2b6a43ad9f91aec`
-- Generated from commit date: `2026-12-11T16:45:04+08:00`
+- Source commit: `eb1a3091d1b4bbd7054762d23d2c590a96be6095`
+- Generated from commit date: `2026-12-11T16:54:46+08:00`
 - Theories: 224
 - Accepted submissions: 178
-- Accepted relation packages: 65
+- Accepted relation packages: 66
 
 ## Trust and verification
 
@@ -2008,6 +2008,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_9860dc10c7fe4c9e77eecdef` | `TH-000006` ↔ `TH-000124` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_9bb560f2e4e66c30fcce9c51` | `TH-000007` ↔ `TH-000012` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 | `sub_b3589f9d48f48c994388657e` | `TH-000008` ↔ `TH-000076` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `unknown unknown` | mismatch |
+| `sub_29fd3fa6706dad2be52e4652` | `TH-000008` ↔ `TH-000156` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
 | `sub_361b4098cc4dcb7902288f57` | `TH-000009` ↔ `TH-000043` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_8ecb3e76ce792b16bb3c11d9` | `TH-000010` ↔ `TH-000101` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 | `sub_345842d0c3d903252d751092` | `TH-000013` ↔ `TH-000014` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi unknown` | mismatch |
