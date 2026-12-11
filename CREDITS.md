@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `635d7ac291848a4600375f172e96aa73ca8d484f`
-- Generated from commit date: `2026-12-12T02:58:54+08:00`
-- Theories: 224
-- Accepted submissions: 178
+- Source commit: `8370df582acde27868b4c213327eadeeb5a3dcc3`
+- Generated from commit date: `2026-12-12T04:56:20+08:00`
+- Theories: 225
+- Accepted submissions: 179
 - Accepted relation packages: 76
 
 ## Trust and verification
@@ -1576,6 +1576,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c875feb483735a8d4fb67ca6` | lovelytoady · @toady · GitHub @lovelytoady | `doubao` | `other unknown` | mismatch |
+
+### TH-000182 · 平衡蒸气压的Kelvin曲率方程
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_dd7da95c737febbade9b5bea` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000189 · Schulz–Zimm链长分布与分散度
 
