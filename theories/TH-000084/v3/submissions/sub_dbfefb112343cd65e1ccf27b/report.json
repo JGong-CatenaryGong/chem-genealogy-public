@@ -1,0 +1,446 @@
+{
+ "theory_no": "TH-000084",
+ "theory_version": 3,
+ "task_id": "job_3eed56c5bc148f57596d093f",
+ "formalization_kind": "substantive",
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片只说本征函数是归一化的（`Ĥ ψ_n = E_n ψ_n`），没有说明不同本征函数彼此正交。Parseval 恒等式`‖∑_n a_n ψ_n‖² = ∑_n |a_n|²` 与系数公式 `⟪ψ_n, Ψ⟫ = a_n` 都需要正交性，因此形式化把 `{ψ_n}` 取为正交归一族（结构字段 `SpectralSystem.eigenfunction_orthogonal`）。对厄米 `Ĥ`，不同本征值的本征函数自动正交，同一简并能级内可经 Gram–Schmidt 选取正交本征函数；但本工件不形式化厄米性，所有定理都以 `S : SpectralSystem H` 为显式前提，结论对该前提是条件性的。",
+   "description_en": "The card only says that the eigenfunctions are normalized (`Ĥ ψ_n = E_n ψ_n`); it does not state that distinct eigenfunctions are mutually orthogonal. Parseval's identity `‖∑_n a_n ψ_n‖² = ∑_n |a_n|²` and the coefficient formula `⟪ψ_n, Ψ⟫ = a_n` both need orthogonality, so the formalization takes `{ψ_n}` to be an orthonormal family (structure field `SpectralSystem.eigenfunction_orthogonal`). For a Hermitian `Ĥ`, eigenfunctions with distinct eigenvalues are automatically orthogonal and orthogonal eigenfunctions can be chosen within a degenerate level by Gram–Schmidt; Hermiticity is not formalized here, every theorem takes `S : SpectralSystem H` as an explicit premise, and the conclusions are conditional on it.",
+   "affected_results": [
+    "ChemLean.ITSP.imaginaryTimeState_zero",
+    "ChemLean.ITSP.amplitude_formula",
+    "ChemLean.ITSP.eigenfunction_eigen",
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution",
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution_of_diagonal",
+    "ChemLean.ITSP.reference_energy_rescales",
+    "ChemLean.ITSP.reference_energy_independence",
+    "ChemLean.ITSP.excited_amplitude_ratio_formula",
+    "ChemLean.ITSP.excited_amplitude_ratio_tendsto_zero",
+    "ChemLean.ITSP.ground_state_projection_limit",
+    "ChemLean.ITSP.ground_state_projection_limit_of_orthonormal",
+    "ChemLean.ITSP.normalizedState_approaches_ground_state",
+    "ChemLean.ITSP.ground_component_projection_limit",
+    "ChemLean.ITSP.ground_manifold_projection_limit",
+    "ChemLean.ITSP.degenerate_ground_projection_limit",
+    "ChemLean.ITSP.ground_manifold_projection_approaches_ground_state"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片按 `n = 0, 1, 2, …` 展开并写出 `E_0 < E_1 ≤ E_2 ≤ ⋯`，这隐含 `Ĥ` 的谱是纯点谱（可数、离散、下有界），且本征函数族对初态完备：初态落在 `{ψ_n}` 的闭张成中，没有落在连续谱或 `{ψ_n}` 的正交补上的分量——这种分量不随 `τ` 衰减，归一化态一般不会趋于基态。形式化把展开系数 `c : ℕ → ℂ` 作为原始数据，并用展开式直接*定义*初态 `Ψ(0) = ∑' n, c n • ψ_n`（`imaginaryTimeState_zero`），从而把完备性内置于模型。无界自伴算符的谱定理、连续谱或嵌入本征值的情形未形式化。",
+   "description_en": "The card expands in `n = 0, 1, 2, …` and writes `E_0 < E_1 ≤ E_2 ≤ ⋯`, which presupposes that the spectrum of `Ĥ` is purely point spectrum (countable, discrete, bounded below) and that the eigenfunctions are complete for the initial state: the initial state lies in the closed span of `{ψ_n}`, with no component in a continuous spectrum or in the orthogonal complement of `{ψ_n}` — such a component does not decay and in general the normalized state would not approach the ground state. The formalization takes the expansion coefficients `c : ℕ → ℂ` as primitive data and *defines* the initial state by the expansion `Ψ(0) = ∑' n, c n • ψ_n` (`imaginaryTimeState_zero`), thereby building completeness into the model. The spectral theorem for unbounded self-adjoint operators, continuous spectra and embedded eigenvalues are not formalized.",
+   "affected_results": [
+    "ChemLean.ITSP.imaginaryTimeState_zero",
+    "ChemLean.ITSP.amplitude_formula",
+    "ChemLean.ITSP.eigenfunction_eigen",
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution",
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution_of_diagonal",
+    "ChemLean.ITSP.reference_energy_rescales",
+    "ChemLean.ITSP.reference_energy_independence",
+    "ChemLean.ITSP.excited_amplitude_ratio_formula",
+    "ChemLean.ITSP.excited_amplitude_ratio_tendsto_zero",
+    "ChemLean.ITSP.ground_state_projection_limit",
+    "ChemLean.ITSP.ground_state_projection_limit_of_orthonormal",
+    "ChemLean.ITSP.normalizedState_approaches_ground_state",
+    "ChemLean.ITSP.ground_component_projection_limit",
+    "ChemLean.ITSP.ground_manifold_projection_limit",
+    "ChemLean.ITSP.degenerate_ground_projection_limit",
+    "ChemLean.ITSP.ground_manifold_projection_approaches_ground_state"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "卡片由展开式直接推进 `∂Ψ/∂τ = -(Ĥ - V_ref) Ψ`，这用到 `Ĥ` 逐项作用于本征函数展开：`Ĥ (∑_n a_n ψ_n) = ∑_n (E_n a_n) ψ_n`（只要两级数都收敛），即 `Ĥ` 是由谱数据确定的线性算符。形式化把它作为结构 `Hamiltonian S` 的唯一非平凡字段 `diag`（另加线性性 `op : H →ₗ[ℂ] H`），并导出 `Ĥ ψ_n = E_n ψ_n`（`eigenfunction_eigen`）；`imaginaryTimeState_solves_evolution_of_diagonal` 是非打包的版本。自伴性与 `Ĥ` 的定义域未形式化：`op` 是 `H` 上的全定义线性算符，不携带定义域信息；无界能梯的对角算子 `(Ĥ x)_n = E_n x_n`（如 `E_n = n`）并不处处有定义，因此本工件用来构造具体 Hamiltonian 的 `diagOp` 要求 `|E_n| ≤ 1`，演化方程的具体检查使用有界能梯。无界能梯下 `Ĥ` 的严格处理需要谱定理中的无界自伴算符及其定义域，超出本工件范围。",
+   "description_en": "The card passes directly from the expansion to `∂Ψ/∂τ = -(Ĥ - V_ref) Ψ`, which uses that `Ĥ` acts term by term on eigenfunction expansions: `Ĥ (∑_n a_n ψ_n) = ∑_n (E_n a_n) ψ_n` whenever both series converge, i.e. `Ĥ` is the linear operator determined by the spectral data. The formalization makes this the only non-trivial field `diag` of the structure `Hamiltonian S` (together with linearity `op : H →ₗ[ℂ] H`) and derives `Ĥ ψ_n = E_n ψ_n` (`eigenfunction_eigen`); `imaginaryTimeState_solves_evolution_of_diagonal` is the unpacked version. Self-adjointness and the domain of `Ĥ` are not formalized: `op` is a total linear operator on `H` carrying no domain information; for an unbounded ladder the diagonal operator `(Ĥ x)_n = E_n x_n` (e.g. `E_n = n`) is not everywhere defined, so `diagOp`, by which this artifact builds concrete Hamiltonians, requires `|E_n| ≤ 1`, and the concrete checks of the evolution equation use bounded ladders. A rigorous treatment of `Ĥ` for unbounded ladders needs unbounded self-adjoint operators and their domains from the spectral theorem, which is beyond the scope of this artifact.",
+   "affected_results": [
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution",
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution_of_diagonal",
+    "ChemLean.ITSP.eigenfunction_eigen",
+    "ChemLean.ITSP.normalizedState_approaches_ground_state",
+    "ChemLean.ITSP.Hamiltonian_groundComponent",
+    "ChemLean.ITSP.ground_manifold_projection_approaches_ground_state",
+    "ChemLean.ITSP.Examples.SB_hasDerivAt_one",
+    "ChemLean.ITSP.Examples.SE_approaches_witness"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "applicability",
+   "description_zh": "对仅平方可和的初态（`∑_n |c_n|² < ∞`）与无界能梯，导数级数 `∑_n -(E_n - V_ref) c_n e^{-(E_n - V_ref) τ} ψ_n` 在 `τ = 0` 未必收敛（需要额外的正则性，例如 `∑_n |E_n c_n|² < ∞`）。因此演化方程 `∂Ψ/∂τ = -(Ĥ - V_ref) Ψ` 只对 `τ > 0` 证明，初值 `Ψ(0) = ∑_n c_n ψ_n` 作为单独的等式给出；`τ → 0⁺` 时 `Ψ(τ) → Ψ(0)` 的连续性未形式化。",
+   "description_en": "For a merely square-summable initial state (`∑_n |c_n|² < ∞`) and an unbounded ladder, the derivative series `∑_n -(E_n - V_ref) c_n e^{-(E_n - V_ref) τ} ψ_n` need not converge at `τ = 0` (extra regularity such as `∑_n |E_n c_n|² < ∞` is needed). Hence the evolution equation `∂Ψ/∂τ = -(Ĥ - V_ref) Ψ` is proved for `τ > 0` only, and the initial value `Ψ(0) = ∑_n c_n ψ_n` is stated as a separate identity; the continuity `Ψ(τ) → Ψ(0)` as `τ → 0⁺` is not formalized.",
+   "affected_results": [
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution",
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution_of_diagonal"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "applicability",
+   "description_zh": "谱下有界只保证 `τ ≥ 0` 时展开级数收敛（`‖Ψ(τ)‖² = ∑_n |c_n|² e^{-2(E_n - V_ref) τ} ≤ e^{-2(E_0 - V_ref) τ} ∑_n |c_n|²`）；`τ < 0` 时激发态分量指数增长，态可能不可归一化。振幅公式、归一化态的分解与参考能重标度因此限定 `τ ≥ 0`；按 Mathlib 约定不收敛的级数取值 0，这不影响 `τ → ∞` 的极限结论。",
+   "description_en": "A spectrum bounded below only guarantees convergence of the expansion for `τ ≥ 0` (`‖Ψ(τ)‖² = ∑_n |c_n|² e^{-2(E_n - V_ref) τ} ≤ e^{-2(E_0 - V_ref) τ} ∑_n |c_n|²`); for `τ < 0` excited components grow exponentially and the state may fail to be normalizable. The amplitude formula, the decomposition of the normalized state and the reference-energy rescaling are therefore restricted to `τ ≥ 0`; by Mathlib's convention a non-summable series takes the value 0, which does not affect the limits `τ → ∞`.",
+   "affected_results": [
+    "ChemLean.ITSP.amplitude_formula",
+    "ChemLean.ITSP.excited_amplitude_ratio_formula",
+    "ChemLean.ITSP.excited_amplitude_ratio_tendsto_zero",
+    "ChemLean.ITSP.reference_energy_rescales",
+    "ChemLean.ITSP.SpectralSystem.normalizedState_eq",
+    "ChemLean.ITSP.SpectralSystem.imaginaryTimeState_eq",
+    "ChemLean.ITSP.SpectralSystem.summable_imaginaryTimeState"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "definition",
+   "description_zh": "基态只能确定到相位因子。“`Ψ(τ)/‖Ψ(τ)‖` 趋于基态”被形式化为收敛到带初态基态振幅相位的基态 `(c_0 / ‖c_0‖) • ψ_0`（`ground_state_projection_limit`）；只有当 `c_0` 为正实数时，极限才是卡片记号中的那个代表元 `ψ_0`。无相位形式 `normalizedState_approaches_ground_state` 表述为收敛到某个归一化的基态本征函数 `ψ₀`（`‖ψ₀‖ = 1`、`Ĥ ψ₀ = E_0 ψ₀`）。",
+   "description_en": "The ground state is defined only up to a phase factor. “`Ψ(τ)/‖Ψ(τ)‖` approaches the ground state” is formalized as convergence to the ground state carrying the phase of the ground amplitude of the initial state, `(c_0 / ‖c_0‖) • ψ_0` (`ground_state_projection_limit`); only when `c_0` is real and positive is the limit the representative `ψ_0` of the card's notation. The phase-free form `normalizedState_approaches_ground_state` states convergence to some normalized ground eigenfunction `ψ₀` (`‖ψ₀‖ = 1`, `Ĥ ψ₀ = E_0 ψ₀`).",
+   "affected_results": [
+    "ChemLean.ITSP.ground_state_projection_limit",
+    "ChemLean.ITSP.ground_state_projection_limit_of_orthonormal",
+    "ChemLean.ITSP.normalizedState_approaches_ground_state",
+    "ChemLean.ITSP.Examples.SN_projection",
+    "ChemLean.ITSP.Examples.SN_projection_of_orthonormal",
+    "ChemLean.ITSP.Examples.SB_projection",
+    "ChemLean.ITSP.Examples.SB_approaches_witness"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "definition",
+   "description_zh": "卡片对简并情形没有重述前提，只说“极限为向基态流形的投影”。形式化采用如下读法：能梯单调不减（于是基态能级与其余能级之间有隙 `Δ = E_{k+1} - E_0 > 0`，`k+1` 为第一个非基态能级；若全部能级都是基态能级，演化态不随 `τ` 改变，结论平凡成立）、初态可归一化，并把 `c_0 ≠ 0` 换成它在简并情形的自然推广——初态在基态流形上的分量非零（`groundComponent S c ≠ 0`；非简并时二者等价）。“投影”取闭张成 `groundManifold S` 上的正交投影（`SpectralSystem.starProjection_eq_groundComponent`），极限是其归一化。`degenerate_ground_projection_limit` 中的简并性前提 `_hdeg` 只用于对应卡片的这一句，证明本身不需要它。",
+   "description_en": "For the degenerate case the card does not restate the hypotheses; it only says that “the limit is instead the projection onto the ground-state manifold”. The formalization reads this as follows: the ladder is nondecreasing (so the ground level is separated from the remaining levels by a gap `Δ = E_{k+1} - E_0 > 0`, `k+1` the first non-ground level; if every level is a ground level the evolved state does not change with `τ` and the conclusion holds trivially), the initial state is normalizable, and `c_0 ≠ 0` is replaced by its natural generalization in the degenerate case: the component of the initial state in the ground-state manifold is nonzero (`groundComponent S c ≠ 0`; equivalent to `c_0 ≠ 0` in the nondegenerate case). “Projection” is taken as the orthogonal projection onto the closed span `groundManifold S` (`SpectralSystem.starProjection_eq_groundComponent`), and the limit is its normalization. The degeneracy premise `_hdeg` of `degenerate_ground_projection_limit` only mirrors this sentence of the card; the proof itself does not need it.",
+   "affected_results": [
+    "ChemLean.ITSP.ground_component_projection_limit",
+    "ChemLean.ITSP.ground_manifold_projection_limit",
+    "ChemLean.ITSP.degenerate_ground_projection_limit",
+    "ChemLean.ITSP.ground_manifold_projection_approaches_ground_state",
+    "ChemLean.ITSP.Examples.SD_projection",
+    "ChemLean.ITSP.Examples.SD_manifold_projection",
+    "ChemLean.ITSP.Examples.SD_c011_projection",
+    "ChemLean.ITSP.Examples.SD_c011_degenerate_projection"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "definition",
+   "description_zh": "“各激发态相对于基态的振幅按 `e^{-(E_n - E_0) τ}` 衰减”取严格读法：振幅比 `c_n(τ)/c_0(τ)` 恒等于常数因子 `c_n / c_0` 乘以 `e^{-(E_n - E_0) τ}`（“按…衰减”即正比于该指数，比例常数为初始振幅比），因而趋于 0；`c_n = 0` 时比值恒为 0。比值只在 `c_0 ≠ 0` 时有意义（Lean 中除以 0 取值 0，故定理显式假设 `c 0 ≠ 0`）。",
+   "description_en": "“Each excited amplitude relative to the ground amplitude decays as `e^{-(E_n - E_0) τ}`” is read strictly: the amplitude ratio `c_n(τ)/c_0(τ)` is identically the constant factor `c_n / c_0` times `e^{-(E_n - E_0) τ}` (“decays as” means proportional to that exponential, with the initial amplitude ratio as proportionality constant), hence tends to 0; the ratio is identically 0 when `c_n = 0`. The ratio is meaningful only for `c_0 ≠ 0` (division by 0 yields 0 in Lean, so the theorems explicitly assume `c 0 ≠ 0`).",
+   "affected_results": [
+    "ChemLean.ITSP.excited_amplitude_ratio_formula",
+    "ChemLean.ITSP.excited_amplitude_ratio_tendsto_zero",
+    "ChemLean.ITSP.SpectralSystem.amplitudeRatio_eq",
+    "ChemLean.ITSP.Examples.SN_amplitudeRatio_c11",
+    "ChemLean.ITSP.Examples.SN_amplitudeRatio_c11_zero"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "convention",
+   "description_zh": "“采用原子单位”意味着 ħ = 1：能量以 Hartree 计，虚时 `τ` 的单位为 Hartree$^{-1}$，从而指数 $(E_n - V_{ref})\\,\\tau$ 无量纲，$E_n - E_0$ 与 `τ` 的乘积同样无量纲。工件把能量与 `τ` 都当作实数处理，沿用 kernel `SpectralModel` 的约定（`coherent-SI or Hartree`），不涉及单位换算，也不含 `ChemLean.Kernel.Units` 的量纲记账。",
+   "description_en": "“In atomic units” means ħ = 1: energies are in Hartree, imaginary time `τ` in Hartree$^{-1}$, so the exponent $(E_n - V_{ref})\\,\\tau$ is dimensionless, as is the product of $E_n - E_0$ and `τ`. The artifact treats energies and `τ` as real numbers and follows the kernel `SpectralModel` convention (`coherent-SI or Hartree`); no unit conversion and no dimensional bookkeeping through `ChemLean.Kernel.Units` is involved.",
+   "affected_results": [
+    "ChemLean.ITSP.imaginaryTimeState_solves_evolution",
+    "ChemLean.ITSP.amplitude_formula",
+    "ChemLean.ITSP.excited_amplitude_ratio_formula",
+    "ChemLean.ITSP.reference_energy_rescales"
+   ],
+   "resolution": "resolved"
+  }
+ ],
+ "main_result": {
+  "declaration": "ChemLean.ITSP.ground_state_projection_limit",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`S : SpectralSystem H`：复 Hilbert 空间 `H` 上归一化、两两正交的本征函数族 `ψ_n` 与 kernel 能梯 `E_n`（`E_0 ≤ E_n`；A1、G1、G2）；`H` 完备。",
+   "`hc : Normalizable c`：初态可归一化，`∑_n ‖c_n‖² < ∞`（A4）。",
+   "`hc0 : c 0 ≠ 0`：基态振幅非零（A3）。",
+   "`hladder : Monotone S.energy` 与 `h01 : S.energy 0 < S.energy 1`：$E_0<E_1\\le E_2\\le\\cdots$（A2）。",
+   "`V : ℝ`：任意常数参考能，结论与它无关（A5）。",
+   "不引入数值参数、Monte Carlo 抽样或统计假设；未形式化自伴性，也不涉及连续谱。"
+  ],
+  "assumptions_en": [
+   "`S : SpectralSystem H`: normalized, mutually orthogonal eigenfunctions `ψ_n` on a complex Hilbert space `H` with the kernel ladder `E_n` (`E_0 ≤ E_n`; A1, G1, G2); `H` is complete.",
+   "`hc : Normalizable c`: the initial state is normalizable, `∑_n ‖c_n‖² < ∞` (A4).",
+   "`hc0 : c 0 ≠ 0`: nonzero ground amplitude (A3).",
+   "`hladder : Monotone S.energy` and `h01 : S.energy 0 < S.energy 1`: $E_0<E_1\\le E_2\\le\\cdots$ (A2).",
+   "`V : ℝ`: an arbitrary constant reference energy; the conclusion does not depend on it (A5).",
+   "No numerical parameters, Monte Carlo sampling or statistical assumptions are introduced; self-adjointness is not formalized and continuous spectra are not covered."
+  ],
+  "summary_zh": "主定理 `ground_state_projection_limit`：在 $E_0<E_1\\le E_2\\le\\cdots$、$c_0\\ne0$ 且初态可归一化时，归一化态 `Ψ(τ)/‖Ψ(τ)‖` 当 $\\tau\\to\\infty$ 收敛到 `(c 0 / ‖c 0‖) • ψ_0`，即带基态振幅相位的基态。配套结果：谱解满足演化方程 $\\partial\\Psi/\\partial\\tau=-(\\hat H-V_{ref})\\Psi$（$\\tau>0$）；激发态相对基态的振幅比为 $(c_n/c_0)e^{-(E_n-E_0)\\tau}$ 并趋于 0；改变 $V_{ref}$ 只给出整体因子 $e^{(V-V')\\tau}$、不改变归一化投影；基态简并时极限是初态到基态流形的正交投影的归一化。",
+  "summary_en": "Primary theorem `ground_state_projection_limit`: if $E_0<E_1\\le E_2\\le\\cdots$, $c_0\\ne0$ and the initial state is normalizable, the normalized state `Ψ(τ)/‖Ψ(τ)‖` converges as $\\tau\\to\\infty$ to `(c 0 / ‖c 0‖) • ψ_0`, the ground state carrying the phase of the ground amplitude. Companion results: the spectral solution satisfies the evolution equation $\\partial\\Psi/\\partial\\tau=-(\\hat H-V_{ref})\\Psi$ ($\\tau>0$); the ratio of an excited amplitude to the ground amplitude is $(c_n/c_0)e^{-(E_n-E_0)\\tau}$ and tends to 0; changing $V_{ref}$ only produces the overall factor $e^{(V-V')\\tau}$ and leaves the normalized projection unchanged; for a degenerate ground level the limit is the normalization of the orthogonal projection of the initial state onto the ground-state manifold."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "采用原子单位,选取常数参考能 $V_{ref}$ 并推进 $\\partial\\Psi/\\partial\\tau=-(\\hat H-V_{ref})\\Psi$。",
+   "card_statement_en": "In atomic units, choose a constant reference energy $V_{ref}$ and evolve $\\partial\\Psi/\\partial\\tau=-(\\hat H-V_{ref})\\Psi$.",
+   "lean_declaration": "ChemLean.ITSP.imaginaryTimeState_solves_evolution",
+   "mapping_zh": "`imaginaryTimeState_solves_evolution`：谱解 `Ψ(τ) = imaginaryTimeState S c V τ` 在每个 `τ > 0` 可微，导数为 `-(Ĥ.op Ψ(τ) - V • Ψ(τ))`，其中 `V : ℝ` 是常数参考能，`Ĥ : Hamiltonian S` 是逐项作用于本征函数展开的线性算符。初值由 `imaginaryTimeState_zero`（`Ψ(0) = ∑' n, c n • ψ_n`）给出；`imaginaryTimeState_solves_evolution_of_diagonal` 是不含 `Hamiltonian` 结构的非打包形式。演化方程只对 `τ > 0` 证明（见 premise gap）。",
+   "mapping_en": "`imaginaryTimeState_solves_evolution`: the spectral solution `Ψ(τ) = imaginaryTimeState S c V τ` is differentiable at every `τ > 0` with derivative `-(Ĥ.op Ψ(τ) - V • Ψ(τ))`, where `V : ℝ` is the constant reference energy and `Ĥ : Hamiltonian S` a linear operator acting term by term on eigenfunction expansions. The initial value is `imaginaryTimeState_zero` (`Ψ(0) = ∑' n, c n • ψ_n`); `imaginaryTimeState_solves_evolution_of_diagonal` is the unpacked form without the `Hamiltonian` structure. The evolution equation is proved for `τ > 0` only (see the premise gap)."
+  },
+  {
+   "card_statement_zh": "按归一化本征函数 $\\hat H\\psi_n=E_n\\psi_n$ 展开得 $\\Psi(\\tau)=\\sum_nc_ne^{-(E_n-V_{ref})\\tau}\\psi_n$。",
+   "card_statement_en": "Expansion in normalized eigenfunctions $\\hat H\\psi_n=E_n\\psi_n$ gives $\\Psi(\\tau)=\\sum_nc_ne^{-(E_n-V_{ref})\\tau}\\psi_n$.",
+   "lean_declaration": "ChemLean.ITSP.amplitude_formula",
+   "mapping_zh": "谱展开就是演化态的定义（`imaginaryTimeState_eq_expansion`，`rfl`）。非定义性的部分由 `amplitude_formula` 给出：对 `τ ≥ 0`，`⟪ψ_n, Ψ(τ)⟫ = c_n e^{-(E_n - V) τ}`，即该级数确是 `Ψ(τ)` 在归一化本征函数中的展开；`eigenfunction_eigen` 导出 `Ĥ ψ_n = E_n ψ_n`；`imaginaryTimeState_zero` 给出 `Ψ(0) = ∑_n c_n ψ_n`。",
+   "mapping_en": "The spectral expansion is the definition of the evolved state (`imaginaryTimeState_eq_expansion`, `rfl`). Its non-definitional content is `amplitude_formula`: for `τ ≥ 0`, `⟪ψ_n, Ψ(τ)⟫ = c_n e^{-(E_n - V) τ}`, i.e. the series really is the expansion of `Ψ(τ)` in the normalized eigenfunctions; `eigenfunction_eigen` derives `Ĥ ψ_n = E_n ψ_n`; `imaginaryTimeState_zero` gives `Ψ(0) = ∑_n c_n ψ_n`."
+  },
+  {
+   "card_statement_zh": "若 $E_0<E_1\\le\\cdots$、$c_0\\ne0$ 且初态可归一化,则 $\\tau\\to\\infty$ 时 $\\Psi(\\tau)/\\|\\Psi(\\tau)\\|$ 趋于基态。",
+   "card_statement_en": "If $E_0<E_1\\le\\cdots$, $c_0\\ne0$, and the initial state is normalizable, then $\\Psi(\\tau)/\\|\\Psi(\\tau)\\|$ approaches the ground state as $\\tau\\to\\infty$.",
+   "lean_declaration": "ChemLean.ITSP.ground_state_projection_limit",
+   "mapping_zh": "主定理 `ground_state_projection_limit`：`Monotone S.energy` 与 `S.energy 0 < S.energy 1` 对应 $E_0<E_1\\le\\cdots$，`c 0 ≠ 0` 对应 $c_0\\ne0$，`Normalizable c` 对应初态可归一化；结论是 `Tendsto (fun τ => normalizedState S c V τ) atTop (𝓝 ((c 0 / ‖c 0‖) • S.eigenfunction 0))`，即归一化态收敛到带基态振幅相位的基态。`ground_state_projection_limit_of_orthonormal` 是不含结构前提的非打包形式；`normalizedState_approaches_ground_state` 是“趋于某个单位基态本征函数”的无相位形式。",
+   "mapping_en": "Primary theorem `ground_state_projection_limit`: `Monotone S.energy` and `S.energy 0 < S.energy 1` encode $E_0<E_1\\le\\cdots$, `c 0 ≠ 0` encodes $c_0\\ne0$ and `Normalizable c` encodes normalizability of the initial state; the conclusion is `Tendsto (fun τ => normalizedState S c V τ) atTop (𝓝 ((c 0 / ‖c 0‖) • S.eigenfunction 0))`, i.e. the normalized state converges to the ground state carrying the phase of the ground amplitude. `ground_state_projection_limit_of_orthonormal` is the unpacked form without structure premises; `normalizedState_approaches_ground_state` is the phase-free form “approaches some unit ground eigenfunction”."
+  },
+  {
+   "card_statement_zh": "各激发态相对于基态的振幅按 $e^{-(E_n-E_0)\\tau}$ 衰减。",
+   "card_statement_en": "Each excited amplitude relative to the ground amplitude decays as $e^{-(E_n-E_0)\\tau}$.",
+   "lean_declaration": "ChemLean.ITSP.excited_amplitude_ratio_formula",
+   "mapping_zh": "`excited_amplitude_ratio_formula`：对 `τ ≥ 0` 与 `c 0 ≠ 0`，`amplitudeRatio S c V τ n = (c n / c 0) * Complex.exp (-(S.energy n - S.energy 0) * τ)`；`excited_amplitude_ratio_tendsto_zero`：在 $E_0<E_1\\le\\cdots$ 下每个激发能级（`0 < n`）的比值趋于 0。",
+   "mapping_en": "`excited_amplitude_ratio_formula`: for `τ ≥ 0` and `c 0 ≠ 0`, `amplitudeRatio S c V τ n = (c n / c 0) * Complex.exp (-(S.energy n - S.energy 0) * τ)`; `excited_amplitude_ratio_tendsto_zero`: under $E_0<E_1\\le\\cdots$ the ratio of every excited level (`0 < n`) tends to 0."
+  },
+  {
+   "card_statement_zh": "改变 $V_{ref}$ 只改变归一化因子,不改变归一化投影。",
+   "card_statement_en": "Changing $V_{ref}$ changes normalization only, not the normalized projection.",
+   "lean_declaration": "ChemLean.ITSP.reference_energy_independence",
+   "mapping_zh": "`reference_energy_rescales`：`imaginaryTimeState S c V τ = (Real.exp ((V - V') * τ) : ℂ) • imaginaryTimeState S c V' τ`（整体因子，即“只改变归一化因子”）；`reference_energy_independence`：`normalizedState S c V τ = normalizedState S c V' τ`，对任意实数 `V`、`V'` 与 `τ` 成立。",
+   "mapping_en": "`reference_energy_rescales`: `imaginaryTimeState S c V τ = (Real.exp ((V - V') * τ) : ℂ) • imaginaryTimeState S c V' τ` (an overall factor: “changes normalization only”); `reference_energy_independence`: `normalizedState S c V τ = normalizedState S c V' τ` for arbitrary real `V`, `V'` and `τ`."
+  },
+  {
+   "card_statement_zh": "若基态简并,极限为向基态流形的投影。",
+   "card_statement_en": "For a degenerate ground level, the limit is instead the projection onto the ground-state manifold.",
+   "lean_declaration": "ChemLean.ITSP.degenerate_ground_projection_limit",
+   "mapping_zh": "`degenerate_ground_projection_limit`：基态能级简并（`∃ n ≠ 0` 为基态能级）、能梯单调不减、初态可归一化且基态分量非零时，归一化态收敛到 `unitVector ((groundManifold S).starProjection (Ψ(0)))`，即初态到基态流形（基态本征函数的闭张成）的正交投影的归一化；`SpectralSystem.starProjection_eq_groundComponent` 证明该投影就是 `groundComponent S c`。一般形式为 `ground_manifold_projection_limit`，无相位形式为 `ground_manifold_projection_approaches_ground_state`。",
+   "mapping_en": "`degenerate_ground_projection_limit`: when the ground level is degenerate (`∃ n ≠ 0` a ground level), the ladder is nondecreasing, the initial state is normalizable and its ground component is nonzero, the normalized state converges to `unitVector ((groundManifold S).starProjection (Ψ(0)))`, the normalization of the orthogonal projection of the initial state onto the ground-state manifold (closed span of the ground-level eigenfunctions); `SpectralSystem.starProjection_eq_groundComponent` proves that this projection is `groundComponent S c`. The general form is `ground_manifold_projection_limit`, the phase-free form `ground_manifold_projection_approaches_ground_state`."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "ChemLean.ITSP.Examples.SN_projection",
+   "kind": "concrete_instance",
+   "detail_zh": "主定理的实例：在 $\\ell^2(\\mathbb{N};\\mathbb{C})$ 上取标准单位向量为本征函数、能梯 $E_n=n$（`SN`），试探态 `c = (1, 1, 0, …)`（`c11`）：`Monotone`、`E_0 < E_1`、`c_0 = 1 ≠ 0`、`Normalizable` 全部可满足，主定理给出 `Tendsto (fun τ => normalizedState SN c11 V τ) atTop (𝓝 (e 0))`。这说明主定理的前提非空、结论具体成立。",
+   "detail_en": "Instance of the primary theorem: on $\\ell^2(\\mathbb{N};\\mathbb{C})$ with the standard unit vectors as eigenfunctions and the ladder $E_n=n$ (`SN`), for the trial state `c = (1, 1, 0, …)` (`c11`) the hypotheses `Monotone`, `E_0 < E_1`, `c_0 = 1 ≠ 0` and `Normalizable` are all satisfied, and the primary theorem yields `Tendsto (fun τ => normalizedState SN c11 V τ) atTop (𝓝 (e 0))`. This shows that the premises of the primary theorem are satisfiable and that its conclusion holds concretely."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_projection_of_orthonormal",
+   "kind": "concrete_instance",
+   "detail_zh": "非打包主定理 `ground_state_projection_limit_of_orthonormal` 在原始数据（能梯 `ladderN`、正交族 `e`）上的实例：直接按卡片展开写出的归一化态 `unitVector (∑' n, (c11 n * Complex.exp (-(ladderN n - V) * τ)) • e n)` 收敛到 `e 0`。说明结构之外没有隐藏前提，且这些原始前提可以满足。",
+   "detail_en": "Instance of the unpacked primary theorem `ground_state_projection_limit_of_orthonormal` on raw data (ladder `ladderN`, orthonormal family `e`): the normalized state written directly as the card's expansion, `unitVector (∑' n, (c11 n * Complex.exp (-(ladderN n - V) * τ)) • e n)`, converges to `e 0`. This shows that nothing beyond the structure is hidden and that these raw premises are satisfiable."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_initial_state",
+   "kind": "numerical_evaluation",
+   "detail_zh": "初值的计算：对任意参考能 `V`，`imaginaryTimeState SN c11 V 0 = e 0 + e 1`——谱展开在 `τ = 0` 处回到初态 `ψ_0 + ψ_1`（即 `Ψ(0) = ∑_n c_n ψ_n`），且与 `V_ref` 无关：虚时演化确实从给定的展开系数出发。",
+   "detail_en": "Evaluation of the initial value: `imaginaryTimeState SN c11 V 0 = e 0 + e 1` for every reference energy `V` — the spectral expansion returns the initial state `ψ_0 + ψ_1` at `τ = 0` (i.e. `Ψ(0) = ∑_n c_n ψ_n`), independently of `V_ref`: the imaginary-time evolution really starts from the given expansion coefficients."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_normalizedState_c11_ne",
+   "kind": "concrete_instance",
+   "detail_zh": "极限不是平凡的：在 `SN` 上对每个有限的 `τ ≥ 0`，归一化态仍带有非零的第一激发态振幅，`normalizedState SN c11 V τ ≠ e 0`——基态只能在 `τ → ∞` 时达到，所以收敛结论在有限 `τ` 处并不退化为恒等式。",
+   "detail_en": "The limit is not trivial: on `SN`, for every finite `τ ≥ 0` the normalized state still carries a nonzero first-excited amplitude, `normalizedState SN c11 V τ ≠ e 0` — the ground state is reached only as `τ → ∞`, so the convergence statement does not degenerate into an identity at finite `τ`."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_amplitude_c11_one",
+   "kind": "numerical_evaluation",
+   "detail_zh": "振幅公式的取值：对 `τ ≥ 0`，`amplitude SN c11 V τ 1 = Complex.exp (-((1 : ℝ) - V) * τ)`，其中 $E_1 = 1$：第一激发能级的振幅是 $c_1 e^{-(E_1-V_{ref})\\tau} = e^{-(1-V_{ref})\\tau}$，即 `⟪ψ_1, Ψ(τ)⟫` 确为谱展开中 `ψ_1` 的系数。",
+   "detail_en": "Values of the amplitude formula: for `τ ≥ 0`, `amplitude SN c11 V τ 1 = Complex.exp (-((1 : ℝ) - V) * τ)`, where $E_1 = 1$: the amplitude of the first excited level is $c_1 e^{-(E_1-V_{ref})\\tau} = e^{-(1-V_{ref})\\tau}$, i.e. `⟪ψ_1, Ψ(τ)⟫` is indeed the coefficient of `ψ_1` in the spectral expansion."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_amplitudeRatio_c11",
+   "kind": "numerical_evaluation",
+   "detail_zh": "振幅比的计算：对 `τ ≥ 0`，`amplitudeRatio SN c11 V τ 1 = Complex.exp (-τ)`，其中 $E_1 - E_0 = 1$：激发态相对于基态的振幅比恰为 $e^{-(E_1-E_0)\\tau}$，与卡片所述的衰减规律一致。",
+   "detail_en": "Evaluation of the amplitude ratio: `amplitudeRatio SN c11 V τ 1 = Complex.exp (-τ)` for `τ ≥ 0`, where $E_1 - E_0 = 1$: the ratio of the excited amplitude to the ground amplitude is exactly $e^{-(E_1-E_0)\\tau}$, in agreement with the decay law stated in the card."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_amplitudeRatio_c11_zero",
+   "kind": "numerical_evaluation",
+   "detail_zh": "`τ = 0` 处没有压低：`amplitudeRatio SN c11 V 0 1 = 1`，激发态振幅等于基态振幅；压低只随虚时增长而出现。",
+   "detail_en": "No suppression at `τ = 0`: `amplitudeRatio SN c11 V 0 1 = 1`, the excited amplitude equals the ground amplitude; the suppression appears only as imaginary time grows."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_amplitudeRatio_tendsto_zero",
+   "kind": "concrete_instance",
+   "detail_zh": "衰减定理的实例：`Tendsto (fun τ => amplitudeRatio SN c11 V τ 1) atTop (𝓝 0)`——`excited_amplitude_ratio_tendsto_zero` 在非简并梯子 `E_n = n` 的第一激发能级上成立：激发态相对于基态的振幅确实趋于 0。",
+   "detail_en": "Instance of the decay theorem: `Tendsto (fun τ => amplitudeRatio SN c11 V τ 1) atTop (𝓝 0)` — `excited_amplitude_ratio_tendsto_zero` holds on the first excited level of the nondegenerate ladder `E_n = n`: the excited amplitude relative to the ground amplitude really tends to 0."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_reference_energy_rescaling_factor",
+   "kind": "numerical_evaluation",
+   "detail_zh": "重标度的具体取值：对 `τ ≥ 0`，`imaginaryTimeState SN c11 1 τ = (Real.exp τ : ℂ) • imaginaryTimeState SN c11 0 τ`：把参考能由 $V_{ref}=0$ 改为 $V_{ref}=1$，演化态乘以整体因子 $e^{\\tau}$，恰为 `reference_energy_rescales` 给出的因子。",
+   "detail_en": "Concrete value of the rescaling: for `τ ≥ 0`, `imaginaryTimeState SN c11 1 τ = (Real.exp τ : ℂ) • imaginaryTimeState SN c11 0 τ`: passing from $V_{ref}=0$ to $V_{ref}=1$ multiplies the evolved state by the overall factor $e^{\\tau}$, exactly the factor given by `reference_energy_rescales`."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_reference_energy_rescales",
+   "kind": "concrete_instance",
+   "detail_zh": "改变参考能确实改变了未归一化的态：对 `τ > 0`，`imaginaryTimeState SN c11 1 τ ≠ imaginaryTimeState SN c11 0 τ`。所以“只改变归一化因子”并非空谈——未归一化的态随 $V_{ref}$ 改变，而归一化投影不变。",
+   "detail_en": "Changing the reference energy really changes the unnormalized state: for `τ > 0`, `imaginaryTimeState SN c11 1 τ ≠ imaginaryTimeState SN c11 0 τ`. Hence “changes normalization only” is not vacuous — the unnormalized state depends on $V_{ref}$ while the normalized projection does not."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_reference_energy_keeps_normalized",
+   "kind": "concrete_instance",
+   "detail_zh": "参考能无关性的实例：对任意 `τ`，`normalizedState SN c11 1 τ = normalizedState SN c11 0 τ`——`reference_energy_independence` 在具体模型上成立。",
+   "detail_en": "Instance of the reference-energy independence: `normalizedState SN c11 1 τ = normalizedState SN c11 0 τ` for every `τ` — `reference_energy_independence` holds on a concrete model."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SN_c01_not_tendsto",
+   "kind": "hypothesis_necessity",
+   "detail_zh": "$c_0 \\ne 0$ 是必要的：在 `SN` 上取 `c = (0, 1, 0, …)`（`c01`，$c_0 = 0$），归一化态对所有 `τ ≥ 0` 恒等于第一激发本征函数 `e 1`，`¬ Tendsto (fun τ => normalizedState SN c01 V τ) atTop (𝓝 (e 0))`：去掉 $c_0 \\ne 0$ 后归一化态不趋于基态。",
+   "detail_en": "$c_0 \\ne 0$ is necessary: on `SN` with `c = (0, 1, 0, …)` (`c01`, $c_0 = 0$) the normalized state is the first excited eigenfunction `e 1` for all `τ ≥ 0`, `¬ Tendsto (fun τ => normalizedState SN c01 V τ) atTop (𝓝 (e 0))`: without $c_0 \\ne 0$ the normalized state does not approach the ground state."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_not_tendsto",
+   "kind": "hypothesis_necessity",
+   "detail_zh": "严格隙 $E_0 < E_1$ 是必要的：在二重简并系统 `SD`（$E_0=E_1=0$，$E_n=n$，$n\\ge2$）上，试探态 `c = (1, 1, 0, …)` 的归一化态对所有 `τ ≥ 0` 都是固定混合态 `unitVector (e 0 + e 1)`，它不等于 `e 0`，故 `¬ Tendsto (fun τ => normalizedState SD c11 V τ) atTop (𝓝 (e 0))`：去掉 `E_0 < E_1` 后“趋于基态”不成立。",
+   "detail_en": "The strict gap $E_0 < E_1$ is necessary: on the twofold-degenerate system `SD` ($E_0=E_1=0$, $E_n=n$ for $n\\ge2$) the normalized state of the trial state `c = (1, 1, 0, …)` is the fixed mixture `unitVector (e 0 + e 1)` for all `τ ≥ 0`, which differs from `e 0`, so `¬ Tendsto (fun τ => normalizedState SD c11 V τ) atTop (𝓝 (e 0))`: without `E_0 < E_1` the normalized state need not approach the ground state."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_projection",
+   "kind": "concrete_instance",
+   "detail_zh": "简并定理的实例：在 `SD` 上取 `c = (1, 1, 1, 0, …)`（`c111`），`SD_degenerate` 见证简并性，基态分量 `e 0 + e 1 ≠ 0`，`degenerate_ground_projection_limit` 给出 `Tendsto (fun τ => normalizedState SD c111 V τ) atTop (𝓝 (unitVector (e 0 + e 1)))`。",
+   "detail_en": "Instance of the degenerate theorem: on `SD` with `c = (1, 1, 1, 0, …)` (`c111`), `SD_degenerate` witnesses the degeneracy, the ground component `e 0 + e 1` is nonzero, and `degenerate_ground_projection_limit` gives `Tendsto (fun τ => normalizedState SD c111 V τ) atTop (𝓝 (unitVector (e 0 + e 1)))`."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_projection_limit_is_mixture",
+   "kind": "concrete_instance",
+   "detail_zh": "简并情形的极限是混合态：`unitVector (e 0 + e 1) ≠ e 0` 且 `unitVector (e 0 + e 1) ≠ e 1`。即极限确实是在基态流形内部、而不落在任何一个单独的基态本征函数上——“极限为向基态流形的投影”有实际内容。",
+   "detail_en": "The limit in the degenerate case is a mixture: `unitVector (e 0 + e 1) ≠ e 0` and `unitVector (e 0 + e 1) ≠ e 1`. That is, the limit lies strictly inside the ground-state manifold, on neither single ground eigenfunction — “the limit is the projection onto the ground-state manifold” has genuine content."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_manifold_projection",
+   "kind": "concrete_instance",
+   "detail_zh": "`ground_manifold_projection_limit` 的实例：在 `SD` 上取 `c = (1, 1, 1, 0, …)`（`c111`），归一化态收敛到 `unitVector ((groundManifold SD).starProjection (e 0 + e 1 + e 2))`，即初态 `ψ_0 + ψ_1 + ψ_2` 到基态流形的正交投影的归一化。",
+   "detail_en": "Instance of `ground_manifold_projection_limit`: on `SD` with `c = (1, 1, 1, 0, …)` (`c111`) the normalized state converges to `unitVector ((groundManifold SD).starProjection (e 0 + e 1 + e 2))`, the normalization of the orthogonal projection of the initial state `ψ_0 + ψ_1 + ψ_2` onto the ground-state manifold."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_starProjection_e0",
+   "kind": "numerical_evaluation",
+   "detail_zh": "正交投影的计算：`(groundManifold SD).starProjection (e 0) = e 0`——基态本征函数 `ψ_0` 落在基态流形内，被投影保持。",
+   "detail_en": "Computation of the orthogonal projection: `(groundManifold SD).starProjection (e 0) = e 0` — the ground eigenfunction `ψ_0` lies in the ground-state manifold and is kept by the projection."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_starProjection_e1",
+   "kind": "numerical_evaluation",
+   "detail_zh": "正交投影的计算：`(groundManifold SD).starProjection (e 1) = e 1`——简并的另一个基态本征函数 `ψ_1` 同样落在基态流形内，被投影保持。",
+   "detail_en": "Computation of the orthogonal projection: `(groundManifold SD).starProjection (e 1) = e 1` — the other degenerate ground eigenfunction `ψ_1` likewise lies in the ground-state manifold and is kept."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_starProjection_e2",
+   "kind": "numerical_evaluation",
+   "detail_zh": "正交投影的计算：`(groundManifold SD).starProjection (e 2) = 0`——激发本征函数 `ψ_2` 与基态流形正交，被投影消去。",
+   "detail_en": "Computation of the orthogonal projection: `(groundManifold SD).starProjection (e 2) = 0` — the excited eigenfunction `ψ_2` is orthogonal to the ground-state manifold and is killed by the projection."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_starProjection_mix",
+   "kind": "numerical_evaluation",
+   "detail_zh": "正交投影的计算：`(groundManifold SD).starProjection (e 1 + e 2) = e 1`。投影在基态流形上是恒等、在其正交补上为零，故它恰是把态分解为基态部分与激发部分的那条投影，“向基态流形的投影”不是平凡的。",
+   "detail_en": "Computation of the orthogonal projection: `(groundManifold SD).starProjection (e 1 + e 2) = e 1`. The projection is the identity on the ground-state manifold and zero on its orthogonal complement, so it is precisely the projection splitting a state into its ground and excited parts; “projection onto the ground-state manifold” is not trivial."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_starProjection_c111",
+   "kind": "numerical_evaluation",
+   "detail_zh": "正交投影的计算：`(groundManifold SD).starProjection (e 0 + e 1 + e 2) = e 0 + e 1`——试探态 `(1, 1, 1, 0, …)` 的初态的激发分量 `ψ_2` 被投影去掉，只剩基态部分。",
+   "detail_en": "Computation of the orthogonal projection: `(groundManifold SD).starProjection (e 0 + e 1 + e 2) = e 0 + e 1` — the excited component `ψ_2` of the initial state of the trial state `(1, 1, 1, 0, …)` is removed by the projection, leaving its ground part."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_c011_projection",
+   "kind": "concrete_instance",
+   "detail_zh": "$c_0 = 0$ 的试探态也能投影到基态流形：在 `SD` 上取 `c = (0, 1, 1, 0, …)`（`c011`），其基态分量是简并基态本征函数 `e 1`，`ground_component_projection_limit` 给出 `Tendsto (fun τ => normalizedState SD c011 V τ) atTop (𝓝 (e 1))`。这印证了简并情形的条件是“基态分量非零”而非 $c_0 \\ne 0$。",
+   "detail_en": "A trial state with $c_0 = 0$ still projects onto the ground-state manifold: on `SD` with `c = (0, 1, 1, 0, …)` (`c011`) the ground component is the degenerate ground eigenfunction `e 1`, and `ground_component_projection_limit` gives `Tendsto (fun τ => normalizedState SD c011 V τ) atTop (𝓝 (e 1))`. This confirms that in the degenerate case the condition is a nonzero ground component rather than $c_0 \\ne 0$."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_c011_degenerate_projection",
+   "kind": "concrete_instance",
+   "detail_zh": "同一结论的简并定理形式：`Tendsto (fun τ => normalizedState SD c011 V τ) atTop (𝓝 ((groundManifold SD).starProjection (e 1 + e 2)))`——极限是初态 `ψ_1 + ψ_2` 到基态流形的正交投影（等于 `e 1`）。",
+   "detail_en": "The same conclusion in the form of the degenerate theorem: `Tendsto (fun τ => normalizedState SD c011 V τ) atTop (𝓝 ((groundManifold SD).starProjection (e 1 + e 2)))` — the limit is the orthogonal projection of the initial state `ψ_1 + ψ_2` onto the ground-state manifold (which equals `e 1`)."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_c011_not_tendsto_e0",
+   "kind": "concrete_instance",
+   "detail_zh": "极限是简并基态本征函数 `ψ_1` 而不是 `ψ_0`：`¬ Tendsto (fun τ => normalizedState SD c011 V τ) atTop (𝓝 (e 0))`。在简并情形，极限一般不是卡片非简并记号中的那个 `ψ_0`。",
+   "detail_en": "The limit is the degenerate ground eigenfunction `ψ_1`, not `ψ_0`: `¬ Tendsto (fun τ => normalizedState SD c011 V τ) atTop (𝓝 (e 0))`. In the degenerate case the limit is in general not the representative `ψ_0` of the card's nondegenerate notation."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SD_cDelta2_not_tendsto",
+   "kind": "hypothesis_necessity",
+   "detail_zh": "简并情形的对应反例：在 `SD` 上取集中在激发能级 2 的试探态（`cDelta 2`），其基态分量为 0，归一化态对所有 `τ ≥ 0` 恒等于 `e 2`，`¬ Tendsto (fun τ => normalizedState SD (cDelta 2) V τ) atTop (𝓝 (e 0))`——`groundComponent S c ≠ 0` 这一条件不可去掉。",
+   "detail_en": "The corresponding counter-model in the degenerate case: on `SD`, the trial state concentrated on the excited level 2 (`cDelta 2`) has zero ground component, and its normalized state is `e 2` for all `τ ≥ 0`, `¬ Tendsto (fun τ => normalizedState SD (cDelta 2) V τ) atTop (𝓝 (e 0))` — the condition `groundComponent S c ≠ 0` cannot be dropped."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SB_op_e_zero",
+   "kind": "numerical_evaluation",
+   "detail_zh": "本征方程的取值：在有界能梯 $E_n = n/(n+1)$（`SB`）上取对角 Hamilton 算符 `(Ĥ x)_n = E_n x_n`（`diagHamiltonian`，一个具体的 `Hamiltonian SB`），`diagHamiltonian.op (e 0) = SB.energy 0 • e 0`，其中 $E_0 = 0$：基态本征函数被 `Ĥ` 湮灭。",
+   "detail_en": "Value of the eigenvalue equation: on the bounded ladder $E_n = n/(n+1)$ (`SB`) take the diagonal Hamiltonian `(Ĥ x)_n = E_n x_n` (`diagHamiltonian`, a concrete `Hamiltonian SB`); `diagHamiltonian.op (e 0) = SB.energy 0 • e 0` with $E_0 = 0$: the ground eigenfunction is annihilated by `Ĥ`."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SB_op_e_one",
+   "kind": "numerical_evaluation",
+   "detail_zh": "本征方程的取值：`diagHamiltonian.op (e 1) = SB.energy 1 • e 1`，其中 $E_1 = 1/2$：`eigenfunction_eigen` 在具体的 Hamiltonian 上给出正确的本征值。",
+   "detail_en": "Value of the eigenvalue equation: `diagHamiltonian.op (e 1) = SB.energy 1 • e 1` with $E_1 = 1/2$: `eigenfunction_eigen` gives the right eigenvalue for a concrete Hamiltonian."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SB_op_state_one",
+   "kind": "numerical_evaluation",
+   "detail_zh": "`Ĥ` 作用在演化态上的取值：对试探态 `(1, 1, 0, …)`、$V_{ref}=0$，在 `τ = 1` 处 `diagHamiltonian.op (imaginaryTimeState SB c11 0 1) = ((1 / 2 : ℝ) * Complex.exp (-(1 / 2 : ℝ))) • e 1`——只有第一激发能级贡献，系数为 $E_1 c_1 e^{-E_1} = (1/2)\\,e^{-1/2}$。",
+   "detail_en": "Value of `Ĥ` on the evolved state: for the trial state `(1, 1, 0, …)` with $V_{ref}=0$, at `τ = 1`, `diagHamiltonian.op (imaginaryTimeState SB c11 0 1) = ((1 / 2 : ℝ) * Complex.exp (-(1 / 2 : ℝ))) • e 1` — only the first excited level contributes, with coefficient $E_1 c_1 e^{-E_1} = (1/2)\\,e^{-1/2}$."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SB_hasDerivAt_one",
+   "kind": "concrete_instance",
+   "detail_zh": "演化方程的实例：`imaginaryTimeState_solves_evolution` 在 `SB` 上、`τ = 1` 处给出 `HasDerivAt (imaginaryTimeState SB c11 0) (-(((1 / 2 : ℝ) * Complex.exp (-(1 / 2 : ℝ))) • e 1)) 1`，即 `Ψ(τ) = ψ_0 + e^{-τ/2} ψ_1` 的导数 `-(1/2) e^{-τ/2} ψ_1` 与 `-(Ĥ - V_{ref}) Ψ` 一致。",
+   "detail_en": "Instance of the evolution equation: `imaginaryTimeState_solves_evolution` on `SB` at `τ = 1` gives `HasDerivAt (imaginaryTimeState SB c11 0) (-(((1 / 2 : ℝ) * Complex.exp (-(1 / 2 : ℝ))) • e 1)) 1`, i.e. the derivative `-(1/2) e^{-τ/2} ψ_1` of `Ψ(τ) = ψ_0 + e^{-τ/2} ψ_1` agrees with `-(Ĥ - V_{ref}) Ψ`."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SB_deriv_one_ne_zero",
+   "kind": "numerical_evaluation",
+   "detail_zh": "演化方程不是平凡的：`deriv (imaginaryTimeState SB c11 0) 1 ≠ 0`——演化态不是定态，方程两边都非零，结论不是 `0 = 0`。",
+   "detail_en": "The evolution equation is not trivial: `deriv (imaginaryTimeState SB c11 0) 1 ≠ 0` — the evolved state is not stationary, both sides of the equation are nonzero, and the conclusion is not `0 = 0`."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SB_hasDerivAt_one_of_diagonal",
+   "kind": "concrete_instance",
+   "detail_zh": "非打包演化方程的实例：`imaginaryTimeState_solves_evolution_of_diagonal` 在同一模型上成立，算符取对角算符 `diagOp SB.energy ladderB_abs_le_one`，侧条件取其逐项作用：非打包形式的前提可以满足。",
+   "detail_en": "Instance of the unpacked evolution equation: `imaginaryTimeState_solves_evolution_of_diagonal` holds on the same model with the diagonal operator `diagOp SB.energy ladderB_abs_le_one` and its term-by-term action as side condition: the premises of the unpacked form are satisfiable."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SB_projection",
+   "kind": "concrete_instance",
+   "detail_zh": "主定理在有界能梯上的实例：$E_1 - E_0 = 1/2$、能级间隔递减而能梯有上界，`Tendsto (fun τ => normalizedState SB c11 V τ) atTop (𝓝 (e 0))` 仍然成立——主定理不依赖能梯无界或等间距。",
+   "detail_en": "Instance of the primary theorem on a bounded ladder: with $E_1 - E_0 = 1/2$, decreasing level spacings and a bounded ladder, `Tendsto (fun τ => normalizedState SB c11 V τ) atTop (𝓝 (e 0))` still holds — the primary theorem needs neither an unbounded nor an equally spaced ladder."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SB_approaches_witness",
+   "kind": "concrete_instance",
+   "detail_zh": "无相位形式的见证：在 `SB` 上 `‖e 0‖ = 1`、`diagHamiltonian.op (e 0) = SB.energy 0 • e 0` 且归一化态收敛到 `e 0`，所以 `normalizedState_approaches_ground_state` 的存在式结论有具体的见证 `ψ₀ = e_0`。",
+   "detail_en": "Witness for the phase-free form: on `SB`, `‖e 0‖ = 1`, `diagHamiltonian.op (e 0) = SB.energy 0 • e 0` and the normalized state converges to `e 0`, so the existential conclusion of `normalizedState_approaches_ground_state` has the concrete witness `ψ₀ = e_0`."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SE_op_e_one",
+   "kind": "numerical_evaluation",
+   "detail_zh": "简并本征函数被 Hamiltonian 湮灭：在有界二重简并能梯 $E_0=E_1=0$、$E_n=n/(n+1)$（$n \\ge 2$）（`SE`）上取对角 Hamiltonian 算符，`diagHamiltonianE.op (e 1) = SE.energy 0 • e 1`（$E_0 = 0$）。",
+   "detail_en": "A degenerate ground eigenfunction is annihilated by the Hamiltonian: on the bounded twofold-degenerate ladder $E_0=E_1=0$, $E_n=n/(n+1)$ for $n \\ge 2$ (`SE`) take the diagonal Hamiltonian; `diagHamiltonianE.op (e 1) = SE.energy 0 • e 1` (with $E_0 = 0$)."
+  },
+  {
+   "check": "ChemLean.ITSP.Examples.SE_approaches_witness",
+   "kind": "concrete_instance",
+   "detail_zh": "简并无相位形式的见证：`SE_degenerate` 见证简并性，`‖e 1‖ = 1`、`diagHamiltonianE.op (e 1) = SE.energy 0 • e 1`，且试探态 `(0, 1, 1, 0, …)` 的归一化态收敛到 `e 1`：`ground_manifold_projection_approaches_ground_state` 的结论有具体见证 `ψ₀ = e_1`。",
+   "detail_en": "Witness for the phase-free degenerate form: `SE_degenerate` witnesses the degeneracy, `‖e 1‖ = 1`, `diagHamiltonianE.op (e 1) = SE.energy 0 • e 1`, and the normalized state of the trial state `(0, 1, 1, 0, …)` converges to `e 1`: the conclusion of `ground_manifold_projection_approaches_ground_state` has the concrete witness `ψ₀ = e_1`."
+  }
+ ],
+ "kernel_gaps": [
+  {
+   "id": "spectral_system_orthonormal_eigenfunctions",
+   "concept_zh": "在共享 kernel 能梯 `ChemLean.Kernel.SpectralModel` 之上补充 Hilbert 空间谱数据的公共接口：复 Hilbert 空间 `H`、归一化且两两正交的本征函数族 `ψ_n : ℕ → H`（`Ĥ ψ_n = E_n ψ_n`）、本征函数展开的收敛性与 Parseval 恒等式、展开系数 `⟪ψ_n, x⟫`，以及由原始能梯与正交族打包成该记录的构造。kernel-1.0.0 的 `ChemLean.Kernel.Spectral` 只有带默认约定的实值离散能级 `SpectralModel`，以及不含量值的 `VariationalInterface`（任意试探态类型上的 `normalized : State → Prop`）和形式的 `PerturbationInterface`；其文档预期由具体量子理论从 Hilbert 空间算符或矩阵 Hamiltonian 实例化，但没有相应的本征函数接口。已登记的缺口中，`born_probability_density`（归一化波函数、Born 概率密度、期望值、正交归一基展开系数）与本条最接近，但它以概率密度和期望值为中心；`hermitian_eigenvalue_ordering`（Hermitian 矩阵的有序本征值）只涉及能梯一侧；`cc_reference_excitation_ansatz`（复内积空间中的激发行列式与簇算符）是耦合簇专用模型。本条专指“kernel 能梯 + 正交本征函数族 + Parseval 恒等式/展开系数”这一谱系统记录：凡在 `SpectralModel` 上做波函数展开的理论都需要复用它，故另立条目。本工件在 `ChemLean.ITSP.SpectralSystem`（及打包构造 `ChemLean.ITSP.SpectralSystem.mkOfOrthonormal`、`ChemLean.ITSP.Normalizable`）中给出本地 provisional 定义。",
+   "concept_en": "Shared interface for Hilbert-space spectral data on top of the kernel ladder `ChemLean.Kernel.SpectralModel`: a complex Hilbert space `H`, a normalized, mutually orthogonal family of eigenfunctions `ψ_n : ℕ → H` (`Ĥ ψ_n = E_n ψ_n`), convergence and Parseval's identity for eigenfunction expansions, expansion coefficients `⟪ψ_n, x⟫`, and the packing of a raw ladder and a raw orthonormal family into this record. kernel-1.0.0's `ChemLean.Kernel.Spectral` only has the real discrete ladder `SpectralModel` with a default convention, the value-free `VariationalInterface` (`normalized : State → Prop` on an arbitrary trial-state type) and the formal `PerturbationInterface`; its documentation expects concrete quantum theories to instantiate it from Hilbert-space operators or matrix Hamiltonians, but there is no eigenfunction interface. Among the registered gaps the closest is `born_probability_density` (normalized wavefunctions, Born probability density, expectation values, orthonormal-basis expansion coefficients), which is centred on probability densities and expectation values; `hermitian_eigenvalue_ordering` (ordered eigenvalues of Hermitian matrices) concerns the ladder side only, and `cc_reference_excitation_ansatz` (excited determinants and cluster operators in complex inner-product spaces) is specific to coupled-cluster theory. This entry is specifically the spectral-system record “kernel ladder + orthonormal eigenfunction family + Parseval's identity / expansion coefficients”, needed by every theory that expands wavefunctions on a `SpectralModel`; hence a separate entry. This artifact provides local provisional definitions in `ChemLean.ITSP.SpectralSystem` (with the packing constructor `ChemLean.ITSP.SpectralSystem.mkOfOrthonormal` and `ChemLean.ITSP.Normalizable`).",
+   "signature": "ChemLean.ITSP.SpectralSystem (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] : Type* (extends ChemLean.Kernel.SpectralModel; fields eigenfunction : ℕ → H, eigenfunction_norm : ∀ n, ‖eigenfunction n‖ = 1, eigenfunction_orthogonal : ∀ m n, m ≠ n → ⟪eigenfunction m, eigenfunction n⟫ = 0), ChemLean.ITSP.Normalizable (c : ℕ → ℂ) : Prop := Summable fun n => ‖c n‖ ^ 2, ChemLean.ITSP.SpectralSystem.mkOfOrthonormal (E : ℕ → ℝ) (hE : ∀ n, E 0 ≤ E n) (ψ : ℕ → H) (hψ : Orthonormal ℂ ψ) : SpectralSystem H",
+   "status": "local_provisional"
+  }
+ ],
+ "definition_decisions_zh": "（1）初态用展开系数表示：取 `c : ℕ → ℂ` 为原始数据，用 `Ψ(0) = ∑' n, c n • ψ_n` 定义初态，“可归一化”即 `Normalizable c`（平方可和）；不假设 `‖Ψ(0)‖ = 1`，因为归一化对结论并非必要。（2）演化态用 Mathlib 的 `∑'`（无条件求和）定义；`τ < 0` 时级数可能不收敛，此时按约定取值 0。（3）谱系统 `SpectralSystem` 扩展 kernel 记录 `ChemLean.Kernel.SpectralModel`，能梯与基态简并谓词（`isGroundLevel`）直接复用 kernel，不另起定义。（4）“基态流形”取基态能级本征函数的闭张成 `groundManifold`，其正交投影就是初态的基态分量 `groundComponent`；“激发部分”`excitedState` 是除去整体基态因子后的非基态能级贡献。（5）Hamilton 算符只以“线性 + 逐项作用于本征函数展开”的方式引入（结构 `Hamiltonian`），并以 `ground_state_projection_limit_of_orthonormal`、`imaginaryTimeState_solves_evolution_of_diagonal` 提供解包定理。（6）“振幅”取 `⟪ψ_n, Ψ(τ)⟫`（Mathlib 内积对第二变元线性）；“振幅比”在基态振幅为零时按 Lean 约定为 0。",
+ "definition_decisions_en": "(1) The initial state is represented by its expansion coefficients: `c : ℕ → ℂ` is the primitive data and `Ψ(0) = ∑' n, c n • ψ_n` defines the initial state; “normalizable” is `Normalizable c` (square-summability); `‖Ψ(0)‖ = 1` is not assumed, since normalization is not needed for the conclusions. (2) The evolved state is defined with Mathlib's `∑'` (unconditional sum); for `τ < 0` the series may fail to converge, in which case it takes the value 0 by convention. (3) The spectral system `SpectralSystem` extends the kernel record `ChemLean.Kernel.SpectralModel`; the ladder and the degenerate-ground predicate (`isGroundLevel`) are reused from the kernel rather than redefined. (4) The “ground-state manifold” is the closed span `groundManifold` of the ground-level eigenfunctions; its orthogonal projection is the ground component `groundComponent` of the initial state, and the “excited part” `excitedState` is the contribution of the non-ground levels after dividing out the overall ground factor. (5) The Hamiltonian is introduced only through “linear + acts term by term on eigenfunction expansions” (structure `Hamiltonian`), with the unpacking theorems `ground_state_projection_limit_of_orthonormal` and `imaginaryTimeState_solves_evolution_of_diagonal`. (6) The “amplitude” is `⟪ψ_n, Ψ(τ)⟫` (Mathlib's inner product is linear in the second argument); the “amplitude ratio” is 0 by Lean's convention when the ground amplitude vanishes.",
+ "units_conventions_zh": "原子单位（ħ = 1）：能量 `E_n`、`V_ref` 以 Hartree ($E_\\mathrm{h}$) 计，虚时 `τ` 的单位为 Hartree$^{-1}$，故指数 $(E_n - V_{ref})\\,\\tau$ 无量纲，$E_n - E_0$ 与 `τ` 的乘积亦无量纲。工件把能量与 `τ` 当作实数，沿用 kernel `SpectralModel` 的约定（`coherent-SI or Hartree`），不做单位换算。内积按 Mathlib 约定对第二变元线性，振幅取 $\\langle\\psi_n,\\Psi(\\tau)\\rangle$；`unitVector x = x / ‖x‖`。参考能 `V_ref` 只是任意实数平移，只改变整体归一化因子，不改变归一化投影；能量以基态能级 `E_0` 为参考点，不涉及热力学标准态。",
+ "units_conventions_en": "Atomic units (ħ = 1): energies `E_n`, `V_ref` are in Hartree ($E_\\mathrm{h}$) and imaginary time `τ` in Hartree$^{-1}$, so the exponent $(E_n - V_{ref})\\,\\tau$ is dimensionless, as is the product of $E_n - E_0$ and `τ`. The artifact treats energies and `τ` as real numbers and follows the kernel `SpectralModel` convention (`coherent-SI or Hartree`); no unit conversion is performed. The inner product is linear in the second argument (Mathlib convention) and amplitudes are taken as $\\langle\\psi_n,\\Psi(\\tau)\\rangle$; `unitVector x = x / ‖x‖`. The reference energy `V_ref` is an arbitrary real shift that only changes the overall normalization factor and not the normalized projection; energies are referred to the ground level `E_0`, with no thermodynamic standard state.",
+ "limitations_zh": "本工件只覆盖卡片明确陈述的数学内容：谱展开、演化方程（$\\tau>0$）、非简并基态投影极限、激发振幅比的衰减、参考能无关性以及简并基态流形的投影极限。未形式化：与实时 Schrödinger 传播的对比（卡片描述中的“取代振荡传播”）以及扩散 / 量子 Monte Carlo 方法的任何算法内容（重要抽样、walker 动力学、固定节点近似、统计误差）；初值问题的唯一性与 `τ → 0⁺` 的连续性；无界自伴算符的谱定理、`Ĥ` 的定义域与连续谱；有限温度或统计力学极限。谱系统是纯点谱模型，初态由展开系数给出。",
+ "limitations_en": "The artifact covers only the mathematical content explicitly stated in the card: the spectral expansion, the evolution equation ($\\tau>0$), the projection limit for a nondegenerate ground state, the decay of the excited amplitude ratios, the independence of the reference energy and the projection limit for a degenerate ground level. Not formalized: the comparison with real-time Schrödinger propagation (“replaces oscillatory time propagation” in the card's description) and any algorithmic content of diffusion / quantum Monte Carlo methods (importance sampling, walker dynamics, fixed-node approximation, statistical error); uniqueness of the initial-value problem and continuity as `τ → 0⁺`; the spectral theorem for unbounded self-adjoint operators, the domain of `Ĥ` and continuous spectra; finite-temperature or statistical-mechanical limits. The spectral system is a purely discrete point-spectrum model and the initial state is given by its expansion coefficients."
+}
