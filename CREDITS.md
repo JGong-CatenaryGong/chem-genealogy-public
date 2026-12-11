@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `abee7fde859035894874962c33d822744d61b590`
-- Generated from commit date: `2026-12-11T17:00:28+08:00`
+- Source commit: `58feb50c72fded2abb8c9f73d4282ce7030ee7e6`
+- Generated from commit date: `2026-12-11T17:05:36+08:00`
 - Theories: 224
 - Accepted submissions: 178
-- Accepted relation packages: 68
+- Accepted relation packages: 69
 
 ## Trust and verification
 
@@ -2061,6 +2061,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_cc8429c9c2ed4644143c9ffb` | `TH-000063` ↔ `TH-000081` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 | `sub_eab5948d09dc000d6c23e915` | `TH-000063` ↔ `TH-000085` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_ecb01d2872465c3071dc6c3b` | `TH-000088` ↔ `TH-000096` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
+| `sub_ad20818e3d25fda53dd697fa` | `TH-000088` ↔ `TH-000097` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `unknown unknown` | mismatch |
 | `sub_5afe07686ffc3e9aaeaaedf7` | `TH-000101` ↔ `TH-000103` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 | `sub_78d059f4beba53c498c99d17` | `TH-000108` ↔ `TH-000114` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_e8f057be3e842a85f666cf0b` | `TH-000108` ↔ `TH-000119` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
