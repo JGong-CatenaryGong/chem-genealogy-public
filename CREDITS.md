@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `69142c520ea3516022913f05ae29e115848568b0`
-- Generated from commit date: `2026-12-11T16:44:45+08:00`
-- Theories: 223
-- Accepted submissions: 177
+- Source commit: `684741d2b3e50f0c5fee8033b2b6a43ad9f91aec`
+- Generated from commit date: `2026-12-11T16:45:04+08:00`
+- Theories: 224
+- Accepted submissions: 178
 - Accepted relation packages: 65
 
 ## Trust and verification
@@ -1576,6 +1576,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c875feb483735a8d4fb67ca6` | lovelytoady · @toady · GitHub @lovelytoady | `doubao` | `other unknown` | mismatch |
+
+### TH-000189 · Schulz–Zimm链长分布与分散度
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8e26622a84390d92b22e15f6` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
