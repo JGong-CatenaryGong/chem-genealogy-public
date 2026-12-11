@@ -1,0 +1,379 @@
+{
+ "discipline_version": "v2",
+ "relation_kind": "conditionalComposition",
+ "statement_hash": "824e2a188dc0f78cce175cb34b4ff289772cb03b79e8127cbb4fc93dcd3738bc",
+ "module": "ChemRelation",
+ "primary_declaration": "ChemRelation.Result",
+ "entry_file": "Theory.lean",
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "description_zh": "桥前提 B1 把左侧 Stokes 模型的曲率/重组参数 λ 与右侧等频纯位移谐振模型的 `reorganizationEnergy` 识别为同一个物理量。两侧的形式化都只把它当作各自的参数：左侧证明它等于 E_abs−E₀₀，右侧把它定义为 mω²(Δq)²/2；没有任何一侧的定理能推出这一识别。势能面在归一化坐标下的精确对齐（`rightGround_scaled`、`rightExcited_scaled`）是该识别最强的可证依据，但仍需显式承认“左侧的 λ 就是右侧的重组能”。",
+   "description_en": "Bridge premise B1 identifies the left Stokes model's curvature/reorganization parameter λ with the right displaced equal-frequency model's `reorganizationEnergy`. Each formalization treats it as its own parameter: the left proves it equals E_abs−E₀₀ and the right defines it as mω²(Δq)²/2; no theorem of either side derives the identification. The exact surface alignment in the normalised coordinate (`rightGround_scaled`, `rightExcited_scaled`) is the strongest provable support, but one must still explicitly accept that the left λ is the right reorganization energy.",
+   "resolution": "conditional",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Result_positivity",
+    "ChemRelation.Result_exclusion",
+    "ChemRelation.Bridge.reorganizationEnergy_eq"
+   ],
+   "source": "relation_analysis"
+  },
+  {
+   "category": "convention",
+   "description_zh": "桥前提 B2：左侧 q 是无量纲归一化坐标且位移固定为 1，右侧 Δq 是物理平衡位移。把左侧 q 解释为 x=q/Δq 需要 Δq≠0；Δq=0 时该坐标变换退化，只剩零位移极限（`Result_collapse`）。此外两侧的坐标原点约定（左基态极小在 q=0、右位移 Δq）需一致。",
+   "description_en": "Bridge premise B2: the left q is a dimensionless normalised coordinate with displacement fixed to 1, while the right Δq is the physical equilibrium displacement. Interpreting the left q as x=q/Δq requires Δq≠0; at Δq=0 the coordinate change degenerates and only the zero-displacement limit remains (`Result_collapse`). The coordinate-origin conventions (left ground minimum at q=0, right displacement Δq) must also agree.",
+   "resolution": "conditional",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Bridge.gap_scaled",
+    "ChemRelation.Result_collapse"
+   ],
+   "source": "relation_analysis"
+  },
+  {
+   "category": "convention",
+   "description_zh": "桥前提 B3：跨侧恒等式 ΔE_Stokes=2ℏωS 两端都是能量，要求左侧的 λ/e₀₀/能隙与右侧的 λ_R/ℏω 取同一相干能量单位。两侧的工件都在 Lean 中用裸实数表示，未编码单位换算；若一侧以波数或波长给出 Stokes 位移，必须先乘 hc 换算，否则数值关系失效。",
+   "description_en": "Bridge premise B3: both sides of the cross identity ΔE_Stokes=2ℏωS are energies, requiring the left λ/e₀₀/gaps and the right λ_R/ℏω to use one coherent energy unit. Both artifacts represent everything as bare reals in Lean without unit conversion; if one side reports the Stokes shift in wavenumbers or wavelengths an hc conversion is required first, otherwise the numerical relation fails.",
+   "resolution": "conditional",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.witness_value"
+   ],
+   "source": "left_formalization+right_formalization"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "经典二曲面图像与量子振动图像的拼接：左侧是经典势能面上的竖直能隙差，不含振动量子数；右侧是量子谐振子的 Franck–Condon 重叠强度，含 v∈ℕ。桥前提 B1/B2 把左侧的经典重组能与右侧的量子重组能对齐，但本关系不从量子模型推导左侧的经典能隙，也不从经典曲面推导 Poisson 强度；它是在共享等频纯位移模型类上的条件组合。",
+   "description_en": "Joining the classical two-surface picture with the quantum vibrational picture: the left is a difference of vertical gaps on classical potential surfaces with no vibrational quantum number, while the right is a Franck–Condon overlap intensity of quantum oscillators with v∈ℕ. Bridge premises B1/B2 align the left classical reorganization energy with the right quantum one, but this relation neither derives the left classical gaps from the quantum model nor the Poisson intensities from the classical surfaces; it is a conditional composition on the shared equal-frequency displaced model class.",
+   "resolution": "conditional",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Result_positivity",
+    "ChemRelation.Result_collapse"
+   ],
+   "source": "relation_analysis"
+  },
+  {
+   "category": "definition",
+   "description_zh": "继承右侧的定义性缺口：右侧把 FC 强度直接取为 Poisson 权重 P_v=e^{−S}S^v/v!，没有从两个位移 Hermite 本征函数重新推导重叠积分，也没有证明 Condon 因子化。本关系只使用右侧已证的求和、均值、方差恒等式，不额外把强度解释为发光布居；若改用其他振动重叠模型，S 的含义与矩恒等式都要重算。",
+   "description_en": "Inherited definitional gap of the right side: the right takes the FC intensity directly as the Poisson weight P_v=e^{−S}S^v/v! without re-deriving the overlap integral from two displaced Hermite eigenfunctions or proving the Condon factorization. This relation uses only the right's proved sum, mean and variance identities and does not additionally interpret the intensity as an emitting population; with another vibrational overlap model both the meaning of S and the moment identities must be recomputed.",
+   "resolution": "resolved",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Bridge.mean_eq_S",
+    "ChemRelation.Bridge.variance_eq_S"
+   ],
+   "source": "right_formalization"
+  },
+  {
+   "category": "reference",
+   "description_zh": "继承右侧的零温参考态：P_v 是相对初始振动基态（零温）的强度，不做 Boltzmann 热平均。左侧没有温度参数。有限温度下需按初态热布居加权，均值/方差与主恒等式都要修改。",
+   "description_en": "Inherited right zero-temperature reference state: P_v is the intensity relative to the initial vibrational ground state (zero temperature) with no Boltzmann averaging. The left has no temperature parameter. At finite temperature the initial thermal populations must be included and both the moments and the main identity change.",
+   "resolution": "conditional",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Result_positivity"
+   ],
+   "source": "right_formalization"
+  },
+  {
+   "category": "reference",
+   "description_zh": "继承左侧的 e₀₀ 参考态缺口：e₀₀ 是 S₀(0)=0 归一化下的 0–0 能量；右侧模型没有电子原点。由于 Stokes 位移与 e₀₀ 无关，跨侧恒等式对任意 e₀₀ 成立（`Result` 第 6 项），所以该不对称不影响主结果；但若改变能量零点或极小位置，左侧 e₀₀ 的识别需相应平移。",
+   "description_en": "Inherited left e₀₀ reference gap: e₀₀ is the zero–zero energy under the normalisation S₀(0)=0; the right model has no electronic origin. Since the Stokes shift is independent of e₀₀, the cross identity holds for every e₀₀ (item 6 of `Result`), so the asymmetry does not affect the main result; if the energy zero or the minimum positions change, the left identification of e₀₀ must be shifted accordingly.",
+   "resolution": "resolved",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Bridge.shift_independent_of_e00"
+   ],
+   "source": "left_formalization"
+  },
+  {
+   "category": "applicability",
+   "description_zh": "适用域交集：本关系只覆盖单模、等频、纯位移、无模式混合、无 Duschinsky 转动、无非谐性的谐振模型。频率改变或多模需要把右侧 S 与矩恒等式替换为相应重叠模型（多模时归一化一阶矩变为 ∑_i S_i）；非谐性会使 Poisson 形式失效。左侧的“等力常数、单一错位坐标、无额外激发态反应”同样限制了适用域。",
+   "description_en": "Applicability intersection: this relation covers only single-mode, equal-frequency, purely displaced harmonic models with no mode mixing, no Duschinsky rotation and no anharmonicity. A frequency change or multimode requires replacing the right S and moment identities by the corresponding overlap model (in the multimode case the normalised first moment becomes ∑_i S_i); anharmonicity invalidates the Poisson form. The left assumptions 'equal force constants, single displaced coordinate, no additional excited-state reaction' likewise restrict the applicability.",
+   "resolution": "conditional",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.Result_positivity",
+    "ChemRelation.Result_collapse"
+   ],
+   "source": "left_formalization+right_formalization"
+  }
+ ],
+ "candidate_space": {
+  "description_zh": "候选空间 = 所有把左侧 TH-000039 的二曲面 Stokes 位移模型（S₀(q)=λq²、S₁(q)=λ(q−1)²+e₀₀、λ>0，吸收/发射能为竖直能隙，位移固定为 1）与右侧 TH-000087 的等频纯位移单模谐振 Franck–Condon/Huang–Rhys 模型（质量 m、角频率 ω、平衡位移 Δq，S=λ/(ℏω)=mω(Δq)²/(2ℏ)，P_v=e^{−S}S^v/v!）并置的组合模型。候选关系限定为六类：(i) 势能面在归一化坐标 x=q/Δq 下的模型层同一（`rightGround_scaled`、`rightExcited_scaled`、`gap_scaled`）；(ii) 重组能的符号同一与结果同一（`reorganizationEnergy_eq`）；(iii) 条件组合的主跨侧恒等式 ΔE_Stokes=2ℏωS=2ℏω∑vP_v=2ℏω∑(v−S)²P_v（`Result`）；(iv) Δq→0 的极限退化（`Result_collapse`）；(v) Δq≠0 时的正性与相对零位移 δ 谱的可区分性（`Result_positivity`）；(vi) 桥前提 λ_left=λ_R 失效时的排除点（`Result_exclusion`，见证中 λ'=1 给出 2≠1）。",
+  "description_en": "Candidate space = all compositions that juxtapose the left TH-000039 two-surface Stokes-shift model (S₀(q)=λq², S₁(q)=λ(q−1)²+e₀₀, λ>0, vertical gaps as absorption/emission energies, displacement fixed to 1) with the right TH-000087 displaced equal-frequency single-mode harmonic Franck–Condon/Huang–Rhys model (mass m, angular frequency ω, equilibrium displacement Δq, S=λ/(ℏω)=mω(Δq)²/(2ℏ), P_v=e^{−S}S^v/v!). The candidate space is restricted to six candidate relations: (i) model-level identity of the potential-energy surfaces in the normalised coordinate x=q/Δq (`rightGround_scaled`, `rightExcited_scaled`, `gap_scaled`); (ii) symbolic and result identity of the reorganization energy (`reorganizationEnergy_eq`); (iii) the main cross identity of the conditional composition ΔE_Stokes=2ℏωS=2ℏω∑vP_v=2ℏω∑(v−S)²P_v (`Result`); (iv) the Δq→0 regime limit (`Result_collapse`); (v) positivity for Δq≠0 and distinguishability from the zero-displacement δ spectrum (`Result_positivity`); (vi) the exclusion point when the bridge λ_left=λ_R fails (`Result_exclusion`, with the witness λ'=1 giving 2≠1).",
+  "description": "Candidate space: compositions of the TH-000039 two-surface Stokes-shift model with the TH-000087 displaced equal-frequency Poisson Franck–Condon model, restricted to surface alignment, reorganization-energy identity, the cross identity ΔE_Stokes=2ℏωS=2ℏω·mean=2ℏω·variance, the Δq→0 regime limit, positivity/distinguishability, and the exclusion point for a mismatched λ.",
+  "assumptions_zh": [
+   "桥前提 B1：左侧 Stokes 模型的曲率/重组参数 λ 与右侧模型的 `reorganizationEnergy` 是同一个重组能；以结构字段 `ChemRelation.Bridge.lambda_eq` 显式保留。",
+   "桥前提 B2：左侧 q 为无量纲归一化坐标、位移固定为 1；右侧物理位移为 Δq，归一化对应 x=q/Δq（Δq≠0 时是坐标重标度）。",
+   "桥前提 B3：两侧能量取同一相干单位；Lean 中 λ、e₀₀、ℏω、λ_R 全为裸实数，不做单位换算。",
+   "共享模型类：等频（等力常数）、单模、纯位移、无模式混合、无 Duschinsky 转动、无额外激发态反应。",
+   "竖直（Franck–Condon）跃迁且激发态完全弛豫到极小：左侧 q=0、q=1 分别对应右侧物理坐标 q=0、q=Δq。",
+   "右侧 FC 强度取卡片给定 Poisson 形式 P_v=e^{−S}S^v/v!，初态为振动基态（零温），无 Boltzmann 热平均。",
+   "左侧 e₀₀ 在 S₀(0)=0 归一化下是 0–0 能量；右侧模型不含电子原点；跨侧恒等式与 e₀₀ 无关。",
+   "主恒等式只使用右侧 Poisson 谱的求和、均值与方差恒等式，不把 FC 强度解释为发光布居分布。"
+  ],
+  "assumptions_en": [
+   "Bridge premise B1: the left Stokes model's curvature/reorganization parameter λ and the right model's `reorganizationEnergy` are the same reorganization energy; this is kept explicit as the structure field `ChemRelation.Bridge.lambda_eq`.",
+   "Bridge premise B2: the left q is a dimensionless normalised coordinate with displacement fixed to 1; the right physical displacement is Δq, with normalised correspondence x=q/Δq (a coordinate rescaling when Δq≠0).",
+   "Bridge premise B3: both sides use one coherent energy unit; in Lean λ, e₀₀, ℏω and λ_R are all bare reals with no unit conversion.",
+   "Shared model class: equal frequency (equal force constant), single mode, purely displaced, no mode mixing, no Duschinsky rotation, no additional excited-state reaction.",
+   "Vertical (Franck–Condon) transitions with complete excited-state relaxation: the left q=0, q=1 correspond to the right physical coordinates q=0, q=Δq.",
+   "The right FC intensity is the card's Poisson form P_v=e^{−S}S^v/v!, with an initial vibrational ground state (zero temperature) and no Boltzmann averaging.",
+   "The left e₀₀ is the zero–zero energy under the normalisation S₀(0)=0; the right model has no electronic origin; the cross identity is independent of e₀₀.",
+   "The main identity uses only the right Poisson spectrum's sum, mean and variance identities; it does not interpret FC intensities as emitting populations."
+  ],
+  "exclusions_zh": [
+   "不声称任一侧蕴含另一侧：左侧没有振动量子数与 Poisson 谱，右侧没有 Stokes 位移或绝对发射能量。",
+   "不建模溶剂重组、多模、频率改变、Duschinsky 转动、非谐性、连续谱、转动结构与电子简并。",
+   "不建模激发态反应、非辐射通道、振动弛豫/级联动力学与有限温度热布居。",
+   "不做波长/波数形式的 Stokes 位移换算：两侧均按能量处理；波数或波长差需另加 hc 换算，不在本包内。",
+   "不声称数值常数与真实分子一致；数值见证取 h=1、m=ω=Δq=1 以便给出精确算术。",
+   "不把纯定义性的“都叫 reorganization energy”当作实质等价认证；主结论是可证的跨侧恒等式。",
+   "不把右侧 Poisson 强度当作激发态布居；只使用其矩恒等式。"
+  ],
+  "exclusions_en": [
+   "No claim that either side implies the other: the left has no vibrational quantum number or Poisson spectrum, and the right has no Stokes shift or absolute emission energy.",
+   "No solvent reorganization, multimode, frequency change, Duschinsky rotation, anharmonicity, continua, rotational structure, or electronic degeneracy.",
+   "No excited-state reaction, nonradiative channel, vibrational relaxation/cascade kinetics, or finite-temperature thermal populations.",
+   "No wavelength/wavenumber conversion of the Stokes shift: both sides are treated as energies; a wavenumber or wavelength difference would need an extra hc conversion and is outside this package.",
+   "No claim that the numerical constants match real molecules; the numerical witness sets h=1 and m=ω=Δq=1 to obtain exact arithmetic.",
+   "Purely definitional agreement that both sides call λ a reorganization energy is not counted as a substantive-equivalence certificate; the main conclusion is a provable cross identity.",
+   "The right Poisson intensity is not treated as an excited-state population; only its moment identities are used."
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "`StokesShift.reorganizationEnergy`（= E_abs − E₀₀ = λ，左侧 `excitedRelaxation_eq_lam`）",
+   "right": "`FCPOIS.DisplacedEqualFrequencyModel.reorganizationEnergy`（= mω²(Δq)²/2）",
+   "mapping_zh": "两者是同一个物理重组能：左侧把它实现为激发态弛豫能并证明等于曲率参数 λ，右侧把它定义为等频纯位移谐振子的 mω²(Δq)²/2。桥前提 B1 把两者识别，`ChemRelation.Bridge.reorganizationEnergy_eq` 证明在该桥下左侧重组能与右侧值相等。",
+   "mapping_en": "Both are the same physical reorganization energy: the left implements it as the excited-state relaxation energy and proves it equals the curvature parameter λ, while the right defines it as mω²(Δq)²/2 for the displaced equal-frequency oscillator. Bridge premise B1 identifies them, and `ChemRelation.Bridge.reorganizationEnergy_eq` proves the left reorganization energy equals the right value under the bridge."
+  },
+  {
+   "left": "`StokesShift.stokesShift`（能量差 E_abs − E_em）",
+   "right": "`2 * (M.hbar * M.ω) * (∑' v, (v:ℝ) * M.intensity v)`（2ℏω 乘 FC 谱一阶矩）",
+   "mapping_zh": "主跨侧恒等式：Stokes 位移（能量）等于 2ℏω 乘右侧 Poisson 谱的均值，`ChemRelation.Bridge.shift_eq_two_hbarOmega_mean` / `ChemRelation.Result` 严格证明。",
+   "mapping_en": "Main cross identity: the Stokes shift (an energy) equals 2ℏω times the mean of the right Poisson spectrum, proved strictly by `ChemRelation.Bridge.shift_eq_two_hbarOmega_mean` / `ChemRelation.Result`."
+  },
+  {
+   "left": "`StokesShift.stokesShift`",
+   "right": "`2 * (M.hbar * M.ω) * M.S`（2ℏω 乘 Huang–Rhys 因子）",
+   "mapping_zh": "等价的 Huang–Rhys 写法：$\\Delta E_{\\mathrm{Stokes}}=2\\hbar\\omega S$，由左侧 $2\\lambda$ 与右侧 $S=\\lambda/(\\hbar\\omega)$ 组合得到（`shift_eq_two_hbarOmega_S`）。",
+   "mapping_en": "Equivalent Huang–Rhys form: $\\Delta E_{\\mathrm{Stokes}}=2\\hbar\\omega S$, obtained by combining the left $2\\lambda$ with the right $S=\\lambda/(\\hbar\\omega)$ (`shift_eq_two_hbarOmega_S`)."
+  },
+  {
+   "left": "`StokesShift.stokesShift`",
+   "right": "`2 * (M.hbar * M.ω) * (∑' v, ((v:ℝ) - M.S)^2 * M.intensity v)`（2ℏω 乘方差）",
+   "mapping_zh": "方差形式：因右侧 Poisson 谱满足“方差 = 均值 = S”（Fano 因子一），位移也等于 2ℏω 乘方差（`shift_eq_two_hbarOmega_variance`）；这把 Stokes 位移与谱带宽度联系起来。",
+   "mapping_en": "Variance form: since the right Poisson spectrum satisfies 'variance = mean = S' (Fano factor one), the shift also equals 2ℏω times the variance (`shift_eq_two_hbarOmega_variance`); this links the Stokes shift to the band width."
+  },
+  {
+   "left": "`StokesShift.groundSurface` / `StokesShift.excitedSurface`",
+   "right": "`ChemRelation.Bridge.rightGround` / `ChemRelation.Bridge.rightExcited`（右侧模型类的等频谐振势能面 ½mω²q² 与 ½mω²(q−Δq)²+e₀₀）",
+   "mapping_zh": "在归一化坐标 x=q/Δq 下，右侧势能面精确等于左侧曲面，曲率参数恰为右侧 `reorganizationEnergy`（`rightGround_scaled`、`rightExcited_scaled`）；竖直能隙也逐点对齐（`gap_scaled`），且吸收/发射能分别对应 q=0 与 q=Δq 处的能隙（`absorptionEnergy_eq_right`、`emissionEnergy_eq_right`）。这是 B1 的几何依据。",
+   "mapping_en": "In the normalised coordinate x=q/Δq the right potential-energy surfaces equal the left surfaces exactly, with curvature parameter equal to the right `reorganizationEnergy` (`rightGround_scaled`, `rightExcited_scaled`); the vertical gaps align pointwise (`gap_scaled`), and the absorption/emission energies correspond to the gaps at q=0 and q=Δq (`absorptionEnergy_eq_right`, `emissionEnergy_eq_right`). This is the geometric basis of B1."
+  },
+  {
+   "left": "`StokesShift` 的 λ（曲率参数，单位位移）",
+   "right": "`FCPOIS.DisplacedEqualFrequencyModel.S`（= λ/(ℏω)）与 `FCPOIS.huangRhysFromReorganization`",
+   "mapping_zh": "左侧重组能除以振动量子能量恰为右侧一阶矩/Huang–Rhys 因子：$\bar v=S=\\lambda/(\\hbar\\omega)$（`mean_eq_lam_div`）；这是两侧数值量的直接对应。",
+   "mapping_en": "The left reorganization energy divided by the vibrational quantum energy is exactly the right first moment / Huang–Rhys factor: $\bar v=S=\\lambda/(\\hbar\\omega)$ (`mean_eq_lam_div`); this is the direct numerical correspondence between the two sides."
+  },
+  {
+   "left": "`StokesShift.zeroZeroEnergy` / 参数 e₀₀",
+   "right": "（无对应物：右侧模型不含电子原点 e₀₀）",
+   "mapping_zh": "这是本关系中的非对称项：左侧的 e₀₀ 进入曲面但抵消于 Stokes 位移；右侧模型不含 e₀₀。`ChemRelation.Result` 第 6 项证明跨侧恒等式对任意 e₀₀ 成立，因此缺一个对应物不影响主结果；但也不存在把 e₀₀ 映到右侧的符号映射。",
+   "mapping_en": "This is the asymmetric item of the relation: the left e₀₀ enters the surfaces but cancels in the Stokes shift, while the right model has no e₀₀. Item 6 of `ChemRelation.Result` proves the cross identity holds for every e₀₀, so the absence of a counterpart does not affect the main result; there is, however, no symbol mapping sending e₀₀ to the right."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "B1-lambda-identity",
+   "statement_zh": "左侧 Stokes 模型的曲率/重组参数 λ 与右侧等频纯位移谐振模型的 `reorganizationEnergy` 是同一个重组能：λ = mω²(Δq)²/2。该识别是解释性的，不能由任一侧定理推出，因此在 Lean 中作为结构字段 `ChemRelation.Bridge.lambda_eq` 显式保留。",
+   "statement_en": "The left Stokes model's curvature/reorganization parameter λ and the right displaced equal-frequency model's `reorganizationEnergy` are the same reorganization energy: λ = mω²(Δq)²/2. The identification is interpretive and follows from no theorem of either side, so it is kept explicit in Lean as the structure field `ChemRelation.Bridge.lambda_eq`.",
+   "source": "model_assumption (bridge between TH-000039 and TH-000087; supported by the surface alignment lemmas)",
+   "status": "assumed",
+   "discharged_by": "`ChemRelation.Bridge.lambda_eq`；`ChemRelation.Bridge.reorganizationEnergy_eq`、`ChemRelation.Bridge.shift_eq_two_reorganization` 与整个 `ChemRelation.Result` 都以它为输入。"
+  },
+  {
+   "id": "B2-coordinate-normalisation",
+   "statement_zh": "左侧的 q 是无量纲归一化坐标且位移固定为 1；右侧的 Δq 是物理平衡位移。把左侧 q 解释为归一化坐标 x=q/Δq 后，右侧等频谐振势能面精确等于左侧曲面（Δq≠0 时是坐标重标度；Δq=0 时退化为零位移极限）。",
+   "statement_en": "The left q is a dimensionless normalised coordinate with displacement fixed to 1; the right Δq is the physical equilibrium displacement. Interpreting the left q as the normalised coordinate x=q/Δq, the right equal-frequency harmonic surfaces equal the left surfaces exactly (a coordinate rescaling when Δq≠0; the zero-displacement limit when Δq=0).",
+   "source": "convention (left premise gap L1 + right geometric displacement Δq)",
+   "status": "assumed",
+   "discharged_by": "`ChemRelation.Bridge.rightGround_scaled`、`rightExcited_scaled`、`gap_scaled`、`absorptionEnergy_eq_right`、`emissionEnergy_eq_right`。"
+  },
+  {
+   "id": "B3-energy-unit-coherence",
+   "statement_zh": "两侧的所有能量量（左侧 λ、e₀₀、E_abs、E_em，右侧 λ_R、ℏω）取同一相干能量单位；跨侧恒等式 2ℏωS 的两端都是能量。Lean 中全为裸实数，不做单位换算，因此该约定无法在 Lean 中编码，只能显式记录。",
+   "statement_en": "All energy quantities of both sides (left λ, e₀₀, E_abs, E_em; right λ_R, ℏω) use one coherent energy unit; both sides of the cross identity 2ℏωS are energies. In Lean everything is a bare real with no unit conversion, so the convention cannot be encoded in Lean and is recorded explicitly.",
+   "source": "convention (inherited from the left units_conventions and the right model's ħω)",
+   "status": "assumed",
+   "discharged_by": "无 Lean 载体（裸实数）；记录于 report.json 的 `premise_gaps` G3 与 `symbol_mapping`。"
+  },
+  {
+   "id": "B4-shared-single-mode-equal-frequency",
+   "statement_zh": "两侧共享“等频（等力常数）、单模、纯位移、无模式混合、无 Duschinsky 转动、无非谐性”的模型类交集；主恒等式只在该交集内成立。",
+   "statement_en": "Both sides share the model-class intersection 'equal frequency (equal force constant), single mode, purely displaced, no mode mixing, no Duschinsky rotation, no anharmonicity'; the main identity holds only inside that intersection.",
+   "source": "model_assumption (intersection of the left equal-curvature hypothesis and the right equal-frequency applicability)",
+   "status": "assumed",
+   "discharged_by": "右侧 `FCPOIS.DisplacedEqualFrequencyModel` 的字段 `m`、`ω`、`mass_pos`、`omega_pos` 与左侧 A2/A7；记录于 report.json 的 `assumption_compatibility`。"
+  },
+  {
+   "id": "B5-vertical-transitions-complete-relaxation",
+   "statement_zh": "两侧都采用竖直（Franck–Condon）跃迁与激发态完全弛豫到极小：左侧把吸收能取在 q=0、发射能取在 q=1，右侧从振动基态计算重叠强度；不建模额外激发态反应或非辐射通道。",
+   "statement_en": "Both sides use vertical (Franck–Condon) transitions with complete excited-state relaxation to the minimum: the left evaluates absorption at q=0 and emission at q=1, and the right computes overlaps out of the vibrational ground state; no additional excited-state reaction or nonradiative channel is modelled.",
+   "source": "model_assumption (inherited from the left model_assumption gap and the right FC setting)",
+   "status": "assumed",
+   "discharged_by": "左侧 `absorptionEnergy` / `emissionEnergy` 的定义；右侧 `FCPOIS.fcIntensity` 的基态输入；记录于 `premise_gaps` G4。"
+  },
+  {
+   "id": "B6-zero-temperature-reference",
+   "statement_zh": "右侧 FC 强度相对初始振动基态（零温）定义，不做 Boltzmann 热平均；左侧没有温度参数，组合继承右侧的零温参考态。",
+   "statement_en": "The right FC intensity is defined relative to the initial vibrational ground state (zero temperature) with no Boltzmann averaging; the left has no temperature parameter, and the composition inherits the right zero-temperature reference state.",
+   "source": "reference assumption of TH-000087 (inherited by the composition)",
+   "status": "assumed",
+   "discharged_by": "右侧模型不携带温度参数；记录于 `premise_gaps` G6。"
+  },
+  {
+   "id": "B7-right-poisson-moments",
+   "statement_zh": "右侧 FC 强度取卡片给定的 Poisson 形式 P_v=e^{−S}S^v/v!（其 Hermite 重叠积分未在右工件中重新推导）；本关系只使用右侧已证的求和、均值与方差恒等式，不使用“强度即布居”的额外解释。",
+   "statement_en": "The right FC intensity is the card's Poisson form P_v=e^{−S}S^v/v! (its Hermite overlap integral is not re-derived in the right artifact); this relation uses only the right's proved sum, mean and variance identities, not an extra interpretation of intensities as populations.",
+   "source": "definition/model_assumption inherited from TH-000087 (its premise gap R1)",
+   "status": "assumed",
+   "discharged_by": "`FCPOIS.fcIntensity`、`FCPOIS.DisplacedEqualFrequencyModel.tsum_mean`、`tsum_variance`；记录于 `premise_gaps` G5。"
+  }
+ ],
+ "assumption_compatibility": {
+  "matrix": [
+   {
+    "left": "L1 等力常数（等曲率）谐振面、单一错位坐标、位移固定为 1",
+    "right": "R1/R2 等频、单模、纯位移谐振面，无模式混合、无 Duschinsky 转动",
+    "status": "compatible",
+    "note_zh": "两者是同一等频纯位移谐振模型的两种写法：左侧曲率在单位位移下等于重组能，右侧的 mω²(Δq)²/2 是同一模型的几何重组能；`rightGround_scaled`/`rightExcited_scaled` 给出显式对齐。",
+    "note_en": "They are two descriptions of the same equal-frequency displaced harmonic model: the left curvature at unit displacement equals the reorganization energy, and the right mω²(Δq)²/2 is the geometric reorganization energy of that model; `rightGround_scaled`/`rightExcited_scaled` give the explicit alignment."
+   },
+   {
+    "left": "L2 重组能定义为激发态弛豫能 E_abs−E₀₀，且“两倍重组能”依赖等曲率前提",
+    "right": "R3 S=λ/(ℏω)=mω(Δq)²/(2ℏ) 依赖等频纯位移重组能关系 λ=mω²(Δq)²/2",
+    "status": "compatible_with_bridge",
+    "note_zh": "两侧都用同一个重组能，但左侧由定理给出 reorg=λ，右侧由定义给出 reorg=mω²(Δq)²/2；桥前提 B1 把它们识别，`reorganizationEnergy_eq` 证明在 B1 下两侧重组能相等。",
+    "note_en": "Both sides use the same reorganization energy, but the left proves reorg=λ while the right defines reorg=mω²(Δq)²/2; bridge premise B1 identifies them and `reorganizationEnergy_eq` proves they are equal under B1."
+   },
+   {
+    "left": "L3 竖直（Franck–Condon）跃迁与激发态完全弛豫；无额外激发态反应",
+    "right": "R1 从振动基态计算 FC 重叠强度（Poisson 形式），未从动力学推导",
+    "status": "compatible",
+    "note_zh": "两侧都是静态几何/振动图像，不建模动力学或非辐射通道；组合只使用重叠强度的矩恒等式。",
+    "note_en": "Both are static geometric/vibrational pictures without dynamics or nonradiative channels; the composition only uses the moment identities of the overlap intensities."
+   },
+   {
+    "left": "L4 e₀₀ 是 0–0 能量（在 S₀(0)=0 归一化下）",
+    "right": "右模型不含电子原点 e₀₀",
+    "status": "compatible_with_bridge",
+    "note_zh": "右侧没有 e₀₀ 对应物；但左侧 Stokes 位移与 e₀₀ 无关，`Result` 第 6 项证明跨侧恒等式对任意 e₀₀ 成立，因此该不对称不阻碍主结果。",
+    "note_en": "The right has no e₀₀ counterpart; however, the left Stokes shift is independent of e₀₀, and item 6 of `Result` proves the cross identity for every e₀₀, so the asymmetry does not obstruct the main result."
+   },
+   {
+    "left": "L5 不预测溶剂贡献与绝对发射能量；不同力常数、多坐标、Duschinsky、非谐性、量子振动能级均在模型外",
+    "right": "R2/R4/R5 只覆盖单模等频纯位移；不同频率或 Duschinsky 需其他重叠模型；v∈ℕ 且无连续谱",
+    "status": "compatible",
+    "note_zh": "两侧的适用域交集是“单模、等频、纯位移、无模式混合”的谐振模型；组合结论只在该交集内成立，交集外需重算（见 exclusions）。",
+    "note_en": "The intersection of the two applicability domains is the single-mode, equal-frequency, purely displaced, mode-mixing-free harmonic model; the composition holds only inside that intersection and must be recomputed outside it (see exclusions)."
+   },
+   {
+    "left": "L1/L3 无温度参数，不做热平均",
+    "right": "R6 初态为振动基态（零温），无 Boltzmann 热平均",
+    "status": "conditional",
+    "note_zh": "组合继承右侧的零温参考态；有限温度下 P_v 需乘 Boltzmann 布居，均值/方差改变，主恒等式不再直接成立。",
+    "note_en": "The composition inherits the right zero-temperature reference state; at finite temperature P_v must be weighted by Boltzmann populations, the mean and variance change, and the main identity no longer holds directly."
+   },
+   {
+    "left": "L1 约定：q 无量纲、位移 1、λ/e₀₀/能量同一单位、Stokes 位移按能量差定义",
+    "right": "R3 能量单位由 λ 与 ℏω 共同给定；模型不声明外部单位换算",
+    "status": "conditional",
+    "note_zh": "跨侧恒等式要求两侧能量单位一致；Lean 中都是裸实数，故 B3 只能显式记录。若一侧改用波数或波长，需先乘 hc 换算，否则 2ℏωS 的数值关系失效。",
+    "note_en": "The cross identity requires both sides to use the same energy unit; since Lean has bare reals, B3 can only be recorded explicitly. If one side switches to wavenumbers or wavelengths an hc conversion is needed first, otherwise the numerical relation 2ℏωS fails."
+   },
+   {
+    "left": "L2 左侧重组能由激发态弛豫能定义并证明等于 λ",
+    "right": "R4 S≥0 由 m>0、ω>0、ℏ>0 保证（概率解释）",
+    "status": "compatible",
+    "note_zh": "右侧的正性字段使 S≥0，进而在 Δq≠0 时 S>0；这与左侧 λ>0 的假设相容，并在桥下自动推出 λ>0（`lam_pos_of_displaced`）。",
+    "note_en": "The right positivity fields give S≥0, hence S>0 when Δq≠0; this is compatible with the left λ>0 hypothesis and, under the bridge, automatically yields λ>0 (`lam_pos_of_displaced`)."
+   }
+  ]
+ },
+ "kernel_compatibility": "same",
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.Result",
+  "assumptions_used": [
+   "桥前提 B1（两侧重组能同一，`ChemRelation.Bridge.lambda_eq`）",
+   "桥前提 B2（归一化坐标 x=q/Δq 与势能面对齐，`rightGround_scaled`/`rightExcited_scaled`）",
+   "桥前提 B3（同一相干能量单位；裸实数记录）",
+   "桥前提 B4（等频、单模、纯位移、无模式混合/无 Duschinsky）",
+   "桥前提 B5（竖直 Franck–Condon 跃迁与激发态完全弛豫）",
+   "桥前提 B6（零温振动基态）",
+   "桥前提 B7（右侧 Poisson 强度及其已证矩恒等式）",
+   "左侧 `StokesShift` 的模型定义（λ、e₀₀、曲面、竖直能隙）",
+   "右侧 `FCPOIS.DisplacedEqualFrequencyModel` 的正性字段（m>0、ω>0、ħ>0，从而 S≥0）"
+  ],
+  "assumptions_zh": "在桥前提 B1–B7（核心是 B1 的重组能同一与 B2 的归一化坐标对齐）及两侧模型定义下成立；两侧共享等频、单模、纯位移、无模式混合的谐振模型类。",
+  "assumptions_en": "Holds under bridge premises B1–B7 (with B1's reorganization-energy identity and B2's normalised-coordinate alignment as the core) and the model definitions of both sides; both sides share the equal-frequency, single-mode, purely displaced, mode-mixing-free harmonic model class.",
+  "summary_zh": "在显式桥前提 B1（左侧 λ 与右侧 `reorganizationEnergy` 是同一个重组能）与 B2（左侧单位位移对应右侧物理位移 Δq，归一化坐标 x=q/Δq 下两侧势能面精确重合）下，本包把左侧 TH-000039 的 Stokes 位移定理 ΔE_Stokes=2λ 与右侧 TH-000087 的 Huang–Rhys 因子 S=λ/(ℏω) 及 Poisson 谱矩定理 ∑vP_v=1、∑v vP_v=S、∑(v−S)²P_v=S 组合成严格可证的跨侧恒等式：`ChemRelation.Result` 证明对任意 e₀₀，有 ΔE_Stokes=2λ=2λ_R=2ℏωS=2ℏω∑v vP_v=2ℏω∑(v−S)²P_v，且位移与 e₀₀ 无关；`Result_positivity` 证明 Δq≠0 时 λ、均值、方差与位移全为正，`Result_collapse` 证明 Δq=0 时它们全为零（极限退化）。**前提失效时可区分且可判定**：(a) 固定右侧模型但取 λ'≠λ_R，跨侧恒等式失效（`Result_exclusion`；具体见证 λ'=1 给出 2≠1）；(b) Δq=0 时右侧谱退化为 v=0 的 δ 分布、左侧位移为 0，跨侧恒等式退化为 0=2ℏω·0，任何保持 λ>0 的零位移组合都会破坏它；(c) 若两侧能量单位不一致或改用波数/波长，2ℏωS 需先做 hc 换算；(d) 若频率改变、多模或 Duschinsky 转动，右侧 S 与矩恒等式需换成相应重叠模型，本恒等式不再直接适用。该关系是条件组合，不声称左侧蕴含右侧或右侧蕴含左侧（两侧签名不交叠：左侧无 v 与 Poisson 谱、右侧无 Stokes 位移与 e₀₀）。",
+  "summary_en": "Under the explicit bridge premises B1 (the left λ and the right `reorganizationEnergy` are the same reorganization energy) and B2 (the left unit displacement corresponds to the right physical displacement Δq, and in the normalised coordinate x=q/Δq the two potential surfaces coincide exactly), this package composes the left TH-000039 Stokes-shift theorem ΔE_Stokes=2λ with the right TH-000087 Huang–Rhys factor S=λ/(ℏω) and the Poisson-spectrum moment theorems ∑vP_v=1, ∑v vP_v=S, ∑(v−S)²P_v=S into a rigorously provable cross identity: `ChemRelation.Result` proves that for every e₀₀, ΔE_Stokes=2λ=2λ_R=2ℏωS=2ℏω∑v vP_v=2ℏω∑(v−S)²P_v, with the shift independent of e₀₀; `Result_positivity` proves that for Δq≠0 all of λ, the mean, the variance and the shift are positive, and `Result_collapse` proves they all vanish at Δq=0 (regime limit). **If the premises fail the two are distinguishable and how**: (a) with the right model fixed but λ'≠λ_R the cross identity fails (`Result_exclusion`; the concrete witness λ'=1 gives 2≠1); (b) at Δq=0 the right spectrum degenerates to the δ distribution at v=0 and the left shift vanishes, so the cross identity degenerates to 0=2ℏω·0, and any zero-displacement combination with λ>0 breaks it; (c) if the two energy units differ or wavenumbers/wavelengths are used, 2ℏωS needs an hc conversion first; (d) for a frequency change, multimode or Duschinsky rotation the right S and moment identities must be replaced by the corresponding overlap model, and the identity no longer applies directly. The relation is a conditional composition and claims neither that the left implies the right nor the converse (the signatures are disjoint: the left has no v or Poisson spectrum, and the right has no Stokes shift or e₀₀).",
+  "witness": {
+   "description_zh": "具体非空见证：`witnessModel` 取 m=ω=Δq=1、h=1，故 ħ=1/(2π)、λ_R=1/2、S=π；`witnessBridge` 取 λ=λ_R=1/2。于是 `witness_shift` 给出 ΔE_Stokes=1，`witness_mean_eq_pi`/`witness_hbarOmega` 给出 2ℏω·π=1，`witness_value` 验证 1=2ℏωπ>0；`exclusion_witness` 取 λ'=1 给出 ΔE_Stokes=2≠1，证明 B1 不可省略；`witnessModelZero`/`witnessBridgeZero`/`witness_collapse` 给出零位移极限下 λ=均值=方差=位移=0 的具体见证。",
+   "description_en": "Concrete nonempty witness: `witnessModel` sets m=ω=Δq=1 and h=1, hence ħ=1/(2π), λ_R=1/2, S=π; `witnessBridge` sets λ=λ_R=1/2. Then `witness_shift` gives ΔE_Stokes=1, `witness_mean_eq_pi`/`witness_hbarOmega` give 2ℏω·π=1, and `witness_value` verifies 1=2ℏωπ>0; `exclusion_witness` with λ'=1 gives ΔE_Stokes=2≠1, proving B1 cannot be dropped; `witnessModelZero`/`witnessBridgeZero`/`witness_collapse` give the concrete zero-displacement limit λ=mean=variance=shift=0.",
+   "declarations": [
+    "ChemRelation.witness_value",
+    "ChemRelation.witness_shift",
+    "ChemRelation.witness_mean_eq_pi",
+    "ChemRelation.witness_hbarOmega",
+    "ChemRelation.witness_S_eq_pi",
+    "ChemRelation.exclusion_witness",
+    "ChemRelation.witness_collapse",
+    "ChemRelation.Result_positivity"
+   ],
+   "concrete_values": {
+    "lambda_R": "1/2",
+    "S": "pi",
+    "hbar_omega": "1/(2*pi)",
+    "mean": "pi",
+    "stokes_shift": "1",
+    "rhs_2_hbar_omega_mean": "1",
+    "mismatched_lambda_shift": "2",
+    "mismatched_rhs": "1",
+    "zero_displacement": "lambda=mean=variance=shift=0"
+   }
+  }
+ },
+ "limitations": {
+  "limitations_zh": [
+   "本关系是条件组合，不是任一侧的蕴含：左侧没有振动量子数与 Poisson 谱，右侧没有 Stokes 位移或绝对发射能量；直接蕴含记为 not_established，而不是“无关”。",
+   "主恒等式的核心桥前提 B1（两侧重组能同一）是解释性识别，不能由任一侧定理推出；势能面对齐只是它的可证几何依据。",
+   "不预测 λ、S 或绝对能量的数值；见证取 h=1、m=ω=Δq=1 只为获得精确算术，不声称与真实分子常数一致。",
+   "只覆盖单模、等频、纯位移、无 Duschinsky、无非谐性的零温谐振模型；频率改变、多模、非谐性、有限温度与溶剂效应都会改变结论。",
+   "两侧均按能量处理 Stokes 位移；波数/波长形式的位移需额外的 hc 换算，不在本包内。",
+   "右侧 Poisson 形式本身是右侧工件给定的定义（其 Hermite 重叠积分未重新推导）；本包只使用其已证矩恒等式。"
+  ],
+  "limitations_en": [
+   "The relation is a conditional composition, not an implication of either side: the left has no vibrational quantum number or Poisson spectrum, and the right has no Stokes shift or absolute emission energy; a direct implication is recorded as not_established, not as unrelated.",
+   "The core bridge premise B1 (both sides' reorganization energies coincide) is an interpretive identification not derivable from either side; the surface alignment is only its provable geometric support.",
+   "No numerical prediction of λ, S or absolute energies is made; the witness sets h=1 and m=ω=Δq=1 only to obtain exact arithmetic and claims no agreement with real molecular constants.",
+   "Only single-mode, equal-frequency, purely displaced, Duschinsky-free, anharmonicity-free zero-temperature harmonic models are covered; frequency change, multimode, anharmonicity, finite temperature and solvent effects all change the conclusions.",
+   "Both sides treat the Stokes shift as an energy; a wavenumber/wavelength shift needs an extra hc conversion and is outside this package.",
+   "The Poisson form itself is the right artifact's given definition (its Hermite overlap integral is not re-derived); this package uses only its proved moment identities."
+  ]
+ },
+ "review_notes": {
+  "review_notes_zh": "候选空间内还检验了三条负结果/边界：(1) 直接蕴含（左⇒右或右⇒左）不可建立——两侧签名不交叠（左侧只有 λ、e₀₀ 与能量，右侧只有 m、ω、Δq、ħ、S、P_v），Lean 中没有把任一侧的常数映到另一侧的桥接函数，记为 not_established 并保留候选空间；(2) 纯定义性的“都叫重组能”只能支持 definitionalIdentity，不能单独支撑实质等价，故未作为主结论；主结论用 `reorganizationEnergy_eq` 加上可证的跨侧恒等式；(3) 模型层同一（势能面在 x=q/Δq 下重合）是 B1 的依据，但单独也不构成结果等价，故与条件组合分开陈述。主线是条件组合：在 B1–B7 下 `Result` 的四条恒等式严格成立，并有正性、极限退化、λ 错配排除点与具体见证。主恒等式只使用右侧的矩恒等式，不把 FC 强度当作发光布居，这一点比把强度解释为布居的组合更弱、更稳。",
+  "review_notes_en": "Three negative results/boundaries were also checked inside the candidate space: (1) a direct implication (left⇒right or right⇒left) cannot be established — the signatures are disjoint (the left has only λ, e₀₀ and energies, the right only m, ω, Δq, ħ, S, P_v), so there is no Lean bridge function mapping either side's constants to the other; this is recorded as not_established with the candidate space retained; (2) the purely definitional fact that both sides call λ a reorganization energy supports only definitionalIdentity and cannot alone support substantive equivalence, so it is not the main conclusion; the main conclusion uses `reorganizationEnergy_eq` together with the provable cross identity; (3) model-level identity (the surfaces coincide under x=q/Δq) is the basis of B1 but alone is not a result equivalence, so it is stated separately from the conditional composition. The main line is the conditional composition: under B1–B7 the four identities of `Result` hold strictly, with positivity, the regime limit, the λ-mismatch exclusion point and concrete witnesses. The main identity uses only the right's moment identities and does not treat FC intensities as emitting populations, which is weaker and more robust than a composition that interprets intensities as populations."
+ },
+ "kernel_compatibility_note_zh": "两侧形式化都声明 kernel-1.0.0、toolchain lean-4.36.0-mathlib-v4.36.0，无跨 major 版本问题；接口副本按原声明名与签名引入，未混用同名不同版本的模块。",
+ "kernel_compatibility_note_en": "Both formalizations declare kernel-1.0.0 and toolchain lean-4.36.0-mathlib-v4.36.0; there is no cross-major version issue. The interface copies keep the original declaration names and signatures, and no same-name different-version modules are mixed."
+}

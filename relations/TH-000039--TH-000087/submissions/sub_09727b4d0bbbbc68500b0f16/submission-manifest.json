@@ -1,0 +1,228 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.2.2-rc.5",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "`ChemRelation.Bridge.lambda_eq`；`ChemRelation.Bridge.reorganizationEnergy_eq`、`ChemRelation.Bridge.shift_eq_two_reorganization` 与整个 `ChemRelation.Result` 都以它为输入。",
+      "id": "B1-lambda-identity",
+      "source": "model_assumption (bridge between TH-000039 and TH-000087; supported by the surface alignment lemmas)",
+      "statement_en": "The left Stokes model's curvature/reorganization parameter λ and the right displaced equal-frequency model's `reorganizationEnergy` are the same reorganization energy: λ = mω²(Δq)²/2. The identification is interpretive and follows from no theorem of either side, so it is kept explicit in Lean as the structure field `ChemRelation.Bridge.lambda_eq`.",
+      "statement_zh": "左侧 Stokes 模型的曲率/重组参数 λ 与右侧等频纯位移谐振模型的 `reorganizationEnergy` 是同一个重组能：λ = mω²(Δq)²/2。该识别是解释性的，不能由任一侧定理推出，因此在 Lean 中作为结构字段 `ChemRelation.Bridge.lambda_eq` 显式保留。",
+      "status": "assumed"
+    },
+    {
+      "discharged_by": "`ChemRelation.Bridge.rightGround_scaled`、`rightExcited_scaled`、`gap_scaled`、`absorptionEnergy_eq_right`、`emissionEnergy_eq_right`。",
+      "id": "B2-coordinate-normalisation",
+      "source": "convention (left premise gap L1 + right geometric displacement Δq)",
+      "statement_en": "The left q is a dimensionless normalised coordinate with displacement fixed to 1; the right Δq is the physical equilibrium displacement. Interpreting the left q as the normalised coordinate x=q/Δq, the right equal-frequency harmonic surfaces equal the left surfaces exactly (a coordinate rescaling when Δq≠0; the zero-displacement limit when Δq=0).",
+      "statement_zh": "左侧的 q 是无量纲归一化坐标且位移固定为 1；右侧的 Δq 是物理平衡位移。把左侧 q 解释为归一化坐标 x=q/Δq 后，右侧等频谐振势能面精确等于左侧曲面（Δq≠0 时是坐标重标度；Δq=0 时退化为零位移极限）。",
+      "status": "assumed"
+    },
+    {
+      "discharged_by": "无 Lean 载体（裸实数）；记录于 report.json 的 `premise_gaps` G3 与 `symbol_mapping`。",
+      "id": "B3-energy-unit-coherence",
+      "source": "convention (inherited from the left units_conventions and the right model's ħω)",
+      "statement_en": "All energy quantities of both sides (left λ, e₀₀, E_abs, E_em; right λ_R, ℏω) use one coherent energy unit; both sides of the cross identity 2ℏωS are energies. In Lean everything is a bare real with no unit conversion, so the convention cannot be encoded in Lean and is recorded explicitly.",
+      "statement_zh": "两侧的所有能量量（左侧 λ、e₀₀、E_abs、E_em，右侧 λ_R、ℏω）取同一相干能量单位；跨侧恒等式 2ℏωS 的两端都是能量。Lean 中全为裸实数，不做单位换算，因此该约定无法在 Lean 中编码，只能显式记录。",
+      "status": "assumed"
+    },
+    {
+      "discharged_by": "右侧 `FCPOIS.DisplacedEqualFrequencyModel` 的字段 `m`、`ω`、`mass_pos`、`omega_pos` 与左侧 A2/A7；记录于 report.json 的 `assumption_compatibility`。",
+      "id": "B4-shared-single-mode-equal-frequency",
+      "source": "model_assumption (intersection of the left equal-curvature hypothesis and the right equal-frequency applicability)",
+      "statement_en": "Both sides share the model-class intersection 'equal frequency (equal force constant), single mode, purely displaced, no mode mixing, no Duschinsky rotation, no anharmonicity'; the main identity holds only inside that intersection.",
+      "statement_zh": "两侧共享“等频（等力常数）、单模、纯位移、无模式混合、无 Duschinsky 转动、无非谐性”的模型类交集；主恒等式只在该交集内成立。",
+      "status": "assumed"
+    },
+    {
+      "discharged_by": "左侧 `absorptionEnergy` / `emissionEnergy` 的定义；右侧 `FCPOIS.fcIntensity` 的基态输入；记录于 `premise_gaps` G4。",
+      "id": "B5-vertical-transitions-complete-relaxation",
+      "source": "model_assumption (inherited from the left model_assumption gap and the right FC setting)",
+      "statement_en": "Both sides use vertical (Franck–Condon) transitions with complete excited-state relaxation to the minimum: the left evaluates absorption at q=0 and emission at q=1, and the right computes overlaps out of the vibrational ground state; no additional excited-state reaction or nonradiative channel is modelled.",
+      "statement_zh": "两侧都采用竖直（Franck–Condon）跃迁与激发态完全弛豫到极小：左侧把吸收能取在 q=0、发射能取在 q=1，右侧从振动基态计算重叠强度；不建模额外激发态反应或非辐射通道。",
+      "status": "assumed"
+    },
+    {
+      "discharged_by": "右侧模型不携带温度参数；记录于 `premise_gaps` G6。",
+      "id": "B6-zero-temperature-reference",
+      "source": "reference assumption of TH-000087 (inherited by the composition)",
+      "statement_en": "The right FC intensity is defined relative to the initial vibrational ground state (zero temperature) with no Boltzmann averaging; the left has no temperature parameter, and the composition inherits the right zero-temperature reference state.",
+      "statement_zh": "右侧 FC 强度相对初始振动基态（零温）定义，不做 Boltzmann 热平均；左侧没有温度参数，组合继承右侧的零温参考态。",
+      "status": "assumed"
+    },
+    {
+      "discharged_by": "`FCPOIS.fcIntensity`、`FCPOIS.DisplacedEqualFrequencyModel.tsum_mean`、`tsum_variance`；记录于 `premise_gaps` G5。",
+      "id": "B7-right-poisson-moments",
+      "source": "definition/model_assumption inherited from TH-000087 (its premise gap R1)",
+      "statement_en": "The right FC intensity is the card's Poisson form P_v=e^{−S}S^v/v! (its Hermite overlap integral is not re-derived in the right artifact); this relation uses only the right's proved sum, mean and variance identities, not an extra interpretation of intensities as populations.",
+      "statement_zh": "右侧 FC 强度取卡片给定的 Poisson 形式 P_v=e^{−S}S^v/v!（其 Hermite 重叠积分未在右工件中重新推导）；本关系只使用右侧已证的求和、均值与方差恒等式，不使用“强度即布居”的额外解释。",
+      "status": "assumed"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Bridge premise B1: the left Stokes model's curvature/reorganization parameter λ and the right model's `reorganizationEnergy` are the same reorganization energy; this is kept explicit as the structure field `ChemRelation.Bridge.lambda_eq`.",
+      "Bridge premise B2: the left q is a dimensionless normalised coordinate with displacement fixed to 1; the right physical displacement is Δq, with normalised correspondence x=q/Δq (a coordinate rescaling when Δq≠0).",
+      "Bridge premise B3: both sides use one coherent energy unit; in Lean λ, e₀₀, ℏω and λ_R are all bare reals with no unit conversion.",
+      "Shared model class: equal frequency (equal force constant), single mode, purely displaced, no mode mixing, no Duschinsky rotation, no additional excited-state reaction.",
+      "Vertical (Franck–Condon) transitions with complete excited-state relaxation: the left q=0, q=1 correspond to the right physical coordinates q=0, q=Δq.",
+      "The right FC intensity is the card's Poisson form P_v=e^{−S}S^v/v!, with an initial vibrational ground state (zero temperature) and no Boltzmann averaging.",
+      "The left e₀₀ is the zero–zero energy under the normalisation S₀(0)=0; the right model has no electronic origin; the cross identity is independent of e₀₀.",
+      "The main identity uses only the right Poisson spectrum's sum, mean and variance identities; it does not interpret FC intensities as emitting populations."
+    ],
+    "assumptions_zh": [
+      "桥前提 B1：左侧 Stokes 模型的曲率/重组参数 λ 与右侧模型的 `reorganizationEnergy` 是同一个重组能；以结构字段 `ChemRelation.Bridge.lambda_eq` 显式保留。",
+      "桥前提 B2：左侧 q 为无量纲归一化坐标、位移固定为 1；右侧物理位移为 Δq，归一化对应 x=q/Δq（Δq≠0 时是坐标重标度）。",
+      "桥前提 B3：两侧能量取同一相干单位；Lean 中 λ、e₀₀、ℏω、λ_R 全为裸实数，不做单位换算。",
+      "共享模型类：等频（等力常数）、单模、纯位移、无模式混合、无 Duschinsky 转动、无额外激发态反应。",
+      "竖直（Franck–Condon）跃迁且激发态完全弛豫到极小：左侧 q=0、q=1 分别对应右侧物理坐标 q=0、q=Δq。",
+      "右侧 FC 强度取卡片给定 Poisson 形式 P_v=e^{−S}S^v/v!，初态为振动基态（零温），无 Boltzmann 热平均。",
+      "左侧 e₀₀ 在 S₀(0)=0 归一化下是 0–0 能量；右侧模型不含电子原点；跨侧恒等式与 e₀₀ 无关。",
+      "主恒等式只使用右侧 Poisson 谱的求和、均值与方差恒等式，不把 FC 强度解释为发光布居分布。"
+    ],
+    "description": "Candidate space: compositions of the TH-000039 two-surface Stokes-shift model with the TH-000087 displaced equal-frequency Poisson Franck–Condon model, restricted to surface alignment, reorganization-energy identity, the cross identity ΔE_Stokes=2ℏωS=2ℏω·mean=2ℏω·variance, the Δq→0 regime limit, positivity/distinguishability, and the exclusion point for a mismatched λ.",
+    "description_en": "Candidate space = all compositions that juxtapose the left TH-000039 two-surface Stokes-shift model (S₀(q)=λq², S₁(q)=λ(q−1)²+e₀₀, λ>0, vertical gaps as absorption/emission energies, displacement fixed to 1) with the right TH-000087 displaced equal-frequency single-mode harmonic Franck–Condon/Huang–Rhys model (mass m, angular frequency ω, equilibrium displacement Δq, S=λ/(ℏω)=mω(Δq)²/(2ℏ), P_v=e^{−S}S^v/v!). The candidate space is restricted to six candidate relations: (i) model-level identity of the potential-energy surfaces in the normalised coordinate x=q/Δq (`rightGround_scaled`, `rightExcited_scaled`, `gap_scaled`); (ii) symbolic and result identity of the reorganization energy (`reorganizationEnergy_eq`); (iii) the main cross identity of the conditional composition ΔE_Stokes=2ℏωS=2ℏω∑vP_v=2ℏω∑(v−S)²P_v (`Result`); (iv) the Δq→0 regime limit (`Result_collapse`); (v) positivity for Δq≠0 and distinguishability from the zero-displacement δ spectrum (`Result_positivity`); (vi) the exclusion point when the bridge λ_left=λ_R fails (`Result_exclusion`, with the witness λ'=1 giving 2≠1).",
+    "description_zh": "候选空间 = 所有把左侧 TH-000039 的二曲面 Stokes 位移模型（S₀(q)=λq²、S₁(q)=λ(q−1)²+e₀₀、λ>0，吸收/发射能为竖直能隙，位移固定为 1）与右侧 TH-000087 的等频纯位移单模谐振 Franck–Condon/Huang–Rhys 模型（质量 m、角频率 ω、平衡位移 Δq，S=λ/(ℏω)=mω(Δq)²/(2ℏ)，P_v=e^{−S}S^v/v!）并置的组合模型。候选关系限定为六类：(i) 势能面在归一化坐标 x=q/Δq 下的模型层同一（`rightGround_scaled`、`rightExcited_scaled`、`gap_scaled`）；(ii) 重组能的符号同一与结果同一（`reorganizationEnergy_eq`）；(iii) 条件组合的主跨侧恒等式 ΔE_Stokes=2ℏωS=2ℏω∑vP_v=2ℏω∑(v−S)²P_v（`Result`）；(iv) Δq→0 的极限退化（`Result_collapse`）；(v) Δq≠0 时的正性与相对零位移 δ 谱的可区分性（`Result_positivity`）；(vi) 桥前提 λ_left=λ_R 失效时的排除点（`Result_exclusion`，见证中 λ'=1 给出 2≠1）。",
+    "exclusions_en": [
+      "No claim that either side implies the other: the left has no vibrational quantum number or Poisson spectrum, and the right has no Stokes shift or absolute emission energy.",
+      "No solvent reorganization, multimode, frequency change, Duschinsky rotation, anharmonicity, continua, rotational structure, or electronic degeneracy.",
+      "No excited-state reaction, nonradiative channel, vibrational relaxation/cascade kinetics, or finite-temperature thermal populations.",
+      "No wavelength/wavenumber conversion of the Stokes shift: both sides are treated as energies; a wavenumber or wavelength difference would need an extra hc conversion and is outside this package.",
+      "No claim that the numerical constants match real molecules; the numerical witness sets h=1 and m=ω=Δq=1 to obtain exact arithmetic.",
+      "Purely definitional agreement that both sides call λ a reorganization energy is not counted as a substantive-equivalence certificate; the main conclusion is a provable cross identity.",
+      "The right Poisson intensity is not treated as an excited-state population; only its moment identities are used."
+    ],
+    "exclusions_zh": [
+      "不声称任一侧蕴含另一侧：左侧没有振动量子数与 Poisson 谱，右侧没有 Stokes 位移或绝对发射能量。",
+      "不建模溶剂重组、多模、频率改变、Duschinsky 转动、非谐性、连续谱、转动结构与电子简并。",
+      "不建模激发态反应、非辐射通道、振动弛豫/级联动力学与有限温度热布居。",
+      "不做波长/波数形式的 Stokes 位移换算：两侧均按能量处理；波数或波长差需另加 hc 换算，不在本包内。",
+      "不声称数值常数与真实分子一致；数值见证取 h=1、m=ω=Δq=1 以便给出精确算术。",
+      "不把纯定义性的“都叫 reorganization energy”当作实质等价认证；主结论是可证的跨侧恒等式。",
+      "不把右侧 Poisson 强度当作激发态布居；只使用其矩恒等式。"
+    ]
+  },
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "declarations_used": [
+        "StokesShift.stokesShift",
+        "StokesShift.reorganizationEnergy",
+        "StokesShift.groundSurface",
+        "StokesShift.excitedSurface",
+        "StokesShift.verticalGap",
+        "StokesShift.absorptionEnergy",
+        "StokesShift.emissionEnergy",
+        "StokesShift.zeroZeroEnergy",
+        "StokesShift.stokes_shift_eq_two_lambda",
+        "StokesShift.stokes_shift_eq_twice_reorganization_energy",
+        "StokesShift.stokes_shift_independent_of_e00",
+        "StokesShift.stokes_shift_pos",
+        "StokesShift.excitedRelaxation_eq_lam"
+      ],
+      "statement_hash": "54eae381ebfea94fd5002206ab6d7f96ef781dc8f58fc10ab58f5a8ccb47e679",
+      "submission_id": "sub_ac7fe162f522d9c79053609c",
+      "theory_no": "TH-000039",
+      "version": 3
+    },
+    "right": {
+      "declarations_used": [
+        "FCPOIS.fcIntensity",
+        "FCPOIS.DisplacedEqualFrequencyModel",
+        "FCPOIS.DisplacedEqualFrequencyModel.m",
+        "FCPOIS.DisplacedEqualFrequencyModel.ω",
+        "FCPOIS.DisplacedEqualFrequencyModel.Δq",
+        "FCPOIS.DisplacedEqualFrequencyModel.hbar",
+        "FCPOIS.DisplacedEqualFrequencyModel.S",
+        "FCPOIS.DisplacedEqualFrequencyModel.intensity",
+        "FCPOIS.DisplacedEqualFrequencyModel.reorganizationEnergy",
+        "FCPOIS.DisplacedEqualFrequencyModel.S_eq_lambda_div",
+        "FCPOIS.DisplacedEqualFrequencyModel.S_nonneg",
+        "FCPOIS.DisplacedEqualFrequencyModel.S_eq_zero_iff",
+        "FCPOIS.DisplacedEqualFrequencyModel.S_eq_zero_of_no_displacement",
+        "FCPOIS.DisplacedEqualFrequencyModel.reorganizationEnergy_nonneg",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_sum",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_mean",
+        "FCPOIS.DisplacedEqualFrequencyModel.tsum_variance"
+      ],
+      "statement_hash": "351beb1af4a02e88cb6b48c500aa3f26f1abb2e9d4bd678de3ec91676ec41807",
+      "submission_id": "sub_04525a6ce697185b75ba959f",
+      "theory_no": "TH-000087",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Definitions.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    "Proofs.LeftInterface",
+    "Proofs.RightInterface",
+    "Definitions",
+    "Proofs",
+    "Statements",
+    "Theory",
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Units",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Analysis.SpecialFunctions.Exponential",
+    "Mathlib.Analysis.Normed.Algebra.Exponential",
+    "Mathlib.Analysis.SpecificLimits.Normed",
+    "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    "theories/TH-000039/v3/submissions/sub_ac7fe162f522d9c79053609c (Definitions.lean, Statements.lean, Proofs.lean)",
+    "theories/TH-000087/v3/submissions/sub_04525a6ce697185b75ba959f (Definitions.lean, Proofs.lean, Statements.lean)"
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_note_en": "Both formalizations declare kernel-1.0.0 and toolchain lean-4.36.0-mathlib-v4.36.0; there is no cross-major version issue. The interface copies keep the original declaration names and signatures, and no same-name different-version modules are mixed.",
+  "kernel_compatibility_note_zh": "两侧形式化都声明 kernel-1.0.0、toolchain lean-4.36.0-mathlib-v4.36.0，无跨 major 版本问题；接口副本按原声明名与签名引入，未混用同名不同版本的模块。",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "relation_kind": "conditionalComposition",
+  "self_check": {
+    "axioms_used": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked_declarations": [
+      "ChemRelation.Result",
+      "ChemRelation.Result_positivity",
+      "ChemRelation.Result_collapse",
+      "ChemRelation.Result_exclusion",
+      "ChemRelation.witness_value",
+      "ChemRelation.exclusion_witness",
+      "ChemRelation.witness_collapse",
+      "ChemRelation.Bridge.shift_eq_two_hbarOmega_mean"
+    ],
+    "compiled_locally": true,
+    "forbidden_constructs": "none (no sorry/admit/custom axiom/native_decide/unsafe, no blanket `import Mathlib`)",
+    "note_en": "Compiled locally with lean-4.36.0-mathlib-v4.36.0 in the order Proofs/LeftInterface → Proofs/RightInterface → Definitions → Proofs → Statements → Theory; `#print axioms` shows only the three standard axioms.",
+    "note_zh": "本地用 lean-4.36.0-mathlib-v4.36.0 工具链按 Proofs/LeftInterface → Proofs/RightInterface → Definitions → Proofs → Statements → Theory 顺序编译通过；`#print axioms` 只显示三个标准公理。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "824e2a188dc0f78cce175cb34b4ff289772cb03b79e8127cbb4fc93dcd3738bc"
+}
