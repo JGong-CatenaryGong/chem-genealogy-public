@@ -1,0 +1,294 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "statement_hash": "f03742637674dfe2eab33fa1a53b047c12104297e183d3d05f1c7c8c4159f70c",
+  "task_id": "job_40653e1f4063eb998b983442",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.avgInvCube_collapse",
+        "ChemRelation.bandRate_collapse",
+        "ChemRelation.theory_summary"
+      ],
+      "description_zh": "桥前提 B1：左理论的谱形 F 是任意输入，右理论只给出线型本身；把分量 i 的谱形权重取为 Fano 线型在约化能量 ε_i 处的取值（`ChemRelation.fanoShape D q eps := fun i => FANO.profile D q (eps i)`）是桥接的建模选择，两张卡片都没有陈述。没有这条前提，两个接口无法在同一对象上求值，关系只能是 not_established。",
+      "description_en": "Bridge premise B1: the left theory treats the emission shape F as an arbitrary input while the right theory only supplies a lineshape; reading the shape weight of component i as the Fano profile at its reduced energy (`ChemRelation.fanoShape D q eps := fun i => FANO.profile D q (eps i)`) is a modelling choice of the bridge that neither card states. Without it the two interfaces cannot be evaluated on a common object and the relation would be not_established."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.avgInvCube_collapse",
+        "ChemRelation.bandRate_collapse"
+      ],
+      "description_zh": "桥前提 B3：为让 `SB.avgInvCube` 的分母非零，存活分量必须带非零 Fano 权重；主声明把 `fanoShape D q eps 0 ≠ 0` 作为显式假设，没有把它藏进结构或类型类。物理上这等价于要求存活分量不落在干涉零点上。",
+      "description_en": "Bridge premise B3: for the denominator of `SB.avgInvCube` to be nonzero the surviving component must carry a nonzero Fano weight; the main statement keeps `fanoShape D q eps 0 ≠ 0` as an explicit hypothesis rather than hiding it in a structure or type class. Physically this says the surviving component does not itself sit at an interference zero."
+    },
+    {
+      "category": "applicability",
+      "resolution": "open",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.not_shapeWeights_antiresonance",
+        "ChemRelation.witness_antiresonance_not_admissible"
+      ],
+      "description_zh": "桥前提 B4：Fano 线型并不自动是合法的 Strickler–Berg 谱形。当 q = 0 且全部分量位于 ε = 0（反共振中心）时 `FANO.profile_q_zero_zero` 给出每个权重为零，总权重为零，`SB.ShapeWeights` 不成立（`ChemRelation.not_shapeWeights_antiresonance`）。因此“任意 Fano 参数下的谱带都可直接代入 SB 公式”这一步在本包内是反例，需要逐参数检验；对一般 (D, q) 何时满足 `SB.ShapeWeights` 未作完整刻画。",
+      "description_en": "Bridge premise B4: a Fano profile is not automatically an admissible Strickler–Berg shape. For q = 0 with every component at ε = 0 (the antiresonance centre), `FANO.profile_q_zero_zero` makes each weight zero, so the total weight vanishes and `SB.ShapeWeights` fails (`ChemRelation.not_shapeWeights_antiresonance`). The step 'any Fano-parameterised band may be inserted into the SB formula' is therefore refuted inside this package and must be checked per parameter choice; which (D, q) admit an admissible shape is not fully characterised here."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "left",
+      "affected_results": [
+        "ChemRelation.avgInvCube_collapse",
+        "ChemRelation.bandRate_collapse"
+      ],
+      "description_zh": "沿用左理论已记录的缺口：`SB.avgInvCube` 是对有限个振动分量的求积和，不是卡片写的连续积分 $∫~ν^{-3}F d~ν$。本桥的“零权分量被精确移除”因此在求积层面精确；由求积到连续积分的收敛（N → ∞、步长细化）未形式化，桥结论继承同一限制。",
+      "description_en": "Inherited from the left theory's recorded gap: `SB.avgInvCube` is a quadrature sum over finitely many vibronic components, not the card's continuous integral $∫~ν^{-3}F d~ν$. The bridge's exact removal of a zero-weight component is therefore exact at quadrature level; convergence of the quadrature to the continuous integral (N → ∞, refining the mesh) is not formalised and the bridge inherits that restriction."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "left",
+      "affected_results": [
+        "ChemRelation.fano_weight_reweight",
+        "ChemRelation.witness_reweight"
+      ],
+      "description_zh": "左理论的精确带恒等式 `SB.bandRate_eq_sum_lineRates` 需要恒定矩谱形 `SB.constMomentShape`，而 Fano 谱形不是恒定矩谱形：`ChemRelation.fano_weight_reweight` 证明 D ≠ 0、q ≠ 0 时峰值 `ε = 1/q` 严格重于中心 `ε = 0`。因此本桥只使用一般的 `SB.avgInvCube`/`SB.bandRate`，不使用那条求和恒等式；把 Fano 谱形塞进恒定矩结论会给出错误结果。",
+      "description_en": "The left theory's exact band identity `SB.bandRate_eq_sum_lineRates` needs the constant-moment shape `SB.constMomentShape`, while the Fano shape is not of that form: `ChemRelation.fano_weight_reweight` proves that for D ≠ 0 and q ≠ 0 the peak at ε = 1/q strictly outweighs the centre ε = 0. The bridge therefore uses only the general `SB.avgInvCube`/`SB.bandRate`, never that summation identity; pushing a Fano shape into the constant-moment result would be wrong."
+    },
+    {
+      "category": "convention",
+      "resolution": "resolved",
+      "source": "right",
+      "affected_results": [
+        "ChemRelation.avgInvCube_collapse",
+        "ChemRelation.bandRate_collapse"
+      ],
+      "description_zh": "右理论的线型以连续谱强度归一，权重因此是无量纲倍数；左理论的 `SB.avgInvCube` 对权重整体缩放不变（左包内 `SB.avgInvCube_smul`），所以桥结论与 Fano 尺度 D 的绝对单位无关，不需要把两套强度约定对齐。",
+      "description_en": "The right theory normalises the profile to the continuum intensity, so the weights are dimensionless multiples; the left theory's `SB.avgInvCube` is invariant under an overall rescaling of the weights (`SB.avgInvCube_smul`), so the bridge does not depend on the absolute units behind the Fano scale D and no intensity-convention alignment is needed."
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间：把 Fano 线型作为 Strickler–Berg 发射谱形的两分量谱带，其中一个振动分量精确落在干涉零点 ε = -q；同时考察 q = 0 反共振谱带（全部分量在 ε = 0）与峰值/中心权重比这两类边界形态。分量个数固定为 2，波数与带积分作为自由参数保留。",
+    "description_en": "Candidate space: two-component bands whose Strickler–Berg emission shape is the Fano profile, with one vibronic component placed exactly at the interference zero ε = -q; the q = 0 antiresonance band (all components at ε = 0) and the peak-versus-centre weight ratio are examined as boundary shapes. The component count is fixed at 2 while wavenumbers and band integrals stay free.",
+    "assumptions_zh": [
+      "分量个数 N = 2，且第 1 个分量满足 ε_1 = -q（桥前提 B2）。",
+      "谱形权重取 Fano 线型在分量约化能量处的值（桥前提 B1）。",
+      "存活分量权重非零（桥前提 B3）。",
+      "波数当作正实数参数，不建模谱线展宽机制的微观来源。"
+    ],
+    "assumptions_en": [
+      "Component count N = 2, with ε_1 = -q for the second component (bridge premise B2).",
+      "Shape weights are the Fano profile evaluated at the components' reduced energies (bridge premise B1).",
+      "The surviving component has nonzero weight (bridge premise B3).",
+      "Wavenumbers are positive real parameters; the microscopic origin of line broadening is not modelled."
+    ],
+    "exclusions_zh": [
+      "连续谱上的积分与 N → ∞ 极限（只做求积和）。",
+      "重叠共振、多个连续谱、非平凡背景（右理论明确排除的形态）。",
+      "非辐射衰减、自吸收/再吸收、溶剂与浓度效应。",
+      "q → ∞ 或 D → 0 的极限过程（只做逐点比较，不做极限）。"
+    ],
+    "exclusions_en": [
+      "Integrals over a continuum and the N → ∞ limit (quadrature sums only).",
+      "Overlapping resonances, multiple continua, nontrivial backgrounds (explicitly excluded by the right theory).",
+      "Nonradiative decay, self-absorption/reabsorption, solvent and concentration effects.",
+      "Limit processes q → ∞ or D → 0 (pointwise comparisons only, no limits)."
+    ],
+    "kinds_considered": [
+      {
+        "kind": "implication",
+        "status": "not_established",
+        "note_zh": "两个方向都不成立：SB 的谱带不必是 Fano 形（谱形是自由输入），Fano 线型也不含速率、寿命或带积分，无法推出 SB 的陈述。",
+        "note_en": "Neither direction holds: an SB band need not be Fano-shaped (the shape is a free input), and the Fano lineshape carries no rates, lifetimes or band integrals, so it cannot yield the SB statement."
+      },
+      {
+        "kind": "resultEquivalence",
+        "status": "not_established",
+        "note_zh": "两者的结论对象不同（一个是辐射速率恒等式，一个是线型的零点与极值），不存在结果层面的等价陈述。",
+        "note_en": "The two conclusions concern different objects (a radiative-rate identity versus the zeros and extrema of a lineshape), so no result-level equivalence exists."
+      },
+      {
+        "kind": "conditionalComposition",
+        "status": "proved",
+        "note_zh": "在桥前提 B1–B3 下可严格组合：Fano 零点使分量权重为零，`ChemRelation.avgInvCube_collapse` 与 `ChemRelation.bandRate_collapse` 证明 SB 的逆三次方平均与带速率精确塌缩为存活分量的单线值。",
+        "note_en": "Under bridge premises B1–B3 the two theories compose rigorously: the Fano zero makes a component weight vanish, and `ChemRelation.avgInvCube_collapse` plus `ChemRelation.bandRate_collapse` prove that the SB inverse-cube average and band rate collapse exactly to the surviving component's single-line values."
+      },
+      {
+        "kind": "distinguishability",
+        "status": "proved",
+        "note_zh": "两类可区分性见证：(i) 同一谱带用平坦权重与用 Fano 权重给出不同平均（`ChemRelation.witness_zero_differs_from_flat`）；(ii) 峰值/中心权重比（`ChemRelation.witness_reweight`）。因此 Fano 谱形不能被左理论的恒定矩谱形替代。",
+        "note_en": "Two distinguishability witnesses: (i) the same band with flat weights and with Fano weights gives different averages (`ChemRelation.witness_zero_differs_from_flat`); (ii) the peak/centre weight ratio (`ChemRelation.witness_reweight`). The Fano shape therefore cannot be replaced by the left theory's constant-moment shape."
+      },
+      {
+        "kind": "premiseDependency",
+        "status": "proved",
+        "note_zh": "桥对右理论零点的依赖是实质的：`ChemRelation.fanoShape_eq_zero_of_atZero` 完全由 `FANO.profile_zero` 提供，去掉该引理结论即失效；桥对左理论 `SB.ShapeWeights` 的依赖以反例形式出现（`ChemRelation.witness_antiresonance_not_admissible`）。",
+        "note_en": "The bridge depends essentially on the right theory's zero: `ChemRelation.fanoShape_eq_zero_of_atZero` is supplied entirely by `FANO.profile_zero`, and the collapse fails without it. Its dependence on the left theory's `SB.ShapeWeights` shows up as a counterexample (`ChemRelation.witness_antiresonance_not_admissible`)."
+      },
+      {
+        "kind": "regimeLimit",
+        "status": "not_established",
+        "note_zh": "本包不做极限：既没有 N → ∞ 的求积收敛，也没有 q → ∞ 或 D → 0 的极限定理；只用 `FANO.profile_at_inv` 的逐点取值做峰值比较。",
+        "note_en": "No limits are formalised here: neither quadrature convergence as N → ∞ nor limit theorems for q → ∞ or D → 0; only the pointwise value from `FANO.profile_at_inv` is used for the peak comparison."
+      },
+      {
+        "kind": "mathematicalCoincidence",
+        "status": "not_established",
+        "note_zh": "塌缩不是代数巧合：它由右理论零点的精确性驱动，且在同一谱带上换成平坦权重即失效（`ChemRelation.witness_zero_differs_from_flat`），说明该关系携带实质内容而非恒等式的偶然形式。",
+        "note_en": "The collapse is not an algebraic coincidence: it is driven by the exactness of the right theory's zero, and it fails on the same band once flat weights are used (`ChemRelation.witness_zero_differs_from_flat`), so the relation carries content rather than a chance identity."
+      }
+    ],
+    "description": "候选空间：把 Fano 线型作为 Strickler–Berg 发射谱形的两分量谱带，其中一个振动分量精确落在干涉零点 ε = -q；同时考察 q = 0 反共振谱带（全部分量在 ε = 0）与峰值/中心权重比这两类边界形态。分量个数固定为 2，波数与带积分作为自由参数保留。",
+    "assumptions": [
+      "分量个数 N = 2，且第 1 个分量满足 ε_1 = -q（桥前提 B2）。",
+      "谱形权重取 Fano 线型在分量约化能量处的值（桥前提 B1）。",
+      "存活分量权重非零（桥前提 B3）。",
+      "波数当作正实数参数，不建模谱线展宽机制的微观来源。"
+    ],
+    "exclusions": [
+      "连续谱上的积分与 N → ∞ 极限（只做求积和）。",
+      "重叠共振、多个连续谱、非平凡背景（右理论明确排除的形态）。",
+      "非辐射衰减、自吸收/再吸收、溶剂与浓度效应。",
+      "q → ∞ 或 D → 0 的极限过程（只做逐点比较，不做极限）。"
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "SB.avgInvCube nu F",
+      "right": "FANO.profile D q ε evaluated per component",
+      "mapping_zh": "左理论的逆三次方谱平均 ⟨ν̃_f^{-3}⟩_Av 作用在右理论的线型上：F_i = profile D q ε_i，于是平均成为 (D, q, ε, ν) 的显函数。",
+      "mapping_en": "The left inverse-cube spectral average ⟨ν̃_f^{-3}⟩_Av is applied to the right lineshape: F_i = profile D q ε_i, making the average an explicit function of (D, q, ε, ν)."
+    },
+    {
+      "left": "emission shape F of the band",
+      "right": "FANO.profile D q ε = D² (q + ε)² / (1 + ε²)",
+      "mapping_zh": "卡片的归一化发射谱形 F(ν̃) 对应离散态-连续谱干涉线型；约化能量 ε 由 ε = 2(E - E_r)/Γ 给出，本桥只用分量处的取值，不用能量轴映射。",
+      "mapping_en": "The card's normalized emission shape F(ν̃) corresponds to the discrete–continuum interference lineshape; the reduced energy is ε = 2(E - E_r)/Γ, and the bridge only uses the values at the components, not the energy-axis mapping."
+    },
+    {
+      "left": "SB.integratedAbsorption eps = ∑ i, eps i",
+      "right": "band integral ∫ ε(ν̃) d ln ν̃",
+      "mapping_zh": "左理论把卡片的带积分实现为逐分量消光系数之和；桥保留该实现，Fano 线型只影响形状权重而不影响带积分。",
+      "mapping_en": "The left theory realises the card's band integral as the sum of per-component extinction coefficients; the bridge keeps that realisation, and the Fano lineshape affects only the shape weights, not the band integral."
+    },
+    {
+      "left": "SB.lineRate kappa n gl gu eps nut",
+      "right": "single-line Fano component at ε = 0",
+      "mapping_zh": "存活分量的单线 Strickler–Berg 速率 k_r = κ n² (g_l/g_u) (ν̃³)⁻¹ ∫ε d ln ν̃ 是塌缩后带速率的取值，对应分量取在反共振中心 ε = 0（权重 D²q²）。",
+      "mapping_en": "The surviving component's single-line Strickler–Berg rate k_r = κ n² (g_l/g_u) (ν̃³)⁻¹ ∫ε d ln ν̃ is the value the collapsed band rate takes, with that component at the antiresonance centre ε = 0 (weight D²q²)."
+    },
+    {
+      "left": "SB.ShapeWeights F",
+      "right": "FANO.profile nonnegativity / normalization to the continuum",
+      "mapping_zh": "左理论要求权重非负且总权重为正；右理论只给出 profile 的非负性，总权重是否为正由参数决定，因此这条对应不是自动成立的（见桥前提 B4）。",
+      "mapping_en": "The left theory requires nonnegative weights and a positive total weight; the right theory only supplies nonnegativity of the profile, so whether the total weight is positive depends on the parameters and the correspondence is not automatic (see bridge premise B4)."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "source": "agent",
+      "status": "assumed",
+      "discharged_by": "ChemRelation.fanoShape",
+      "statement_zh": "谱带的 Strickler–Berg 形状权重取 Fano 线型在各分量约化能量处的值。",
+      "statement_en": "The band's Strickler–Berg shape weights are the Fano profile evaluated at each component's reduced energy."
+    },
+    {
+      "id": "B2",
+      "source": "right",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.fanoShape_eq_zero_of_atZero",
+      "statement_zh": "第 1 个分量精确位于干涉零点 ε = -q，其 Fano 权重为零（由 `FANO.profile_zero` 提供）。",
+      "statement_en": "Component 1 sits exactly at the interference zero ε = -q and carries zero Fano weight (supplied by `FANO.profile_zero`)."
+    },
+    {
+      "id": "B3",
+      "source": "agent",
+      "status": "hypothesis",
+      "discharged_by": "ChemRelation.Result (explicit hypothesis `fanoShape D q eps 0 ≠ 0`)",
+      "statement_zh": "存活分量的 Fano 权重非零，使左理论的归一化平均有定义。",
+      "statement_en": "The surviving component's Fano weight is nonzero, so the left theory's normalized average is defined."
+    },
+    {
+      "id": "B4",
+      "source": "agent",
+      "status": "counterexample",
+      "discharged_by": "ChemRelation.not_shapeWeights_antiresonance",
+      "statement_zh": "Fano 谱形满足 `SB.ShapeWeights` 并非自动成立：q = 0 反共振谱带总权重为零，构成反例。",
+      "statement_en": "A Fano shape need not satisfy `SB.ShapeWeights`: the q = 0 antiresonance band has zero total weight and is a counterexample."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "L1 quadrature vs continuous integral",
+        "right": "R2 continuum-normalized intensity convention",
+        "status": "compatible",
+        "note_zh": "两侧都在离散求和层面工作，量纲由无量纲权重承担；求积到积分的收敛在双方都未形式化，互不冲突。",
+        "note_en": "Both sides work at the level of discrete sums with dimensionless weights; convergence from quadrature to integral is unformalised on both sides and the two do not conflict."
+      },
+      {
+        "left": "L2 constant transition moment / shape",
+        "right": "R1 sign of the scale D",
+        "status": "compatible",
+        "note_zh": "形状假设与 D 的符号正交；桥只用 profile 的非负性与零点，D 的符号不影响权重结构。",
+        "note_en": "The shape hypothesis is orthogonal to the sign of D; the bridge uses only nonnegativity and the zero of the profile, and the weight structure is insensitive to that sign."
+      },
+      {
+        "left": "L2 constant transition moment / shape",
+        "right": "R2 Fano profile shape",
+        "status": "incompatible",
+        "note_zh": "Fano 谱形不是恒定矩谱形（`ChemRelation.fano_weight_reweight`）：峰值严格重于中心，故不能与左理论的精确带恒等式同时假设，桥只走一般的 `SB.avgInvCube` 路线。",
+        "note_en": "The Fano shape is not the constant-moment shape (`ChemRelation.fano_weight_reweight`): the peak strictly outweighs the centre, so it cannot be assumed together with the left theory's exact band identity; the bridge therefore takes the general `SB.avgInvCube` route."
+      },
+      {
+        "left": "L3 prefactor / n² convention",
+        "right": "R2 continuum-normalized intensity convention",
+        "status": "compatible",
+        "note_zh": "前因子只随带速率整体携带，桥的等式在任意前因子下成立（`ChemRelation.bandRate_collapse` 对 κ, n, g_l, g_u 全称）。",
+        "note_en": "The prefactor is carried along by the band rate and the bridge identity holds for arbitrary prefactor data (`ChemRelation.bandRate_collapse` is universally quantified over κ, n, g_l, g_u)."
+      },
+      {
+        "left": "L5 applicability domain (strongly allowed band, dilute solution)",
+        "right": "R1 single discrete state, single continuum",
+        "status": "conditional",
+        "note_zh": "两边的适用域只在“孤立单共振、单一宽带”这一交集上重叠；重叠共振或多连续谱在右侧被明确排除，交集之外的桥接结论无意义。",
+        "note_en": "The domains overlap only on 'isolated single resonance, single broad band'; overlapping resonances or multiple continua are excluded on the right, and bridging conclusions outside the intersection are meaningless."
+      },
+      {
+        "left": "L6 ln 10 absorbed in the prefactor",
+        "right": "R2 profile normalized to the continuum intensity",
+        "status": "compatible",
+        "note_zh": "对数因子只影响绝对强度标度，而桥只比较相对权重与速率等式，两侧记号可直接并用。",
+        "note_en": "The logarithmic factor only affects an absolute intensity scale, while the bridge compares relative weights and rate identities, so the two notations combine directly."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "B1 Fano-shaped band weights",
+      "B2 component at the interference zero (discharged by FANO.profile_zero)",
+      "B3 nonvanishing surviving weight"
+    ],
+    "components": [
+      "ChemRelation.avgInvCube_collapse",
+      "ChemRelation.bandRate_collapse"
+    ],
+    "witness": "ChemRelation.witness_nonvacuous",
+    "witness_zh": "具体见证：κ = 2.880×10⁻⁹、n = 1.5、g_l = g_u = 1、D = 1、q = 3，谱带分量为 20000 与 25000 cm⁻¹，第 1 分量位于 ε = -3 的干涉零点。此时逆三次方平均塌缩为 (20000³)⁻¹ ≈ 1.25×10⁻¹³，带速率等于存活分量的单线速率（约 5.184×10⁴ s⁻¹）；同一谱带改用平坦权重给 9.45×10⁻¹⁴，二者不同。",
+    "witness_en": "Concrete witness: κ = 2.880×10⁻⁹, n = 1.5, g_l = g_u = 1, D = 1, q = 3, band components at 20000 and 25000 cm⁻¹ with component 1 at the interference zero ε = -3. The inverse-cube average collapses to (20000³)⁻¹ ≈ 1.25×10⁻¹³ and the band rate equals the surviving component's single-line rate (≈ 5.184×10⁴ s⁻¹); the same band with flat weights gives 9.45×10⁻¹⁴, which differs.",
+    "summary_zh": "两理论的关系是条件组合而非蕴含：Strickler–Berg 把发射谱形当作输入，Fano 线型提供该输入（桥前提 B1）。在此桥接下，落在干涉零点 ε = -q 的分量权重精确为零，故 Strickler–Berg 的逆三次方平均与带速率精确塌缩为存活分量的单线值；同时暴露出两处不相容：q = 0 反共振谱带不满足 `SB.ShapeWeights`，而 Fano 谱形永远不是恒定矩谱形，因此左理论的精确带恒等式不能与之叠加。",
+    "summary_en": "The relation is a conditional composition rather than an implication: Strickler–Berg consumes the emission shape as an input and the Fano lineshape supplies it (bridge premise B1). Under that bridge a component at the interference zero ε = -q has exactly zero weight, so the Strickler–Berg inverse-cube average and band rate collapse exactly to the surviving component's single-line values; two incompatibilities are exposed at the same time: the q = 0 antiresonance band violates `SB.ShapeWeights`, and the Fano shape is never the constant-moment shape, so the left theory's exact band identity cannot be stacked on it."
+  }
+}
