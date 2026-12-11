@@ -1,0 +1,248 @@
+{
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "4.2.0",
+    "model_id": "GLM-5.4",
+    "model_provider": "zhipu"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom_axiom",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "ChemRelation.bridgePremise (Lean hypothesis of ChemRelation.surface_compose, ChemRelation.gap_compose, ChemRelation.crossing_compose)",
+      "id": "BP-IDENT",
+      "source": "modelling identification combining the two cards: the BO card builds potential-energy surfaces from clamped-nuclei electronic energies plus nuclear repulsion; the CSDM card defines the closed-shell (Hartree-Fock) electronic energy and adds nuclear repulsion to obtain the total molecular energy. Textbook context: I. N. Levine, Quantum Chemistry, 7th ed. (2014), Ch. 13 (Born-Oppenheimer approximation) and Ch. 15 (Hartree-Fock). Neither card proves that the SCF energy is the clamped-nuclei eigenvalue.",
+      "statement_en": "At every clamped geometry $R$ the `BO` electronic energy $(M.energy\\ R\\ n_0).val$ of the designated state $n_0$ equals $\\kappa$ times the real part of the closed-shell electronic energy `CSDM.electronicEnergy (CSDM.densityMatrix (C R)) (H R) (F R)`, and $(M.repulsion\\ R).val$ equals $\\kappa$ times the real part of $V_{nn}(R)$.",
+      "statement_zh": "在每个固定核构型 $R$ 处，指定态 $n_0$ 的 `BO` 电子能 $(M.energy\\ R\\ n_0).val$ 等于 $\\kappa$ 乘以闭壳层族电子能 `CSDM.electronicEnergy (CSDM.densityMatrix (C R)) (H R) (F R)` 的实部，且 $(M.repulsion\\ R).val$ 等于 $\\kappa$ 乘以 $V_{nn}(R)$ 的实部。",
+      "status": "explicit hypothesis; not derivable from either artifact (modelling premise)"
+    },
+    {
+      "discharged_by": "ChemRelation.decode",
+      "id": "BP-UNIT",
+      "source": "left interface: coherent SI, energies in joules; right interface: complex numbers in one coherent energy unit without a fixed conversion factor.",
+      "statement_en": "The decoding map `ChemRelation.decode κ z = ⟨κ * z.re⟩` reads a complex `CSDM` energy in its coherent energy unit as a real `BO` energy in joules; $\\kappa$ is the number of joules per `CSDM` energy unit. The identities hold for every real $\\kappa$; the witnesses take $\\kappa=1$.",
+      "statement_zh": "解码映射 `ChemRelation.decode κ z = ⟨κ * z.re⟩`：把 `CSDM` 相干能量单位下的复能量读成以焦耳计的 `BO` 实值能量，$\\kappa$ 为每 `CSDM` 能量单位对应的焦耳数。恒等式对任意实数 $\\kappa$ 成立；见证取 $\\kappa=1$。",
+      "status": "explicit convention (definition in Lean)"
+    },
+    {
+      "discharged_by": "ChemRelation.hermitianInputs (Lean hypothesis of ChemRelation.decode_lossless; P = P† is discharged by CSDM.density_matrix_hermitian_statement)",
+      "id": "BP-HERM",
+      "source": "the CSDM card takes `F` and `H^core` as given inputs and does not derive their construction (card assumption A6); both are matrix elements of Hermitian one-electron operators in the Hartree-Fock construction (I. N. Levine, Quantum Chemistry, 7th ed. (2014), Ch. 15).",
+      "statement_en": "The core-Hamiltonian matrix $H^{core}_{\\mu\\nu}(R)$ and the Fock matrix $F_{\\mu\\nu}(R)$ are Hermitian at every geometry: $A_{\\nu\\mu}=\\overline{A_{\\mu\\nu}}$ (`ChemRelation.hermitianInputs`). The premise is used only for reality of the electronic energy and lossless decoding; the composition of surfaces and gaps does not need it.",
+      "statement_zh": "核哈密顿矩阵 $H^{core}_{\\mu\\nu}(R)$ 与 Fock 矩阵 $F_{\\mu\\nu}(R)$ 在每个构型处都是厄米的：$A_{\\nu\\mu}=\\overline{A_{\\mu\\nu}}$（`ChemRelation.hermitianInputs`）。该前提只用于电子能的实性与解码无损，势能面与能隙的组合不需要它。",
+      "status": "explicit hypothesis for the reality clause only"
+    },
+    {
+      "discharged_by": "ChemRelation.SCFFamily, ChemRelation.DensityFamily",
+      "id": "BP-FAM",
+      "source": "definitional layer added by this relation; the CSDM card is stated at a single geometry and names no geometry.",
+      "statement_en": "The closed-shell data are indexed by geometry: occupied coefficients, basis functions, overlap matrix, core-Hamiltonian matrix, Fock matrix and nuclear repulsion are functions of the geometry $R$ (`ChemRelation.SCFFamily`, `ChemRelation.DensityFamily`), with `CSDM.DensityConventions` and `CSDM.OrbitalsNormalized` supplied at every geometry.",
+      "statement_zh": "闭壳层数据按几何索引：占据系数、基函数、重叠矩阵、核哈密顿矩阵、Fock 矩阵与核排斥能都是构型 $R$ 的函数（`ChemRelation.SCFFamily`、`ChemRelation.DensityFamily`），且每个构型处都给出 `CSDM.DensityConventions` 与 `CSDM.OrbitalsNormalized`。",
+      "status": "explicit definition (structure fields)"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Inherited from the left: the clamped-nuclei electronic energy `M.energy` and the geometry-only nuclear repulsion `M.repulsion` are real quantities in coherent SI; `BO.SingleSurface` requires both thresholds to be positive.",
+      "Inherited from the right: $P=P^\\dagger$ holds unconditionally; the trace identity needs `CSDM.DensityConventions` (complex-linear integral, overlap pairing, overlap symmetry) and `CSDM.OrbitalsNormalized`; the Fock and core-Hamiltonian matrices are given inputs.",
+      "Bridge premises: the `BO` electronic energy of the designated state $n_0$ equals the `CSDM` electronic energy of the closed-shell family and the two nuclear repulsions agree (`ChemRelation.bridgePremise`, conversion factor $\\kappa$); reality additionally needs Hermitian inputs (`ChemRelation.hermitianInputs`).",
+      "The algebraic identities hold for every real $\\kappa$ without assuming $\\kappa>0$; the concrete witnesses take $\\kappa=1$, two basis functions and one occupied orbital."
+    ],
+    "assumptions_zh": [
+      "左端继承：固定核电子能量 `M.energy` 与只依赖构型的核排斥能 `M.repulsion` 是相干 SI 下的实值量；`BO.SingleSurface` 要求两个阈值为正。",
+      "右端继承：$P=P^\\dagger$ 无条件成立；迹恒等式需要 `CSDM.DensityConventions`（复线性积分、重叠配对、重叠对称）与 `CSDM.OrbitalsNormalized`；Fock 矩阵与核哈密顿矩阵是给定输入。",
+      "桥前提：指定态 $n_0$ 的 `BO` 电子能等于闭壳层族的 `CSDM` 电子能、两侧核排斥能一致（`ChemRelation.bridgePremise`，换算因子 $\\kappa$）；实性另需厄米输入（`ChemRelation.hermitianInputs`）。",
+      "代数恒等式对任意实数 $\\kappa$ 成立，未假设 $\\kappa>0$；具体见证取 $\\kappa=1$、两个基函数、一个占据轨道。"
+    ],
+    "description": "候选空间由四部分组成。(i) 左端：所有固定核模型 `BO.Model G S`（任意构型类型 $G$、任意态类型 $S$，能量为以焦耳计的实值量）及其单曲面判据 `BO.SingleSurface M n ε tol`；搜索了能隙阈值、耦合阈值、能隙为零的交叉点以及只含一个态的态空间。(ii) 右端：所有闭壳层数据（$n$ 个基函数、$m$ 个占据轨道、复 LCAO 系数），包括 `CSDM.electronicEnergy`、`CSDM.totalEnergy`、已接受的 `CSDM.closed_shell_trace_identity` 与 `CSDM.density_matrix_hermitian_statement`；搜索了电子能的实性、厄米输入以及非厄米边界。(iii) 显式桥：按几何索引的闭壳层族 `ChemRelation.SCFFamily`、解码映射 `ChemRelation.decode κ`、识别前提 `ChemRelation.bridgePremise` 与厄米前提 `ChemRelation.hermitianInputs`；搜索了势能面、能隙、阈值单调性、交叉排除、实性与电子数的组合。(iv) 被搜索且未建立的候选：定义恒等、模型内等价、结果等价（`BO.domain_mono` 与 `CSDM.closed_shell_trace_identity` 之间）、两个方向的蕴含、极限退化、观测等价与反驳；这些候选的负结果与证据逐条记在 `not_established` 中，不表示两理论无关。 The candidate space has four parts. (i) Left: all clamped-nuclei models `BO.Model G S` (arbitrary geometry type $G$ and state type $S$, energies as real quantities in joules) with the single-surface criterion `BO.SingleSurface M n ε tol`; the search covered gap thresholds, coupling thresholds, crossing points with vanishing gap and one-state state spaces. (ii) Right: all closed-shell data ($n$ basis functions, $m$ occupied orbitals, complex LCAO coefficients), including `CSDM.electronicEnergy`, `CSDM.totalEnergy`, the accepted `CSDM.closed_shell_trace_identity` and `CSDM.density_matrix_hermitian_statement`; the search covered reality of the electronic energy, Hermitian inputs and the non-Hermitian boundary. (iii) The explicit bridge: the geometry-indexed closed-shell family `ChemRelation.SCFFamily`, the decoding map `ChemRelation.decode κ`, the identification premise `ChemRelation.bridgePremise` and the Hermiticity premise `ChemRelation.hermitianInputs`; the search covered the composition of surfaces, gaps, threshold monotonicity, crossing exclusion, reality and electron number. (iv) Candidates searched and not established: definitional identity, model equivalence, result equivalence (between `BO.domain_mono` and `CSDM.closed_shell_trace_identity`), implication in either direction, regime limits, observational equivalence and refutation; each negative result is recorded with its evidence in `not_established`, which does not mean that the two theories are unrelated.",
+    "description_en": "The candidate space has four parts. (i) Left: all clamped-nuclei models `BO.Model G S` (arbitrary geometry type $G$ and state type $S$, energies as real quantities in joules) with the single-surface criterion `BO.SingleSurface M n ε tol`; the search covered gap thresholds, coupling thresholds, crossing points with vanishing gap and one-state state spaces. (ii) Right: all closed-shell data ($n$ basis functions, $m$ occupied orbitals, complex LCAO coefficients), including `CSDM.electronicEnergy`, `CSDM.totalEnergy`, the accepted `CSDM.closed_shell_trace_identity` and `CSDM.density_matrix_hermitian_statement`; the search covered reality of the electronic energy, Hermitian inputs and the non-Hermitian boundary. (iii) The explicit bridge: the geometry-indexed closed-shell family `ChemRelation.SCFFamily`, the decoding map `ChemRelation.decode κ`, the identification premise `ChemRelation.bridgePremise` and the Hermiticity premise `ChemRelation.hermitianInputs`; the search covered the composition of surfaces, gaps, threshold monotonicity, crossing exclusion, reality and electron number. (iv) Candidates searched and not established: definitional identity, model equivalence, result equivalence (between `BO.domain_mono` and `CSDM.closed_shell_trace_identity`), implication in either direction, regime limits, observational equivalence and refutation; each negative result is recorded with its evidence in `not_established`, which does not mean that the two theories are unrelated.",
+    "description_zh": "候选空间由四部分组成。(i) 左端：所有固定核模型 `BO.Model G S`（任意构型类型 $G$、任意态类型 $S$，能量为以焦耳计的实值量）及其单曲面判据 `BO.SingleSurface M n ε tol`；搜索了能隙阈值、耦合阈值、能隙为零的交叉点以及只含一个态的态空间。(ii) 右端：所有闭壳层数据（$n$ 个基函数、$m$ 个占据轨道、复 LCAO 系数），包括 `CSDM.electronicEnergy`、`CSDM.totalEnergy`、已接受的 `CSDM.closed_shell_trace_identity` 与 `CSDM.density_matrix_hermitian_statement`；搜索了电子能的实性、厄米输入以及非厄米边界。(iii) 显式桥：按几何索引的闭壳层族 `ChemRelation.SCFFamily`、解码映射 `ChemRelation.decode κ`、识别前提 `ChemRelation.bridgePremise` 与厄米前提 `ChemRelation.hermitianInputs`；搜索了势能面、能隙、阈值单调性、交叉排除、实性与电子数的组合。(iv) 被搜索且未建立的候选：定义恒等、模型内等价、结果等价（`BO.domain_mono` 与 `CSDM.closed_shell_trace_identity` 之间）、两个方向的蕴含、极限退化、观测等价与反驳；这些候选的负结果与证据逐条记在 `not_established` 中，不表示两理论无关。",
+    "exclusions_en": [
+      "No claim that either theory implies the other, that the model classes coincide, or that the two main theorems state the same result.",
+      "No claim that `CSDM` data certify `BO` single-surface validity: gaps to other states and derivative couplings lie outside the `CSDM` interface, and on a one-state state space the `BO` criterion holds for every positive thresholds (`ChemRelation.single_state_vacuous`).",
+      "No claim that the closed-shell SCF energy equals the clamped-nuclei electronic eigenvalue; the identification is a modelling premise recorded in `premise_gaps`.",
+      "No statement about the form of nonadiabatic couplings, excited states, open shells, the self-consistent construction of the Fock matrix, basis-set completeness or an integration measure on real three-dimensional space."
+    ],
+    "exclusions_zh": [
+      "不主张两理论相互蕴含、模型类重合，也不主张两条主定理表述同一结果。",
+      "不主张 `CSDM` 数据能认证 `BO` 的单曲面有效性：与其他态之间的能隙和导数耦合不在 `CSDM` 接口之内；在只含一个态的态空间上 `BO` 判据对一切正阈值成立（`ChemRelation.single_state_vacuous`）。",
+      "不主张闭壳层 SCF 能量等于固定核电子本征值；这一识别是建模前提，记入 `premise_gaps`。",
+      "不涉及非绝热耦合的具体形式、激发态、开壳层、Fock 矩阵的自洽构造、基组完备性与真实三维空间上的积分测度。"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ChemRelation.compatibility_boundary",
+      "ChemRelation.star_finset_sum",
+      "ChemRelation.decode_total",
+      "ChemRelation.surface_compose",
+      "ChemRelation.gap_compose",
+      "ChemRelation.electronicEnergy_real",
+      "ChemRelation.decode_lossless",
+      "ChemRelation.domain_mono_compose",
+      "ChemRelation.crossing_compose",
+      "ChemRelation.single_state_vacuous",
+      "ChemRelation.electron_number_eq",
+      "ChemRelation.electron_number_invariant"
+    ],
+    "definitions": [
+      "ChemRelation.decode",
+      "ChemRelation.SCFFamily",
+      "ChemRelation.electronicEnergyAt",
+      "ChemRelation.totalEnergyAt",
+      "ChemRelation.bridgePremise",
+      "ChemRelation.hermitianInputs",
+      "ChemRelation.DensityFamily",
+      "ChemRelation.electronNumber"
+    ],
+    "main_theorems": [
+      "ChemRelation.Result"
+    ],
+    "nontriviality_checks": [
+      "ChemRelation.Examples",
+      "ChemRelation.witness1_energy",
+      "ChemRelation.witness2_energy",
+      "ChemRelation.witnessA_bridge",
+      "ChemRelation.witnessA_gap",
+      "ChemRelation.witnessA_eta",
+      "ChemRelation.witnessA_domain",
+      "ChemRelation.witnessA_surface",
+      "ChemRelation.witnessS_bridge",
+      "ChemRelation.witnessB_bridge1",
+      "ChemRelation.witnessB_bridge2",
+      "ChemRelation.witnessB_excluded",
+      "ChemRelation.witness_density_number",
+      "ChemRelation.bad_energy",
+      "ChemRelation.bad_im",
+      "ChemRelation.bad_not_hermitian",
+      "ChemRelation.bad_decode"
+    ]
+  },
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "declarations_used": [
+        "BO.Model",
+        "BO.surface",
+        "BO.gap",
+        "BO.eta",
+        "BO.SingleSurface",
+        "BO.domain_mono",
+        "BO.gap_eq",
+        "BO.crossing_excludes"
+      ],
+      "repo_commit": "0be42584d89ebd4711015c461856d508af592f58",
+      "submission_id": "sub_1266695b8eaa37e931d89363",
+      "theory_no": "TH-000001",
+      "version": 3
+    },
+    "right": {
+      "declarations_used": [
+        "CSDM.densityMatrix",
+        "CSDM.densityFunction",
+        "CSDM.electronicEnergy",
+        "CSDM.totalEnergy",
+        "CSDM.IsHermitian",
+        "CSDM.OrbitalsNormalized",
+        "CSDM.DensityConventions",
+        "CSDM.density_matrix_hermitian_statement",
+        "CSDM.closed_shell_trace_identity",
+        "CSDM.witnessC",
+        "CSDM.witnessChi",
+        "CSDM.witnessS",
+        "CSDM.witnessConventions",
+        "CSDM.witness_normalized"
+      ],
+      "repo_commit": "acf5d3219524f61e1d491f4459472159eca98368",
+      "submission_id": "sub_5238bb2907afb2fc0405e887",
+      "theory_no": "TH-000059",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    "Proofs/LeftInterface.lean — TH-000001 v3, submission sub_1266695b8eaa37e931d89363, accepted modules Theory/Definitions/Statements/Proofs.Domain (namespace BO)",
+    "Proofs/RightInterface.lean — TH-000059 v3, submission sub_5238bb2907afb2fc0405e887, accepted modules Theory/Definitions/Statements/Proofs.Algebra (namespace CSDM)",
+    "ChemLean.Kernel.Dimensions (kernel-1.0.0)",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_en": "Both formalizations rest on kernel-1.0.0 (toolchain leanprover/lean4:v4.36.0, Mathlib v4.36.0). The left side imports `ChemLean.Kernel.Dimensions` (`Quantity`, `Dimension.energy`); the right side imports no kernel module and uses Mathlib only. The namespaces `BO` and `CSDM` are disjoint and coexist in one package; no cross-version bridge is needed.",
+  "kernel_compatibility_detail_zh": "两端形式化都基于 kernel-1.0.0（工具链 leanprover/lean4:v4.36.0，Mathlib v4.36.0）。左端 import 了 `ChemLean.Kernel.Dimensions`（`Quantity`、`Dimension.energy`），右端不 import 任何 kernel 模块，只使用 Mathlib。两侧命名空间 `BO` 与 `CSDM` 不相交，可在同一包中共存；不需要跨版本桥。",
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "relation_kind": "conditionalComposition",
+  "relation_relevant_results": [
+    "ChemRelation.Result",
+    "ChemRelation.compatibility_boundary",
+    "ChemRelation.Examples",
+    "ChemRelation.decode_total",
+    "ChemRelation.surface_compose",
+    "ChemRelation.gap_compose",
+    "ChemRelation.electronicEnergy_real",
+    "ChemRelation.decode_lossless",
+    "ChemRelation.domain_mono_compose",
+    "ChemRelation.crossing_compose",
+    "ChemRelation.single_state_vacuous",
+    "ChemRelation.electron_number_eq",
+    "ChemRelation.electron_number_invariant"
+  ],
+  "self_check": {
+    "commands": [
+      "lean -o Proofs/LeftInterface.olean Proofs/LeftInterface.lean",
+      "lean -o Proofs/RightInterface.olean Proofs/RightInterface.lean",
+      "lean -o Definitions.olean Definitions.lean",
+      "lean -o Proofs.olean Proofs.lean",
+      "lean -o Statements.olean Statements.lean",
+      "lean -o Theory.olean Theory.lean"
+    ],
+    "notes_en": "All six modules were rebuilt cleanly in dependency order under the pinned toolchain Lean 4.36.0 / Mathlib v4.36.0 with kernel-1.0.0, each with exit=0 and no warnings; `#print axioms` in `Theory.lean` lists only propext, Classical.choice and Quot.sound for all 25 declarations.",
+    "notes_zh": "在固定工具链 Lean 4.36.0 / Mathlib v4.36.0 与 kernel-1.0.0 下按依赖顺序干净重建六个模块，全部 exit=0 且无警告；`Theory.lean` 中的 `#print axioms` 对 25 条声明均只列出 propext、Classical.choice、Quot.sound。",
+    "result": "passed"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "449a9b3aecc09da8428cfed820ddd0dbb162d9c2a0c77e4e6e7dae1d355ac3b6",
+  "task_id": "job_792cfa6b102db425b1efd1a2",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
