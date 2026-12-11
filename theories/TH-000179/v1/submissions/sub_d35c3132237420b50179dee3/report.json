@@ -1,0 +1,140 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片给出`(∂mu_s^*/∂p)_T = V_{m,s}`，但未显式声明`V_{m,s}`对压力的连续性与`mu_s^*`的可微性。形式化把连续性写成`OsmoticModel.Vm_continuous`，把导数恒等式写成`OsmoticModel.muStar_deriv`，以便对`mu_s^*`应用微积分基本定理。",
+      "description_en": "The card states `(∂mu_s^*/∂p)_T = V_{m,s}` but does not explicitly assert continuity of `V_{m,s}` in pressure or differentiability of `mu_s^*`. The formalization records continuity as `OsmoticModel.Vm_continuous` and the derivative identity as `OsmoticModel.muStar_deriv` so that the fundamental theorem of calculus applies to `mu_s^*`.",
+      "affected_results": ["HENRY.osmoticIntegral_eq", "HENRY.osmoticPressure_constVolume"],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "Henry定律在卡片中写为`p_B = H_v x_B`（`x_B -> 0`）。形式化采用等价的比值极限`p_B(x)/x -> H_v`（`x -> 0+`），这与“稀溶液极限”表述一致，但不声称在有限`x_B`处严格线性。",
+      "description_en": "The card writes Henry's law as `p_B = H_v x_B` as `x_B -> 0`. The formalization uses the equivalent ratio limit `p_B(x)/x -> H_v` as `x -> 0+`; this matches the dilute-limit wording and does not assert exact linearity at finite `x_B`.",
+      "affected_results": ["HENRY.henryLaw_limit", "HENRY.henryModel_limit"],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "计算`Pi`的正性时，除常摩尔体积外还使用`0 < x_B`与`x_B < 1`，以保证`log(1 - x_B) < 0`。这些条件由`OsmoticModel.x_lt_one`以及正性假设显式给出。",
+      "description_en": "Positivity of `Pi` uses `0 < x_B` together with the constant molar volume and `x_B < 1` to ensure `log(1 - x_B) < 0`. These conditions are made explicit by `OsmoticModel.x_lt_one` and the positivity hypothesis.",
+      "affected_results": ["HENRY.osmoticPressure_pos"],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确排除电解质解离、化学反应、随压力变化的体积以及非理想活度。形式化的常体积定理假设`V_{m,s}`为常数，稀溶液极限只处理`x_B -> 0+`且`c = x_B / V_{m,s}`；不对上述额外效应作任何断言。",
+      "description_en": "The card explicitly excludes electrolyte dissociation, chemical reactions, pressure-dependent volume, and nonideal activities. The formalized constant-volume theorem assumes constant `V_{m,s}`, and the dilute limit only treats `x_B -> 0+` with `c = x_B / V_{m,s}`; no claim is made about those additional effects.",
+      "affected_results": ["HENRY.osmoticPressure_constVolume", "HENRY.osmoticPressure_dilute_limit"],
+      "resolution": "conditional"
+    },
+    {
+      "category": "reference",
+      "description_zh": "`mu_s^*`取同温`T`、同压`p`的纯溶剂为标准参考态；形式化不固定1 bar或298.15 K的数值标准态，因此不引入额外的标准态换算。",
+      "description_en": "`mu_s^*` uses pure solvent at the same temperature `T` and pressure `p` as the reference state; the formalization does not fix a numerical 1 bar or 298.15 K standard state, so no extra standard-state conversion is introduced.",
+      "affected_results": ["HENRY.osmoticIntegral_eq", "HENRY.osmoticPressure_constVolume"],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "HENRY.osmoticPressure_dilute_limit",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`V > 0`：常溶剂摩尔体积（m^3/mol）。",
+      "`R > 0`、`T > 0`：正气体常数与绝对温度。",
+      "稀溶液极限`x -> 0+`，溶质浓度取`c = x / V`。",
+      "渗透压采用对数关系`Pi = -R T log(1 - x) / V`，再与`c R T = (x / V) R T`比较。"
+    ],
+    "assumptions_en": [
+      "`V > 0`: constant solvent molar volume (m^3/mol).",
+      "`R > 0` and `T > 0`: positive gas constant and absolute temperature.",
+      "Dilute limit `x -> 0+`, with solute concentration `c = x / V`.",
+      "The osmotic pressure uses the logarithmic relation `Pi = -R T log(1 - x) / V`, compared with `c R T = (x / V) R T`."
+    ],
+    "summary_zh": "在常溶剂摩尔体积下，对数渗透压与一阶van 't Hoff表达式`c R T`之比在`x -> 0+`时趋于1；这形式化了卡片中“当`x_B -> 0`且`c ≈ x_B/V_{m,s}`时化为`Pi = c R T`”的极限陈述。",
+    "summary_en": "For constant solvent molar volume, the ratio of the logarithmic osmotic pressure to the first-order van 't Hoff expression `c R T` tends to one as `x -> 0+`; this formalizes the card's limiting statement that the relation reduces to `Pi = c R T` when `x_B -> 0` and `c ≈ x_B/V_{m,s}`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对处于理想稀溶液与理想蒸气之间平衡的挥发性溶质`B`，采用摩尔分数挥发度约定`p_B = H_v x_B`（`x_B -> 0`）。",
+      "card_statement_en": "For a volatile solute `B` at equilibrium between an ideal dilute solution and ideal vapor, use the mole-fraction volatility convention `p_B = H_v x_B` as `x_B -> 0`.",
+      "lean_declaration": "HENRY.henryLaw_limit",
+      "mapping_zh": "`HENRY.henryLaw_limit`证明精确线性压力`HENRY.henryPressure Hv x = Hv * x`的比值在`x -> 0+`时趋于`Hv`；`HENRY.henryModel_limit`则把一般`HenryModel`的`dilute_limit`字段解包为同一极限陈述。",
+      "mapping_en": "`HENRY.henryLaw_limit` proves that the ratio of the exact linear pressure `HENRY.henryPressure Hv x = Hv * x` tends to `Hv` as `x -> 0+`; `HENRY.henryModel_limit` unwraps the `dilute_limit` field of a general `HenryModel` into the same limiting statement."
+    },
+    {
+      "card_statement_zh": "对同一理想稀溶液溶剂，`mu_s = mu_s^*(T,p) + R T log(1 - x_B)`；在只允许溶剂通过的膜两侧，纯溶剂`p`与溶液`p + Pi`平衡，利用`(∂mu_s^*/∂p)_T = V_{m,s}`可得`∫_p^{p+Pi} V_{m,s}(T,q) dq = -R T log(1 - x_B)`。",
+      "card_statement_en": "For the same ideal-dilute solvent, `mu_s = mu_s^*(T,p) + R T log(1 - x_B)`; across a solvent-only membrane, pure solvent at `p` and solution at `p + Pi` are in equilibrium, and `(∂mu_s^*/∂p)_T = V_{m,s}` gives `∫_p^{p+Pi} V_{m,s}(T,q) dq = -R T log(1 - x_B)`.",
+      "lean_declaration": "HENRY.osmoticIntegral_eq",
+      "mapping_zh": "`HENRY.OsmoticModel.membrane_equilibrium`记录膜平衡，`HENRY.OsmoticModel.muStar_deriv`记录导数恒等式；`HENRY.osmoticIntegral_eq`通过区间微积分基本定理推出压力积分等式。",
+      "mapping_en": "`HENRY.OsmoticModel.membrane_equilibrium` records membrane equilibrium and `HENRY.OsmoticModel.muStar_deriv` records the derivative identity; `HENRY.osmoticIntegral_eq` derives the pressure-integral equality via the interval fundamental theorem of calculus."
+    },
+    {
+      "card_statement_zh": "若溶剂摩尔体积`V_{m,s}`恒定，则`Pi V_{m,s} = -R T log(1 - x_B)`，且`Pi >= 0`。",
+      "card_statement_en": "For constant solvent molar volume `V_{m,s}`, `Pi V_{m,s} = -R T log(1 - x_B)`, with `Pi >= 0`.",
+      "lean_declaration": "HENRY.osmoticPressure_constVolume",
+      "mapping_zh": "`HENRY.osmoticPressure_constVolume`在`HENRY.IsConstantMolarVolume M V`下证明`M.Pi * V = -M.R * M.T * Real.log (1 - M.x)`；`HENRY.osmoticPressure_pos`进一步证明`0 < x_B < 1`时`0 < Pi`。",
+      "mapping_en": "`HENRY.osmoticPressure_constVolume` proves `M.Pi * V = -M.R * M.T * Real.log (1 - M.x)` under `HENRY.IsConstantMolarVolume M V`; `HENRY.osmoticPressure_pos` further proves `0 < Pi` when `0 < x_B < 1`."
+    },
+    {
+      "card_statement_zh": "当`x_B -> 0`且`c ≈ x_B / V_{m,s}`时，对数关系化为`Pi = c R T`；对数关系比一阶浓度近似更一般。",
+      "card_statement_en": "As `x_B -> 0` with `c ≈ x_B / V_{m,s}`, the logarithmic relation reduces to `Pi = c R T`; the logarithmic relation is more general than the first-order concentration approximation.",
+      "lean_declaration": "HENRY.osmoticPressure_dilute_limit",
+      "mapping_zh": "`HENRY.osmoticPressure_dilute_limit`证明`Pi / (c R T) -> 1`，其中`Pi = -R T log(1 - x)/V`、`c = x/V`；这精确表达了“化为`Pi = c R T`”的极限含义，而非在有限`x`处的严格等式。",
+      "mapping_en": "`HENRY.osmoticPressure_dilute_limit` proves `Pi / (c R T) -> 1` with `Pi = -R T log(1 - x)/V` and `c = x/V`; this expresses the limiting meaning of reducing to `Pi = c R T`, not an exact equality at finite `x`."
+    },
+    {
+      "card_statement_zh": "`H_v > 0`具有压力单位并取决于溶质、溶剂和温度；此`H_v`与溶解度常量互为倒数约定，通常不等于纯溶质蒸气压。",
+      "card_statement_en": "`H_v > 0` has units of pressure and depends on solute, solvent, and temperature; this `H_v` is the reciprocal-convention alternative to a solubility constant and is not the pure-solute vapor pressure in general.",
+      "lean_declaration": "HENRY.HenryModel",
+      "mapping_zh": "`HENRY.HenryModel`把`Hv : ℝ`与`Hv_pos : 0 < Hv`作为模型参数，并只通过比值极限使用它；形式化不对`Hv`与纯溶质蒸气压或溶解度常量的数值关系作额外断言。",
+      "mapping_en": "`HENRY.HenryModel` carries `Hv : ℝ` and `Hv_pos : 0 < Hv` as model parameters and uses it only through the ratio limit; the formalization makes no further assertion about the numerical relation of `Hv` to the pure-solute vapor pressure or a solubility constant."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "HENRY.exampleOsmotic_pressure_pos",
+      "kind": "inhabited_model_positivity",
+      "detail_zh": "具体模型`HENRY.exampleOsmotic`取`R = T = 1`、`p = 1`、`x_B = 1/2`、`Pi = log 2`、`mu_s^*(q) = q`、`V_{m,s} = 1`；该定理证明其`Pi = log 2 > 0`，说明主定理的前提不是空的，且不是单纯定义展开。",
+      "detail_en": "The concrete model `HENRY.exampleOsmotic` takes `R = T = 1`, `p = 1`, `x_B = 1/2`, `Pi = log 2`, `mu_s^*(q) = q`, and `V_{m,s} = 1`; the theorem proves `Pi = log 2 > 0`, showing the hypotheses are inhabited and the check is not mere definition unfolding."
+    },
+    {
+      "check": "HENRY.exampleOsmotic_pressure_value",
+      "kind": "exact_model_evaluation",
+      "detail_zh": "同一具体模型满足`Pi * 1 = log 2`，即`Pi V_{m,s} = -R T log(1 - x_B)`的数值实例；这验证了常体积关系在非平凡数据上的可满足性。",
+      "detail_en": "The same concrete model satisfies `Pi * 1 = log 2`, a numerical instance of `Pi V_{m,s} = -R T log(1 - x_B)`; this verifies satisfiability of the constant-volume relation on nontrivial data."
+    },
+    {
+      "check": "HENRY.exampleOsmotic_isConstant",
+      "kind": "model_instantiation",
+      "detail_zh": "`HENRY.exampleOsmotic_isConstant`构造`IsConstantMolarVolume exampleOsmotic 1`，给出常摩尔体积假设的一个显式实例。",
+      "detail_en": "`HENRY.exampleOsmotic_isConstant` constructs `IsConstantMolarVolume exampleOsmotic 1`, giving an explicit instance of the constant-molar-volume hypothesis."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "Henry定律采用比值极限`p_B(x)/x -> H_v`，而不是在有限`x_B`处假设线性；这与卡片“as `x_B -> 0`”的表述一致。",
+      "decision_en": "Henry's law is represented by the ratio limit `p_B(x)/x -> H_v` rather than by assuming linearity at finite `x_B`; this matches the card's wording 'as `x_B -> 0`'."
+    },
+    {
+      "decision_zh": "常体积定理使用`def`谓词`HENRY.IsConstantMolarVolume`而非另建结构，以便定理假设直接可见并被`rcases`解包。",
+      "decision_en": "The constant-volume theorem uses the `def` predicate `HENRY.IsConstantMolarVolume` instead of another structure, so the hypothesis is directly visible and can be unpacked by `rcases`."
+    },
+    {
+      "decision_zh": "为满足关系分析需要，`HENRY.henryModel_limit`显式解包`HenryModel.dilute_limit`，避免把极限声明隐藏在结构字段中。",
+      "decision_en": "For relation analysis, `HENRY.henryModel_limit` explicitly unwraps `HenryModel.dilute_limit`, avoiding a limit claim hidden in a structure field."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "形式化覆盖理想稀溶液与理想半透膜的极限关系；不覆盖电解质解离、化学反应、非理想活度或压力依赖的摩尔体积。",
+      "limitation_en": "The formalization covers the limiting relations of ideal dilute solutions and ideal semipermeable membranes; it does not cover electrolyte dissociation, chemical reactions, nonideal activities, or pressure-dependent molar volume."
+    },
+    {
+      "limitation_zh": "Henry部分只形式化摩尔分数挥发度约定的极限，不建立与溶解度常量或纯溶质蒸气压的额外换算。",
+      "limitation_en": "The Henry part formalizes only the limit of the mole-fraction volatility convention; it does not establish extra conversions to a solubility constant or the pure-solute vapor pressure."
+    }
+  ]
+}

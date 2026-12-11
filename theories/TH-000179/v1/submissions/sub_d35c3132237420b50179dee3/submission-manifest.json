@@ -1,0 +1,441 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "2.5.1",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit": "passed",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "HENRY.logRatio_tendsto",
+      "HENRY.henryLaw_statement_holds",
+      "HENRY.henryModel_statement_holds",
+      "HENRY.osmoticIntegral_statement_holds",
+      "HENRY.osmoticConstVolume_statement_holds",
+      "HENRY.osmoticPressurePos_statement_holds",
+      "HENRY.osmoticDiluteLimit_statement_holds"
+    ],
+    "definitions": [
+      "HENRY.HenryModel",
+      "HENRY.henryPressure",
+      "HENRY.IsHenryDilute",
+      "HENRY.solventChemicalPotential",
+      "HENRY.osmoticIntegral",
+      "HENRY.soluteConcentration",
+      "HENRY.OsmoticModel",
+      "HENRY.IsConstantMolarVolume",
+      "HENRY.exampleHenry",
+      "HENRY.exampleOsmotic"
+    ],
+    "main_theorems": [
+      "HENRY.osmoticPressure_dilute_limit",
+      "HENRY.osmoticIntegral_eq",
+      "HENRY.osmoticPressure_constVolume",
+      "HENRY.osmoticPressure_pos",
+      "HENRY.henryLaw_limit",
+      "HENRY.henryModel_limit"
+    ],
+    "nontriviality_checks": [
+      "HENRY.exampleOsmotic_isConstant",
+      "HENRY.exampleOsmotic_pressure_pos",
+      "HENRY.exampleOsmotic_pressure_value"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Henry volatility uses the mole-fraction convention: `p_B = H_v x_B` as `x_B -> 0`, formalized as the ratio limit `p_B(x)/x -> H_v`.",
+        "statement_zh": "Henry挥发度采用摩尔分数约定：在`x_B -> 0`时`p_B = H_v x_B`，形式化为比值极限`p_B(x)/x -> H_v`。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "`H_v > 0` is in Pa and depends on solute, solvent, and temperature; in the formalization `H_v` is a constant parameter of a given model.",
+        "statement_zh": "`H_v > 0`，以Pa为单位，并取决于溶质、溶剂与温度；形式化中`H_v`是给定模型的常数参数。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The solvent chemical potential of the same ideal dilute solution is `mu_s = mu_s^*(T,p) + R T log(1 - x_B)`.",
+        "statement_zh": "同一理想稀溶液的溶剂化学势为`mu_s = mu_s^*(T,p) + R T log(1 - x_B)`。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "Across an ideal solvent-only semipermeable membrane, pure solvent at pressure `p` is in equilibrium with solution at pressure `p + Pi`, so the solvent chemical potentials agree.",
+        "statement_zh": "在只允许溶剂通过的理想半透膜两侧，压力为`p`的纯溶剂与压力为`p + Pi`的溶液达到平衡，故溶剂化学势相等。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The pure-solvent standard chemical potential satisfies `(∂mu_s^*/∂p)_T = V_{m,s}`; formalized as `∀ q, HasDerivAt muStar (Vm q) q`.",
+        "statement_zh": "纯溶剂标准化学势满足`(∂mu_s^*/∂p)_T = V_{m,s}`；形式化为`∀ q, HasDerivAt muStar (Vm q) q`。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "The osmotic pressure satisfies `Pi >= 0`.",
+        "statement_zh": "渗透压满足`Pi >= 0`。"
+      },
+      {
+        "id": "A7",
+        "source": "card",
+        "statement_en": "In the constant-solvent-molar-volume case, `V_{m,s} = V > 0` is constant.",
+        "statement_zh": "常溶剂摩尔体积情形下`V_{m,s} = V > 0`为常数。"
+      },
+      {
+        "id": "A8",
+        "source": "card",
+        "statement_en": "In the dilute limit the solute molar concentration is `c = x_B / V_{m,s}`, with `c R T` as the first-order van 't Hoff expression.",
+        "statement_zh": "稀溶液极限中溶质摩尔浓度取`c = x_B / V_{m,s}`，并以`c R T`作为一阶van 't Hoff表达式。"
+      },
+      {
+        "id": "A9",
+        "source": "gap",
+        "statement_en": "To apply the fundamental theorem of calculus, `V_{m,s}` is assumed continuous on the pressure interval (hence interval integrable), and `mu_s^*` is differentiable everywhere.",
+        "statement_zh": "为应用微积分基本定理，假设`V_{m,s}`在压力区间上连续（从而区间可积），且`mu_s^*`处处可微。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "HENRY.HenryModel",
+        "role_en": "Henry model for a volatile solute: a positive mole-fraction volatility constant `H_v`, a partial-pressure function, and the dilute limit `p_B(x)/x -> H_v`.",
+        "role_zh": "挥发性溶质的Henry模型：记录摩尔分数挥发度常数`H_v > 0`、分压函数以及稀溶液极限`p_B(x)/x -> H_v`。",
+        "signature": "Type",
+        "units_en": "`H_v` and `p_B` are in Pa; `x_B` is dimensionless.",
+        "units_zh": "`H_v`与`p_B`为Pa；`x_B`无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HENRY.henryPressure",
+        "role_en": "The exact linear Henry pressure convention `p_B = H_v x_B`.",
+        "role_zh": "精确线性Henry压力约定`p_B = H_v x_B`。",
+        "signature": "ℝ → ℝ → ℝ",
+        "units_en": "`H_v` is in Pa, `x_B` is dimensionless, and the output is in Pa.",
+        "units_zh": "输入`H_v`以Pa计，`x_B`无量纲，输出为Pa。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "HENRY.IsHenryDilute",
+        "role_en": "Henry dilute-limit property expressed as the ratio limit `p(x)/x -> H_v` as `x -> 0+`.",
+        "role_zh": "以比值极限`p(x)/x -> H_v`（`x -> 0+`）表述的Henry稀溶液性质。",
+        "signature": "ℝ → (ℝ → ℝ) → Prop",
+        "units_en": "Pressure divided by dimensionless mole fraction; the limiting constant is in Pa.",
+        "units_zh": "压力除以无量纲摩尔分数，极限常数为Pa。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "HENRY.solventChemicalPotential",
+        "role_en": "Ideal-dilute solvent chemical potential `mu_s = mu_s^* + R T log(1 - x_B)`.",
+        "role_zh": "理想稀溶液溶剂化学势`mu_s = mu_s^* + R T log(1 - x_B)`。",
+        "signature": "ℝ → ℝ → ℝ → ℝ → ℝ",
+        "units_en": "`mu_s` and `mu_s^*` are in J/mol; `R` is in J/(mol K) and `T` in K.",
+        "units_zh": "`mu_s`与`mu_s^*`为J/mol；`R`为J/(mol K)，`T`为K。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A9"
+        ],
+        "name": "HENRY.osmoticIntegral",
+        "role_en": "Integral of the solvent molar volume over the pressure interval `[p, p + Pi]`.",
+        "role_zh": "溶剂摩尔体积在压力区间`[p, p + Pi]`上的积分。",
+        "signature": "(ℝ → ℝ) → ℝ → ℝ → ℝ",
+        "units_en": "Integrand in m^3/mol and integration variable in Pa; the result is in J/mol.",
+        "units_zh": "被积函数为m^3/mol，积分变量为Pa，结果为J/mol。"
+      },
+      {
+        "assumption_ids": [
+          "A8"
+        ],
+        "name": "HENRY.soluteConcentration",
+        "role_en": "Ideal-dilute solute molar concentration approximation `c = x_B / V_{m,s}`.",
+        "role_zh": "理想稀溶液溶质摩尔浓度近似`c = x_B / V_{m,s}`。",
+        "signature": "ℝ → ℝ → ℝ",
+        "units_en": "`V_{m,s}` is in m^3/mol and `c` is in mol/m^3.",
+        "units_zh": "`V_{m,s}`为m^3/mol，`c`为mol/m^3。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A9"
+        ],
+        "name": "HENRY.OsmoticModel",
+        "role_en": "Ideal-dilute semipermeable-membrane osmotic model with `R`, `T`, `p`, `Pi`, `x`, `mu_s^*`, `V_{m,s}`, membrane equilibrium, the derivative identity, and regularity fields.",
+        "role_zh": "理想稀溶液与理想半透膜渗透压模型：包含`R`、`T`、`p`、`Pi`、`x`、`mu_s^*`、`V_{m,s}`以及膜平衡、导数恒等式与正则性字段。",
+        "signature": "Type",
+        "units_en": "Pressure in Pa, temperature in K, molar volume in m^3/mol, chemical potential in J/mol, mole fraction dimensionless.",
+        "units_zh": "压力Pa，温度K，摩尔体积m^3/mol，化学势J/mol，摩尔分数无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A7"
+        ],
+        "name": "HENRY.IsConstantMolarVolume",
+        "role_en": "Declares a constant positive solvent molar volume `V_{m,s} = V > 0`.",
+        "role_zh": "声明溶剂摩尔体积为正常数`V_{m,s} = V > 0`。",
+        "signature": "OsmoticModel → ℝ → Prop",
+        "units_en": "`V` is in m^3/mol.",
+        "units_zh": "`V`为m^3/mol。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HENRY.exampleHenry",
+        "role_en": "Nontriviality example with `H_v = 1` and `p_B(x) = x`.",
+        "role_zh": "非平凡性示例：`H_v = 1`且`p_B(x) = x`。",
+        "signature": "HenryModel",
+        "units_en": "Coherent SI units.",
+        "units_zh": "相干SI单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "HENRY.exampleOsmotic",
+        "role_en": "Nontriviality example with `R = T = 1`, `p = 1`, `x_B = 1/2`, `Pi = log 2`, `mu_s^*(q) = q`, and `V_{m,s} = 1`.",
+        "role_zh": "非平凡性示例：`R = T = 1`、`p = 1`、`x_B = 1/2`、`Pi = log 2`、`mu_s^*(q) = q`、`V_{m,s} = 1`。",
+        "signature": "OsmoticModel",
+        "units_en": "Coherent SI units.",
+        "units_zh": "相干SI单位。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumptions_en": [
+          "`V > 0`, `R > 0`, and `T > 0`.",
+          "Dilute limit `x -> 0+`, with solute concentration `c = x / V`."
+        ],
+        "assumptions_zh": [
+          "`V > 0`、`R > 0`、`T > 0`。",
+          "稀溶液极限`x -> 0+`，溶质浓度取`c = x / V`。"
+        ],
+        "name": "HENRY.osmoticPressure_dilute_limit",
+        "proof_type_en": "Theorem (closed proof using `HENRY.logRatio_tendsto` and an eventual-equality rewrite; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`).",
+        "proof_type_zh": "定理（完整证明，使用`HENRY.logRatio_tendsto`与最终相等重写；无`sorry`/`admit`/自定义公理/`native_decide`/`unsafe`）。",
+        "relation_relevant": true,
+        "signature": "∀ (V R T : ℝ), 0 < V → 0 < R → 0 < T → Tendsto (fun x : ℝ => (-R * T * Real.log (1 - x) / V) / ((x / V) * R * T)) (𝓝[>] 0) (𝓝 1)"
+      },
+      {
+        "assumptions_en": [
+          "`M : OsmoticModel`, including `(d mu_s^*/dp)_T = V_{m,s}`, continuity and positivity of `V_{m,s}`, and equality of solvent chemical potentials across the membrane.",
+          "`Pi >= 0` and `0 <= x < 1`."
+        ],
+        "assumptions_zh": [
+          "`M : OsmoticModel`，包含`(d mu_s^*/dp)_T = V_{m,s}`、`V_{m,s}`连续且为正、以及跨膜化学势相等。",
+          "`Pi >= 0`，`0 <= x < 1`。"
+        ],
+        "name": "HENRY.osmoticIntegral_eq",
+        "proof_type_en": "Theorem (fundamental theorem of calculus applied to the derivative identity for `mu_s^*`, combined with membrane equilibrium; no `sorry`).",
+        "proof_type_zh": "定理（由`intervalIntegral.integral_eq_sub_of_hasDerivAt`应用`mu_s^*`的导数恒等式，再结合膜平衡；无`sorry`）。",
+        "relation_relevant": true,
+        "signature": "∀ M : OsmoticModel, (∫ q in M.p..M.p + M.Pi, M.Vm q) = -M.R * M.T * Real.log (1 - M.x)"
+      },
+      {
+        "assumptions_en": [
+          "`M : OsmoticModel`.",
+          "`IsConstantMolarVolume M V`, i.e. `V > 0` and `M.Vm q = V` for all `q`."
+        ],
+        "assumptions_zh": [
+          "`M : OsmoticModel`。",
+          "`IsConstantMolarVolume M V`，即`V > 0`且对所有`q`有`M.Vm q = V`。"
+        ],
+        "name": "HENRY.osmoticPressure_constVolume",
+        "proof_type_en": "Theorem (obtained from the integral form and the interval integral of a constant; no `sorry`).",
+        "proof_type_zh": "定理（由积分形式与常函数区间积分得到；无`sorry`）。",
+        "relation_relevant": true,
+        "signature": "∀ (M : OsmoticModel) (V : ℝ), IsConstantMolarVolume M V → M.Pi * V = -M.R * M.T * Real.log (1 - M.x)"
+      },
+      {
+        "assumptions_en": [
+          "`M : OsmoticModel` with constant molar volume `V > 0`.",
+          "`0 < M.x`, together with the model field `M.x < 1`."
+        ],
+        "assumptions_zh": [
+          "`M : OsmoticModel`与常摩尔体积`V > 0`。",
+          "`0 < M.x`，并由模型字段`M.x < 1`。"
+        ],
+        "name": "HENRY.osmoticPressure_pos",
+        "proof_type_en": "Theorem (from the constant-volume relation and `log(1-x) < 0`; no `sorry`).",
+        "proof_type_zh": "定理（由常体积关系与`log(1-x) < 0`推出；无`sorry`）。",
+        "relation_relevant": true,
+        "signature": "∀ (M : OsmoticModel) (V : ℝ), IsConstantMolarVolume M V → 0 < M.x → 0 < M.Pi"
+      },
+      {
+        "assumptions_en": [
+          "`H_v > 0`."
+        ],
+        "assumptions_zh": [
+          "`H_v > 0`。"
+        ],
+        "name": "HENRY.henryLaw_limit",
+        "proof_type_en": "Theorem (the ratio is identically `H_v` for `x != 0`; no `sorry`).",
+        "proof_type_zh": "定理（比值在`x != 0`时恒等于`H_v`；无`sorry`）。",
+        "relation_relevant": true,
+        "signature": "∀ (Hv : ℝ), 0 < Hv → Tendsto (fun x : ℝ => henryPressure Hv x / x) (𝓝[>] 0) (𝓝 Hv)"
+      },
+      {
+        "assumptions_en": [
+          "`H : HenryModel`."
+        ],
+        "assumptions_zh": [
+          "`H : HenryModel`。"
+        ],
+        "name": "HENRY.henryModel_limit",
+        "proof_type_en": "Theorem (explicit projection of `HenryModel.dilute_limit`, serving as the unwrapping interface).",
+        "proof_type_zh": "定理（`HenryModel.dilute_limit`的显式投影，作为解包接口）。",
+        "relation_relevant": true,
+        "signature": "∀ H : HenryModel, Tendsto (fun x : ℝ => H.partialPressure x / x) (𝓝[>] 0) (𝓝 H.Hv)"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "`0 < H_v`; units of Pa; constant at fixed solute, solvent, and temperature.",
+        "constraint_zh": "`0 < H_v`；Pa单位；给定溶质、溶剂与温度下的常数。",
+        "name": "Hv",
+        "symbol": "H_v",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 < R`; J/(mol K).",
+        "constraint_zh": "`0 < R`；J/(mol K)。",
+        "name": "R",
+        "symbol": "R",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 < T`; K.",
+        "constraint_zh": "`0 < T`；K。",
+        "name": "T",
+        "symbol": "T",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 < p`; pure-solvent-side pressure, Pa.",
+        "constraint_zh": "`0 < p`；纯溶剂侧压力，Pa。",
+        "name": "p",
+        "symbol": "p",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 <= Π`; osmotic pressure, Pa.",
+        "constraint_zh": "`0 <= Π`；渗透压，Pa。",
+        "name": "Pi",
+        "symbol": "Π",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "`0 <= x_B < 1`; liquid-phase solute mole fraction.",
+        "constraint_zh": "`0 <= x_B < 1`；液相溶质摩尔分数。",
+        "name": "x",
+        "symbol": "x_B",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Pure-solvent standard chemical potential as a function of pressure, satisfying `∀ q, HasDerivAt muStar (Vm q) q`; J/mol.",
+        "constraint_zh": "纯溶剂标准化学势随压力变化，满足`∀ q, HasDerivAt muStar (Vm q) q`；J/mol。",
+        "name": "muStar",
+        "symbol": "mu_s^*",
+        "type": "ℝ → ℝ"
+      },
+      {
+        "constraint_en": "`∀ q, 0 < Vm q` and `Continuous Vm`; m^3/mol.",
+        "constraint_zh": "`∀ q, 0 < Vm q`且`Continuous Vm`；m^3/mol。",
+        "name": "Vm",
+        "symbol": "V_{m,s}",
+        "type": "ℝ → ℝ"
+      }
+    ],
+    "units_conventions": {
+      "units_conventions_en": "Coherent SI units are used: pressure in Pa, temperature in K, gas constant `R` in J/(mol K), molar volume `V_{m,s}` in m^3/mol, chemical potential in J/mol, concentration in mol/m^3, and mole fraction `x_B` dimensionless. The reference state is pure solvent at the same temperature `T` and pressure `p`; no fixed 1 bar standard-state numerical value is introduced.",
+      "units_conventions_zh": "采用相干SI单位：压力Pa，温度K，气体常数`R`为J/(mol K)，摩尔体积`V_{m,s}`为m^3/mol，化学势J/mol，浓度mol/m^3，摩尔分数`x_B`无量纲。参考态为同温`T`、同压`p`的纯溶剂；不引入固定的1 bar标准态数值。"
+    },
+    "units_conventions_en": "Coherent SI units are used: pressure in Pa, temperature in K, gas constant `R` in J/(mol K), molar volume `V_{m,s}` in m^3/mol, chemical potential in J/mol, concentration in mol/m^3, and mole fraction `x_B` dimensionless. The reference state is pure solvent at the same temperature `T` and pressure `p`; no fixed 1 bar standard-state numerical value is introduced.",
+    "units_conventions_zh": "采用相干SI单位：压力Pa，温度K，气体常数`R`为J/(mol K)，摩尔体积`V_{m,s}`为m^3/mol，化学势J/mol，浓度mol/m^3，摩尔分数`x_B`无量纲。参考态为同温`T`、同压`p`的纯溶剂；不引入固定的1 bar标准态数值。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Thermo"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "HENRY.osmoticPressure_dilute_limit",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "HENRY.HenryModel",
+    "HENRY.henryPressure",
+    "HENRY.IsHenryDilute",
+    "HENRY.solventChemicalPotential",
+    "HENRY.osmoticIntegral",
+    "HENRY.soluteConcentration",
+    "HENRY.OsmoticModel",
+    "HENRY.IsConstantMolarVolume",
+    "HENRY.exampleHenry",
+    "HENRY.exampleOsmotic"
+  ],
+  "relation_relevant_results": [
+    "HENRY.osmoticPressure_dilute_limit",
+    "HENRY.osmoticIntegral_eq",
+    "HENRY.osmoticPressure_constVolume",
+    "HENRY.henryLaw_limit"
+  ],
+  "self_check": {
+    "commands": [
+      "lake build"
+    ],
+    "log_en": "Local `lake build` passes; `#print axioms` checks report only the three permitted standard axioms.",
+    "log_zh": "本地`lake build`编译通过；`#print axioms`检查仅含允许的三个标准公理。",
+    "status": "passed"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "63fd69e1bc9ae6e6ab177397febacf487964dee23314b5c9c7fc201ecc48d9ed",
+  "theory_no": "TH-000179",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
