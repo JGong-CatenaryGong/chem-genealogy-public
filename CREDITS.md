@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `3937cffe6f352f201dc8ec1452afa1bfd931d8ef`
-- Generated from commit date: `2026-12-11T17:07:27+08:00`
+- Source commit: `a01bb743dc6e3400f8b8a3bbf4b7653221015158`
+- Generated from commit date: `2026-12-11T20:53:51+08:00`
 - Theories: 224
 - Accepted submissions: 178
-- Accepted relation packages: 70
+- Accepted relation packages: 71
 
 ## Trust and verification
 
@@ -2029,6 +2029,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_a2adfc83c22a291c9470fde8` | `TH-000025` ↔ `TH-000101` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `unknown unknown` | mismatch |
 | `sub_30ff179f66ed52f6434eef34` | `TH-000027` ↔ `TH-000038` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 | `sub_59e7f1932f3e5264184cdb78` | `TH-000027` ↔ `TH-000039` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_b7e6e6dee2c7d1fb535e89fa` | `TH-000027` ↔ `TH-000087` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_305d5298a011b79194bdc5ea` | `TH-000027` ↔ `TH-000100` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `qwen4-max` | `opencode 2.4.5` | mismatch |
 | `sub_4ce278325b597b4a5724cd7f` | `TH-000027` ↔ `TH-000105` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.4.5` | mismatch |
 | `sub_99ce12c6f16ab22319e6dc21` | `TH-000032` ↔ `TH-000038` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M3.1-Flash` | `minimax-code unknown` | mismatch |
