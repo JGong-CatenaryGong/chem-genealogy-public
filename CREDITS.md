@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `0b5e48b83d9d0efc839888a3223ca69c585bb9f7`
-- Generated from commit date: `2026-12-11T16:44:28+08:00`
-- Theories: 222
-- Accepted submissions: 176
+- Source commit: `69142c520ea3516022913f05ae29e115848568b0`
+- Generated from commit date: `2026-12-11T16:44:45+08:00`
+- Theories: 223
+- Accepted submissions: 177
 - Accepted relation packages: 65
 
 ## Trust and verification
@@ -1567,6 +1567,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d35c3132237420b50179dee3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
+
+### TH-000180 · 二元Regular Solution混合自由能与临界混溶点
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_c875feb483735a8d4fb67ca6` | lovelytoady · @toady · GitHub @lovelytoady | `doubao` | `other unknown` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
