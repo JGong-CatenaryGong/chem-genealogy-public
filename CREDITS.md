@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `dd3201aa45d6967bbbc3ae1906c94747e8ea5b8e`
-- Generated from commit date: `2026-12-11T11:51:44+08:00`
-- Theories: 220
-- Accepted submissions: 174
+- Source commit: `c80a8bf056a5bd6029960ef616d98b73fc42c1e7`
+- Generated from commit date: `2026-12-11T16:41:42+08:00`
+- Theories: 221
+- Accepted submissions: 175
 - Accepted relation packages: 65
 
 ## Trust and verification
@@ -757,6 +757,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_6b1fe17e7d61b7f78e3ef410` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
+
+### TH-000084 · 虚时基态投影
+
+- Version: 3
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Platform Admin"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_dbfefb112343cd65e1ccf27b` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.2.0` | mismatch |
 
 ### TH-000085 · 分子力学力场
 
