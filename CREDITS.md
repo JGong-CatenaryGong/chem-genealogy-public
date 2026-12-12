@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a52437eb477a8d8dd39338f9e3d8c489a5a7ed14`
-- Generated from commit date: `2026-12-13T00:25:18+08:00`
+- Source commit: `0d9838ff9eaa656888fb95a22ef4185a978e574a`
+- Generated from commit date: `2026-12-13T01:45:00+08:00`
 - Theories: 226
 - Accepted submissions: 180
-- Accepted relation packages: 82
+- Accepted relation packages: 83
 
 ## Trust and verification
 
@@ -2060,6 +2060,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_a57f0b2375893e666044206d` | `TH-000033` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 | `sub_392ce7d3518f74b4221400e8` | `TH-000034` ↔ `TH-000040` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode unknown` | mismatch |
 | `sub_b330b1cac943e7494673e487` | `TH-000038` ↔ `TH-000039` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `other 19.4.11` | mismatch |
+| `sub_def6c676cee1906721310c5b` | `TH-000038` ↔ `TH-000087` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_ea3463f034643c8bfd2753c0` | `TH-000038` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_b784c0d89aa60adc51022150` | `TH-000038` ↔ `TH-000166` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 | `sub_09727b4d0bbbbc68500b0f16` | `TH-000039` ↔ `TH-000087` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
