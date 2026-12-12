@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `42760dc43fab88a9df47f3b2fc13eba19f80570f`
-- Generated from commit date: `2026-12-12T05:58:56+08:00`
+- Source commit: `58a451ecc9ae3d0a00878cfe5a1b6aa3ca772257`
+- Generated from commit date: `2026-12-12T18:59:31+08:00`
 - Theories: 226
 - Accepted submissions: 180
-- Accepted relation packages: 78
+- Accepted relation packages: 79
 
 ## Trust and verification
 
@@ -2087,6 +2087,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_eab5948d09dc000d6c23e915` | `TH-000063` ↔ `TH-000085` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_ecb01d2872465c3071dc6c3b` | `TH-000088` ↔ `TH-000096` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 | `sub_ad20818e3d25fda53dd697fa` | `TH-000088` ↔ `TH-000097` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `unknown unknown` | mismatch |
+| `sub_c3fd8c30fcec9b9305e1de0a` | `TH-000094` ↔ `TH-000102` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_57e0a6f21fd398bb925b90bb` | `TH-000100` ↔ `TH-000105` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_5afe07686ffc3e9aaeaaedf7` | `TH-000101` ↔ `TH-000103` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 | `sub_78d059f4beba53c498c99d17` | `TH-000108` ↔ `TH-000114` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
