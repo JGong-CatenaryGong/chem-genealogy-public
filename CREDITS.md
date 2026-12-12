@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5e47c616c2ade17489e96ea2f95751acb37355dd`
-- Generated from commit date: `2026-12-13T00:00:44+08:00`
+- Source commit: `a52437eb477a8d8dd39338f9e3d8c489a5a7ed14`
+- Generated from commit date: `2026-12-13T00:25:18+08:00`
 - Theories: 226
 - Accepted submissions: 180
-- Accepted relation packages: 81
+- Accepted relation packages: 82
 
 ## Trust and verification
 
@@ -2086,6 +2086,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_3a5d09b1fd232c40db2e1add` | `TH-000058` ↔ `TH-000075` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
 | `sub_cc8429c9c2ed4644143c9ffb` | `TH-000063` ↔ `TH-000081` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 | `sub_eab5948d09dc000d6c23e915` | `TH-000063` ↔ `TH-000085` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
+| `sub_634d56e271a2209e2c4605a0` | `TH-000071` ↔ `TH-000075` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_ecb01d2872465c3071dc6c3b` | `TH-000088` ↔ `TH-000096` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 | `sub_ad20818e3d25fda53dd697fa` | `TH-000088` ↔ `TH-000097` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `unknown unknown` | mismatch |
 | `sub_bf51b0b6c327b001c499f1e5` | `TH-000091` ↔ `TH-000094` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
