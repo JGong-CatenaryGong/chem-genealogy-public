@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `06dbcf0a5dd4e1343c2449960c4c4c343c95b9c9`
-- Generated from commit date: `2026-12-14T00:12:59+08:00`
-- Theories: 227
-- Accepted submissions: 181
+- Source commit: `eb9991089480a88db81d4e6357e63fe07e80a4de`
+- Generated from commit date: `2026-12-14T00:13:19+08:00`
+- Theories: 228
+- Accepted submissions: 182
 - Accepted relation packages: 84
 
 ## Trust and verification
@@ -1576,6 +1576,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_4495a56c3a8ae479cb81a015` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000176 · 分子点群与不可约表示正交性
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_7d704d344842a831b0ddc78f` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000179 · Henry定律与稀溶液渗透压方程
 
