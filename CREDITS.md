@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `708c5e3e79e55c38f93cb3bb675110aaeb74fbc9`
-- Generated from commit date: `2026-12-14T00:13:34+08:00`
-- Theories: 229
-- Accepted submissions: 183
+- Source commit: `925987294f701ae5befc93251cb98136eab4bcf6`
+- Generated from commit date: `2026-12-14T00:13:50+08:00`
+- Theories: 230
+- Accepted submissions: 184
 - Accepted relation packages: 84
 
 ## Trust and verification
@@ -1621,6 +1621,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_dd7da95c737febbade9b5bea` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000185 · Morse振子能谱与非谐性能级间距
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_b0d4d0992e36ced65143bcaf` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000189 · Schulz–Zimm链长分布与分散度
 
