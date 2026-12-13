@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `1c6e7c9bb69ee1d7d258bc6a4f369e005f1d51f5`
-- Generated from commit date: `2026-12-14T00:14:09+08:00`
-- Theories: 231
-- Accepted submissions: 185
+- Source commit: `5b84954cf735946ade5f607488ee0dcbb7498087`
+- Generated from commit date: `2026-12-14T00:14:29+08:00`
+- Theories: 232
+- Accepted submissions: 186
 - Accepted relation packages: 84
 
 ## Trust and verification
@@ -1648,6 +1648,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8e26622a84390d92b22e15f6` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000191 · Fick扩散方程与Gaussian均方位移
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_e82b39f0f48b2e5a234478ed` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
