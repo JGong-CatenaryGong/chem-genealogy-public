@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `eb9991089480a88db81d4e6357e63fe07e80a4de`
-- Generated from commit date: `2026-12-14T00:13:19+08:00`
-- Theories: 228
-- Accepted submissions: 182
+- Source commit: `708c5e3e79e55c38f93cb3bb675110aaeb74fbc9`
+- Generated from commit date: `2026-12-14T00:13:34+08:00`
+- Theories: 229
+- Accepted submissions: 183
 - Accepted relation packages: 84
 
 ## Trust and verification
@@ -1585,6 +1585,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_7d704d344842a831b0ddc78f` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
+
+### TH-000177 · Maxwell–Boltzmann速率分布与速率矩次序
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_46054f9c3275c21ce3a71cf9` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000179 · Henry定律与稀溶液渗透压方程
 
