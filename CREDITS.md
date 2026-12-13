@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `934569c9cde297cd88d7bf375065774bd368d593`
-- Generated from commit date: `2026-12-13T22:55:07+08:00`
-- Theories: 226
-- Accepted submissions: 180
+- Source commit: `06dbcf0a5dd4e1343c2449960c4c4c343c95b9c9`
+- Generated from commit date: `2026-12-14T00:12:59+08:00`
+- Theories: 227
+- Accepted submissions: 181
 - Accepted relation packages: 84
 
 ## Trust and verification
@@ -1558,6 +1558,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_15d612e962203600ea71db63` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
+
+### TH-000174 · 类氢Coulomb能谱与径向波函数
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ac350974e370c0b84dda96f4` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000175 · Russell–Saunders项结构与LS耦合简并度
 
