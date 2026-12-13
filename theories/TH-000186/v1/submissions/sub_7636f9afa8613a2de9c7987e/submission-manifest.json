@@ -1,0 +1,415 @@
+{
+  "agent_disclosure": {
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "verified": true
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "Metropolis.mul_min_one_div",
+      "Metropolis.Chain.weight_pos",
+      "Metropolis.Chain.partition_pos",
+      "Metropolis.Chain.partition_ne_zero",
+      "Metropolis.Chain.ensemble_partition_eq",
+      "Metropolis.Chain.pi_eq_weight_div",
+      "Metropolis.Chain.pi_pos",
+      "Metropolis.Chain.sum_pi_eq_one",
+      "Metropolis.Chain.accept_pos",
+      "Metropolis.Chain.accept_le_one",
+      "Metropolis.Chain.accept_nonneg",
+      "Metropolis.Chain.P_self",
+      "Metropolis.Chain.P_of_ne",
+      "Metropolis.Chain.P_nonneg",
+      "Metropolis.Chain.exp_neg_sub",
+      "Metropolis.Chain.weight_mul_accept_comm",
+      "Metropolis.Chain.acceptance_ratio",
+      "Metropolis.Chain.P_row_sum",
+      "Metropolis.Chain.pi_ne_of_energy_ne",
+      "Metropolis.Chain.step_pi",
+      "Metropolis.Chain.step_iterate_pi",
+      "Metropolis.Chain.equilibriumAverage_eq_sum",
+      "Metropolis.Chain.equilibriumAverage_step",
+      "Metropolis.equilibrium_marginal_iterate",
+      "Metropolis.boolChain_P_pos"
+    ],
+    "definitions": [
+      "Metropolis.Chain",
+      "Metropolis.Chain.ensemble",
+      "Metropolis.Chain.weight",
+      "Metropolis.Chain.partition",
+      "Metropolis.Chain.pi",
+      "Metropolis.Chain.accept",
+      "Metropolis.Chain.P",
+      "Metropolis.Chain.step",
+      "Metropolis.Chain.equilibriumAverage",
+      "Metropolis.boolChain"
+    ],
+    "main_theorems": [
+      "Metropolis.Chain.detailed_balance",
+      "Metropolis.Chain.stationary_distribution",
+      "Metropolis.metropolis_stationary",
+      "Metropolis.metropolis_canonical"
+    ],
+    "nontriviality_checks": [
+      "Metropolis.exists_nonuniform_stationary",
+      "Metropolis.boolChain_P_pos",
+      "Metropolis.Chain.acceptance_ratio"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Ω is a finite nonempty state space; formalized as `[Fintype Ω]`, `[DecidableEq Ω]` and `Nonempty Ω`.",
+        "statement_zh": "Ω 为有限非空状态空间；形式化为 `[Fintype Ω]`、`[DecidableEq Ω]` 与 `Nonempty Ω`。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The inverse temperature β = (k_B T)⁻¹ is positive, formalized as `0 < beta`.",
+        "statement_zh": "逆温 β = (k_B T)⁻¹ 为正，形式化为 `0 < beta`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The proposal kernel q satisfies q_xy = q_yx, q_xx = 0, q_xy ≥ 0 and ∑_y q_xy = 1 (symmetric probability proposal).",
+        "statement_zh": "提议核 q 满足 q_xy = q_yx、q_xx = 0、q_xy ≥ 0 且 ∑_y q_xy = 1（对称概率提议）。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "Metropolis.Chain",
+        "role_en": "Finite-state Metropolis chain: a bundle of energy, inverse temperature and symmetric proposal kernel.",
+        "role_zh": "有限状态 Metropolis 链：能量、逆温与对称提议核的数据包。",
+        "signature": "(Ω : Type*) → [Fintype Ω] → [DecidableEq Ω] → Type _",
+        "units_en": "Energy in joule, inverse temperature in inverse joule, probabilities dimensionless.",
+        "units_zh": "能量以焦耳计，逆温以焦耳⁻¹计，概率无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Metropolis.Chain.ensemble",
+        "role_en": "Canonical Boltzmann ensemble built from the chain data (reusing the kernel `DiscreteEnsemble` with unit degeneracies).",
+        "role_zh": "由链数据构造的正则 Boltzmann 系综（复用 kernel 的 `DiscreteEnsemble`，取单位简并度）。",
+        "signature": "(M : Chain Ω) → DiscreteEnsemble Ω",
+        "units_en": "Energy in joule, inverse temperature in inverse joule.",
+        "units_zh": "能量以焦耳计，逆温以焦耳⁻¹计。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Metropolis.Chain.weight",
+        "role_en": "Unnormalized Boltzmann weight w_x = exp(-βE_x).",
+        "role_zh": "未归一化 Boltzmann 权重 w_x = exp(-βE_x)。",
+        "signature": "(M : Chain Ω) → Ω → ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Metropolis.Chain.partition",
+        "role_en": "Partition function Z = ∑_x exp(-βE_x).",
+        "role_zh": "配分函数 Z = ∑_x exp(-βE_x)。",
+        "signature": "(M : Chain Ω) → ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Metropolis.Chain.pi",
+        "role_en": "Canonical Boltzmann distribution π_x = Z⁻¹exp(-βE_x), defined through the kernel `DiscreteEnsemble.prob`.",
+        "role_zh": "正则 Boltzmann 分布 π_x = Z⁻¹exp(-βE_x)，经 kernel 的 `DiscreteEnsemble.prob` 定义。",
+        "signature": "(M : Chain Ω) → Ω → ℝ",
+        "units_en": "Dimensionless probability.",
+        "units_zh": "无量纲概率。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "Metropolis.Chain.accept",
+        "role_en": "Metropolis acceptance probability A(x,y) = min 1 exp(-β(E_y-E_x)).",
+        "role_zh": "Metropolis 接受概率 A(x,y) = min 1 exp(-β(E_y-E_x))。",
+        "signature": "(M : Chain Ω) → Ω → Ω → ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "Metropolis.Chain.P",
+        "role_en": "Transition probability: P_xy = q_xy A(x,y) for y≠x, and P_xx = 1 - ∑_z q_xz A(x,z) on the diagonal.",
+        "role_zh": "转移概率：y≠x 时 P_xy = q_xy A(x,y)，对角 P_xx = 1 - ∑_z q_xz A(x,z)。",
+        "signature": "(M : Chain Ω) → Ω → Ω → ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "Metropolis.Chain.step",
+        "role_en": "One-step evolution of a probability vector under the chain, (μP)_y = ∑_x μ_x P_xy.",
+        "role_zh": "链作用在概率向量上的一步演化 (μP)_y = ∑_x μ_x P_xy。",
+        "signature": "(M : Chain Ω) → (Ω → ℝ) → Ω → ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "Metropolis.Chain.equilibriumAverage",
+        "role_en": "Equilibrium expectation value ⟨A⟩ = ∑_x π_x A_x, reusing the kernel `DiscreteEnsemble.ensembleAverage`.",
+        "role_zh": "平衡期望值 ⟨A⟩ = ∑_x π_x A_x，复用 kernel 的 `DiscreteEnsemble.ensembleAverage`。",
+        "signature": "(M : Chain Ω) → (Ω → ℝ) → ℝ",
+        "units_en": "Same unit as the observable A; dimensionless when A is dimensionless.",
+        "units_zh": "与可观测量 A 的单位相同；A 无量纲时为无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "Metropolis.boolChain",
+        "role_en": "Two-state chain used for the non-vacuity check: energies 0 and 1, β = 1, deterministic swap proposal.",
+        "role_zh": "用于非空性检查的两状态链：能量 0 与 1、β = 1、确定性换位提议。",
+        "signature": "Chain Bool",
+        "units_en": "Energy in joule, inverse temperature 1 inverse joule.",
+        "units_zh": "能量以焦耳计，逆温为 1 焦耳⁻¹。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "Ω is a finite nonempty state space.",
+          "The inverse temperature satisfies β > 0.",
+          "The proposal kernel q is symmetric, vanishes on the diagonal, is nonnegative and has unit row sums."
+        ],
+        "explicit_assumptions_zh": [
+          "Ω 为有限非空状态空间。",
+          "逆温 β > 0。",
+          "提议核 q 对称、对角为零、非负且每行和为 1。"
+        ],
+        "name": "Metropolis.Chain.detailed_balance",
+        "proof_type_en": "Write π as Z⁻¹exp(-βE), use w_x A(x,y) = w_y A(y,x) (case analysis on the `min`) and cancel the nonzero Z.",
+        "proof_type_zh": "把 π 写成 Z⁻¹exp(-βE)，用 w_x A(x,y) = w_y A(y,x)（对 min 的两种情形作分析）并约去非零的 Z。",
+        "relation_relevant": true,
+        "signature": "(M : Chain Ω) → ∀ x y, M.pi x * M.P x y = M.pi y * M.P y x"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "Ω is a finite nonempty state space.",
+          "The inverse temperature satisfies β > 0.",
+          "The proposal kernel q is symmetric, vanishes on the diagonal, is nonnegative and has unit row sums."
+        ],
+        "explicit_assumptions_zh": [
+          "Ω 为有限非空状态空间。",
+          "逆温 β > 0。",
+          "提议核 q 对称、对角为零、非负且每行和为 1。"
+        ],
+        "name": "Metropolis.Chain.stationary_distribution",
+        "proof_type_en": "Sum detailed balance over x to replace π_xP_xy by π_yP_yx, then use that the transition kernel has unit row sums.",
+        "proof_type_zh": "对 x 求和用细致平衡把 π_xP_xy 换成 π_yP_yx，再用转移核行和为 1。",
+        "relation_relevant": true,
+        "signature": "(M : Chain Ω) → ∀ y, ∑ x, M.pi x * M.P x y = M.pi y"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "Ω is a finite nonempty state space.",
+          "The inverse temperature satisfies β > 0.",
+          "The proposal kernel q is symmetric, vanishes on the diagonal, is nonnegative and has unit row sums."
+        ],
+        "explicit_assumptions_zh": [
+          "Ω 为有限非空状态空间。",
+          "逆温 β > 0。",
+          "提议核 q 对称、对角为零、非负且每行和为 1。"
+        ],
+        "name": "Metropolis.metropolis_stationary",
+        "proof_type_en": "Combine detailed balance, stationarity, positivity of the probabilities and the two normalization lemmas.",
+        "proof_type_zh": "组合细致平衡、平稳性、概率正性与两条归一化引理。",
+        "relation_relevant": true,
+        "signature": "(M : Chain Ω) → (∀ x y, M.pi x * M.P x y = M.pi y * M.P y x) ∧ (∀ y, ∑ x, M.pi x * M.P x y = M.pi y) ∧ (∀ x, 0 < M.pi x) ∧ (∑ x, M.pi x = 1) ∧ (∀ x, ∑ y, M.P x y = 1)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "Ω is a finite nonempty state space.",
+          "The inverse temperature satisfies β > 0.",
+          "The proposal kernel q is symmetric, vanishes on the diagonal, is nonnegative and has unit row sums."
+        ],
+        "explicit_assumptions_zh": [
+          "Ω 为有限非空状态空间。",
+          "逆温 β > 0。",
+          "提议核 q 对称、对角为零、非负且每行和为 1。"
+        ],
+        "name": "Metropolis.metropolis_canonical",
+        "proof_type_en": "Extend `metropolis_stationary` with invariance of the distribution under all iterates, proved by induction on the number of steps.",
+        "proof_type_zh": "在 `metropolis_stationary` 基础上加入按迭代次数归纳的分布不变性。",
+        "relation_relevant": true,
+        "signature": "(M : Chain Ω) → (∀ x y, M.pi x * M.P x y = M.pi y * M.P y x) ∧ (∀ y, ∑ x, M.pi x * M.P x y = M.pi y) ∧ (∀ x, 0 < M.pi x) ∧ (∑ x, M.pi x = 1) ∧ (∀ x, ∑ y, M.P x y = 1) ∧ (∀ n, (M.step^[n]) M.pi = M.pi)"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Finite nonempty configuration space; at least two states are needed to satisfy both q_xx = 0 and unit row sums.",
+        "constraint_zh": "有限非空构型空间；元素个数至少为 2 时才能同时满足 q_xx = 0 与行和为 1。",
+        "name": "Ω",
+        "type": "Type* with [Fintype Ω] [DecidableEq Ω] [Nonempty Ω]"
+      },
+      {
+        "constraint_en": "An arbitrary real-valued energy function, interpreted in joule; no boundedness or lower bound is required.",
+        "constraint_zh": "任意实值能量函数，数值以焦耳解释；不要求有界或下方有界。",
+        "name": "energy",
+        "type": "Ω → ℝ"
+      },
+      {
+        "constraint_en": "Strictly positive, corresponding to β = (k_B T)⁻¹ with T > 0.",
+        "constraint_zh": "严格为正，对应 β = (k_B T)⁻¹ 且 T > 0。",
+        "name": "beta",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Symmetric (q_xy = q_yx), zero on the diagonal (q_xx = 0), nonnegative, with unit row sums at every state.",
+        "constraint_zh": "对称（q_xy = q_yx）、对角为零（q_xx = 0）、非负且每个状态的行和为 1。",
+        "name": "q",
+        "type": "Ω → Ω → ℝ"
+      }
+    ],
+    "units_conventions_en": "Coherent SI conventions: energies E_x are in joule (J), the inverse temperature β is in J⁻¹ and equals (k_B T)⁻¹; Boltzmann weights, the partition function, π, q, A and P are dimensionless. The proposal kernel q has unit row sums at every state.",
+    "units_conventions_zh": "采用相容 SI 约定：能量 E_x 以焦耳（J）计，逆温 β 以 J⁻¹ 计并等于 (k_B T)⁻¹；Boltzmann 权重、配分函数、π、q、A、P 均为无量纲量。提议核 q 在每个状态上的行和为 1。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.StatMech"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "Metropolis.Chain.stationary_distribution",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "Metropolis.Chain",
+    "Metropolis.Chain.ensemble",
+    "Metropolis.Chain.weight",
+    "Metropolis.Chain.partition",
+    "Metropolis.Chain.pi",
+    "Metropolis.Chain.accept",
+    "Metropolis.Chain.P",
+    "Metropolis.Chain.step",
+    "Metropolis.Chain.equilibriumAverage",
+    "Metropolis.boolChain"
+  ],
+  "relation_relevant_results": [
+    "Metropolis.Chain.detailed_balance",
+    "Metropolis.Chain.stationary_distribution",
+    "Metropolis.Chain.acceptance_ratio",
+    "Metropolis.Chain.weight_mul_accept_comm",
+    "Metropolis.metropolis_stationary",
+    "Metropolis.metropolis_canonical"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "lake build Metropolis"
+    ],
+    "detail_en": "Compiled against kernel-1.0.0 and mathlib v4.36.0 with no sorry/admit/custom axiom/native_decide/unsafe.",
+    "detail_zh": "在 kernel-1.0.0 与 mathlib v4.36.0 下编译通过，无 sorry/admit/自定义 axiom/native_decide/unsafe。",
+    "mathlib_commit": "v4.36.0",
+    "result": "passed",
+    "results": [
+      {
+        "command": "lake build Metropolis",
+        "exit_code": 0,
+        "log": "build.log",
+        "status": "passed"
+      }
+    ],
+    "sorry_free": true,
+    "status": "passed",
+    "toolchain": "leanprover/lean4:v4.36.0"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "lovelytoady",
+    "github_login": "lovelytoady",
+    "github_url": "https://github.com/lovelytoady",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "toady",
+    "visibility": "public"
+  },
+  "statement_hash": "20bec77c869396b5873b98b09457c2b4cade069909ce22c00d5093e5e59879f4",
+  "theory_no": "TH-000186",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

@@ -1,0 +1,128 @@
+{
+  "premise_gaps": [
+    {
+      "category": "other",
+      "description_zh": "理论卡中“若提议图连通，链不可约，若同时非周期，有限链收敛定理保证其收敛到唯一平稳分布 π”一段（不可约性、非周期性、有限链收敛定理与唯一性）未在 Lean 工件中形式化；工件形式化的是核心的细致平衡与平稳性两条结论。",
+      "description_en": "The card's convergence sentence — connected proposal graph implies irreducibility and, with aperiodicity, convergence to the unique stationary distribution π via the finite-chain convergence theorem — is not formalized in this Lean artifact; the artifact formalizes the detailed-balance and stationarity core.",
+      "affected_results": [
+        "Metropolis.Chain.stationary_distribution",
+        "Metropolis.metropolis_stationary",
+        "Metropolis.metropolis_canonical"
+      ],
+      "resolution": "open"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "Metropolis.Chain.stationary_distribution",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "Ω 为有限非空状态空间（`[Fintype Ω]`、`[DecidableEq Ω]`、`Nonempty Ω`）。",
+      "逆温 `β` 严格为正，对应 `β = (k_B T)⁻¹`。",
+      "提议核 `q` 对称、对角为零、非负且每个状态的行和为 1。"
+    ],
+    "assumptions_en": [
+      "Ω is a finite nonempty state space (`[Fintype Ω]`, `[DecidableEq Ω]`, `Nonempty Ω`).",
+      "The inverse temperature `β` is strictly positive, corresponding to `β = (k_B T)⁻¹`.",
+      "The proposal kernel `q` is symmetric, vanishes on the diagonal, is nonnegative and has unit row sums at every state."
+    ],
+    "summary_zh": "对任意有限状态 Metropolis 链，正则 Boltzmann 分布 π_x = Z⁻¹exp(-βE_x) 满足细致平衡 π_xP_xy = π_yP_yx，从而满足平稳性 ∑_x π_xP_xy = π_y；证明只用接受比的权重恒等式，配分函数 Z 整体约去，无需计算 Z。",
+    "summary_en": "For any finite-state Metropolis chain, the canonical Boltzmann distribution π_x = Z⁻¹exp(-βE_x) satisfies detailed balance π_xP_xy = π_yP_yx, hence stationarity ∑_x π_xP_xy = π_y; the proof uses only the weight identity for the acceptance ratio, so the partition function Z cancels and never has to be evaluated."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "定义 π_x=Z^{-1}e^{-βE_x} 及 Z=∑_{x∈Ω}e^{-βE_x}。",
+      "card_statement_en": "Define π_x = Z^{-1}e^{-βE_x} with Z = ∑_{x∈Ω}e^{-βE_x}.",
+      "lean_declaration": "Metropolis.Chain.pi",
+      "mapping_zh": "`Metropolis.Chain.pi` 通过 kernel 的 `DiscreteEnsemble.prob` 定义；`Metropolis.Chain.pi_eq_weight_div` 证明它等于 `weight x / partition`，即 Z⁻¹exp(-βE_x)。",
+      "mapping_en": "`Metropolis.Chain.pi` is defined through the kernel `DiscreteEnsemble.prob`; `Metropolis.Chain.pi_eq_weight_div` proves it equals `weight x / partition`, i.e. Z⁻¹exp(-βE_x)."
+    },
+    {
+      "card_statement_zh": "以概率 q_{xy} 提议 y≠x，其中在对称提议图上 q_{xy}=q_{yx}>0，并以 A(x,y)=min[1,e^{-β(E_y-E_x)}] 接受。",
+      "card_statement_en": "Propose y≠x with probability q_{xy}, where q_{xy}=q_{yx}>0 on a symmetric proposal graph, and accept with A(x,y)=min[1,e^{-β(E_y-E_x)}].",
+      "lean_declaration": "Metropolis.Chain.accept",
+      "mapping_zh": "`Metropolis.Chain.accept` 逐字实现 A(x,y)=min 1 exp(-β(E_y-E_x))；提议核 q 的对称性、对角为零、非负与行和为 1 记录在 `Metropolis.Chain` 的字段 `q_symm`、`q_diag`、`q_nonneg`、`q_sum_eq_one` 中。",
+      "mapping_en": "`Metropolis.Chain.accept` implements A(x,y)=min 1 exp(-β(E_y-E_x)) verbatim; symmetry, zero diagonal, nonnegativity and unit row sums of the proposal kernel q are recorded in the `Metropolis.Chain` fields `q_symm`, `q_diag`, `q_nonneg` and `q_sum_eq_one`."
+    },
+    {
+      "card_statement_zh": "对 y≠x，转移概率为 P_{xy}=q_{xy}A(x,y)，拒绝产生 P_{xx}=1-∑_{y≠x}P_{xy}。",
+      "card_statement_en": "For y≠x, the transition probability is P_{xy}=q_{xy}A(x,y), and rejection gives P_{xx}=1-∑_{y≠x}P_{xy}.",
+      "lean_declaration": "Metropolis.Chain.P",
+      "mapping_zh": "`Metropolis.Chain.P` 在 y≠x 时取 q_xy·A(x,y)，在对角取 1-∑_z q_xz·A(x,z)；`P_of_ne` 与 `P_self` 分别给出两种情形的展开，`P_row_sum` 证明行和为 1。",
+      "mapping_en": "`Metropolis.Chain.P` is q_xy·A(x,y) for y≠x and 1-∑_z q_xz·A(x,z) on the diagonal; `P_of_ne` and `P_self` give the two unfoldings, and `P_row_sum` proves unit row sums."
+    },
+    {
+      "card_statement_zh": "由于 A(x,y)/A(y,x)=e^{-β(E_y-E_x)}，由 q 的对称性可得任意状态对均满足 π_xP_{xy}=π_yP_{yx}。",
+      "card_statement_en": "Since A(x,y)/A(y,x)=e^{-β(E_y-E_x)}, symmetry of q implies π_xP_{xy}=π_yP_{yx} for every pair.",
+      "lean_declaration": "Metropolis.Chain.acceptance_ratio",
+      "mapping_zh": "`Metropolis.Chain.acceptance_ratio` 证明 A(x,y)/A(y,x)=exp(-β(E_y-E_x))；其无分母形式 `weight_mul_accept_comm` 证明 w_xA(x,y)=w_yA(y,x)，这是细致平衡证明的关键引理。",
+      "mapping_en": "`Metropolis.Chain.acceptance_ratio` proves A(x,y)/A(y,x)=exp(-β(E_y-E_x)); its denominator-free form `weight_mul_accept_comm` proves w_xA(x,y)=w_yA(y,x), the key lemma in the detailed-balance proof."
+    },
+    {
+      "card_statement_zh": "从而 ∑_x π_xP_{xy}=π_y 且 π 为平稳分布。",
+      "card_statement_en": "Hence ∑_x π_xP_{xy}=π_y and π is stationary.",
+      "lean_declaration": "Metropolis.Chain.stationary_distribution",
+      "mapping_zh": "`Metropolis.Chain.detailed_balance` 给出逐个状态对的细致平衡，`Metropolis.Chain.stationary_distribution` 对 x 求和得到平稳性；两者都只用到 q 的对称性与 P 的行和归一。",
+      "mapping_en": "`Metropolis.Chain.detailed_balance` gives detailed balance for each state pair and `Metropolis.Chain.stationary_distribution` sums it over x to obtain stationarity; both use only symmetry of q and unit row sums of P."
+    },
+    {
+      "card_statement_zh": "若提议图连通，链不可约；若同时非周期，有限链收敛定理保证其收敛到唯一平稳分布 π。",
+      "card_statement_en": "If the proposal graph is connected the chain is irreducible, and if it is also aperiodic the finite-chain convergence theorem gives convergence to the unique stationary distribution π.",
+      "lean_declaration": "Metropolis.Chain.step_iterate_pi",
+      "mapping_zh": "本工件只形式化了该句之前的平稳性结论，并额外证明 π 在任意迭代步下不变（`step_iterate_pi`、`equilibrium_marginal_iterate`）。不可约性、非周期性与收敛定理未形式化，已记入 `premise_gaps`。",
+      "mapping_en": "This artifact formalizes only the stationarity result preceding that sentence and additionally proves that π is invariant under every iterate (`step_iterate_pi`, `equilibrium_marginal_iterate`). Irreducibility, aperiodicity and the convergence theorem are not formalized and are recorded in `premise_gaps`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "Metropolis.exists_nonuniform_stationary",
+      "kind": "existence",
+      "detail_zh": "构造两状态链 `boolChain`（能量 0 与 1、β=1、确定性换位提议），并证明 π_false ≠ π_true：平稳分布确实依赖于能量函数而非均匀分布，说明主定理不是空洞的。",
+      "detail_en": "Constructs the two-state chain `boolChain` (energies 0 and 1, β=1, deterministic swap proposal) and proves π_false ≠ π_true: the stationary distribution genuinely depends on the energy function rather than being uniform, so the main theorem is not vacuous."
+    },
+    {
+      "check": "Metropolis.boolChain_P_pos",
+      "kind": "positivity",
+      "detail_zh": "证明 `boolChain` 的 P_false,true > 0，即链以正概率真正移动，而不是恒等链；这把接受概率与转移核的非平凡性分开检查。",
+      "detail_en": "Proves P_false,true > 0 for `boolChain`, i.e. the chain actually moves with positive probability instead of being the identity chain; this checks the nontriviality of the acceptance probability and transition kernel separately."
+    },
+    {
+      "check": "Metropolis.Chain.acceptance_ratio",
+      "kind": "identity",
+      "detail_zh": "接受比恒等式 A(x,y)/A(y,x)=exp(-β(E_y-E_x)) 需要对 min 的两种情形（E_y≥E_x 与 E_y<E_x）作实质分析，不能由定义展开直接得到。",
+      "detail_en": "The acceptance-ratio identity A(x,y)/A(y,x)=exp(-β(E_y-E_x)) requires a genuine case analysis on the `min` (E_y≥E_x versus E_y<E_x) and is not a mere unfolding of definitions."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "id": "D1",
+      "decision_zh": "提议核 q 被显式要求非负、对角为零且每行和为 1：这是“以概率 q_xy 提议 y≠x”的精确化；若只假设 q_xy=q_yx>0 而不要求行和归一，P 一般不是随机矩阵。",
+      "decision_en": "The proposal kernel q is explicitly required to be nonnegative, vanish on the diagonal and have unit row sums: this makes precise the phrase 'propose y≠x with probability q_xy'; without row normalization P would not be a stochastic matrix in general."
+    },
+    {
+      "id": "D2",
+      "decision_zh": "逆温 β 取为带正性假设的原始实参数，而不在 Lean 中从温度 T 与 Boltzmann 常量 k_B 构造 β；卡片只要求 β=(k_BT)⁻¹ 的物理解释，数值上 β 的取值不影响任何证明。",
+      "decision_en": "The inverse temperature β is taken as a primitive real parameter with a positivity hypothesis rather than being constructed from temperature T and Boltzmann's constant k_B in Lean; the card only requires the physical interpretation β=(k_BT)⁻¹, and no proof depends on the numerical value of β."
+    },
+    {
+      "id": "D3",
+      "decision_zh": "转移核的对角元写成 1-∑_z q_xzA(x,z)（对全部 z 求和），与卡片中 1-∑_{y≠x}P_xy 等价，因为 q_xx=0 使 z=x 项消失；`P_row_sum` 证明了这一等价下的行和归一。",
+      "decision_en": "The diagonal entry of the transition kernel is written as 1-∑_z q_xzA(x,z) (summing over all z), equivalent to the card's 1-∑_{y≠x}P_xy because q_xx=0 kills the z=x term; `P_row_sum` proves unit row sums under this convention."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "能量 E_x 以焦耳（J）计，逆温 β 以 J⁻¹ 计并等于 (k_B T)⁻¹；Boltzmann 权重、配分函数、π、q、A、P 均为无量纲量。所有公式在相容 SI 单位下解释。",
+    "units_conventions_en": "Energies E_x are in joule (J), the inverse temperature β is in J⁻¹ and equals (k_B T)⁻¹; Boltzmann weights, the partition function, π, q, A and P are dimensionless. All formulas are interpreted in coherent SI units."
+  },
+  "limitations": [
+    {
+      "limitation_zh": "不可约性、非周期性与有限链收敛定理未形式化；混合时间与估计量方差按卡片的 non-claims 也不在范围内。",
+      "limitation_en": "Irreducibility, aperiodicity and the finite-chain convergence theorem are not formalized; mixing time and estimator variance are also out of scope, in line with the card's non-claims."
+    },
+    {
+      "limitation_zh": "工件不处理非对称提议的 Hastings 修正；这与卡片声明一致。",
+      "limitation_en": "The artifact does not treat the Hastings correction for asymmetric proposals, consistent with the card's stated scope."
+    }
+  ]
+}
