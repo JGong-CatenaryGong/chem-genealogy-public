@@ -1,0 +1,688 @@
+{
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms are used; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on all main theorems, auxiliary theorems, and concrete witnesses.",
+    "policy_zh": "仅使用 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对全部主定理、辅助定理与具体见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ROTOR.RigidRotor.reducedMass_pos",
+      "ROTOR.RigidRotor.momentOfInertia_pos",
+      "ROTOR.RigidRotor.hbar_pos",
+      "ROTOR.RigidRotor.h_eq_two_pi_hbar",
+      "ROTOR.RigidRotor.energy_zero",
+      "ROTOR.RigidRotor.energy_eq_rotationalConstant_mul",
+      "ROTOR.RigidRotor.energy_succ_gt",
+      "ROTOR.RigidRotor.mem_magneticQuantumNumbers_iff",
+      "ROTOR.RigidRotor.degeneracy_pos",
+      "ROTOR.RigidRotor.absorptionWavenumber_energy",
+      "ROTOR.RigidRotor.absorptionWavenumber_pos",
+      "ROTOR.RigidRotor.absorptionWavenumber_strictMono",
+      "ROTOR.RigidRotor.allowedDipoleTransition_comm",
+      "ROTOR.RigidRotor.absorptionTransition_allowed",
+      "ROTOR.RigidRotor.allowed_absorption_eq_succ",
+      "ROTOR.RigidRotor.rotationalConstant_dimension_consistent",
+      "ROTOR.RigidRotor.wavenumber_dimension_consistent"
+    ],
+    "definitions": [
+      "ROTOR.momentOfInertiaDimension",
+      "ROTOR.RigidRotor",
+      "ROTOR.RigidRotor.reducedMass",
+      "ROTOR.RigidRotor.momentOfInertia",
+      "ROTOR.RigidRotor.hbar",
+      "ROTOR.RigidRotor.rotationalConstant",
+      "ROTOR.RigidRotor.wavenumberConstant",
+      "ROTOR.RigidRotor.angularMomentumSquaredEigenvalue",
+      "ROTOR.RigidRotor.energy",
+      "ROTOR.RigidRotor.magneticQuantumNumbers",
+      "ROTOR.RigidRotor.degeneracy",
+      "ROTOR.RigidRotor.stateEnergy",
+      "ROTOR.RigidRotor.AllowedDipoleTransition",
+      "ROTOR.RigidRotor.transitionWavenumberBetween",
+      "ROTOR.RigidRotor.absorptionWavenumber",
+      "ROTOR.RigidRotor.momentOfInertiaQuantity",
+      "ROTOR.RigidRotor.rotationalConstantQuantity",
+      "ROTOR.RigidRotor.wavenumberConstantQuantity",
+      "ROTOR.RigidRotor.absorptionWavenumberQuantity",
+      "ROTOR.rotorQuantityConvention",
+      "ROTOR.witnessConstants",
+      "ROTOR.witnessRotor"
+    ],
+    "main_theorems": [
+      "ROTOR.RigidRotor.rotationalConstant_pos",
+      "ROTOR.RigidRotor.wavenumberConstant_pos",
+      "ROTOR.RigidRotor.degeneracy_eq",
+      "ROTOR.RigidRotor.energy_step",
+      "ROTOR.RigidRotor.energy_strictMono",
+      "ROTOR.RigidRotor.absorptionWavenumber_eq",
+      "ROTOR.RigidRotor.line_spacing",
+      "ROTOR.RigidRotor.line_spacing_uniform",
+      "ROTOR.RigidRotor.absorption_allowed_iff",
+      "ROTOR.RigidRotor.spectrum_summary"
+    ],
+    "nontriviality_checks": [
+      "ROTOR.witness_reducedMass",
+      "ROTOR.witness_momentOfInertia",
+      "ROTOR.witness_hbar",
+      "ROTOR.witness_rotationalConstant",
+      "ROTOR.witness_wavenumberConstant",
+      "ROTOR.witness_energy_levels",
+      "ROTOR.witness_energy_step",
+      "ROTOR.witness_energy_lt",
+      "ROTOR.witness_degeneracy",
+      "ROTOR.witness_absorption_zero",
+      "ROTOR.witness_line_spacing",
+      "ROTOR.witness_absorption_allowed",
+      "ROTOR.witness_spectrum_facts",
+      "ROTOR.witnessRotor",
+      "ROTOR.witnessConstants"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Rigid linear rotor geometry: two masses `m1, m2` at fixed separation `re > 0`, no external potential (Hamiltonian `H = L²/(2I)`), with centrifugal distortion and rovibronic coupling neglected; formalized by the `RigidRotor` structure.",
+        "statement_zh": "刚性线性转子几何：两质量 `m1, m2` 通过固定间距 `re > 0` 组成线性转子，无外势（哈密顿量取 `H = L²/(2I)`），并忽略离心畸变与转动-振动-电子耦合；形式化为 `RigidRotor` 结构。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Physical-constant interface: kernel `PhysicalConstants` supplies positive Planck constant `h > 0` and positive speed of light `c > 0`; the reduced Planck constant is defined as `hbar = h/(2π)`, and `h = 2πħ` is proved.",
+        "statement_zh": "物理常量接口：kernel `PhysicalConstants` 提供正 Planck 常量 `h > 0` 与正光速 `c > 0`；约化 Planck 常量定义为 `hbar = h/(2π)`，并证明 `h = 2πħ`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "Angular-momentum quantization: `J ∈ ℕ`, magnetic quantum number `m_J ∈ ℤ` with `-J ≤ m_J ≤ J`, angular-momentum-squared eigenvalue `L² = ħ²J(J+1)`, hence `E_J = ħ²J(J+1)/(2I) = B J(J+1)`, with `2J+1` magnetic substates per level.",
+        "statement_zh": "角动量量子化：`J ∈ ℕ`、磁量子数 `m_J ∈ ℤ` 满足 `-J ≤ m_J ≤ J`，角动量平方本征值 `L² = ħ²J(J+1)`，从而 `E_J = ħ²J(J+1)/(2I) = B J(J+1)`，每个能级有 `2J+1` 个磁子态。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "Unit and reference conventions: masses in kg, separation in m, inertia in kg·m²; energy in J with zero reference `E_0 = 0`; `B = ħ²/(2I)` (J), `B̃ = B/(hc)` (m⁻¹); transition wavenumber `ν̃ = (E_{J'}-E_J)/(hc)` (m⁻¹), vacuum propagation with positive sign for absorption.",
+        "statement_zh": "单位与参考约定：质量 kg、间距 m、转动惯量 kg·m²；能量 J 且零点取 `E_0 = 0`；`B = ħ²/(2I)`（J），`B̃ = B/(hc)`（m⁻¹）；跃迁波数 `ν̃ = (E_{J'}-E_J)/(hc)`（m⁻¹），真空中传播且吸收为正号。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "Electric-dipole activity and selection rule: for a rotor with electric-dipole activity and selection rule `ΔJ = ±1`, absorption lines are `J → J+1` with wavenumber `ν̃_J = 2B̃(J+1)`; the artifact does not claim microwave activity without a suitable transition dipole.",
+        "statement_zh": "电偶极活性与选择定则：对具有电偶极活性且选择定则为 `ΔJ = ±1` 的转子，吸收线为 `J → J+1`，其波数为 `ν̃_J = 2B̃(J+1)`；本工件不声称在缺少适当跃迁偶极时存在微波活性。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "Implicit positivity of masses `m1 > 0`, `m2 > 0` (needed for positivity of reduced mass, moment of inertia, and rotational constant); the card says 'masses' and this is made explicit as the `m1_pos`, `m2_pos` fields of `RigidRotor`.",
+        "statement_zh": "质量隐含正性 `m1 > 0`、`m2 > 0`（用于推出约化质量、转动惯量与转动常量正性）；理论卡只写“质量”，将其显式化为 `RigidRotor` 的 `m1_pos`、`m2_pos` 字段。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ROTOR.momentOfInertiaDimension",
+        "role_en": "Dimension tag for the moment of inertia: mass plus length squared (kg m²).",
+        "role_zh": "转动惯量的量纲标签：质量加长度平方（kg m²）。",
+        "signature": "ChemLean.Kernel.Dimension",
+        "units_en": "Dimension kg·m², built as kernel `Dimension.mass + Dimension.length.pow 2`.",
+        "units_zh": "量纲 kg·m²，由 kernel `Dimension.mass + Dimension.length.pow 2` 构造。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6"
+        ],
+        "name": "ROTOR.RigidRotor",
+        "role_en": "Rigid linear rotor model structure: positive masses `m1,m2`, fixed separation `re > 0`, and kernel `PhysicalConstants` (h>0, c>0).",
+        "role_zh": "刚性线性转子模型结构：正质量 `m1,m2`、固定间距 `re > 0` 与 kernel `PhysicalConstants`（h>0, c>0）。",
+        "signature": "Type",
+        "units_en": "`m1,m2` in kg, `re` in m; `constants` retains the kernel unit convention.",
+        "units_zh": "`m1,m2` 以 kg 计，`re` 以 m 计；`constants` 保持 kernel 单位约定。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "ROTOR.RigidRotor.reducedMass",
+        "role_en": "Reduced mass μ = m₁m₂/(m₁+m₂).",
+        "role_zh": "约化质量 μ = m₁m₂/(m₁+m₂)。",
+        "signature": "(R : RigidRotor) → ℝ",
+        "units_en": "kg.",
+        "units_zh": "kg。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "ROTOR.RigidRotor.momentOfInertia",
+        "role_en": "Moment of inertia I = μ r_e².",
+        "role_zh": "转动惯量 I = μ r_e²。",
+        "signature": "(R : RigidRotor) → ℝ",
+        "units_en": "kg·m²; dimension tagged by `momentOfInertiaDimension`.",
+        "units_zh": "kg·m²；量纲由 `momentOfInertiaDimension` 标注。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "ROTOR.RigidRotor.hbar",
+        "role_en": "Reduced Planck constant ħ = h/(2π).",
+        "role_zh": "约化 Planck 常量 ħ = h/(2π)。",
+        "signature": "(R : RigidRotor) → ℝ",
+        "units_en": "J·s (action); h comes from kernel `PhysicalConstants.h`.",
+        "units_zh": "J·s（作用量）；h 来自 kernel `PhysicalConstants.h`。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "ROTOR.RigidRotor.rotationalConstant",
+        "role_en": "Rotational constant B = ħ²/(2I).",
+        "role_zh": "转动常量 B = ħ²/(2I)。",
+        "signature": "(R : RigidRotor) → ℝ",
+        "units_en": "J; dimension tagged as `Dimension.energy` by `rotationalConstantQuantity`.",
+        "units_zh": "J；量纲由 `rotationalConstantQuantity` 标注为 `Dimension.energy`。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "ROTOR.RigidRotor.wavenumberConstant",
+        "role_en": "Wavenumber rotational constant B̃ = B/(hc).",
+        "role_zh": "波数转动常量 B̃ = B/(hc)。",
+        "signature": "(R : RigidRotor) → ℝ",
+        "units_en": "m⁻¹; dimension tagged as `Dimension.wavenumber` by `wavenumberConstantQuantity`.",
+        "units_zh": "m⁻¹；量纲由 `wavenumberConstantQuantity` 标注为 `Dimension.wavenumber`。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "ROTOR.RigidRotor.angularMomentumSquaredEigenvalue",
+        "role_en": "Angular-momentum-squared eigenvalue ħ² J(J+1).",
+        "role_zh": "角动量平方本征值 ħ² J(J+1)。",
+        "signature": "(R : RigidRotor) → (J : ℕ) → ℝ",
+        "units_en": "J²·s² (action squared), same dimension as I·E.",
+        "units_zh": "J²·s²（作用量平方），与 I·E 同量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ROTOR.RigidRotor.energy",
+        "role_en": "Rotational level E_J = ħ² J(J+1)/(2I) = L² eigenvalue/(2I).",
+        "role_zh": "转动能级 E_J = ħ² J(J+1)/(2I) = L² 本征值/(2I)。",
+        "signature": "(R : RigidRotor) → (J : ℕ) → ℝ",
+        "units_en": "J; zero of energy at J=0 where E_0=0.",
+        "units_zh": "J；零点取 J=0 的 E_0=0。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "ROTOR.RigidRotor.magneticQuantumNumbers",
+        "role_en": "Set of allowed magnetic quantum numbers {m_J ∈ ℤ | -J ≤ m_J ≤ J}.",
+        "role_zh": "允许的磁量子数集合 {m_J ∈ ℤ | -J ≤ m_J ≤ J}。",
+        "signature": "(J : ℕ) → Finset ℤ",
+        "units_en": "Dimensionless integers.",
+        "units_zh": "无量纲整数。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "ROTOR.RigidRotor.degeneracy",
+        "role_en": "Degeneracy of level J, the cardinality of `magneticQuantumNumbers J`.",
+        "role_zh": "能级 J 的简并度，即 `magneticQuantumNumbers J` 的基数。",
+        "signature": "(J : ℕ) → ℕ",
+        "units_en": "Dimensionless count.",
+        "units_zh": "无量纲计数。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4"
+        ],
+        "name": "ROTOR.RigidRotor.stateEnergy",
+        "role_en": "Energy of state (J, m_J); independent of m and equal to `energy J`.",
+        "role_zh": "状态 (J, m_J) 的能量；与 m 无关，等于 `energy J`。",
+        "signature": "(R : RigidRotor) → (J : ℕ) → (m : ℤ) → ℝ",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "name": "ROTOR.RigidRotor.AllowedDipoleTransition",
+        "role_en": "Electric-dipole selection rule ΔJ = ±1: J' = J+1 or J = J'+1.",
+        "role_zh": "电偶极选择定则 ΔJ = ±1：J' = J+1 或 J = J'+1。",
+        "signature": "(J J' : ℕ) → Prop",
+        "units_en": "Dimensionless quantum-number relation.",
+        "units_zh": "无量纲量子数关系。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A4"
+        ],
+        "name": "ROTOR.RigidRotor.transitionWavenumberBetween",
+        "role_en": "Signed wavenumber (E_J' - E_J)/(hc) for transition J→J'.",
+        "role_zh": "跃迁 J→J' 的有符号波数 (E_J' - E_J)/(hc)。",
+        "signature": "(R : RigidRotor) → (J J' : ℕ) → ℝ",
+        "units_en": "m⁻¹; positive for absorption (J' > J).",
+        "units_zh": "m⁻¹；吸收（J' > J）为正。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "name": "ROTOR.RigidRotor.absorptionWavenumber",
+        "role_en": "Absorption-line wavenumber ν̃_J = (E_{J+1}-E_J)/(hc) for the ΔJ=+1 transition J→J+1.",
+        "role_zh": "ΔJ=+1 吸收线 J→J+1 的波数 ν̃_J = (E_{J+1}-E_J)/(hc)。",
+        "signature": "(R : RigidRotor) → (J : ℕ) → ℝ",
+        "units_en": "m⁻¹.",
+        "units_zh": "m⁻¹。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ROTOR.RigidRotor.momentOfInertiaQuantity",
+        "role_en": "Dimension-tagged moment-of-inertia interface.",
+        "role_zh": "带量纲标签的转动惯量接口。",
+        "signature": "(R : RigidRotor) → Quantity momentOfInertiaDimension",
+        "units_en": "kg·m².",
+        "units_zh": "kg·m²。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "ROTOR.RigidRotor.rotationalConstantQuantity",
+        "role_en": "Dimension-tagged rotational constant B interface with energy dimension.",
+        "role_zh": "带能量量纲标签的转动常量 B 接口。",
+        "signature": "(R : RigidRotor) → Quantity Dimension.energy",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A4"
+        ],
+        "name": "ROTOR.RigidRotor.wavenumberConstantQuantity",
+        "role_en": "Dimension-tagged B̃ interface with wavenumber dimension.",
+        "role_zh": "带波数量纲标签的 B̃ 接口。",
+        "signature": "(R : RigidRotor) → Quantity Dimension.wavenumber",
+        "units_en": "m⁻¹.",
+        "units_zh": "m⁻¹。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A4"
+        ],
+        "name": "ROTOR.RigidRotor.absorptionWavenumberQuantity",
+        "role_en": "Dimension-tagged absorption-line wavenumber interface.",
+        "role_zh": "带波数量纲标签的吸收线波数接口。",
+        "signature": "(R : RigidRotor) → (J : ℕ) → Quantity Dimension.wavenumber",
+        "units_en": "m⁻¹.",
+        "units_zh": "m⁻¹。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "ROTOR.rotorQuantityConvention",
+        "role_en": "Symbol/unit/reference-state convention for rotational spectroscopy quantities: ν̃, m⁻¹, vacuum wavenumber and E_0=0.",
+        "role_zh": "转动光谱量的符号/单位/参考态约定：ν̃、m⁻¹、真空波数与 E_0=0。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Unit m⁻¹; reference state E_0=0.",
+        "units_zh": "单位 m⁻¹；参考态 E_0=0。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`RigidRotor` fields `m1_pos`, `m2_pos`, `re_pos`, and kernel `h_pos`.",
+          "Reduced Planck constant `hbar := h/(2π)` and `Real.pi_pos`."
+        ],
+        "explicit_assumptions_zh": [
+          "`RigidRotor` 字段 `m1_pos`、`m2_pos`、`re_pos` 与 kernel `h_pos`。",
+          "约化 Planck 常量 `hbar := h/(2π)` 与 `Real.pi_pos`。"
+        ],
+        "name": "ROTOR.RigidRotor.rotationalConstant_pos",
+        "proof_type_en": "Derived from positivity of reduced mass, moment of inertia, and ħ>0 using `div_pos`/`pow_pos` to obtain B=ħ²/(2I)>0.",
+        "proof_type_zh": "由约化质量与转动惯量正性、ħ>0，用 `div_pos`/`pow_pos` 推出 B=ħ²/(2I)>0。",
+        "relation_relevant": true,
+        "signature": "(R : RigidRotor) : 0 < R.rotationalConstant"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`h_pos` and `cLight_pos` of `RigidRotor.constants`, together with `rotationalConstant_pos`."
+        ],
+        "explicit_assumptions_zh": [
+          "`RigidRotor.constants` 的 `h_pos`、`cLight_pos` 与 `rotationalConstant_pos`。"
+        ],
+        "name": "ROTOR.RigidRotor.wavenumberConstant_pos",
+        "proof_type_en": "Derived from B>0, h>0, c>0 and `div_pos` to obtain B̃=B/(hc)>0.",
+        "proof_type_zh": "由 B>0、h>0、c>0 与 `div_pos` 推出 B̃=B/(hc)>0。",
+        "relation_relevant": true,
+        "signature": "(R : RigidRotor) : 0 < R.wavenumberConstant"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "J is a natural number; `magneticQuantumNumbers J := Finset.Icc (-J) J`."
+        ],
+        "explicit_assumptions_zh": [
+          "J 为自然数；`magneticQuantumNumbers J := Finset.Icc (-J) J`。"
+        ],
+        "name": "ROTOR.RigidRotor.degeneracy_eq",
+        "proof_type_en": "Reduces degeneracy to the cardinality of the integer interval `Finset.Icc (-J) J`, then applies Mathlib's `Int.card_Icc_of_le` and cast arithmetic to obtain 2J+1.",
+        "proof_type_zh": "将简并度化为整数区间 `Finset.Icc (-J) J` 的基数，用 Mathlib 的 `Int.card_Icc_of_le` 与强制转换计算得到 2J+1。",
+        "relation_relevant": true,
+        "signature": "(J : ℕ) : RigidRotor.degeneracy J = 2 * J + 1"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "Positivity fields of `RigidRotor` and I>0 (used to clear denominators)."
+        ],
+        "explicit_assumptions_zh": [
+          "`RigidRotor` 的正性字段与 I>0（用于清除分母）。"
+        ],
+        "name": "ROTOR.RigidRotor.energy_step",
+        "proof_type_en": "First proves `energy J = B * J * (J+1)` via `field_simp` and `ring`, then subtracts the J and J+1 expressions and simplifies with `ring`.",
+        "proof_type_zh": "先用 `field_simp` 与 `ring` 证明 `energy J = B * J * (J+1)`，再对 J+1 与 J 作差并用 `ring` 化简。",
+        "relation_relevant": true,
+        "signature": "(R : RigidRotor) (J : ℕ) : R.energy (J + 1) - R.energy J = 2 * R.rotationalConstant * ↑(J + 1)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "B>0 and positivity of the natural number J+1."
+        ],
+        "explicit_assumptions_zh": [
+          "B>0 与自然数 J+1>0。"
+        ],
+        "name": "ROTOR.RigidRotor.energy_strictMono",
+        "proof_type_en": "Uses the positive step 2B(J+1)>0 from `energy_step` to show each successor step increases strictly, then applies `strictMono_nat_of_lt_succ`.",
+        "proof_type_zh": "由 `energy_step` 的差值 2B(J+1)>0 得到每一步严格上升，再应用 `strictMono_nat_of_lt_succ`。",
+        "relation_relevant": true,
+        "signature": "(R : RigidRotor) : StrictMono R.energy"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "h>0 and c>0 ensure hc≠0."
+        ],
+        "explicit_assumptions_zh": [
+          "h>0 与 c>0 保证 hc≠0。"
+        ],
+        "name": "ROTOR.RigidRotor.absorptionWavenumber_eq",
+        "proof_type_en": "Unfolds the transition wavenumber as energy gap over hc, substitutes `energy_step`, and uses `field_simp` with h,c nonzero to rewrite it as 2(B/(hc))(J+1).",
+        "proof_type_zh": "展开跃迁波数为能量差除以 hc，代入 `energy_step`，在 h,c 非零下用 `field_simp` 整理为 2(B/(hc))(J+1)。",
+        "relation_relevant": true,
+        "signature": "(R : RigidRotor) (J : ℕ) : R.absorptionWavenumber J = 2 * R.wavenumberConstant * ↑(J + 1)"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "Any `RigidRotor` and J∈ℕ."
+        ],
+        "explicit_assumptions_zh": [
+          "任意 `RigidRotor` 与 J∈ℕ。"
+        ],
+        "name": "ROTOR.RigidRotor.line_spacing",
+        "proof_type_en": "Substitutes `absorptionWavenumber_eq` for two adjacent lines and uses `push_cast` and `ring` to obtain the constant spacing 2B̃.",
+        "proof_type_zh": "对相邻两条吸收线代入 `absorptionWavenumber_eq`，用 `push_cast` 与 `ring` 得到恒定间隔 2B̃。",
+        "relation_relevant": true,
+        "signature": "(R : RigidRotor) (J : ℕ) : R.absorptionWavenumber (J + 1) - R.absorptionWavenumber J = 2 * R.wavenumberConstant"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "Any `RigidRotor` and J,K∈ℕ."
+        ],
+        "explicit_assumptions_zh": [
+          "任意 `RigidRotor` 与 J,K∈ℕ。"
+        ],
+        "name": "ROTOR.RigidRotor.line_spacing_uniform",
+        "proof_type_en": "Applies `line_spacing` twice to show every pair of consecutive gaps equals the same 2B̃.",
+        "proof_type_zh": "两次应用 `line_spacing` 说明任意相邻间隔都等于同一个 2B̃。",
+        "relation_relevant": true,
+        "signature": "(R : RigidRotor) (J K : ℕ) : R.absorptionWavenumber (J + 1) - R.absorptionWavenumber J = R.absorptionWavenumber (K + 1) - R.absorptionWavenumber K"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "Strict upward transition J<J'; electric-dipole selection rule `AllowedDipoleTransition`."
+        ],
+        "explicit_assumptions_zh": [
+          "严格上升 J<J'；电偶极选择定则 `AllowedDipoleTransition`。"
+        ],
+        "name": "ROTOR.RigidRotor.absorption_allowed_iff",
+        "proof_type_en": "For upward transitions J<J', unfolds the two ΔJ=±1 branches and excludes J=J'+1 (contradicting J<J') to obtain equivalence with J'=J+1.",
+        "proof_type_zh": "对向上跃迁 J<J'，展开 ΔJ=±1 的两个分支并排除 J=J'+1（与 J<J' 矛盾），得到等价于 J'=J+1。",
+        "relation_relevant": true,
+        "signature": "{J J' : ℕ} (hgt : J < J') : RigidRotor.AllowedDipoleTransition J J' ↔ J' = J + 1"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "Rigid linear geometry, positive masses/separation, and positive physical-constant fields of `RigidRotor`.",
+          "The electric-dipole selection rule is used for the absorption-line wavenumber conclusions."
+        ],
+        "explicit_assumptions_zh": [
+          "`RigidRotor` 的刚性线性几何、正质量/间距与正物理常量字段。",
+          "电偶极选择定则用于吸收线波数结论。"
+        ],
+        "name": "ROTOR.RigidRotor.spectrum_summary",
+        "proof_type_en": "Combined main theorem: bundles `rotationalConstant_pos`, `wavenumberConstant_pos`, `degeneracy_eq`, `energy_step`, `energy_strictMono`, `absorptionWavenumber_eq`, and `line_spacing`.",
+        "proof_type_zh": "组合主定理：合并 `rotationalConstant_pos`、`wavenumberConstant_pos`、`degeneracy_eq`、`energy_step`、`energy_strictMono`、`absorptionWavenumber_eq` 与 `line_spacing`。",
+        "relation_relevant": true,
+        "signature": "(R : RigidRotor) : 0 < R.rotationalConstant ∧ 0 < R.wavenumberConstant ∧ (∀ J, degeneracy J = 2 * J + 1) ∧ (∀ J, R.energy (J + 1) - R.energy J = 2 * R.rotationalConstant * ↑(J + 1)) ∧ StrictMono R.energy ∧ (∀ J, R.absorptionWavenumber J = 2 * R.wavenumberConstant * ↑(J + 1)) ∧ (∀ J, R.absorptionWavenumber (J + 1) - R.absorptionWavenumber J = 2 * R.wavenumberConstant)"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Strictly positive particle masses `m1 > 0`, `m2 > 0` (ensuring positive reduced mass and moment of inertia).",
+        "constraint_zh": "严格为正的粒子质量 `m1 > 0`、`m2 > 0`（用于保证约化质量与转动惯量为正）。",
+        "name": "m1, m2",
+        "type": "ℝ (fields of RigidRotor)"
+      },
+      {
+        "constraint_en": "Fixed internuclear separation `re > 0` (rigid bond-length approximation); independent of J with no centrifugal-distortion term.",
+        "constraint_zh": "固定核间距 `re > 0`（刚性键长近似）；不随 J 变化，也不含离心畸变项。",
+        "name": "re",
+        "type": "ℝ (field of RigidRotor)"
+      },
+      {
+        "constraint_en": "Supplies `h > 0` and `c > 0`; `hbar = h/(2π)`; the remaining constant fields satisfy the kernel positivity requirements.",
+        "constraint_zh": "核验 `h > 0`、`c > 0`；`hbar = h/(2π)`；其余常量字段按 kernel 正性要求提供。",
+        "name": "constants",
+        "type": "ChemLean.Kernel.PhysicalConstants"
+      },
+      {
+        "constraint_en": "Rotational angular-momentum quantum number `J = 0, 1, 2, ...`.",
+        "constraint_zh": "转动角动量量子数 `J = 0, 1, 2, ...`。",
+        "name": "J",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Magnetic quantum number satisfying `-J ≤ m_J ≤ J`, enumerated by `magneticQuantumNumbers J`; there are `2J+1` values.",
+        "constraint_zh": "磁量子数满足 `-J ≤ m_J ≤ J`，由 `magneticQuantumNumbers J` 枚举；共 `2J+1` 个。",
+        "name": "m_J",
+        "type": "ℤ"
+      },
+      {
+        "constraint_en": "Electric-dipole transitions allow only `J' = J+1` or `J = J'+1` (`ΔJ = ±1`); absorption takes the upward branch `J' = J+1`.",
+        "constraint_zh": "电偶极跃迁仅允许 `J' = J+1` 或 `J = J'+1`（`ΔJ = ±1`）；吸收取上升分支 `J' = J+1`。",
+        "name": "selection rule",
+        "type": "ROTOR.RigidRotor.AllowedDipoleTransition (J J' : ℕ) : Prop"
+      }
+    ],
+    "units_conventions_en": "Masses are in kg, fixed separation `re` in m, moment of inertia `I` in kg·m² (`momentOfInertiaDimension`); Planck constant `h` and reduced Planck constant `hbar` in J·s (action), rotational constant `B` in J (`Dimension.energy`); speed of light `c` in m·s⁻¹; `B̃` and absorption wavenumber `ν̃` in m⁻¹ (`Dimension.wavenumber`). The zero of energy is `E_0=0` at J=0; wavenumbers are vacuum wavenumbers. The formalization represents numerical values by real scalars and attaches dimensions via kernel `Quantity`/`Dimension`; `h = 2πħ` follows from `hbar := h/(2π)` and is proved.",
+    "units_conventions_zh": "质量以 kg 计，固定间距 `re` 以 m 计，转动惯量 `I` 以 kg·m² 计（`momentOfInertiaDimension`）；Planck 常量 `h` 与约化 Planck 常量 `hbar` 以 J·s（作用量）计，转动常量 `B` 以 J 计（`Dimension.energy`）；光速 `c` 以 m·s⁻¹ 计；`B̃` 与吸收波数 `ν̃` 以 m⁻¹ 计（`Dimension.wavenumber`）。能量零点取 J=0 的 `E_0=0`；波数为真空波数；形式化以实数标量表示数值并用 kernel `Quantity`/`Dimension` 标注量纲，`h = 2πħ` 由 `hbar := h/(2π)` 定义并证明。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "ROTOR.RigidRotor.spectrum_summary",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "ROTOR.momentOfInertiaDimension",
+    "ROTOR.RigidRotor",
+    "ROTOR.RigidRotor.reducedMass",
+    "ROTOR.RigidRotor.momentOfInertia",
+    "ROTOR.RigidRotor.hbar",
+    "ROTOR.RigidRotor.rotationalConstant",
+    "ROTOR.RigidRotor.wavenumberConstant",
+    "ROTOR.RigidRotor.angularMomentumSquaredEigenvalue",
+    "ROTOR.RigidRotor.energy",
+    "ROTOR.RigidRotor.magneticQuantumNumbers",
+    "ROTOR.RigidRotor.degeneracy",
+    "ROTOR.RigidRotor.stateEnergy",
+    "ROTOR.RigidRotor.AllowedDipoleTransition",
+    "ROTOR.RigidRotor.transitionWavenumberBetween",
+    "ROTOR.RigidRotor.absorptionWavenumber",
+    "ROTOR.RigidRotor.momentOfInertiaQuantity",
+    "ROTOR.RigidRotor.rotationalConstantQuantity",
+    "ROTOR.RigidRotor.wavenumberConstantQuantity",
+    "ROTOR.RigidRotor.absorptionWavenumberQuantity",
+    "ROTOR.rotorQuantityConvention",
+    "ROTOR.witnessConstants",
+    "ROTOR.witnessRotor"
+  ],
+  "relation_relevant_results": [
+    "ROTOR.RigidRotor.spectrum_summary",
+    "ROTOR.RigidRotor.energy_step",
+    "ROTOR.RigidRotor.energy_strictMono",
+    "ROTOR.RigidRotor.degeneracy_eq",
+    "ROTOR.RigidRotor.absorptionWavenumber_eq",
+    "ROTOR.RigidRotor.line_spacing",
+    "ROTOR.RigidRotor.line_spacing_uniform",
+    "ROTOR.RigidRotor.absorption_allowed_iff",
+    "ROTOR.RigidRotor.absorptionWavenumber_energy",
+    "ROTOR.RigidRotor.rotationalConstant_pos",
+    "ROTOR.RigidRotor.wavenumberConstant_pos"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build_all.sh",
+      "./check.sh CheckAxioms.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed with no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; `#print axioms` shows that all main theorems, auxiliary theorems, and concrete witnesses depend only on `propext`, `Classical.choice`, and `Quot.sound` (some pure arithmetic/selection-rule/dimension lemmas depend on no axioms).",
+    "summary_zh": "本地逐文件编译通过，无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；`#print axioms` 显示全部主定理、辅助定理与具体见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`（部分纯算术/选择定则/量纲引理不依赖任何公理）。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "b63b30b741790be15c40bb34eacf394ffc0a231f9848d8d2a78b70b9c7d747dd",
+  "theory_no": "TH-000200",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
