@@ -1,0 +1,180 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片使用 $d\\mu=RT\\,d\\ln f$ 和 $V_m=(\\partial\\mu/\\partial P)_T$，但未把局部可微性单列成数学前提。形式化在 `ACT.PureGasIsotherm` 中显式要求正压力处的 `HasDerivAt`：$\\mu$ 的导数为 $V_m$，且 $\\mu-RT\\ln f$ 的导数为零。$\\ln f$ 的可微性和导数由这两个方程实际推出，没有另行偷设。",
+      "description_en": "The card uses $d\\mu=RT\\,d\\ln f$ and $V_m=(\\partial\\mu/\\partial P)_T$ but does not list local differentiability as a separate mathematical premise. The formalization explicitly requires `HasDerivAt` at positive pressures in `ACT.PureGasIsotherm`: $\\mu$ has derivative $V_m$, and $\\mu-RT\\ln f$ has derivative zero. Differentiability and the derivative of $\\ln f$ are actually derived from these equations rather than additionally assumed.",
+      "affected_results": [
+        "ACT.fugacity_coefficient_activity",
+        "ACT.log_fugacity_derivative",
+        "ACT.log_fugacityCoefficient_derivative",
+        "ACT.log_fugacityCoefficient_integral",
+        "ACT.fugacity_integration_constant",
+        "ACT.chemicalPotential_eq_standard_add_log_activity"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片称 $R$ 为气体常量并给出 $T>0$，但未单列 $R>0$。形式化把 `G.R_pos : 0 < G.R` 作为显式字段，以保证 $RT\\ne0$ 并合法化 $(\\ln f)'=V_m/(RT)$、$Z=PV_m/(RT)$ 及剩余体积分式中的除法。",
+      "description_en": "The card calls $R$ the gas constant and gives $T>0$ but does not separately list $R>0$. The formalization makes `G.R_pos : 0 < G.R` an explicit field, ensuring $RT\\ne0$ and legitimating division in $(\\ln f)'=V_m/(RT)$, $Z=PV_m/(RT)$, and the residual-volume fractions.",
+      "affected_results": [
+        "ACT.fugacity_coefficient_activity",
+        "ACT.log_fugacity_derivative",
+        "ACT.log_fugacityCoefficient_derivative",
+        "ACT.residualVolumeIntegrand_eq"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "reference",
+      "description_zh": "卡片固定标准态约定，但未指定 $P^\\circ$ 的数值或独立的 $\\mu^\\circ$ 数值，也未显式列出 $P^\\circ>0$。形式化量取任意固定 `Pstd > 0`，并在 `ACT.PureGasIsotherm.standardChemicalPotential` 中定义 $\\mu^\\circ=\\mu(P^\\circ)-RT\\ln(f(P^\\circ)/P^\\circ)$。该归一化使化学势—活度关系可证明，同时不引入 1 bar 或 298.15 K 等额外数值约定。",
+      "description_en": "The card fixes the standard-state convention but gives neither a numerical $P^\\circ$ nor an independent numerical $\\mu^\\circ$, and does not explicitly list $P^\\circ>0$. The formalization quantifies over any fixed `Pstd > 0` and defines $\\mu^\\circ=\\mu(P^\\circ)-RT\\ln(f(P^\\circ)/P^\\circ)$ in `ACT.PureGasIsotherm.standardChemicalPotential`. This normalization proves the chemical-potential/activity relation without adding a numerical convention such as 1 bar or 298.15 K.",
+      "affected_results": [
+        "ACT.PureGasIsotherm.standardChemicalPotential",
+        "ACT.chemicalPotential_eq_standard_add_log_activity",
+        "ACT.fugacity_coefficient_activity",
+        "ACT.ideal_gas_fugacity_activity"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ACT.fugacity_coefficient_activity",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`G : ACT.PureGasIsotherm` 给出固定 $T>0$ 的平衡纯气体等温线、$R>0$、正逸度 $f$、$(\\partial\\mu/\\partial P)_T=V_m$、$(\\mu-RT\\ln f)'=0$ 以及 $P\\to0^+$ 时 $f/P\\to1$；所有字段可由 `ACT.PureGasIsotherm.unpack` 解包。",
+      "`Pstd > 0` 是固定理想气体参比压力，`P > 0` 是求导点和积分上端。",
+      "`hint : IntervalIntegrable G.residualIntegrand volume 0 P` 给出卡片要求的积分收敛条件；没有假设 $P=0$ 处可微。",
+      "$\\mu^\\circ$ 不是额外独立前提，而是由 `ACT.PureGasIsotherm.standardChemicalPotential` 定义为参比压力处的积分常数。"
+    ],
+    "assumptions_en": [
+      "`G : ACT.PureGasIsotherm` supplies an equilibrium pure-gas isotherm at fixed $T>0$, $R>0$, positive fugacity $f$, $(\\partial\\mu/\\partial P)_T=V_m$, $(\\mu-RT\\ln f)'=0$, and $f/P\\to1$ as $P\\to0^+$; every field can be unpacked by `ACT.PureGasIsotherm.unpack`.",
+      "`Pstd > 0` is the fixed ideal-gas reference pressure, and `P > 0` is the derivative point and upper integral endpoint.",
+      "`hint : IntervalIntegrable G.residualIntegrand volume 0 P` supplies the card's integral-convergence condition; no differentiability at $P=0$ is assumed.",
+      "$\\mu^\\circ$ is not an additional independent premise; it is defined as the integration constant at the reference pressure by `ACT.PureGasIsotherm.standardChemicalPotential`."
+    ],
+    "summary_zh": "主定理 `ACT.fugacity_coefficient_activity` 在同一固定纯气体等温线上证明四个核心关系：$(\\partial\\ln f/\\partial P)_T=V_m/(RT)$、$(\\partial\\ln\\phi/\\partial P)_T=(Z-1)/P$、在区间可积时 $\\ln\\phi(P)=\\int_0^P(Z(p)-1)p^{-1}dp$，以及 $\\mu=\\mu^\\circ+RT\\ln a$。最后一式由 $\\mu-RT\\ln f$ 的零导数常数性推出，而非作为假设重复。辅助定理 `ACT.residualVolumeIntegrand_eq` 给出 $(Z-1)/P=(V_m-RT/P)/(RT)$，`ACT.ideal_gas_fugacity_activity` 证明理想气体的 $\\phi=1$、$a=P/P^\\circ$ 及活度不恒为一。",
+    "summary_en": "The main theorem `ACT.fugacity_coefficient_activity` proves four core relations on one fixed pure-gas isotherm: $(\\partial\\ln f/\\partial P)_T=V_m/(RT)$, $(\\partial\\ln\\phi/\\partial P)_T=(Z-1)/P$, $\\ln\\phi(P)=\\int_0^P(Z(p)-1)p^{-1}dp$ under interval integrability, and $\\mu=\\mu^\\circ+RT\\ln a$. The last relation is derived from constancy of the zero-derivative function $\\mu-RT\\ln f$, not repeated as a hypothesis. The auxiliary theorem `ACT.residualVolumeIntegrand_eq` proves $(Z-1)/P=(V_m-RT/P)/(RT)$, and `ACT.ideal_gas_fugacity_activity` proves the ideal-gas relations $\\phi=1$, $a=P/P^\\circ$, and nonconstancy of activity."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对固定 $T>0$ 的纯气体，以正逸度 $f$ 满足 $d\\mu=RT\\,d\\ln f$ 和 $\\lim_{P\\to0}f/P=1$，且 $V_m=(\\partial\\mu/\\partial P)_T$。",
+      "card_statement_en": "For a pure gas at fixed $T>0$, positive fugacity $f$ satisfies $d\\mu=RT\\,d\\ln f$ and $\\lim_{P\\to0}f/P=1$, with $V_m=(\\partial\\mu/\\partial P)_T$.",
+      "lean_declaration": "ACT.PureGasIsotherm.unpack",
+      "mapping_zh": "`ACT.PureGasIsotherm` 的字段逐一承载正逸度、摩尔体积导数、零微分和低压极限，`ACT.PureGasIsotherm.unpack` 将它们全部导出。物理压力域为正半轴，因此卡片 $P\\to0$ 被精确解释为 `𝓝[>] 0` 的右极限。",
+      "mapping_en": "The fields of `ACT.PureGasIsotherm` carry positive fugacity, the molar-volume derivative, the zero differential, and the low-pressure limit, all exported by `ACT.PureGasIsotherm.unpack`. Since the physical pressure domain is the positive half-line, the card's $P\\to0$ is precisely interpreted as the right limit `𝓝[>] 0`."
+    },
+    {
+      "card_statement_zh": "若 $Z=PV_m/(RT)$，则 $(\\partial\\ln f/\\partial P)_T=V_m/(RT)$。",
+      "card_statement_en": "If $Z=PV_m/(RT)$, then $(\\partial\\ln f/\\partial P)_T=V_m/(RT)$.",
+      "lean_declaration": "ACT.log_fugacity_derivative",
+      "mapping_zh": "`ACT.log_fugacity_derivative` 从 $\\mu'=V_m$ 与 $(\\mu-RT\\ln f)'=0$ 推出 $RT(\\ln f)'=V_m$，再利用 `ACT.RT_pos` 消去非零 $RT$，不是定义展开或额外导数字段。",
+      "mapping_en": "`ACT.log_fugacity_derivative` derives $RT(\\ln f)'=V_m$ from $\\mu'=V_m$ and $(\\mu-RT\\ln f)'=0$, then cancels nonzero $RT$ using `ACT.RT_pos`; it is neither definitional expansion nor an additional derivative field."
+    },
+    {
+      "card_statement_zh": "定义 $\\phi=f/P$ 后，$(\\partial\\ln\\phi/\\partial P)_T=(Z-1)/P$。",
+      "card_statement_en": "With $\\phi=f/P$ defined, $(\\partial\\ln\\phi/\\partial P)_T=(Z-1)/P$.",
+      "lean_declaration": "ACT.log_fugacityCoefficient_derivative",
+      "mapping_zh": "`ACT.fugacityCoefficient` 与 `ACT.PureGasIsotherm.phi` 定义 $\\phi$；`ACT.log_fugacityCoefficient_derivative` 在正压力邻域使用 $\\ln(f/p)=\\ln f-\\ln p$ 和 $Z=PV_m/(RT)$ 完成证明。",
+      "mapping_en": "`ACT.fugacityCoefficient` and `ACT.PureGasIsotherm.phi` define $\\phi$; `ACT.log_fugacityCoefficient_derivative` proves the result using $\\ln(f/p)=\\ln f-\\ln p$ on a positive-pressure neighborhood and $Z=PV_m/(RT)$."
+    },
+    {
+      "card_statement_zh": "在积分收敛时，$\\ln\\phi(P)=\\int_0^P[Z(T,p)-1]p^{-1}dp$。",
+      "card_statement_en": "Whenever the integral converges, $\\ln\\phi(P)=\\int_0^P[Z(T,p)-1]p^{-1}dp$.",
+      "lean_declaration": "ACT.log_fugacityCoefficient_integral",
+      "mapping_zh": "固定 $T$ 已编码在 `G` 中，`ACT.PureGasIsotherm.residualIntegrand` 正是 $(Z-1)/p$。`ACT.log_fugacityCoefficient_integral` 使用带单侧端点极限的 FTC：下端由 `ACT.log_fugacityCoefficient_tendsto_zero` 给出，上端由可微性给出，`IntervalIntegrable` 保留收敛条件。",
+      "mapping_en": "Fixed $T$ is encoded in `G`, and `ACT.PureGasIsotherm.residualIntegrand` is exactly $(Z-1)/p$. `ACT.log_fugacityCoefficient_integral` applies FTC with one-sided endpoint limits: the lower limit comes from `ACT.log_fugacityCoefficient_tendsto_zero`, the upper from differentiability, and `IntervalIntegrable` retains the convergence condition."
+    },
+    {
+      "card_statement_zh": "相对于固定理想气体参比压力 $P^\\circ$ 定义 $a=f/P^\\circ$，从而 $\\mu=\\mu^\\circ(T)+RT\\ln a$。",
+      "card_statement_en": "Define $a=f/P^\\circ$ relative to a fixed ideal-gas reference pressure $P^\\circ$, so that $\\mu=\\mu^\\circ(T)+RT\\ln a$.",
+      "lean_declaration": "ACT.chemicalPotential_eq_standard_add_log_activity",
+      "mapping_zh": "在固定等温线上，$T$ 和 $P^\\circ$ 均固定；`ACT.PureGasIsotherm.standardChemicalPotential` 定义 $\\mu^\\circ$ 为参比压力处的积分常数。`ACT.fugacity_integration_constant` 证明 $\\mu-RT\\ln f$ 在整个正半轴为常数，随后由对数商规则推出 `ACT.chemicalPotential_eq_standard_add_log_activity`。",
+      "mapping_en": "On a fixed isotherm, both $T$ and $P^\\circ$ are fixed; `ACT.PureGasIsotherm.standardChemicalPotential` defines $\\mu^\\circ$ as the integration constant at the reference pressure. `ACT.fugacity_integration_constant` proves that $\\mu-RT\\ln f$ is constant on the whole positive half-line, and the logarithm-of-quotient rule then yields `ACT.chemicalPotential_eq_standard_add_log_activity`."
+    },
+    {
+      "card_statement_zh": "理想气体满足 $Z=1$、$\\phi=1$ 和 $a=P/P^\\circ$，所以活度并非在任意压力下恒等于 $1$。",
+      "card_statement_en": "An ideal gas has $Z=1$, $\\phi=1$, and $a=P/P^\\circ$, so activity is not identically one at arbitrary pressure.",
+      "lean_declaration": "ACT.ideal_gas_fugacity_activity",
+      "mapping_zh": "`ACT.idealGas_fugacityCoefficient_eq_one` 由零积分与 $\\phi>0$ 推出 $\\phi=1$；`ACT.idealGas_activity_eq` 消去正分母得到活度公式；`ACT.idealGas_activity_not_identically_one` 取 $P=2P^\\circ$ 给出 $a=2\\ne1$。三者由 `ACT.ideal_gas_fugacity_activity` 合并。",
+      "mapping_en": "`ACT.idealGas_fugacityCoefficient_eq_one` derives $\\phi=1$ from the zero integral and $\\phi>0$; `ACT.idealGas_activity_eq` cancels positive denominators to obtain the activity formula; and `ACT.idealGas_activity_not_identically_one` chooses $P=2P^\\circ$ to give $a=2\\ne1$. These are bundled by `ACT.ideal_gas_fugacity_activity`."
+    },
+    {
+      "card_statement_zh": "压力导数把状态方程转化为逸度系数的精确剩余体积积分。",
+      "card_statement_en": "The pressure derivative converts an equation of state into an exact residual-volume integral for the fugacity coefficient.",
+      "lean_declaration": "ACT.residualVolumeIntegrand_eq",
+      "mapping_zh": "`ACT.residualMolarVolume` 定义 $V_m-RT/P$，而 `ACT.residualVolumeIntegrand_eq` 证明 $(Z-1)/P=(V_m-RT/P)/(RT)$，与 `ACT.log_fugacityCoefficient_integral` 合并即得精确剩余体积解释。",
+      "mapping_en": "`ACT.residualMolarVolume` defines $V_m-RT/P$, while `ACT.residualVolumeIntegrand_eq` proves $(Z-1)/P=(V_m-RT/P)/(RT)$; together with `ACT.log_fugacityCoefficient_integral`, this gives the exact residual-volume interpretation."
+    },
+    {
+      "card_statement_zh": "这些是标准态约定固定的平衡纯气体关系，并非统计系综逸度或任意凝聚相混合物的普适活度规则。",
+      "card_statement_en": "These are equilibrium pure-gas relations with a fixed standard-state convention, not the statistical-ensemble fugacity or a universal activity rule for arbitrary condensed mixtures.",
+      "lean_declaration": "ACT.fugacity_coefficient_activity",
+      "mapping_zh": "主定理的所有参数和结论都只涉及 `ACT.PureGasIsotherm` 的固定等温线及固定 `Pstd`。形式化未引入 $e^{\\beta\\mu}$、系综、多物种或凝聚相混合物类型，因此没有超出卡片的适用范围。",
+      "mapping_en": "Every parameter and conclusion of the main theorem concerns only the fixed isotherm in `ACT.PureGasIsotherm` and fixed `Pstd`. The formalization introduces neither $e^{\\beta\\mu}$, ensembles, multiple species, nor condensed-mixture types, so it does not exceed the card's scope."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ACT.pureGasIsotherm_nonempty",
+      "kind": "nonempty_model",
+      "detail_zh": "以 `ACT.idealGasIsotherm` 构造 `Nonempty ACT.PureGasIsotherm`。该见证的具体字段满足 $R=T=1$、$f(P)=P$、$\\mu(P)=\\ln P$ 和 $V_m(P)=1/P$，包括微分方程和右极限，而不是仅声称类型可实例化。",
+      "detail_en": "Constructs `Nonempty ACT.PureGasIsotherm` using `ACT.idealGasIsotherm`. The concrete fields satisfy $R=T=1$, $f(P)=P$, $\\mu(P)=\\ln P$, and $V_m(P)=1/P$, including the differential equation and right limit, rather than merely asserting that the type can be instantiated."
+    },
+    {
+      "check": "ACT.idealGasIsotherm_main_log_derivative",
+      "kind": "main_theorem_application",
+      "detail_zh": "把主定理 `ACT.fugacity_coefficient_activity` 应用于具体见证的 $P^\\circ=1$、$P=2$，其第一个合取项计算出 $\\ln f$ 在 $P=2$ 的导数为 $1/2$。这是主定理的非平凡实例化检查。",
+      "detail_en": "Applies the main theorem `ACT.fugacity_coefficient_activity` to the concrete witness at $P^\\circ=1$ and $P=2$; its first conjunct computes the derivative of $\\ln f$ at $P=2$ as $1/2$. This is a nontrivial instantiation check of the main theorem."
+    },
+    {
+      "check": "ACT.idealGasIsotherm_ideal_bundle",
+      "kind": "ideal_theorem_application",
+      "detail_zh": "把 `ACT.ideal_gas_fugacity_activity` 应用于同一见证，验证全部理想气体前提可同时满足，并得到 $\\phi=1$、$a=P/P^\\circ$ 和活度非恒一三个结论。",
+      "detail_en": "Applies `ACT.ideal_gas_fugacity_activity` to the same witness, verifying that all ideal-gas premises are simultaneously satisfiable and obtaining $\\phi=1$, $a=P/P^\\circ$, and nonconstancy of activity."
+    },
+    {
+      "check": "ACT.idealGasIsotherm_nontriviality",
+      "kind": "concrete_counterexample",
+      "detail_zh": "在具体模型中同时证明 $\\phi(2)=1$、$a(2)=2$ 和 $a(2)\\ne1$，直接实现“逸度系数为一而活度不恒为一”的非平凡分支。",
+      "detail_en": "In the concrete model, proves simultaneously $\\phi(2)=1$, $a(2)=2$, and $a(2)\\ne1$, directly realizing the nontrivial branch in which the fugacity coefficient is one but activity is not identically one."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "fugacity_activity_interface",
+      "concept_zh": "固定等温线上的纯气体逸度/活度公共接口：正逸度、$d\\mu=RT\\,d\\ln f$、低压归一化、摩尔体积导数、$\\phi=f/P$、$a=f/P^\\circ$、$Z=PV_m/(RT)$、剩余体积被积函数及参比压力处的标准化学势积分常数。当前 `kernel-1.0.0` 的 `ChemLean.Kernel.Thermo` 只有固定状态、热力学势代数、热容、相变和反应平衡接口，没有这些可跨真实气体状态方程、对应态、活度系数和标准态理论复用的定义；已检查的 22 个现有 gap 中也无同义逸度/活度条目。",
+      "concept_en": "A reusable pure-gas fugacity/activity interface on a fixed isotherm: positive fugacity, $d\\mu=RT\\,d\\ln f$, low-pressure normalization, molar-volume derivative, $\\phi=f/P$, $a=f/P^\\circ$, $Z=PV_m/(RT)$, the residual-volume integrand, and the standard chemical-potential integration constant at the reference pressure. The current `kernel-1.0.0` module `ChemLean.Kernel.Thermo` contains only fixed states, thermodynamic-potential algebra, heat capacity, phase transitions, and reaction-equilibrium interfaces; it lacks these definitions, which are reusable across real-gas equations of state, corresponding-states, activity-coefficient, and standard-state theories. None of the 22 inspected existing gaps is a synonymous fugacity/activity entry.",
+      "signature": "ACT.PureGasIsotherm, ACT.PureGasIsotherm.phi, ACT.PureGasIsotherm.activity, ACT.PureGasIsotherm.Z, ACT.PureGasIsotherm.residualIntegrand, ACT.PureGasIsotherm.standardChemicalPotential, ACT.fugacityCoefficient, ACT.thermodynamicActivity, ACT.compressionFactor, ACT.residualMolarVolume, ACT.residualVolumeIntegrand",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions_zh": [
+    "所有分析函数使用相干 SI 单位的实数值，而共享 kernel 的 `Dimension`、`Quantity`、`QuantityConvention` 用于量纲标签和单位/参考态元数据；这样可直接使用 Mathlib 的 `HasDerivAt`、`Real.log` 和区间积分。",
+    "固定温度偏导被编码为正压力上的一元 `HasDerivAt`，温度不作为求导变量。微分式 $d\\mu=RT\\,d\\ln f$ 被写为 $(\\mu-RT\\ln f)'=0$，避免预先假设 $\\ln f$ 的导数。",
+    "物理压力域是 $P>0$，所以 $P\\to0$ 用 `𝓝[>] 0` 表示右极限；积分下限处不要求函数值或可微性。",
+    "$\\mu^\\circ(T)$ 在固定等温线上实现为 `ACT.PureGasIsotherm.standardChemicalPotential Pstd`，即参比压力处的积分常数；该定义使化学势—活度关系成为证明结论。",
+    "“积分收敛”被细化为所论 `0..P` 区间上的 `IntervalIntegrable`，与 FTC 的 Lean 前提完全一致。"
+  ],
+  "definition_decisions_en": [
+    "All analytic functions use real numerical values in coherent SI units, while the shared kernel's `Dimension`, `Quantity`, and `QuantityConvention` provide dimension tags and unit/reference-state metadata; this permits direct use of Mathlib's `HasDerivAt`, `Real.log`, and interval integrals.",
+    "Fixed-temperature partial derivatives are encoded as one-variable `HasDerivAt` over positive pressures, with temperature not treated as a differentiation variable. The differential $d\\mu=RT\\,d\\ln f$ is written as $(\\mu-RT\\ln f)'=0$, avoiding a pre-assumed derivative of $\\ln f$.",
+    "The physical pressure domain is $P>0$, so $P\\to0$ is represented by the right-limit filter `𝓝[>] 0`; neither a value nor differentiability is required at the lower integral endpoint.",
+    "$\\mu^\\circ(T)$ is implemented on a fixed isotherm as `ACT.PureGasIsotherm.standardChemicalPotential Pstd`, the integration constant at the reference pressure; this makes the chemical-potential/activity relation a proved conclusion.",
+    "“Whenever the integral converges” is refined to `IntervalIntegrable` on the specific `0..P` interval, exactly matching the Lean FTC premise."
+  ],
+  "units_conventions_zh": "相干 SI：$P,P^\\circ,f$ 为 $\\mathrm{Pa}$，$T$ 为 $\\mathrm{K}$，$R$ 为 $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$，$\\mu,\\mu^\\circ$ 为 $\\mathrm{J\\,mol^{-1}}$，$V_m$ 为 $\\mathrm{m^3\\,mol^{-1}}$；$\\phi,Z,a$ 无量纲。对数仅取无量纲比值的实数值。$P^\\circ$ 任意但固定且为正，$\\mu^\\circ$ 由该参比压力归一化。",
+  "units_conventions_en": "Coherent SI: $P,P^\\circ,f$ in $\\mathrm{Pa}$, $T$ in $\\mathrm{K}$, $R$ in $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$, $\\mu,\\mu^\\circ$ in $\\mathrm{J\\,mol^{-1}}$, and $V_m$ in $\\mathrm{m^3\\,mol^{-1}}$; $\\phi,Z,a$ are dimensionless. Logarithms act only on real values of dimensionless ratios. $P^\\circ$ is arbitrary but fixed and positive, and $\\mu^\\circ$ is normalized at that reference pressure.",
+  "limitations_zh": [
+    "仅形式化固定正温度下的平衡纯气体及正压力域，不断言非平衡过程、混合物、任意凝聚相或统计系综逸度 $e^{\\beta\\mu}$ 的结论。",
+    "不固定 $P^\\circ$ 或 $R,T$ 的数值，也不引入具体真实气体状态方程；剩余体积结论对任意满足显式接口的模型成立。",
+    "积分结论严格以区间可积性为条件；工件不声称每个可能的状态方程在 $P=0$ 附近都自动满足该收敛条件。"
+  ],
+  "limitations_en": [
+    "Only equilibrium pure gases at fixed positive temperature and positive pressures are formalized; no claim is made for nonequilibrium processes, mixtures, arbitrary condensed phases, or the statistical-ensemble fugacity $e^{\\beta\\mu}$.",
+    "No numerical values are fixed for $P^\\circ$ or $R,T$, and no specific real-gas equation of state is imposed; the residual-volume conclusion holds for any model satisfying the explicit interface.",
+    "The integral conclusion is strictly conditional on interval integrability; the artifact does not claim that every possible equation of state automatically satisfies this convergence condition near $P=0$."
+  ]
+}
