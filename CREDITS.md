@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5809665e526a6b47eb16bc58e0ec26810cfeb1e4`
-- Generated from commit date: `2026-12-15T02:01:02+08:00`
-- Theories: 253
-- Accepted submissions: 207
+- Source commit: `eed2010d5257113fb7b4d6d72e9986b189c0d589`
+- Generated from commit date: `2026-12-15T03:04:44+08:00`
+- Theories: 254
+- Accepted submissions: 208
 - Accepted relation packages: 95
 
 ## Trust and verification
@@ -1720,6 +1720,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e82b39f0f48b2e5a234478ed` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000193 · 量子概率流与连续性方程
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_17bc13cf2b4df394c9558470` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000195 · 密度矩阵与von Neumann熵
 
