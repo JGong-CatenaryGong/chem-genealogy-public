@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `d3edd249b36400d80ac5a5891a58cdc4115d07ff`
-- Generated from commit date: `2026-12-14T09:51:08+08:00`
-- Theories: 233
-- Accepted submissions: 187
+- Source commit: `e107f785d4a551afa4993f96613ef7168a7f0d89`
+- Generated from commit date: `2026-12-14T09:51:29+08:00`
+- Theories: 234
+- Accepted submissions: 188
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1621,6 +1621,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_dd7da95c737febbade9b5bea` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000183 · 一阶积分速率方程与浓度无关半衰期
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8e18401835f5f728902882e3` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000185 · Morse振子能谱与非谐性能级间距
 
