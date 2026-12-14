@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `1b3143c1650ea427d035ffcb31bd777fde43e22c`
-- Generated from commit date: `2026-12-15T00:30:03+08:00`
-- Theories: 252
-- Accepted submissions: 206
+- Source commit: `c72a64cfbf92ef732512aa5758c15f400ca68a8c`
+- Generated from commit date: `2026-12-15T00:30:22+08:00`
+- Theories: 253
+- Accepted submissions: 207
 - Accepted relation packages: 93
 
 ## Trust and verification
@@ -1756,6 +1756,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ab70be13ffae4a0c08d67c92` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode unknown` | mismatch |
+
+### TH-000199 · 有限连续时间Markov链与Kolmogorov方程
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_b0f506f828bf36657fe86607` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 
 ### TH-000202 · 可逆一阶反应弛豫
 
