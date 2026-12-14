@@ -1,0 +1,210 @@
+{
+ "protocol_version": 1,
+ "discipline_version": "v2",
+ "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+ "theory_no": "TH-000183",
+ "theory_version": 1,
+ "statement_hash": "e3e68a9da4738b42895b4dca6dca462ddb272292a14005b66bf924486e05657f",
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "FIRSTORDER.Result_proof",
+    "FIRSTORDER.unique"
+   ],
+   "description_zh": "卡片的「唯一解」是对初值问题 `dC/dt=-kC, C(0)=C₀` 的解的断言；本工件把解的唯一性形式化为「任何逐点满足该导数律且 `f(0)=C₀` 的实函数等于 `C(t)`」，未把浓度解释为反应器中的物质守恒量，也未建立从反应机理到该标量方程的推导。",
+   "description_en": "The card's uniqueness claim concerns the initial-value problem `dC/dt=-kC, C(0)=C₀`; the artifact formalizes uniqueness as 'any real function whose derivative equals the law at every point and with `f(0)=C₀` equals `C(t)`', without interpreting concentration as a conserved amount in a reactor or deriving the scalar equation from a mechanism."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "FIRSTORDER.conc",
+    "FIRSTORDER.survival"
+   ],
+   "description_zh": "指数解取恒正浓度（`C₀>0` 且 `exp>0`），谓词中显式要求 `C₀≠0`；未证明「浓度始终为正」作为模型约束，也未处理 `C₀<0` 的非物理分支。",
+   "description_en": "The exponential solution keeps the concentration positive (`C₀>0` and `exp>0`), and the predicates require `C₀≠0` explicitly; positivity of the concentration is not derived as a model constraint, and the unphysical `C₀<0` branch is not addressed."
+  },
+  {
+   "category": "applicability",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "FIRSTORDER.Result_proof"
+   ],
+   "description_zh": "全部结论限于单一通道、时间无关速率系数 `k>0` 的封闭确定性模型：不含可逆反应、机理改变、浓度依赖的有效系数或高级数速率律，也不涉及 `k` 的温度依赖（Arrhenius）。卡片已排除这些，本工件同此。",
+   "description_en": "All conclusions are confined to a single-channel closed deterministic model with a time-independent positive coefficient `k`: no reversible reactions, mechanism changes, concentration-dependent effective coefficients or higher-order rate laws, and no temperature dependence of `k` (Arrhenius). The card excludes these and so does the artifact."
+  },
+  {
+   "category": "definition",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "FIRSTORDER.mean_residence"
+   ],
+   "description_zh": "平均停留时间按指数密度一阶矩 `∫₀^∞ t·k e^{-kt} dt` 定义并算出 `1/k`；「同一律描述相互独立分子寿命」这一概率解释（指数分布、无记忆性）未形式化。",
+   "description_en": "The mean residence time is defined as the first moment `∫₀^∞ t·k e^{-kt} dt` of the exponential density and evaluated to `1/k`; the probabilistic reading ('the same law describes independent molecular lifetimes', exponential distribution, memorylessness) is not formalized."
+  },
+  {
+   "category": "convention",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "FIRSTORDER.concentrationDimension"
+   ],
+   "description_zh": "浓度以 `mol·m⁻³`、时间以 `s`、`k` 以 `s⁻¹` 计，经 `ChemLean.Kernel.QuantityConvention` 记录；`k` 的量纲仅验证为 `Dimension.frequency`，未做 `SIUnit` 数值换算。",
+   "description_en": "Concentration in `mol·m⁻³`, time in `s`, `k` in `s⁻¹`, recorded through `ChemLean.Kernel.QuantityConvention`; the dimension of `k` is only verified to be `Dimension.frequency`, with no `SIUnit` conversion check."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "FIRSTORDER.half_life_pos",
+    "FIRSTORDER.half_life_shift"
+   ],
+   "description_zh": "半衰期公式以 `k>0` 为前提（`t_{1/2}=ln2/k` 的符号与有限性依赖它）；`k=0`（不反应）与 `k<0`（增长）情形不在结论内，卡片同样只讨论消失过程。",
+   "description_en": "The half-life formula presupposes `k>0` (both its sign and finiteness depend on it); the cases `k=0` (no reaction) and `k<0` (growth) are outside the conclusions, as they are outside the card's disappearance process."
+  }
+ ],
+ "formalization_kind": "substantive",
+ "main_result": {
+  "declaration": "FIRSTORDER.Result_proof",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`k > 0`（时间无关一阶速率常数）、`C₀ ≠ 0`（初始浓度）",
+   "单一通道、封闭确定性模型，无逆反应与机理改变",
+   "浓度以 `mol·m⁻³`、时间以 `s` 计"
+  ],
+  "assumptions_en": [
+   "`k > 0` (time-independent first-order rate constant), `C₀ ≠ 0` (initial concentration)",
+   "Single-channel closed deterministic model, no reverse reaction or mechanism change",
+   "Concentration in `mol·m⁻³`, time in `s`"
+  ],
+  "summary_zh": "工件形式化一阶速率律的四条核心断言：`C(t)=C₀e^{-kt}` 逐点解 `dC/dt=-kC` 且满足初值；`ln(C/C₀)=-kt`；半衰期 `ln2/k`（复用 kernel 定义）与 `C₀` 无关，任意起点后浓度减半；同律同初值的解唯一（积分因子 `e^{kt}` + 导数恒零）；平均指数停留时间 `∫₀^∞ t·k e^{-kt}dt = 1/k`，故 `C(1/k)=C₀/e`。见证 `k=ln2` 给出 `t_{1/2}=1`、`C₀=4` 时 `C(1)=2, C(2)=1`。",
+  "summary_en": "The artifact formalizes four core assertions of the first-order law: `C(t)=C₀e^{-kt}` solves `dC/dt=-kC` pointwise with the initial value; `ln(C/C₀)=-kt`; the half-life `ln2/k` (reusing the kernel definition) is independent of `C₀` and halves the concentration from any start; the solution with the same law and initial value is unique (integrating factor `e^{kt}` plus vanishing derivative); the mean exponential residence time is `∫₀^∞ t·k e^{-kt}dt = 1/k`, hence `C(1/k)=C₀/e`. The witness `k=ln2` gives `t_{1/2}=1` and, for `C₀=4`, `C(1)=2`, `C(2)=1`."
+ },
+ "statement_mapping": [
+  {
+   "lean_declaration": "FIRSTORDER.ode_statement",
+   "card_statement_zh": "微分速率律 `dC/dt=-kC` 在 `C(0)=C₀` 时有解 `C(t)=C₀e^{-kt}`。",
+   "card_statement_en": "The differential law `dC/dt=-kC` with `C(0)=C₀` has the solution `C(t)=C₀e^{-kt}`.",
+   "mapping_zh": "对每个 `t` 给出 `HasDerivAt (conc C₀ k) (-(k·C(t))) t`，即指数轨迹逐点满足速率律；初值由 `initial_statement` 给出。",
+   "mapping_en": "For every `t` it provides `HasDerivAt (conc C₀ k) (-(k·C(t))) t`, i.e. the exponential trajectory satisfies the rate law pointwise; the initial value is `initial_statement`."
+  },
+  {
+   "lean_declaration": "FIRSTORDER.log_law",
+   "card_statement_zh": "等价地 `ln[C(t)/C₀] = -kt`。",
+   "card_statement_en": "Equivalently `ln[C(t)/C₀] = -kt`.",
+   "mapping_zh": "先证 `C(t)/C₀ = e^{-kt}`，再用 `Real.log_exp` 取对数。",
+   "mapping_en": "It first proves `C(t)/C₀ = e^{-kt}` and then takes logarithms with `Real.log_exp`."
+  },
+  {
+   "lean_declaration": "FIRSTORDER.half_life_eq",
+   "card_statement_zh": "半衰期 `t_{1/2}=ln2/k`。",
+   "card_statement_en": "The half-life is `t_{1/2}=ln2/k`.",
+   "mapping_zh": "直接复用 kernel 的 `ChemLean.Kernel.ArrheniusInterface.firstOrderHalfLife`（定义即 `ln2/k`），并证明其正性；本工件不重新定义半衰期。",
+   "mapping_en": "It reuses the kernel's `ChemLean.Kernel.ArrheniusInterface.firstOrderHalfLife` (defined as `ln2/k`) and proves positivity; the half-life is not redefined here."
+  },
+  {
+   "lean_declaration": "FIRSTORDER.half_life_shift",
+   "card_statement_zh": "对任意起始时刻 `t₀≥0`，`C(t₀+t_{1/2})=C(t₀)/2`。",
+   "card_statement_en": "For every starting time `t₀≥0`, `C(t₀+t_{1/2})=C(t₀)/2`.",
+   "mapping_zh": "把指数拆成 `e^{-kt₀}·e^{-ln2}`，用 `e^{-ln2}=1/2` 得 `C(t₀)/2`；`t₀` 不受限于非负（结论对任意实数成立，更强）。",
+   "mapping_en": "It splits the exponential as `e^{-kt₀}·e^{-ln2}` and uses `e^{-ln2}=1/2` to obtain `C(t₀)/2`; `t₀` is not restricted to be nonnegative (the result is stronger, holding for all reals)."
+  },
+  {
+   "lean_declaration": "FIRSTORDER.half_life_universality_statement",
+   "card_statement_zh": "半衰期与 `C₀` 无关。",
+   "card_statement_en": "The half-life is independent of `C₀`.",
+   "mapping_zh": "以比值形式表述：对任意 `C₀≠0`，`C(t₀+t_{1/2})/C(t₀)=1/2`，该比值中不出现 `C₀`。",
+   "mapping_en": "Stated as a ratio: for every `C₀≠0`, `C(t₀+t_{1/2})/C(t₀)=1/2`, a ratio in which `C₀` does not appear."
+  },
+  {
+   "lean_declaration": "FIRSTORDER.uniqueness",
+   "card_statement_zh": "该初值问题有唯一解。",
+   "card_statement_en": "The initial-value problem has a unique solution.",
+   "mapping_zh": "设 `f` 逐点满足 `f'=-kf` 且 `f(0)=C₀`；证 `g(t)=f(t)e^{kt}` 的导数为零，由 `is_const_of_deriv_eq_zero` 得 `g` 为常数，从而 `f(t)=C₀e^{-kt}`。",
+   "mapping_en": "Let `f` satisfy `f'=-kf` pointwise with `f(0)=C₀`; the proof shows `g(t)=f(t)e^{kt}` has zero derivative, so `is_const_of_deriv_eq_zero` makes `g` constant, whence `f(t)=C₀e^{-kt}`."
+  },
+  {
+   "lean_declaration": "FIRSTORDER.mean_residence",
+   "card_statement_zh": "平均指数停留时间为 `1/k`。",
+   "card_statement_en": "The mean exponential residence time is `1/k`.",
+   "mapping_zh": "把 `∫₀^∞ t·k e^{-kt}dt` 化为 `k·∫₀^∞ t e^{-kt}dt`，用 `integral_rpow_mul_exp_neg_mul_rpow`（`p=q=1`）得 `k^{-2}·Γ(2)`，再用 `Γ(2)=1` 得 `1/k`。",
+   "mapping_en": "It rewrites `∫₀^∞ t·k e^{-kt}dt` as `k·∫₀^∞ t e^{-kt}dt`, evaluates it with `integral_rpow_mul_exp_neg_mul_rpow` (`p=q=1`) as `k^{-2}·Γ(2)`, and uses `Γ(2)=1` to obtain `1/k`."
+  },
+  {
+   "lean_declaration": "FIRSTORDER.survival_at_mean",
+   "card_statement_zh": "平均停留时间处的存活分数（由 `1/k` 得出）。",
+   "card_statement_en": "Surviving fraction at the mean residence time (a consequence of `1/k`).",
+   "mapping_zh": "`C(1/k)=C₀e^{-1}`，即平均停留时间后仍剩 `1/e`。",
+   "mapping_en": "`C(1/k)=C₀e^{-1}`, i.e. a fraction `1/e` remains after the mean residence time."
+  },
+  {
+   "lean_declaration": "FIRSTORDER.concentration_dim_statement",
+   "card_statement_zh": "浓度以 `mol·m⁻³` 计、`k` 以 `s⁻¹` 计。",
+   "card_statement_en": "Concentration in `mol·m⁻³` and `k` in `s⁻¹`.",
+   "mapping_zh": "在 `ChemLean.Kernel.Dimension` 上验证 `mol·m⁻³ = N + L⁻³`。",
+   "mapping_en": "Verified on `ChemLean.Kernel.Dimension` as `mol·m⁻³ = N + L⁻³`."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "FIRSTORDER.uniqueness",
+   "kind": "derivation",
+   "detail_zh": "唯一性需要构造积分因子 `g(t)=f(t)e^{kt}`，用乘积法则算出 `g'=(-kf)e^{kt}+f·k e^{kt}=0`，再用 `is_const_of_deriv_eq_zero`；这不是把定义展开，且必须单独提供 `f`、`g` 的可微性。",
+   "detail_en": "Uniqueness needs the integrating factor `g(t)=f(t)e^{kt}`: the product rule gives `g'=(-kf)e^{kt}+f·k e^{kt}=0`, and `is_const_of_deriv_eq_zero` finishes; this is not unfolding a definition and requires separate differentiability of `f` and `g`."
+  },
+  {
+   "check": "FIRSTORDER.mean_residence",
+   "kind": "integration",
+   "detail_zh": "需要把被积函数改写为 `k·(t¹e^{-kt¹})` 以匹配 `integral_rpow_mul_exp_neg_mul_rpow`，再处理 `Γ(2)=1` 与 `k·k^{-2}=1/k`（`rpow_neg`、`rpow_two`）；依赖 Gamma 积分恒等式，不能由定义得到。",
+   "detail_en": "It rewrites the integrand as `k·(t¹e^{-kt¹})` to match `integral_rpow_mul_exp_neg_mul_rpow`, then handles `Γ(2)=1` and `k·k^{-2}=1/k` (`rpow_neg`, `rpow_two`); it relies on the Gamma integral identity and does not follow from definitions."
+  },
+  {
+   "check": "FIRSTORDER.half_life_shift",
+   "kind": "computation",
+   "detail_zh": "指数拆分 `e^{-k(t₀+h)}=e^{-kt₀}·e^{-ln2}` 需要先用 `k>0` 把 `k·h` 化为 `ln2`，再用 `e^{-ln2}=1/2`；单纯展开 `conc` 定义得不到 `C(t₀)/2`。",
+   "detail_en": "Splitting `e^{-k(t₀+h)}=e^{-kt₀}·e^{-ln2}` requires `k>0` to reduce `k·h` to `ln2` and then `e^{-ln2}=1/2`; unfolding `conc` alone does not give `C(t₀)/2`."
+  },
+  {
+   "check": "FIRSTORDER.conc_hasDerivAt",
+   "kind": "computation",
+   "detail_zh": "链式法则作用于 `exp(-(k·s))`，导数为 `e^{-kt}·(-k)`，再乘 `C₀` 并整理为 `-(k·C(t))`；需要显式的 `HasDerivAt` 组合而非 `simp`。",
+   "detail_en": "The chain rule acts on `exp(-(k·s))` with derivative `e^{-kt}·(-k)`, multiplied by `C₀` and rearranged to `-(k·C(t))`; it needs explicit `HasDerivAt` composition rather than `simp`."
+  },
+  {
+   "check": "FIRSTORDER.witness",
+   "kind": "concrete_instance",
+   "detail_zh": "见证取 `k=ln2`：`t_{1/2}=1`，`C₀=4` 时 `C(1)=2`、`C(2)=1`；取 `k=1` 时 `C(ln2)=3`（`C₀=6`）；并给出 `meanResidence 1 = 1`。",
+   "detail_en": "The witness takes `k=ln2`: `t_{1/2}=1`, so with `C₀=4` one has `C(1)=2` and `C(2)=1`; with `k=1`, `C(ln2)=3` for `C₀=6`; and `meanResidence 1 = 1`."
+  }
+ ],
+ "kernel_gaps": [
+  {
+   "id": "K1",
+   "signature": "FIRSTORDER.conc : ℝ → ℝ → ℝ → ℝ",
+   "status": "no_kernel_support",
+   "concept_zh": "kernel-1.0.0 的 `ChemLean.Kernel.Kinetics` 只提供 `ConcentrationTrajectory`/`RateLaw` 接口与半衰期定义，没有一阶速率方程的解或 ODE 唯一性模块，轨迹需在本工件内定义并证明。",
+   "concept_en": "`ChemLean.Kernel.Kinetics` in kernel-1.0.0 provides only the `ConcentrationTrajectory`/`RateLaw` interfaces and the half-life definition; there is no module for the solution of the first-order rate equation or ODE uniqueness, so the trajectory is defined and proved here."
+  },
+  {
+   "id": "K2",
+   "signature": "FIRSTORDER.meanResidenceIntegral : ℝ → ℝ",
+   "status": "definitional_bridge",
+   "concept_zh": "平均停留时间用 Lebesgue 积分 `∫_{Ioi 0}` 表示，依赖 `Mathlib.MeasureTheory.Integral.Gamma`，不是 kernel 的量；kernel 无量纲/时间积分工具。",
+   "concept_en": "The mean residence time is expressed as the Lebesgue integral `∫_{Ioi 0}`, relying on `Mathlib.MeasureTheory.Integral.Gamma` rather than any kernel quantity; the kernel offers no integration tool for time moments."
+  },
+  {
+   "id": "K3",
+   "signature": "FIRSTORDER.halfLife : ℝ → ℝ",
+   "status": "reused_from_kernel",
+   "concept_zh": "半衰期直接复用 `ChemLean.Kernel.ArrheniusInterface.firstOrderHalfLife`，本工件只补正性与位移律。",
+   "concept_en": "The half-life directly reuses `ChemLean.Kernel.ArrheniusInterface.firstOrderHalfLife`; this artifact only adds positivity and the shift law."
+  }
+ ]
+}
