@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `7a9300da3a72fb3fbd57152339d34a229256a14d`
-- Generated from commit date: `2026-12-14T22:41:56+08:00`
-- Theories: 246
-- Accepted submissions: 200
+- Source commit: `87cf5cc081aa0b58c8b0caa6806e929b0b169bac`
+- Generated from commit date: `2026-12-14T22:42:20+08:00`
+- Theories: 247
+- Accepted submissions: 201
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1603,6 +1603,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_46054f9c3275c21ce3a71cf9` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000178 · 逸度系数与热力学活度
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_72c706aac6b5ef7413e23f9d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `zcode unknown` | mismatch |
 
 ### TH-000179 · Henry定律与稀溶液渗透压方程
 
