@@ -1,0 +1,553 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact",
+        "HFSCF.HFRayleigh.hf_upper_bound_chain",
+        "HFSCF.HFRayleigh.correlationEnergy_nonpos",
+        "HFSCF.HFRayleigh.hf_exact_of_determinant_ground",
+        "HFSCF.exampleModel_hf_scf_main"
+      ],
+      "resolution": "conditional",
+      "source": "agent",
+      "description_zh": "变分原理本身未被理论卡给出：卡片只陈述「HF 能量是精确非相对论能量的上界」这一结论，没有陈述「精确基态能量是每个容许试探态能量期望值的下界」。本工件把该原理作为结构字段 `HFRayleigh.exact_le` 显式保留，上界定理 `HFSCF.HFRayleigh.hf_energy_ge_exact` 以它为前提；未引入任何无来源的物理桥前提来替代它。",
+      "description_en": "The variational principle itself is not given by the theory card: the card states only the conclusion that the HF energy is an upper bound to the exact nonrelativistic energy, not that the exact ground-state energy lower-bounds the energy expectation value of every admissible trial state. This artifact keeps that principle as the explicit structure field `HFRayleigh.exact_le`, on which the bound theorem `HFSCF.HFRayleigh.hf_energy_ge_exact` depends; no unsourced physical bridge premise is introduced in its place.",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "id": "L1",
+      "side": "left"
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact",
+        "HFSCF.HFRayleigh.hf_upper_bound_chain",
+        "HFSCF.HFRayleigh.hf_exact_of_determinant_ground"
+      ],
+      "resolution": "conditional",
+      "source": "agent",
+      "description_zh": "「单一 Slater 行列式波函数是容许试探态」未被理论卡显式声明。要把变分原理应用到 HF 行列式上，必须知道该行列式属于变分域（满足归一化、边界条件与 Pauli 反对称性）。本工件把它作为结构字段 `HFRayleigh.det_admissible` 显式保留；行列式的反对称结构本身没有形式化，只用谓词 `HFRayleigh.IsDeterminant` 标记其成员资格。",
+      "description_en": "The card does not explicitly state that a single Slater-determinant wavefunction is an admissible trial state. Applying the variational principle to the HF determinant requires that the determinant lies in the variational domain (normalization, boundary conditions and Pauli antisymmetry). This artifact keeps this as the explicit structure field `HFRayleigh.det_admissible`; the antisymmetric structure of the determinant is not formalized and its membership is only marked by the predicate `HFRayleigh.IsDeterminant`.",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "id": "L2",
+      "side": "left"
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.HFModel.fock_equations_of_bridge",
+        "HFSCF.exampleModel_hf_scf_main"
+      ],
+      "resolution": "conditional",
+      "source": "agent",
+      "description_zh": "桥前提「HF 行列式的变分最优性蕴含 Fock 方程」：理论卡陈述了这一结论（「变分优化……所得占据自旋轨道满足 Fock 方程」），但没有给出证明，而它需要 Lagrange 乘子法与 Grassmann 流形上的变分计算。本工件不推导它，而是以显式结构 `HFSCF.VariationalFockBridge` 保留，其字段 `optimal_implies_fock` 就是该蕴含；主定理 `HFSCF.hf_scf_main` 把它作为显式假设 `B`。在 `Proofs.Checks` 的具体模型中该桥前提由两侧独立证明给出实例 `HFSCF.exampleBridge`。",
+      "description_en": "Bridge premise \"variational optimality of the HF determinant implies the Fock equations\": the card states this conclusion (\"variationally optimizes ... the resulting occupied spin-orbitals satisfy the Fock equations\") but does not prove it, and a proof would require Lagrange multipliers and variational calculus on a Grassmannian. This artifact does not derive it and keeps it as the explicit structure `HFSCF.VariationalFockBridge`, whose field `optimal_implies_fock` is exactly that implication; the main theorem `HFSCF.hf_scf_main` takes it as the explicit hypothesis `B`. In the concrete model of `Proofs.Checks` the bridge premise is instantiated by `HFSCF.exampleBridge`, where both sides are proved independently.",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "id": "L3",
+      "side": "left"
+    },
+    {
+      "category": "definition",
+      "affected_results": [
+        "HFSCF.HFModel.IsFockSolution",
+        "HFSCF.HFModel.SCFStep",
+        "HFSCF.HFModel.IsSelfConsistent",
+        "HFSCF.hf_scf_main",
+        "HFSCF.HFModel.selfConsistent_of_stationary"
+      ],
+      "resolution": "resolved",
+      "source": "agent",
+      "description_zh": "卡片未显式声明自旋轨道的归一化。若不要求 $\\chi_i\\neq0$，零向量会平凡满足 $\\hat{f}\\chi_i=\\varepsilon_i\\chi_i$（对任意 $\\varepsilon_i$），使 Fock 方程与自洽条件退化为恒真命题。因此 `HFSCF.HFModel.IsFockSolution` 与 `HFSCF.HFModel.SCFStep` 显式要求 $i\\in occ$ 时 $\\chi_i\\neq0$；归一化本身没有形式化，只保留其推论「非零」。",
+      "description_en": "The card does not explicitly state normalization of the spin-orbitals. Without requiring $\\chi_i\\neq0$, the zero vector trivially satisfies $\\hat{f}\\chi_i=\\varepsilon_i\\chi_i$ for any $\\varepsilon_i$, which would degenerate the Fock equations and the self-consistency condition into tautologies. `HFSCF.HFModel.IsFockSolution` and `HFSCF.HFModel.SCFStep` therefore explicitly require $\\chi_i\\neq0$ for $i\\in occ$; normalization itself is not formalized and only its consequence \"nonzero\" is kept.",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "id": "L4",
+      "side": "left"
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.HFModel.fock_apply",
+        "HFSCF.HFModel.fockOn_sub",
+        "HFSCF.HFModel.fockOn_congr",
+        "HFSCF.HFModel.fockOn_union_inter",
+        "HFSCF.HFModel.fock_add_not_eigen_of_ne",
+        "HFSCF.hf_scf_main"
+      ],
+      "resolution": "conditional",
+      "source": "agent",
+      "description_zh": "自旋轨道空间与算符的建模选择：卡片写的是量子力学算符 $\\hat{f}$、$\\hat{h}$、$\\hat{J}_j$、$\\hat{K}_j$ 与自旋轨道 $\\chi_i$，但没有指定具体的 Hilbert 空间或函数空间。本工件取一般实向量空间 `χ`（`AddCommGroup` + `Module ℝ`），算符取实线性自同态 `χ →ₗ[ℝ] χ`，因而复值波函数、内积结构与自旋变量都没有形式化。本工件的所有算符代数结论都条件于这一建模选择；本征值 $\\varepsilon_i$ 取实数。",
+      "description_en": "Modeling choice for the spin-orbital space and the operators: the card writes quantum-mechanical operators $\\hat{f}$, $\\hat{h}$, $\\hat{J}_j$, $\\hat{K}_j$ and spin-orbitals $\\chi_i$ but does not specify a concrete Hilbert space or function space. This artifact takes a general real vector space `χ` (`AddCommGroup` + `Module ℝ`) and real linear endomorphisms `χ →ₗ[ℝ] χ`, so complex-valued wavefunctions, the inner-product structure and spin variables are not formalized. All operator-algebra results are conditional on this modeling choice; the eigenvalues $\\varepsilon_i$ are real.",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "id": "L5",
+      "side": "left"
+    },
+    {
+      "category": "convention",
+      "affected_results": [
+        "HFSCF.HFModel.fock_apply",
+        "HFSCF.HFModel.fock",
+        "HFSCF.HFModel.fockOn",
+        "HFSCF.hf_scf_main"
+      ],
+      "resolution": "resolved",
+      "source": "agent",
+      "description_zh": "求和范围约定：理论卡的陈述句写「由全部占据自旋轨道构成的库仑算符与交换算符」，而卡片描述写「每个自旋轨道在其余所有轨道的库仑与交换场中运动」。两者在是否包含 $j=i$ 上有差别。本工件按陈述句取 $\\sum_{j\\in occ}(\\hat{J}_j-\\hat{K}_j)$（包含 $j=i$ 自身），不对 $j=i$ 项作抵消、剔除或任何额外处理；`HFSCF.HFModel.fockOn_sub` 与 `HFSCF.HFModel.fockOn_congr` 说明算符只依赖占据集上的轨道值。",
+      "description_en": "Summation-range convention: the card statement says \"Coulomb operators and exchange operators built from all occupied spin-orbitals\", while the card description says \"each spin-orbital moves in the Coulomb and exchange field of all the others\". The two differ on whether $j=i$ is included. This artifact follows the statement and takes $\\sum_{j\\in occ}(\\hat{J}_j-\\hat{K}_j)$ (including $j=i$ itself), with no cancellation, removal or other treatment of the $j=i$ term; `HFSCF.HFModel.fockOn_sub` and `HFSCF.HFModel.fockOn_congr` show that the operator depends only on the orbital values on the occupied set.",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "id": "L6",
+      "side": "left"
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.scf_iteration_to_self_consistency",
+        "HFSCF.HFModel.selfConsistent_of_stationary",
+        "HFSCF.HFModel.selfConsistent_of_stationary_all"
+      ],
+      "resolution": "open",
+      "source": "agent",
+      "description_zh": "SCF 收敛性未被形式化。卡片只说「方程须迭代求解至自洽」，本工件把一次宏迭代形式化为 `HFSCF.HFModel.SCFStep`（由当前轨道构造 Fock 算符，再取其本征轨道），并证明「迭代到达不动点即为自洽解」（`HFSCF.HFModel.selfConsistent_of_stationary`）。本工件不声称 SCF 迭代必然收敛、不动点必然存在，也不声称自洽解唯一；这些都不在卡片声明的范围内。",
+      "description_en": "SCF convergence is not formalized. The card only says that the equations are solved iteratively to self-consistency; this artifact formalizes one macro-iteration as `HFSCF.HFModel.SCFStep` (build the Fock operator from the current orbitals, then take its eigen-orbitals) and proves that reaching a fixed point yields a self-consistent solution (`HFSCF.HFModel.selfConsistent_of_stationary`). It does not claim that the SCF iteration converges, that a fixed point exists, or that the self-consistent solution is unique; none of these is within the card's declared scope.",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "id": "L7",
+      "side": "left"
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact"
+      ],
+      "resolution": "open",
+      "source": "agent",
+      "description_zh": "适用域边界：卡片声明的模型类是「自洽场平均场模型」，并明确只讨论精确非相对论能量。本工件不覆盖相对论效应（自旋轨道耦合、相对论质量修正）、Born–Oppenheimer 近似之外的核运动、有限基组截断误差、溶剂或环境效应，也不覆盖多参考态或超出单一 Slater 行列式类的波函数。相关能只按定义 $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$ 引入，没有形式化任何具体的相关能近似方法。",
+      "description_en": "Applicability boundary: the card declares the model class to be a self-consistent-field mean-field model and discusses only the exact nonrelativistic energy. This artifact does not cover relativistic effects (spin-orbit coupling, relativistic mass corrections), nuclear motion beyond the Born–Oppenheimer approximation, finite-basis-set truncation error, solvent or environment effects, nor multireference or beyond-single-Slater-determinant wavefunctions. The correlation energy is introduced only by the definition $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$; no specific correlation-energy approximation method is formalized.",
+      "submission_id": "sub_6f891ed09b8aae5e30594e3b",
+      "id": "L8",
+      "side": "left"
+    },
+    {
+      "category": "definition",
+      "affected_results": [
+        "ChemLean.KSIPT.ExactKSModel.homo_ionization",
+        "ChemLean.KSIPT.ExactKSModel.homo_eq_ionization",
+        "ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible",
+        "ChemLean.KSIPT.ExactKSModel.exact_kohn_sham_package"
+      ],
+      "resolution": "conditional",
+      "source": "agent",
+      "description_zh": "Theory Card 以自然语言指定精确相互作用体系、精确 Kohn–Sham 体系、精确基态、通常 Coulomb 外势和允许的统计混合态，但未给出 Hilbert 空间、Hamilton 量、密度矩阵变分域或 Coulomb 算子的数学编码。本工件因此在 `ExactKSModel` 中保留显式抽象谓词与证明字段，不假装已经形式化这些底层对象。",
+      "description_en": "The Theory Card specifies exact interacting and Kohn–Sham systems, exact ground states, the usual Coulombic external potential, and allowed statistical mixtures in natural language, but supplies no mathematical encoding of Hilbert spaces, Hamiltonians, density-matrix variational domains, or Coulomb operators. This artifact therefore retains explicit abstract predicates and proof fields in `ExactKSModel`, without pretending that these underlying objects have been formalized.",
+      "submission_id": "sub_d5d7acaa53073d1c1f73a00a",
+      "id": "R1",
+      "side": "right"
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemLean.KSIPT.ExactKSModel.homo_ionization",
+        "ChemLean.KSIPT.ExactKSModel.homo_eq_ionization",
+        "ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible",
+        "ChemLean.KSIPT.ExactKSModel.energy_eq_add_rightSlope",
+        "ChemLean.KSIPT.ExactKSModel.continuousOn_energy_interval",
+        "ChemLean.KSIPT.ExactKSModel.continuous_energy",
+        "ChemLean.KSIPT.ExactKSModel.exact_kohn_sham_package"
+      ],
+      "resolution": "conditional",
+      "source": "agent",
+      "description_zh": "精确 HOMO 电离势定理和混合态约束搜索分段线性是卡片陈述的物理结果。本工件把它们分别作为 `homo_energy`、`energy_ionization`、`ionizationEnergy_pos` 与 `energy_affine` 显式模型字段，并证明其数学推论；没有从多体 Schrödinger 方程、Janak 型变分分析或混合态约束搜索重新推导这些字段。",
+      "description_en": "The exact HOMO ionization-potential theorem and mixed-state constrained-search piecewise linearity are physical results stated by the card. This artifact makes them explicit model fields `homo_energy`, `energy_ionization`, `ionizationEnergy_pos`, and `energy_affine`, then proves mathematical consequences; it does not rederive those fields from the many-body Schrödinger equation, Janak-type variational analysis, or a formal mixed-state constrained search.",
+      "submission_id": "sub_d5d7acaa53073d1c1f73a00a",
+      "id": "R2",
+      "side": "right"
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "ChemLean.KSIPT.ExactKSModel.continuous_energy",
+        "ChemLean.KSIPT.ExactKSModel.exact_kohn_sham_package"
+      ],
+      "resolution": "conditional",
+      "source": "agent",
+      "description_zh": "卡片的分段仿射结论以相应基态及统计混合态存在为条件。要从这些局部条件得到整个 `ℝ` 上的 `Continuous S.energy`，还必须知道每个相邻整数区间均可容许。本工件把这一点保留为 `continuous_energy` 与主定理的显式假设 `h_all : ∀ M, IntervalAdmissible S M`；若只有单一区间可容许，则仅使用 `continuousOn_energy_interval`，不对缺失区间作连续性断言。",
+      "description_en": "The card conditions piecewise affinity on existence of the relevant ground states and statistical mixture. To obtain `Continuous S.energy` on all of `ℝ` from these local conditions, every adjacent integer interval must also be admissible. This remains the explicit hypothesis `h_all : ∀ M, IntervalAdmissible S M` of `continuous_energy` and the primary theorem. If only one interval is admissible, only `continuousOn_energy_interval` applies, and no continuity assertion is made on missing intervals.",
+      "submission_id": "sub_d5d7acaa53073d1c1f73a00a",
+      "id": "R3",
+      "side": "right"
+    },
+    {
+      "id": "BP1",
+      "side": "bridge",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "description_zh": "端点精确能量对齐 `V₀.Eexact = S.energy M`、`V₁.Eexact = S.energy (M + 1)` 不是两端接口能推出的命题；工件以 `ChemRelation.bridgePremise` 保留为 `ChemRelation.Result` 的显式假设 `hbridge`。",
+      "description_en": "Endpoint exact-energy alignment `V₀.Eexact = S.energy M`, `V₁.Eexact = S.energy (M + 1)` is not derivable from either interface; the artifact keeps it as the explicit hypothesis `hbridge` of `ChemRelation.Result` via `ChemRelation.bridgePremise`.",
+      "source": "constructed (endpoint exact-energy alignment between TH-000053 and TH-000218)",
+      "discharged_by": "Not discharged; kept as explicit hypothesis `ChemRelation.bridgePremise` (argument `hbridge` of `ChemRelation.Result`).",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Witness.witness_Result",
+        "ChemRelation.Witness.witness_equality",
+        "ChemRelation.Witness.boundary_without_bridge"
+      ],
+      "submission_id": null
+    },
+    {
+      "id": "BP2",
+      "side": "bridge",
+      "category": "convention",
+      "resolution": "resolved",
+      "description_zh": "能量单位选择相干 SI（左工件允许相干 SI 或 Hartree，右工件固定相干 SI 焦耳），不做数值换算；该约定由 `ChemRelation.relationConvention` 记录。",
+      "description_en": "Energies use coherent SI (the left convention allows coherent SI or Hartree, the right fixes coherent-SI joules) with no numerical conversion; the convention is recorded by `ChemRelation.relationConvention`.",
+      "source": "both interfaces (`HFSCF.hfConvention` and the TH-000218 definitions header)",
+      "discharged_by": "`ChemRelation.relationConvention` documents the common coherent-SI convention; no numerical conversion is introduced.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Witness.witness_Result",
+        "ChemRelation.Witness.witness_equality",
+        "ChemRelation.Witness.boundary_without_bridge"
+      ],
+      "submission_id": null
+    },
+    {
+      "id": "BP3",
+      "side": "bridge",
+      "category": "applicability",
+      "resolution": "resolved",
+      "description_zh": "排除 Koopmans/冻结轨道等式以及 `EHF = Eexact` 的识别：左工件 Fock 本征值与 `HFRayleigh` 能量之间没有接口，右卡片也明确不声称 Koopmans 关系精确。",
+      "description_en": "Koopmans/frozen-orbital equality and the identification `EHF = Eexact` are excluded: there is no interface between the left Fock eigenvalue and `HFRayleigh` energies, and the right card explicitly does not claim exactness of Koopmans' relation.",
+      "source": "right theory card scope disclaimer and both interfaces (no map between the Fock eigenvalue and exact HOMO/ionization energy)",
+      "discharged_by": "Excluded and not used: only the left variational inequality `Eexact ≤ EHF` is transferred under BP1; no Lean bridge equates HF eigenvalues or `EHF` with exact KS quantities.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Witness.witness_Result",
+        "ChemRelation.Witness.witness_equality",
+        "ChemRelation.Witness.boundary_without_bridge"
+      ],
+      "submission_id": null
+    },
+    {
+      "id": "BP4",
+      "side": "bridge",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "description_zh": "左工件的变分原理、单一 Slater 行列式容许性与 HF 变分最优性作为 `HFRayleigh` 字段继承，未由右工件消去。",
+      "description_en": "The left variational principle, single-Slater-determinant admissibility and HF variational optimality are inherited as `HFRayleigh` fields and are not discharged by the right artifact.",
+      "source": "TH-000053 formalization premise_gaps (L1, L2, and the variation part of the main theorem)",
+      "discharged_by": "Carried as fields of `V₀` and `V₁`; `ChemRelation.hf_bound_of_bridge` applies `HFSCF.HFRayleigh.hf_energy_ge_exact`, which depends on `exact_le` and `det_admissible`.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Witness.witness_Result",
+        "ChemRelation.Witness.witness_equality",
+        "ChemRelation.Witness.boundary_without_bridge"
+      ],
+      "submission_id": null
+    },
+    {
+      "id": "BP5",
+      "side": "bridge",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "description_zh": "右工件的精确 HOMO/电离势定律与分数电荷仿射律作为 `ExactKSModel` 模型字段继承，未从多体 Schrödinger 方程重新推导。",
+      "description_en": "The right exact HOMO/ionization law and fractional-charge affine law are inherited as `ExactKSModel` model fields and are not rederived from the many-body Schrödinger equation.",
+      "source": "TH-000218 formalization premise_gaps (R2, R3 and the exact-model law fields)",
+      "discharged_by": "Carried by `S : ExactKSModel`; `ChemRelation.Result` applies `ChemLean.KSIPT.ExactKSModel.homo_ionization` and `ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible`.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Witness.witness_Result",
+        "ChemRelation.Witness.witness_equality",
+        "ChemRelation.Witness.boundary_without_bridge"
+      ],
+      "submission_id": null
+    },
+    {
+      "id": "RG1",
+      "side": "relation",
+      "category": "applicability",
+      "resolution": "conditional",
+      "description_zh": "关系只在单个可容许整数区间 `[M, M+1]` 上成立；需要 `hM : IntervalAdmissible S M` 提供端点基态与每个 `δ` 的允许混合态。主结果不断言全局连续性（全局连续性仍需右工件 `∀ M, IntervalAdmissible S M`），也不为左工件定义分数电子数 HF 理论。",
+      "description_en": "The relation holds only on one admissible integer interval `[M, M+1]`; it requires `hM : IntervalAdmissible S M` to supply endpoint ground states and an allowed mixture for every `δ`. The main result does not assert global continuity (which still requires the right-hand `∀ M, IntervalAdmissible S M`) and does not define a fractional-electron-number HF theory for the left artifact.",
+      "source": "relation analysis",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Witness.witness_Result",
+        "ChemRelation.Witness.witness_equality",
+        "ChemRelation.Witness.boundary_without_bridge"
+      ]
+    },
+    {
+      "id": "RG2",
+      "side": "relation",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "description_zh": "条件组合给出的是一般上界 `S.energy (M + δ) ≤ hfInterpolation V₀ V₁ δ`；等式只当两端点相关能都为零时成立。非零相关能时严格不等式可以发生（见证：`exampleRayleighStrict` 相关能 -1，`witness_values` 给出 `1/2 ≤ 1`）。",
+      "description_en": "The conditional composition yields the general upper bound `S.energy (M + δ) ≤ hfInterpolation V₀ V₁ δ`; equality holds only when both endpoint correlation energies vanish. For nonzero correlation energy the inequality can be strict (witness: `exampleRayleighStrict` has correlation energy -1 and `witness_values` gives `1/2 ≤ 1`).",
+      "source": "relation analysis",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Witness.witness_Result",
+        "ChemRelation.Witness.witness_equality",
+        "ChemRelation.Witness.boundary_without_bridge"
+      ]
+    },
+    {
+      "id": "RG3",
+      "side": "relation",
+      "category": "applicability",
+      "resolution": "conditional",
+      "description_zh": "关系只组合左工件的变分部分 `HFRayleigh` 与右工件的精确能量定律；左工件的 Fock 方程/SCF 部分与右工件全局连续性部分不参与主声明，因此不能把本关系解释为两理论的模型内等价或结果等价。",
+      "description_en": "The relation composes only the left variational `HFRayleigh` half with the right exact-energy laws; the left Fock/SCF half and the right global-continuity part do not enter the main declaration, so this relation must not be read as a model or result equivalence of the two theories.",
+      "source": "relation analysis",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.Witness.witness_Result",
+        "ChemRelation.Witness.witness_equality",
+        "ChemRelation.Witness.boundary_without_bridge"
+      ]
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "不可约化的单参考非相对论抽象模型：左工件 `HFSCF.HFRayleigh` 在试探态类型上携带精确非相对论能量 `Eexact`、HF 行列式能量 `EHF` 与相关能 `Eexact - EHF`；右工件 `ChemLean.KSIPT.ExactKSModel` 携带精确基态能量曲线 `energy : ℝ → ℝ`、精确 HOMO/电离势定律与分数电荷混合态仿射律。关系在单个可容许整数电子数区间 `[M, M+1]` 上检验：端点处识别左右精确能量，并在分数电荷 `M + δ`（`0 ≤ δ ≤ 1`）处比较右工件精确能量与两个端点 HF 能量的凸插值。",
+    "description_en": "Abstract nonrelativistic single-reference models: the left artifact `HFSCF.HFRayleigh` carries an exact nonrelativistic energy `Eexact`, HF determinant energy `EHF` and correlation energy `Eexact - EHF` on a trial-state type; the right artifact `ChemLean.KSIPT.ExactKSModel` carries an exact ground-state energy profile `energy : ℝ → ℝ`, the exact HOMO/ionization law and the fractional-charge mixed-state affine law. The relation is tested on one admissible integer electron-number interval `[M, M+1]`: endpoint exact energies are aligned across the two artifacts, and at fractional charge `M + δ` (`0 ≤ δ ≤ 1`) the right-hand exact energy is compared with the convex interpolation of the two endpoint HF energies.",
+    "assumptions_zh": [
+      "右工件 `hM : IntervalAdmissible S M` 提供 `GroundState M`、`GroundState (M + 1)` 以及对每个 `δ ∈ [0, 1]` 的 `AllowedMixture M δ`",
+      "右工件 `ExactKSModel` 携带精确相互作用/KS 体系与精确基态的物理命题字段",
+      "左工件 `V₀`、`V₁` 为 `HFSCF.HFRayleigh` 实例，携带变分原理字段 `exact_le`、行列式容许性字段 `det_admissible` 与 HF 变分最优字段 `hf_optimal`",
+      "显式桥前提 `ChemRelation.bridgePremise S V₀ V₁ M`：`V₀.Eexact = S.energy M` 且 `V₁.Eexact = S.energy (M + 1)`",
+      "两侧能量数值采用同一相干 SI 单位约定（左工件允许相干 SI，右工件固定相干 SI 焦耳）",
+      "分数电荷参数满足 `0 ≤ δ ≤ 1`"
+    ],
+    "assumptions_en": [
+      "The right-hand hypothesis `hM : IntervalAdmissible S M` supplies `GroundState M`, `GroundState (M + 1)` and `AllowedMixture M δ` for every `δ ∈ [0, 1]`",
+      "The right-hand `ExactKSModel` carries the physical proposition fields for exact interacting/Kohn–Sham systems and exact ground states",
+      "The left-hand `V₀`, `V₁` are `HFSCF.HFRayleigh` instances carrying the variational-principle field `exact_le`, determinant-admissibility field `det_admissible` and HF variational-optimality field `hf_optimal`",
+      "The explicit bridge premise `ChemRelation.bridgePremise S V₀ V₁ M`: `V₀.Eexact = S.energy M` and `V₁.Eexact = S.energy (M + 1)`",
+      "Numerical energies on both sides use the same coherent-SI convention (the left convention allows coherent SI; the right fixes coherent-SI joules)",
+      "The fractional-charge parameter satisfies `0 ≤ δ ≤ 1`"
+    ],
+    "exclusions_zh": [
+      "从多体 Schrödinger 方程推导精确 Kohn–Sham HOMO/电离势定律或分段仿射律",
+      "把左工件的占据 Fock 轨道本征值 `ε` 等同于右工件的精确 `homoEnergy`/`ionizationEnergy`（Koopmans 冻结轨道等式），或把 `EHF` 等同于精确能量",
+      "把上述条件组合称为模型内等价或结果等价；本关系只是有条件的不等式组合",
+      "在非可容许区间或缺失基态/混合态的区间上使用仿射律或全局连续性",
+      "为左工件定义分数电子数 HF 理论或把任意 `HFRayleigh` 实例解释为真实电子数扇区",
+      "SCF 收敛性、不动点存在性/唯一性、相对论效应、有限基组误差、多参考波函数与非 Born–Oppenheimer 核运动"
+    ],
+    "exclusions_en": [
+      "Deriving the exact Kohn–Sham HOMO/ionization law or the piecewise affine law from the many-body Schrödinger equation",
+      "Identifying the left-hand occupied Fock orbital eigenvalue `ε` with the right-hand exact `homoEnergy`/`ionizationEnergy` (Koopmans frozen-orbital equality), or identifying `EHF` with the exact energy",
+      "Calling the conditional composition a model equivalence or result equivalence; it is only a conditional inequality composition",
+      "Using the affine law or global continuity on non-admissible intervals or where endpoint ground states/allowed mixtures are missing",
+      "Defining a fractional-electron-number HF theory for the left artifact or interpreting an arbitrary `HFRayleigh` instance as a genuine electron-number sector",
+      "SCF convergence, existence/uniqueness of fixed points, relativistic effects, finite-basis-set error, multireference wavefunctions and nuclear motion beyond Born–Oppenheimer"
+    ],
+    "description": "Bilingual description is authoritative: see description_zh / description_en."
+  },
+  "symbol_mapping": [
+    {
+      "left": "HFSCF.HFRayleigh.Eexact (V₀ at M, V₁ at M+1)",
+      "right": "ChemLean.KSIPT.ExactKSModel.energy (M : ℝ) and energy (((M + 1 : ℤ)) : ℝ)",
+      "mapping_zh": "两侧精确非相对论能量并非定义性等同；关系通过显式桥前提 `ChemRelation.bridgePremise S V₀ V₁ M` 对齐端点值 `V₀.Eexact = S.energy M` 与 `V₁.Eexact = S.energy (M + 1)`，其两个分量由 `ChemRelation.bridgePremise_left` / `ChemRelation.bridgePremise_right` 解包。状态为 `explicit_hypothesis`。",
+      "mapping_en": "The two exact nonrelativistic energies are not definitionally identical; the relation aligns the endpoint values `V₀.Eexact = S.energy M` and `V₁.Eexact = S.energy (M + 1)` through the explicit bridge premise `ChemRelation.bridgePremise S V₀ V₁ M`, whose two components are unpacked by `ChemRelation.bridgePremise_left` / `ChemRelation.bridgePremise_right`. Status: `explicit_hypothesis`."
+    },
+    {
+      "left": "HFSCF.HFRayleigh.EHF and HFSCF.HFRayleigh.correlationEnergy",
+      "right": "No direct counterpart (right artifact has no HF determinant energy or correlation-energy field)",
+      "mapping_zh": "左工件满足 `Eexact ≤ EHF`（`HFSCF.HFRayleigh.hf_energy_ge_exact`）且 `Eexact = EHF + correlationEnergy`（`HFSCF.HFRayleigh.energy_add_correlationEnergy`）。在桥前提 BP1 下得到右工件端点上界 `S.energy M ≤ V₀.EHF` 与 `S.energy (M+1) ≤ V₁.EHF`；相关能是变分上界的松弛量，右工件没有对应量，因此不是结果等价。",
+      "mapping_en": "The left artifact satisfies `Eexact ≤ EHF` (`HFSCF.HFRayleigh.hf_energy_ge_exact`) and `Eexact = EHF + correlationEnergy` (`HFSCF.HFRayleigh.energy_add_correlationEnergy`). Under bridge premise BP1 this transfers to the right-hand endpoint bounds `S.energy M ≤ V₀.EHF` and `S.energy (M+1) ≤ V₁.EHF`; the correlation energy is the slack of the variational upper bound and has no direct right-hand counterpart, so this is not a result equivalence."
+    },
+    {
+      "left": "ChemRelation.hfInterpolation V₀ V₁ δ = (1 - δ) * V₀.EHF + δ * V₁.EHF",
+      "right": "ChemLean.KSIPT.ExactKSModel.energy ((M : ℝ) + δ)",
+      "mapping_zh": "右工件 `ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible` 把精确能量 `S.energy (M + δ)` 写成端点精确能量的凸组合 `(1 - δ) * S.energy M + δ * S.energy (M + 1)`；在 BP1 与左端点变分上界下，得到 `S.energy (M + δ) ≤ hfInterpolation V₀ V₁ δ`。该映射是条件不等式，不是等式；两端点相关能均为零时由 `ChemRelation.Result` 的第 (4) 分量给出等式。",
+      "mapping_en": "The right-hand `ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible` writes the exact energy `S.energy (M + δ)` as the convex combination `(1 - δ) * S.energy M + δ * S.energy (M + 1)` of the endpoint exact energies; under BP1 and the left endpoint variational upper bounds this yields `S.energy (M + δ) ≤ hfInterpolation V₀ V₁ δ`. The mapping is a conditional inequality, not an equality; when both endpoint correlation energies vanish, the fourth component of `ChemRelation.Result` gives equality."
+    },
+    {
+      "left": "HFSCF.HFModel.IsFockSolution orbital eigenvalue ε (the Fock equation f χ_i = ε χ_i)",
+      "right": "ChemLean.KSIPT.ExactKSModel.homoEnergy / ionizationEnergy",
+      "mapping_zh": "没有建立映射（`not_established`）：左工件的 `ε` 只出现在 `HFSCF.HFModel.IsFockSolution` 与 SCF 部分，与 `HFRayleigh.EHF`/`Eexact` 没有接口关系；右卡片明确声明不表示 Koopmans 冻结轨道 Hartree–Fock 关系精确成立。因此本关系不使用该映射，也不断言任何 HF 本征值与精确 HOMO/电离势相等。",
+      "mapping_en": "No mapping is established (`not_established`): the left-hand `ε` occurs only in `HFSCF.HFModel.IsFockSolution` and the SCF part, with no interface relation to `HFRayleigh.EHF`/`Eexact`; the right card explicitly states it does not assert exactness of Koopmans' frozen-orbital Hartree–Fock relation. This relation therefore does not use this mapping and does not assert equality between any HF eigenvalue and the exact HOMO/ionization quantity."
+    },
+    {
+      "left": "HFSCF.HFRayleigh.exact_le / det_admissible (variational principle and determinant admissibility fields)",
+      "right": "ChemLean.KSIPT.ExactKSModel.homo_energy / energy_affine (exact physical law fields)",
+      "mapping_zh": "两侧都各自把精确能量的物理前提保留为显式结构字段：左工件的变分原理和单一 Slater 行列式容许性，右工件的精确 HOMO/电离势与分数电荷仿射律。二者不是同一条物理假设，互相不蕴含也不矛盾；本关系只在 BP1 下组合它们。",
+      "mapping_en": "Each side keeps its own physical premise about exact energy as explicit structure fields: the left variational principle and single-Slater-determinant admissibility, the right exact HOMO/ionization law and fractional-charge affine law. They are not the same physical assumption and neither implies nor contradicts the other; this relation only composes them under BP1."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement_zh": "在可容许整数区间 `M` 上，左工件端点的精确非相对论能量与右工件精确基态能量曲线对齐：`V₀.Eexact = S.energy M` 且 `V₁.Eexact = S.energy (M + 1)`。该对齐由 `ChemRelation.bridgePremise S V₀ V₁ M` 表达，并作为 `ChemRelation.Result` 的显式假设 `hbridge`。",
+      "statement_en": "On an admissible integer interval `M`, the left-hand endpoint exact nonrelativistic energies are aligned with the right-hand exact ground-state energy profile: `V₀.Eexact = S.energy M` and `V₁.Eexact = S.energy (M + 1)`. This alignment is `ChemRelation.bridgePremise S V₀ V₁ M`, kept as the explicit hypothesis `hbridge` of `ChemRelation.Result`.",
+      "source": "constructed (endpoint exact-energy alignment between TH-000053 and TH-000218)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Not discharged; kept as explicit hypothesis `ChemRelation.bridgePremise` (argument `hbridge` of `ChemRelation.Result`)."
+    },
+    {
+      "id": "BP2",
+      "statement_zh": "能量单位约定：两侧均以实数比较能量，左工件的 `HFSCF.hfConvention` 允许相干 SI 或 Hartree，右工件使用相干 SI 焦耳；本关系选择相干 SI 并约定不做数值换算（相关结论对正比例单位缩放不变）。",
+      "statement_en": "Energy-unit convention: both sides compare energies as real numbers; the left `HFSCF.hfConvention` allows coherent SI or Hartree, while the right artifact uses coherent-SI joules. This relation chooses coherent SI and stipulates no numerical conversion (the conclusions are invariant under a positive unit scaling).",
+      "source": "both interfaces (`HFSCF.hfConvention` and the TH-000218 definitions header)",
+      "status": "convention",
+      "discharged_by": "`ChemRelation.relationConvention` documents the common coherent-SI convention; no numerical conversion is introduced."
+    },
+    {
+      "id": "BP3",
+      "statement_zh": "不假定 Koopmans/冻结轨道等式：不把左工件 `HFSCF.HFModel.IsFockSolution` 的占据轨道本征值 `ε` 等同于右工件的 `homoEnergy`/`ionizationEnergy`，也不把 `HFSCF.HFRayleigh.EHF` 等同于精确能量。",
+      "statement_en": "No Koopmans/frozen-orbital equality is assumed: the occupied orbital eigenvalue `ε` of `HFSCF.HFModel.IsFockSolution` is not identified with the right-hand `homoEnergy`/`ionizationEnergy`, and `HFSCF.HFRayleigh.EHF` is not identified with the exact energy.",
+      "source": "right theory card scope disclaimer and both interfaces (no map between the Fock eigenvalue and exact HOMO/ionization energy)",
+      "status": "excluded",
+      "discharged_by": "Excluded and not used: only the left variational inequality `Eexact ≤ EHF` is transferred under BP1; no Lean bridge equates HF eigenvalues or `EHF` with exact KS quantities."
+    },
+    {
+      "id": "BP4",
+      "statement_zh": "左工件的变分原理、单一 Slater 行列式容许性与 HF 变分最优性作为 `HFSCF.HFRayleigh` 的结构字段继承（`exact_le`、`det_admissible`、`hf_optimal`），本关系不重新推导或消去这些左端开放前提。",
+      "statement_en": "The left variational principle, single-Slater-determinant admissibility and HF variational optimality are inherited as `HFSCF.HFRayleigh` structure fields (`exact_le`, `det_admissible`, `hf_optimal`); this relation neither rederives nor discharges these left-side open premises.",
+      "source": "TH-000053 formalization premise_gaps (L1, L2, and the variation part of the main theorem)",
+      "status": "inherited",
+      "discharged_by": "Carried as fields of `V₀` and `V₁`; `ChemRelation.hf_bound_of_bridge` applies `HFSCF.HFRayleigh.hf_energy_ge_exact`, which depends on `exact_le` and `det_admissible`."
+    },
+    {
+      "id": "BP5",
+      "statement_zh": "右工件的精确 HOMO/电离势定律与分数电荷混合态仿射律作为 `ChemLean.KSIPT.ExactKSModel` 的模型字段继承（`homo_energy`、`energy_ionization`、`ionizationEnergy_pos`、`energy_affine`），本关系不把它们从多体 Schrödinger 方程重新推导。",
+      "statement_en": "The right exact HOMO/ionization law and fractional-charge mixed-state affine law are inherited as `ChemLean.KSIPT.ExactKSModel` model fields (`homo_energy`, `energy_ionization`, `ionizationEnergy_pos`, `energy_affine`); this relation does not rederive them from the many-body Schrödinger equation.",
+      "source": "TH-000218 formalization premise_gaps (R2, R3 and the exact-model law fields)",
+      "status": "inherited",
+      "discharged_by": "Carried by `S : ExactKSModel`; `ChemRelation.Result` applies `ChemLean.KSIPT.ExactKSModel.homo_ionization` and `ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible`."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "A6/A7: variational principle (`exact_le`) and single-Slater-determinant admissibility (`det_admissible`) in `HFRayleigh`",
+        "right": "G2/A5: exact-model report fields `homo_energy`, `energy_ionization`, `energy_affine` treated as explicit physical premises",
+        "status": "independent",
+        "note_zh": "两侧各自把未由卡片推导的物理前提保留为显式字段，处理的是不同对象（HF 试探域 vs 精确 KS 能量曲线）；它们可以同时成立，但互不消去，组合需要 BP1。",
+        "note_en": "Each side keeps its own non-derived physical premise as explicit fields, about different objects (the HF trial domain versus the exact KS energy profile); they can hold together but neither discharges the other, and the composition requires BP1."
+      },
+      {
+        "left": "A5: `HFSCF.HFRayleigh.hf_energy_ge_exact` (E_exact ≤ E_HF) and correlation energy `Eexact - EHF`",
+        "right": "A3/A5: exact HOMO/ionization law and fractional-charge affine law `energy_affine`",
+        "status": "conditional",
+        "note_zh": "仅当 BP1 对齐端点精确能量且 `hM : IntervalAdmissible S M` 提供基态与混合态时，才能把左端点 HF 上界代入右分数电荷仿射插值；结果是不等式而非等式。",
+        "note_en": "Only when BP1 aligns the endpoint exact energies and `hM : IntervalAdmissible S M` supplies the endpoint ground states and allowed mixtures can the left endpoint HF bounds be substituted into the right fractional-charge affine interpolation; the result is an inequality, not an equality."
+      },
+      {
+        "left": "A8: variational optimality implies Fock equations (`VariationalFockBridge`) and A2: Fock eigenvalue equation",
+        "right": "A3: exact Kohn–Sham HOMO law `-ε_HOMO = E(N-1) - E(N) = I > 0`",
+        "status": "independent",
+        "note_zh": "两侧没有共同的可映射量：左工件的 Fock 本征值 `ε` 不通过任何接口与 `EHF` 或 `Eexact` 相连；右卡片也明确不声称 Koopmans 冻结轨道 Hartree–Fock 关系精确。BP3 已将任何此类识别排除。",
+        "note_en": "There is no shared mapped quantity: the left Fock eigenvalue `ε` is not connected by any interface to `EHF` or `Eexact`; the right card also explicitly does not claim exactness of Koopmans' frozen-orbital Hartree–Fock relation. BP3 excludes any such identification."
+      },
+      {
+        "left": "A1/A2/A4: Fock operator form, Fock equations and SCF iteration (`HFModel`)",
+        "right": "No counterpart in `ExactKSModel` (only exact energy profile, HOMO law and affine interpolation)",
+        "status": "no_counterpart",
+        "note_zh": "右工件没有 Fock 算符、占据轨道或自洽迭代对象；左工件的这一半不参与本条件组合，主结果只用变分部分 `HFRayleigh`。",
+        "note_en": "The right artifact has no Fock operator, occupied orbitals or self-consistent iteration; this left-hand half does not enter the conditional composition, whose main result uses only the variational `HFRayleigh` part."
+      },
+      {
+        "left": "No counterpart in `HFRayleigh`/`HFModel`",
+        "right": "A2/A4: ground-state existence `GroundState M`, `GroundState (M+1)` and `AllowedMixture M δ`, plus `∀ M, IntervalAdmissible S M` for global continuity",
+        "status": "no_counterpart",
+        "note_zh": "左工件没有电子数索引的基态存在性或有分数电荷混合态对象；这些是右工件独有条件，必须在 `ChemRelation.Result` 中作为 `hM` 显式提供。",
+        "note_en": "The left artifact has no electron-number-indexed ground-state existence or fractional-charge mixture object; these are right-side-only conditions and must be supplied explicitly as `hM` in `ChemRelation.Result`."
+      },
+      {
+        "left": "A10: abstract real vector space `χ` with real linear operators and no Hilbert/function-space structure",
+        "right": "G1: no Lean encoding of Hilbert spaces, Hamiltonians, density matrices or Coulomb operators; abstract predicates",
+        "status": "compatible",
+        "note_zh": "两侧都把微观物理实现保持为抽象结构，没有相互冲突的空间或算符编码；本关系不需要额外的 Hilbert 空间桥。",
+        "note_en": "Both sides keep the microscopic physical realization abstract, with no conflicting space or operator encoding; this relation needs no additional Hilbert-space bridge."
+      },
+      {
+        "left": "A3/A6/A7: variational optimization of a single Slater determinant with exact energy lower bound on admissible trial states",
+        "right": "A1/G1: exact interacting and Kohn–Sham systems, exact ground states and usual Coulombic external potential (abstract predicates)",
+        "status": "compatible",
+        "note_zh": "两侧都指向精确非相对论基态能量的抽象描述，没有矛盾；左工件在单个试探态类型上给出一个实数 `Eexact`，右工件以函数 `energy : ℝ → ℝ` 描述整数/分数电子数。",
+        "note_en": "Both refer to abstract descriptions of exact nonrelativistic ground-state energy without contradiction; the left artifact gives a single real `Eexact` on a trial-state type, while the right artifact describes integer/fractional electron number through `energy : ℝ → ℝ`."
+      },
+      {
+        "left": "A11: summation range `j ∈ occ` includes `j = i` in the Fock operator convention",
+        "right": "No counterpart in `ExactKSModel`",
+        "status": "no_counterpart",
+        "note_zh": "Fock 算符求和范围约定只属于左工件算子代数部分，不参与右工件的精确能量/电离势命题。",
+        "note_en": "The Fock summation-range convention belongs only to the left operator-algebra part and does not enter the right exact energy/ionization propositions."
+      },
+      {
+        "left": "A12: SCF macro-iteration model; convergence, fixed-point existence and uniqueness left open",
+        "right": "No counterpart in `ExactKSModel`",
+        "status": "no_counterpart",
+        "note_zh": "SCF 适用域边界仅属于左工件；右工件没有迭代或收敛概念，本关系也不使用 SCF 收敛性。",
+        "note_en": "The SCF applicability boundary belongs only to the left artifact; the right artifact has no iteration or convergence notion, and this relation uses no SCF convergence claim."
+      },
+      {
+        "left": "A9: occupied spin-orbitals are nonzero (normalization consequence)",
+        "right": "No counterpart in `ExactKSModel`",
+        "status": "no_counterpart",
+        "note_zh": "非零轨道约定只用于左工件 Fock 方程的非平凡性，不参与本组合。",
+        "note_en": "The nonzero-orbital convention is used only for non-vacuity of the left Fock equations and does not enter this composition."
+      },
+      {
+        "left": "`HFSCF.hfConvention`: energies in coherent-SI or Hartree; abstract real vectors",
+        "right": "TH-000218 definitions header: numerical energies in coherent SI joules",
+        "status": "conditional",
+        "note_zh": "两套单位约定只有在左工件选用其允许的相干 SI 时可直接匹配；本关系以此为约定（BP2），不引入数值换算，所有结论只依赖实数不等式与线性插值。",
+        "note_en": "The two unit conventions match directly only when the left artifact selects its allowed coherent-SI option; the relation adopts that convention (BP2), introduces no numerical conversion, and all conclusions rely only on real inequalities and linear interpolation."
+      },
+      {
+        "left": "Endpoint exact energies `V₀.Eexact` and `V₁.Eexact` of the two `HFRayleigh` instances",
+        "right": "Integer-electron exact energies `S.energy M` and `S.energy (M+1)` of `ExactKSModel`",
+        "status": "conditional",
+        "note_zh": "两侧精确能量没有定义性关系；仅当显式桥前提 BP1 成立时才在端点上对齐，否则是彼此独立的对象（`boundary_without_bridge` 给出桥缺失时插值不等式失效的具体见证）。",
+        "note_en": "The two exact-energy objects have no definitional relation; they are aligned at the endpoints only when the explicit bridge premise BP1 holds, and otherwise are independent (the concrete `boundary_without_bridge` witness shows the interpolation inequality fails without the bridge)."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_zh": [
+      "`S : ChemLean.KSIPT.ExactKSModel` 与 `hM : ChemLean.KSIPT.ExactKSModel.IntervalAdmissible S M`",
+      "`V₀`、`V₁` 为 `HFSCF.HFRayleigh` 实例",
+      "显式桥前提 `hbridge : ChemRelation.bridgePremise S V₀ V₁ M`（BP1）",
+      "`0 ≤ δ ≤ 1`",
+      "单位约定 BP2（相干 SI，无数值换算）与左变分/右精确定律继承前提 BP4、BP5"
+    ],
+    "assumptions_en": [
+      "`S : ChemLean.KSIPT.ExactKSModel` and `hM : ChemLean.KSIPT.ExactKSModel.IntervalAdmissible S M`",
+      "`V₀`, `V₁` are `HFSCF.HFRayleigh` instances",
+      "The explicit bridge premise `hbridge : ChemRelation.bridgePremise S V₀ V₁ M` (BP1)",
+      "`0 ≤ δ ≤ 1`",
+      "Unit convention BP2 (coherent SI, no numerical conversion) and inherited premise fields BP4, BP5"
+    ],
+    "assumptions_used": [
+      "S : ExactKSModel and hM : IntervalAdmissible S M (GroundState M, GroundState (M+1), AllowedMixture for all δ in [0,1])",
+      "V₀, V₁ : HFSCF.HFRayleigh with inherited fields exact_le, det_admissible, hf_optimal",
+      "hbridge : ChemRelation.bridgePremise S V₀ V₁ M (explicit endpoint exact-energy alignment BP1)",
+      "0 ≤ δ ≤ 1; coherent-SI unit convention BP2",
+      "Inherited left variational fields (BP4) and right exact-model law fields (BP5)"
+    ],
+    "witness": {
+      "declaration": "ChemRelation.Witness.witness_Result",
+      "values_zh": "具体见证使用右工件 `ExactKSModel.linearModel`（`energy x = -x`）与左工件 `exampleRayleighTight`（`Eexact = 1`, `EHF = 1`, 相关能 `0`）及 `exampleRayleighStrict`（`Eexact = 0`, `EHF = 1`, 相关能 `-1`），在 `M = -1`, `δ = 1/2` 处：右精确分数能量为 `1/2`，HF 插值为 `1`，故 `1/2 ≤ 1`；数值由 `ChemRelation.Witness.witness_values` 与 `witness_Result` 给出。等号见证 `ChemRelation.Witness.witness_equality` 使用 `exampleRayleighTight` 和零相关能实例 `witnessZeroHF` 得到 `1/2 = 1/2`。",
+      "values_en": "The concrete witness uses the right `ExactKSModel.linearModel` (`energy x = -x`) with the left `exampleRayleighTight` (`Eexact = 1`, `EHF = 1`, correlation energy `0`) and `exampleRayleighStrict` (`Eexact = 0`, `EHF = 1`, correlation energy `-1`) at `M = -1`, `δ = 1/2`: the right exact fractional energy is `1/2`, the HF interpolation is `1`, so `1/2 ≤ 1`; these values are supplied by `ChemRelation.Witness.witness_values` and `witness_Result`. The equality witness `ChemRelation.Witness.witness_equality` uses `exampleRayleighTight` and the zero-correlation instance `witnessZeroHF` to obtain `1/2 = 1/2`."
+    },
+    "summary_zh": "证明了条件组合关系：在可容许整数电子数区间 `[M, M+1]` 上，若显式桥前提 BP1 把左工件两个 `HFRayleigh` 实例的精确非相对论能量与右工件精确基态能量曲线在端点对齐，则（1）右工件在 `M+1` 处给出精确 HOMO/电离势定律 `-homoEnergy (M+1) = S.energy M - S.energy (M+1) = ionizationEnergy (M+1) > 0`；（2）左工件变分上界迁移为端点不等式 `S.energy M ≤ V₀.EHF` 与 `S.energy (M+1) ≤ V₁.EHF`；（3）右工件分数电荷仿射律与上述端点界推出 `S.energy (M + δ) ≤ (1 - δ) * V₀.EHF + δ * V₁.EHF`；（4）两端点相关能均为零时该界取等号。该结果不是模型内等价或结果等价：左工件 `EHF` 一般严格高于精确能量（`exampleRayleighStrict` 相关能为 `-1`），右工件没有 HF 参考能量；两卡片都不能推导 BP1。桥前提失效时两者可区分且结论可以失效（`ChemRelation.Witness.boundary_without_bridge`：在 `linearModel`、`M = -1`、`δ = 1/2` 用零能量实例时右精确能量 `1/2` 不被 HF 插值 `0` 界住）；若左变分前提缺失则 HF 上界不成立，若右区间可容许性缺失则仿射律/电离势定律不可用。右卡片明确排除的 Koopmans/冻结轨道 HF 等式（BP3）未被假定或断言。",
+    "summary_en": "Proved a conditional composition: on an admissible integer electron-number interval `[M, M+1]`, if the explicit bridge premise BP1 aligns the exact nonrelativistic energies of the two left `HFRayleigh` instances with the right exact ground-state energy profile at the endpoints, then (1) the right artifact gives the exact HOMO/ionization law at `M+1`, `-homoEnergy (M+1) = S.energy M - S.energy (M+1) = ionizationEnergy (M+1) > 0`; (2) the left variational upper bounds transfer to the endpoint inequalities `S.energy M ≤ V₀.EHF` and `S.energy (M+1) ≤ V₁.EHF`; (3) the right fractional-charge affine law and these endpoint bounds yield `S.energy (M + δ) ≤ (1 - δ) * V₀.EHF + δ * V₁.EHF`; (4) when both endpoint correlation energies vanish the bound becomes equality. This is not a model equivalence or result equivalence: the left `EHF` is in general strictly above the exact energy (`exampleRayleighStrict` has correlation energy `-1`), and the right artifact has no HF reference energy; neither card derives BP1. If the bridge premise fails, the two are distinguishable and the conclusion can fail (`ChemRelation.Witness.boundary_without_bridge`: with `linearModel`, `M = -1`, `δ = 1/2` and zero-energy instances the right exact energy `1/2` is not bounded by the HF interpolation `0`); if the left variational premises are missing the HF upper bound fails, and if the right interval admissibility is missing the affine/ionization laws are unavailable. The Koopmans/frozen-orbital HF equality excluded by the right card (BP3) is neither assumed nor asserted."
+  },
+  "limitations_zh": "本关系只组合左工件的变分部分 `HFRayleigh` 与右工件的精确能量定律，并在单个可容许整数区间上给出条件不等式/等式；不包含左工件 Fock 方程/SCF、右工件全局连续性、Koopmans 等式或从多体 Schrödinger 方程重新推导。任何超越 BP1 的识别（例如 `EHF` 与精确能量、HF 本征值与精确 HOMO/电离势）均未建立。",
+  "limitations_en": "The relation composes only the left variational `HFRayleigh` part with the right exact-energy laws and gives a conditional inequality/equality on one admissible integer interval; it does not cover the left Fock/SCF part, the right global-continuity part, Koopmans equality, or a rederivation from the many-body Schrödinger equation. Any identification beyond BP1 (for example `EHF` with exact energy, or HF eigenvalues with exact HOMO/ionization quantities) is not established.",
+  "review_notes_zh": "审查时应区分：BP1 是显式假设而非两端定理；左端变分原理/行列式容许性（BP4）与右端精确 KS 定律字段（BP5）均作为继承前提保留；`ChemRelation.Witness.boundary_without_bridge` 是桥缺失时结论失效的非空见证，`ChemRelation.Witness.witness_equality` 是等号情形见证。",
+  "review_notes_en": "For review: BP1 is an explicit hypothesis, not a theorem of either endpoint; the left variational principle/determinant admissibility (BP4) and right exact KS law fields (BP5) are retained as inherited premises; `ChemRelation.Witness.boundary_without_bridge` is a non-empty witness of conclusion failure when the bridge is missing, and `ChemRelation.Witness.witness_equality` is a witness of the equality case."
+}
