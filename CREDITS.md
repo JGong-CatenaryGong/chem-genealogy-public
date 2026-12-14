@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `e107f785d4a551afa4993f96613ef7168a7f0d89`
-- Generated from commit date: `2026-12-14T09:51:29+08:00`
-- Theories: 234
-- Accepted submissions: 188
+- Source commit: `fdc7cec487b5feb94ddc6a445ee244f40fbd5bbd`
+- Generated from commit date: `2026-12-14T09:51:46+08:00`
+- Theories: 235
+- Accepted submissions: 189
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1666,6 +1666,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e82b39f0f48b2e5a234478ed` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000211 · Landé自旋-轨道能级间隔规则
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0746a97e329164b151844b37` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 
 ### TH-000212 · Debye–Waller热衍射衰减
 
