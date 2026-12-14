@@ -1,0 +1,698 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "2.5.1",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms are used; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem and key results.",
+    "policy_zh": "仅使用 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理及关键结果运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "DMVN.eigenvalues_nonneg",
+      "DMVN.sum_eigenvalues_eq_one",
+      "DMVN.eigenvalue_le_one",
+      "DMVN.spectral_decomposition",
+      "DMVN.mul_self_eq_conj_diagonal_sq",
+      "DMVN.purity_eq_sum_sq_eigenvalues",
+      "DMVN.isPure_iff_eigenvalues_sq_eq",
+      "DMVN.purity_le_one",
+      "DMVN.sum_sq_eq_one_iff",
+      "DMVN.purity_eq_one_iff_tr_sq_eq_one",
+      "DMVN.isMixed_iff_purity_lt_one",
+      "DMVN.pureStateMatrix_posSemidef",
+      "DMVN.pureStateMatrix_isHermitian",
+      "DMVN.trace_pureStateMatrix",
+      "DMVN.pureStateMatrix_mul_self",
+      "DMVN.pureStateMatrix_idempotent",
+      "DMVN.pureStateMatrix_column",
+      "DMVN.negMulLog_eq_zero_iff",
+      "DMVN.sum_negMulLog_le_log",
+      "DMVN.sum_negMulLog_eq_log_iff",
+      "DMVN.eigenvalues_eq_inv_of_matrix_eq_inv_smul_one",
+      "DMVN.expectation_star_eq",
+      "DMVN.expectation_eq_ofReal_re",
+      "DMVN.expectation_eq_ofReal_expectationReal",
+      "DMVN.charpoly_unitaryConjugate",
+      "DMVN.eigenvalues_unitaryConjugate",
+      "DMVN.purity_unitaryConjugate",
+      "DMVN.entropy_unitaryConjugate",
+      "DMVN.isPure_unitaryConjugate_iff",
+      "DMVN.unitary_conjugation_invariance",
+      "DMVN.evolutionGenerator_star",
+      "DMVN.evolutionOperator_mem_unitary",
+      "DMVN.trace_mul_logDensity_re"
+    ],
+    "definitions": [
+      "DMVN.CMatrix",
+      "DMVN.CVector",
+      "DMVN.DensityOperator",
+      "DMVN.expectation",
+      "DMVN.expectationReal",
+      "DMVN.inner",
+      "DMVN.IsNormalized",
+      "DMVN.pureStateMatrix",
+      "DMVN.IsPure",
+      "DMVN.IsMixed",
+      "DMVN.purity",
+      "DMVN.eigenvalues",
+      "DMVN.eigenvectorUnitary",
+      "DMVN.vonNeumannEntropy",
+      "DMVN.matrixLog",
+      "DMVN.logDensity",
+      "DMVN.Hamiltonian",
+      "DMVN.evolutionGenerator",
+      "DMVN.evolutionOperator",
+      "DMVN.unitaryConjugate",
+      "DMVN.evolutionDensity",
+      "DMVN.mkPureDensity"
+    ],
+    "main_theorems": [
+      "DMVN.main_theorem",
+      "DMVN.spectral_data",
+      "DMVN.spectral_decomposition_sum",
+      "DMVN.purity_eq_one_iff_isPure",
+      "DMVN.isPure_iff_exists_normalized_pureState",
+      "DMVN.entropy_nonneg",
+      "DMVN.entropy_le_max",
+      "DMVN.entropy_eq_zero_iff_pure",
+      "DMVN.entropy_eq_max_iff",
+      "DMVN.vonNeumannEntropy_eq_trace_log",
+      "DMVN.unitary_evolution_invariance"
+    ],
+    "nontriviality_checks": [
+      "DMVN.witnessPure_isPure",
+      "DMVN.witnessPure_purity_eq_one",
+      "DMVN.witnessMixed_purity_lt_one",
+      "DMVN.witnessMixed_isMixed",
+      "DMVN.witnessMixed_entropy_pos",
+      "DMVN.witnessMixed_entropy_max",
+      "DMVN.witnessMixed_eigenvalues",
+      "DMVN.witness_spectral_sum",
+      "DMVN.witness_evolution_zero_time"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The complex Hilbert space is the finite-dimensional model `Fin d → ℂ`, with the explicit hypothesis `0 < d` in the main theorem; this is the matrix model of a `d`-dimensional complex Hilbert space.",
+        "statement_zh": "复 Hilbert 空间取有限维 `Fin d → ℂ`，并在主定理中显式假设 `0 < d`；这是“`d` 维复 Hilbert 空间”的矩阵模型。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "A density operator `ρ` is represented by `ρ.matrix` and explicitly carries self-adjointness `isHermitian`, positive semidefiniteness `posSemidef`, and unit trace `trace_eq_one`.",
+        "statement_zh": "密度算符 `ρ` 用矩阵 `ρ.matrix` 表示，并显式携带自伴性 `isHermitian`、半正定性 `posSemidef` 与迹一条件 `trace_eq_one`。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "A time-independent Hamiltonian `H` is represented by a Hermitian matrix (`Hamiltonian.isHermitian`); the card says “Hamiltonian” without spelling out self-adjointness.",
+        "statement_zh": "不含时 Hamilton 量 `H` 用 Hermitian 矩阵表示（`Hamiltonian.isHermitian`）；卡片只写“Hamilton 量”，未逐字说明自伴性。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "The reduced Planck constant satisfies `hbar > 0`; the evolution theorem takes it as the explicit parameter `_hhbar`.",
+        "statement_zh": "约化 Planck 常量满足 `hbar > 0`；演化定理把它作为显式参数 `_hhbar`。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The Boltzmann constant is supplied by the kernel `PhysicalConstants.kB` and satisfies `C.kB > 0` (field `kB_pos`).",
+        "statement_zh": "Boltzmann 常量由 kernel `PhysicalConstants.kB` 提供，并满足 `C.kB > 0`（字段 `kB_pos`）。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "DMVN.CMatrix",
+        "role_en": "Complex square matrices on the `d`-dimensional Hilbert space `Fin d → ℂ` in the standard orthonormal basis.",
+        "role_zh": "`d` 维复 Hilbert 空间 `Fin d → ℂ` 上的复方阵（标准正交基）。",
+        "signature": "abbrev CMatrix (d : ℕ) : Type := Matrix (Fin d) (Fin d) ℂ",
+        "units_en": "Matrix entries use one common convention; in this formalization density-matrix entries are dimensionless/probability amplitudes.",
+        "units_zh": "矩阵元采用同一约定单位；本形式化中密度矩阵元无量纲/概率幅单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "DMVN.CVector",
+        "role_en": "State vectors in the `d`-dimensional complex Hilbert space.",
+        "role_zh": "`d` 维复 Hilbert 空间中的态矢量。",
+        "signature": "abbrev CVector (d : ℕ) : Type := Fin d → ℂ",
+        "units_en": "Complex probability amplitudes; inner product `∑ conj(ψ i) φ i`.",
+        "units_zh": "复概率幅，内积按 `∑ conj(ψ i) φ i`。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "DMVN.DensityOperator",
+        "role_en": "Finite-dimensional density operator: a self-adjoint, positive semidefinite complex matrix of trace one. All hypotheses are explicit structure fields.",
+        "role_zh": "有限维密度算符：自伴、半正定、迹为一的复矩阵。所有假设都是显式结构字段。",
+        "signature": "structure DensityOperator (d : ℕ) where matrix : CMatrix d; isHermitian : matrix.IsHermitian; posSemidef : matrix.PosSemidef; trace_eq_one : matrix.trace = 1",
+        "units_en": "Trace equal to one (dimensionless); matrix entries in one common unit convention.",
+        "units_zh": "迹为 1（无量纲）；矩阵元为同一约定单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DMVN.expectation",
+        "role_en": "Observable expectation `⟨A⟩ = Tr(ρ A)` (complex trace; equal to a real embedding when `A` is Hermitian).",
+        "role_zh": "可观测量期望 `⟨A⟩ = Tr(ρ A)`（复迹；当 `A` 为 Hermitian 时等于实数的自然嵌入）。",
+        "signature": "def expectation {d : ℕ} (ρ : DensityOperator d) (A : CMatrix d) : ℂ := (ρ.matrix * A).trace",
+        "units_en": "Complex expectation; real for Hermitian `A`.",
+        "units_zh": "复期望值；对 Hermitian `A` 为实数。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DMVN.expectationReal",
+        "role_en": "Real part of the complex expectation.",
+        "role_zh": "复期望的实部。",
+        "signature": "def expectationReal {d : ℕ} (ρ : DensityOperator d) (A : CMatrix d) : ℝ := (expectation ρ A).re",
+        "units_en": "Real number equal to the real part of `expectation`.",
+        "units_zh": "实数，与 `expectation` 的实部一致。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "DMVN.inner",
+        "role_en": "Standard Hermitian inner product, linear in the second argument.",
+        "role_zh": "标准 Hermitian 内积，第二分量线性。",
+        "signature": "def inner {d : ℕ} (ψ φ : CVector d) : ℂ := ∑ i, star (ψ i) * φ i",
+        "units_en": "Complex inner product; `inner ψ ψ` is a nonnegative real number.",
+        "units_zh": "复内积；`inner ψ ψ` 为实非负数。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "DMVN.IsNormalized",
+        "role_en": "Normalization predicate `⟨ψ,ψ⟩ = 1` for a state vector.",
+        "role_zh": "态矢量归一化谓词 `⟨ψ,ψ⟩ = 1`。",
+        "signature": "def IsNormalized {d : ℕ} (ψ : CVector d) : Prop := inner ψ ψ = 1",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "DMVN.pureStateMatrix",
+        "role_en": "Rank-one matrix `|ψ⟩⟨ψ|` with entries `ψ i * conj(ψ j)`.",
+        "role_zh": "秩一矩阵 `|ψ⟩⟨ψ|`，元素为 `ψ i * conj(ψ j)`。",
+        "signature": "def pureStateMatrix {d : ℕ} (ψ : CVector d) : CMatrix d := Matrix.vecMulVec ψ (star ψ)",
+        "units_en": "Same convention as `CVector`.",
+        "units_zh": "与 `CVector` 同一约定单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DMVN.IsPure",
+        "role_en": "Pure-state predicate: the density operator is an idempotent projector `ρ² = ρ`.",
+        "role_zh": "纯态谓词：密度算符为幂等投影 `ρ² = ρ`。",
+        "signature": "def IsPure {d : ℕ} (ρ : DensityOperator d) : Prop := ρ.matrix * ρ.matrix = ρ.matrix",
+        "units_en": "Proposition; no units.",
+        "units_zh": "命题；无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DMVN.IsMixed",
+        "role_en": "Mixed-state predicate: not pure.",
+        "role_zh": "混合态谓词：非纯态。",
+        "signature": "def IsMixed {d : ℕ} (ρ : DensityOperator d) : Prop := ¬ IsPure ρ",
+        "units_en": "Proposition; no units.",
+        "units_zh": "命题；无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DMVN.purity",
+        "role_en": "Purity, the real part of `Tr(ρ²)`; lies in `[0,1]` for density operators.",
+        "role_zh": "纯度 `Tr(ρ²)` 的实部；对密度算符在 `[0,1]` 内。",
+        "signature": "def purity {d : ℕ} (ρ : DensityOperator d) : ℝ := ((ρ.matrix * ρ.matrix).trace).re",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "DMVN.eigenvalues",
+        "role_en": "Canonical eigenvalue family `λ : Fin d → ℝ` of the Hermitian density matrix.",
+        "role_zh": "密度算符 Hermitian 矩阵的规范本征值序列 `λ : Fin d → ℝ`。",
+        "signature": "noncomputable def eigenvalues {d : ℕ} (ρ : DensityOperator d) : Fin d → ℝ",
+        "units_en": "Same convention as the matrix entries.",
+        "units_zh": "与矩阵元同一约定单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "DMVN.eigenvectorUnitary",
+        "role_en": "Unitary matrix of eigenvectors diagonalizing `ρ`.",
+        "role_zh": "由 Hermitian 本征向量组成的酉矩阵，用于对角化 `ρ`。",
+        "signature": "noncomputable def eigenvectorUnitary {d : ℕ} (ρ : DensityOperator d) : Matrix.unitaryGroup (Fin d) ℂ",
+        "units_en": "Dimensionless unitary matrix; columns form an orthonormal basis.",
+        "units_zh": "无量纲酉矩阵；列构成标准正交基。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A5"
+        ],
+        "name": "DMVN.vonNeumannEntropy",
+        "role_en": "von Neumann entropy `S(ρ) = -k_B ∑ λ_i log λ_i = k_B ∑ Real.negMulLog λ_i` with `0 log 0 = 0`.",
+        "role_zh": "von Neumann 熵 `S(ρ) = -k_B ∑ λ_i log λ_i = k_B ∑ Real.negMulLog λ_i`，约定 `0 log 0 = 0`。",
+        "signature": "def vonNeumannEntropy (C : PhysicalConstants) {d : ℕ} (ρ : DensityOperator d) : ℝ := C.kB * ∑ i, Real.negMulLog (eigenvalues ρ i)",
+        "units_en": "In nats multiplied by `k_B`; `C.kB` is kernel `PhysicalConstants.kB`.",
+        "units_zh": "以 nats 计并乘以 `k_B`；`C.kB` 为 kernel `PhysicalConstants.kB`。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "DMVN.matrixLog",
+        "role_en": "Matrix logarithm via continuous functional calculus of a Hermitian matrix, with value 0 at zero eigenvalue.",
+        "role_zh": "Hermitian 矩阵的连续函数演算对数，零本征值取 0。",
+        "signature": "def matrixLog {d : ℕ} (A : CMatrix d) (hA : A.IsHermitian) : CMatrix d := hA.cfc (fun x => if x = 0 then 0 else Real.log x)",
+        "units_en": "Entrywise logarithmic convention (dimensionless values in this formalization).",
+        "units_zh": "矩阵元取对数后的约定单位（本形式化中为无量纲值）。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DMVN.logDensity",
+        "role_en": "Matrix logarithm `log ρ` of a density operator.",
+        "role_zh": "密度算符的矩阵对数 `log ρ`。",
+        "signature": "def logDensity {d : ℕ} (ρ : DensityOperator d) : CMatrix d := matrixLog ρ.matrix ρ.isHermitian",
+        "units_en": "Same as `matrixLog`.",
+        "units_zh": "与 `matrixLog` 相同。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "DMVN.Hamiltonian",
+        "role_en": "Time-independent finite-dimensional Hamiltonian, with an explicit Hermitian field.",
+        "role_zh": "不含时有限维 Hamilton 量，显式携带 Hermitian 字段。",
+        "signature": "structure Hamiltonian (d : ℕ) where matrix : CMatrix d; isHermitian : matrix.IsHermitian",
+        "units_en": "Energy units; matrix entries use one common convention in this formalization.",
+        "units_zh": "能量单位；本形式化中矩阵元采用同一约定单位。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "DMVN.evolutionGenerator",
+        "role_en": "Evolution generator `-i t H / ℏ` (skew-Hermitian).",
+        "role_zh": "演化生成元 `-i t H / ℏ`（斜 Hermitian）。",
+        "signature": "def evolutionGenerator {d : ℕ} (H : Hamiltonian d) (hbar t : ℝ) : CMatrix d := (Complex.I * ((-(t / hbar) : ℝ) : ℂ)) • H.matrix",
+        "units_en": "Action units; `t/ℏ` dimensionless, `H` an energy.",
+        "units_zh": "作用量单位；`t/ℏ` 无量纲，`H` 为能量。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4"
+        ],
+        "name": "DMVN.evolutionOperator",
+        "role_en": "Unitary evolution operator `U(t) = exp(-i t H / ℏ)` (matrix exponential).",
+        "role_zh": "酉演化算子 `U(t) = exp(-i t H / ℏ)`（矩阵指数）。",
+        "signature": "def evolutionOperator {d : ℕ} (H : Hamiltonian d) (hbar t : ℝ) : CMatrix d := NormedSpace.exp (evolutionGenerator H hbar t)",
+        "units_en": "Dimensionless unitary matrix (in consistent action/energy units).",
+        "units_zh": "无量纲酉矩阵（在一致的作用量/能量单位下）。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DMVN.unitaryConjugate",
+        "role_en": "Unitary conjugation `ρ ↦ U ρ U†`, proved to remain a density operator.",
+        "role_zh": "酉共轭 `ρ ↦ U ρ U†`，并证明其仍为密度算符。",
+        "signature": "def unitaryConjugate {d : ℕ} (U : CMatrix d) (hU : U ∈ Matrix.unitaryGroup (Fin d) ℂ) (ρ : DensityOperator d) : DensityOperator d",
+        "units_en": "Matrix entries keep the same convention.",
+        "units_zh": "矩阵元保持同一约定单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "DMVN.evolutionDensity",
+        "role_en": "Evolved density operator `ρ(t) = U(t) ρ(0) U(t)†`.",
+        "role_zh": "演化后的密度算符 `ρ(t) = U(t) ρ(0) U(t)†`。",
+        "signature": "def evolutionDensity {d : ℕ} (H : Hamiltonian d) (hbar t : ℝ) (ρ : DensityOperator d) : DensityOperator d",
+        "units_en": "Dimensionless density-matrix entries.",
+        "units_zh": "无量纲密度矩阵元。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "DMVN.mkPureDensity",
+        "role_en": "Constructs the pure density operator `|ψ⟩⟨ψ|` from a normalized state vector.",
+        "role_zh": "由归一化态矢量构造纯态密度算符 `|ψ⟩⟨ψ|`。",
+        "signature": "def mkPureDensity {d : ℕ} (ψ : CVector d) (hψ : IsNormalized ψ) : DensityOperator d",
+        "units_en": "Trace equal to one (dimensionless).",
+        "units_zh": "迹为 1（无量纲）。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`d : ℕ` with `hd : 0 < d`; the complex Hilbert space is `Fin d → ℂ`.",
+          "`ρ : DensityOperator d` with self-adjoint, positive semidefinite matrix of trace one (explicit structure fields).",
+          "`C : PhysicalConstants` with `C.kB > 0` (from kernel `PhysicalConstants.kB_pos`).",
+          "The evolution branch holds for any `H : Hamiltonian d` (an explicit Hermitian matrix), any real `hbar` with `0 < hbar`, and any real `t`."
+        ],
+        "explicit_assumptions_zh": [
+          "`d : ℕ` 且 `hd : 0 < d`；复 Hilbert 空间取 `Fin d → ℂ`。",
+          "`ρ : DensityOperator d`：矩阵自伴、半正定、迹为 1（显式结构字段）。",
+          "`C : PhysicalConstants`，其中 `C.kB > 0`（来自 kernel `PhysicalConstants.kB_pos`）。",
+          "演化分支对任意 `H : Hamiltonian d`（显式 Hermitian 矩阵）和满足 `0 < hbar` 的 `hbar` 以及任意实 `t` 成立。"
+        ],
+        "name": "DMVN.main_theorem",
+        "proof_type_en": "Theorem: assembles the spectral theorem, purity criteria, Jensen-convexity entropy bounds and equality cases, the matrix-log trace identity, and characteristic-polynomial invariance of eigenvalues under unitary conjugation.",
+        "proof_type_zh": "定理：组装谱定理、纯态判据、Jensen 凸性给出的熵界与等号条件、矩阵对数迹恒等式，以及特征多项式给出的酉共轭本征值不变性。",
+        "relation_relevant": true,
+        "signature": "(hd : 0 < d) (C : PhysicalConstants) (ρ : DensityOperator d) : spectral data ∧ purity criteria ∧ entropy bounds/extrema ∧ trace-log identity ∧ unitary-evolution invariance"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`ρ : DensityOperator d`, whose matrix field is explicitly self-adjoint, positive semidefinite, and trace one."
+        ],
+        "explicit_assumptions_zh": [
+          "`ρ : DensityOperator d`，其矩阵字段显式自伴、半正定、迹为 1。"
+        ],
+        "name": "DMVN.spectral_data",
+        "proof_type_en": "Theorem: follows from Mathlib's Hermitian spectral theorem, nonnegativity of positive-semidefinite eigenvalues, and the trace–eigenvalue-sum identity.",
+        "proof_type_zh": "定理：由 Mathlib 的 Hermitian 谱定理、正半定本征值非负性和迹–本征值和恒等式得到。",
+        "relation_relevant": true,
+        "signature": "(ρ : DensityOperator d) : (∀ i, 0 ≤ λ i) ∧ (∀ i, λ i ≤ 1) ∧ (∑ i, λ i = 1) ∧ ∃ U, ρ.matrix = U * diagonal (↑ ∘ λ) * star U"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`ρ : DensityOperator d` (including trace one and nonnegative eigenvalues)."
+        ],
+        "explicit_assumptions_zh": [
+          "`ρ : DensityOperator d`（包括迹为一与本征值非负）。"
+        ],
+        "name": "DMVN.purity_eq_one_iff_isPure",
+        "proof_type_en": "Theorem: rewrite purity as `∑ λ_i²` via the spectral decomposition and use `∑ λ_i = 1` together with the equality case of the nonnegative terms `λ_i(1-λ_i)`.",
+        "proof_type_zh": "定理：用谱分解把纯度化为 `∑ λ_i²`，再用 `∑ λ_i = 1` 与每个 `λ_i(1-λ_i) ≥ 0` 的等号条件证明。",
+        "relation_relevant": true,
+        "signature": "(ρ : DensityOperator d) : purity ρ = 1 ↔ IsPure ρ"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`ρ : DensityOperator d`; the constructed `ψ` satisfies an explicit normalization hypothesis."
+        ],
+        "explicit_assumptions_zh": [
+          "`ρ : DensityOperator d`；用于构造的 `ψ` 满足显式归一化条件。"
+        ],
+        "name": "DMVN.isPure_iff_exists_normalized_pureState",
+        "proof_type_en": "Theorem: pure states have eigenvalues equal to 0 or 1; choose the eigenvector column at the unique nonzero eigenvalue to build `|ψ⟩⟨ψ|`, and conversely use idempotence of a normalized rank-one matrix.",
+        "proof_type_zh": "定理：纯态对应本征值全为 0 或 1；选取唯一非零本征值的本征向量列构造 `|ψ⟩⟨ψ|`，反向由归一化秩一矩阵的幂等性得到。",
+        "relation_relevant": true,
+        "signature": "(ρ : DensityOperator d) : IsPure ρ ↔ ∃ ψ : CVector d, IsNormalized ψ ∧ ρ.matrix = pureStateMatrix ψ"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hd : 0 < d`, `C.kB > 0`, and the spectral data `λ_i ≥ 0` with sum one."
+        ],
+        "explicit_assumptions_zh": [
+          "`hd : 0 < d`，`C.kB > 0`，`ρ` 的谱数据 `λ_i ≥ 0` 且和为 1。"
+        ],
+        "name": "DMVN.entropy_le_max",
+        "proof_type_en": "Theorem: apply Jensen convexity to `x log x`, use `∑ λ_i = 1` to obtain `∑ (-λ_i log λ_i) ≤ log d`, then multiply by positive `C.kB`.",
+        "proof_type_zh": "定理：对 `x log x` 应用 Jensen 凸性并利用 `∑ λ_i = 1`，得到 `∑ (-λ_i log λ_i) ≤ log d`，再乘以正 `C.kB`。",
+        "relation_relevant": true,
+        "signature": "(hd : 0 < d) (C : PhysicalConstants) (ρ : DensityOperator d) : vonNeumannEntropy C ρ ≤ C.kB * Real.log d"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`C.kB > 0`, and the eigenvalues of `ρ` lie in `[0,1]`."
+        ],
+        "explicit_assumptions_zh": [
+          "`C.kB > 0`，`ρ` 的本征值在 `[0,1]` 内。"
+        ],
+        "name": "DMVN.entropy_eq_zero_iff_pure",
+        "proof_type_en": "Theorem: each `negMulLog λ_i` is nonnegative, so a zero sum forces every `λ_i` into `{0,1}`; conversely pure eigenvalues 0/1 make every term zero.",
+        "proof_type_zh": "定理：每个 `negMulLog λ_i` 非负，和为零迫使每个 `λ_i` 属于 `{0,1}`；反之纯态本征值为 0/1 使各项为零。",
+        "relation_relevant": true,
+        "signature": "(C : PhysicalConstants) (ρ : DensityOperator d) : vonNeumannEntropy C ρ = 0 ↔ IsPure ρ"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hd : 0 < d`, `C.kB > 0`, and `ρ : DensityOperator d`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hd : 0 < d`，`C.kB > 0`，`ρ : DensityOperator d`。"
+        ],
+        "name": "DMVN.entropy_eq_max_iff",
+        "proof_type_en": "Theorem: the equality case of strict Jensen convexity gives all eigenvalues equal; the spectral decomposition yields `ρ = I/d`, and the converse computes eigenvalues from the matrix identity.",
+        "proof_type_zh": "定理：Jensen 严格凸性的等号条件给出所有本征值相等；结合谱分解得到 `ρ = I/d`，反向由矩阵等式求本征值。",
+        "relation_relevant": true,
+        "signature": "(hd : 0 < d) (C : PhysicalConstants) (ρ : DensityOperator d) : vonNeumannEntropy C ρ = C.kB * Real.log d ↔ ρ.matrix = (d⁻¹ : ℂ) • 1"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`ρ : DensityOperator d`; `logDensity` uses the continuous-functional-calculus logarithm with value 0 at zero eigenvalue."
+        ],
+        "explicit_assumptions_zh": [
+          "`ρ : DensityOperator d`，`logDensity` 使用零本征值取 0 的连续函数演算对数。"
+        ],
+        "name": "DMVN.vonNeumannEntropy_eq_trace_log",
+        "proof_type_en": "Theorem: compute `Tr(ρ log ρ) = ∑ λ_i log λ_i` via continuous functional calculus and the spectral decomposition, then match the real-valued identity for `∑ Real.negMulLog λ_i`.",
+        "proof_type_zh": "定理：用连续函数演算和谱分解计算 `Tr(ρ log ρ) = ∑ λ_i log λ_i`，再与 `∑ Real.negMulLog λ_i` 的实值恒等式相合。",
+        "relation_relevant": true,
+        "signature": "(C : PhysicalConstants) (ρ : DensityOperator d) : vonNeumannEntropy C ρ = -C.kB * ((ρ.matrix * logDensity ρ).trace).re"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "The matrix of `H : Hamiltonian d` is self-adjoint; `0 < hbar`; and `ρ : DensityOperator d`."
+        ],
+        "explicit_assumptions_zh": [
+          "`H : Hamiltonian d` 的矩阵自伴；`0 < hbar`；`ρ : DensityOperator d`。"
+        ],
+        "name": "DMVN.unitary_evolution_invariance",
+        "proof_type_en": "Theorem: prove `U(t)=exp(-i t H/ℏ)` is unitary, use invariance of the characteristic polynomial under similarity to get equal eigenvalues, then derive invariant purity and entropy.",
+        "proof_type_zh": "定理：证明 `U(t)=exp(-i t H/ℏ)` 为酉矩阵，用特征多项式相似不变性得到本征值不变，再推出纯度与熵不变。",
+        "relation_relevant": true,
+        "signature": "(C : PhysicalConstants) (H : Hamiltonian d) (hbar t : ℝ) (_hhbar : 0 < hbar) (ρ : DensityOperator d) : eigenvalues ρ(t) = eigenvalues ρ ∧ purity ρ(t) = purity ρ ∧ entropy ρ(t) = entropy ρ"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Dimension parameter; the main theorem and entropy bounds/maximizer theorem require `0 < d`; witnesses use `d = 2`.",
+        "constraint_zh": "维度参数，主定理与熵界/最大熵定理要求 `0 < d`；见证用 `d = 2`。",
+        "name": "d",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Matrix self-adjoint, positive semidefinite, trace one; these conditions are explicit structure fields.",
+        "constraint_zh": "矩阵自伴、半正定、迹为 1；这些条件由结构字段显式给出。",
+        "name": "ρ",
+        "type": "DensityOperator d"
+      },
+      {
+        "constraint_en": "Supplies the positive Boltzmann constant `C.kB > 0`; the remaining physical-constant fields follow the kernel definition.",
+        "constraint_zh": "提供正 Boltzmann 常量 `C.kB > 0`；其余物理常量字段与 kernel 定义一致。",
+        "name": "C",
+        "type": "ChemLean.Kernel.PhysicalConstants"
+      },
+      {
+        "constraint_en": "The matrix is self-adjoint (`H.isHermitian`); used to define `U(t)=exp(-i t H/ℏ)`.",
+        "constraint_zh": "矩阵自伴（`H.isHermitian`）；用于定义 `U(t)=exp(-i t H/ℏ)`。",
+        "name": "H",
+        "type": "Hamiltonian d"
+      },
+      {
+        "constraint_en": "The evolution theorem requires `0 < hbar`; `t/hbar` is dimensionless.",
+        "constraint_zh": "在演化定理中要求 `0 < hbar`；`t/hbar` 无量纲。",
+        "name": "hbar",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Arbitrary real time parameter; uses action units consistent with `hbar`.",
+        "constraint_zh": "任意实时间参数；与 `hbar` 采用一致的作用量单位。",
+        "name": "t",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Observable matrix; the real-expectation theorem `expectation_eq_ofReal_re` explicitly requires `A.IsHermitian`.",
+        "constraint_zh": "可观测量矩阵；在实期望值定理 `expectation_eq_ofReal_re` 中显式要求 `A.IsHermitian`。",
+        "name": "A",
+        "type": "CMatrix d"
+      }
+    ],
+    "units_conventions_en": "Matrix entries use one common convention; density operators have trace one (dimensionless), and eigenvalues, purity, and probabilities are dimensionless. The von Neumann entropy is measured in natural-logarithm nats and multiplied by `C.kB`, with `C.kB` the kernel `PhysicalConstants.kB`. Hamiltonians use energy units, `t/ℏ` is dimensionless, and `ℏ` and `t` use consistent action/time units.",
+    "units_conventions_zh": "矩阵元使用同一约定单位；密度算符迹为 1（无量纲），本征值/纯度/概率均为无量纲量。von Neumann 熵以自然对数 nats 计并乘以 `C.kB`；`C.kB` 取 kernel `PhysicalConstants.kB`。Hamilton 量取能量单位，`t/ℏ` 取无量纲，`ℏ` 与 `t` 使用一致的作用量/时间单位。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "DMVN.main_theorem",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "DMVN.CMatrix",
+    "DMVN.CVector",
+    "DMVN.DensityOperator",
+    "DMVN.expectation",
+    "DMVN.expectationReal",
+    "DMVN.inner",
+    "DMVN.IsNormalized",
+    "DMVN.pureStateMatrix",
+    "DMVN.IsPure",
+    "DMVN.IsMixed",
+    "DMVN.purity",
+    "DMVN.eigenvalues",
+    "DMVN.eigenvectorUnitary",
+    "DMVN.vonNeumannEntropy",
+    "DMVN.matrixLog",
+    "DMVN.logDensity",
+    "DMVN.Hamiltonian",
+    "DMVN.evolutionGenerator",
+    "DMVN.evolutionOperator",
+    "DMVN.unitaryConjugate",
+    "DMVN.evolutionDensity",
+    "DMVN.mkPureDensity"
+  ],
+  "relation_relevant_results": [
+    "DMVN.main_theorem",
+    "DMVN.spectral_data",
+    "DMVN.spectral_decomposition_sum",
+    "DMVN.purity_eq_one_iff_isPure",
+    "DMVN.isPure_iff_exists_normalized_pureState",
+    "DMVN.isMixed_iff_purity_lt_one",
+    "DMVN.entropy_nonneg",
+    "DMVN.entropy_le_max",
+    "DMVN.entropy_eq_zero_iff_pure",
+    "DMVN.entropy_eq_max_iff",
+    "DMVN.vonNeumannEntropy_eq_trace_log",
+    "DMVN.unitary_evolution_invariance"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build_all.sh",
+      "./check.sh Check.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed with no `sorry`/`admit`/custom axiom; `#print axioms DMVN.main_theorem` and the key spectral, purity, entropy, unitary-evolution, and witness theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "本地逐文件编译通过，无 `sorry`/`admit`/自定义公理；`#print axioms DMVN.main_theorem` 及关键谱、纯度、熵、酉演化和见证定理仅依赖 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "42c78137a844cf22e209ec1953e9edc69bc8ee111262f7e0d50cdfc4f2820a66",
+  "theory_no": "TH-000195",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
