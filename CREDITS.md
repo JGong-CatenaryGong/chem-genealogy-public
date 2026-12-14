@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `c0fdb178a32965d5d9a4a38fc1e34c3620374a57`
-- Generated from commit date: `2026-12-15T00:27:26+08:00`
-- Theories: 250
-- Accepted submissions: 204
+- Source commit: `96f3a60516f215fa67494c2d27bb3154018ea2be`
+- Generated from commit date: `2026-12-15T00:27:46+08:00`
+- Theories: 251
+- Accepted submissions: 205
 - Accepted relation packages: 93
 
 ## Trust and verification
@@ -1738,6 +1738,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_2770ad891f6a1dd5b34087c8` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode unknown` | mismatch |
+
+### TH-000197 · 独立二次自由度的经典能量均分
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ef364cc53a33bb75788e850d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 
 ### TH-000202 · 可逆一阶反应弛豫
 
