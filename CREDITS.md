@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5b1e736ec72d7494555ac52eef03a5787ad20772`
-- Generated from commit date: `2026-12-14T17:54:26+08:00`
-- Theories: 242
-- Accepted submissions: 196
+- Source commit: `503e0e8e61782103ece3ac0038a58ef11c57640a`
+- Generated from commit date: `2026-12-14T17:54:46+08:00`
+- Theories: 243
+- Accepted submissions: 197
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1693,6 +1693,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_b41e64e91b6ee7009179b6ad` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `step-5` | `deepseek-harness unknown` | mismatch |
+
+### TH-000203 · 二阶积分速率方程与半衰期
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2522e7fc392f7d2dce65bfa7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `step-5` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000206 · 弱一元酸物种分布与缓冲容量
 
