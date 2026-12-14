@@ -1,0 +1,243 @@
+{
+  "theory_no": "TH-000206",
+  "theory_version": 1,
+  "statement_hash": "7550ea485745b4d0acae9eff56a024d3c68b3989102212b10ada177793f093c8",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片假定理想活度；形式化把活度系数取为 1，直接以摩尔浓度代入 $K_a$、$K_w$ 与电荷平衡。温度固定，$K_a$ 与 $K_w$ 视为常数。",
+      "description_en": "The card assumes ideal activities; the formalisation sets activity coefficients to 1 and substitutes molar concentrations directly into $K_a$, $K_w$, and the charge balance. Temperature is fixed, and $K_a$ and $K_w$ are treated as constants.",
+      "affected_results": [
+        "BUFFER.speciation",
+        "BUFFER.bufferIndex_derivative",
+        "BUFFER.bufferIndex_pos"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "物种分布唯一性需要 $[HA]>0$ 与 $[A^-]>0$；卡片只在 $\\beta$ 的正性陈述中明确写出 $h,C_a,K_a,K_w>0$，未单独列出物种浓度正性。形式化把它们作为 `speciation` 的显式假设。",
+      "description_en": "Speciation uniqueness requires $[HA]>0$ and $[A^-]>0$; the card explicitly states $h,C_a,K_a,K_w>0$ only in the positivity statement for $\\beta$, not separately for the species concentrations. The formalisation makes them explicit hypotheses of `speciation`.",
+      "affected_results": [
+        "BUFFER.speciation"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "电荷平衡只含 $H^+$、$OH^-$、$A^-$ 与净强碱浓度 $b$；形式化把 $b$ 定义为 $[A^-]+[OH^-]-[H^+]$，不含其他离子或络合物。卡片没有逐一列举所有离子，这是模型边界。",
+      "description_en": "The charge balance contains only $H^+$, $OH^-$, $A^-$, and the net strong-base concentration $b$; the formalisation defines $b$ as $[A^-]+[OH^-]-[H^+]$, with no other ions or complexes. The card does not enumerate every ion, so this is a model boundary.",
+      "affected_results": [
+        "BUFFER.strongBase_derivative",
+        "BUFFER.bufferIndex_derivative"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片定义 $pH=-\\log_{10}(h/c^\\circ)$，但没有显式写出其逆 $h=c^\\circ10^{-pH}$。形式化定义 `hOfPH` 并证明 `pH_hOfPH`、`hOfPH_pH`，再把 $db/dpH$ 实现为 $p\\mapsto b(hOfPH p)$ 的导数；因此主定理不是对 $b$ 关于 $h$ 的导数冒充 $db/dpH$。",
+      "description_en": "The card defines $pH=-\\log_{10}(h/c^\\circ)$ but does not explicitly write its inverse $h=c^\\circ10^{-pH}$. The formalisation defines `hOfPH` and proves `pH_hOfPH` and `hOfPH_pH`, then implements $db/dpH$ as the derivative of $p\\mapsto b(hOfPH p)$; thus the primary theorem does not pass off a derivative with respect to $h$ as $db/dpH$.",
+      "affected_results": [
+        "BUFFER.bufferIndex_derivative",
+        "BUFFER.dh_dpH"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "$K_a$ 按 $h[A^-]/[HA]$ 取 mol/L 单位，$K_w$ 取 mol²/L²（M²），$\\beta$ 取 mol/L per pH unit。卡片给出摩尔浓度与 M² 的说明，但未逐一标注所有数值单位；形式化在 interface 与 units conventions 中固定这些约定。",
+      "description_en": "$K_a$ is in mol/L according to $h[A^-]/[HA]$, $K_w$ is in mol²/L² (M²), and $\\beta$ is in mol/L per pH unit. The card states molarity and M² but does not annotate every numerical unit; the formalisation fixes these conventions in the interface and units conventions.",
+      "affected_results": [
+        "BUFFER.bufferIndex",
+        "BUFFER.bufferIndex_derivative",
+        "BUFFER.bufferIndex_pos"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片“完整 $\\beta$ 的全局最大值不必位于 $pK_a$”被形式化为存在性命题：存在正参数与 $h\\ne K_a$ 使 $\\beta(h)>\\beta(K_a)$。形式化不声称全局最大值的位置、唯一性或存在性；具体见证取 $C_a=1,K_a=1,K_w=10^{-14},h=2$。",
+      "description_en": "The card's statement that the global maximum of the full $\\beta$ need not be at $pK_a$ is formalised as an existential: there exist positive parameters and $h\\ne K_a$ with $\\beta(h)>\\beta(K_a)$. The formalisation does not claim the location, uniqueness, or existence of a global maximum; the concrete witness is $C_a=1,K_a=1,K_w=10^{-14},h=2$.",
+      "affected_results": [
+        "BUFFER.bufferIndex_max_not_at_pKa"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "premise_gaps_note_zh": "`premise_gaps` 只记录数学/物理推导缺失或需显式化的前提：理想活度、物种浓度正性、电荷平衡的离子范围、pH 逆坐标的定义选择、单位约定，以及“全局最大值不必在 pK_a”的存在性解释。没有把文献、DOI、作者或历史出处写入 `premise_gaps`。",
+  "premise_gaps_note_en": "`premise_gaps` records only mathematical/physical premises that are missing or need to be made explicit: ideal activities, positivity of species concentrations, the ion scope of charge balance, the definitional choice of the inverse pH coordinate, unit conventions, and the existential reading of “the global maximum need not be at pK_a”. No bibliographic source, DOI, author, or historical attribution is recorded in `premise_gaps`.",
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "BUFFER.bufferIndex_derivative",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`Ca > 0`、`Ka > 0`、`Kw > 0`（假设 A3）。",
+      "`p` 为任意实数，`h = hOfPH p = c° 10^{-p} > 0`（假设 A4）。",
+      "求导时固定 `Ca`、`Ka`、`Kw`（假设 A5）。",
+      "`hOfPH` 与 `pH` 互逆，故 `h=hOfPH p` 是合法的 pH 坐标（假设 A4）。"
+    ],
+    "assumptions_en": [
+      "`Ca > 0`, `Ka > 0`, `Kw > 0` (assumption A3).",
+      "`p` is arbitrary and `h = hOfPH p = c° 10^{-p} > 0` (assumption A4).",
+      "`Ca`, `Ka`, and `Kw` are fixed under differentiation (assumption A5).",
+      "`hOfPH` and `pH` are mutually inverse, so `h = hOfPH p` is a legitimate pH coordinate (assumption A4)."
+    ],
+    "summary_zh": "主定理证明在 pH 坐标中 $d b(h(p))/dp$ 等于 $\\beta(h)=\\ln10\\,(C_aK_ah/(K_a+h)^2+h+K_w/h)$。它使用已证明的 $db/dh$ 与 $dh/dpH$ 做链式法则，不是把 $\\beta$ 的公式直接定义为导数。",
+    "summary_en": "The primary theorem proves that in the pH coordinate $d b(h(p))/dp$ equals $\\beta(h)=\\ln10\\,(C_aK_ah/(K_a+h)^2+h+K_w/h)$. It uses the proved $db/dh$ and $dh/dpH$ in the chain rule; it does not merely define $\\beta$ to be the derivative."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "物种分布为 $[A^-]=C_aK_a/(K_a+h)$ 及 $[HA]=C_ah/(K_a+h)$。",
+      "card_statement_en": "Speciation is $[A^-]=C_aK_a/(K_a+h)$ and $[HA]=C_ah/(K_a+h)$.",
+      "lean_declaration": "BUFFER.speciation",
+      "mapping_zh": "`BUFFER.speciation` 从 `Ca = HA + A` 与 `Ka = h * A / HA` 解出 `A = anionConc Ca Ka h`、`HA = acidConc Ca Ka h`，其中 `anionConc` 与 `acidConc` 正是卡片的两条物种分布公式。",
+      "mapping_en": "`BUFFER.speciation` solves `Ca = HA + A` and `Ka = h * A / HA` for `A = anionConc Ca Ka h` and `HA = acidConc Ca Ka h`; `anionConc` and `acidConc` are exactly the card's two speciation formulas."
+    },
+    {
+      "card_statement_zh": "令 $K_w=h[OH^-]$ 以 $\\mathrm{M^2}$ 计。",
+      "card_statement_en": "Let $K_w=h[OH^-]$ in $\\mathrm{M^2}$.",
+      "lean_declaration": "BUFFER.hydroxideConc_relation",
+      "mapping_zh": "`BUFFER.hydroxideConc Kw h = Kw/h`，且 `hydroxideConc_relation` 证明在 `h ≠ 0` 时 `h * hydroxideConc Kw h = Kw`。",
+      "mapping_en": "`BUFFER.hydroxideConc Kw h = Kw/h`, and `hydroxideConc_relation` proves `h * hydroxideConc Kw h = Kw` for `h ≠ 0`."
+    },
+    {
+      "card_statement_zh": "若 $b$ 为以摩尔浓度计的净强碱浓度，电荷平衡给出 $b(h)=C_aK_a/(K_a+h)+K_w/h-h$。",
+      "card_statement_en": "If $b$ is the net strong-base concentration in molarity, charge balance gives $b(h)=C_aK_a/(K_a+h)+K_w/h-h$.",
+      "lean_declaration": "BUFFER.strongBaseConc",
+      "mapping_zh": "`BUFFER.strongBaseConc Ca Ka Kw h` 定义为 `anionConc Ca Ka h + hydroxideConc Kw h - h`，展开即 $C_aK_a/(K_a+h)+K_w/h-h$。",
+      "mapping_en": "`BUFFER.strongBaseConc Ca Ka Kw h` is defined as `anionConc Ca Ka h + hydroxideConc Kw h - h`, which unfolds to $C_aK_a/(K_a+h)+K_w/h-h$."
+    },
+    {
+      "card_statement_zh": "定义 $pH=-\\log_{10}(h/c^\\circ)$ 及标准浓度 $c^\\circ=1\\,\\mathrm M$。",
+      "card_statement_en": "Define $pH=-\\log_{10}(h/c^\\circ)$ with standard concentration $c^\\circ=1\\,\\mathrm M$.",
+      "lean_declaration": "BUFFER.pH_eq_neg_logb",
+      "mapping_zh": "`BUFFER.pH h = -Real.log (h/standardConcentration)/logTen`，`pH_eq_neg_logb` 把它改写为 `-Real.logb 10 (h/standardConcentration)`；`standardConcentration = 1`。",
+      "mapping_en": "`BUFFER.pH h = -Real.log (h/standardConcentration)/logTen`, and `pH_eq_neg_logb` rewrites it as `-Real.logb 10 (h/standardConcentration)`; `standardConcentration = 1`."
+    },
+    {
+      "card_statement_zh": "缓冲指数 $\\beta=db/dpH$ 为 $\\beta=\\ln10\\,[C_aK_ah/(K_a+h)^2+h+K_w/h]$。",
+      "card_statement_en": "The buffer index $\\beta=db/dpH$ is $\\beta=\\ln10\\,[C_aK_ah/(K_a+h)^2+h+K_w/h]$.",
+      "lean_declaration": "BUFFER.bufferIndex_derivative",
+      "mapping_zh": "主定理 `bufferIndex_derivative` 证明 `deriv (fun q => strongBaseConc Ca Ka Kw (hOfPH q)) p = bufferIndex Ca Ka Kw (hOfPH p)`；`hOfPH` 是 pH 的逆坐标，因此这正是 $db/dpH$。",
+      "mapping_en": "The primary theorem `bufferIndex_derivative` proves `deriv (fun q => strongBaseConc Ca Ka Kw (hOfPH q)) p = bufferIndex Ca Ka Kw (hOfPH p)`; `hOfPH` is the inverse pH coordinate, so this is exactly $db/dpH$."
+    },
+    {
+      "card_statement_zh": "这可由 $db/dh=-C_aK_a/(K_a+h)^2-K_w/h^2-1$ 及 $dh/dpH=-h\\ln10$ 导出。",
+      "card_statement_en": "This follows from $db/dh=-C_aK_a/(K_a+h)^2-K_w/h^2-1$ and $dh/dpH=-h\\ln10$.",
+      "lean_declaration": "BUFFER.strongBase_derivative",
+      "mapping_zh": "`strongBase_derivative` 证明 `deriv (fun x => strongBaseConc Ca Ka Kw x) h = -(Ca*Ka/(Ka+h)^2) - Kw/h^2 - 1`；`dh_dpH` 证明 `deriv hOfPH p = -logTen * hOfPH p`。",
+      "mapping_en": "`strongBase_derivative` proves `deriv (fun x => strongBaseConc Ca Ka Kw x) h = -(Ca*Ka/(Ka+h)^2) - Kw/h^2 - 1`, and `dh_dpH` proves `deriv hOfPH p = -logTen * hOfPH p`."
+    },
+    {
+      "card_statement_zh": "当 $h,C_a,K_a,K_w>0$ 时，$\\beta$ 各项均为正。",
+      "card_statement_en": "Every term of $\\beta$ is positive for $h,C_a,K_a,K_w>0$.",
+      "lean_declaration": "BUFFER.bufferIndex_pos",
+      "mapping_zh": "`bufferIndex_pos` 把 `bufferIndex` 分解为 `acidContribution` 与 `waterContribution`，并证明二者都严格为正，因此总和 `β > 0`。",
+      "mapping_en": "`bufferIndex_pos` decomposes `bufferIndex` into `acidContribution` and `waterContribution`, proves both strictly positive, and concludes `β > 0`."
+    },
+    {
+      "card_statement_zh": "仅酸项在 $h=K_a$ 时取得最大值 $\\ln10\\,C_a/4$。",
+      "card_statement_en": "The acid-specific term alone has maximum $\\ln10\\,C_a/4$ at $h=K_a$.",
+      "lean_declaration": "BUFFER.acidContribution_max",
+      "mapping_zh": "`acidContribution_max` 证明 `acidContribution Ca Ka Ka = logTen*(Ca/4)`，并且对所有 `h > 0`、`h ≠ Ka`，`acidContribution Ca Ka h < logTen*(Ca/4)`。",
+      "mapping_en": "`acidContribution_max` proves `acidContribution Ca Ka Ka = logTen*(Ca/4)` and, for every `h > 0` with `h ≠ Ka`, `acidContribution Ca Ka h < logTen*(Ca/4)`."
+    },
+    {
+      "card_statement_zh": "完整 $\\beta$ 还含强酸和强碱区域的水项，故其全局最大值不必位于 $pK_a$。",
+      "card_statement_en": "The full $\\beta$ also contains strong-acid and strong-base water terms, so its global maximum need not be at $pK_a$.",
+      "lean_declaration": "BUFFER.bufferIndex_max_not_at_pKa",
+      "mapping_zh": "`bufferIndex_max_not_at_pKa` 给出存在性见证 `Ca=1, Ka=1, Kw=10⁻¹⁴, h=2`，并证明 `bufferIndex 1 1 Kw 1 < bufferIndex 1 1 Kw 2`；这正是“最大值不必在 $pK_a$”的存在性形式。",
+      "mapping_en": "`bufferIndex_max_not_at_pKa` gives the existential witness `Ca=1, Ka=1, Kw=10⁻¹⁴, h=2` and proves `bufferIndex 1 1 Kw 1 < bufferIndex 1 1 Kw 2`, which is the existential form of “the maximum need not be at $pK_a$”."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "BUFFER.speciation_witness",
+      "kind": "concrete_instance",
+      "detail_zh": "取 `Ca = Ka = h = 1`，直接计算得 `anionConc 1 1 1 = 1/2` 与 `acidConc 1 1 1 = 1/2`；这不是定义展开，而是物种分布公式的数值代入。",
+      "detail_en": "With `Ca = Ka = h = 1`, direct computation gives `anionConc 1 1 1 = 1/2` and `acidConc 1 1 1 = 1/2`; this is a numerical substitution into the speciation formulas, not a definitional unfolding."
+    },
+    {
+      "check": "BUFFER.bufferIndex_value_at_one",
+      "kind": "concrete_value",
+      "detail_zh": "取 `Ca = Ka = 1`、`Kw = 10⁻¹⁴`、`h = 1`，得到 `β(1) = ln10 (1/4 + 1 + 10⁻¹⁴)`；该等式验证了缓冲指数公式的具体数值。",
+      "detail_en": "With `Ca = Ka = 1`, `Kw = 10⁻¹⁴`, and `h = 1`, one obtains `β(1) = ln10 (1/4 + 1 + 10⁻¹⁴)`; the identity checks a concrete numerical value of the buffer-index formula."
+    },
+    {
+      "check": "BUFFER.bufferIndex_witness_pos",
+      "kind": "positivity_instance",
+      "detail_zh": "同一具体实例满足 `0 < bufferIndex 1 1 10⁻¹⁴ 1`，说明 `bufferIndex_pos` 的前提可同时满足，定理不是空真。",
+      "detail_en": "The same concrete instance satisfies `0 < bufferIndex 1 1 10⁻¹⁴ 1`, showing that the hypotheses of `bufferIndex_pos` are simultaneously satisfiable and the theorem is not vacuous."
+    },
+    {
+      "check": "BUFFER.bufferIndex_derivative_witness",
+      "kind": "concrete_instance",
+      "detail_zh": "在 `p = 0`（对应 `h = 1`）处，主定理给出 `deriv (fun p => strongBaseConc 1 1 10⁻¹⁴ (hOfPH p)) 0 = bufferIndex 1 1 10⁻¹⁴ 1`；这是主定理的非空实例。",
+      "detail_en": "At `p = 0` (corresponding to `h = 1`), the primary theorem gives `deriv (fun p => strongBaseConc 1 1 10⁻¹⁴ (hOfPH p)) 0 = bufferIndex 1 1 10⁻¹⁴ 1`; this is a nonempty instance of the primary theorem."
+    },
+    {
+      "check": "BUFFER.bufferIndex_max_not_at_pKa",
+      "kind": "existential_witness",
+      "detail_zh": "该定理本身给出正参数与 `h ≠ Ka` 的存在性见证，证明“全局最大值不必在 pK_a”不是空洞陈述。",
+      "detail_en": "The theorem itself supplies a positive-parameter witness with `h ≠ Ka`, showing that “the global maximum need not be at pK_a” is not vacuous."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "topic_zh": "pH 的 log₁₀ 表示",
+      "topic_en": "log₁₀ representation of pH",
+      "decision_zh": "`pH` 用 `-Real.log (h/c°)/logTen` 定义，而不是直接用 `Real.logb`，以便使用 Mathlib 的 `Real.hasDerivAt_log`；`pH_eq_neg_logb` 证明它与 `-Real.logb 10 (h/c°)` 相同。",
+      "decision_en": "`pH` is defined as `-Real.log (h/c°)/logTen` rather than directly with `Real.logb`, so that Mathlib's `Real.hasDerivAt_log` applies; `pH_eq_neg_logb` proves it equals `-Real.logb 10 (h/c°)`."
+    },
+    {
+      "topic_zh": "β 与 db/dpH 的关系",
+      "topic_en": "Relation between β and db/dpH",
+      "decision_zh": "`bufferIndex` 先按卡片公式定义；主定理 `bufferIndex_derivative` 再证明它是 `b∘hOfPH` 的导数。这样避免了把待证等式偷藏进定义。",
+      "decision_en": "`bufferIndex` is first defined by the card's formula; the primary theorem `bufferIndex_derivative` then proves it is the derivative of `b∘hOfPH`. This avoids hiding the desired identity in a definition."
+    },
+    {
+      "topic_zh": "酸项最大值的代数来源",
+      "topic_en": "Algebraic source of the acid-term maximum",
+      "decision_zh": "酸项上界由 `4 K_a h ≤ (K_a+h)^2`（等价于 `(K_a-h)^2 ≥ 0`）得到；等号条件 `h=K_a` 由平方为零推出。",
+      "decision_en": "The acid-term upper bound follows from `4 K_a h ≤ (K_a+h)^2` (equivalent to `(K_a-h)^2 ≥ 0`); the equality case `h=K_a` follows from the square being zero."
+    }
+  ],
+  "units_conventions": [
+    {
+      "quantity_zh": "浓度 $h, C_a, [HA], [A^-], K_a$",
+      "quantity_en": "Concentrations $h, C_a, [HA], [A^-], K_a$",
+      "unit_zh": "mol/L；所有数值按摩尔浓度解释。",
+      "unit_en": "mol/L; all numerical values are read as molar concentrations."
+    },
+    {
+      "quantity_zh": "水的离子积 $K_w$",
+      "quantity_en": "Water ion product $K_w$",
+      "unit_zh": "mol²/L²（M²）。",
+      "unit_en": "mol²/L² (M²)."
+    },
+    {
+      "quantity_zh": "pH 与 $pK_a$",
+      "quantity_en": "pH and $pK_a$",
+      "unit_zh": "无量纲；标准浓度 $c^\\circ=1\\,\\mathrm{M}$。",
+      "unit_en": "Dimensionless; standard concentration $c^\\circ=1\\,\\mathrm{M}$."
+    },
+    {
+      "quantity_zh": "缓冲指数 $\\beta$",
+      "quantity_en": "Buffer index $\\beta$",
+      "unit_zh": "mol/L per pH unit。",
+      "unit_en": "mol/L per pH unit."
+    }
+  ],
+  "limitations": [
+    {
+      "limitation_zh": "只覆盖理想活度、单一温度、单一分析浓度与一种一元酸；不包含活度系数修正、温度依赖、多质子酸、其他离子或络合物。",
+      "limitation_en": "Only ideal activities, a single temperature, a single analytical concentration, and one monoprotic acid are covered; activity-coefficient corrections, temperature dependence, polyprotic acids, other ions, and complexes are excluded."
+    },
+    {
+      "limitation_zh": "不声称完整 `β` 全局最大值的位置、唯一性或存在性；只证明正性、酸项最大值与“最大值不必在 pK_a”的存在性见证。",
+      "limitation_en": "No claim is made about the location, uniqueness, or existence of a global maximum of the full `β`; only positivity, the acid-term maximum, and an existential witness that the maximum need not be at `pK_a` are proved."
+    }
+  ],
+  "bridge_targets": []
+}

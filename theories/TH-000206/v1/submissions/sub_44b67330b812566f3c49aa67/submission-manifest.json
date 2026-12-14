@@ -1,0 +1,729 @@
+{
+  "abbreviation": "BUFFER",
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-v4.1-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_log": "logs/axioms_audit.log",
+    "audit_result_en": "All 22 audited declarations (main theorems, auxiliary theorems, speciation, and concrete examples) depend only on `[propext, Classical.choice, Quot.sound]`; no project-defined axiom occurs.",
+    "audit_result_zh": "全部 22 个被审计声明（主定理、辅助定理、物种分布与具体实例）只依赖 `[propext, Classical.choice, Quot.sound]`；未出现项目自定义公理。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom",
+      "full Mathlib import"
+    ],
+    "scan_log": "logs/forbidden_scan.log"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "BUFFER.standardConcentration_pos",
+      "BUFFER.standardConcentration_ne_zero",
+      "BUFFER.logTen_pos",
+      "BUFFER.logTen_ne_zero",
+      "BUFFER.pH_eq_neg_logb",
+      "BUFFER.pKa_eq_neg_logb",
+      "BUFFER.pH_at_pKa",
+      "BUFFER.bufferIndex_eq_contributions",
+      "BUFFER.hydroxideConc_relation",
+      "BUFFER.anionConc_add_acidConc",
+      "BUFFER.equilibrium_relation",
+      "BUFFER.speciation_ratio",
+      "BUFFER.speciation_unique_aux",
+      "BUFFER.speciation_satisfies",
+      "BUFFER.speciation_half_at_pKa",
+      "BUFFER.hOfPH_pos",
+      "BUFFER.hOfPH_ne_zero",
+      "BUFFER.pH_hOfPH",
+      "BUFFER.hOfPH_pH",
+      "BUFFER.pH_hasDerivAt",
+      "BUFFER.deriv_pH",
+      "BUFFER.hOfPH_hasDerivAt",
+      "BUFFER.deriv_hOfPH",
+      "BUFFER.strongBaseConc_hasDerivAt",
+      "BUFFER.deriv_strongBaseConc",
+      "BUFFER.bufferIndex_eq_deriv_aux",
+      "BUFFER.acidTerm_pos",
+      "BUFFER.waterTerm_pos",
+      "BUFFER.acidContribution_pos",
+      "BUFFER.waterContribution_pos",
+      "BUFFER.bufferIndex_pos_aux",
+      "BUFFER.acidTerm_le_quarter",
+      "BUFFER.acidTerm_eq_quarter_iff",
+      "BUFFER.acidTerm_lt_quarter_of_ne",
+      "BUFFER.acidContribution_le_quarter_aux",
+      "BUFFER.acidContribution_eq_quarter_iff_aux",
+      "BUFFER.acidContribution_at_pKa",
+      "BUFFER.bufferIndex_at_pKa",
+      "BUFFER.bufferIndex_max_not_at_pKa_aux"
+    ],
+    "definitions": [
+      "BUFFER.concentrationConvention",
+      "BUFFER.pHConvention",
+      "BUFFER.bufferIndexConvention",
+      "BUFFER.standardConcentration",
+      "BUFFER.logTen",
+      "BUFFER.pH",
+      "BUFFER.hOfPH",
+      "BUFFER.pKa",
+      "BUFFER.anionConc",
+      "BUFFER.acidConc",
+      "BUFFER.hydroxideConc",
+      "BUFFER.strongBaseConc",
+      "BUFFER.acidTerm",
+      "BUFFER.waterTerm",
+      "BUFFER.bufferIndex",
+      "BUFFER.acidContribution",
+      "BUFFER.waterContribution"
+    ],
+    "main_theorems": [
+      "BUFFER.speciation",
+      "BUFFER.dpH_dh",
+      "BUFFER.dh_dpH",
+      "BUFFER.strongBase_derivative",
+      "BUFFER.bufferIndex_derivative",
+      "BUFFER.bufferIndex_pos",
+      "BUFFER.acidContribution_max",
+      "BUFFER.bufferIndex_max_not_at_pKa",
+      "BUFFER.speciation_at_pKa"
+    ],
+    "nontriviality_checks": [
+      "BUFFER.speciation_witness",
+      "BUFFER.bufferIndex_value_at_one",
+      "BUFFER.bufferIndex_witness_pos",
+      "BUFFER.bufferIndex_derivative_witness",
+      "BUFFER.bufferIndex_max_not_at_pKa"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Speciation.lean",
+    "Proofs/Derivative.lean",
+    "Proofs/Capacity.lean",
+    "Proofs/Examples.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The aqueous solution is ideal: activity coefficients are 1 and species activities are replaced by their molar concentrations; temperature is fixed, so $K_a$ and $K_w$ are constants.",
+        "statement_zh": "水溶液为理想溶液：活度系数取 1，物种活度用其摩尔浓度代替；温度固定，故 $K_a$ 与 $K_w$ 为常数。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The system contains one monoprotic acid $HA \\rightleftharpoons H^+ + A^-$; charge balance involves only $H^+$, $OH^-$, $A^-$, and the net strong-base concentration $b$, with no other ions.",
+        "statement_zh": "体系只含一种一元酸 $HA \\rightleftharpoons H^+ + A^-$；电荷平衡只涉及 $H^+$、$OH^-$、$A^-$ 与净强碱浓度 $b$，不含其他离子。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "In the positivity, maximum, and derivative statements, $h=[H^+]$, $C_a$, $K_a$, and $K_w$ are strictly positive; uniqueness of speciation also requires $[HA]$ and $[A^-]$ to be strictly positive.",
+        "statement_zh": "在正性、最大值与微分陈述中，$h=[H^+]$、$C_a$、$K_a$、$K_w$ 严格为正；物种分布的唯一性还要求 $[HA]$ 与 $[A^-]$ 严格为正。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "pH uses $pH=-\\log_{10}(h/c^\\circ)$ with standard concentration $c^\\circ=1\\,\\mathrm{M}$; equivalently $h=c^\\circ 10^{-pH}$. pH is dimensionless and $\\beta$ has units $\\mathrm{M\\,pH^{-1}}$.",
+        "statement_zh": "pH 采用 $pH=-\\log_{10}(h/c^\\circ)$，其中标准浓度 $c^\\circ=1\\,\\mathrm{M}$；等价地 $h=c^\\circ 10^{-pH}$。pH 无量纲，$\\beta$ 的单位为 $\\mathrm{M\\,pH^{-1}}$。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "Differentiation holds the analytical concentration $C_a$, the acid dissociation constant $K_a$, and the water ion product $K_w$ fixed; no implicit variation of temperature, activity coefficients, or $C_a$ is included.",
+        "statement_zh": "求导时固定分析浓度 $C_a$、酸解离常数 $K_a$ 与水的离子积 $K_w$；不对温度、活度系数或 $C_a$ 作隐式变化。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "BUFFER.concentrationConvention",
+        "reference_state_en": "Homogeneous ideal aqueous solution at fixed temperature; no standard-state temperature/pressure is used.",
+        "reference_state_zh": "固定温度下的均匀理想水溶液；不使用标准态温度/压力。",
+        "role_en": "Registers the unit convention for concentration variables: numerical values are read in mol/L, with reference to a homogeneous ideal aqueous solution at fixed temperature.",
+        "role_zh": "登记浓度变量的单位约定：数值按 mol/L 解释，参考态为固定温度下的均匀理想水溶液。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "BUFFER.pHConvention",
+        "reference_state_en": "Standard concentration $c^\\circ=1\\,\\mathrm{M}$.",
+        "reference_state_zh": "标准浓度 $c^\\circ=1\\,\\mathrm{M}$。",
+        "role_en": "Registers the pH convention: $pH=-\\log_{10}(h/c^\\circ)$ with $c^\\circ=1\\,\\mathrm{M}$; pH is dimensionless.",
+        "role_zh": "登记 pH 约定：$pH=-\\log_{10}(h/c^\\circ)$，$c^\\circ=1\\,\\mathrm{M}$，pH 无量纲。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "name": "BUFFER.bufferIndexConvention",
+        "reference_state_en": "No additional reference state; the derivative is taken in the pH coordinate.",
+        "reference_state_zh": "无额外参考态；导数在 pH 坐标中取。",
+        "role_en": "Registers the buffer-index convention: $\\beta=db/dpH$ at fixed $C_a,K_a,K_w$, in units $\\mathrm{M\\,pH^{-1}}$.",
+        "role_zh": "登记缓冲指数约定：$\\beta=db/dpH$，在固定 $C_a,K_a,K_w$ 下取值，单位 $\\mathrm{M\\,pH^{-1}}$。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "mol/L per pH unit.",
+        "units_zh": "mol/L per pH unit。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "BUFFER.standardConcentration",
+        "reference_state_en": "Standard-state concentration $1\\,\\mathrm{M}$.",
+        "reference_state_zh": "标准态浓度 $1\\,\\mathrm{M}$。",
+        "role_en": "Numerical part of the standard concentration $c^\\circ=1\\,\\mathrm{M}$, taken as $c^\\circ=1$.",
+        "role_zh": "标准浓度 $c^\\circ=1\\,\\mathrm{M}$ 的数值部分，取 $c^\\circ=1$。",
+        "signature": "ℝ",
+        "units_en": "mol/L (numerical value 1).",
+        "units_zh": "mol/L（数值为 1）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "BUFFER.logTen",
+        "reference_state_en": "None.",
+        "reference_state_zh": "无。",
+        "role_en": "The natural logarithm $\\ln 10$, used to write $\\log_{10}$ as $\\log/\\log 10$.",
+        "role_zh": "自然对数 $\\ln 10$，用于把 $\\log_{10}$ 写成 $\\log/\\log 10$。",
+        "signature": "ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "BUFFER.pH",
+        "reference_state_en": "Standard concentration $c^\\circ=1\\,\\mathrm{M}$.",
+        "reference_state_zh": "标准浓度 $c^\\circ=1\\,\\mathrm{M}$。",
+        "role_en": "$pH(h)=-\\log(h/c^\\circ)/\\log 10$; for $h>0$ this equals $-\\log_{10}(h/c^\\circ)$.",
+        "role_zh": "$pH(h)=-\\log(h/c^\\circ)/\\log 10$；当 $h>0$ 时等于 $-\\log_{10}(h/c^\\circ)$。",
+        "signature": "ℝ → ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "BUFFER.hOfPH",
+        "reference_state_en": "Standard concentration $c^\\circ=1\\,\\mathrm{M}$.",
+        "reference_state_zh": "标准浓度 $c^\\circ=1\\,\\mathrm{M}$。",
+        "role_en": "Inverse of the pH coordinate: $h(p)=c^\\circ\\exp(-\\log 10\\cdot p)=c^\\circ 10^{-p}$.",
+        "role_zh": "pH 坐标的逆：$h(p)=c^\\circ\\exp(-\\log 10\\cdot p)=c^\\circ 10^{-p}$。",
+        "signature": "ℝ → ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "BUFFER.pKa",
+        "reference_state_en": "No additional reference state.",
+        "reference_state_zh": "无额外参考态。",
+        "role_en": "$pK_a(K_a)=-\\log_{10}K_a$.",
+        "role_zh": "$pK_a(K_a)=-\\log_{10}K_a$。",
+        "signature": "ℝ → ℝ",
+        "units_en": "Dimensionless ($K_a$ numerical value in mol/L).",
+        "units_zh": "无量纲（$K_a$ 的数值以 mol/L 计）。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "BUFFER.anionConc",
+        "reference_state_en": "Ideal aqueous solution with fixed $C_a,K_a$.",
+        "reference_state_zh": "理想水溶液，固定 $C_a,K_a$。",
+        "role_en": "Conjugate-base speciation $[A^-]=C_aK_a/(K_a+h)$.",
+        "role_zh": "共轭碱物种分布 $[A^-]=C_aK_a/(K_a+h)$。",
+        "signature": "ℝ → ℝ → ℝ → ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "BUFFER.acidConc",
+        "reference_state_en": "Ideal aqueous solution with fixed $C_a,K_a$.",
+        "reference_state_zh": "理想水溶液，固定 $C_a,K_a$。",
+        "role_en": "Undissociated-acid speciation $[HA]=C_ah/(K_a+h)$.",
+        "role_zh": "未解离酸物种分布 $[HA]=C_ah/(K_a+h)$。",
+        "signature": "ℝ → ℝ → ℝ → ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "BUFFER.hydroxideConc",
+        "reference_state_en": "Fixed temperature and $K_w$.",
+        "reference_state_zh": "固定温度与 $K_w$。",
+        "role_en": "Water autoionisation gives $[OH^-]=K_w/h$.",
+        "role_zh": "水的自偶电离给出 $[OH^-]=K_w/h$。",
+        "signature": "ℝ → ℝ → ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "BUFFER.strongBaseConc",
+        "reference_state_en": "Ideal aqueous solution containing only the stated ions.",
+        "reference_state_zh": "理想水溶液；只含所声明的离子。",
+        "role_en": "Net strong-base concentration from charge balance $b(h)=[A^-]+[OH^-]-[H^+]=C_aK_a/(K_a+h)+K_w/h-h$.",
+        "role_zh": "电荷平衡的净强碱浓度 $b(h)=[A^-]+[OH^-]-[H^+]=C_aK_a/(K_a+h)+K_w/h-h$。",
+        "signature": "ℝ → ℝ → ℝ → ℝ → ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "BUFFER.acidTerm",
+        "reference_state_en": "Ideal aqueous solution with fixed $C_a,K_a$.",
+        "reference_state_zh": "理想水溶液，固定 $C_a,K_a$。",
+        "role_en": "Acid term of buffer capacity before $\\ln10$: $C_aK_ah/(K_a+h)^2$.",
+        "role_zh": "缓冲容量的酸项（未乘 $\\ln10$）：$C_aK_ah/(K_a+h)^2$。",
+        "signature": "ℝ → ℝ → ℝ → ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "BUFFER.waterTerm",
+        "reference_state_en": "Ideal aqueous solution with fixed $K_w$.",
+        "reference_state_zh": "理想水溶液，固定 $K_w$。",
+        "role_en": "Water and strong-acid/strong-base term before $\\ln10$: $h+K_w/h$.",
+        "role_zh": "水与强酸/强碱区域项（未乘 $\\ln10$）：$h+K_w/h$。",
+        "signature": "ℝ → ℝ → ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A5"
+        ],
+        "name": "BUFFER.bufferIndex",
+        "reference_state_en": "Derivative in the pH coordinate at fixed $C_a,K_a,K_w$.",
+        "reference_state_zh": "在 pH 坐标中求导，固定 $C_a,K_a,K_w$。",
+        "role_en": "Buffer index $\\beta=\\ln10\\,(C_aK_ah/(K_a+h)^2+h+K_w/h)$.",
+        "role_zh": "缓冲指数 $\\beta=\\ln10\\,(C_aK_ah/(K_a+h)^2+h+K_w/h)$。",
+        "signature": "ℝ → ℝ → ℝ → ℝ → ℝ",
+        "units_en": "mol/L per pH unit.",
+        "units_zh": "mol/L per pH unit。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "BUFFER.acidContribution",
+        "reference_state_en": "Fixed $C_a,K_a$.",
+        "reference_state_zh": "固定 $C_a,K_a$。",
+        "role_en": "Acid contribution to the buffer index $\\ln10\\,C_aK_ah/(K_a+h)^2$.",
+        "role_zh": "缓冲指数的酸贡献 $\\ln10\\,C_aK_ah/(K_a+h)^2$。",
+        "signature": "ℝ → ℝ → ℝ → ℝ",
+        "units_en": "mol/L per pH unit.",
+        "units_zh": "mol/L per pH unit。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "BUFFER.waterContribution",
+        "reference_state_en": "Fixed $K_w$.",
+        "reference_state_zh": "固定 $K_w$。",
+        "role_en": "Water/strong-acid-strong-base contribution to the buffer index $\\ln10\\,(h+K_w/h)$.",
+        "role_zh": "缓冲指数的水/强酸强碱贡献 $\\ln10\\,(h+K_w/h)$。",
+        "signature": "ℝ → ℝ → ℝ",
+        "units_en": "mol/L per pH unit.",
+        "units_zh": "mol/L per pH unit。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions_en": [
+          "`h > 0`, `Ka > 0`, `HA > 0`, `A > 0` (assumption A3).",
+          "Mass conservation `Ca = HA + A`.",
+          "Equilibrium relation `Ka = h * A / HA`."
+        ],
+        "explicit_assumptions_zh": [
+          "`h > 0`、`Ka > 0`、`HA > 0`、`A > 0`（假设 A3）。",
+          "质量守恒 `Ca = HA + A`。",
+          "平衡关系 `Ka = h * A / HA`。"
+        ],
+        "name": "BUFFER.speciation",
+        "proof_type_en": "Theorem (complete proof); eliminate $A$ or $HA$ using mass conservation and the equilibrium relation to obtain the unique speciation.",
+        "proof_type_zh": "定理（完整证明）；由质量守恒与平衡关系消去 $A$ 或 $HA$，解出唯一的物种分布。",
+        "relation_relevant": true,
+        "role_en": "Main result: exact speciation of a weak monoprotic acid.",
+        "role_zh": "主结果：弱一元酸的精确物种分布。",
+        "signature": "{Ca Ka h HA A : ℝ} (hh : 0 < h) (hKa : 0 < Ka) (hHA : 0 < HA) (hA : 0 < A) (hmass : Ca = HA + A) (heq : Ka = h * A / HA) : A = BUFFER.anionConc Ca Ka h ∧ HA = BUFFER.acidConc Ca Ka h",
+        "summary_en": "Under positive concentrations and the equilibrium relation, $[A^-]=C_aK_a/(K_a+h)$ and $[HA]=C_ah/(K_a+h)$, uniquely.",
+        "summary_zh": "在正浓度与平衡关系下，$[A^-]=C_aK_a/(K_a+h)$ 且 $[HA]=C_ah/(K_a+h)$，且该解唯一。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`h ≠ 0`; $c^\\circ=1>0$ (assumption A4)."
+        ],
+        "explicit_assumptions_zh": [
+          "`h ≠ 0`；$c^\\circ=1>0$（假设 A4）。"
+        ],
+        "name": "BUFFER.dpH_dh",
+        "proof_type_en": "Theorem (complete proof); chain rule applied to $\\log(h/c^\\circ)$.",
+        "proof_type_zh": "定理（完整证明）；对 $\\log(h/c^\\circ)$ 使用链式法则。",
+        "relation_relevant": true,
+        "role_en": "Main result: derivative of pH with respect to hydrogen-ion concentration.",
+        "role_zh": "主结果：pH 对氢离子浓度的导数。",
+        "signature": "(h : ℝ) (hh : h ≠ 0) : deriv BUFFER.pH h = -1 / (h * BUFFER.logTen)",
+        "summary_en": "$dpH/dh=-1/(h\\ln10)$.",
+        "summary_zh": "$dpH/dh=-1/(h\\ln10)$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "$c^\\circ=1>0$ (assumption A4)."
+        ],
+        "explicit_assumptions_zh": [
+          "$c^\\circ=1>0$（假设 A4）。"
+        ],
+        "name": "BUFFER.dh_dpH",
+        "proof_type_en": "Theorem (complete proof); differentiate $c^\\circ\\exp(-\\ln10\\cdot p)$.",
+        "proof_type_zh": "定理（完整证明）；对 $c^\\circ\\exp(-\\ln10\\cdot p)$ 求导。",
+        "relation_relevant": true,
+        "role_en": "Main result: derivative of hydrogen-ion concentration with respect to pH.",
+        "role_zh": "主结果：氢离子浓度对 pH 的导数。",
+        "signature": "(p : ℝ) : deriv BUFFER.hOfPH p = -BUFFER.logTen * BUFFER.hOfPH p",
+        "summary_en": "$dh/dpH=-h\\ln10$.",
+        "summary_zh": "$dh/dpH=-h\\ln10$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`h ≠ 0`, `Ka + h ≠ 0`; the positive-parameter case is supplied by assumption A3."
+        ],
+        "explicit_assumptions_zh": [
+          "`h ≠ 0`、`Ka + h ≠ 0`；正参数情形由假设 A3 保证。"
+        ],
+        "name": "BUFFER.strongBase_derivative",
+        "proof_type_en": "Theorem (complete proof); differentiate $C_aK_a/(K_a+h)$, $K_w/h$, and $-h$ separately.",
+        "proof_type_zh": "定理（完整证明）；对 $C_aK_a/(K_a+h)$、$K_w/h$ 与 $-h$ 分别求导。",
+        "relation_relevant": true,
+        "role_en": "Main result: derivative of the charge-balance function, $db/dh$.",
+        "role_zh": "主结果：电荷平衡函数的导数 $db/dh$。",
+        "signature": "(Ca Ka Kw h : ℝ) (hh : h ≠ 0) (hden : Ka + h ≠ 0) : deriv (fun x => BUFFER.strongBaseConc Ca Ka Kw x) h = -(Ca * Ka / (Ka + h) ^ 2) - Kw / h ^ 2 - 1",
+        "summary_en": "$db/dh=-C_aK_a/(K_a+h)^2-K_w/h^2-1$.",
+        "summary_zh": "$db/dh=-C_aK_a/(K_a+h)^2-K_w/h^2-1$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Ca > 0`, `Ka > 0`, `Kw > 0` (assumption A3).",
+          "`p` is arbitrary and `h = hOfPH p > 0` (assumption A4).",
+          "`Ca`, `Ka`, `Kw` are fixed (assumption A5)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Ca > 0`、`Ka > 0`、`Kw > 0`（假设 A3）。",
+          "`p` 为任意实数，`h = hOfPH p > 0`（假设 A4）。",
+          "固定 `Ca`、`Ka`、`Kw`（假设 A5）。"
+        ],
+        "name": "BUFFER.bufferIndex_derivative",
+        "proof_type_en": "Theorem (complete proof, primary theorem); chain rule $db/dpH=(db/dh)(dh/dpH)$, followed by simplification with $h=c^\\circ10^{-p}$.",
+        "proof_type_zh": "定理（完整证明，主定理）；链式法则 $db/dpH=(db/dh)(dh/dpH)$，再用 $h=c^\\circ10^{-p}$ 化简。",
+        "relation_relevant": true,
+        "role_en": "Primary result: the buffer index equals $db/dpH$.",
+        "role_zh": "主结果：缓冲指数等于 $db/dpH$。",
+        "signature": "(Ca Ka Kw p : ℝ) (hCa : 0 < Ca) (hKa : 0 < Ka) (hKw : 0 < Kw) : deriv (fun q => BUFFER.strongBaseConc Ca Ka Kw (BUFFER.hOfPH q)) p = BUFFER.bufferIndex Ca Ka Kw (BUFFER.hOfPH p)",
+        "summary_en": "In the pH coordinate, $d b(h(p))/dp=\\ln10\\,(C_aK_ah/(K_a+h)^2+h+K_w/h)=\\beta(h)$.",
+        "summary_zh": "在 pH 坐标中，$d b(h(p))/dp=\\ln10\\,(C_aK_ah/(K_a+h)^2+h+K_w/h)=\\beta(h)$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Ca > 0`, `Ka > 0`, `Kw > 0`, `h > 0` (assumption A3)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Ca > 0`、`Ka > 0`、`Kw > 0`、`h > 0`（假设 A3）。"
+        ],
+        "name": "BUFFER.bufferIndex_pos",
+        "proof_type_en": "Theorem (complete proof); decompose $\\beta$ into acid and water contributions, both positive.",
+        "proof_type_zh": "定理（完整证明）；将 $\\beta$ 分解为酸贡献与水贡献，二者均为正。",
+        "relation_relevant": true,
+        "role_en": "Main result: every term of $\\beta$ is positive, hence $\\beta>0$.",
+        "role_zh": "主结果：$\\beta$ 各项为正，故 $\\beta>0$。",
+        "signature": "{Ca Ka Kw h : ℝ} (hCa : 0 < Ca) (hKa : 0 < Ka) (hKw : 0 < Kw) (hh : 0 < h) : 0 < BUFFER.bufferIndex Ca Ka Kw h",
+        "summary_en": "For positive parameters, $\\beta=\\ln10(\\text{acid term}+h+K_w/h)>0$.",
+        "summary_zh": "正参数下 $\\beta=\\ln10(\\text{酸项}+h+K_w/h)>0$。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Ca > 0`, `Ka > 0`; the strict inequality additionally takes `h > 0`, `h ≠ Ka` (assumption A3)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Ca > 0`、`Ka > 0`；严格不等式另取 `h > 0`、`h ≠ Ka`（假设 A3）。"
+        ],
+        "name": "BUFFER.acidContribution_max",
+        "proof_type_en": "Theorem (complete proof); use $4K_ah\\le(K_a+h)^2$, i.e. $(K_a-h)^2\\ge0$, and characterize equality.",
+        "proof_type_zh": "定理（完整证明）；利用 $4K_ah\\le(K_a+h)^2$ 即 $(K_a-h)^2\\ge0$，并证明等号条件。",
+        "relation_relevant": true,
+        "role_en": "Main result: the acid contribution attains maximum $\\ln10\\,C_a/4$ at $h=K_a$.",
+        "role_zh": "主结果：酸贡献在 $h=K_a$ 取得最大值 $\\ln10\\,C_a/4$。",
+        "signature": "{Ca Ka : ℝ} (hCa : 0 < Ca) (hKa : 0 < Ka) : BUFFER.acidContribution Ca Ka Ka = BUFFER.logTen * (Ca / 4) ∧ ∀ h : ℝ, 0 < h → h ≠ Ka → BUFFER.acidContribution Ca Ka h < BUFFER.logTen * (Ca / 4)",
+        "summary_en": "The unique maximum $\\ln10\\,C_a/4$ of the acid contribution is attained at $h=K_a$ and is strictly larger than at any other positive $h$.",
+        "summary_zh": "酸贡献唯一最大值 $\\ln10\\,C_a/4$ 在 $h=K_a$ 取得；对其他正 $h$ 严格更小。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "The concrete positive-parameter witness satisfies assumption A3; `h=2 ≠ Ka=1`."
+        ],
+        "explicit_assumptions_zh": [
+          "具体正参数见证满足假设 A3；`h=2 ≠ Ka=1`。"
+        ],
+        "name": "BUFFER.bufferIndex_max_not_at_pKa",
+        "proof_type_en": "Theorem (complete proof); concrete witness $C_a=1,K_a=1,K_w=10^{-14},h=2$, verified by numerical inequalities.",
+        "proof_type_zh": "定理（完整证明）；具体见证 $C_a=1,K_a=1,K_w=10^{-14},h=2$，用数值不等式验证。",
+        "relation_relevant": true,
+        "role_en": "Main result: the maximum of the full $\\beta$ need not be at $pK_a$.",
+        "role_zh": "主结果：完整 $\\beta$ 的最大值不必在 $pK_a$。",
+        "signature": "∃ Ca Ka Kw h : ℝ, 0 < Ca ∧ 0 < Ka ∧ 0 < Kw ∧ 0 < h ∧ h ≠ Ka ∧ BUFFER.bufferIndex Ca Ka Kw Ka < BUFFER.bufferIndex Ca Ka Kw h",
+        "summary_en": "There exist positive parameters and $h\\ne K_a$ with $\\beta(h)>\\beta(K_a)$; water/strong-acid-strong-base terms can shift the maximum.",
+        "summary_zh": "存在正参数与 $h\\ne K_a$ 使 $\\beta(h)>\\beta(K_a)$；水项/强酸强碱项可使最大值偏移。"
+      },
+      {
+        "explicit_assumptions_en": [
+          "`Ca > 0`, `Ka > 0` (assumption A3)."
+        ],
+        "explicit_assumptions_zh": [
+          "`Ca > 0`、`Ka > 0`（假设 A3）。"
+        ],
+        "name": "BUFFER.speciation_at_pKa",
+        "proof_type_en": "Theorem (complete proof); substitute $h=K_a$ into the speciation formulas.",
+        "proof_type_zh": "定理（完整证明）；在 $h=K_a$ 处代入物种分布公式。",
+        "relation_relevant": true,
+        "role_en": "Auxiliary main result: at $pK_a$, $[A^-]=[HA]=C_a/2$.",
+        "role_zh": "辅助主结果：$pK_a$ 处 $[A^-]=[HA]=C_a/2$。",
+        "signature": "{Ca Ka : ℝ} (hCa : 0 < Ca) (hKa : 0 < Ka) : BUFFER.anionConc Ca Ka Ka = Ca / 2 ∧ BUFFER.acidConc Ca Ka Ka = Ca / 2",
+        "summary_en": "At $h=K_a$ the two species each account for half.",
+        "summary_zh": "在 $h=K_a$ 处两种物种各占一半。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Analytical concentration; $C_a>0$ is required in the positivity statements (assumption A3) and held fixed under differentiation (assumption A5).",
+        "constraint_zh": "分析浓度，正性陈述中要求 $C_a>0$（假设 A3）；求导时固定（假设 A5）。",
+        "name": "Ca",
+        "type": "ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "constraint_en": "Monoprotic acid dissociation constant, required $K_a>0$ (assumption A3) and held fixed under differentiation (assumption A5).",
+        "constraint_zh": "一元酸解离常数，要求 $K_a>0$（假设 A3）；求导时固定（假设 A5）。",
+        "name": "Ka",
+        "type": "ℝ",
+        "units_en": "mol/L (concentration units from $K_a=h[A^-]/[HA]$).",
+        "units_zh": "mol/L（按 $K_a=h[A^-]/[HA]$ 的浓度单位）。"
+      },
+      {
+        "constraint_en": "Water ion product, required $K_w>0$ (assumption A3) and held fixed under differentiation (assumption A5).",
+        "constraint_zh": "水的离子积，要求 $K_w>0$（假设 A3）；求导时固定（假设 A5）。",
+        "name": "Kw",
+        "type": "ℝ",
+        "units_en": "mol²/L² (M²).",
+        "units_zh": "mol²/L²（M²）。"
+      },
+      {
+        "constraint_en": "Hydrogen-ion concentration; $h>0$ is required in the positivity statements (assumption A3), and in the pH coordinate one takes $h=hOfPH(p)$.",
+        "constraint_zh": "氢离子浓度，正性陈述中要求 $h>0$（假设 A3）；在 pH 坐标中取 $h=hOfPH(p)$。",
+        "name": "h",
+        "type": "ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "constraint_en": "pH value, an arbitrary real number; it corresponds to hydrogen-ion concentration through $h=hOfPH(p)=c^\\circ10^{-p}$ (assumption A4).",
+        "constraint_zh": "pH 值，任意实数；通过 $h=hOfPH(p)=c^\\circ10^{-p}$ 对应氢离子浓度（假设 A4）。",
+        "name": "p",
+        "type": "ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "constraint_en": "Undissociated-acid concentration; $HA>0$ is required in speciation uniqueness (assumption A3).",
+        "constraint_zh": "未解离酸浓度，物种分布唯一性中要求 $HA>0$（假设 A3）。",
+        "name": "HA",
+        "type": "ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "constraint_en": "Conjugate-base concentration; $A>0$ is required in speciation uniqueness (assumption A3).",
+        "constraint_zh": "共轭碱浓度，物种分布唯一性中要求 $A>0$（假设 A3）。",
+        "name": "A",
+        "type": "ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      },
+      {
+        "constraint_en": "$c^\\circ=1\\,\\mathrm{M}$, strictly positive and fixed (assumption A4).",
+        "constraint_zh": "$c^\\circ=1\\,\\mathrm{M}$，严格正且固定（假设 A4）。",
+        "name": "c0",
+        "type": "ℝ",
+        "units_en": "mol/L.",
+        "units_zh": "mol/L。"
+      }
+    ],
+    "units_conventions_en": "Concentrations are in mol/L; $K_a$ is in mol/L, $K_w$ is in mol²/L² (M²); pH is dimensionless with standard concentration $c^\\circ=1\\,\\mathrm{M}$; the buffer index $\\beta$ is in mol/L per pH unit. All quantities are real-valued, with reference to a homogeneous ideal aqueous solution at fixed temperature.",
+    "units_conventions_zh": "浓度以 mol/L 计；$K_a$ 以 mol/L 计，$K_w$ 以 mol²/L²（M²）计；pH 无量纲，标准浓度 $c^\\circ=1\\,\\mathrm{M}$；缓冲指数 $\\beta$ 的单位为 mol/L per pH unit。所有量均为实数值，参考态为固定温度下的均匀理想水溶液。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "name": "Weak Monoprotic Acid Speciation and Buffer Capacity",
+  "name_en": "Weak Monoprotic Acid Speciation and Buffer Capacity",
+  "name_zh": "弱一元酸物种分布与缓冲容量",
+  "primary_declaration": "BUFFER.bufferIndex_derivative",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "BUFFER.concentrationConvention",
+    "BUFFER.pHConvention",
+    "BUFFER.bufferIndexConvention",
+    "BUFFER.standardConcentration",
+    "BUFFER.logTen",
+    "BUFFER.pH",
+    "BUFFER.hOfPH",
+    "BUFFER.pKa",
+    "BUFFER.anionConc",
+    "BUFFER.acidConc",
+    "BUFFER.hydroxideConc",
+    "BUFFER.strongBaseConc",
+    "BUFFER.acidTerm",
+    "BUFFER.waterTerm",
+    "BUFFER.bufferIndex",
+    "BUFFER.acidContribution",
+    "BUFFER.waterContribution"
+  ],
+  "relation_relevant_results": [
+    "BUFFER.bufferIndex_derivative",
+    "BUFFER.speciation",
+    "BUFFER.strongBase_derivative",
+    "BUFFER.dpH_dh",
+    "BUFFER.dh_dpH",
+    "BUFFER.bufferIndex_pos",
+    "BUFFER.acidContribution_max",
+    "BUFFER.bufferIndex_max_not_at_pKa",
+    "BUFFER.bufferIndex_eq_deriv_aux",
+    "BUFFER.speciation_unique_aux",
+    "BUFFER.acidContribution_le_quarter_aux",
+    "BUFFER.acidContribution_eq_quarter_iff_aux"
+  ],
+  "self_check": {
+    "commands": [
+      "./self_check.sh",
+      "./build.sh Definitions.lean Proofs/Speciation.lean Proofs/Derivative.lean Proofs/Capacity.lean Statements.lean Proofs/Examples.lean Proofs.lean Theory.lean",
+      "python3 scan_forbidden.py",
+      "grep \"depends on axioms\" logs/Theory.lean.log"
+    ],
+    "environment": {
+      "kernel_release": "kernel-1.0.0 (ChemLean.Kernel oleans under .lake/build/lib/lean)",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (prebuilt oleans, kernel package directory /home/jgong/study/mdlean/platform/kernels/kernel-1.0.0)",
+      "note_en": "The artifact imports the shared kernel module `ChemLean.Kernel.Units` and reuses `QuantityConvention` to record the unit conventions for concentration, pH, and buffer index; it compiles locally under the pinned toolchain.",
+      "note_zh": "工件导入共享 kernel 模块 `ChemLean.Kernel.Units`，复用 `QuantityConvention` 记录浓度、pH 与缓冲指数的单位约定，并在固定工具链下本地编译通过。"
+    },
+    "expected_en": {
+      "axiom_audit": "Every audited declaration prints only `[propext, Classical.choice, Quot.sound]`.",
+      "compile": "Exit code 0 with no diagnostics.",
+      "forbidden_scan": "No matches (scan exit code 0)."
+    },
+    "expected_zh": {
+      "axiom_audit": "每个被审计声明只打印 `[propext, Classical.choice, Quot.sound]`。",
+      "compile": "退出码 0，无诊断信息。",
+      "forbidden_scan": "无匹配（扫描退出码 0）。"
+    },
+    "logs": [
+      "logs/self_check_run.log",
+      "logs/Definitions.lean.log",
+      "logs/Proofs_Speciation.lean.log",
+      "logs/Proofs_Derivative.lean.log",
+      "logs/Proofs_Capacity.lean.log",
+      "logs/Statements.lean.log",
+      "logs/Proofs_Examples.lean.log",
+      "logs/Proofs.lean.log",
+      "logs/Theory.lean.log",
+      "logs/axioms_audit.log",
+      "logs/forbidden_scan.log"
+    ],
+    "result": {
+      "axiom_audit_en": "22/22 audited declarations depend only on `[propext, Classical.choice, Quot.sound]`.",
+      "axiom_audit_zh": "22/22 个被审计声明只依赖 `[propext, Classical.choice, Quot.sound]`。",
+      "compile_en": "All eight Lean modules compile under Lean 4.36.0 / mathlib v4.36.0 (exit 0, no diagnostics).",
+      "compile_zh": "全部八个 Lean 模块在 Lean 4.36.0 / mathlib v4.36.0 下编译通过（退出码 0，无诊断）。",
+      "forbidden_scan_en": "No `sorry` / `admit` / `native_decide` / `unsafe` / custom axiom / full `Mathlib` import found.",
+      "forbidden_scan_zh": "未发现 `sorry` / `admit` / `native_decide` / `unsafe` / 自定义公理 / 全量 `Mathlib` 导入。",
+      "status": "pass"
+    }
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "7550ea485745b4d0acae9eff56a024d3c68b3989102212b10ada177793f093c8",
+  "theory_no": "TH-000206",
+  "theory_version": 1,
+  "toolchain": {
+    "id": "lean-4.36.0-mathlib-v4.36.0",
+    "lean_version": "leanprover/lean4:v4.36.0",
+    "mathlib_commit": "v4.36.0"
+  },
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
