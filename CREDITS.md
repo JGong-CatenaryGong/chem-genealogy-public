@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b41f4f55d779a553530077b6e83618a02407c45c`
-- Generated from commit date: `2026-12-14T22:44:15+08:00`
-- Theories: 249
-- Accepted submissions: 203
+- Source commit: `c0fdb178a32965d5d9a4a38fc1e34c3620374a57`
+- Generated from commit date: `2026-12-15T00:27:26+08:00`
+- Theories: 250
+- Accepted submissions: 204
 - Accepted relation packages: 93
 
 ## Trust and verification
@@ -1729,6 +1729,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_dd0a53e7aa0e0900a8cf1024` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
+
+### TH-000196 · 自旋二分之一代数与Pauli矩阵表示
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2770ad891f6a1dd5b34087c8` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000202 · 可逆一阶反应弛豫
 
