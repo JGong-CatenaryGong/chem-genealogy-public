@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `119b23d3ced3f8454d9bd091093aa75fcbc4504b`
-- Generated from commit date: `2026-12-15T03:05:04+08:00`
-- Theories: 255
-- Accepted submissions: 209
+- Source commit: `528c599ae18d6c172008252a021ec3d70cc6593d`
+- Generated from commit date: `2026-12-15T03:05:22+08:00`
+- Theories: 256
+- Accepted submissions: 210
 - Accepted relation packages: 95
 
 ## Trust and verification
@@ -1864,6 +1864,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d5d7acaa53073d1c1f73a00a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `zcode 4.2.0` | mismatch |
+
+### TH-000228 · 集体Tavis–Cummings Rabi劈裂
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_3ce66fec5c8e7d5e157f6fa0` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
