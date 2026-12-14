@@ -1,0 +1,424 @@
+{
+  "discipline_version": "v2",
+  "discipline_hash": "b90ee105418b944d0df7e6a070a1a92e5efdf68a09c5dfe0af81ad6b0fa95834",
+  "task_id": "job_d09e644d69418f6a68994a1f",
+  "relation_kind": "conditionalComposition",
+  "candidate_space": {
+    "description_zh": "候选空间由四部分组成。(i) 左端：所有纯动态猝灭参数 $(k_0,k_q,q)$，$k_0\\ne0$ 用于主恒等式，$k_0>0,k_q>0,q>0$ 用于方向与单调性；搜索了模型比值 $I_0/I$、$K_{SV}=k_q/k_0$、零浓度截距、两点斜率与寿命读数 $\\tau_0/\\tau(q)$，包括 $k_0=0$ 的反例。(ii) 右端：所有 Strickler–Berg 谱带（$N\\ge1$ 个分量、$\\tilde\\nu_i>0$、谱形权重、带积分）及其给出的 $k_r$（`SB.bandRate`/`SB.bandRate_pos`），以及所有 $(k_r,k_{nr})$（$k_r>0$、$k_{nr}\\ge0$）和右端寿命/产率层 $\\tau_0=k_r^{-1}$、$\\tau=(k_r+k_{nr})^{-1}$、$\\Phi_f=k_r/(k_r+k_{nr})$；搜索了 $k_{nr}=0$ 的退化极限与 $k_{nr}>0$ 的严格寿命不等式。(iii) 显式桥：$k_0=k_r+k_{nr}$，猝灭只把非辐射速率替换为 $k_{nr}+k_q q$，$k_q,q\\ge0$；由 `ChemRelation.QuenchingBridge` 的字段显式携带，并由 `canonicalBridge` 与 `bandBridge` 证明非空。(iv) 被搜索并否证的候选桥/候选关系：把 $k_0$ 直接认作辐射速率 $k_r$、把 $k_r$ 当作 SV 响应的唯一决定量、由 SV 数据反推 $k_r$ 或辐射寿命，以及不区分辐射/实测寿命的字面识别；`sternVolmer_naive_defect`、`naive_k0_eq_kr_fails`、`sbRadiativeRate_not_determine_sternVolmer` 与 `sternVolmer_not_determine_sbRadiativeRate` 分别给出精确缺陷或具体反例。",
+    "description_en": "The candidate space has four parts. (i) Left: all purely dynamic quenching parameters $(k_0,k_q,q)$, with $k_0\\ne0$ for the main identity and $k_0>0,k_q>0,q>0$ for direction and monotonicity; the search covers the model ratio $I_0/I$, $K_{SV}=k_q/k_0$, the zero-concentration intercept, the two-point slope and the lifetime reading $\\tau_0/\\tau(q)$, including the $k_0=0$ counterexample. (ii) Right: all Strickler–Berg bands ($N\\ge1$ components, $\\tilde\\nu_i>0$, shape weights, band integral) and the $k_r$ they define (`SB.bandRate`/`SB.bandRate_pos`), together with all $(k_r,k_{nr})$ ($k_r>0$, $k_{nr}\\ge0$) and the right lifetime/yield layer $\\tau_0=k_r^{-1}$, $\\tau=(k_r+k_{nr})^{-1}$, $\\Phi_f=k_r/(k_r+k_{nr})$; the search covers the degenerate limit $k_{nr}=0$ and the strict lifetime inequality at $k_{nr}>0$. (iii) The explicit bridge: $k_0=k_r+k_{nr}$, quenching replaces the nonradiative rate by $k_{nr}+k_q q$ with $k_q,q\\ge0$; it is carried explicitly by the fields of `ChemRelation.QuenchingBridge` and shown nonempty by `canonicalBridge` and `bandBridge`. (iv) Candidate bridges/relations searched and refuted: identifying $k_0$ directly with the radiative rate $k_r$, treating $k_r$ as the sole determinant of the SV response, recovering $k_r$ or the radiative lifetime from SV data, and literal identifications that ignore the radiative/observed lifetime distinction; `sternVolmer_naive_defect`, `naive_k0_eq_kr_fails`, `sbRadiativeRate_not_determine_sternVolmer` and `sternVolmer_not_determine_sbRadiativeRate` give the exact defect or concrete counterexamples.",
+    "assumptions_zh": [
+      "左端卡片：纯动态猝灭、单一荧光团群体、$k_0\\ne0$；主恒等式只需 $k_0\\ne0$，方向性与单调性另需 $k_0>0,k_q>0,q>0$。$I_0/I$ 是模型总衰变率之比，不是绝对强度测量。",
+      "右端卡片：强允许跃迁、宽分子谱带、稀溶液、电子跃迁矩近似不依赖核坐标；宽谱带用有限个振动分量求积表示，$\\tilde\\nu_i>0$，谱形权重非负且总权重为正。",
+      "右端寿命/产率层（工件定义）：$k_r>0$；辐射寿命 $\\tau_0=k_r^{-1}$；存在非辐射通道时实测寿命 $\\tau=(k_r+k_{nr})^{-1}$；荧光量子产率 $\\Phi_f=k_r/(k_r+k_{nr})$；$k_{nr}\\ge0$。",
+      "桥 B1（核心）：$k_0=k_r+k_{nr}$，即左端本征衰变率是未猝灭的**总**衰变率（实测寿命的倒数），不是辐射速率 $k_r$。",
+      "桥 B2：纯动态猝灭只把非辐射速率替换为 $k_{nr}+k_q q$，$k_q,q\\ge0$；$k_r$ 由谱带固定、不被猝灭剂改变；不形成静态复合物、不引入其它通道。",
+      "桥 B3：左端 $I_0/I$ 的模型比值读法继承自左端卡片；本关系只在模型比值层面把它与右端 $\\Phi_f(0)/\\Phi_f(q)$ 对齐，不涉及绝对强度、检测效率或寿命测量。",
+      "参考态：$q=0$ 对应未猝灭体系；此时 $I_0/I=1$，猝灭产率回到未猝灭产率，桥退化为 $k_0=k_r+k_{nr}$ 的未猝灭情形。"
+    ],
+    "assumptions_en": [
+      "Left card: purely dynamic quenching of a single fluorophore population with $k_0\\ne0$; the main identity needs only $k_0\\ne0$, while direction and monotonicity additionally need $k_0>0,k_q>0,q>0$. $I_0/I$ is a model total-decay-rate ratio, not an absolute intensity measurement.",
+      "Right card: strongly allowed transition, broad molecular band, dilute solution, approximately nuclear-coordinate-independent transition moment; the broad band is represented by a finite-component quadrature with $\\tilde\\nu_i>0$ and nonnegative shape weights of positive total weight.",
+      "Right lifetime/yield layer (artifact definitions): $k_r>0$; radiative lifetime $\\tau_0=k_r^{-1}$; observed lifetime $\\tau=(k_r+k_{nr})^{-1}$ when a nonradiative channel is present; fluorescence quantum yield $\\Phi_f=k_r/(k_r+k_{nr})$; $k_{nr}\\ge0$.",
+      "Bridge B1 (core): $k_0=k_r+k_{nr}$, i.e. the left intrinsic decay rate is the total *unquenched* decay rate (the reciprocal of the observed lifetime), not the radiative rate $k_r$.",
+      "Bridge B2: pure dynamic quenching only replaces the nonradiative rate by $k_{nr}+k_q q$ with $k_q,q\\ge0$; $k_r$ is fixed by the band and is not changed by the quencher; no static complex and no other channel is introduced.",
+      "Bridge B3: the model-ratio reading of the left $I_0/I$ is inherited from the left card; the relation aligns it with the right $\\Phi_f(0)/\\Phi_f(q)$ only at the model-ratio level, not with absolute intensities, detection efficiencies or lifetime measurements.",
+      "Reference state: $q=0$ corresponds to the unquenched system; there $I_0/I=1$, the quenched yield returns to the unquenched yield, and the bridge reduces to the unquenched case of $k_0=k_r+k_{nr}$."
+    ],
+    "exclusions_zh": [
+      "不声称两张卡片之间存在无条件的蕴含、模型等价或结果等价：左端主结果是 $I_0/I(q)$，右端主结果是谱带给出的 $k_r$ 与辐射/实测寿命区分，二者没有共同的卡片级参数。",
+      "不覆盖静态猝灭、可及/不可及荧光团混合、三重态猝灭、延迟荧光、激基复合物、光漂白或激发态反应；这些通道会改变猝灭后的总速率分解，可能破坏 $k_0=k_r+k_{nr}+k_q q$。",
+      "不声称右端的谱带/跃迁矩假设已在本关系中被检验：`bandBridge` 只使用 `SB.bandRate_pos` 提供 $k_r>0$；连续谱带收敛、谱线展宽、自吸收/再吸收、溶剂与浓度效应均不在范围内。",
+      "不声称 $k_r$ 单独确定 SV 响应或 SV 数据确定 $k_r$：`sbRadiativeRate_not_determine_sternVolmer` 与 `sternVolmer_not_determine_sbRadiativeRate` 给出具体可区分性反例。",
+      "不声称绝对稳态强度、绝对量子产率、单指数寿命测量或多荧光团群体满足本关系；只认证模型比值层面的条件组合。",
+      "不预测任何真实分子的速率常数、温度依赖或溶剂效应；两张卡片的非声称范围保持不变。"
+    ],
+    "exclusions_en": [
+      "No unconditional implication, model equivalence or result equivalence between the two cards is claimed: the left headline is $I_0/I(q)$ and the right headline is the band-derived $k_r$ together with the radiative/observed lifetime distinction; they share no card-level parameter.",
+      "Static quenching, accessible/inaccessible fluorophore mixtures, triplet quenching, delayed fluorescence, exciplexes, photobleaching and excited-state reactions are not covered; these channels would change the post-quenching total-rate decomposition and could destroy $k_0=k_r+k_{nr}+k_q q$.",
+      "No claim that the right card's band/transition-moment hypotheses are tested here: `bandBridge` only uses `SB.bandRate_pos` to supply $k_r>0$; continuous-band convergence, line broadening, self-absorption/reabsorption, solvent and concentration effects are outside the scope.",
+      "No claim that $k_r$ alone determines the SV response or that SV data determine $k_r$: `sbRadiativeRate_not_determine_sternVolmer` and `sternVolmer_not_determine_sbRadiativeRate` give concrete distinguishability counterexamples.",
+      "No claim about absolute steady-state intensities, absolute quantum yields, single-exponential lifetime measurements or multiple fluorophore populations; only the model-ratio conditional composition is certified.",
+      "No prediction of real-molecule rate constants, temperature dependence or solvent effects; the non-claims of both cards are preserved."
+    ],
+    "description": "Candidate space: all purely dynamic quenching parameters (k0,kq,q) with k0 != 0; all Strickler-Berg bands and (kr,knr) with kr>0, knr>=0 together with the lifetime/yield layer; the explicit bridge k0 = kr + knr with quenching as the extra nonradiative channel kq q; and the candidate bridges refuted by exact defect or concrete counterexamples (k0 = kr, kr-only determination, SV data determining kr). / 候选空间：全部纯动态猝灭参数 (k0,kq,q)（k0 != 0）；全部 Strickler-Berg 谱带与 (kr,knr)（kr>0、knr>=0）及其寿命/产率层；显式桥 k0=kr+knr 与作为附加非辐射通道的猝灭 kq q；以及由精确缺陷或具体反例否证的候选桥（k0=kr、只用 kr、由 SV 数据反推 kr）。"
+  },
+  "symbol_mapping": [
+    {
+      "left": "`SternVolmer.totalDecayRate k0 kq q` ($k_0+k_q q$)",
+      "right": "`SB.observedLifetime` 的总速率倒数 $1/\\tau$，在桥下为 $k_r+k_{nr}+k_q q$",
+      "mapping_zh": "桥 B1/B2：左端总速率 $k_0+k_q q$ 等于右端猝灭后总速率 $k_r+k_{nr}+k_q q$，其中 $k_0=k_r+k_{nr}$。因此 `SternVolmer.quenchedLifetime` 等于 `SB.observedLifetime kr (knr + kq*q)`（`bridge_quenchedLifetime_eq_observed`）。",
+      "mapping_en": "Bridges B1/B2: the left total rate $k_0+k_q q$ equals the right quenched total rate $k_r+k_{nr}+k_q q$ with $k_0=k_r+k_{nr}$. Hence `SternVolmer.quenchedLifetime` equals `SB.observedLifetime kr (knr + kq*q)` (`bridge_quenchedLifetime_eq_observed`)."
+    },
+    {
+      "left": "`SternVolmer.sternVolmerRatio k0 kq q` ($I_0/I$)",
+      "right": "`SB.fluorescenceYield` 的产率比 $\\Phi_f(0)/\\Phi_f(q)$，即 `ChemRelation.yieldRatio kr knr kq q`",
+      "mapping_zh": "桥 B1/B2 下的核心映射：$I_0/I=(k_r+k_{nr}+k_q q)/(k_r+k_{nr})=\\Phi_f(0)/\\Phi_f(q)$。`bridge_agreement` 与 `yieldRatio_eq_sternVolmer` 证明该恒等。",
+      "mapping_en": "Core mapping under bridges B1/B2: $I_0/I=(k_r+k_{nr}+k_q q)/(k_r+k_{nr})=\\Phi_f(0)/\\Phi_f(q)$. `bridge_agreement` and `yieldRatio_eq_sternVolmer` prove the identity."
+    },
+    {
+      "left": "`SternVolmer.lifetimeRatio k0 kq q` ($\\tau_0/\\tau(q)$)",
+      "right": "`SB.observedLifetime` 的寿命比 $\\tau(0)/\\tau(q)$，即 `ChemRelation.observedLifetimeRatio kr knr kq q`",
+      "mapping_zh": "左端寿命读数与右端实测寿命比相同：桥下 $\\tau_0/\\tau(q)=(k_r+k_{nr}+k_q q)/(k_r+k_{nr})$，`bridge_lifetimeRatio_eq_ratio` 与 `yieldRatio_eq_observedLifetimeRatio` 把三种读法对齐。注意右端的是**实测**寿命比，不是辐射寿命比。",
+      "mapping_en": "The left lifetime reading equals the right observed-lifetime ratio: under the bridge $\\tau_0/\\tau(q)=(k_r+k_{nr}+k_q q)/(k_r+k_{nr})$, and `bridge_lifetimeRatio_eq_ratio` together with `yieldRatio_eq_observedLifetimeRatio` aligns the three readings. The right quantity is the *observed* lifetime ratio, not the radiative one."
+    },
+    {
+      "left": "`SternVolmer.sternVolmerConstant` 在桥下的像",
+      "right": "$k_q/(k_r+k_{nr})$",
+      "mapping_zh": "桥 B1 的直接推论：$K_{SV}=k_q/k_0=k_q/(k_r+k_{nr})$（`bridge_constant_eq`）。因此 Stern–Volmer 斜率依赖谱带给出的 $k_r$ 与 $k_{nr}$，而不是单独的 $k_r$。",
+      "mapping_en": "Direct consequence of bridge B1: $K_{SV}=k_q/k_0=k_q/(k_r+k_{nr})$ (`bridge_constant_eq`). The Stern–Volmer slope therefore depends on the band-supplied $k_r$ together with $k_{nr}$, not on $k_r$ alone."
+    },
+    {
+      "left": "`SternVolmer.intrinsicLifetime k0` ($\\tau_0=1/k_0$)",
+      "right": "`SB.observedLifetime kr knr` ($1/(k_r+k_{nr})$)",
+      "mapping_zh": "桥下左端本征寿命等于右端未猝灭**实测**寿命（`bridge_intrinsicLifetime_eq_observed`）。它不等于 `SB.radiativeLifetime kr`，除非 $k_{nr}=0$；`bridge_k0_eq_kr_iff` 与 `bridge_observedLifetime_eq_radiativeLifetime_iff` 精确刻画该区别。",
+      "mapping_en": "Under the bridge the left intrinsic lifetime equals the right unquenched *observed* lifetime (`bridge_intrinsicLifetime_eq_observed`). It does not equal `SB.radiativeLifetime kr` unless $k_{nr}=0$; `bridge_k0_eq_kr_iff` and `bridge_observedLifetime_eq_radiativeLifetime_iff` characterise the distinction exactly."
+    },
+    {
+      "left": "`SB.radiativeLifetime kr` 在左端的对应物",
+      "right": "无对应量（not established）",
+      "mapping_zh": "左端接口没有辐射/非辐射分解，只有总速率 $k_0$；因此辐射寿命 $1/k_r$ 不能从左端数据恢复（`sternVolmer_not_determine_sbRadiativeRate` 给出共享 $k_0=2$ 但辐射寿命 $1$ 与 $1/2$ 的两体系）。本关系不发明从 SV 数据到 $k_r$ 的映射。",
+      "mapping_en": "The left interface has no radiative/nonradiative decomposition, only the total rate $k_0$; hence the radiative lifetime $1/k_r$ cannot be recovered from the left data (`sternVolmer_not_determine_sbRadiativeRate` gives two systems sharing $k_0=2$ but with radiative lifetimes $1$ and $1/2$). The relation does not invent a map from SV data to $k_r$."
+    },
+    {
+      "left": "右端谱带参数 $\\kappa,n,g_l,g_u,\\tilde\\nu_i,\\varepsilon_i$",
+      "right": "右端 `SB.bandRate`/`SB.bandRate_pos`（左端无对应量）",
+      "mapping_zh": "谱带参数只通过右端给出的 $k_r=$ `SB.bandRate` 进入本关系；左端接口没有波数、消光系数或简并度，不能反推它们。`bandBridge` 由右端主结果 `SB.bandRate_pos` 提供 $k_r>0$，但谱带形状/跃迁矩假设本身不被本关系检验。",
+      "mapping_en": "The band parameters enter this relation only through the right-supplied $k_r=$ `SB.bandRate`; the left interface has no wavenumbers, extinction coefficients or degeneracies and cannot recover them. `bandBridge` uses the right main result `SB.bandRate_pos` to supply $k_r>0$, but the band-shape/transition-moment hypotheses are not tested by this relation."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_zh": "速率识别桥（核心）：右端 Strickler–Berg 辐射速率 $k_r$ 与非辐射速率 $k_{nr}$ 之和等于左端本征衰变率，$k_0=k_r+k_{nr}$。左端 $k_0$ 是未猝灭的**总**衰变率（实测寿命的倒数），不是辐射速率 $k_r$；两张卡片都没有声明该识别，它是 `ChemRelation.QuenchingBridge.k0_eq` 的显式字段，并进入每条关系定理。",
+      "statement_en": "Rate-identification bridge (core): the sum of the right Strickler–Berg radiative rate $k_r$ and the nonradiative rate $k_{nr}$ equals the left intrinsic decay rate, $k_0=k_r+k_{nr}$. The left $k_0$ is the total *unquenched* decay rate (the reciprocal of the observed lifetime), not the radiative rate $k_r$; neither card asserts this identification, which is the explicit field `ChemRelation.QuenchingBridge.k0_eq` and enters every relation theorem.",
+      "source": "relation-analysis (model identification; neither card asserts it; supported by the right card's radiative/observed lifetime distinction)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "`ChemRelation.QuenchingBridge.k0_eq`; `ChemRelation.canonicalBridge`; `ChemRelation.bandBridge`; `ChemRelation.bridge_agreement`"
+    },
+    {
+      "id": "B2",
+      "statement_zh": "猝灭通道桥：纯动态猝灭只把右端非辐射速率替换为 $k_{nr}+k_q q$，不改变由谱带固定的 $k_r$，不形成静态复合物、不打开其它辐射/非辐射通道；$k_q,q\\ge0$ 保证扩展后的速率仍为正。由 `QuenchingBridge.kq_nonneg`、`q_nonneg` 与 `quenchedNonradiativeRate` 的显式定义携带。",
+      "statement_en": "Quenching-channel bridge: pure dynamic quenching only replaces the right nonradiative rate by $k_{nr}+k_q q$, leaves the band-fixed $k_r$ unchanged, forms no static complex and opens no other radiative/nonradiative channel; $k_q,q\\ge0$ keep the enlarged rates positive. Carried by `QuenchingBridge.kq_nonneg`, `q_nonneg` and the explicit definition of `quenchedNonradiativeRate`.",
+      "source": "relation-analysis (model extension; the right card has no quencher and the left card has no nonradiative channel)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "`ChemRelation.QuenchingBridge.kq_nonneg`; `ChemRelation.QuenchingBridge.q_nonneg`; `ChemRelation.quenchedNonradiativeRate`; `ChemRelation.quenchedTotalRate_pos`"
+    },
+    {
+      "id": "B3",
+      "statement_zh": "观测对齐桥：左端 $I_0/I$ 是模型总衰变率之比，右端 $\\Phi_f$ 是模型量子产率；把两者都读作同一稳态荧光观测的标度，继承自左端卡片的建模假设（其 premise gap 记录 $I_0/I$ 的模型比值读法）。Lean 只证明模型比值恒等，不涉及绝对强度、检测效率或寿命测量。",
+      "statement_en": "Observation-alignment bridge: the left $I_0/I$ is a model total-decay-rate ratio and the right $\\Phi_f$ is a model quantum yield; reading both as the scaling of the same steady-state fluorescence observation is inherited from the left card's modelling assumption (whose premise gap records the model-ratio reading of $I_0/I$). Lean proves only the model-ratio identity, not absolute intensities, detection efficiencies or lifetime measurements.",
+      "source": "inherited from the left card's premise gap (model-ratio reading of I0/I)",
+      "status": "inherited",
+      "discharged_by": "not discharged in Lean; documented in `Definitions.lean` and `premise_gaps`; the model-level equality is `ChemRelation.bridge_agreement`"
+    },
+    {
+      "id": "B4",
+      "statement_zh": "零猝灭剂参考态：$q=0$ 对应未猝灭体系，此时猝灭通道关闭，$I_0/I=1$，猝灭荧光产率回到未猝灭产率。该前提由主声明与零浓度引理解包，不是隐藏假设。",
+      "statement_en": "Zero-quencher reference state: $q=0$ corresponds to the unquenched system; the quenching channel is off, $I_0/I=1$, and the quenched fluorescence yield returns to the unquenched yield. The premise is unpacked by the main declaration and the zero-concentration lemmas, not hidden.",
+      "source": "derived (discharged bridge-consistency premise)",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.quenchedFluorescenceYield_zero`; `ChemRelation.Result`; `ChemRelation.Examples.witness_Result`"
+    },
+    {
+      "id": "B5",
+      "statement_zh": "单指数/单一荧光团群体：左端的 $\\tau_0=k_0^{-1}$、$\\tau(q)=(k_0+k_q q)^{-1}$ 与右端的实测寿命 $\\tau=(k_r+k_{nr})^{-1}$ 都指同一单指数衰减的总速率倒数。左端卡片声明单一荧光团群体；右端工件把非辐射通道实现为单一附加速率。二者共享这一单指数模型假设，本关系不另行证明它。",
+      "statement_en": "Single exponential / single fluorophore population: the left $\\tau_0=k_0^{-1}$, $\\tau(q)=(k_0+k_q q)^{-1}$ and the right observed lifetime $\\tau=(k_r+k_{nr})^{-1}$ all refer to the reciprocal of the total rate of the same single-exponential decay. The left card declares a single fluorophore population; the right artifact implements the nonradiative channel as one additional rate. Both share this single-exponential model assumption, which the relation does not prove.",
+      "source": "inherited from both cards (single-population single-exponential kinetics)",
+      "status": "inherited",
+      "discharged_by": "not discharged in Lean; the lifetime identifications are `ChemRelation.bridge_intrinsicLifetime_eq_observed` and `ChemRelation.bridge_quenchedLifetime_eq_observed`"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "纯动态猝灭、单一荧光团群体、$k_0\\ne0$（左端 `SternVolmer` 模型）",
+        "right": "Strickler–Berg 谱带给出 $k_r>0$，并区分辐射寿命 $\\tau_0=k_r^{-1}$ 与实测寿命 $\\tau=(k_r+k_{nr})^{-1}$",
+        "status": "conditional",
+        "note_zh": "两个模型对象不同。只有当左端 $k_0$ 被识别为右端总未猝灭速率 $k_r+k_{nr}$ 时，两侧才描述同一荧光团的衰变动力学；左端卡片的原始模型不含非辐射通道的显式分解，右端卡片不含猝灭剂。",
+        "note_en": "The model objects differ. The two sides describe the decay kinetics of the same fluorophore only after the left $k_0$ is identified with the right total unquenched rate $k_r+k_{nr}$; the left card has no explicit nonradiative decomposition and the right card has no quencher."
+      },
+      {
+        "left": "$k_0\\ne0$ 用于主恒等式；$k_0>0$ 用于方向/单调性",
+        "right": "$k_r>0$、$k_{nr}\\ge0$（右端寿命/产率层的正性需求）",
+        "status": "compatible",
+        "note_zh": "桥 B1/B2 给出 $k_0=k_r+k_{nr}>0$；$k_q,q\\ge0$ 使猝灭后总速率 $k_r+k_{nr}+k_q q>0$。两侧的正性/非零需求同时满足。",
+        "note_en": "Bridges B1/B2 give $k_0=k_r+k_{nr}>0$; $k_q,q\\ge0$ make the quenched total rate $k_r+k_{nr}+k_q q>0$. The positivity/nonvanishing requirements of both sides are satisfied simultaneously."
+      },
+      {
+        "left": "$k_q$、$q$ 在恒等式中无符号限制；方向/单调性需 $k_q>0,q>0$",
+        "right": "$k_{nr}\\ge0$，非辐射通道按一级速率相加",
+        "status": "compatible",
+        "note_zh": "取 $k_q,q\\ge0$ 时猝灭项 $k_q q$ 是非负的一级速率，加入后仍是合法的一级总速率；若允许 $k_q q<0$，可能把总速率降为零或负，右端产率/寿命公式的分母条件会被破坏。",
+        "note_en": "For $k_q,q\\ge0$ the quenching term $k_q q$ is a nonnegative first-order rate and the enlarged rate remains a legitimate first-order total rate; allowing $k_q q<0$ could drive the total rate to zero or negative and violate the denominator conditions of the right yield/lifetime formulas."
+      },
+      {
+        "left": "$I_0/I$ 是模型总衰变率之比（左端 premise gap：与实测强度的等同是建模假设）",
+        "right": "$\\Phi_f=k_r/(k_r+k_{nr})$ 是模型量子产率",
+        "status": "conditional",
+        "note_zh": "桥 B3 只在模型比值层面把 $I_0/I$ 与 $\\Phi_f(0)/\\Phi_f(q)$ 对齐；绝对强度、检测效率、内滤效应与仪器响应不被本关系识别。",
+        "note_en": "Bridge B3 aligns $I_0/I$ with $\\Phi_f(0)/\\Phi_f(q)$ only at the model-ratio level; absolute intensities, detection efficiencies, inner-filter effects and instrument response are not identified by this relation."
+      },
+      {
+        "left": "单指数本征寿命 $\\tau_0=1/k_0$ 与猝灭寿命 $\\tau(q)=1/(k_0+k_q q)$",
+        "right": "单指数实测寿命 $\\tau=(k_r+k_{nr})^{-1}$（工件定义）",
+        "status": "conditional",
+        "note_zh": "两侧都采用单一总速率倒数的单指数寿命；桥下左端寿命与右端实测寿命逐项相等。若体系是多指数或存在静态复合物，寿命比不再是单一标量，本关系不覆盖。",
+        "note_en": "Both sides use a single-exponential lifetime given by the reciprocal of one total rate; under the bridge the left lifetimes equal the right observed lifetimes term by term. For multi-exponential systems or static complexes the lifetime ratio is no longer a single scalar and the relation does not cover them."
+      },
+      {
+        "left": "排除静态猝灭与可及/不可及混合群体",
+        "right": "假设稀溶液、强允许跃迁、宽分子谱带、近似恒定跃迁矩；不建模再吸收/谱带重叠",
+        "status": "compatible",
+        "note_zh": "两侧的排除项在核心交集上一致：都排除静态复合物、浓度效应与额外光物理通道。本关系额外要求猝灭不改变谱带给出的 $k_r$，记入桥 B2 与 premise_gaps。",
+        "note_en": "The exclusions of the two sides agree on the core intersection: both exclude static complexes, concentration effects and additional photophysical channels. This relation additionally requires that quenching does not change the band-supplied $k_r$, recorded in bridge B2 and the premise gaps."
+      },
+      {
+        "left": "单位：$q$ 为 M、$k_0$ 为 s⁻¹、$k_q$ 为 M⁻¹·s⁻¹、$K_{SV}$ 为 M⁻¹、比值为无量纲",
+        "right": "单位：$k_r,k_{nr}$ 为 s⁻¹、寿命为 s、波数为 cm⁻¹、消光系数为 L·mol⁻¹·cm⁻¹",
+        "status": "compatible",
+        "note_zh": "桥下 $k_q q$ 与 $k_r+k_{nr}$ 同为 s⁻¹，$K_{SV}=k_q/(k_r+k_{nr})$ 为 M⁻¹；两侧速率单位一致。谱带单位只影响 $k_r$ 的数值，不影响本关系的代数恒等。",
+        "note_en": "Under the bridge $k_q q$ and $k_r+k_{nr}$ are both in s⁻¹ and $K_{SV}=k_q/(k_r+k_{nr})$ is in M⁻¹; the rate units agree. The band units only affect the numerical value of $k_r$ and do not affect the algebraic identity of this relation."
+      }
+    ]
+  },
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_agreement",
+        "ChemRelation.bridge_constant_eq",
+        "ChemRelation.bridge_intrinsicLifetime_eq_observed",
+        "ChemRelation.Examples.witness_Result"
+      ],
+      "description_zh": "桥 B1：左端本征衰变率被识别为右端总未猝灭速率 $k_0=k_r+k_{nr}$。两张卡片都没有声明该识别；它是 `QuenchingBridge.k0_eq` 的显式字段。若把 $k_0$ 朴素地取为辐射速率 $k_r$，Stern–Volmer 比值与右端产率比相差 $k_q q\\,k_{nr}/(k_r(k_r+k_{nr}))$（`sternVolmer_naive_defect`），在 $k_r=k_{nr}=k_q=q=1$ 时为 $2$ 对 $3/2$（`naive_k0_eq_kr_fails`）。",
+      "description_en": "Bridge B1: the left intrinsic decay rate is identified with the right total unquenched rate $k_0=k_r+k_{nr}$. Neither card asserts this identification; it is the explicit field `QuenchingBridge.k0_eq`. If $k_0$ is naively taken as the radiative rate $k_r$, the Stern–Volmer ratio exceeds the right yield ratio by $k_q q\\,k_{nr}/(k_r(k_r+k_{nr}))$ (`sternVolmer_naive_defect`), which is $2$ versus $3/2$ at $k_r=k_{nr}=k_q=q=1$ (`naive_k0_eq_kr_fails`)."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.quenchedFluorescenceYield_eq",
+        "ChemRelation.yieldRatio_eq",
+        "ChemRelation.observedLifetimeRatio_eq",
+        "ChemRelation.bridge_quenchedLifetime_eq_observed"
+      ],
+      "description_zh": "桥 B2：纯动态猝灭被实现为附加非辐射通道 $k_{nr}\\mapsto k_{nr}+k_q q$，且由谱带固定的 $k_r$ 不变。右端卡片没有猝灭剂，左端卡片没有非辐射通道；该识别是模型外延。静态猝灭、三重态猝灭、激发态反应或吸收谱带改变会使 $k_r$ 或速率分解改变，从而破坏本关系。",
+      "description_en": "Bridge B2: pure dynamic quenching is implemented as an additional nonradiative channel $k_{nr}\\mapsto k_{nr}+k_q q$, with the band-fixed $k_r$ unchanged. The right card has no quencher and the left card has no nonradiative channel; this identification is a model extension. Static quenching, triplet quenching, excited-state reactions or a change of the absorption band would change $k_r$ or the rate decomposition and break the relation."
+    },
+    {
+      "category": "definition",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.quenchedFluorescenceYield_pos",
+        "ChemRelation.yieldRatio_eq",
+        "ChemRelation.observedLifetimeRatio_eq",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "右端的实测寿命 $\\tau=(k_r+k_{nr})^{-1}$ 与荧光量子产率 $\\Phi_f=k_r/(k_r+k_{nr})$ 是已接受工件的定义选择（其 premise gap A6 明确记录卡片只给出辐射寿命与告诫）。本关系依赖这些定义；若采用不同的非辐射衰减模型（例如多指数、静态复合物或非辐射通道不按一级速率相加），产率比与寿命比的一般形式会改变。",
+      "description_en": "The right observed lifetime $\\tau=(k_r+k_{nr})^{-1}$ and fluorescence quantum yield $\\Phi_f=k_r/(k_r+k_{nr})$ are definitional choices of the accepted artifact (its premise gap A6 records that the card only gives the radiative lifetime and the caveat). The relation depends on these definitions; a different nonradiative-decay model (e.g. multi-exponential, static complexes, or nonradiative channels not adding as first-order rates) would change the general form of the yield and lifetime ratios."
+    },
+    {
+      "category": "applicability",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.bandBridge",
+        "ChemRelation.Examples.demoBandBridge",
+        "ChemRelation.Examples.demoBandBridge_kr_pos",
+        "ChemRelation.Examples.demoBandBridge_agreement"
+      ],
+      "description_zh": "右端谱带模型：宽谱带用有限个振动分量求积表示，$k_r$ 由 `SB.bandRate` 在恒定跃迁矩谱形 `SB.constMomentShape` 下给出；连续积分收敛、谱线展宽、自吸收/再吸收、溶剂与浓度效应未形式化。本关系只通过 `bandBridge` 使用 `SB.bandRate_pos` 提供 $k_r>0$，不对谱带假设作独立检验；$k_r$ 的具体数值进入 SV 斜率 $K_{SV}=k_q/(k_r+k_{nr})$。",
+      "description_en": "Right band model: the broad band is represented by a finite-component quadrature and $k_r$ is given by `SB.bandRate` under the constant-transition-moment shape `SB.constMomentShape`; continuous-integral convergence, line broadening, self-absorption/reabsorption, solvent and concentration effects are not formalised. This relation only uses `SB.bandRate_pos` through `bandBridge` to supply $k_r>0$ and does not independently test the band hypotheses; the value of $k_r$ enters the SV slope $K_{SV}=k_q/(k_r+k_{nr})$."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_agreement",
+        "ChemRelation.yieldRatio_eq_sternVolmer"
+      ],
+      "description_zh": "左端 $I_0/I$ 是模型总衰变率之比，不是绝对稳态强度测量；右端 $\\Phi_f$ 是模型量子产率。把两者读作同一观测标度继承自左端卡片的 premise gap（纯动态猝灭模型假设）。Lean 只证明模型比值相等；绝对强度、检测效率、内滤效应与仪器响应不在范围内。",
+      "description_en": "The left $I_0/I$ is a model total-decay-rate ratio, not an absolute steady-state intensity measurement; the right $\\Phi_f$ is a model quantum yield. Reading both as the same observed scaling is inherited from the left card's premise gap (purely dynamic quenching model assumption). Lean proves only the equality of model ratios; absolute intensities, detection efficiencies, inner-filter effects and instrument response are outside the scope."
+    },
+    {
+      "category": "applicability",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_necessity",
+        "ChemRelation.Examples.witness_Result"
+      ],
+      "description_zh": "适用域：左端只覆盖单一荧光团群体的纯动态猝灭；右端只覆盖强允许跃迁、宽分子谱带、稀溶液与近似恒定跃迁矩。静态猝灭、可及/不可及混合群体、三重态猝灭、延迟荧光、激基复合物、光漂白与激发态反应不在陈述内；两张卡片的非声称范围原样保留。",
+      "description_en": "Scope: the left side covers only purely dynamic quenching of a single fluorophore population; the right side only strongly allowed transitions, broad molecular bands, dilute solutions and an approximately constant transition moment. Static quenching, accessible/inaccessible mixtures, triplet quenching, delayed fluorescence, exciplexes, photobleaching and excited-state reactions are outside the statement; the non-claims of both cards are preserved."
+    },
+    {
+      "category": "convention",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridge_constant_eq",
+        "ChemRelation.quenchedTotalRate_pos"
+      ],
+      "description_zh": "单位约定：左端 $q$ 为 mol/L、$k_0$ 为 s⁻¹、$k_q$ 为 M⁻¹·s⁻¹，$K_{SV}=k_q/k_0$ 为 M⁻¹，$I_0/I$ 与 $\\tau_0/\\tau$ 无量纲；右端 $k_r,k_{nr}$ 为 s⁻¹、寿命为 s、$\\kappa$ 与波数/消光系数取 Strickler–Berg 约定。桥下 $k_q q$ 与 $k_r+k_{nr}$ 同为 s⁻¹，$K_{SV}=k_q/(k_r+k_{nr})$ 为 M⁻¹；数值相干，无需单位换算、活度系数或标准态修正。",
+      "description_en": "Unit conventions: on the left $q$ is in mol/L, $k_0$ in s⁻¹, $k_q$ in M⁻¹·s⁻¹, $K_{SV}=k_q/k_0$ in M⁻¹, and $I_0/I$, $\\tau_0/\\tau$ are dimensionless; on the right $k_r,k_{nr}$ are in s⁻¹, lifetimes in s, and $\\kappa$, wavenumbers and extinction coefficients follow the Strickler–Berg convention. Under the bridge $k_q q$ and $k_r+k_{nr}$ are both in s⁻¹ and $K_{SV}=k_q/(k_r+k_{nr})$ is in M⁻¹; the numbers are coherent and need no unit conversion, activity-coefficient or standard-state correction."
+    },
+    {
+      "category": "definition",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.bridge_observedLifetime_eq_radiativeLifetime_iff",
+        "ChemRelation.bridge_k0_eq_kr_iff",
+        "ChemRelation.sternVolmer_naive_defect"
+      ],
+      "description_zh": "辐射寿命与实测寿命的区分：右端卡片明确 $\\tau_0=k_r^{-1}$ 是辐射寿命，存在非辐射衰减时不等于实测寿命（`SB.observedLifetime_lt_radiativeLifetime`、`SB.observedLifetime_eq_radiativeLifetime_iff`）。因此左端 $k_0$ 只能对应右端总速率 $k_r+k_{nr}$，不能对应 $k_r$；`bridge_k0_eq_kr_iff` 证明 $k_0=k_r$ 当且仅当 $k_{nr}=0$，而 $k_{nr}=0$ 时朴素识别恢复（`yieldRatio_knr_zero`）。",
+      "description_en": "Radiative versus observed lifetime: the right card states that $\\tau_0=k_r^{-1}$ is the radiative lifetime and differs from the observed lifetime when nonradiative decay is present (`SB.observedLifetime_lt_radiativeLifetime`, `SB.observedLifetime_eq_radiativeLifetime_iff`). Hence the left $k_0$ can only correspond to the right total rate $k_r+k_{nr}$, not to $k_r$; `bridge_k0_eq_kr_iff` proves $k_0=k_r$ iff $k_{nr}=0$, and at $k_{nr}=0$ the naive identification is recovered (`yieldRatio_knr_zero`)."
+    }
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_zh": "两侧均使用 kernel-1.0.0（`kernel_compatibility = same`）：左端 import `ChemLean.Kernel.Response`，右端 import `ChemLean.Kernel.Dimensions` 与 `ChemLean.Kernel.Units`；工具链均为 leanprover/lean4:v4.36.0（mathlib v4.36.0），无跨 major 版本混用。",
+  "kernel_compatibility_detail_en": "Both sides use kernel-1.0.0 (`kernel_compatibility = same`): the left imports `ChemLean.Kernel.Response`, the right imports `ChemLean.Kernel.Dimensions` and `ChemLean.Kernel.Units`; both use leanprover/lean4:v4.36.0 (mathlib v4.36.0), with no cross-major mixing.",
+  "units_conventions_zh": "左端：$q$ 为 mol/L (M)，$k_0$ 为 s⁻¹，$k_q$ 为 M⁻¹·s⁻¹，$K_{SV}$ 为 M⁻¹，$I_0/I$ 与 $\\tau_0/\\tau$ 无量纲。右端：$k_r,k_{nr}$ 为 s⁻¹，寿命为 s，波数为 cm⁻¹，消光系数为 L·mol⁻¹·cm⁻¹，$\\kappa=2.880\\times10^{-9}$。桥下 $k_q q$ 与 $k_r+k_{nr}$ 同为 s⁻¹，$K_{SV}=k_q/(k_r+k_{nr})$ 为 M⁻¹；所有 Lean 量为相干单位制下的实数，不做单位换算或活度系数修正。",
+  "units_conventions_en": "Left: $q$ in mol/L (M), $k_0$ in s⁻¹, $k_q$ in M⁻¹·s⁻¹, $K_{SV}$ in M⁻¹, $I_0/I$ and $\\tau_0/\\tau$ dimensionless. Right: $k_r,k_{nr}$ in s⁻¹, lifetimes in s, wavenumbers in cm⁻¹, extinction coefficients in L·mol⁻¹·cm⁻¹, $\\kappa=2.880\\times10^{-9}$. Under the bridge $k_q q$ and $k_r+k_{nr}$ are both in s⁻¹ and $K_{SV}=k_q/(k_r+k_{nr})$ is in M⁻¹; all Lean quantities are real numbers in a coherent unit system, with no unit conversion or activity-coefficient correction.",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "supporting_declarations": [
+      "ChemRelation.unquenchedTotalRate_pos",
+      "ChemRelation.unquenchedTotalRate_ne_zero",
+      "ChemRelation.quenchedNonradiativeRate_nonneg",
+      "ChemRelation.quenchedTotalRate_pos",
+      "ChemRelation.quenchedTotalRate_ne_zero",
+      "ChemRelation.quenchedFluorescenceYield_eq",
+      "ChemRelation.quenchedFluorescenceYield_pos",
+      "ChemRelation.quenchedFluorescenceYield_zero",
+      "ChemRelation.yieldRatio_eq",
+      "ChemRelation.observedLifetimeRatio_eq",
+      "ChemRelation.yieldRatio_eq_observedLifetimeRatio",
+      "ChemRelation.yieldRatio_eq_sternVolmer",
+      "ChemRelation.bridge_k0_pos",
+      "ChemRelation.bridge_k0_ne_zero",
+      "ChemRelation.bridge_totalDecayRate_ne_zero",
+      "ChemRelation.bridge_agreement",
+      "ChemRelation.bridge_constant_eq",
+      "ChemRelation.bridge_intrinsicLifetime_eq_observed",
+      "ChemRelation.bridge_quenchedLifetime_eq_observed",
+      "ChemRelation.bridge_lifetimeRatio_eq_ratio",
+      "ChemRelation.bridge_observedLifetime_lt_radiativeLifetime",
+      "ChemRelation.bridge_observedLifetime_eq_radiativeLifetime_iff",
+      "ChemRelation.bridge_k0_eq_kr_iff",
+      "ChemRelation.sternVolmer_naive_defect",
+      "ChemRelation.naive_k0_eq_kr_lt",
+      "ChemRelation.naive_k0_eq_kr_fails",
+      "ChemRelation.sbRadiativeRate_not_determine_sternVolmer",
+      "ChemRelation.sternVolmer_not_determine_sbRadiativeRate",
+      "ChemRelation.yieldRatio_knr_zero",
+      "ChemRelation.bridge_necessity",
+      "ChemRelation.Examples.witness_ratio",
+      "ChemRelation.Examples.witness_yieldRatio",
+      "ChemRelation.Examples.witness_quenchedYield",
+      "ChemRelation.Examples.witness_observedLifetimeRatio",
+      "ChemRelation.Examples.witness_Result",
+      "ChemRelation.Examples.demoBandBridge_kr_pos",
+      "ChemRelation.Examples.demoBandBridge_agreement",
+      "ChemRelation.Examples.demoBandBridge_knr_zero"
+    ],
+    "assumptions_used": [
+      "left endpoint: `SternVolmer.sternVolmerRatio`, `SternVolmer.sternVolmerConstant`, `SternVolmer.intrinsicLifetime`, `SternVolmer.quenchedLifetime`, `SternVolmer.lifetimeRatio`, and the theorems `SternVolmer.sternVolmer_ratio_eq`, `SternVolmer.sternVolmer_intercept`, `SternVolmer.sternVolmer_lifetime_ratio_eq`; the only hypotheses are $k_0\\ne0$ and $k_0+k_q q\\ne0$, supplied by the bridge",
+      "right endpoint: `SB.fluorescenceYield`, `SB.fluorescenceYield_pos`, `SB.observedLifetime`, `SB.radiativeLifetime`, `SB.bandRate`, `SB.bandRate_pos`, `SB.observedLifetime_lt_radiativeLifetime`, `SB.observedLifetime_eq_radiativeLifetime_iff`; the band hypotheses enter only through `SB.bandRate_pos` in `bandBridge`",
+      "bridge B1: `B.k0 = B.kr + B.knr` (`QuenchingBridge.k0_eq`)",
+      "bridge B2: `0 ≤ B.kq`, `0 ≤ B.q` and the definition of `quenchedNonradiativeRate` (`QuenchingBridge.kq_nonneg`, `q_nonneg`)",
+      "bridge B3: model-ratio reading of $I_0/I$ and $\\Phi_f$ (documented inherited convention, not a Lean field)",
+      "bridge B5: single-exponential single-population kinetics shared by both sides (documented inherited assumption, not a Lean field)"
+    ],
+    "assumptions_zh": [
+      "左端：`SternVolmer.sternVolmerRatio`、`sternVolmerConstant`、`intrinsicLifetime`、`quenchedLifetime`、`lifetimeRatio`，以及 `sternVolmer_ratio_eq`、`sternVolmer_intercept`、`sternVolmer_lifetime_ratio_eq`；显式假设只有 $k_0\\ne0$ 与 $k_0+k_q q\\ne0$，均由桥提供。",
+      "右端：`SB.fluorescenceYield`、`SB.fluorescenceYield_pos`、`SB.observedLifetime`、`SB.radiativeLifetime`、`SB.bandRate`、`SB.bandRate_pos`、`SB.observedLifetime_lt_radiativeLifetime`、`SB.observedLifetime_eq_radiativeLifetime_iff`；谱带假设只在 `bandBridge` 中通过 `SB.bandRate_pos` 进入。",
+      "桥 B1：`B.k0 = B.kr + B.knr`（`QuenchingBridge.k0_eq`）。",
+      "桥 B2：`0 ≤ B.kq`、`0 ≤ B.q` 与 `quenchedNonradiativeRate` 的定义（`QuenchingBridge.kq_nonneg`、`q_nonneg`）。",
+      "桥 B3：$I_0/I$ 与 $\\Phi_f$ 的模型比值读法（文档化继承约定，不是 Lean 字段）。",
+      "桥 B5：两侧共享的单指数、单一荧光团群体动力学（文档化继承假设，不是 Lean 字段）。"
+    ],
+    "assumptions_en": [
+      "Left: `SternVolmer.sternVolmerRatio`, `sternVolmerConstant`, `intrinsicLifetime`, `quenchedLifetime`, `lifetimeRatio`, and the theorems `sternVolmer_ratio_eq`, `sternVolmer_intercept`, `sternVolmer_lifetime_ratio_eq`; the explicit hypotheses are only $k_0\\ne0$ and $k_0+k_q q\\ne0$, both supplied by the bridge.",
+      "Right: `SB.fluorescenceYield`, `SB.fluorescenceYield_pos`, `SB.observedLifetime`, `SB.radiativeLifetime`, `SB.bandRate`, `SB.bandRate_pos`, `SB.observedLifetime_lt_radiativeLifetime`, `SB.observedLifetime_eq_radiativeLifetime_iff`; the band hypotheses enter only through `SB.bandRate_pos` in `bandBridge`.",
+      "Bridge B1: `B.k0 = B.kr + B.knr` (`QuenchingBridge.k0_eq`).",
+      "Bridge B2: `0 ≤ B.kq`, `0 ≤ B.q` and the definition of `quenchedNonradiativeRate` (`QuenchingBridge.kq_nonneg`, `q_nonneg`).",
+      "Bridge B3: model-ratio reading of $I_0/I$ and $\\Phi_f$ (documented inherited convention, not a Lean field).",
+      "Bridge B5: single-exponential, single-population kinetics shared by both sides (documented inherited assumption, not a Lean field)."
+    ],
+    "summary_zh": "两理论之间的严格关系是**条件组合**（`conditionalComposition`）。左端 Stern–Volmer 理论把 $I_0/I$ 定义为总衰变率之比；右端 Strickler–Berg 理论给出辐射速率 $k_r$，并在寿命条款中区分辐射寿命 $\\tau_0=k_r^{-1}$ 与存在非辐射通道时的实测寿命 $\\tau=(k_r+k_{nr})^{-1}$，同时定义荧光量子产率 $\\Phi_f=k_r/(k_r+k_{nr})$。在显式桥 $k_0=k_r+k_{nr}$（猝灭实现为附加非辐射通道 $k_{nr}\\mapsto k_{nr}+k_q q$，$k_q,q\\ge0$）下，`ChemRelation.Result` 证明 $I_0/I=(k_r+k_{nr}+k_q q)/(k_r+k_{nr})=\\Phi_f(0)/\\Phi_f(q)=\\tau(0)/\\tau(q)$，且 $K_{SV}=k_q/(k_r+k_{nr})$；左端本征/猝灭寿命分别等于右端未猝灭/猝灭后实测寿命。化学上，Stern–Volmer 斜率依赖的是 $k_r+k_{nr}$ 而不是谱带给出的辐射速率 $k_r$ 本身；只有 $k_{nr}=0$ 时 $k_0$ 才等于 $k_r$。桥前提失效时两侧可区分：若把 $k_0$ 取为 $k_r$，右端产率比与 SV 比值相差 $k_q q\\,k_{nr}/(k_r(k_r+k_{nr}))$（`sternVolmer_naive_defect`），在 $k_r=k_{nr}=k_q=q=1$ 时为 $2$ 对 $3/2$（`naive_k0_eq_kr_fails`）；共享 $k_r$ 但 $k_{nr}$ 不同的体系给出不同的 $K_{SV}$（`sbRadiativeRate_not_determine_sternVolmer`）；共享 $k_0=2$ 的两体系给出相同的全部 SV 比值但辐射寿命 $1$ 与 $1/2$ 不同（`sternVolmer_not_determine_sbRadiativeRate`）。$k_{nr}=0$ 时朴素识别恢复（`yieldRatio_knr_zero`）。因此本工件只认证桥条件下的组合，不认证无条件蕴含、模型等价或结果等价；静态猝灭、混合群体、谱带形状/再吸收等不在范围内。",
+    "summary_en": "The rigorous relation between the two theories is a **conditional composition** (`conditionalComposition`). The left Stern–Volmer theory defines $I_0/I$ as a total-decay-rate ratio; the right Strickler–Berg theory supplies the radiative rate $k_r$ and, in its lifetime clause, distinguishes the radiative lifetime $\\tau_0=k_r^{-1}$ from the observed lifetime $\\tau=(k_r+k_{nr})^{-1}$ when a nonradiative channel is present, while defining the fluorescence quantum yield $\\Phi_f=k_r/(k_r+k_{nr})$. Under the explicit bridge $k_0=k_r+k_{nr}$ (quenching is an additional nonradiative channel $k_{nr}\\mapsto k_{nr}+k_q q$ with $k_q,q\\ge0$), `ChemRelation.Result` proves $I_0/I=(k_r+k_{nr}+k_q q)/(k_r+k_{nr})=\\Phi_f(0)/\\Phi_f(q)=\\tau(0)/\\tau(q)$ and $K_{SV}=k_q/(k_r+k_{nr})$; the left intrinsic/quenched lifetimes equal the right unquenched/quenched observed lifetimes. Chemically, the Stern–Volmer slope depends on $k_r+k_{nr}$, not on the band-supplied radiative rate $k_r$ alone; $k_0$ equals $k_r$ only when $k_{nr}=0$. If the bridge premises fail, the two sides are distinguishable: taking $k_0=k_r$ makes the Stern–Volmer ratio exceed the right yield ratio by $k_q q\\,k_{nr}/(k_r(k_r+k_{nr}))$ (`sternVolmer_naive_defect`), specifically $2$ versus $3/2$ at $k_r=k_{nr}=k_q=q=1$ (`naive_k0_eq_kr_fails`); systems sharing $k_r$ but differing in $k_{nr}$ have different $K_{SV}$ (`sbRadiativeRate_not_determine_sternVolmer`); systems sharing $k_0=2$ have identical SV ratios but radiative lifetimes $1$ versus $1/2$ (`sternVolmer_not_determine_sbRadiativeRate`). At $k_{nr}=0$ the naive identification is recovered (`yieldRatio_knr_zero`). The artifact therefore certifies only the bridge-conditional composition, not an unconditional implication, model equivalence or result equivalence; static quenching, mixed populations, band shape and reabsorption are outside the scope.",
+    "witness": {
+      "description_zh": "非空具体见证：取 $k_r=1$、$k_{nr}=1$、$k_q=1$、$q=1$，规范桥给出 $k_0=2$。右端 $\\Phi_f(0)=1/2$、$\\Phi_f(1)=1/3$，故产率比 $=3/2$；右端实测寿命 $\\tau(0)=1/2$、$\\tau(1)=1/3$，寿命比 $=3/2$；左端 $I_0/I=(2+1)/2=3/2$，$K_{SV}=1/2$。朴素 $k_0=k_r=1$ 给出 $I_0/I=2\\ne3/2$，缺陷为 $k_q q\\,k_{nr}/(k_r(k_r+k_{nr}))=1/2$。另有谱带见证 `ChemRelation.Examples.demoBandBridge`：$k_r=$ `SB.bandRate`（示例带 + `SB.kappaSB`，$n=7/5$），$k_{nr}=0$、$k_q=q=1$，其正性来自 `SB.bandRate_pos`，并由 `demoBandBridge_agreement` 给出同一恒等。",
+      "description_en": "Concrete nonempty witness: take $k_r=1$, $k_{nr}=1$, $k_q=1$, $q=1$; the canonical bridge gives $k_0=2$. On the right $\\Phi_f(0)=1/2$ and $\\Phi_f(1)=1/3$, so the yield ratio is $3/2$; the right observed lifetimes are $\\tau(0)=1/2$ and $\\tau(1)=1/3$, so the lifetime ratio is $3/2$; on the left $I_0/I=(2+1)/2=3/2$ and $K_{SV}=1/2$. The naive $k_0=k_r=1$ gives $I_0/I=2\\ne3/2$, with defect $k_q q\\,k_{nr}/(k_r(k_r+k_{nr}))=1/2$. A second, band-based witness `ChemRelation.Examples.demoBandBridge` takes $k_r=$ `SB.bandRate` (demo band with `SB.kappaSB`, $n=7/5$), $k_{nr}=0$, $k_q=q=1$; its positivity comes from `SB.bandRate_pos` and `demoBandBridge_agreement` gives the same identity.",
+      "declarations": [
+        "ChemRelation.Examples.witnessBridge",
+        "ChemRelation.Examples.witness_ratio",
+        "ChemRelation.Examples.witness_yieldRatio",
+        "ChemRelation.Examples.witness_quenchedYield",
+        "ChemRelation.Examples.witness_observedLifetimeRatio",
+        "ChemRelation.Examples.witness_Result",
+        "ChemRelation.Examples.demoBandBridge",
+        "ChemRelation.Examples.demoBandBridge_kr_pos",
+        "ChemRelation.Examples.demoBandBridge_agreement",
+        "ChemRelation.Examples.demoBandBridge_knr_zero",
+        "ChemRelation.naive_k0_eq_kr_fails",
+        "ChemRelation.sternVolmer_naive_defect"
+      ],
+      "values": {
+        "kr": 1,
+        "knr": 1,
+        "kq": 1,
+        "q": 1,
+        "k0": 2,
+        "unquenched_fluorescenceYield": "1/2",
+        "quenched_fluorescenceYield": "1/3",
+        "yieldRatio": "3/2",
+        "observedLifetime_unquenched": "1/2",
+        "observedLifetime_quenched": "1/3",
+        "observedLifetimeRatio": "3/2",
+        "sternVolmerRatio": "3/2",
+        "K_SV": "1/2",
+        "naive_k0_eq_kr_sternVolmerRatio": "2",
+        "naive_defect": "1/2",
+        "demoBandBridge_knr": 0,
+        "demoBandBridge_kq": 1,
+        "demoBandBridge_q": 1
+      }
+    }
+  },
+  "limitations_zh": "本关系只覆盖桥 B1/B2/B5 下的单指数、单一荧光团、纯动态猝灭与单一非辐射通道；不覆盖静态猝灭、混合群体、三重态猝灭、延迟荧光、激基复合物、光漂白、激发态反应、谱带形状/再吸收/溶剂效应或多指数动力学。右端谱带模型只通过 `bandBridge`/`SB.bandRate_pos` 提供 $k_r>0$，其连续积分收敛与跃迁矩假设未被独立检验。",
+  "limitations_en": "This relation covers only single-exponential, single-fluorophore, purely dynamic quenching with a single nonradiative channel under bridges B1/B2/B5; it does not cover static quenching, mixed populations, triplet quenching, delayed fluorescence, exciplexes, photobleaching, excited-state reactions, band shape/reabsorption/solvent effects or multi-exponential kinetics. The right band model supplies $k_r>0$ only through `bandBridge`/`SB.bandRate_pos`; its continuous-integral convergence and transition-moment hypotheses are not independently tested.",
+  "review_notes_zh": "主声明 `ChemRelation.Result` 的 12 个子句分别引用左端 `SternVolmer.sternVolmer_ratio_eq`、`SternVolmer.sternVolmer_intercept`、`SternVolmer.sternVolmer_lifetime_ratio_eq`，右端 `SB.fluorescenceYield`、`SB.observedLifetime`、`SB.radiativeLifetime`、`SB.bandRate_pos`、`SB.observedLifetime_lt_radiativeLifetime`、`SB.observedLifetime_eq_radiativeLifetime_iff`。桥必要性由精确缺陷公式与两组可区分性反例支撑；无 sorry/自定义公理。",
+  "review_notes_en": "The 12 clauses of `ChemRelation.Result` cite the left `SternVolmer.sternVolmer_ratio_eq`, `SternVolmer.sternVolmer_intercept`, `SternVolmer.sternVolmer_lifetime_ratio_eq` and the right `SB.fluorescenceYield`, `SB.observedLifetime`, `SB.radiativeLifetime`, `SB.bandRate_pos`, `SB.observedLifetime_lt_radiativeLifetime`, `SB.observedLifetime_eq_radiativeLifetime_iff`. Bridge necessity is supported by the exact defect formula and two distinguishability counterexamples; there is no sorry or custom axiom.",
+  "self_check": {
+    "no_sorry": true,
+    "no_umbrella_mathlib_import": true,
+    "interfaces_preserved": true,
+    "bridge_premises_explicit": true,
+    "concrete_witness_nonempty": true,
+    "bilingual_free_text": true,
+    "no_custom_foundational_declaration": true,
+    "axiom_audit": "[propext, Classical.choice, Quot.sound]",
+    "compile_modules": [
+      "Proofs.LeftInterface",
+      "Proofs.RightInterface",
+      "Definitions",
+      "Proofs",
+      "Statements",
+      "Theory"
+    ]
+  }
+}
