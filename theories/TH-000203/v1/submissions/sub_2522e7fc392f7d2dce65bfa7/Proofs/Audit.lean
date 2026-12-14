@@ -1,0 +1,32 @@
+import Theory
+
+#print axioms SECONDORDER.C0_pos
+#print axioms SECONDORDER.conc_ne_zero
+#print axioms SECONDORDER.denominator_pos
+#print axioms SECONDORDER.solution_pos
+#print axioms SECONDORDER.reciprocal_zero
+#print axioms SECONDORDER.hasDerivAt_reciprocal_sub
+#print axioms SECONDORDER.reciprocal_law_aux
+#print axioms SECONDORDER.solution_eq_aux
+#print axioms SECONDORDER.halfLife_pos
+#print axioms SECONDORDER.halfLife_mul_aux
+#print axioms SECONDORDER.solution_at_halfLife_aux
+#print axioms SECONDORDER.halfLifeFrom_pos
+#print axioms SECONDORDER.local_half_life_aux
+#print axioms SECONDORDER.halfLifeFrom_eq_aux
+#print axioms SECONDORDER.halfLifeFrom_mono_aux
+#print axioms SECONDORDER.halfLifeFrom_strictMono_aux
+#print axioms SECONDORDER.halfLifeFrom_zero
+#print axioms SECONDORDER.halfLife_lt_halfLifeFrom_of_pos_aux
+#print axioms SECONDORDER.explicit_halfLife_value
+#print axioms SECONDORDER.explicit_reciprocal_value
+#print axioms SECONDORDER.reciprocal_integrated_law
+#print axioms SECONDORDER.second_order_solution
+#print axioms SECONDORDER.initial_half_life
+#print axioms SECONDORDER.local_half_life
+#print axioms SECONDORDER.successive_half_life_formula
+#print axioms SECONDORDER.successive_half_lives_nondecreasing
+#print axioms SECONDORDER.successive_half_lives_strictly_increasing
+#print axioms SECONDORDER.half_life_after_positive_time
+#print axioms SECONDORDER.second_order_rate_law
+#print axioms SECONDORDER.explicit_model_nonvacuous
