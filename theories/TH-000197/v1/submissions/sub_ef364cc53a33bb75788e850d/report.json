@@ -1,0 +1,171 @@
+{
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "卡片称相空间测度分解为 `dq` 与 `z'` 上测度之积；本工件将单模式相空间实现为乘积空间 `α × ℝ`、测度为 `μ.prod volume`，多模式实现为 `α × (Fin N → ℝ)`、测度为 `μ.prod (Measure.pi (fun _ : Fin N => volume))`，并要求 `μ` 为 `SFinite`。这是对卡面因子化测度的显式建模约定。",
+      "description_en": "The card states that the phase-space measure factorizes into `dq` and a measure over `z'`; this artifact realizes the single-mode phase space as `α × ℝ` with measure `μ.prod volume` and the multi-mode one as `α × (Fin N → ℝ)` with measure `μ.prod (Measure.pi (fun _ : Fin N => volume))`, requiring `μ` to be `SFinite`. This is an explicit modeling convention for the card's factorized measure.",
+      "affected_results": [
+        "EQUIPART.canonicalPartition",
+        "EQUIPART.canonicalExpectation",
+        "EQUIPART.multiCanonicalExpectation"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片条件 “Whenever Z and the second moment exist” 被形式化为显式假设 `hZ0 : ∫ exp(-β H0) dμ ≠ 0`（浴配分因子存在且非零）。一维 Gaussian 分子/分母在 `β>0`、`a>0` 下自动可积且分母为正；多模式各坐标乘积的积分由 `Measure.pi` 的有限维 Fubini 定理与可积性引理处理。`hZ0` 未在 Lean 中进一步从 `H0` 推出，而是主定理的显式前提。",
+      "description_en": "The card's condition \"Whenever Z and the second moment exist\" is formalized as the explicit hypothesis `hZ0 : ∫ exp(-β H0) dμ ≠ 0` (the bath partition factor exists and is nonzero). The one-dimensional Gaussian numerator/denominator are automatically integrable and the denominator is positive for `β>0`, `a>0`; the multi-mode product over coordinates is handled by finite-dimensional Fubini on `Measure.pi` and integrability lemmas. `hZ0` is not further derived from `H0` in Lean but is an explicit hypothesis of the main theorems.",
+      "affected_results": [
+        "EQUIPART.canonical_single_mode_equipartition",
+        "EQUIPART.equipartition_sum_modes"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片将 `N` 称为每分子活跃二次模式数，未规定数值类型；本工件取 `N : ℕ`，在固定 `N` 与二次系数 `a_i>0` 下定义摩尔二次内能 `U_m(T)=N_A (N k_B T/2)` 并对温度求导得到 `C_V=N R/2`。这一步使用 kernel 的 `PhysicalConstants.R` 及其字段 `R_eq : R = N_A * k_B`，不声称超出“其他条件固定”的完整热力学第一定律模型。",
+      "description_en": "The card describes `N` as the number of active quadratic modes per molecule without specifying its numeric type; this artifact uses `N : ℕ`, defines the molar quadratic internal energy `U_m(T)=N_A (N k_B T/2)` at fixed `N` and positive coefficients `a_i`, and differentiates in temperature to obtain `C_V=N R/2`. This uses the kernel `PhysicalConstants.R` and its field `R_eq : R = N_A * k_B` and makes no claim beyond a full first-law thermodynamic model for “other conditions held fixed”.",
+      "affected_results": [
+        "EQUIPART.molar_quadratic_internal_energy_eq",
+        "EQUIPART.molar_heat_capacity_equipartition"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "形式化严格限制在卡片的经典均分适用域：坐标 `q` 取全实轴、系数严格为正、能量为二次型；不处理有界坐标、非二次能量、低温量子冻结或系数为零的模式。这些是卡片明确声明的非适用情形。",
+      "description_en": "The formalization is strictly restricted to the card's classical equipartition domain: `q` ranges over the full real line, coefficients are strictly positive, and energies are quadratic; bounded coordinates, nonquadratic energies, low-temperature quantum freezing, and vanishing coefficients are not treated. These are the card's explicitly declared non-applicable regimes.",
+      "affected_results": [
+        "EQUIPART.canonical_single_mode_equipartition",
+        "EQUIPART.equipartition_sum_modes",
+        "EQUIPART.gaussian_second_moment_integral"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "EQUIPART.canonical_single_mode_equipartition",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`μ : Measure α` 为 `SFinite` 测度，`α` 为浴坐标空间；相空间测度为 `μ.prod volume`。",
+      "`H0 : α → ℝ` 与 `q` 无关，`a > 0`，`kB > 0`，`T > 0`；`β = inverseTemperature kB T = 1/(kB*T)`。",
+      "显式条件 `hZ0 : ∫ z', exp(-β H0 z') ∂μ ≠ 0`，保证浴配分因子存在且非零。",
+      "单模式 Hamiltonian 为 `singleModeHamiltonian H0 a z = H0 z.1 + a * z.2^2`，观测量为 `quadraticEnergyContribution a z = a * z.2^2`。"
+    ],
+    "assumptions_en": [
+      "`μ : Measure α` is an `SFinite` measure on the bath-coordinate space `α`; the phase-space measure is `μ.prod volume`.",
+      "`H0 : α → ℝ` is independent of `q`, with `a > 0`, `kB > 0`, `T > 0`; `β = inverseTemperature kB T = 1/(kB*T)`.",
+      "The explicit hypothesis `hZ0 : ∫ z', exp(-β H0 z') ∂μ ≠ 0` ensures the bath partition factor exists and is nonzero.",
+      "The single-mode Hamiltonian is `singleModeHamiltonian H0 a z = H0 z.1 + a * z.2^2`, and the observable is `quadraticEnergyContribution a z = a * z.2^2`."
+    ],
+    "summary_zh": "主定理 `EQUIPART.canonical_single_mode_equipartition` 证明：在经典正则分布 `ρ(z)=Z^{-1}exp(-βH(z))`、`H(z)=H_0(z')+a q²`、`a>0`、`β=(k_B T)^{-1}` 且浴配分因子非零的条件下，单无约束二次模式的经典正则平均为 `⟨a q²⟩ = k_B T/2`。辅助结果 `EQUIPART.gaussian_integral_formula`、`EQUIPART.gaussian_second_moment_integral` 给出卡片引用的 `∫ exp(-βa q²)=√(π/(βa))` 与 `∫ q² exp(-βa q²)=√π/[2(βa)^{3/2}]`；`EQUIPART.equipartition_sum_modes` 证明 `N` 个独立二次模式的总平均为 `N k_B T/2`；`EQUIPART.molar_heat_capacity_equipartition` 证明 `C_V=N R/2`。",
+    "summary_en": "The main theorem `EQUIPART.canonical_single_mode_equipartition` proves that for the classical canonical distribution `ρ(z)=Z^{-1}exp(-βH(z))` with `H(z)=H_0(z')+a q²`, `a>0`, `β=(k_B T)^{-1}`, and a nonzero bath partition factor, the classical canonical average of a single unconstrained quadratic mode is `⟨a q²⟩ = k_B T/2`. The auxiliary results `EQUIPART.gaussian_integral_formula` and `EQUIPART.gaussian_second_moment_integral` provide the card's formulas `∫ exp(-βa q²)=√(π/(βa))` and `∫ q² exp(-βa q²)=√π/[2(βa)^{3/2}]`; `EQUIPART.equipartition_sum_modes` proves the total average for `N` independent quadratic modes is `N k_B T/2`; and `EQUIPART.molar_heat_capacity_equipartition` proves `C_V=N R/2`.",
+    "proof_type_zh": "定理组合证明：Mathlib 高斯积分 `integral_gaussian`、实数轴分部积分与 Gaussian 衰减极限给出二阶矩，`integral_prod_mul` 与 `integral_fintype_prod_eq_prod` 完成相空间因子化与有限维 Fubini 计算，最后用 kernel `R = N_A k_B` 与线性函数导数给出摩尔热容。",
+    "proof_type_en": "Theorem combining proof: Mathlib's Gaussian integral `integral_gaussian`, integration by parts on the real line, and Gaussian decay limits give the second moment; `integral_prod_mul` and `integral_fintype_prod_eq_prod` perform phase-space factorization and finite-dimensional Fubini computations; finally the kernel relation `R = N_A k_B` and the derivative of a linear function give the molar heat capacity."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "考虑经典正则分布 $\\rho(z)=Z^{-1}e^{-\\beta H(z)}$，其中 $\\beta=(k_BT)^{-1}$ 且绝对温度 $T>0$。设 $H(z)=H_0(z')+aq^2$（$a>0$），其中 $q$ 为无约束实坐标，相空间测度分解为 $dq$ 与 $z'$ 上的测度之积，$H_0$ 不依赖 $q$。",
+      "card_statement_en": "Consider a classical canonical distribution $\\rho(z)=Z^{-1}e^{-\\beta H(z)}$ with $\\beta=(k_BT)^{-1}$ and absolute temperature $T>0$. Suppose $H(z)=H_0(z')+aq^2$ with $a>0$, where $q$ is an unconstrained real coordinate and the phase-space measure factorizes into $dq$ and a measure over $z'$, with $H_0$ independent of $q$.",
+      "lean_declaration": "`EQUIPART.inverseTemperature`, `EQUIPART.singleModeHamiltonian`, `EQUIPART.quadraticEnergyContribution`, `EQUIPART.canonicalPartition`, `EQUIPART.canonicalExpectation`",
+      "mapping_zh": "`inverseTemperature kB T = 1/(kB*T)` 编码 $\\beta$；`singleModeHamiltonian H0 a z = H0 z.1 + a*z.2^2` 编码 $H(z')=H_0(z')+aq^2$；`canonicalPartition`/`canonicalExpectation` 在乘积测度 `μ.prod volume` 上以密度比 `∫ A exp(-βH)/∫ exp(-βH)` 编码正则分布与期望；主定理显式要求 `kB>0`、`T>0`、`a>0`。",
+      "mapping_en": "`inverseTemperature kB T = 1/(kB*T)` encodes $\\beta$; `singleModeHamiltonian H0 a z = H0 z.1 + a*z.2^2` encodes $H(z')=H_0(z')+aq^2$; `canonicalPartition`/`canonicalExpectation` encode the canonical distribution and expectation by the density ratio `∫ A exp(-βH)/∫ exp(-βH)` on the product measure `μ.prod volume`; the main theorem explicitly requires `kB>0`, `T>0`, `a>0`."
+    },
+    {
+      "card_statement_zh": "当 $Z$ 及二阶矩存在时，由 $\\int_{-\\infty}^{\\infty}e^{-\\beta aq^2}dq=\\sqrt{\\pi/(\\beta a)}$ 和 $\\int_{-\\infty}^{\\infty}q^2e^{-\\beta aq^2}dq=\\sqrt{\\pi}/[2(\\beta a)^{3/2}]$ 得 $\\langle aq^2\\rangle=\\int_{-\\infty}^{\\infty}aq^2e^{-\\beta aq^2}dq/\\int_{-\\infty}^{\\infty}e^{-\\beta aq^2}dq=k_BT/2$。",
+      "card_statement_en": "Whenever $Z$ and the second moment exist, $\\langle aq^2\\rangle=\\int_{-\\infty}^{\\infty}aq^2e^{-\\beta aq^2}dq/\\int_{-\\infty}^{\\infty}e^{-\\beta aq^2}dq=k_BT/2$, using $\\int_{-\\infty}^{\\infty}e^{-\\beta aq^2}dq=\\sqrt{\\pi/(\\beta a)}$ and $\\int_{-\\infty}^{\\infty}q^2e^{-\\beta aq^2}dq=\\sqrt{\\pi}/[2(\\beta a)^{3/2}]$.",
+      "lean_declaration": "`EQUIPART.gaussian_integral_formula`, `EQUIPART.gaussian_second_moment_integral`, `EQUIPART.gaussian_second_moment_integral_eq_sqrt_div`, `EQUIPART.gaussian_quadratic_equipartition`, `EQUIPART.canonical_single_mode_equipartition`",
+      "mapping_zh": "`gaussian_integral_formula` 与 `gaussian_second_moment_integral` 分别证明卡片给出的两个一维积分公式（后者以等价形式表示 $\\sqrt{\\pi}/(2b\\sqrt b)$）；`gaussian_quadratic_equipartition` 直接证明该比值等于 $k_BT/2$；`canonical_single_mode_equipartition` 进一步用乘积积分将完整正则期望化为同一比值，并把 $Z$ 存在性编码为主定理的显式非零假设 `hZ0`。",
+      "mapping_en": "`gaussian_integral_formula` and `gaussian_second_moment_integral` prove the two one-dimensional integral formulas stated in the card (the latter in the equivalent form $\\sqrt{\\pi}/(2b\\sqrt b)$); `gaussian_quadratic_equipartition` directly proves the ratio equals $k_BT/2$; `canonical_single_mode_equipartition` further uses product integration to reduce the full canonical expectation to the same ratio, encoding the existence of $Z$ as the explicit nonzero hypothesis `hZ0`."
+    },
+    {
+      "card_statement_zh": "若有 $N$ 个此类独立二次贡献，则 $\\langle H_{\\mathrm{quad}}\\rangle=Nk_BT/2$。",
+      "card_statement_en": "For $N$ such independent quadratic contributions, $\\langle H_{\\mathrm{quad}}\\rangle=Nk_BT/2$.",
+      "lean_declaration": "`EQUIPART.multiModeHamiltonian`, `EQUIPART.multiModeQuadraticEnergy`, `EQUIPART.multiCanonicalExpectation`, `EQUIPART.integral_exp_neg_sum_sq`, `EQUIPART.integral_sum_sq_mul_exp_neg_sum_sq`, `EQUIPART.equipartition_sum_modes`",
+      "mapping_zh": "多模式定义用 `q : Fin N → ℝ` 与乘积测度 `Measure.pi (fun _ => volume)` 表示独立无约束坐标，`multiModeQuadraticEnergy a z = ∑ i, a i * z.2 i^2`；`equipartition_sum_modes` 在 `∀ i, 0 < a i`、`μ` 的 `SFinite` 与 `hZ0` 下证明 `multiCanonicalExpectation ... = (N:ℝ)*kB*T/2`。",
+      "mapping_en": "The multi-mode definitions use `q : Fin N → ℝ` and the product measure `Measure.pi (fun _ => volume)` for independent unconstrained coordinates, with `multiModeQuadraticEnergy a z = ∑ i, a i * z.2 i^2`; `equipartition_sum_modes` proves `multiCanonicalExpectation ... = (N:ℝ)*kB*T/2` under `∀ i, 0 < a i`, `SFinite μ`, and `hZ0`."
+    },
+    {
+      "card_statement_zh": "若 $N$ 为每个分子的活跃二次模式数且其他条件固定，相应摩尔热容为 $C_V=NR/2$，$R$ 为气体常量。",
+      "card_statement_en": "If $N$ counts active quadratic modes per molecule and other conditions are held fixed, the corresponding molar heat capacity is $C_V=NR/2$ with gas constant $R$.",
+      "lean_declaration": "`EQUIPART.microscopicQuadraticEnergy`, `EQUIPART.molarQuadraticInternalEnergy`, `EQUIPART.molarHeatCapacityCV`, `EQUIPART.molar_quadratic_internal_energy_eq`, `EQUIPART.molar_heat_capacity_equipartition`",
+      "mapping_zh": "`molarQuadraticInternalEnergy C N T = C.NA * microscopicQuadraticEnergy N C.kB T` 表示一摩尔分子的二次内能；`molar_quadratic_internal_energy_eq` 由 kernel 的 `C.R_eq : C.R = C.NA * C.kB` 证明其等于 `(N:ℝ)*C.R*T/2`；`molarHeatCapacityCV` 定义为对 $T$ 的导数，`molar_heat_capacity_equipartition` 证明其等于 `(N:ℝ)*C.R/2`。",
+      "mapping_en": "`molarQuadraticInternalEnergy C N T = C.NA * microscopicQuadraticEnergy N C.kB T` is the quadratic internal energy of one mole of molecules; `molar_quadratic_internal_energy_eq` proves it equals `(N:ℝ)*C.R*T/2` using the kernel relation `C.R_eq : C.R = C.NA * C.kB`; `molarHeatCapacityCV` is defined as the derivative in $T$, and `molar_heat_capacity_equipartition` proves it equals `(N:ℝ)*C.R/2`."
+    },
+    {
+      "card_statement_zh": "该结果要求经典平衡统计、可归一化分布和独立无约束二次模式，不原样适用于有界坐标、非二次能量、低温量子冻结或系数为零的模式。",
+      "card_statement_en": "The result requires classical equilibrium statistics, a normalizable distribution, and independent unconstrained quadratic modes. It does not apply unchanged to bounded coordinates, nonquadratic energies, zero-temperature quantum freezing, or modes whose coefficients vanish.",
+      "lean_declaration": "`EQUIPART.canonical_single_mode_equipartition`, `EQUIPART.equipartition_sum_modes`, `EQUIPART.canonicalExpectation`",
+      "mapping_zh": "主定理的显式假设 `a > 0`/`∀ i, 0 < a i`、无约束坐标类型 `ℝ`/`Fin N → ℝ`、`hZ0` 及经典密度比定义共同编码适用域；Lean 文件没有为有界坐标、非二次能量、量子冻结或零系数模式提供任何定理，依卡片保留这些非声明边界。",
+      "mapping_en": "The main theorems' explicit hypotheses `a > 0` / `∀ i, 0 < a i`, the unconstrained coordinate types `ℝ` / `Fin N → ℝ`, `hZ0`, and the classical density-ratio definition encode the domain of applicability; the Lean files contain no theorem for bounded coordinates, nonquadratic energies, quantum freezing, or vanishing coefficients, preserving those non-claims of the card."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "EQUIPART.witness_single_mode",
+      "kind": "concrete_model",
+      "detail_zh": "取 `α = Unit`、`μ = Measure.dirac ()`、`H_0 = 0`、`a = 1`、`kB = 1`、`T = 2`，证明主定理实例给出 `canonicalExpectation ... = 1`，说明主定理的前提非空且结论取具体非零值。",
+      "detail_en": "Instantiates `α = Unit`, `μ = Measure.dirac ()`, `H_0 = 0`, `a = 1`, `kB = 1`, `T = 2` and proves `canonicalExpectation ... = 1`, showing the main theorem's hypotheses are nonempty and the conclusion takes a concrete nonzero value."
+    },
+    {
+      "check": "EQUIPART.witness_two_modes",
+      "kind": "concrete_model",
+      "detail_zh": "取 `N = 2`、`a_i = 1`、`kB = 1`、`T = 2` 与平凡浴，证明多模式主定理实例给出总期望 `2 = N k_B T/2`。",
+      "detail_en": "Instantiates `N = 2`, `a_i = 1`, `kB = 1`, `T = 2`, and a trivial bath, proving the multi-mode main theorem gives total expectation `2 = N k_B T/2`."
+    },
+    {
+      "check": "EQUIPART.witness_molar_values",
+      "kind": "concrete_model",
+      "detail_zh": "取具体 `witnessConstants`（所有常数取 1）与 `N = 4`、`T = 300`，证明 `molarQuadraticInternalEnergy = 600` 且 `molarHeatCapacityCV = 2 = N R/2`。",
+      "detail_en": "Instantiates the concrete `witnessConstants` (all constants equal to 1) with `N = 4`, `T = 300`, proving `molarQuadraticInternalEnergy = 600` and `molarHeatCapacityCV = 2 = N R/2`."
+    },
+    {
+      "check": "EQUIPART.canonical_single_mode_equipartition",
+      "kind": "nontrivial_identity",
+      "detail_zh": "主定理不是定义展开：证明实质使用 Mathlib 高斯积分、实数轴分部积分得到二阶矩、Gaussian 衰减极限、Fubini 乘积分解与显式假设 `hZ0` 的消去。",
+      "detail_en": "The main theorem is not a definitional unfolding: the proof substantively uses Mathlib's Gaussian integral, integration by parts on the real line for the second moment, Gaussian decay limits, Fubini product factorization, and cancellation under the explicit hypothesis `hZ0`."
+    },
+    {
+      "check": "EQUIPART.gaussian_second_moment_integral",
+      "kind": "nontrivial_limit",
+      "detail_zh": "二阶矩公式通过 `integral_mul_deriv_eq_deriv_mul` 在整实轴上分部积分并证明 `x exp(-b x²) → 0` 于 `±∞`，非平凡地导出 $\\sqrt{\\pi}/[2(\\beta a)^{3/2}]$ 型公式。",
+      "detail_en": "The second-moment formula is derived by `integral_mul_deriv_eq_deriv_mul` integration by parts on the whole real line together with the decay limits `x exp(-b x²) → 0` at `±∞`, nontrivially yielding the $\\sqrt{\\pi}/[2(\\beta a)^{3/2}]$-type formula."
+    },
+    {
+      "check": "EQUIPART.equipartition_sum_modes",
+      "kind": "nontrivial_identity",
+      "detail_zh": "多模式结果通过 `Fin N → ℝ` 上的有限维 Fubini 积分与逐坐标二次项比值求和得到 `N/(2β)`，排除仅对单模式定义重写的可能。",
+      "detail_en": "The multi-mode result is obtained by finite-dimensional Fubini integration on `Fin N → ℝ` and summing per-coordinate quadratic ratios to `N/(2β)`, ruling out a mere single-mode definitional rewrite."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": [
+    "复用 kernel `ChemLean.Kernel.Units` 的 `PhysicalConstants`（及其 `R`、`N_A`、`k_B` 正性与 `R = N_A k_B` 字段），以及其依赖的 `ChemLean.Kernel.Dimensions`；不重新定义物理常数。",
+    "经典正则期望用局部定义 `canonicalPartitionOn`、`canonicalExpectationOn` 及 `α × ℝ`/`α × (Fin N → ℝ)` 上的特化定义；kernel 当前提供离散 `DiscreteEnsemble` 接口而没有连续 Gaussian 正则模式接口，因此这些定义记入 `provisional_definitions`。",
+    "单模式相位空间测度采用 `μ.prod volume`，多模式用 `μ.prod (Measure.pi (fun _ : Fin N => volume))` 直接实现卡片中的测度分解与独立模式。",
+    "一维高斯积分直接调用 Mathlib `integral_gaussian`；二阶矩积分通过 `integral_mul_deriv_eq_deriv_mul` 分部积分证明，并给出 `√π/(2b√b)` 与 `√(π/b)/(2b)` 两种等价形式。",
+    "摩尔热容定义为 `molarHeatCapacityCV C N T = deriv (fun τ => molarQuadraticInternalEnergy C N τ) T`，在固定 `N` 与系数下对温度求导，不引入额外热力学状态方程。"
+  ],
+  "definition_decisions_en": [
+    "Reuses `PhysicalConstants` from the kernel module `ChemLean.Kernel.Units` (with `R`, `N_A`, `k_B` positivity and `R = N_A k_B`), together with its dependency `ChemLean.Kernel.Dimensions`; no physical constant is redefined.",
+    "Classical canonical expectation is defined locally by `canonicalPartitionOn`, `canonicalExpectationOn`, and their specializations on `α × ℝ` / `α × (Fin N → ℝ)`; the current kernel provides a discrete `DiscreteEnsemble` interface but no continuous Gaussian canonical-mode interface, so these definitions are recorded in `provisional_definitions`.",
+    "The single-mode phase-space measure is `μ.prod volume`, and the multi-mode measure is `μ.prod (Measure.pi (fun _ : Fin N => volume))`, directly realizing the card's measure factorization and independent modes.",
+    "The one-dimensional Gaussian integral directly calls Mathlib's `integral_gaussian`; the second-moment integral is proved by `integral_mul_deriv_eq_deriv_mul` integration by parts and stated in the equivalent forms `√π/(2b√b)` and `√(π/b)/(2b)`.",
+    "Molar heat capacity is defined as `molarHeatCapacityCV C N T = deriv (fun τ => molarQuadraticInternalEnergy C N τ) T`, differentiated in temperature at fixed `N` and coefficients without introducing an extra thermodynamic equation of state."
+  ],
+  "units_conventions_zh": "相干 SI：温度以 K 计，`kB` 以 J/K 计，能量以 J 计，摩尔内能以 J/mol 计，`R` 与 `C_V` 以 J/(mol·K) 计；`N` 无量纲。无参考态，`T` 为绝对温度。",
+  "units_conventions_en": "Coherent SI: temperature in K, `kB` in J/K, energy in J, molar internal energy in J/mol, and `R` and `C_V` in J/(mol·K); `N` is dimensionless. No reference state is used; `T` is absolute temperature.",
+  "limitations_zh": [
+    "仅覆盖经典平衡统计与独立无约束二次模式模型；不包含量子统计、低温量子冻结、非二次势能、有界坐标或零系数模式。",
+    "浴配分因子存在且非零作为显式假设 `hZ0` 保留，未从一般 `H_0` 的可积性或正性推出。",
+    "摩尔热容部分将热容定义为固定模式数与系数下摩尔二次内能的温度导数，不建立完整热力学第一定律或状态方程模型。",
+    "所有结果针对一维/multi-coordinate 实数坐标乘积测度，不做实际数值积分或物理常数数值拟合。"
+  ],
+  "limitations_en": [
+    "Covers only classical equilibrium statistics and independent unconstrained quadratic modes; quantum statistics, low-temperature quantum freezing, nonquadratic potentials, bounded coordinates, and zero-coefficient modes are excluded.",
+    "Existence and nonzeroness of the bath partition factor is retained as the explicit hypothesis `hZ0` and is not derived from general integrability or positivity of `H_0`.",
+    "The heat-capacity part defines the heat capacity as the temperature derivative of the molar quadratic internal energy at fixed mode count and coefficients, without building a full first-law or equation-of-state thermodynamic model.",
+    "All results concern one-dimensional/multi-coordinate real product measures; no numerical integration or numerical fitting of physical constants is performed."
+  ]
+}
