@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `c9be37d1e1cc6fb0b4a09cbfaead19676280a226`
-- Generated from commit date: `2026-12-14T22:42:39+08:00`
-- Theories: 248
-- Accepted submissions: 202
+- Source commit: `a53fd85717d2fd4347f4295849651eeaac1410ce`
+- Generated from commit date: `2026-12-14T22:42:58+08:00`
+- Theories: 249
+- Accepted submissions: 203
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1693,6 +1693,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_48cde023a63c2ba798abcb2a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+
+### TH-000188 · Cottrell电势阶跃扩散电流
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_9dc547ffa06e0e3d9915423e` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000189 · Schulz–Zimm链长分布与分散度
 
