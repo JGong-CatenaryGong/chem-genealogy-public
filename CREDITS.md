@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `c312f6d20a8b024129774f43602fa4c6b68243d4`
-- Generated from commit date: `2026-12-14T18:02:57+08:00`
-- Theories: 245
-- Accepted submissions: 199
+- Source commit: `7a9300da3a72fb3fbd57152339d34a229256a14d`
+- Generated from commit date: `2026-12-14T22:41:56+08:00`
+- Theories: 246
+- Accepted submissions: 200
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1558,6 +1558,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_15d612e962203600ea71db63` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
+
+### TH-000173 · 轨道角动量量子化与球谐函数
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0f12744eeb5bedeec5f24093` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode unknown` | mismatch |
 
 ### TH-000174 · 类氢Coulomb能谱与径向波函数
 
