@@ -1,0 +1,224 @@
+{
+ "protocol_version": 1,
+ "discipline_version": "v2",
+ "discipline_hash": "b90ee105418b944d0df7e6a070a1a92e5efdf68a09c5dfe0af81ad6b0fa95834",
+ "statement_hash": "89ceb2d8d7b6a6e191f7febe5c75ee3c9f912926f1cce25d7b86ebc9dbb3fd89",
+ "premise_gaps": [
+  {
+   "category": "applicability",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result"
+   ],
+   "description_zh": "组合只覆盖变分上界部分：右端的选择准则 `accepts`、二阶估计 `ePT2`、`ePT2Total` 与 `ePT2_not_a_bound` 反例不进入本关系；右端 `selectedSubspace` 的扩大空间上界也未由左端声明重新推出。",
+   "description_en": "The composition covers only the variational bound: the right selection rule `accepts`, the second-order estimate `ePT2`, `ePT2Total` and the `ePT2_not_a_bound` counterexample do not enter this relation; the enlarged-space bound for `selectedSubspace` is also not re-derived from the left declarations."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.compositionStatement",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "`SpectralResolution (fullCIMatrix M)`（有限维对称矩阵的完整正交归一本征基）作为显式假设保留；本工件没有从 `fullCIMatrix_isSymm` 构造它（未调用有限维谱定理）。",
+   "description_en": "`SpectralResolution (fullCIMatrix M)` (a complete orthonormal eigenbasis of the finite-dimensional symmetric matrix) is kept as an explicit hypothesis; the artifact does not construct it from `fullCIMatrix_isSymm` (the finite-dimensional spectral theorem is not invoked)."
+  },
+  {
+   "category": "definition",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.fullCIMatrix",
+    "ChemRelation.entry"
+   ],
+   "description_zh": "`fullCIMatrix` 的矩阵元由本工件定义：参考块 `if P = Q then refEnergy P else 0`，外部对角 `diag I + externalCoupling I I`，外部非对角 `externalCoupling I J`，交叉块 `coupling I P`；`quadForm_eq_dotMatrix` 验证与右端 `quadForm` 的逐项一致。",
+   "description_en": "The entries of `fullCIMatrix` are defined here: reference block `if P = Q then refEnergy P else 0`, external diagonal `diag I + externalCoupling I I`, external off-diagonal `externalCoupling I J`, cross block `coupling I P`; `quadForm_eq_dotMatrix` verifies term-by-term agreement with the right `quadForm`."
+  },
+  {
+   "category": "convention",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.dot_eq"
+   ],
+   "description_zh": "`detEquiv : Ref ⊕ Ext ≃ Fin K` 是重新编号（`Fintype.equivFin`），不改变向量内容；`toState`/`toCoeff` 互逆，`dot` 与 `c ⬝ᵥ c` 在该重编号下相等。",
+   "description_en": "`detEquiv : Ref ⊕ Ext ≃ Fin K` is a reindexing (`Fintype.equivFin`) that does not change vector content; `toState`/`toCoeff` are mutually inverse, and `dot` equals `c ⬝ᵥ c` under this reindexing."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "ChemRelation.Result"
+   ],
+   "description_zh": "`Ref`、`Ext` 的有限性（`Fintype`）继承自右端工件；左端只处理 `Fin K` 有限维矩阵，同样要求有限维。",
+   "description_en": "Finiteness of `Ref` and `Ext` (`Fintype`) is inherited from the right artifact; the left endpoint only handles finite-dimensional `Fin K` matrices and likewise requires finite dimension."
+  }
+ ],
+ "candidate_space": {
+  "description_zh": "在有限维实行列式基与二次型框架内比较两个理论：左端线性变分法（Rayleigh–Ritz）的系数空间矩阵 `H = FᵀAF`、重叠 `S = FᵀF`、变分能量 `⟨c,Hc⟩/⟨c,Sc⟩` 与谱分解给出的基态下界；右端选择性 CI 的满 CI 行列式基 `Ref ⊕ Ext`、Hamiltonian 二次型 `quadForm`、平方范数 `dot` 与 `IsGroundEnergy` 基态刻画。候选空间只包含把右端行列式基取作左端试探基 `F = 1` 的组合，不含选择准则、Epstein–Nesbet 二阶估计 `ePT2` 与反对角块的反例。",
+  "description_en": "Compare the two theories inside finite-dimensional real determinant bases and quadratic forms: the left endpoint's linear variation (Rayleigh–Ritz) coefficient-space matrices `H = FᵀAF`, overlap `S = FᵀF`, variational energy `⟨c,Hc⟩/⟨c,Sc⟩` and the spectral-resolution ground bound; the right endpoint's full-CI determinant basis `Ref ⊕ Ext`, quadratic form `quadForm`, squared norm `dot` and the `IsGroundEnergy` ground-energy characterization. The candidate space contains only the composition that takes the right determinant basis as the left trial basis `F = 1`; it excludes the selection rule, the Epstein–Nesbet second-order estimate `ePT2` and the counterexamples of the external coupling block.",
+  "assumptions_zh": [
+   "左端：`A` 为实对称矩阵（`A.IsSymm`），试探基 `F = 1`（满行列式基），系数非零（`overlapDenominator 1 c ≠ 0`）",
+   "右端：`Ref`、`Ext` 有限（`Fintype`），满 CI Hamiltonian 由 `refEnergy`、`diag`、`coupling`、`externalCoupling` 给出且 `externalCoupling` 对称",
+   "桥：精确谱分解 `LinearVariation.SpectralResolution (fullCIMatrix M)` 作为显式假设提供（有限维对称矩阵的本征基）"
+  ],
+  "assumptions_en": [
+   "Left: `A` is a real symmetric matrix (`A.IsSymm`), trial basis `F = 1` (full determinant basis), nonzero coefficient (`overlapDenominator 1 c ≠ 0`)",
+   "Right: `Ref`, `Ext` finite (`Fintype`), full-CI Hamiltonian given by `refEnergy`, `diag`, `coupling`, `externalCoupling` with symmetric `externalCoupling`",
+   "Bridge: an exact spectral resolution `LinearVariation.SpectralResolution (fullCIMatrix M)` is provided as an explicit hypothesis (eigenbasis of a finite-dimensional symmetric matrix)"
+  ],
+  "exclusions_zh": [
+   "不声称选择性 CI 的阈值选择准则、`ePT2` 二阶估计或 `ePT2` 误差界与线性变分法有任何关系",
+   "不把所选子空间 `selectedSubspace` 单独编码为左端试探基（只匹配满空间 `F = 1`）",
+   "不涉及无限维算子谱定理、连续谱或非对称 Hamiltonian"
+  ],
+  "exclusions_en": [
+   "No relation is claimed between the threshold selection rule, the `ePT2` estimate or its error bound and linear variation",
+   "The selected subspace `selectedSubspace` is not separately encoded as a left trial basis (only the full space `F = 1` is matched)",
+   "No infinite-dimensional spectral theorem, continuous spectrum or non-symmetric Hamiltonian is covered"
+  ],
+  "description": "在有限维实行列式基与二次型框架内比较两个理论：左端线性变分法（Rayleigh–Ritz）的系数空间矩阵 `H = FᵀAF`、重叠 `S = FᵀF`、变分能量 `⟨c,Hc⟩/⟨c,Sc⟩` 与谱分解给出的基态下界；右端选择性 CI 的满 CI 行列式基 `Ref ⊕ Ext`、Hamiltonian 二次型 `quadForm`、平方范数 `dot` 与 `IsGroundEnergy` 基态刻画。候选空间只包含把右端行列式基取作左端试探基 `F = 1` 的组合，不含选择准则、Epstein–Nesbet 二阶估计 `ePT2` 与反对角块的反例。",
+  "assumptions": [
+   "左端：`A` 为实对称矩阵（`A.IsSymm`），试探基 `F = 1`（满行列式基），系数非零（`overlapDenominator 1 c ≠ 0`）",
+   "右端：`Ref`、`Ext` 有限（`Fintype`），满 CI Hamiltonian 由 `refEnergy`、`diag`、`coupling`、`externalCoupling` 给出且 `externalCoupling` 对称",
+   "桥：精确谱分解 `LinearVariation.SpectralResolution (fullCIMatrix M)` 作为显式假设提供（有限维对称矩阵的本征基）"
+  ],
+  "exclusions": [
+   "不声称选择性 CI 的阈值选择准则、`ePT2` 二阶估计或 `ePT2` 误差界与线性变分法有任何关系",
+   "不把所选子空间 `selectedSubspace` 单独编码为左端试探基（只匹配满空间 `F = 1`）",
+   "不涉及无限维算子谱定理、连续谱或非对称 Hamiltonian"
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "LinearVariation.ExactHamiltonian K",
+   "right": "ChemRelation.fullCIMatrix M",
+   "mapping_zh": "左端 `K × K` 实矩阵 `A` 取为右端满 CI 矩阵：`A i j = entry M (detEquiv⁻¹ i) (detEquiv⁻¹ j)`；`K = Fintype.card (Ref ⊕ Ext)`。",
+   "mapping_en": "The left `K × K` real matrix `A` is the right full-CI matrix: `A i j = entry M (detEquiv⁻¹ i) (detEquiv⁻¹ j)` with `K = Fintype.card (Ref ⊕ Ext)`."
+  },
+  {
+   "left": "LinearVariation.hamiltonianMatrix A 1 = A",
+   "right": "SCI.FullCIModel.quadForm M",
+   "mapping_zh": "取 `F = 1`（满行列式基），`hamiltonianMatrix A 1 = 1ᵀA1 = A`，系数空间二次型 `c ⬝ᵥ (A *ᵥ c)` 与右端 `quadForm M (toState c)` 一致（`quadForm_eq_dotMatrix`）。",
+   "mapping_en": "With `F = 1` (full determinant basis), `hamiltonianMatrix A 1 = 1ᵀA1 = A`, and the coefficient-space form `c ⬝ᵥ (A *ᵥ c)` agrees with the right `quadForm M (toState c)` (`quadForm_eq_dotMatrix`)."
+  },
+  {
+   "left": "LinearVariation.overlapDenominator 1 c",
+   "right": "SCI.FullCIModel.dot (toState c)",
+   "mapping_zh": "重叠分母 `overlapDenominator 1 c = c ⬝ᵥ c` 与右端平方范数 `dot (toState c)` 相等（`dot_eq`）；`overlapMatrix 1 = 1` 对应行列式基正交归一。",
+   "mapping_en": "The overlap denominator `overlapDenominator 1 c = c ⬝ᵥ c` equals the right squared norm `dot (toState c)` (`dot_eq`); `overlapMatrix 1 = 1` corresponds to orthonormal determinant basis vectors."
+  },
+  {
+   "left": "LinearVariation.SpectralResolution.ground_le_variationalEnergy",
+   "right": "SCI.IsGroundEnergy",
+   "mapping_zh": "左端谱分解下界 `E_0 ≤ E_var(c)` 对所有非零系数成立，乘以 `c ⬝ᵥ c` 得 `E_0 * dot ≤ Q`；取 `R.eigenvec R.lowest` 得取等见证，合起来正是右端 `SCI.IsGroundEnergy (quadForm M) (dot) E_0`（`isGroundEnergy_matrix`、`isGroundEnergy_quadForm`）。",
+   "mapping_en": "The left spectral-resolution bound `E_0 ≤ E_var(c)` for all nonzero coefficients, multiplied by `c ⬝ᵥ c`, gives `E_0 * dot ≤ Q`; the eigenvector `R.eigenvec R.lowest` gives an attaining witness; together these are exactly the right `SCI.IsGroundEnergy (quadForm M) (dot) E_0` (`isGroundEnergy_matrix`, `isGroundEnergy_quadForm`)."
+  },
+  {
+   "left": "LinearVariation.eq_zero_of_dotProduct_self_eq_zero",
+   "right": "SCI.IsGroundEnergy (∀ x, x ≠ 0 → ...)",
+   "mapping_zh": "左端把 `overlapDenominator 1 c = 0` 反推为 `c = 0` 的引理，把右端 `IsGroundEnergy` 中 `x ≠ 0` 的量词与左端 `overlapDenominator ≠ 0` 的假设对应起来。",
+   "mapping_en": "The left lemma turning `overlapDenominator 1 c = 0` into `c = 0` matches the right `x ≠ 0` quantifier of `IsGroundEnergy` with the left `overlapDenominator ≠ 0` hypothesis."
+  },
+  {
+   "left": "LinearVariation.secular_solution_energy_identity",
+   "right": "SCI.FullCIModel.quadForm (no counterpart)",
+   "mapping_zh": "左端久期方程能量恒等式在本候选空间内没有右端对应物：右端本征值刻画由 `SCI.variational_ground_is_eigenvalue` 给出，其与久期方程的对应不在本候选空间内，记为未建立。",
+   "mapping_en": "The left secular-equation identity has no counterpart in the right endpoint within this candidate space: the right eigenvalue characterization is `SCI.variational_ground_is_eigenvalue`, and the connection to secular equations is not established here."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "B1",
+   "source": "agent",
+   "statement_zh": "把右端满 CI 行列式基 `Ref ⊕ Ext` 经 `detEquiv` 枚举为 `Fin K`（`K = Fintype.card (Ref ⊕ Ext)`）后取作左端试探基 `F = 1`：此时 `trialState 1 c = c`，`overlapMatrix 1 = 1`，`overlapDenominator 1 c = c ⬝ᵥ c`，`energyNumerator A 1 c = c ⬝ᵥ (A *ᵥ c)`，从而 `variationalEnergy A 1 c = (c ⬝ᵥ (A *ᵥ c)) / (c ⬝ᵥ c)`。",
+   "statement_en": "Enumerate the right full-CI determinant basis `Ref ⊕ Ext` by `Fin K` via `detEquiv` and take it as the left trial basis `F = 1`: then `trialState 1 c = c`, `overlapMatrix 1 = 1`, `overlapDenominator 1 c = c ⬝ᵥ c`, `energyNumerator A 1 c = c ⬝ᵥ (A *ᵥ c)`, hence `variationalEnergy A 1 c = (c ⬝ᵥ (A *ᵥ c)) / (c ⬝ᵥ c)`.",
+   "status": "discharged",
+   "discharged_by": "ChemRelation.variationalEnergy_one, ChemRelation.dot_eq"
+  },
+  {
+   "id": "B2",
+   "source": "agent",
+   "statement_zh": "右端满 CI Hamiltonian 的矩阵元（由 `refEnergy`、`diag`、`coupling`、`externalCoupling` 组成，外部对角元取 `diag I + externalCoupling I I`）在 `detEquiv` 下构成对称矩阵 `fullCIMatrix M`（对称性来自 `SCI.FullCIModel.externalCoupling_symm`）；并且右端二次型 `SCI.FullCIModel.quadForm M (toState c)` 恰等于左端系数空间二次型 `c ⬝ᵥ (fullCIMatrix M *ᵥ c)`。",
+   "statement_en": "The right full-CI Hamiltonian entries (built from `refEnergy`, `diag`, `coupling`, `externalCoupling`, with external diagonal `diag I + externalCoupling I I`) form, under `detEquiv`, the symmetric matrix `fullCIMatrix M` (symmetry from `SCI.FullCIModel.externalCoupling_symm`); and the right quadratic form `SCI.FullCIModel.quadForm M (toState c)` equals the left coefficient-space quadratic form `c ⬝ᵥ (fullCIMatrix M *ᵥ c)`.",
+   "status": "discharged",
+   "discharged_by": "ChemRelation.fullCIMatrix_isSymm, ChemRelation.quadForm_eq_dotMatrix"
+  },
+  {
+   "id": "B3",
+   "source": "agent",
+   "statement_zh": "左端 `LinearVariation.SpectralResolution.ground_le_variationalEnergy` 需要满 CI 矩阵的精确谱分解 `R : LinearVariation.SpectralResolution (fullCIMatrix M)`（完整正交归一本征基与取等本征态）；右端的变分上界只用 Rayleigh 商下确界表达，不提供该分解。本关系把 `R` 作为主结论的显式假设保留。",
+   "statement_en": "The left `LinearVariation.SpectralResolution.ground_le_variationalEnergy` requires an exact spectral resolution `R : LinearVariation.SpectralResolution (fullCIMatrix M)` of the full-CI matrix (a complete orthonormal eigenbasis with an attaining eigenstate); the right variational bound is stated with an infimum of Rayleigh quotients and does not provide this resolution. The relation keeps `R` as an explicit hypothesis of the main result.",
+   "status": "explicit_hypothesis",
+   "discharged_by": "carried as argument R of ChemRelation.compositionStatement"
+  }
+ ],
+ "assumption_compatibility": {
+  "matrix": [
+   {
+    "left": "A.IsSymm（Hamiltonian 自伴性，显式假设）",
+    "right": "SCI.FullCIModel.externalCoupling_symm（Hermite 性）",
+    "status": "compatible",
+    "note_zh": "两端的对称性假设一致；由右端的 `externalCoupling_symm` 与对角块定义可证 `fullCIMatrix M` 对称（`fullCIMatrix_isSymm`），从而左端的 `A.IsSymm` 不需要额外假设。",
+    "note_en": "The symmetry assumptions agree; `fullCIMatrix M` is proved symmetric (`fullCIMatrix_isSymm`) from the right `externalCoupling_symm` and the diagonal blocks, so the left `A.IsSymm` needs no extra hypothesis."
+   },
+   {
+    "left": "SpectralResolution（完整正交归一谱分解与基态下界，显式前提）",
+    "right": "Rayleigh 商下确界表达（无谱分解）",
+    "status": "conditional",
+    "note_zh": "左端的基态下界依赖 `SpectralResolution A`，右端的变分上界仅用下确界；组合结论在显式给出 `R : SpectralResolution (fullCIMatrix M)` 的条件下成立（桥 `B3`）。",
+    "note_en": "The left ground bound relies on `SpectralResolution A` while the right variational bound only uses an infimum; the composition holds under the explicit hypothesis `R : SpectralResolution (fullCIMatrix M)` (bridge `B3`)."
+   },
+   {
+    "left": "overlapDenominator F c ≠ 0（非零试探向量）",
+    "right": "x ≠ 0（非零向量的 Rayleigh 商）",
+    "status": "compatible",
+    "note_zh": "取 `F = 1` 时 `overlapDenominator 1 c = c ⬝ᵥ c`，与右端 `dot (toState c)` 相等，非零条件由 `eq_zero_of_dotProduct_self_eq_zero` 互相转换。",
+    "note_en": "At `F = 1`, `overlapDenominator 1 c = c ⬝ᵥ c` equals the right `dot (toState c)`, and the nonvanishing conditions convert through `eq_zero_of_dotProduct_self_eq_zero`."
+   },
+   {
+    "left": "实欧氏内积（实波函数、实对称矩阵）",
+    "right": "实内积空间与实行列式基",
+    "status": "compatible",
+    "note_zh": "两端都采用实标量域，无需复共轭或厄米矩阵转置。",
+    "note_en": "Both endpoints use the real scalar field; no complex conjugation or Hermitian transpose is needed."
+   },
+   {
+    "left": "N 重交错界（未形式化）",
+    "right": "selectedSubspace 变分上界（已由右端自证）",
+    "status": "no_counterpart",
+    "note_zh": "右端的扩大空间上界属于其自身的 Rayleigh 商定理，不由左端当前的声明推出；本关系不覆盖它。",
+    "note_en": "The right enlarged-space bound is its own Rayleigh-quotient theorem and is not derived from the left endpoint's current declarations; this relation does not cover it."
+   }
+  ]
+ },
+ "kernel_compatibility": "same",
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.Result",
+  "assumptions_used": [
+   "Left: real symmetric Hamiltonian matrix A, trial basis F = 1, nonzero coefficient (overlapDenominator 1 c ≠ 0)",
+   "Right: finite Ref and Ext (Fintype), full-CI Hamiltonian from refEnergy, diag, coupling and symmetric externalCoupling",
+   "Bridge B3: a linear-variation SpectralResolution of the full-CI matrix is provided as an explicit hypothesis R"
+  ],
+  "assumptions_zh": [
+   "左端：实对称 Hamiltonian 矩阵 `A`、试探基 `F = 1`、非零系数（`overlapDenominator 1 c ≠ 0`）",
+   "右端：`Ref`、`Ext` 有限（`Fintype`），满 CI Hamiltonian 由 `refEnergy`、`diag`、`coupling` 与对称的 `externalCoupling` 组成",
+   "桥 `B3`：把左端 `SpectralResolution (fullCIMatrix M)` 作为显式假设 `R` 提供"
+  ],
+  "assumptions_en": [
+   "Left: real symmetric Hamiltonian matrix `A`, trial basis `F = 1`, nonzero coefficient (`overlapDenominator 1 c ≠ 0`)",
+   "Right: finite `Ref` and `Ext` (`Fintype`), full-CI Hamiltonian from `refEnergy`, `diag`, `coupling` and symmetric `externalCoupling`",
+   "Bridge `B3`: a linear-variation `SpectralResolution (fullCIMatrix M)` is provided as the explicit hypothesis `R`"
+  ],
+  "witness": "`ChemRelation.witness` supplies a non-empty concrete witness: `trivialResolution` (spectral resolution of the zero `1 × 1` matrix on `Fin 1`, lowest energy 0), the left spectral theorem giving `IsGroundEnergy (fun c => c ⬝ᵥ (0 *ᵥ c)) (fun c => c ⬝ᵥ c) 0` (`isGroundEnergy_matrix`), and the right `SCI.modelSingle_ground : IsGroundEnergy (quadForm modelSingle) dot (-4)` together with `SCI.modelSingle_ePT2 : ePT2 modelSingle = 4/3`.",
+  "summary_zh": "在有限维实行列式基上证明：把右端选择性 CI 的满 CI 行列式基 `Ref ⊕ Ext`（经 `detEquiv` 枚举为 `Fin K`）取作左端线性变分法的试探基 `F = 1` 时，重叠矩阵为单位阵（`overlapMatrix 1 = 1`），系数等于态向量，满 CI 矩阵 `fullCIMatrix` 对称（`fullCIMatrix_isSymm`，来自 `externalCoupling_symm`），并且 `quadForm M (toState c) = c ⬝ᵥ (fullCIMatrix M *ᵥ c)`（`quadForm_eq_dotMatrix`）、`dot (toState c) = c ⬝ᵥ c`（`dot_eq`）。于是左端 `SpectralResolution.ground_le_variationalEnergy`（取 `F = 1`）给出 `E_0 * dot ≤ Q` 对所有非零态成立，谱分解的取等本征态给出取等见证，二者合起来正是右端 `SCI.IsGroundEnergy (quadForm M) (dot) E_0`（`isGroundEnergy_matrix`、`isGroundEnergy_quadForm`）。该组合要求把 `SpectralResolution (fullCIMatrix M)` 作为显式假设保留（桥 `B3`）。前提失效（例如 `R` 不存在、或 `overlapDenominator 1 c = 0`）时，左端变分下界与右端 `IsGroundEnergy` 刻画不再对应，两边各自退化；右端的选择准则与 `ePT2` 与本关系无关。",
+  "summary_en": "On the finite-dimensional real determinant basis it is proved that, taking the right endpoint's full-CI determinant basis `Ref ⊕ Ext` (enumerated by `detEquiv` as `Fin K`) as the left endpoint's trial basis `F = 1`, the overlap matrix is the identity (`overlapMatrix 1 = 1`), coefficients equal state vectors, the full-CI matrix `fullCIMatrix` is symmetric (`fullCIMatrix_isSymm`, from `externalCoupling_symm`), and `quadForm M (toState c) = c ⬝ᵥ (fullCIMatrix M *ᵥ c)` (`quadForm_eq_dotMatrix`), `dot (toState c) = c ⬝ᵥ c` (`dot_eq`). Hence the left `SpectralResolution.ground_le_variationalEnergy` (at `F = 1`) gives `E_0 * dot ≤ Q` for every nonzero state, and the attaining eigenvector of the spectral resolution supplies equality, so together they are exactly the right `SCI.IsGroundEnergy (quadForm M) (dot) E_0` (`isGroundEnergy_matrix`, `isGroundEnergy_quadForm`). The composition keeps `SpectralResolution (fullCIMatrix M)` as an explicit hypothesis (bridge `B3`). If the premises fail (e.g. `R` does not exist, or `overlapDenominator 1 c = 0`), the left variational bound and the right `IsGroundEnergy` characterization no longer correspond and each side degenerates on its own; the right selection rule and `ePT2` are unrelated to this relation.",
+  "limitations_zh": "只覆盖变分上界；不涉及选择准则、`ePT2`、扩大子空间上界与久期方程/本征值刻画之间的对应（后者记为未建立）。",
+  "limitations_en": "Covers only the variational bound; the selection rule, `ePT2`, the enlarged-subspace bound and the correspondence between secular equations and the eigenvalue characterization are not covered (the latter is recorded as not established)."
+ }
+}
