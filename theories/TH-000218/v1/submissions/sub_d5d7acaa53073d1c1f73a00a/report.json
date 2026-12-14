@@ -1,0 +1,175 @@
+{
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "Theory Card 以自然语言指定精确相互作用体系、精确 Kohn–Sham 体系、精确基态、通常 Coulomb 外势和允许的统计混合态，但未给出 Hilbert 空间、Hamilton 量、密度矩阵变分域或 Coulomb 算子的数学编码。本工件因此在 `ExactKSModel` 中保留显式抽象谓词与证明字段，不假装已经形式化这些底层对象。",
+      "description_en": "The Theory Card specifies exact interacting and Kohn–Sham systems, exact ground states, the usual Coulombic external potential, and allowed statistical mixtures in natural language, but supplies no mathematical encoding of Hilbert spaces, Hamiltonians, density-matrix variational domains, or Coulomb operators. This artifact therefore retains explicit abstract predicates and proof fields in `ExactKSModel`, without pretending that these underlying objects have been formalized.",
+      "affected_results": [
+        "ChemLean.KSIPT.ExactKSModel.homo_ionization",
+        "ChemLean.KSIPT.ExactKSModel.homo_eq_ionization",
+        "ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible",
+        "ChemLean.KSIPT.ExactKSModel.exact_kohn_sham_package"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "精确 HOMO 电离势定理和混合态约束搜索分段线性是卡片陈述的物理结果。本工件把它们分别作为 `homo_energy`、`energy_ionization`、`ionizationEnergy_pos` 与 `energy_affine` 显式模型字段，并证明其数学推论；没有从多体 Schrödinger 方程、Janak 型变分分析或混合态约束搜索重新推导这些字段。",
+      "description_en": "The exact HOMO ionization-potential theorem and mixed-state constrained-search piecewise linearity are physical results stated by the card. This artifact makes them explicit model fields `homo_energy`, `energy_ionization`, `ionizationEnergy_pos`, and `energy_affine`, then proves mathematical consequences; it does not rederive those fields from the many-body Schrödinger equation, Janak-type variational analysis, or a formal mixed-state constrained search.",
+      "affected_results": [
+        "ChemLean.KSIPT.ExactKSModel.homo_ionization",
+        "ChemLean.KSIPT.ExactKSModel.homo_eq_ionization",
+        "ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible",
+        "ChemLean.KSIPT.ExactKSModel.energy_eq_add_rightSlope",
+        "ChemLean.KSIPT.ExactKSModel.continuousOn_energy_interval",
+        "ChemLean.KSIPT.ExactKSModel.continuous_energy",
+        "ChemLean.KSIPT.ExactKSModel.exact_kohn_sham_package"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片的分段仿射结论以相应基态及统计混合态存在为条件。要从这些局部条件得到整个 `ℝ` 上的 `Continuous S.energy`，还必须知道每个相邻整数区间均可容许。本工件把这一点保留为 `continuous_energy` 与主定理的显式假设 `h_all : ∀ M, IntervalAdmissible S M`；若只有单一区间可容许，则仅使用 `continuousOn_energy_interval`，不对缺失区间作连续性断言。",
+      "description_en": "The card conditions piecewise affinity on existence of the relevant ground states and statistical mixture. To obtain `Continuous S.energy` on all of `ℝ` from these local conditions, every adjacent integer interval must also be admissible. This remains the explicit hypothesis `h_all : ∀ M, IntervalAdmissible S M` of `continuous_energy` and the primary theorem. If only one interval is admissible, only `continuousOn_energy_interval` applies, and no continuity assertion is made on missing intervals.",
+      "affected_results": [
+        "ChemLean.KSIPT.ExactKSModel.continuous_energy",
+        "ChemLean.KSIPT.ExactKSModel.exact_kohn_sham_package"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ChemLean.KSIPT.ExactKSModel.exact_kohn_sham_package",
+    "kind": "substantive_theorem",
+    "assumptions_zh": [
+      "`S : ExactKSModel` 显式提供精确相互作用体系、精确 Kohn–Sham 体系、精确基态和通常 Coulomb 外势的证明字段；抽象编码缺口见 G1。",
+      "精确 HOMO/电离势定律及混合态仿射律是 `S` 的显式字段，而非从更底层多体理论推导；见 G2。",
+      "`h_all : ∀ M : ℤ, IntervalAdmissible S M` 要求每个相邻整数区间的端点基态与所有相关统计混合态可容许；见 G3。",
+      "HOMO 分量对每个 `N` 另要求 `S.GroundState N` 和 `S.GroundState (N - 1)`。",
+      "仿射分量要求 $0\\le\\delta\\le1$；所有数值能量以焦耳表示。"
+    ],
+    "assumptions_en": [
+      "`S : ExactKSModel` explicitly provides proof fields for the exact interacting and Kohn–Sham systems, exact ground states, and usual Coulombic external potential; the abstract-encoding gap is G1.",
+      "The exact HOMO/ionization and mixed-state affine laws are explicit fields of `S`, not derived from a more fundamental many-body theory; see G2.",
+      "`h_all : ∀ M : ℤ, IntervalAdmissible S M` requires endpoint ground states and all relevant statistical mixtures on every adjacent integer interval; see G3.",
+      "For each `N`, the HOMO component additionally requires `S.GroundState N` and `S.GroundState (N - 1)`.",
+      "The affine component requires $0\\le\\delta\\le1$; all numerical energies are expressed in joules."
+    ],
+    "summary_zh": "主定理把精确 Kohn–Sham 结果组织为三部分：当 `N` 与 `N-1` 基态存在时，$-\\epsilon_{\\mathrm{HOMO}}=\\mathcal E(N-1)-\\mathcal E(N)=I$ 且 $I>0$；对 $0\\le\\delta\\le1$，$\\mathcal E(M+\\delta)=(1-\\delta)\\mathcal E(M)+\\delta\\mathcal E(M+1)$；并在所有区间可容许时证明 $\\mathcal E$ 在 `ℝ` 上连续。连续性不是额外字段，而是由逐区间仿射公式、整数闭区间的局部有限覆盖和端点粘合实际证明。",
+    "summary_en": "The primary theorem organizes the exact Kohn–Sham results into three parts: when the `N`- and `(N-1)`-electron ground states exist, $-\\epsilon_{\\mathrm{HOMO}}=\\mathcal E(N-1)-\\mathcal E(N)=I$ with $I>0$; for $0\\le\\delta\\le1$, $\\mathcal E(M+\\delta)=(1-\\delta)\\mathcal E(M)+\\delta\\mathcal E(M+1)$; and, when every interval is admissible, $\\mathcal E$ is continuous on `ℝ`. Continuity is not an extra field: it is proved from the interval affine formula, the locally finite cover by integer closed intervals, and endpoint gluing."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对基态在 `N` 和 `N-1` 电子数下均存在的整数 `N`，精确 Kohn–Sham 最高占据轨道能量满足 $-\\epsilon_{\\mathrm{HOMO}}=\\mathcal E(N-1)-\\mathcal E(N)=I$，其中 $I>0$。",
+      "card_statement_en": "For integer `N` with both `N`- and `(N-1)`-electron ground states, the exact Kohn–Sham HOMO energy obeys $-\\epsilon_{\\mathrm{HOMO}}=\\mathcal E(N-1)-\\mathcal E(N)=I$ with $I>0$.",
+      "lean_declaration": "ChemLean.KSIPT.ExactKSModel.homo_ionization",
+      "mapping_zh": "`S.homoEnergy N` 对应 $\\epsilon_{\\mathrm{HOMO}}$，`S.energy` 对应 $\\mathcal E$，`S.ionizationEnergy N` 对应 $I$。两个显式基态假设与卡片一致，结论以两个等式及正性合取保持完整链条。",
+      "mapping_en": "`S.homoEnergy N` denotes $\\epsilon_{\\mathrm{HOMO}}$, `S.energy` denotes $\\mathcal E$, and `S.ionizationEnergy N` denotes $I$. The two explicit ground-state hypotheses match the card, and the conclusion preserves the full chain as two equalities together with positivity."
+    },
+    {
+      "card_statement_zh": "对整数 `M` 及 $0\\le\\delta\\le1$，当相应基态和允许的统计混合态存在时，$\\mathcal E(M+\\delta)=(1-\\delta)\\mathcal E(M)+\\delta\\mathcal E(M+1)$。",
+      "card_statement_en": "For integer `M` and $0\\le\\delta\\le1$, when the corresponding ground states and allowed statistical mixture exist, $\\mathcal E(M+\\delta)=(1-\\delta)\\mathcal E(M)+\\delta\\mathcal E(M+1)$.",
+      "lean_declaration": "ChemLean.KSIPT.ExactKSModel.energy_affine_of_admissible",
+      "mapping_zh": "`IntervalAdmissible S M` 汇总两端基态与区间内所有允许分数的混合态存在条件；定理再以 `0 ≤ δ`、`δ ≤ 1` 选取具体分数，得到与卡片逐项相同的实数等式。",
+      "mapping_en": "`IntervalAdmissible S M` collects endpoint ground-state existence and mixture admissibility for every allowed fraction on the interval; `0 ≤ δ` and `δ ≤ 1` then select a particular fraction, yielding exactly the card's real-valued equality."
+    },
+    {
+      "card_statement_zh": "因此 $\\mathcal E$ 连续并在相邻整数点之间仿射。",
+      "card_statement_en": "Thus $\\mathcal E$ is continuous and affine on each interval between adjacent integers.",
+      "lean_declaration": "ChemLean.KSIPT.ExactKSModel.continuousOn_energy_interval",
+      "mapping_zh": "该定理在单个 `IntervalAdmissible` 假设下证明闭区间上的 `ContinuousOn`；证明把函数与显式连续仿射式逐点等同。`continuous_energy` 进一步在 `h_all` 下给出全空间连续性，避免把全局结论无条件化。",
+      "mapping_en": "This theorem proves `ContinuousOn` on a closed interval from a single `IntervalAdmissible` hypothesis by identifying the function with an explicitly continuous affine expression. `continuous_energy` additionally gives global continuity under `h_all`, avoiding an unconditional global claim."
+    },
+    {
+      "card_statement_zh": "整数点处斜率可以不同。",
+      "card_statement_en": "The slopes at integer points may differ.",
+      "lean_declaration": "ChemLean.KSIPT.kink_slope_jump_ne_zero",
+      "mapping_zh": "`leftSlope`、`rightSlope` 和 `derivativeJump` 定义左右区间斜率及其差。具体 `kinkEnergy` 在零点的右斜率为 $-2$、左斜率为 $-1$，故跳变为 $-1\\ne0$；`linearModel_slope_jump` 同时表明跳变可以为零，因此没有加强为必然不连续。",
+      "mapping_en": "`leftSlope`, `rightSlope`, and `derivativeJump` define the one-sided interval slopes and their difference. The concrete `kinkEnergy` has right slope $-2$ and left slope $-1$ at zero, hence jump $-1\\ne0$; `linearModel_slope_jump` also shows that the jump can vanish, so the statement is not strengthened to necessary nonsmoothness."
+    },
+    {
+      "card_statement_zh": "电离势定理要求精确相互作用体系与 Kohn–Sham 体系、精确基态及通常 Coulomb 外势。",
+      "card_statement_en": "The ionization theorem assumes exact interacting and Kohn–Sham systems, exact ground states, and the usual Coulombic external potential.",
+      "lean_declaration": "ChemLean.KSIPT.ExactKSModel",
+      "mapping_zh": "结构字段 `ExactInteractingSystem`、`ExactKohnShamSystem`、`ExactGroundStates`、`UsualCoulombExternalPotential` 及对应证明字段显式承载这些前提；`homo_ionization` 从已有模型 `S` 解包结论。抽象定义缺口在 G1 中公开。",
+      "mapping_en": "Structure fields `ExactInteractingSystem`, `ExactKohnShamSystem`, `ExactGroundStates`, and `UsualCoulombExternalPotential`, with their proof fields, explicitly carry these premises; `homo_ionization` unpacks the conclusion from an existing model `S`. The abstract-definition gap is disclosed as G1."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.KSIPT.ExactKSModel.linearModel_ionization_check",
+      "kind": "concrete_model_instantiation",
+      "detail_zh": "`linearModel` 给出 $E(x)=-x$、HOMO 能量 $-1$ 和电离能 $1$ 的完整 `ExactKSModel`。该检查通过 `homo_eq_ionization` 与 `ionization_pos` 验证 $-(-1)=1>0$，证明模型接口非空且电离势关系可实际实例化。",
+      "detail_en": "`linearModel` provides a complete `ExactKSModel` with $E(x)=-x$, HOMO energy $-1$, and ionization energy $1$. This check applies `homo_eq_ionization` and `ionization_pos` to verify $-(-1)=1>0$, showing that the model interface is nonempty and the ionization relation is instantiable."
+    },
+    {
+      "check": "ChemLean.KSIPT.ExactKSModel.linearModel_global_continuity",
+      "kind": "primary_theorem_instantiation",
+      "detail_zh": "对 `linearModel` 提供全部区间可容许证明后，直接由主定理 `exact_kohn_sham_package` 得到 `Continuous linearModel.energy`。该检查经过局部有限覆盖证明，而非把连续性定义展开或重新假设。",
+      "detail_en": "After proving all intervals admissible for `linearModel`, this check obtains `Continuous linearModel.energy` directly from primary theorem `exact_kohn_sham_package`. It passes through the locally finite cover proof rather than unfolding a definition or reassuming continuity."
+    },
+    {
+      "check": "ChemLean.KSIPT.ExactKSModel.linearModel_affine_check",
+      "kind": "fractional_charge_check",
+      "detail_zh": "在具体模型中取 `M = 2`、`δ = 1/2`，由主打包定理得到半电子点的仿射公式，检查分数坐标、整数转换和权重方向均与理论卡一致。",
+      "detail_en": "At `M = 2` and `δ = 1/2` in the concrete model, the primary packaged theorem yields the affine formula at the half-electron point, checking that the fractional coordinate, integer casts, and weight orientation match the Theory Card."
+    },
+    {
+      "check": "ChemLean.KSIPT.ExactKSModel.linearModel_slope_jump",
+      "kind": "zero_jump_boundary_check",
+      "detail_zh": "全局仿射模型在每个整数点的 `derivativeJump` 都为零，验证“斜率可以不同”并未被误读为“必须不同”。",
+      "detail_en": "The globally affine model has zero `derivativeJump` at every integer, verifying that ‘slopes may differ’ is not misread as ‘slopes must differ’."
+    },
+    {
+      "check": "ChemLean.KSIPT.kink_slope_jump",
+      "kind": "quantitative_kink_witness",
+      "detail_zh": "对 `kinkEnergy x = -(3x)/2 - |x|/2` 计算得 `derivativeJump kinkEnergy 0 = -1`，对应右斜率 $-2$ 与左斜率 $-1$，给出整数点斜率差的非零数值见证。",
+      "detail_en": "For `kinkEnergy x = -(3x)/2 - |x|/2`, computation gives `derivativeJump kinkEnergy 0 = -1`, corresponding to right slope $-2$ and left slope $-1$, a quantitative nonzero witness of an integer-point slope difference."
+    },
+    {
+      "check": "ChemLean.KSIPT.kink_slope_jump_ne_zero",
+      "kind": "nonzero_witness",
+      "detail_zh": "由数值跳变 $-1$ 直接证明其不等于零，排除斜率在所有整数点都被迫相同的空洞解释。",
+      "detail_en": "The numerical jump $-1$ directly proves nonzero, ruling out a vacuous reading in which slopes are forced to agree at every integer."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "name": "ChemLean.KSIPT.ExactKSModel.energy",
+      "decision_zh": "使用 `ℝ → ℝ` 表示以焦耳为单位的数值能量，以便直接使用 mathlib 的实数拓扑；另以 `energyQuantity` 暴露共享 kernel 能量量纲。",
+      "decision_en": "Uses `ℝ → ℝ` for numerical energy in joules to access mathlib's real topology directly, while `energyQuantity` exposes the shared-kernel energy dimension."
+    },
+    {
+      "name": "ChemLean.KSIPT.ExactKSModel.IntervalAdmissible",
+      "decision_zh": "把基态与混合态存在条件按整数区间汇总；局部定理保留单区间条件，全局定理显式要求所有区间，避免无条件强化卡片。",
+      "decision_en": "Collects ground-state and mixture existence conditions by integer interval; local results retain one-interval conditions and the global result explicitly requires all intervals, avoiding an unconditional strengthening of the card."
+    },
+    {
+      "name": "ChemLean.KSIPT.derivativeJump",
+      "decision_zh": "只用相邻区间斜率差表达导数不连续接口，不引入未给出的可微性或近似泛函假设，也不断言跳变必非零。",
+      "decision_en": "Expresses the derivative-discontinuity interface solely through adjacent interval slope differences, without adding differentiability or approximate-functional assumptions and without asserting a necessarily nonzero jump."
+    }
+  ],
+  "units_conventions_zh": "数值能量单位为焦耳；量纲包装使用 `ChemLean.Kernel.Units` 的 `Energy` 接口。电子数、`M,N,δ` 均无量纲，斜率单位为焦耳每单位电子数。",
+  "units_conventions_en": "Numerical energies are in joules; dimensional wrappers use the `Energy` interface from `ChemLean.Kernel.Units`. Electron numbers and `M,N,δ` are dimensionless, and slopes are in joules per unit electron number.",
+  "limitations": [
+    {
+      "limitation_zh": "不断言每个 Kohn–Sham 能级都有直接实验意义；本工件只处理 HOMO 的指定关系。",
+      "limitation_en": "No direct experimental meaning is assigned to every Kohn–Sham level; only the stated HOMO relation is treated."
+    },
+    {
+      "limitation_zh": "不断言近似交换相关泛函分段线性，也未形式化任何近似泛函。",
+      "limitation_en": "No piecewise linearity is asserted for approximate exchange–correlation functionals, and no approximate functional is formalized."
+    },
+    {
+      "limitation_zh": "不声称 Koopmans 冻结轨道 Hartree–Fock 关系精确成立。",
+      "limitation_en": "Koopmans' frozen-orbital Hartree–Fock relation is not claimed to be exact."
+    },
+    {
+      "limitation_zh": "不声称所有精确体系在整数点都有非零斜率跳变；只证明可以不同并给出零与非零实例。",
+      "limitation_en": "A nonzero slope jump is not asserted for every exact system; only the possibility of different slopes is proved, with both zero and nonzero examples."
+    }
+  ]
+}
