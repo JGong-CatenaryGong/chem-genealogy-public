@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `939810aee9a8c165a0648838f7be160306419a3b`
-- Generated from commit date: `2026-12-14T17:54:05+08:00`
-- Theories: 241
-- Accepted submissions: 195
+- Source commit: `5b1e736ec72d7494555ac52eef03a5787ad20772`
+- Generated from commit date: `2026-12-14T17:54:26+08:00`
+- Theories: 242
+- Accepted submissions: 196
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1612,6 +1612,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c875feb483735a8d4fb67ca6` | lovelytoady · @toady · GitHub @lovelytoady | `doubao` | `other unknown` | mismatch |
+
+### TH-000181 · Gibbs吸附等温式与表面过剩导数
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_be2c32c9cc22f29f81f34cf0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
 
 ### TH-000182 · 平衡蒸气压的Kelvin曲率方程
 
