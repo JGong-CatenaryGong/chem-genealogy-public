@@ -1,0 +1,172 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "精确基态的存在性、归一化与全局变分极小性，以及 Hermitian 矩阵的有限维谱定理，在数学上是有限维 Hermitian 算符的标准结论；本工件未形式化谱定理本身，而是把这些内容作为 `MPS.FiniteHamiltonian` 的显式结构字段 `H_isHermitian`、`groundState_normalized`、`groundState_expectation`、`ground_le`、`spectrum_ground_eq` 承载，所有主定理均以该结构为条件。",
+      "description_en": "Existence and normalization of an exact ground state, global variational minimality, and the finite-dimensional spectral theorem for Hermitian matrices are standard consequences of finite-dimensional spectral theory; this artifact does not formalize the spectral theorem itself, but carries them as explicit structure fields of `MPS.FiniteHamiltonian` (`H_isHermitian`, `groundState_normalized`, `groundState_expectation`, `ground_le`, `spectrum_ground_eq`). All main theorems are conditional on this structure.",
+      "affected_results": [
+        "MPS.variational_upper_bound",
+        "MPS.manifoldEnergy_antitone",
+        "MPS.exact_recovery_of_maxSchmidtRank_le",
+        "MPS.exact_recovery_of_cutRank_bound"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片中的 $\\mathcal M_M$ 为键维 $M$ 的归一化矩阵乘积态流形。有限维纯态下，标准 Schmidt 分解/正则形式定理说明该流形等价于所有二部划分切上 Schmidt 秩不超过 $M$ 的归一化态；本工件采用后一 Schmidt 秩判据定义 `MPS.MPSGeometry.IsBondDimLE`，并另行定义显式单割键分解 `MPS.BondCut.HasFactorRank`，证明其秩界 `MPS.hasFactorRank_schmidtRank_le` 与零填充嵌入 `MPS.hasFactorRank_mono`。从任意多割 Schmidt 秩界构造顺序张量网络表示的完整 SVD 方向未逐步证明。",
+      "description_en": "The card's $\\mathcal M_M$ is the manifold of normalized matrix product states of bond dimension $M$. For finite-dimensional pure states, the standard Schmidt-decomposition/canonical-form theorem identifies this manifold with normalized states whose Schmidt rank is at most $M$ across every bipartition cut; this artifact defines `MPS.MPSGeometry.IsBondDimLE` by that Schmidt-rank criterion, separately defines the explicit single-cut bond factorization `MPS.BondCut.HasFactorRank`, and proves its rank bound `MPS.hasFactorRank_schmidtRank_le` and zero-padding embedding `MPS.hasFactorRank_mono`. The full SVD direction constructing a sequential tensor-network representation from arbitrary multi-cut Schmidt-rank bounds is not proved step by step.",
+      "affected_results": [
+        "MPS.variational_upper_bound",
+        "MPS.manifoldEnergy_antitone",
+        "MPS.exact_recovery_of_maxSchmidtRank_le",
+        "MPS.exact_recovery_of_cutRank_bound",
+        "MPS.hasFactorRank_schmidtRank_le",
+        "MPS.hasFactorRank_mono"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "键维按正整数处理。Lean 的 `M : ℕ` 包含 `0`，而 `M=0` 时归一化 MPS 流形为空（空集下确界无物理意义）；因此 `MPS.variational_upper_bound` 与 `MPS.manifoldEnergy_antitone` 显式带有假设 `1 ≤ M`（或 `1 ≤ M₁`）。这与“键维为正整数”的流形约定一致。",
+      "description_en": "Bond dimension is treated as a positive integer. Lean's `M : ℕ` includes `0`, and for `M=0` the normalized MPS manifold is empty (the infimum of the empty set is unphysical); hence `MPS.variational_upper_bound` and `MPS.manifoldEnergy_antitone` explicitly carry the hypothesis `1 ≤ M` (or `1 ≤ M₁`). This matches the convention that a bond dimension is a positive integer.",
+      "affected_results": [
+        "MPS.variational_upper_bound",
+        "MPS.manifoldEnergy_antitone"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "$E_M$ 在 Lean 中定义为能量集合 `MPS.energySet sys G M` 的下确界 `sInf`，而非通过紧性论证证明达到的最小值 `min`。卡片中的 `min` 在非空有限维归一化 MPS 流形上确实可达到；本工件没有形式化该紧性论证，但三条结论均对 `sInf` 成立，且精确恢复定理给出 `sInf = E_0` 并由精确基态达到。",
+      "description_en": "In Lean, $E_M$ is defined as the infimum `sInf` of `MPS.energySet sys G M`, rather than as the attained minimum `min` proved via compactness. The card's `min` is attained on the nonempty finite-dimensional normalized MPS manifold; this artifact does not formalize that compactness argument, but all three conclusions hold for `sInf`, and exact recovery yields `sInf = E_0`, attained by the exact ground state.",
+      "affected_results": [
+        "MPS.variational_upper_bound",
+        "MPS.manifoldEnergy_antitone",
+        "MPS.exact_recovery_of_maxSchmidtRank_le",
+        "MPS.exact_recovery_of_cutRank_bound"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "MPS.variational_upper_bound",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`sys : MPS.FiniteHamiltonian D`：有限维复 Hilbert 空间上的 Hermitian Hamilton 量，带归一化精确基态 `groundState`、精确基态能量 `groundEnergy` 与全局变分极小性字段 `ground_le`（A1，见 `premise_gaps`）。",
+      "`G : MPS.MPSGeometry D`：有限个二部划分切，每个切带 `Fin D ≃ Fin leftDim × Fin rightDim` 重排（A2）。",
+      "`hM : 1 ≤ M`：键维为正整数（A5）；`MPS.MPSGeometry.IsBondDimLE M ψ` 表示 `ψ` 归一化且所有切上 Schmidt 秩 ≤ `M`。",
+      "能量以相干能量单位（`MPS.mpsEnergyUnit` / `MPS.mpsEnergyConvention`）计，`E_M := MPS.manifoldEnergy sys G M = sInf (MPS.energySet sys G M)`。"
+    ],
+    "assumptions_en": [
+      "`sys : MPS.FiniteHamiltonian D`: Hermitian Hamiltonian on a finite-dimensional complex Hilbert space with normalized exact ground state `groundState`, exact ground energy `groundEnergy`, and global variational-minimality field `ground_le` (A1, see `premise_gaps`).",
+      "`G : MPS.MPSGeometry D`: finite family of bipartition cuts, each with a reindexing `Fin D ≃ Fin leftDim × Fin rightDim` (A2).",
+      "`hM : 1 ≤ M`: positive bond dimension (A5); `MPS.MPSGeometry.IsBondDimLE M ψ` means `ψ` is normalized and has Schmidt rank ≤ `M` across every cut.",
+      "Energies are in coherent energy units (`MPS.mpsEnergyUnit` / `MPS.mpsEnergyConvention`), with `E_M := MPS.manifoldEnergy sys G M = sInf (MPS.energySet sys G M)`."
+    ],
+    "summary_zh": "本工件形式化有限维 Hamilton 量下矩阵乘积态（MPS）流形的变分能量界。定义有限维复状态空间与 Rayleigh 商期望值 `MPS.expectation`、精确基态与基态能量结构 `MPS.FiniteHamiltonian`（复用 kernel `SpectralModel`/`VariationalInterface` 与 `Units` 约定）、二部划分切 `MPS.BondCut` 及其 Schmidt 矩阵/秩、所有切上 Schmidt 秩 ≤ `M` 的归一化 MPS 流形 `MPS.MPSGeometry.IsBondDimLE`，以及流形能量 `E_M = sInf (MPS.energySet ...)`。证明：任意 `M≥1` 的归一化 MPS 态能量至少为精确基态能量，故 `E_0 ≤ E_M`（`MPS.variational_upper_bound`）；`M₁≤M₂` 时流形包含关系给出 `E_{M₂}≤E_{M₁}`（`MPS.manifoldEnergy_antitone`），并以 `MPS.hasFactorRank_mono`/`MPS.pad_mul_pad` 显式形式化零填充未使用 Schmidt 通道的键分解嵌入；若精确基态的最大 Schmidt 秩不超过 `M`（或逐切上界 `r≤M`），则精确基态属于 `M_M` 且 `E_M=E_0`（`MPS.exact_recovery_of_maxSchmidtRank_le`/`MPS.exact_recovery_of_cutRank_bound`）。另给出二维对角 Hamilton 量 `MPS.witnessSystem` 的具体非空见证，并显式将结论限定于整个 MPS 流形上的下确界，不声称任何 DMRG 扫描必然找到全局最优或特定激发态。",
+    "summary_en": "This artifact formalizes variational energy bounds for the matrix product state (MPS) manifold of a finite-dimensional Hamiltonian. It defines finite-dimensional complex state space and the Rayleigh-quotient expectation `MPS.expectation`, the exact ground-state/ground-energy structure `MPS.FiniteHamiltonian` (reusing kernel `SpectralModel`/`VariationalInterface` and `Units` conventions), bipartition cuts `MPS.BondCut` with their Schmidt matrices/ranks, the normalized MPS manifold `MPS.MPSGeometry.IsBondDimLE` via Schmidt rank ≤ `M` across all cuts, and manifold energy `E_M = sInf (MPS.energySet ...)`. It proves that every normalized MPS state with `M≥1` has energy at least the exact ground energy, hence `E_0 ≤ E_M` (`MPS.variational_upper_bound`); that `M₁≤M₂` gives manifold inclusion and `E_{M₂}≤E_{M₁}` (`MPS.manifoldEnergy_antitone`), with the zero-padding embedding of unused Schmidt channels formalized explicitly by `MPS.hasFactorRank_mono`/`MPS.pad_mul_pad`; and that if the exact ground state's maximum Schmidt rank is at most `M` (or cut-wise bound `r≤M`), the exact ground state belongs to `M_M` and `E_M=E_0` (`MPS.exact_recovery_of_maxSchmidtRank_le`/`MPS.exact_recovery_of_cutRank_bound`). It also gives a concrete two-level diagonal Hamiltonian witness `MPS.witnessSystem`, and explicitly restricts the conclusions to the infimum over the entire MPS manifold, asserting no claim that any DMRG sweep finds the global optimum or a specific excited state.",
+    "relation_relevant": true
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对有限维Hamilton量$H$,令$\\mathcal M_M$为键维$M$的归一化矩阵乘积态流形,定义$E_M=\\min_{\\psi\\in\\mathcal M_M}\\langle\\psi|H|\\psi\\rangle$。",
+      "card_statement_en": "For a finite-dimensional Hamiltonian $H$, let $\\mathcal M_M$ be the manifold of normalized matrix product states with bond dimension $M$, and define $E_M=\\min_{\\psi\\in\\mathcal M_M}\\langle\\psi|H|\\psi\\rangle$.",
+      "lean_declaration": "MPS.manifoldEnergy",
+      "mapping_zh": "`MPS.FiniteHamiltonian D` 记录有限维 Hermitian Hamilton 量 $H$ 与精确基态数据；`MPS.BondCut`/`MPS.MPSGeometry` 记录所有二部划分；`MPS.MPSGeometry.IsBondDimLE M ψ` 定义归一化 MPS 流形（各切 Schmidt 秩 ≤ `M`）；`MPS.expectation` 为 $\\langle\\psi|H|\\psi\\rangle$ 的实部；`MPS.manifoldEnergy sys G M` 定义为能量集合的下确界 `sInf`（见 `premise_gaps` 的 `min`/`sInf` 约定）。",
+      "mapping_en": "`MPS.FiniteHamiltonian D` records the finite-dimensional Hermitian Hamiltonian $H$ and exact ground-state data; `MPS.BondCut`/`MPS.MPSGeometry` record all bipartition cuts; `MPS.MPSGeometry.IsBondDimLE M ψ` defines the normalized MPS manifold (Schmidt rank ≤ `M` across every cut); `MPS.expectation` is the real part of $\\langle\\psi|H|\\psi\\rangle$; `MPS.manifoldEnergy sys G M` is defined as the infimum `sInf` of the energy set (see the `min`/`sInf` convention in `premise_gaps`)."
+    },
+    {
+      "card_statement_zh": "由于$\\mathcal M_M$均包含于完整Hilbert空间,$E_M\\ge E_0$,其中$E_0$为精确基态能量。",
+      "card_statement_en": "Because every $\\mathcal M_M$ is contained in the full Hilbert space, $E_M\\ge E_0$, where $E_0$ is the exact ground-state energy.",
+      "lean_declaration": "MPS.variational_upper_bound",
+      "mapping_zh": "`MPS.variational_upper_bound` 对任意 `sys : MPS.FiniteHamiltonian D`、`G : MPS.MPSGeometry D` 与 `hM : 1 ≤ M` 证明 `sys.groundEnergy ≤ MPS.manifoldEnergy sys G M`。`MPS.energySet_nonempty` 由 `MPS.basisState` 的任意切秩 ≤1 保证集合非空，`sys.ground_le` 提供全空间变分下界。",
+      "mapping_en": "`MPS.variational_upper_bound` proves `sys.groundEnergy ≤ MPS.manifoldEnergy sys G M` for every `sys : MPS.FiniteHamiltonian D`, `G : MPS.MPSGeometry D`, and `hM : 1 ≤ M`. `MPS.energySet_nonempty` gives nonemptiness using the rank-≤1 property of `MPS.basisState` on every cut, while `sys.ground_le` supplies the global variational lower bound."
+    },
+    {
+      "card_statement_zh": "若$M_2>M_1$,以零填充未使用的Schmidt通道可将$\\mathcal M_{M_1}$嵌入$\\mathcal M_{M_2}$,故$E_{M_2}\\le E_{M_1}$。",
+      "card_statement_en": "If $M_2>M_1$, zero-padding unused Schmidt channels embeds $\\mathcal M_{M_1}$ in $\\mathcal M_{M_2}$, hence $E_{M_2}\\le E_{M_1}$.",
+      "lean_declaration": "MPS.manifoldEnergy_antitone",
+      "mapping_zh": "`MPS.manifoldEnergy_antitone` 证明 `M₁ ≤ M₂` 时 `E_{M₂} ≤ E_{M₁}`（用 `csInf_le_csInf` 与流形包含关系）。显式键分解层面，`MPS.BondCut.padLeft`/`MPS.BondCut.padRight` 定义零填充，`MPS.pad_mul_pad` 证明填充因子的乘积不变，`MPS.hasFactorRank_mono` 由此证明 `HasFactorRank M₁ → HasFactorRank M₂`。",
+      "mapping_en": "`MPS.manifoldEnergy_antitone` proves `E_{M₂} ≤ E_{M₁}` when `M₁ ≤ M₂` via `csInf_le_csInf` and manifold inclusion. At the explicit bond-factor level, `MPS.BondCut.padLeft`/`MPS.BondCut.padRight` define the zero-padding and `MPS.pad_mul_pad` proves the padded product is unchanged, so `MPS.hasFactorRank_mono` derives `HasFactorRank M₁ → HasFactorRank M₂`."
+    },
+    {
+      "card_statement_zh": "若精确基态在所有二部划分下的最大Schmidt秩为$r_{\\max}$,则任意$M\\ge r_{\\max}$都使该精确基态属于$\\mathcal M_M$,从而$E_M=E_0$。",
+      "card_statement_en": "If the exact ground state has maximum Schmidt rank $r_{\\max}$ across every bipartition, then for every $M\\ge r_{\\max}$ it belongs to $\\mathcal M_M$ and $E_M=E_0$.",
+      "lean_declaration": "MPS.exact_recovery_of_maxSchmidtRank_le",
+      "mapping_zh": "`MPS.exact_recovery_of_maxSchmidtRank_le` 以 `hr : G.maxSchmidtRank sys.groundState ≤ M` 为假设证明 `MPS.manifoldEnergy sys G M = sys.groundEnergy`；`MPS.exact_recovery_of_cutRank_bound` 是其逐切上界 `∀ k, rank ≤ r` 加 `r ≤ M` 的等价形式。`G.isBondDimLE_iff_maxSchmidtRank_le` 将最大 Schmidt 秩界转为流形成员资格。",
+      "mapping_en": "`MPS.exact_recovery_of_maxSchmidtRank_le` assumes `hr : G.maxSchmidtRank sys.groundState ≤ M` and proves `MPS.manifoldEnergy sys G M = sys.groundEnergy`; `MPS.exact_recovery_of_cutRank_bound` is the equivalent cut-wise form `∀ k, rank ≤ r` together with `r ≤ M`. `G.isBondDimLE_iff_maxSchmidtRank_le` converts the maximum-Schmidt-rank bound into manifold membership."
+    },
+    {
+      "card_statement_zh": "这些结论针对整个MPS流形上的变分最小值,而非特定DMRG初态或扫描过程的结果。有限$M$算法可能停留在局域极小,达到所需键维本身并不保证全局收敛或特定激发态选择。",
+      "card_statement_en": "These statements concern the variational minimum over the entire MPS manifold, not the outcome of any particular DMRG initialization or sweep sequence. A finite-$M$ algorithm can remain trapped in a local minimum, and reaching the required bond dimension alone does not guarantee global convergence or a specific excited-state selection.",
+      "lean_declaration": "MPS.manifoldEnergy",
+      "mapping_zh": "所有定理中的能量都是 `MPS.manifoldEnergy`（整个流形上 `MPS.energySet` 的下确界），不存在关于 DMRG 初始化、扫描次序、局域极小或激发态选择的 Lean 声明；`Theory.lean` 的模块文档也明确记录这一非声明范围。",
+      "mapping_en": "The energy in every theorem is `MPS.manifoldEnergy` (the infimum of `MPS.energySet` over the entire manifold); no Lean declaration asserts anything about DMRG initialization, sweep order, local minima, or excited-state selection. The module documentation in `Theory.lean` explicitly records this non-claim scope."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "MPS.witnessSystem",
+      "kind": "concrete_model",
+      "detail_zh": "构造二维具体模型 `MPS.witnessSystem : MPS.FiniteHamiltonian 2`，取 $H=\\mathrm{diag}(0,1)$、精确基态 `MPS.basisState 2`、$E_0=0$，并显式证明 Hermitian 性、归一化、期望值 `MPS.expectation_diagonal`、全局下界 `ground_le` 与 `SpectralModel` 兼容。它实例化 `MPS.witness_groundEnergy_le_manifoldEnergy`、`MPS.witness_exact_recovery`（键维 2 时 $E_2=E_0$）与 `MPS.witness_antitone_instance`（$E_2 \\le E_1$），说明主定理假设非空且结论具体成立。",
+      "detail_en": "Constructs the concrete two-dimensional model `MPS.witnessSystem : MPS.FiniteHamiltonian 2` with $H=\\mathrm{diag}(0,1)$, exact ground state `MPS.basisState 2`, and $E_0=0$, explicitly proving Hermiticity, normalization, the diagonal expectation formula `MPS.expectation_diagonal`, the global lower bound `ground_le`, and `SpectralModel` compatibility. It instantiates `MPS.witness_groundEnergy_le_manifoldEnergy`, `MPS.witness_exact_recovery` ($E_2=E_0$ for bond dimension 2), and `MPS.witness_antitone_instance` ($E_2 \\le E_1$), showing the hypotheses are non-vacuous and the conclusions concretely hold."
+    },
+    {
+      "check": "MPS.schmidtRank_basisState_le_one",
+      "kind": "nonempty_manifold_check",
+      "detail_zh": "对任意 `BondCut D`，把计算基态 `MPS.basisState D` 的切系数矩阵显式写成秩一外积 `Matrix.vecMulVec`（`MPS.schmidtMatrix_basisState`），用 `Matrix.rank_vecMulVec_le` 证明其 Schmidt 秩 ≤ 1。结合 `MPS.normSq_basisState` 得 `MPS.basisState_isBondDimLE`（任意 `M≥1`），从而 `MPS.energySet_nonempty` 保证主定理中的下确界非空、不是空集上的退化陈述。",
+      "detail_en": "For every `BondCut D`, the cut coefficient matrix of the computational basis state `MPS.basisState D` is written explicitly as the rank-one outer product `Matrix.vecMulVec` (`MPS.schmidtMatrix_basisState`), and `Matrix.rank_vecMulVec_le` proves Schmidt rank ≤ 1. Together with `MPS.normSq_basisState` this yields `MPS.basisState_isBondDimLE` for every `M≥1`, so `MPS.energySet_nonempty` guarantees the infimum in the main theorem is taken over a nonempty set and is not a degenerate empty-set statement."
+    },
+    {
+      "check": "MPS.hasFactorRank_mono",
+      "kind": "algebraic_embedding_check",
+      "detail_zh": "显式定义 `MPS.BondCut.padLeft` 与 `MPS.BondCut.padRight` 做零填充，并用 `MPS.sum_fin_pad` 将对 `Fin M₂` 的求和重索引为对 `Fin M₁` 的求和，从而证明 `MPS.pad_mul_pad`：填充后的因子乘积等于原乘积。由此 `MPS.hasFactorRank_mono` 证明显式键分解在 `M₁≤M₂` 下的嵌入，且 `MPS.hasFactorRank_schmidtRank_le` 证明显式分解给出 Schmidt 秩 ≤ `M`；这些不是定义展开。",
+      "detail_en": "Explicitly defines `MPS.BondCut.padLeft` and `MPS.BondCut.padRight` for zero-padding, and `MPS.sum_fin_pad` reindexes the sum over `Fin M₂` to a sum over `Fin M₁`, proving `MPS.pad_mul_pad`: the padded factor product equals the original product. Hence `MPS.hasFactorRank_mono` proves embedding of explicit bond factorizations under `M₁≤M₂`, and `MPS.hasFactorRank_schmidtRank_le` proves that an explicit factorization yields Schmidt rank ≤ `M`; neither is a mere definition unfolding."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "topic": "MPS_manifold_definition",
+      "decision_zh": "`MPS.MPSGeometry.IsBondDimLE` 采用所有二部划分切上 Schmidt 秩 ≤ `M` 的归一化态判据作为有限维纯态 MPS 流形的定义；同时提供显式单割键分解 `MPS.BondCut.HasFactorRank` 与零填充定理，作为与卡片“矩阵乘积态/零填充 Schmidt 通道”表述的直接接口。详见 `premise_gaps` 的 definition 条目。",
+      "decision_en": "`MPS.MPSGeometry.IsBondDimLE` defines the finite-dimensional pure-state MPS manifold by normalized states with Schmidt rank ≤ `M` across every bipartition cut; it also provides the explicit single-cut bond factorization `MPS.BondCut.HasFactorRank` and zero-padding theorems as a direct interface to the card's matrix-product-state/unused-Schmidt-channel language. See the definition item in `premise_gaps`."
+    },
+    {
+      "topic": "E_M_as_sInf",
+      "decision_zh": "`MPS.manifoldEnergy` 使用 `sInf` 定义 $E_M$，避免额外形式化紧性/最小值达到论证；在精确基态属于流形时 `sInf` 等于 $E_0$ 且由该基态达到。详见 `premise_gaps` 的 convention/definition 条目。",
+      "decision_en": "`MPS.manifoldEnergy` defines $E_M$ using `sInf`, avoiding an additional compactness/minimum-attainment formalization; when the exact ground state lies in the manifold, the infimum equals $E_0$ and is attained by that state. See the convention/definition items in `premise_gaps`."
+    },
+    {
+      "topic": "expectation_real_part",
+      "decision_zh": "`MPS.expectation` 取复数 Rayleigh 商的实部 `.re`；对 Hermitian `H` 这是标准实期望值。结构字段 `H_isHermitian` 记录 Hermitian 性，但主证明只使用精确基态与 `ground_le` 提供的变分数据。",
+      "decision_en": "`MPS.expectation` takes the real part `.re` of the complex Rayleigh quotient; for Hermitian `H` this is the standard real expectation value. The structure field `H_isHermitian` records Hermiticity, while the main proofs use the variational data supplied by the exact ground state and `ground_le`."
+    },
+    {
+      "topic": "cut_geometry_generality",
+      "decision_zh": "`MPS.MPSGeometry` 允许任意有限族二部划分切；一维链的相邻二分划分为其特例。所有定理对任意这样的有限切族成立，因此不依赖于特定链长或格点维数。",
+      "decision_en": "`MPS.MPSGeometry` permits any finite family of bipartition cuts; contiguous bipartitions of a one-dimensional chain are a special case. All theorems hold for any such finite cut family, so they do not depend on a particular chain length or local dimension."
+    }
+  ],
+  "units_conventions_zh": "能量以相干能量单位计（kernel `ChemLean.Kernel.SIUnit.joule`，或只差固定正换算因子的 Hartree/原子单位）；状态向量按 `MPS.normSq ψ = 1` 归一化，概率幅无量纲；基态能量以 `E_0 = ⟨ψ_0|H|ψ_0⟩` 为参考；`M` 与 Schmidt 秩为无量纲自然数；整体相位不改变任何物理量。",
+  "units_conventions_en": "Energies are in coherent energy units (kernel `ChemLean.Kernel.SIUnit.joule`, or Hartree/atomic units differing only by a fixed positive rescaling); state vectors are normalized by `MPS.normSq ψ = 1` and amplitudes are dimensionless; the ground-state energy reference is fixed by `E_0 = ⟨ψ_0|H|ψ_0⟩`; `M` and Schmidt ranks are dimensionless naturals; an overall phase changes no physical quantity.",
+  "limitations": [
+    {
+      "limitation_zh": "本工件只形式化整个归一化 MPS 流形上的变分下确界及其键维单调性/精确恢复，不形式化 DMRG 初始化、扫描序列、局域极小、全局算法收敛或激发态选择；这些正是 Theory Card 的非声明范围。",
+      "limitation_en": "This artifact formalizes only the variational infimum over the entire normalized MPS manifold, its bond-dimension antitonicity, and exact recovery; it does not formalize DMRG initialization, sweep sequences, local minima, global algorithmic convergence, or excited-state selection. These are exactly the non-claim scope of the Theory Card."
+    },
+    {
+      "limitation_zh": "精确基态的存在性与全局变分原理被编码为 `MPS.FiniteHamiltonian` 的显式结构字段而非从谱定理逐步推导；结论对该结构是条件的（见 `premise_gaps`）。",
+      "limitation_en": "Existence of an exact ground state and the global variational principle are encoded as explicit structure fields of `MPS.FiniteHamiltonian` rather than derived step by step from the spectral theorem; the results are conditional on this structure (see `premise_gaps`)."
+    },
+    {
+      "limitation_zh": "纯态 MPS 流形以所有切上 Schmidt 秩界定义，显式键分解只证明了单割的秩界与零填充嵌入；多割顺序张量表示的完整 SVD 构造方向未逐步形式化（见 `premise_gaps`）。",
+      "limitation_en": "The pure-state MPS manifold is defined by Schmidt-rank bounds across all cuts; explicit bond factorizations are formalized only for the single-cut rank bound and zero-padding embedding; the full SVD construction of a multi-cut sequential tensor representation is not formalized step by step (see `premise_gaps`)."
+    },
+    {
+      "limitation_zh": "断言仅限下确界 `sInf`；本工件不证明流形上最小值由紧性达到（非空有限维情形下虽成立但未形式化），也不声称变分不等式严格、基态唯一或存在能隙。",
+      "limitation_en": "The assertions are limited to the infimum `sInf`; the artifact does not prove compactness-based attainment of the minimum on the manifold (true in the nonempty finite-dimensional case but not formalized), and does not claim strictness of the variational inequality, uniqueness of the ground state, or a spectral gap."
+    }
+  ]
+}
