@@ -1,0 +1,160 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片以 Dyall 零阶 Hamilton 量 $\\hat H^{(0)}$ 保留完整活性空间双电子 Hamilton 量并给出其谱为出发点，但本工件没有构造 Slater–Condon 矩阵、FCI 基矢或双电子积分算符实现。形式化把活性空间谱抽象为 `DyallModel.activeEnergy : ℕ → ℕ → ℝ`（按活性电子数 `m` 与能级 `k` 分层），并保留扇区基态最小性 `active_ground_le`。主定理仅依赖该谱接口与排序假设。",
+      "description_en": "The card starts from the Dyall zeroth-order Hamiltonian $\\hat H^{(0)}$ retaining the complete active-space two-electron Hamiltonian and its spectrum, but this artifact does not construct Slater–Condon matrix elements, FCI basis vectors, or a two-electron-integral operator realization. The formalization abstracts the active-space spectrum as `DyallModel.activeEnergy : ℕ → ℕ → ℝ` (layered by active electron number `m` and level `k`) and retains sector ground minimality `active_ground_le`. The main theorem depends only on this spectral interface and the ordering assumptions.",
+      "affected_results": [
+        "NEVPT2.nevpt2_nonzero_denominator_condition",
+        "NEVPT2.excitationEnergy_pos_of_ea_lt_minCore",
+        "NEVPT2.electronAffinity_eq"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只显式写出半正则基下 core 轨道能量 $\\varepsilon_i<0$，未陈述虚拟轨道能量符号。本形式化在 `DyallModel.virt_pos` 中显式要求 $\\varepsilon_a>0$，以保证 active→virtual 及向虚拟轨道激发的微扰能量贡献非负/严格为正；缺少该前提时虚拟能可与 core 空穴/活性项抵消而产生零分母。",
+      "description_en": "The card explicitly writes only that core orbital energies satisfy $\\varepsilon_i<0$ in the semicanonical basis and does not state the sign of virtual orbital energies. This formalization explicitly requires $\\varepsilon_a>0$ in `DyallModel.virt_pos` so that active→virtual and virtual-added perturbers have nonnegative/strictly positive energy contributions; without this premise virtual energies could cancel core-hole/active terms and produce zero denominators.",
+      "affected_results": [
+        "NEVPT2.nevpt2_nonzero_denominator_condition",
+        "NEVPT2.virtEnergy_nonneg",
+        "NEVPT2.virtEnergy_pos_of_virtCount_pos"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片定义 N 与 N+1 电子基态 CASSCF 能量，但没有显式陈述不同电子数扇区之间的能级排序。形式化在 `DyallModel.active_below_le`（对 $m\\le\\text{refActive}$，参考活性扇区能量不高于更少电子扇区，对应非负电离阈值）与 `DyallModel.active_above_le`（对 $m\\ge\\text{refActive}+1$，单电子附着扇区不高于更高附着扇区）中显式加入这些模型假设；否则 r<0 或 r≥2 的微扰类的活性贡献下界无法由给定数据推出。",
+      "description_en": "The card defines the N- and (N+1)-electron ground-state CASSCF energies but does not explicitly state ordering between different electron-number sectors. The formalization explicitly adds these model assumptions in `DyallModel.active_below_le` (for $m\\le\\text{refActive}$, the reference active-sector energy is not above sectors with fewer electrons, i.e. nonnegative ionization thresholds) and `DyallModel.active_above_le` (for $m\\ge\\text{refActive}+1$, the single-attachment sector is not above higher attachment sectors); otherwise the active lower bounds for perturber classes with r<0 or r≥2 do not follow from the given data.",
+      "affected_results": [
+        "NEVPT2.nevpt2_nonzero_denominator_condition",
+        "NEVPT2.activeDifference_nonneg",
+        "NEVPT2.activeDifference_ge_neg_ea",
+        "NEVPT2.activeN_le_refActive_of_no_core_holes"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片定义 $E_0^{(0),N+1}$ 为 N+1 电子基态 CASSCF 能量。本形式化将其识别为同一核心双占据、虚拟空、额外电子进入活性空间的附着扇区基态能量（`groundStateEnergy (N+1)`），即参考态具有足够前沿活性轨道；未证明 N+1 电子基态不会进入虚拟轨道。",
+      "description_en": "The card defines $E_0^{(0),N+1}$ as the (N+1)-electron ground-state CASSCF energy. This formalization identifies it with the ground energy of the attachment sector with the same doubly occupied core, empty virtual space, and the extra electron in the active space (`groundStateEnergy (N+1)`), i.e. a reference with sufficient frontier active orbitals; it does not prove that the (N+1)-electron ground state never enters a virtual orbital.",
+      "affected_results": [
+        "NEVPT2.nevpt2_nonzero_denominator_condition",
+        "NEVPT2.electronAffinity_eq"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片将二阶贡献写成带复矩阵元 $\\langle\\Psi_0|\\hat V|\\Phi_\\mu\\rangle$ 的求和，但本工件不构造完整 Hilbert 空间、正交归一微扰态或算符 $\\hat V$ 的矩阵实现；形式化以占据组态 `Perturber` 表示未收缩外部微扰，并以有限求和 `secondOrderEnergy` 中的实幅度 `V μ` 代表矩阵元（平方代表模平方）。内部收缩近似、激发参考态、Fock 型零阶 Hamilton 量及收缩 Koopmans 矩阵均不在模型范围内。",
+      "description_en": "The card writes the second-order contribution as a sum with complex matrix elements $\\langle\\Psi_0|\\hat V|\\Phi_\\mu\\rangle$, but this artifact does not construct a full Hilbert space, orthonormal perturber states, or a matrix realization of the operator $\\hat V$; the formalization represents uncontracted external perturbers by occupation configurations `Perturber` and represents matrix elements by real amplitudes `V μ` in the finite sum `secondOrderEnergy` (square as squared modulus). Internally contracted approximations, excited reference states, Fock-like zeroth-order Hamiltonians, and contracted Koopmans matrices are outside the model scope.",
+      "affected_results": [
+        "NEVPT2.secondOrderEnergy_denominators_nonzero",
+        "NEVPT2.nevpt2_nonzero_denominator_condition"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "NEVPT2.nevpt2_nonzero_denominator_condition",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`M : DyallModel`：半正则基下非空 core 轨道集（`0<nCore`）、core 轨道能 $\\varepsilon_i<0$、虚拟轨道能 $\\varepsilon_a>0$、活性空间扇区谱 `activeEnergy` 满足扇区基态最小性 `active_ground_le` 与跨电子数排序 `active_below_le`/`active_above_le`（后三者中的正性与排序为显式模型假设，见 `premise_gaps`）。",
+      "`hEA : M.electronAffinity < M.minCoreMagnitude`：电子亲和势 $EA_N=E_0^{(0),N}-E_0^{(0),N+1}$ 严格小于 $\\min_i|\\varepsilon_i|$。",
+      "`P : M.Perturber`：core/虚拟轨道占据数在 $\\{0,1,2\\}$，活性电子数与能级为自然数并守恒总电子数；`hExt : P.IsExternal` 表示至少存在一个 core 空穴或虚拟电子。",
+      "能量单位约定：Hartree（原子单位）或相干 SI 焦耳；Dyall 标量常数在能量差中抵消。"
+    ],
+    "assumptions_en": [
+      "`M : DyallModel`: semicanonical basis with a nonempty core orbital set (`0<nCore`), core energies $\\varepsilon_i<0$, virtual energies $\\varepsilon_a>0$, and active-space sector spectrum `activeEnergy` satisfying ground minimality `active_ground_le` and cross-electron-number ordering `active_below_le`/`active_above_le` (positivity and ordering are explicit model assumptions, see `premise_gaps`).",
+      "`hEA : M.electronAffinity < M.minCoreMagnitude`: the electron affinity $EA_N=E_0^{(0),N}-E_0^{(0),N+1}$ is strictly less than $\\min_i|\\varepsilon_i|$.",
+      "`P : M.Perturber`: core/virtual occupations lie in $\\{0,1,2\\}$, active electron number and level are naturals, and total electron number is conserved; `hExt : P.IsExternal` means at least one core hole or virtual electron is present.",
+      "Energy convention: Hartree (atomic units) or coherent SI joule; the Dyall scalar constant cancels in energy differences."
+    ],
+    "summary_zh": "本工件形式化 NEVPT2 的 Dyall Hamilton 量非零分母条件。定义半正则轨道能（core $\\varepsilon_i<0$、虚拟 $\\varepsilon_a>0$）、保留完整活性空间双电子 Hamilton 量的活性扇区谱 `activeEnergy`、Dyall 参考能量 $E_0$、N 与 N+1 电子基态能量及中性体系电子亲和势 $EA_N=E_0^{(0),N}-E_0^{(0),N+1}$、带电子数守恒的外部微扰组态 `Perturber` 与二阶 NEVPT2 求和 `secondOrderEnergy`。证明：(1) 任意组态的零阶能量差分解为 core 空穴贡献、虚拟电子贡献与活性谱差；(2) 若 $EA_N<\\min_i|\\varepsilon_i|$，则每个外部微扰态满足 $E_\\mu^{(0)}-E_0>0$，故二阶分母 $E_0-E_\\mu^{(0)}\\ne0$（且为负）；(3) 对有限外部微扰集，所有二阶分母逐项非零。并给出具体单项轨道模型见证：阈值内分母为 $-1$；阈值取等号时出现零分母入侵态；条件失败（$EA_N>\\min_i|\\varepsilon_i|$）时仍可所有分母非零，验证条件充分而非必要。",
+    "summary_en": "This artifact formalizes the NEVPT2 Dyall-Hamiltonian nonzero-denominator condition. It defines semicanonical orbital energies (core $\\varepsilon_i<0$, virtual $\\varepsilon_a>0$), the active-sector spectrum `activeEnergy` retaining the complete active-space two-electron Hamiltonian, the Dyall reference energy $E_0$, the N- and (N+1)-electron ground-state energies and neutral-system electron affinity $EA_N=E_0^{(0),N}-E_0^{(0),N+1}$, electron-number-conserving external perturber configurations `Perturber`, and the second-order NEVPT2 sum `secondOrderEnergy`. It proves: (1) the zeroth-order energy difference of any configuration decomposes into core-hole, virtual-electron, and active-spectrum differences; (2) if $EA_N<\\min_i|\\varepsilon_i|$, then every external perturber satisfies $E_\\mu^{(0)}-E_0>0$, hence the second-order denominator $E_0-E_\\mu^{(0)}\\ne0$ (indeed negative); (3) for a finite external perturber set, every second-order denominator is nonzero. Concrete one-orbital witnesses show denominator $-1$ inside the threshold, a zero-denominator intruder state at threshold equality, and a model failing the condition ($EA_N>\\min_i|\\varepsilon_i|$) while all denominators remain nonzero, confirming the condition is sufficient but not necessary."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对能量为 $E_0$ 的基态 CASSCF 参考波函数 $\\Psi_0$，令 $\\hat H^{(0)}$ 为 Dyall 零阶 Hamilton 量，其保留完整的活性空间双电子 Hamilton 量并满足 $\\hat H^{(0)}\\Psi_0=E_0\\Psi_0$。",
+      "card_statement_en": "For a ground-state CASSCF reference $\\Psi_0$ with energy $E_0$, let $\\hat H^{(0)}$ be the Dyall zeroth-order Hamiltonian, which retains the complete active-space two-electron Hamiltonian and makes $\\hat H^{(0)}\\Psi_0=E_0\\Psi_0$.",
+      "lean_declaration": "NEVPT2.DyallModel",
+      "mapping_zh": "`NEVPT2.DyallModel` 记录半正则轨道能、活性空间扇区谱 `activeEnergy`、参考能量 `referenceEnergy` 与参考扇区 `refActive`；`activeEnergy` 的接口约定其代表完整活性空间双电子 Hamilton 量的谱。具体双电子积分/矩阵实现作为模型抽象记录在 `premise_gaps`。",
+      "mapping_en": "`NEVPT2.DyallModel` records semicanonical orbital energies, the active-space sector spectrum `activeEnergy`, the reference energy `referenceEnergy`, and reference sector `refActive`; the interface of `activeEnergy` stipulates that it represents the spectrum of the complete active-space two-electron Hamiltonian. The concrete two-electron integral/matrix realization is abstracted as a model assumption in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "对具有零阶能量 $E_\\mu^{(0)}$ 的外部微扰态 $\\Phi_\\mu$，NEVPT2 二阶贡献为 $E^{(2)}=\\sum_\\mu|\\langle\\Psi_0|\\hat V|\\Phi_\\mu\\rangle|^2/(E_0-E_\\mu^{(0)})$，其中 $\\hat V=\\hat H-\\hat H^{(0)}$。",
+      "card_statement_en": "For external perturbers $\\Phi_\\mu$ with zeroth-order energies $E_\\mu^{(0)}$, second-order NEVPT2 contributions have the form $E^{(2)}=\\sum_\\mu|\\langle\\Psi_0|\\hat V|\\Phi_\\mu\\rangle|^2/(E_0-E_\\mu^{(0)})$, where $\\hat V=\\hat H-\\hat H^{(0)}$.",
+      "lean_declaration": "NEVPT2.secondOrderEnergy",
+      "mapping_zh": "`NEVPT2.secondOrderEnergy` 直接定义有限和 $\\sum_\\mu (V\\,\\mu)^2/(E_0-E_\\mu^{(0)})$，以实幅度 `V μ` 表示矩阵元；`NEVPT2.DyallModel.Perturber.denominator` 定义 $E_0-E_\\mu^{(0)}$，`NEVPT2.secondOrderEnergy_denominators_nonzero` 证该和逐项分母非零。",
+      "mapping_en": "`NEVPT2.secondOrderEnergy` directly defines the finite sum $\\sum_\\mu (V\\,\\mu)^2/(E_0-E_\\mu^{(0)})$ with real amplitude `V μ` representing the matrix element; `NEVPT2.DyallModel.Perturber.denominator` defines $E_0-E_\\mu^{(0)}$, and `NEVPT2.secondOrderEnergy_denominators_nonzero` proves every denominator in the sum is nonzero."
+    },
+    {
+      "card_statement_zh": "在半正则基下，令 $\\varepsilon_i<0$ 为 core 轨道能量，并定义中性体系电子亲和势 $EA_N=E_0^{(0),N}-E_0^{(0),N+1}$，其中 $E_0^{(0),N}$ 和 $E_0^{(0),N+1}$ 分别为 $N$ 和 $N+1$ 电子的基态 CASSCF 能量。",
+      "card_statement_en": "In the semicanonical basis, let $\\varepsilon_i<0$ be core orbital energies and define the neutral-system electron affinity $EA_N=E_0^{(0),N}-E_0^{(0),N+1}$, where $E_0^{(0),N}$ and $E_0^{(0),N+1}$ are ground-state CASSCF energies for $N$ and $N+1$ electrons.",
+      "lean_declaration": "NEVPT2.electronAffinity_eq",
+      "mapping_zh": "`DyallModel.electronAffinity` 按 $E_0^{(0),N}-E_0^{(0),N+1}$ 定义；`NEVPT2.electronAffinity_eq` 证明它等于活性扇区谱差 $E_{\\mathrm{act}}(\\mathrm{refActive},0)-E_{\\mathrm{act}}(\\mathrm{refActive}+1,0)$，从而消除 core 与常数项。`DyallModel.core_neg` 编码 $\\varepsilon_i<0$。",
+      "mapping_en": "`DyallModel.electronAffinity` is defined as $E_0^{(0),N}-E_0^{(0),N+1}$; `NEVPT2.electronAffinity_eq` proves it equals the active-sector spectral difference $E_{\\mathrm{act}}(\\mathrm{refActive},0)-E_{\\mathrm{act}}(\\mathrm{refActive}+1,0)$, cancelling core and constant terms. `DyallModel.core_neg` encodes $\\varepsilon_i<0$."
+    },
+    {
+      "card_statement_zh": "若 $EA_N<\\min_i|\\varepsilon_i|$，则 Dyall 构造保证该二阶模型分母非零。",
+      "card_statement_en": "If $EA_N<\\min_i|\\varepsilon_i|$, then the Dyall construction guarantees nonzero denominators in this second-order model.",
+      "lean_declaration": "NEVPT2.nevpt2_nonzero_denominator_condition",
+      "mapping_zh": "主定理 `NEVPT2.nevpt2_nonzero_denominator_condition` 证明在 `hEA : M.electronAffinity < M.minCoreMagnitude` 下，对任意守恒电子数的外部微扰 `P` 有 $E_0-E_\\mu^{(0)}\\ne0$ 与 $E_\\mu^{(0)}-E_0>0$；`excitationEnergy_pos_of_ea_lt_minCore`、`denominator_ne_zero_of_ea_lt_minCore`、`denominator_neg_of_ea_lt_minCore` 给出分拆形式。",
+      "mapping_en": "The main theorem `NEVPT2.nevpt2_nonzero_denominator_condition` proves that under `hEA : M.electronAffinity < M.minCoreMagnitude`, every electron-number-conserving external perturber `P` has $E_0-E_\\mu^{(0)}\\ne0$ and $E_\\mu^{(0)}-E_0>0$; `excitationEnergy_pos_of_ea_lt_minCore`, `denominator_ne_zero_of_ea_lt_minCore`, and `denominator_neg_of_ea_lt_minCore` give the component forms."
+    },
+    {
+      "card_statement_zh": "这是充分条件而非必要条件。",
+      "card_statement_en": "This is a sufficient condition, not a necessary one.",
+      "lean_declaration": "NEVPT2.nonNecessary_condition_not_necessary",
+      "mapping_zh": "`NEVPT2.nonNecessary_condition_not_necessary` 给出具体模型 `nonNecessaryModel`，其中 $EA_N=2>\\min_i|\\varepsilon_i|=1$ 使阈值条件失败，但 `nonNecessary_all_denominators_nonzero` 证明其每个外部微扰分母均非零，从而明确条件并非必要。",
+      "mapping_en": "`NEVPT2.nonNecessary_condition_not_necessary` provides the concrete model `nonNecessaryModel`, where $EA_N=2>\\min_i|\\varepsilon_i|=1$ fails the threshold condition, while `nonNecessary_all_denominators_nonzero` proves every external denominator is nonzero, explicitly showing the condition is not necessary."
+    },
+    {
+      "card_statement_zh": "激发参考态、更大的电子亲和势以及内部收缩近似都可能产生入侵或伪入侵态，需另行分析。",
+      "card_statement_en": "Excited reference states, larger electron affinities, and internally contracted approximations can produce intruder or false-intruder states and require separate analysis.",
+      "lean_declaration": "NEVPT2.threshold_intruder_zero_denominator",
+      "mapping_zh": "`NEVPT2.threshold_intruder_zero_denominator` 见证阈值取等号 $EA_N=\\min_i|\\varepsilon_i|=1$（严格假设失败）时出现零分母入侵态，说明阈值/更大亲和势的边界需单独分析；激发参考态、内部收缩与伪入侵（收缩 Koopmans 矩阵）不在形式化声明范围内，见 `limitations`。",
+      "mapping_en": "`NEVPT2.threshold_intruder_zero_denominator` witnesses a zero-denominator intruder state at threshold equality $EA_N=\\min_i|\\varepsilon_i|=1$ (strict hypothesis fails), illustrating that the boundary/larger-affinity regime requires separate analysis; excited references, internal contraction, and false intruders (contracted Koopmans matrices) are not asserted here, see `limitations`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "NEVPT2.minCoreMagnitude_pos",
+      "kind": "nontrivial_threshold",
+      "detail_zh": "证明非空 core 轨道集且所有 $\\varepsilon_i<0$ 时 $\\min_i|\\varepsilon_i|>0$，故主定理的阈值比较不是退化的 $EA_N<0$ 常数比较；同时 `coreHoleEnergy_ge` 证明 core 空穴能至少为 `coreHoleCount * minCoreMagnitude`。",
+      "detail_en": "Proves that with a nonempty core orbital set and all $\\varepsilon_i<0$, $\\min_i|\\varepsilon_i|>0$, so the main threshold comparison is not a degenerate comparison against zero; `coreHoleEnergy_ge` also proves core-hole energy is at least `coreHoleCount * minCoreMagnitude`."
+    },
+    {
+      "check": "NEVPT2.witness_denominator_ne_zero",
+      "kind": "concrete_model",
+      "detail_zh": "构造 `witnessModel`（单 core 轨道 $\\varepsilon=-2$、单虚拟轨道 $\\varepsilon=1$、`refActive=0`、活性谱 `witnessActiveEnergy`），证明 $EA_N=1<\\min_i|\\varepsilon_i|=2$；外部微扰 `witnessPerturber`（core 占据 1、活性电子 1）满足 `IsExternal`，并显式算出 $E_0=-4$、$E_\\mu^{(0)}=-3$、分母 $E_0-E_\\mu^{(0)}=-1\\ne0$，说明主定理假设非空且结论具体成立。",
+      "detail_en": "Constructs `witnessModel` (one core orbital $\\varepsilon=-2$, one virtual orbital $\\varepsilon=1$, `refActive=0`, active spectrum `witnessActiveEnergy`) and proves $EA_N=1<\\min_i|\\varepsilon_i|=2$; the external perturber `witnessPerturber` (core occupation 1, active electron 1) satisfies `IsExternal`, with explicitly computed $E_0=-4$, $E_\\mu^{(0)}=-3$, and denominator $E_0-E_\\mu^{(0)}=-1\\ne0$, showing the hypotheses are non-vacuous and the conclusion concretely holds."
+    },
+    {
+      "check": "NEVPT2.threshold_intruder_zero_denominator",
+      "kind": "threshold_sharpness_witness",
+      "detail_zh": "在 `thresholdModel`（core 能量 $-1$，其余同见证模型）中证明 $EA_N=1=\\min_i|\\varepsilon_i|=1$，故严格条件 $EA_N<\\min_i|\\varepsilon_i|$ 失败；同一 core→active 外部微扰的分母恰为 $0$，构造明确入侵态见证，说明严格不等式在第二个分量上的必要性。",
+      "detail_en": "In `thresholdModel` (core energy $-1$, otherwise as in the witness model) proves $EA_N=1=\\min_i|\\varepsilon_i|=1$, so the strict condition $EA_N<\\min_i|\\varepsilon_i|$ fails; the denominator of the same core→active external perturber is exactly $0$, constructing an explicit intruder-state witness and showing sharpness of the strict inequality at the second component."
+    },
+    {
+      "check": "NEVPT2.nonNecessary_condition_not_necessary",
+      "kind": "non_necessity_witness",
+      "detail_zh": "构造 `nonNecessaryModel`（core 能量 $-1$、虚拟 $1$、`refActive=0`、分段活性谱 `nonNecessaryActiveEnergy`），证明 $EA_N=2>\\min_i|\\varepsilon_i|=1$（阈值条件失败），同时 `nonNecessary_all_denominators_nonzero` 对任意电子数守恒外部微扰证明 $E_0-E_\\mu^{(0)}\\ne0$，给出“充分而非必要”的完整具体见证。",
+      "detail_en": "Constructs `nonNecessaryModel` (core energy $-1$, virtual $1$, `refActive=0`, piecewise active spectrum `nonNecessaryActiveEnergy`) and proves $EA_N=2>\\min_i|\\varepsilon_i|=1$ (threshold condition fails), while `nonNecessary_all_denominators_nonzero` proves $E_0-E_\\mu^{(0)}\\ne0$ for every electron-number-conserving external perturber, giving a complete concrete witness that the condition is sufficient but not necessary."
+    },
+    {
+      "check": "NEVPT2.configEnergy_sub_referenceEnergy",
+      "kind": "non_definitional_decomposition",
+      "detail_zh": "证明任意微扰组态的零阶能量差恒等于 `coreHoleEnergy + virtEnergy + activeDifference`，该引理不是定义展开，组合了 `Finset.sum_sub_distrib`、绝对值符号与 $\\varepsilon_i<0$ 的代数变换。",
+      "detail_en": "Proves that the zeroth-order energy difference of an arbitrary perturber configuration equals `coreHoleEnergy + virtEnergy + activeDifference`; this lemma is not a definitional unfolding and combines `Finset.sum_sub_distrib`, absolute-value signs, and algebraic rewriting using $\\varepsilon_i<0$."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "Dyall 零阶 Hamilton 量在形式化中按 semicanonical 分块表示：core/虚拟部分通过轨道能与占据数 `n_i∈{0,1,2}` 给出，活性部分通过按电子数分层的谱 `activeEnergy m k` 给出（保留完整活性空间双电子 Hamilton 量的谱数据而不展开 Slater–Condon 矩阵）；`IsExternal` 以至少一个 core 空穴或虚拟电子排除纯活性空间内部激发；`electronAffinity` 通过总 N 与 N+1 电子扇区基态能量定义并证明等于活性谱差。",
+  "definition_decisions_en": "The Dyall zeroth-order Hamiltonian is represented in semicanonical block form: core/virtual parts use orbital energies and occupations `n_i∈{0,1,2}`, while the active part uses the electron-number-layered spectrum `activeEnergy m k` (retaining the spectrum data of the complete active-space two-electron Hamiltonian without expanding Slater–Condon matrices); `IsExternal` excludes purely active-space internal excitations by requiring at least one core hole or virtual electron; `electronAffinity` is defined via the total N- and (N+1)-electron sector ground energies and proved equal to the active-spectrum difference.",
+  "units_conventions_zh": "能量以 Hartree（原子单位）或经固定正换算的相干 SI 焦耳计（kernel `ChemLean.Kernel.SIUnit.joule`）；电子数与轨道占据数无量纲；$E_0^{(0),N}$、$E_0^{(0),N+1}$ 使用同一轨道基组与同一 Dyall 常数，故 $EA_N$ 与所有分母中常数相消；二阶矩阵元以实幅度表示，其平方为模平方。",
+  "units_conventions_en": "Energies are in Hartree (atomic units) or coherent SI joule under a fixed positive rescaling (kernel `ChemLean.Kernel.SIUnit.joule`); electron numbers and orbital occupations are dimensionless; $E_0^{(0),N}$ and $E_0^{(0),N+1}$ use the same orbital basis and same Dyall constant, so the constant cancels in $EA_N$ and all denominators; second-order matrix elements are represented by real amplitudes whose squares are squared moduli.",
+  "limitations_zh": "本工件只证明卡片所述“基态参考 + 严格阈值 $EA_N<\\min_i|\\varepsilon_i|$ ⇒ 该二阶模型分母非零”的充分条件及非必要性见证；不声称微扰级数快速收敛、不声称收缩 Koopmans 矩阵正定、不处理激发参考态、内部收缩近似及伪入侵态（这些均需单独分析，卡片非声明）。模型抽象了完整活性空间双电子积分/Hilbert 空间实现与矩阵元计算；`kernel_gaps` 为空，因为这些都是 NEVPT2 局部模型接口而非跨理论复用的基础 kernel 概念。",
+  "limitations_en": "This artifact proves only the sufficient condition stated in the card—ground-state reference plus strict threshold $EA_N<\\min_i|\\varepsilon_i|$ implies nonzero denominators in this second-order model—and a non-necessity witness; it does not assert rapid convergence of perturbation theory, positivity of any contracted Koopmans matrix, or behavior for excited references, internally contracted approximations, or false-intruder states (all requiring separate analysis and excluded by the card's non-claims). The model abstracts the complete active-space two-electron integral/Hilbert-space realization and matrix-element computation; `kernel_gaps` is empty because these are NEVPT2-local model interfaces rather than cross-theory fundamental kernel concepts."
+}
