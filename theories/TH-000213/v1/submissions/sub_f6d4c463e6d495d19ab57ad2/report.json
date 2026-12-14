@@ -1,0 +1,164 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡以‘非相对论 Coulomb Hamilton 量的精确本征函数’为物理前提，但没有展开局域径向 Schrödinger 方程的系数推导。Lean 结构显式保留首项奇异平衡 $(\\ell+1)\\psi'(0)=\\mu q\\psi(0)$，该平衡来自动能与 $q/r$ 势能项的 $r^{\\ell-1}$ 系数抵消；本工件不从完整多体 Hamilton 量重新证明它，也没有把它替换为目标尖点等式。",
+      "description_en": "The Theory Card assumes an exact eigenfunction of the nonrelativistic Coulomb Hamiltonian but does not expand the coefficient derivation of the local radial Schrödinger equation. The Lean structure explicitly retains the first singular balance $(\\ell+1)\\psi'(0)=\\mu q\\psi(0)$, arising from cancellation of the kinetic and $q/r$ potential coefficients of $r^{\\ell-1}$; this artifact does not rederive it from the full many-body Hamiltonian and does not replace it by the target cusp identities.",
+      "affected_results": [
+        "ChemLean.KATO.radialDerivative_eq",
+        "ChemLean.KATO.kato_cusp_conditions",
+        "ChemLean.KATO.kato_cusp_conditions_unpacked",
+        "ChemLean.KATO.electronNuclear_cusp",
+        "ChemLean.KATO.oppositeSpin_cusp",
+        "ChemLean.KATO.parallelSpin_cusp"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片没有给出球平均、一阶球谐投影和其余坐标固定的测论定义。本工件把这些对象抽象为已投影的实值标量 `radialProfile`，并要求它在零点径向可微；没有形式化整个多体波函数、角向积分或 $Y_{1m}$ 的归一化。同自旋结论严格按卡片写作 `deriv profile 0 = 1/4 * profile 0`，未擅自替换为对 `profile / r` 的导数关系。",
+      "description_en": "The card does not provide measure-theoretic definitions of the spherical average, rank-one spherical-harmonic projection, and fixed spectator coordinates. This artifact abstracts them as an already projected real scalar `radialProfile` and requires radial differentiability at zero; it does not formalize the full many-body wavefunction, angular integration, or normalization of $Y_{1m}$. The parallel-spin conclusion is literally `deriv profile 0 = 1/4 * profile 0`, not a silently substituted derivative relation for `profile / r`.",
+      "affected_results": [
+        "ChemLean.KATO.kato_cusp_conditions",
+        "ChemLean.KATO.electronNuclear_cusp",
+        "ChemLean.KATO.oppositeSpin_cusp",
+        "ChemLean.KATO.parallelSpin_cusp",
+        "ChemLean.KATO.Examples.nonempty_parallelSpin"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "Gaussian-only 零核尖点导数被条件化为一般数学定理：若标量径向剖面在零点可微且为偶函数，则其零点导数为零。卡片所述任意有限 Gaussian-only 多体试探展开的完整光滑性未在此推导，因此不能将该辅助定理解释为对所有相关近似模型的无条件证明。",
+      "description_en": "The zero nuclear cusp derivative for Gaussian-only models is conditionalized as a general mathematical theorem: a scalar radial profile differentiable and even at zero has zero derivative there. Full smoothness of every finite Gaussian-only many-body trial expansion described by the card is not derived here, so the auxiliary theorem is not an unconditional proof for every such approximate model.",
+      "affected_results": [
+        "ChemLean.KATO.smooth_even_radial_derivative_zero"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ChemLean.KATO.kato_cusp_conditions",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "采用 Hartree 原子单位 $\\hbar=e=m_e=1$，所有径向坐标以相应重合点为原点（A0）。",
+      "`en : CoulombRadialChannel` 满足 `IsElectronNuclear en Z`，即 $\\ell=0$、$\\mu=1$、$q=-Z$（A_EN）。",
+      "`opposite : CoulombRadialChannel` 满足 `IsOppositeSpin opposite`，即 $\\ell=0$、$\\mu=1/2$、$q=1$（A_OPP）。",
+      "`parallel : CoulombRadialChannel` 满足 `IsParallelSpin parallel`，即 $\\ell=1$、$\\mu=1/2$、$q=1$（A_PAR）。",
+      "每个通道显式携带正约化质量、投影径向可微性和首项奇异平衡（G1、G2）；解包定理 `kato_cusp_conditions_unpacked` 可直接以三个平衡等式为假设。",
+      "不要求任何重合值非零，不要求原始多体波函数沿任意坐标方向可微，允许节点。"
+    ],
+    "assumptions_en": [
+      "Hartree atomic units $\\hbar=e=m_e=1$ are used, and every radial coordinate has its origin at the corresponding coalescence point (A0).",
+      "`en : CoulombRadialChannel` satisfies `IsElectronNuclear en Z`, namely $\\ell=0$, $\\mu=1$, and $q=-Z$ (A_EN).",
+      "`opposite : CoulombRadialChannel` satisfies `IsOppositeSpin opposite`, namely $\\ell=0$, $\\mu=1/2$, and $q=1$ (A_OPP).",
+      "`parallel : CoulombRadialChannel` satisfies `IsParallelSpin parallel`, namely $\\ell=1$, $\\mu=1/2$, and $q=1$ (A_PAR).",
+      "Every channel explicitly carries positive reduced mass, projected radial differentiability, and the first singular balance (G1, G2); the unpacked theorem `kato_cusp_conditions_unpacked` can instead take the three balance equations directly.",
+      "No coalescence value is required to be nonzero, no arbitrary directional differentiability of the original many-body wavefunction is required, and nodes are allowed."
+    ],
+    "summary_zh": "主定理 `kato_cusp_conditions` 从统一奇异平衡 $(\\ell+1)\\psi'(0)=\\mu q\\psi(0)$ 推导三条卡片关系：电子–核球平均满足 $\\left.\\partial_r\\overline\\Psi\\right|_0=-Z_A\\left.\\Psi\\right|_0$；异自旋电子–电子球平均满足系数 $1/2$；同自旋一阶分量按卡片字面满足系数 $1/4$。证明通过消去正整数因子 $\\ell+1$ 完成，不是定义展开。配套定理给出无结构隐藏的解包形式、节点处零径向导数，以及光滑偶剖面的零导数适用范围结论。",
+    "summary_en": "The primary theorem `kato_cusp_conditions` derives the three card relations from the unified singular balance $(\\ell+1)\\psi'(0)=\\mu q\\psi(0)$: the electron–nuclear spherical average satisfies $\\left.\\partial_r\\overline\\Psi\\right|_0=-Z_A\\left.\\Psi\\right|_0$, the opposite-spin electron–electron spherical average has coefficient $1/2$, and the parallel-spin rank-one component literally has coefficient $1/4$. The proof clears the positive integer factor $\\ell+1$ and is not definition unfolding. Companion results provide a structure-free unpacked form, zero radial derivative at a node, and the conditional zero-derivative result for smooth even profiles."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "电子–核尖点条件为 $\\left.\\partial\\overline\\Psi/\\partial r_{iA}\\right|_{r_{iA}=0}=-Z_A\\left.\\Psi\\right|_{r_{iA}=0}$。",
+      "card_statement_en": "The electron–nuclear cusp condition is $\\left.\\partial\\overline\\Psi/\\partial r_{iA}\\right|_{r_{iA}=0}=-Z_A\\left.\\Psi\\right|_{r_{iA}=0}$.",
+      "lean_declaration": "ChemLean.KATO.electronNuclear_cusp",
+      "mapping_zh": "`radialProfile` 是固定其余坐标的球平均标量剖面，`Z` 是 $Z_A$；`IsElectronNuclear` 把 $\\ell=0$、$\\mu=1$、$q=-Z$ 固定后，一般奇异平衡化简为目标等式。",
+      "mapping_en": "`radialProfile` is the scalar spherical-average profile with spectator coordinates fixed and `Z` is $Z_A$; after `IsElectronNuclear` fixes $\\ell=0$, $\\mu=1$, and $q=-Z$, the general singular balance simplifies to the target identity."
+    },
+    {
+      "card_statement_zh": "对相互接近的异自旋电子，$\\left.\\partial\\overline\\Psi/\\partial r_{ij}\\right|_{r_{ij}=0}=\\tfrac12\\left.\\Psi\\right|_{r_{ij}=0}$。",
+      "card_statement_en": "For opposite-spin electrons approaching one another, $\\left.\\partial\\overline\\Psi/\\partial r_{ij}\\right|_{r_{ij}=0}=\\tfrac12\\left.\\Psi\\right|_{r_{ij}=0}$.",
+      "lean_declaration": "ChemLean.KATO.oppositeSpin_cusp",
+      "mapping_zh": "`IsOppositeSpin` 指定零角动量球平均、二电子约化质量 $1/2$ 和排斥 Coulomb 参数 $1$，故一般公式给出 $(1/2)\\psi(0)$。",
+      "mapping_en": "`IsOppositeSpin` specifies the zero-angular-momentum spherical average, two-electron reduced mass $1/2$, and repulsive Coulomb parameter $1$, so the general formula yields $(1/2)\\psi(0)$."
+    },
+    {
+      "card_statement_zh": "对同自旋电子，令 $\\Psi_{1m}$ 为 $\\Psi$ 中正比于 $r_{ij}Y_{1m}$ 的分量，则 $\\left.\\partial\\Psi_{1m}/\\partial r_{ij}\\right|_0=\\tfrac14\\left.\\Psi_{1m}\\right|_0$。",
+      "card_statement_en": "For parallel-spin electrons, the component $\\Psi_{1m}$ proportional to $r_{ij}Y_{1m}$ satisfies $\\left.\\partial\\Psi_{1m}/\\partial r_{ij}\\right|_0=\\tfrac14\\left.\\Psi_{1m}\\right|_0$.",
+      "lean_declaration": "ChemLean.KATO.parallelSpin_cusp",
+      "mapping_zh": "`IsParallelSpin` 指定 $\\ell=1$、$\\mu=1/2$、$q=1$；一般平衡为 $2\\psi'(0)=(1/2)\\psi(0)$，因此得到 $1/4$。右侧严格使用所选 `radialProfile 0`，不增加非零值条件，也不改写成其他归一化分量。",
+      "mapping_en": "`IsParallelSpin` specifies $\\ell=1$, $\\mu=1/2$, and $q=1$; the general balance becomes $2\\psi'(0)=(1/2)\\psi(0)$ and hence gives $1/4$. The right-hand side literally uses the selected `radialProfile 0`, with no nonzero-value condition and no rewrite into another normalized component."
+    },
+    {
+      "card_statement_zh": "这些是局域极限关系，不断言波函数非零或在任意坐标方向可微，允许存在节点。",
+      "card_statement_en": "These are local limiting relations, not assertions that the wavefunction is nonzero or differentiable in every unrestricted coordinate direction. Nodes are allowed.",
+      "lean_declaration": "ChemLean.KATO.radialDerivative_eq_zero_of_value_eq_zero",
+      "mapping_zh": "可微性字段仅属于投影标量径向剖面。若 `radialProfile 0 = 0`，一般公式右侧为零，从而证明投影径向导数也为零；任何主定理都没有非零值前提。",
+      "mapping_en": "The differentiability field applies only to the projected scalar radial profile. If `radialProfile 0 = 0`, the right-hand side of the general formula vanishes, proving zero projected radial derivative; no main theorem has a nonzero-value premise."
+    },
+    {
+      "card_statement_zh": "结论不原样适用于有限 Gaussian-only 试探展开，后者的核尖点导数反而为零。",
+      "card_statement_en": "The statement does not hold unchanged for finite Gaussian-only trial expansions, whose nuclear cusp derivative is instead zero.",
+      "lean_declaration": "ChemLean.KATO.smooth_even_radial_derivative_zero",
+      "mapping_zh": "对在零点可微且满足 $f(-r)=f(r)$ 的剖面，链式法则给出 `deriv f 0 = -deriv f 0`，故导数为零。这是 Gaussian 适用范围的条件化数学解释，不是精确 Coulomb 尖点关系。",
+      "mapping_en": "For a profile differentiable at zero with $f(-r)=f(r)$, the chain rule gives `deriv f 0 = -deriv f 0`, hence zero derivative. This is the conditional mathematical explanation for the Gaussian-only scope statement, not an exact Coulombic cusp relation."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.KATO.Examples.nonempty_electronNuclear",
+      "kind": "nonzero_concrete_instance",
+      "detail_zh": "构造 `affineChannel 0 1 (-2) 1`，得到一个满足全部结构字段的电子–核通道，其重合值为 `1`、径向导数为 `-2`。这验证了 $Z=2$ 时结论适用于非零模型，且仿射构造确实满足奇异平衡而非空类型。",
+      "detail_en": "Constructs `affineChannel 0 1 (-2) 1`, yielding an electron–nuclear channel satisfying every structure field, with coalescence value `1` and radial derivative `-2`. This checks the $Z=2$ conclusion on a nonzero model and shows that the affine construction genuinely satisfies the singular balance in an inhabited type."
+    },
+    {
+      "check": "ChemLean.KATO.Examples.nonempty_oppositeSpin",
+      "kind": "nonzero_concrete_instance",
+      "detail_zh": "构造异自旋通道 `affineChannel 0 (1/2) 1 2`，计算得到重合值 `2` 和导数 `1`，精确满足 $1=(1/2)\\cdot2$，排除系数关系的空洞实例化。",
+      "detail_en": "Constructs the opposite-spin channel `affineChannel 0 (1/2) 1 2`, evaluates coalescence value `2` and derivative `1`, and hence checks $1=(1/2)\\cdot2$ exactly, ruling out vacuous instantiation of the coefficient relation."
+    },
+    {
+      "check": "ChemLean.KATO.Examples.nonempty_parallelSpin",
+      "kind": "nonzero_algebraic_instance",
+      "detail_zh": "构造一阶代数通道 `affineChannel 1 (1/2) 1 4`，计算导数为 `1`、零值为 `4`，验证 $1=(1/4)\\cdot4$。该非零见证只证明一般接口非空和代数系数非平凡，不主张所有物理 $rY_{1m}$ 分量在零点非零。",
+      "detail_en": "Constructs the rank-one algebraic channel `affineChannel 1 (1/2) 1 4`, evaluates derivative `1` and value `4`, and checks $1=(1/4)\\cdot4$. This nonzero witness establishes nonemptiness of the general interface and nontriviality of the algebraic coefficient only; it does not claim that every physical $rY_{1m}$ component is nonzero at zero."
+    },
+    {
+      "check": "ChemLean.KATO.Examples.nodal_channel",
+      "kind": "nodal_instance",
+      "detail_zh": "以 `value = 0` 构造满足奇异平衡的通道，并计算其零值和零导数。结合 `radialDerivative_eq_zero_of_value_eq_zero`，验证‘允许节点’不是附加非零假设所掩盖的空话。",
+      "detail_en": "Constructs a singular-balance channel with `value = 0` and evaluates both its value and derivative as zero. Together with `radialDerivative_eq_zero_of_value_eq_zero`, this verifies that allowing nodes is not nullified by a hidden nonzero assumption."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "id": "D1",
+      "decision_zh": "不引入完整多体 Hilbert 空间或坐标微分形式；仅保留卡片关系所需的标量径向投影、零值和 `deriv`。这是理论专用的 provisional 模型接口，因此 `kernel_gaps` 为空。",
+      "decision_en": "No full many-body Hilbert space or coordinate differential forms are introduced; only the scalar radial projection, its value at zero, and `deriv` needed by the card relations are retained. This is a theory-specific provisional model interface, so `kernel_gaps` is empty."
+    },
+    {
+      "id": "D2",
+      "decision_zh": "同自旋公式按卡片字面形式化，不对 $rY_{1m}$ 分量的记法作物理纠正或归一化改写。若后续理论卡明确改用 $\\Psi_{1m}/r$ 或其对数导数，应建立不同声明，而不是改变本定理。",
+      "decision_en": "The parallel-spin formula is formalized literally as written on the card, without physically correcting or renormalizing the $rY_{1m}$ notation. If a later card explicitly uses $\\Psi_{1m}/r$ or its logarithmic derivative, that should be a different declaration rather than a change to this theorem."
+    },
+    {
+      "id": "D3",
+      "decision_zh": "使用实值标量剖面是因为三条卡片关系都是实系数标量等式；这不构成对实际波函数相位、复值结构或归一化的限制主张。",
+      "decision_en": "Real scalar profiles suffice because all three card relations are real-coefficient scalar equalities; this is not a claim restricting the phase, complex structure, or normalization of physical wavefunctions."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "Hartree 原子单位 $\\hbar=e=m_e=1$；径向数值坐标以 Bohr 为单位。电子–核 $q=-Z_A$、$\\mu=1$，电子–电子 $q=1$、$\\mu=1/2$。",
+    "units_conventions_en": "Hartree atomic units $\\hbar=e=m_e=1$; the numerical radial coordinate is in bohr. Electron–nuclear channels use $q=-Z_A$ and $\\mu=1$, while electron–electron channels use $q=1$ and $\\mu=1/2$.",
+    "reference_state_zh": "径向零点是所考虑的粒子重合点，无热力学参考态。",
+    "reference_state_en": "The radial origin is the particle coalescence point under consideration; no thermodynamic reference state is used."
+  },
+  "limitations": [
+    {
+      "description_zh": "本工件证明局域径向系数关系的代数后果，不是从多体 Coulomb Hamilton 量、域正则性和球平均定义出发的完整 PDE 证明。",
+      "description_en": "This artifact proves algebraic consequences of the local radial coefficient relation, not a full PDE proof starting from the many-body Coulomb Hamiltonian, domain regularity, and the definition of spherical averaging."
+    },
+    {
+      "description_zh": "未对弥散核、赝势、相对论 Hamilton 量建立模型，也未声称这些体系满足相同尖点系数。",
+      "description_en": "No models of smeared nuclei, pseudopotentials, or relativistic Hamiltonians are constructed, and no identical cusp coefficients are claimed for them."
+    },
+    {
+      "description_zh": "仿射非零见证只用于非空性和数值检查，不是实际精确波函数的全局拟设。",
+      "description_en": "The affine nonzero witnesses serve only nonemptiness and numerical checks; they are not global ansätze for actual exact wavefunctions."
+    }
+  ]
+}
