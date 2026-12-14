@@ -1,0 +1,717 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "theory_no": "TH-000216",
+  "theory_version": 1,
+  "task_id": "job_446f5706cc7a19853583eee5",
+  "name_zh": "选择性CI的二阶行列式选择准则",
+  "name_en": "Selected-CI Second-Order Determinant Selection Criterion",
+  "abbreviation": "SCI",
+  "statement_hash": "2987ef81a87659667240add867b5f63466cc60759f94bb91c96d1731f91f6c7f",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "SCI.rejected_residual_abs_sum_le",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Core.lean",
+    "Proofs/Variational.lean",
+    "Proofs/Examples.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "kernel_imports": [
+    "ChemLean.Kernel.Spectral"
+  ],
+  "provisional_definitions": [
+    "SCI.EpsteinNesbetModel",
+    "SCI.EpsteinNesbetModel.deltaE2",
+    "SCI.EpsteinNesbetModel.connected",
+    "SCI.EpsteinNesbetModel.accepts",
+    "SCI.EpsteinNesbetModel.connectedDet",
+    "SCI.EpsteinNesbetModel.selectedConnDet",
+    "SCI.EpsteinNesbetModel.rejectedConnDet",
+    "SCI.EpsteinNesbetModel.ePT2",
+    "SCI.EpsteinNesbetModel.ePT2Total",
+    "SCI.FullCIModel",
+    "SCI.FullCIModel.toEN",
+    "SCI.FullCIModel.ePT2",
+    "SCI.FullCIModel.dot",
+    "SCI.FullCIModel.quadForm",
+    "SCI.FullCIModel.referenceSubspace",
+    "SCI.FullCIModel.selectedSubspace",
+    "SCI.IsGroundEnergy",
+    "SCI.IsGroundEnergyOn",
+    "SCI.modelSingle",
+    "SCI.vecSingle",
+    "SCI.vecSingleRef",
+    "SCI.modelA",
+    "SCI.vecA",
+    "SCI.modelB",
+    "SCI.vecB"
+  ],
+  "declarations": {
+    "definitions": [
+      "SCI.EpsteinNesbetModel",
+      "SCI.EpsteinNesbetModel.deltaE2",
+      "SCI.EpsteinNesbetModel.connected",
+      "SCI.EpsteinNesbetModel.accepts",
+      "SCI.EpsteinNesbetModel.connectedDet",
+      "SCI.EpsteinNesbetModel.selectedConnDet",
+      "SCI.EpsteinNesbetModel.rejectedConnDet",
+      "SCI.EpsteinNesbetModel.ePT2",
+      "SCI.EpsteinNesbetModel.ePT2Total",
+      "SCI.FullCIModel",
+      "SCI.FullCIModel.toEN",
+      "SCI.FullCIModel.ePT2",
+      "SCI.FullCIModel.dot",
+      "SCI.FullCIModel.quadForm",
+      "SCI.FullCIModel.referenceSubspace",
+      "SCI.FullCIModel.selectedSubspace",
+      "SCI.IsGroundEnergy",
+      "SCI.IsGroundEnergyOn",
+      "SCI.modelSingle",
+      "SCI.vecSingle",
+      "SCI.vecSingleRef",
+      "SCI.modelA",
+      "SCI.vecA",
+      "SCI.modelB",
+      "SCI.vecB"
+    ],
+    "main_theorems": [
+      "SCI.rejected_residual_abs_sum_le",
+      "SCI.ePT2_split",
+      "SCI.variational_selected_subspace_ge_ground",
+      "SCI.variational_enlargement_le",
+      "SCI.variational_ground_is_eigenvalue",
+      "SCI.referenceSubspace_le_selectedSubspace",
+      "SCI.ePT2_not_a_bound",
+      "SCI.ePT2_omits_external_coupling"
+    ],
+    "auxiliary_theorems": [
+      "SCI.accepts_iff",
+      "SCI.not_accepts_iff",
+      "SCI.accepts_mono",
+      "SCI.deltaE2_nonpos_of_diag_gt",
+      "SCI.deltaE2_nonneg_of_diag_lt",
+      "SCI.modelSingle_ePT2",
+      "SCI.modelA_modelB_ePT2"
+    ],
+    "nontriviality_checks": [
+      "SCI.modelSingle_rejected_nonempty",
+      "SCI.modelSingle_rejected_sum",
+      "SCI.modelSingle_variational_strict",
+      "SCI.modelSingle_ground",
+      "SCI.modelA_ground",
+      "SCI.modelB_ground"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "SCI.rejected_residual_abs_sum_le",
+    "SCI.ePT2_split",
+    "SCI.variational_selected_subspace_ge_ground",
+    "SCI.ePT2_not_a_bound",
+    "SCI.ePT2_omits_external_coupling"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "SCI.EpsteinNesbetModel",
+        "signature": "(Ref Ext : Type*) → [Fintype Ref] → [Fintype Ext] → Type",
+        "role_zh": "Epstein–Nesbet 二阶外部行列式选择模型：参考空间本征能量 `refEnergy`、外部对角元 `diag`、参考–外部耦合 `coupling`，以及所有分母非零的证明字段 `denom_ne`。",
+        "role_en": "Epstein–Nesbet second-order external-determinant selection model: reference-space eigenenergies `refEnergy`, external diagonal elements `diag`, reference–external couplings `coupling`, and the proof field `denom_ne` that all denominators are nonzero.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "所有能量用同一一致单位（coherent-SI 或 Hartree）；阈值与 $E_0$ 使用相同单位。",
+        "units_en": "All energies use one consistent unit (coherent-SI or Hartree); the threshold and $E_0$ use the same unit.",
+        "reference_state_zh": "参考行列式空间的本征态；外部行列式为 $\\mathcal P$ 之外的行列式。",
+        "reference_state_en": "Eigenstates of the reference determinant space; external determinants lie outside $\\mathcal P$."
+      },
+      {
+        "name": "SCI.EpsteinNesbetModel.deltaE2",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → EpsteinNesbetModel Ref Ext → Ext → ℝ",
+        "role_zh": "二阶能量贡献 $\\Delta E_I^{(2)}=\\sum_P (\\text{coupling }I\\,P)^2/(E_P-H_{II})$。",
+        "role_en": "Second-order energy contribution $\\Delta E_I^{(2)}=\\sum_P (\\text{coupling }I\\,P)^2/(E_P-H_{II})$.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "能量单位（与 $E_P$、$H_{II}$ 一致）。",
+        "units_en": "Energy units (same as $E_P$ and $H_{II}$).",
+        "reference_state_zh": "参考空间能量 $E_P$ 与外部对角元 $H_{II}$。",
+        "reference_state_en": "Reference-space energies $E_P$ and external diagonal elements $H_{II}$."
+      },
+      {
+        "name": "SCI.EpsteinNesbetModel.connected",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → EpsteinNesbetModel Ref Ext → Ext → Prop",
+        "role_zh": "外部行列式 `I` 与参考空间连通：存在 `P` 使 `coupling I P ≠ 0`。",
+        "role_en": "External determinant `I` is connected to the reference space: there exists `P` with `coupling I P ≠ 0`.",
+        "assumption_ids": [
+          "A5"
+        ],
+        "units_zh": "无量纲（命题）。",
+        "units_en": "Dimensionless (a proposition).",
+        "reference_state_zh": "参考行列式空间。",
+        "reference_state_en": "The reference determinant space."
+      },
+      {
+        "name": "SCI.EpsteinNesbetModel.accepts",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → EpsteinNesbetModel Ref Ext → ℝ → Ext → Prop",
+        "role_zh": "阈值选择准则：`accepts M θ I ↔ θ < |deltaE2 M I|`（严格“超过阈值”）。",
+        "role_en": "Threshold selection rule: `accepts M θ I ↔ θ < |deltaE2 M I|` (strictly above the threshold).",
+        "assumption_ids": [
+          "A4"
+        ],
+        "units_zh": "`θ` 使用能量单位。",
+        "units_en": "`θ` uses energy units.",
+        "reference_state_zh": "阈值 `θ` 与外部行列式 `I`。",
+        "reference_state_en": "Threshold `θ` and external determinant `I`."
+      },
+      {
+        "name": "SCI.EpsteinNesbetModel.connectedDet",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → EpsteinNesbetModel Ref Ext → Finset Ext",
+        "role_zh": "所有连通外部行列式组成的有限集 `Finset.univ.filter connected`。",
+        "role_en": "Finite set of all connected external determinants, `Finset.univ.filter connected`.",
+        "assumption_ids": [
+          "A5"
+        ],
+        "units_zh": "无量纲（有限集合）。",
+        "units_en": "Dimensionless (a finite set).",
+        "reference_state_zh": "参考行列式空间。",
+        "reference_state_en": "The reference determinant space."
+      },
+      {
+        "name": "SCI.EpsteinNesbetModel.selectedConnDet",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → EpsteinNesbetModel Ref Ext → ℝ → Finset Ext",
+        "role_zh": "被阈值 `θ` 接受的连通外部行列式集合。",
+        "role_en": "Set of connected external determinants accepted at threshold `θ`.",
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "units_zh": "`θ` 使用能量单位；集合本身无量纲。",
+        "units_en": "`θ` uses energy units; the set itself is dimensionless.",
+        "reference_state_zh": "阈值 `θ` 与参考空间。",
+        "reference_state_en": "Threshold `θ` and the reference space."
+      },
+      {
+        "name": "SCI.EpsteinNesbetModel.rejectedConnDet",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → EpsteinNesbetModel Ref Ext → ℝ → Finset Ext",
+        "role_zh": "被阈值 `θ` 拒绝的连通外部行列式集合。",
+        "role_en": "Set of connected external determinants rejected at threshold `θ`.",
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "units_zh": "`θ` 使用能量单位；集合本身无量纲。",
+        "units_en": "`θ` uses energy units; the set itself is dimensionless.",
+        "reference_state_zh": "阈值 `θ` 与参考空间。",
+        "reference_state_en": "Threshold `θ` and the reference space."
+      },
+      {
+        "name": "SCI.EpsteinNesbetModel.ePT2",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → EpsteinNesbetModel Ref Ext → ℝ",
+        "role_zh": "外部二阶估计 $E_{\\mathrm{PT2}}=\\sum_{I\\in\\mathrm{connected}}\\Delta E_I^{(2)}$，只计入连通外部行列式。",
+        "role_en": "External second-order estimate $E_{\\mathrm{PT2}}=\\sum_{I\\in\\mathrm{connected}}\\Delta E_I^{(2)}$, summing only over connected external determinants.",
+        "assumption_ids": [
+          "A5"
+        ],
+        "units_zh": "能量单位。",
+        "units_en": "Energy units.",
+        "reference_state_zh": "参考空间与连通外部行列式。",
+        "reference_state_en": "The reference space and connected external determinants."
+      },
+      {
+        "name": "SCI.EpsteinNesbetModel.ePT2Total",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → EpsteinNesbetModel Ref Ext → ℝ → ℝ",
+        "role_zh": "包含变分参考能量 `E0` 的总二阶估计 `E0 + ePT2`。",
+        "role_en": "Total second-order estimate `E0 + ePT2` including the variational reference energy `E0`.",
+        "assumption_ids": [
+          "A6"
+        ],
+        "units_zh": "能量单位。",
+        "units_en": "Energy units.",
+        "reference_state_zh": "变分参考波函数 $\\Psi_0$ 的能量 $E_0$。",
+        "reference_state_en": "Energy $E_0$ of the variational reference wavefunction $\\Psi_0$."
+      },
+      {
+        "name": "SCI.FullCIModel",
+        "signature": "(Ref Ext : Type*) → [Fintype Ref] → [Fintype Ext] → Type",
+        "role_zh": "带外部–外部耦合块的全 CI 模型；除参考数据外记录 `externalCoupling` 及其对称性。",
+        "role_en": "Full-CI model with an external–external coupling block; besides the reference data it stores `externalCoupling` and its symmetry.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A7"
+        ],
+        "units_zh": "能量单位。",
+        "units_en": "Energy units.",
+        "reference_state_zh": "参考–外部行列式基。",
+        "reference_state_en": "The reference-plus-external determinant basis."
+      },
+      {
+        "name": "SCI.FullCIModel.toEN",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → FullCIModel Ref Ext → EpsteinNesbetModel Ref Ext",
+        "role_zh": "遗忘外部–外部耦合块，得到 Epstein–Nesbet 选择模型。",
+        "role_en": "Forget the external–external coupling block to obtain the Epstein–Nesbet selection model.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "能量单位。",
+        "units_en": "Energy units.",
+        "reference_state_zh": "参考–外部行列式基。",
+        "reference_state_en": "The reference-plus-external determinant basis."
+      },
+      {
+        "name": "SCI.FullCIModel.ePT2",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → FullCIModel Ref Ext → ℝ",
+        "role_zh": "全 CI 模型的外部二阶估计；按定义只依赖参考数据，不依赖外部–外部耦合块。",
+        "role_en": "External second-order estimate of the full-CI model; by definition it depends only on the reference data and not on the external–external coupling block.",
+        "assumption_ids": [
+          "A5"
+        ],
+        "units_zh": "能量单位。",
+        "units_en": "Energy units.",
+        "reference_state_zh": "参考空间与连通外部行列式。",
+        "reference_state_en": "The reference space and connected external determinants."
+      },
+      {
+        "name": "SCI.FullCIModel.dot",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → (Ref ⊕ Ext → ℝ) → ℝ",
+        "role_zh": "扩大行列式空间上的平方范数 $\\sum_i x_i^2$。",
+        "role_en": "Squared norm $\\sum_i x_i^2$ on the enlarged determinant space.",
+        "assumption_ids": [],
+        "units_zh": "无量纲（系数的平方和）。",
+        "units_en": "Dimensionless (sum of squared coefficients).",
+        "reference_state_zh": "扩大行列式空间的坐标。",
+        "reference_state_en": "Coordinates of the enlarged determinant space."
+      },
+      {
+        "name": "SCI.FullCIModel.quadForm",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → FullCIModel Ref Ext → (Ref ⊕ Ext → ℝ) → ℝ",
+        "role_zh": "全 CI Hamiltonian 在参考–外部基下的二次型：参考块对角、外部块由 `diag` 与 `externalCoupling` 给出、参考–外部块由 `coupling` 给出。",
+        "role_en": "Quadratic form of the full-CI Hamiltonian in the reference-plus-external basis: diagonal reference block, external block from `diag` and `externalCoupling`, and reference–external block from `coupling`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A7"
+        ],
+        "units_zh": "能量单位乘以系数的平方。",
+        "units_en": "Energy units times squared coefficients.",
+        "reference_state_zh": "参考–外部行列式基。",
+        "reference_state_en": "The reference-plus-external determinant basis."
+      },
+      {
+        "name": "SCI.FullCIModel.referenceSubspace",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → FullCIModel Ref Ext → Submodule ℝ (Ref ⊕ Ext → ℝ)",
+        "role_zh": "参考子空间：所有外部分量为零的向量。",
+        "role_en": "Reference subspace: vectors whose external components all vanish.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "无量纲（子空间）。",
+        "units_en": "Dimensionless (a subspace).",
+        "reference_state_zh": "参考行列式空间。",
+        "reference_state_en": "The reference determinant space."
+      },
+      {
+        "name": "SCI.FullCIModel.selectedSubspace",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → FullCIModel Ref Ext → ℝ → Submodule ℝ (Ref ⊕ Ext → ℝ)",
+        "role_zh": "扩大变分空间：参考空间加上被阈值 `θ` 接受的外部行列式；被拒绝的外部行列式分量必须为零。",
+        "role_en": "Enlarged variational space: the reference space plus external determinants accepted at threshold `θ`; components on rejected external determinants must vanish.",
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "units_zh": "`θ` 使用能量单位；子空间本身无量纲。",
+        "units_en": "`θ` uses energy units; the subspace itself is dimensionless.",
+        "reference_state_zh": "参考空间与阈值 `θ`。",
+        "reference_state_en": "The reference space and threshold `θ`."
+      },
+      {
+        "name": "SCI.IsGroundEnergy",
+        "signature": "{α : Type*} → ((α → ℝ) → ℝ) → ((α → ℝ) → ℝ) → ℝ → Prop",
+        "role_zh": "Rayleigh 商基态能量：所有非零向量上 `E * dot x ≤ Q x`，且存在非零向量取等。",
+        "role_en": "Rayleigh-quotient ground-state energy: `E * dot x ≤ Q x` for all nonzero vectors, with a nonzero attaining vector.",
+        "assumption_ids": [
+          "A8"
+        ],
+        "units_zh": "能量单位。",
+        "units_en": "Energy units.",
+        "reference_state_zh": "给定的二次型 `Q` 与平方范数 `dot`。",
+        "reference_state_en": "The given quadratic form `Q` and squared norm `dot`."
+      },
+      {
+        "name": "SCI.IsGroundEnergyOn",
+        "signature": "{α : Type*} → ((α → ℝ) → ℝ) → ((α → ℝ) → ℝ) → Set (α → ℝ) → ℝ → Prop",
+        "role_zh": "`IsGroundEnergy` 在子集 `S` 上的版本：用于参考子空间与扩大子空间的变分能量比较。",
+        "role_en": "Subset version of `IsGroundEnergy`: used to compare the variational energies of the reference and enlarged subspaces.",
+        "assumption_ids": [
+          "A8"
+        ],
+        "units_zh": "能量单位。",
+        "units_en": "Energy units.",
+        "reference_state_zh": "给定的二次型、平方范数与子集 `S`。",
+        "reference_state_en": "The given quadratic form, squared norm, and subset `S`."
+      },
+      {
+        "name": "SCI.modelSingle",
+        "signature": "FullCIModel Unit Unit",
+        "role_zh": "单外部行列式具体模型：$E_P=0$、$H_{II}=-3$、耦合 $2$、无外部–外部耦合；$E_{\\mathrm{PT2}}=4/3$，精确基态能量 $-4$。",
+        "role_en": "Concrete single-external-determinant model: $E_P=0$, $H_{II}=-3$, coupling $2$, no external–external coupling; $E_{\\mathrm{PT2}}=4/3$, exact ground-state energy $-4$.",
+        "assumption_ids": [
+          "A9"
+        ],
+        "units_zh": "演示用一致单位（可视为无量纲有理数）。",
+        "units_en": "Demo consistent units (can be read as dimensionless rationals).",
+        "reference_state_zh": "单参考行列式、单外部行列式。",
+        "reference_state_en": "One reference determinant and one external determinant."
+      },
+      {
+        "name": "SCI.modelA",
+        "signature": "FullCIModel Unit (Fin 2)",
+        "role_zh": "双外部行列式模型 A：外部对角元均为 $1$、耦合均为 $1$、外部–外部耦合为零；$E_{\\mathrm{PT2}}=-2$，精确基态能量 $-1$。",
+        "role_en": "Two-external-determinant model A: external diagonals $1$, couplings $1$, zero external–external coupling; $E_{\\mathrm{PT2}}=-2$, exact ground-state energy $-1$.",
+        "assumption_ids": [
+          "A9"
+        ],
+        "units_zh": "演示用一致单位。",
+        "units_en": "Demo consistent units.",
+        "reference_state_zh": "单参考行列式、两个外部行列式。",
+        "reference_state_en": "One reference determinant and two external determinants."
+      },
+      {
+        "name": "SCI.modelB",
+        "signature": "FullCIModel Unit (Fin 2)",
+        "role_zh": "双外部行列式模型 B：参考数据与 A 相同，外部–外部耦合为 $5/2$；$E_{\\mathrm{PT2}}=-2$，精确基态能量 $-3/2$。",
+        "role_en": "Two-external-determinant model B: same reference data as A, external–external coupling $5/2$; $E_{\\mathrm{PT2}}=-2$, exact ground-state energy $-3/2$.",
+        "assumption_ids": [
+          "A9"
+        ],
+        "units_zh": "演示用一致单位。",
+        "units_en": "Demo consistent units.",
+        "reference_state_zh": "单参考行列式、两个外部行列式。",
+        "reference_state_en": "One reference determinant and two external determinants."
+      },
+      {
+        "name": "SCI.vecSingle",
+        "signature": "Unit ⊕ Unit → ℝ",
+        "role_zh": "`modelSingle` 的取等见证向量 $(1,-2)$。",
+        "role_en": "Equality witness vector $(1,-2)$ for `modelSingle`.",
+        "assumption_ids": [],
+        "units_zh": "无量纲系数。",
+        "units_en": "Dimensionless coefficients.",
+        "reference_state_zh": "`modelSingle` 的参考–外部基。",
+        "reference_state_en": "The reference–external basis of `modelSingle`."
+      },
+      {
+        "name": "SCI.vecSingleRef",
+        "signature": "Unit ⊕ Unit → ℝ",
+        "role_zh": "`modelSingle` 参考子空间的取等见证向量 $(1,0)$。",
+        "role_en": "Equality witness vector $(1,0)$ for the reference subspace of `modelSingle`.",
+        "assumption_ids": [],
+        "units_zh": "无量纲系数。",
+        "units_en": "Dimensionless coefficients.",
+        "reference_state_zh": "`modelSingle` 的参考子空间。",
+        "reference_state_en": "The reference subspace of `modelSingle`."
+      },
+      {
+        "name": "SCI.vecA",
+        "signature": "Unit ⊕ Fin 2 → ℝ",
+        "role_zh": "`modelA` 的取等见证向量 $(-2,1,1)$。",
+        "role_en": "Equality witness vector $(-2,1,1)$ for `modelA`.",
+        "assumption_ids": [],
+        "units_zh": "无量纲系数。",
+        "units_en": "Dimensionless coefficients.",
+        "reference_state_zh": "`modelA` 的参考–外部基。",
+        "reference_state_en": "The reference–external basis of `modelA`."
+      },
+      {
+        "name": "SCI.vecB",
+        "signature": "Unit ⊕ Fin 2 → ℝ",
+        "role_zh": "`modelB` 的取等见证向量 $(0,1,-1)$。",
+        "role_en": "Equality witness vector $(0,1,-1)$ for `modelB`.",
+        "assumption_ids": [],
+        "units_zh": "无量纲系数。",
+        "units_en": "Dimensionless coefficients.",
+        "reference_state_zh": "`modelB` 的参考–外部基。",
+        "reference_state_en": "The reference–external basis of `modelB`."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "SCI.rejected_residual_abs_sum_le",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → (M : EpsteinNesbetModel Ref Ext) → (θ : ℝ) → |∑ I ∈ M.rejectedConnDet θ, M.deltaE2 I| ≤ θ * (M.rejectedConnDet θ).card",
+        "proof_type_zh": "完整证明；用 `Finset.abs_sum_le_sum_abs` 与逐项 `|ΔE| ≤ θ` 的 `Finset.sum_le_sum` 得到，公理审计只含 `[propext, Classical.choice, Quot.sound]`。",
+        "proof_type_en": "Closed proof; obtained from `Finset.abs_sum_le_sum_abs` and the termwise bound `|ΔE| ≤ θ` via `Finset.sum_le_sum`; the axiom audit contains only `[propext, Classical.choice, Quot.sound]`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "SCI.ePT2_split",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → (M : EpsteinNesbetModel Ref Ext) → (θ : ℝ) → M.ePT2 = ∑ I ∈ M.selectedConnDet θ, M.deltaE2 I + ∑ I ∈ M.rejectedConnDet θ, M.deltaE2 I",
+        "proof_type_zh": "完整证明；用 `Finset.sum_filter_add_sum_filter_not` 分解连通集合，公理审计只含三条标准公理。",
+        "proof_type_en": "Closed proof; decomposes the connected set with `Finset.sum_filter_add_sum_filter_not`; the axiom audit contains only the three standard axioms.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "SCI.variational_selected_subspace_ge_ground",
+        "signature": "{E : Type*} → [NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (T : E →L[ℝ] E) → (S : Submodule ℝ E) → [Nontrivial E] → [Nontrivial S] → (⨅ x : {x : E // x ≠ 0}, T.rayleighQuotient x) ≤ (⨅ x : {x : S // x ≠ 0}, T.rayleighQuotient x)",
+        "proof_type_zh": "完整证明；用 `ciInf_le` / `le_ciInf` 与 `rayleighQuotient_le_norm` 给出的下界，公理审计只含三条标准公理。",
+        "proof_type_en": "Closed proof; uses `ciInf_le` / `le_ciInf` and the lower bound from `rayleighQuotient_le_norm`; the axiom audit contains only the three standard axioms.",
+        "assumption_ids": [
+          "A8"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "SCI.variational_enlargement_le",
+        "signature": "{E : Type*} → [NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (T : E →L[ℝ] E) → (R S : Submodule ℝ E) → R ≤ S → [Nontrivial R] → [Nontrivial S] → (⨅ x : {x : S // x ≠ 0}, T.rayleighQuotient x) ≤ (⨅ x : {x : R // x ≠ 0}, T.rayleighQuotient x)",
+        "proof_type_zh": "完整证明；把参考子空间的非零向量嵌入扩大子空间并用 `ciInf_le` / `le_ciInf`，公理审计只含三条标准公理。",
+        "proof_type_en": "Closed proof; embeds the nonzero reference-subspace vectors into the enlarged subspace and uses `ciInf_le` / `le_ciInf`; the axiom audit contains only the three standard axioms.",
+        "assumption_ids": [
+          "A8"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "SCI.variational_ground_is_eigenvalue",
+        "signature": "{E : Type*} → [NormedAddCommGroup E] → [InnerProductSpace ℝ E] → [FiniteDimensional ℝ E] → [Nontrivial E] → (T : E →ₗ[ℝ] E) → T.IsSymmetric → Module.End.HasEigenvalue T (⨅ x : {x : E // x ≠ 0}, inner ℝ (T x) x / ‖x‖^2)",
+        "proof_type_zh": "完整证明；直接引用 Mathlib 的 `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`，公理审计只含三条标准公理。",
+        "proof_type_en": "Closed proof; directly invokes Mathlib's `LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional`; the axiom audit contains only the three standard axioms.",
+        "assumption_ids": [
+          "A8"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "SCI.referenceSubspace_le_selectedSubspace",
+        "signature": "{Ref Ext : Type*} → [Fintype Ref] → [Fintype Ext] → (M : FullCIModel Ref Ext) → (θ : ℝ) → M.referenceSubspace ≤ M.selectedSubspace θ",
+        "proof_type_zh": "完整证明；参考向量的外部分量为零，故自动满足扩大空间的拒绝分量条件，公理审计只含三条标准公理。",
+        "proof_type_en": "Closed proof; reference vectors have zero external components and hence satisfy the rejected-component condition of the enlarged space; the axiom audit contains only the three standard axioms.",
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "relation_relevant": false
+      },
+      {
+        "name": "SCI.ePT2_not_a_bound",
+        "signature": "∃ (M : FullCIModel Unit Unit) (E_gs : ℝ), IsGroundEnergy M.quadForm FullCIModel.dot E_gs ∧ M.ePT2 = 4/3 ∧ E_gs = -4 ∧ E_gs < M.ePT2",
+        "proof_type_zh": "完整证明；由 `modelSingle_ground`、`modelSingle_ePT2` 与数值不等式给出，公理审计只含三条标准公理。",
+        "proof_type_en": "Closed proof; supplied by `modelSingle_ground`, `modelSingle_ePT2`, and a numerical inequality; the axiom audit contains only the three standard axioms.",
+        "assumption_ids": [
+          "A9"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "SCI.ePT2_omits_external_coupling",
+        "signature": "∃ (MA MB : FullCIModel Unit (Fin 2)) (EA EB : ℝ), MA.ePT2 = MB.ePT2 ∧ IsGroundEnergy MA.quadForm FullCIModel.dot EA ∧ IsGroundEnergy MB.quadForm FullCIModel.dot EB ∧ EA ≠ EB",
+        "proof_type_zh": "完整证明；由 `modelA_ground`、`modelB_ground`、`modelA_modelB_ePT2` 与数值不等式给出，公理审计只含三条标准公理。",
+        "proof_type_en": "Closed proof; supplied by `modelA_ground`, `modelB_ground`, `modelA_modelB_ePT2`, and a numerical inequality; the axiom audit contains only the three standard axioms.",
+        "assumption_ids": [
+          "A9"
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_zh": "参考行列式空间 $\\mathcal P$ 是有限集，且其 Hamiltonian 已对角化：本征态 $|P\\rangle$ 的能量为 $E_P$，参考–参考非对角元为零。",
+        "statement_en": "The reference determinant space $\\mathcal P$ is finite and its Hamiltonian is diagonalized: the eigenstates $|P\\rangle$ have energies $E_P$, and reference–reference off-diagonal elements vanish."
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_zh": "外部行列式空间是有限集；每个外部行列式 $|D_I\\rangle$ 的对角元为 $H_{II}=\\langle D_I|\\hat H|D_I\\rangle$。",
+        "statement_en": "The external determinant space is finite; each external determinant $|D_I\\rangle$ has diagonal element $H_{II}=\\langle D_I|\\hat H|D_I\\rangle$."
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_zh": "对所有外部行列式 `I` 和参考态 `P`，分母 $E_P-H_{II}$ 非零。",
+        "statement_en": "For every external determinant `I` and reference state `P`, the denominator $E_P-H_{II}$ is nonzero."
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_zh": "选择准则的“超过阈值”采用严格不等式：`accepts M θ I` 当且仅当 $|\\Delta E_I^{(2)}|>\\theta$。",
+        "statement_en": "The selection rule's “above the threshold” uses a strict inequality: `accepts M θ I` iff $|\\Delta E_I^{(2)}|>\\theta$."
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_zh": "外部二阶估计只计入与参考空间连通的外部行列式，即存在 `P` 使耦合矩阵元非零。",
+        "statement_en": "The external second-order estimate includes only external determinants connected to the reference space, i.e. there exists `P` with nonzero coupling matrix element."
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_zh": "变分参考波函数 $\\Psi_0$ 的能量为 $E_0$；总二阶估计为 $E_0+E_{\\mathrm{PT2}}$。",
+        "statement_en": "The variational reference wavefunction $\\Psi_0$ has energy $E_0$; the total second-order estimate is $E_0+E_{\\mathrm{PT2}}$."
+      },
+      {
+        "id": "A7",
+        "source": "gap",
+        "statement_zh": "全 CI Hamiltonian 是 Hermite 的；在实行列式基下，外部–外部耦合块对称（`externalCoupling_symm`）。卡片只写 Hamiltonian，未显式写出此对称性。",
+        "statement_en": "The full-CI Hamiltonian is Hermitian; in the real determinant basis the external–external coupling block is symmetric (`externalCoupling_symm`). The card only says Hamiltonian and does not spell out this symmetry."
+      },
+      {
+        "id": "A8",
+        "source": "gap",
+        "statement_zh": "所选子空间的变分能量取为 Hamiltonian 在该子空间上的 Rayleigh 商下确界；有限维时该下确界由最低本征值取得（Mathlib 的有限维 Rayleigh 定理）。",
+        "statement_en": "The variational energy of the selected subspace is taken as the infimum of the Hamiltonian's Rayleigh quotient on that subspace; in finite dimension the infimum is attained by the lowest eigenvalue (Mathlib's finite-dimensional Rayleigh theorem)."
+      },
+      {
+        "id": "A9",
+        "source": "gap",
+        "statement_zh": "具体反例使用有限实对称矩阵（$2\\times2$ 与 $3\\times3$）；它们只作为所述非界/省略耦合结论的见证，不构成对所有 CI Hamiltonian 的分类。",
+        "statement_en": "The concrete counterexamples use finite real symmetric matrices ($2\\times2$ and $3\\times3$); they serve only as witnesses for the stated non-bound/omitted-coupling conclusions and do not classify all CI Hamiltonians."
+      }
+    ],
+    "units_conventions_zh": "所有能量（$E_P$、$H_{II}$、$\\Delta E_I^{(2)}$、$E_{\\mathrm{PT2}}$、$E_0$、阈值 $\\theta$）使用同一一致单位：coherent-SI 或 Hartree。变分能量取 Rayleigh 商 $\\langle x|H|x\\rangle/\\|x\\|^2$，与 Hamiltonian 的单位一致。参考态是参考行列式空间的本征态；未使用标准态偏移或 298.15 K / 1 bar 约定。具体模型 `modelSingle`、`modelA`、`modelB` 的参数为无量纲有理数，可视为同一能量单位下的数值。",
+    "units_conventions_en": "All energies ($E_P$, $H_{II}$, $\\Delta E_I^{(2)}$, $E_{\\mathrm{PT2}}$, $E_0$, threshold $\\theta$) use one consistent unit: coherent-SI or Hartree. The variational energy is the Rayleigh quotient $\\langle x|H|x\\rangle/\\|x\\|^2$, in the same unit as the Hamiltonian. The reference state is an eigenstate of the reference determinant space; no standard-state offset or 298.15 K / 1 bar convention is used. The parameters of `modelSingle`, `modelA`, and `modelB` are dimensionless rationals, read as numerical values in one energy unit.",
+    "model_parameters": [
+      {
+        "name": "Ref",
+        "type": "Type",
+        "constraint_zh": "有限类型（`Fintype Ref`），表示参考行列式空间 $\\mathcal P$。",
+        "constraint_en": "Finite type (`Fintype Ref`) representing the reference determinant space $\\mathcal P$."
+      },
+      {
+        "name": "Ext",
+        "type": "Type",
+        "constraint_zh": "有限类型（`Fintype Ext`），表示外部行列式空间。",
+        "constraint_en": "Finite type (`Fintype Ext`) representing the external determinant space."
+      },
+      {
+        "name": "refEnergy",
+        "type": "Ref → ℝ",
+        "constraint_zh": "参考态本征能量 $E_P$；无符号、凸性或排序约束。",
+        "constraint_en": "Reference-state eigenenergy $E_P$; no sign, convexity, or ordering constraint."
+      },
+      {
+        "name": "diag",
+        "type": "Ext → ℝ",
+        "constraint_zh": "外部行列式对角元 $H_{II}$；无符号约束。",
+        "constraint_en": "External determinant diagonal element $H_{II}$; no sign constraint."
+      },
+      {
+        "name": "coupling",
+        "type": "Ext → Ref → ℝ",
+        "constraint_zh": "参考–外部耦合矩阵元 $\\langle D_I|\\hat H|P\\rangle$；可为任意实数。",
+        "constraint_en": "Reference–external coupling matrix element $\\langle D_I|\\hat H|P\\rangle$; arbitrary real."
+      },
+      {
+        "name": "denom_ne",
+        "type": "∀ I P, refEnergy P - diag I ≠ 0",
+        "constraint_zh": "所有分母非零（卡片前提）；排除 $E_P=H_{II}$ 的退化情形。",
+        "constraint_en": "All denominators nonzero (card premise); excludes the degenerate case $E_P=H_{II}$."
+      },
+      {
+        "name": "externalCoupling",
+        "type": "Ext → Ext → ℝ",
+        "constraint_zh": "外部–外部 Hamiltonian 矩阵元；要求对称 `externalCoupling_symm`，对角元不参与二次型（二次型使用 `diag`）。",
+        "constraint_en": "External–external Hamiltonian matrix element; required to be symmetric (`externalCoupling_symm`); its diagonal is not used in the quadratic form (which uses `diag`)."
+      },
+      {
+        "name": "θ",
+        "type": "ℝ",
+        "constraint_zh": "选择阈值；数学上可为任意实数，物理上通常取非负能量阈值。",
+        "constraint_en": "Selection threshold; mathematically any real, physically usually a nonnegative energy threshold."
+      },
+      {
+        "name": "E0",
+        "type": "ℝ",
+        "constraint_zh": "变分参考波函数 $\\Psi_0$ 的能量；与 $E_{\\mathrm{PT2}}$ 使用同一单位。",
+        "constraint_en": "Energy of the variational reference wavefunction $\\Psi_0$; uses the same unit as $E_{\\mathrm{PT2}}$."
+      },
+      {
+        "name": "T",
+        "type": "E →L[ℝ] E",
+        "constraint_zh": "全 CI Hamiltonian 的连续线性算子；在有限维基态本征值定理中还要求 `T.IsSymmetric`。",
+        "constraint_en": "Continuous linear operator of the full-CI Hamiltonian; the finite-dimensional ground-state eigenvalue theorem additionally requires `T.IsSymmetric`."
+      },
+      {
+        "name": "S",
+        "type": "Submodule ℝ E",
+        "constraint_zh": "所选扩大变分子空间；在变分上界定理中要求非平凡（`Nontrivial S`）。",
+        "constraint_en": "Selected enlarged variational subspace; required to be nontrivial (`Nontrivial S`) in the variational upper-bound theorem."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "audit_result_zh": "对主声明 `SCI.rejected_residual_abs_sum_le` 以及 `SCI.ePT2_split`、`SCI.variational_selected_subspace_ge_ground`、`SCI.variational_enlargement_le`、`SCI.variational_ground_is_eigenvalue`、`SCI.ePT2_not_a_bound`、`SCI.ePT2_omits_external_coupling`、全部具体模型定理与非平凡性检查执行 `#print axioms`，结果均只依赖 `[propext, Classical.choice, Quot.sound]`；包内 `.lean` 文件不含 `sorry`、`admit`、自定义 `axiom`、`native_decide`、`unsafe`。",
+    "audit_result_en": "`#print axioms` was run on the primary declaration `SCI.rejected_residual_abs_sum_le`, on `SCI.ePT2_split`, `SCI.variational_selected_subspace_ge_ground`, `SCI.variational_enlargement_le`, `SCI.variational_ground_is_eigenvalue`, `SCI.ePT2_not_a_bound`, `SCI.ePT2_omits_external_coupling`, all concrete-model theorems, and all nontriviality checks; all depend only on `[propext, Classical.choice, Quot.sound]`, and no `.lean` file in the package contains `sorry`, `admit`, a custom `axiom`, `native_decide`, or `unsafe`."
+  },
+  "self_check": {
+    "environment": {
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "kernel_release": "kernel-1.0.0",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+      "lean_path_note_zh": "本地构建使用 lake 生成的 `LEAN_PATH`（包含 kernel-1.0.0 源码编译出的 `ChemLean.Kernel.*` oleans、本地构建输出与 mathlib v4.36.0 oleans）。",
+      "lean_path_note_en": "The local build uses the `LEAN_PATH` generated by lake (containing the `ChemLean.Kernel.*` oleans compiled from kernel-1.0.0 sources, the local build output, and the mathlib v4.36.0 oleans)."
+    },
+    "commands": [
+      "lake build SCIArtifact",
+      "lake env lean Audit.lean",
+      "grep -rnE \"sorry|admit|^axiom|native_decide|unsafe|^import Mathlib$\" Definitions.lean Proofs.lean Statements.lean Theory.lean Proofs/"
+    ],
+    "result_zh": "`lake build SCIArtifact` 成功（6730 jobs）；`Audit.lean` 中所有 `#print axioms` 均只含 `[propext, Classical.choice, Quot.sound]`；禁止构造扫描无匹配。",
+    "result_en": "`lake build SCIArtifact` succeeded (6730 jobs); every `#print axioms` in `Audit.lean` contains only `[propext, Classical.choice, Quot.sound]`; the forbidden-construct scan returned no matches."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "zcode",
+    "harness_version": "4.2.0"
+  },
+  "kernel_gaps": []
+}
