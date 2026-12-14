@@ -1,0 +1,131 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡在解析性与正外部能隙条件下讨论解析本征值分支，但本工件将解析本征分支函数 `(Efun, ψ)`（满足 `IsEigenbranch`、`AnalyticAt ℝ _ 0`、`Efun 0 = E0` 与 `ψ 0 = g a`）作为显式定理假设，而没有在 Lean 内部证明有限维 Hermitian 解析族 $H(\\lambda)=H_0+\\lambda V$ 的 Rellich 解析分支存在性及可选取性。因此所有分支定理的结论都以该解析分支假设为条件。",
+      "description_en": "The card discusses analytic eigenvalue branches under analyticity and a positive outside gap, but this artifact takes the analytic branch functions `(Efun, ψ)` (satisfying `IsEigenbranch`, `AnalyticAt ℝ _ 0`, `Efun 0 = E0`, and `ψ 0 = g a`) as explicit theorem hypotheses instead of proving Rellich's analytic-branch existence and selection theorem internally for the finite-dimensional analytic Hermitian family $H(\\lambda)=H_0+\\lambda V$. All branch-theorem conclusions are therefore conditional on this analytic-branch hypothesis.",
+      "affected_results": [
+        "DPT.analytic_branch_first_order",
+        "DPT.analytic_branch_second_order",
+        "DPT.analytic_branch_continuous_goodState",
+        "DPT.second_order_equation_of_branch",
+        "DPT.second_order_algebra_from_jet",
+        "DPT.witness_second_order_instance"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "DPT.analytic_branch_second_order",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "A1：`E` 为有限维复 Hilbert 空间，`H0 V : E →ₗ[ℂ] E` 满足 `LinearMap.IsSymmetric`，`E0 : ℝ`，`D = degEigenspace H0 E0` 满足 `Module.finrank ℂ D = n` 且 `1 < n`。",
+      "`g` 是 `D` 的正交归一好状态基，`v : Fin n → ℝ` 满足 `IsGoodStateBasis D V g v`，且 `a : Fin n`。",
+      "A4：`Function.Injective v`（一阶位移互异，简并在一阶完全解除）。",
+      "A3：`HasPositiveOutsideGap H0 E0`（其余本征值与 `E0` 有正能隙）。",
+      "A2：解析本征分支 `Efun : ℝ → ℝ`、`ψ : ℝ → E` 满足 `IsEigenbranch H0 V Efun ψ`、`AnalyticAt ℝ Efun 0`、`AnalyticAt ℝ ψ 0`、`Efun 0 = E0`、`ψ 0 = (g a : E)`。"
+    ],
+    "assumptions_en": [
+      "A1: `E` is a finite-dimensional complex Hilbert space, `H0 V : E →ₗ[ℂ] E` satisfy `LinearMap.IsSymmetric`, `E0 : ℝ`, and `D = degEigenspace H0 E0` satisfies `Module.finrank ℂ D = n` with `1 < n`.",
+      "`g` is an orthonormal good-state basis of `D`, `v : Fin n → ℝ` satisfies `IsGoodStateBasis D V g v`, and `a : Fin n`.",
+      "A4: `Function.Injective v` (distinct first-order shifts, full first-order lifting).",
+      "A3: `HasPositiveOutsideGap H0 E0` (all other eigenvalues are separated from `E0` by a positive gap).",
+      "A2: analytic eigenbranch `Efun : ℝ → ℝ`, `ψ : ℝ → E` satisfying `IsEigenbranch H0 V Efun ψ`, `AnalyticAt ℝ Efun 0`, `AnalyticAt ℝ ψ 0`, `Efun 0 = E0`, and `ψ 0 = (g a : E)`."
+    ],
+    "summary_zh": "主定理 `DPT.analytic_branch_second_order` 证明了简并定态微扰论的核心结论：在有限维 Hermitian 模型中，正外部能隙下解析本征分支满足 `deriv Efun 0 = v a`（即 $E_a(\\lambda)=E_0+\\lambda v_a+O(\\lambda^2)$ 的一阶系数）；对 `D` 的任意正交归一外部 `H0`-本征基 `b`（本征值 `Eout`），二阶系数满足 `deriv (deriv Efun) 0 / 2 = ∑_m |⟨m|V|g_a⟩|² / (E_0 - E_m)`，且余项为 $O(\\lambda^3)$；同时给出外部本征值不同于 `E0`、分母非零以及定量正能隙 $\\delta\\le|E_m-E_0|$。",
+    "summary_en": "The main theorem `DPT.analytic_branch_second_order` proves the core statement of degenerate stationary perturbation theory: in the finite-dimensional Hermitian model with a positive outside gap, an analytic eigenbranch satisfies `deriv Efun 0 = v a` (the first-order coefficient in $E_a(\\lambda)=E_0+\\lambda v_a+O(\\lambda^2)$); for any orthonormal outside `H0`-eigenbasis `b` of `D` (with eigenvalues `Eout`), the second-order coefficient satisfies `deriv (deriv Efun) 0 / 2 = ∑_m |⟨m|V|g_a⟩|² / (E_0 - E_m)` with an $O(\\lambda^3)$ remainder; it also supplies `E_m ≠ E0`, nonzero denominators, and the quantitative gap bound $\\delta\\le|E_m-E_0|$.",
+    "proof_type_zh": "定理证明：先由 `analytic_branch_first_order` 得到一阶系数；用 `second_order_equation_of_branch` 从解析分支的两阶求导得到一、二阶递推方程；用 `exists_outside_eigenbasis` 与 `outside_eigenvalue_gap` 构造外部正交归一本征基及能隙界；最后由 `second_order_algebra_from_jet` 在有限维线性代数中解出 $q=\\psi_1-P\\psi_1$ 的系数并展开矩阵元，结合 Mathlib 幂级数 Taylor 余项 `analytic_sub_quadratic_isBigO` 得到 $O(\\lambda^3)$。",
+    "proof_type_en": "Proof: first `analytic_branch_first_order` yields the first-order coefficient; `second_order_equation_of_branch` differentiates the analytic branch twice to get the first- and second-order recursion equations; `exists_outside_eigenbasis` and `outside_eigenvalue_gap` construct an outside orthonormal eigenbasis and gap bound; finally `second_order_algebra_from_jet` solves for the coefficients of $q=\\psi_1-P\\psi_1$ and expands the matrix elements by finite-dimensional linear algebra, while Mathlib's power-series Taylor remainder `analytic_sub_quadratic_isBigO` gives $O(\\lambda^3)$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "设 $H_0$ 为有限维 Hilbert 空间上的 Hermitian 算符，具有简并本征值 $E_0$，其本征子空间 $D$ 的维数为 $n>1$，且其余本征值与 $E_0$ 之间有正能隙。考虑 $H(\\lambda)=H_0+\\lambda V$，其中 $V$ 为 Hermitian 且 $\\lambda$ 为实数，令 $P$ 为向 $D$ 的正交投影。",
+      "card_statement_en": "Let $H_0$ be Hermitian on a finite-dimensional Hilbert space, with a degenerate eigenvalue $E_0$ whose eigenspace $D$ has dimension $n>1$, and let all other eigenvalues be separated from $E_0$ by a positive gap. Consider $H(\\lambda)=H_0+\\lambda V$ with Hermitian $V$ and real $\\lambda$, and let $P$ be the orthogonal projector onto $D$.",
+      "lean_declaration": "`DPT.degEigenspace`, `DPT.perturbedOp`, `DPT.compressedOperator`, `DPT.HasPositiveOutsideGap`, `DPT.dpt_goodStateBasis`",
+      "mapping_zh": "`degEigenspace H0 E0` 表示 $D$；`perturbedOp H0 V lam` 表示 $H(\\lambda)=H_0+\\lambda V$；`compressedOperator D V` 表示 $PVP$，其中正交投影由 Mathlib `Submodule.starProjection` 给出；`HasPositiveOutsideGap` 编码正外部能隙；`dpt_goodStateBasis` 显式包含 `finrank ℂ D = n` 与 `1 < n`。",
+      "mapping_en": "`degEigenspace H0 E0` represents $D$; `perturbedOp H0 V lam` represents $H(\\lambda)=H_0+\\lambda V$; `compressedOperator D V` represents $PVP$ with the orthogonal projection given by Mathlib `Submodule.starProjection`; `HasPositiveOutsideGap` encodes the positive outside gap; `dpt_goodStateBasis` explicitly includes `finrank ℂ D = n` and `1 < n`."
+    },
+    {
+      "card_statement_zh": "投影微扰的本征方程为 $PVP|g_a\\rangle=v_a|g_a\\rangle$，给出 $D$ 内正交归一的好状态 $|g_a\\rangle$（$a=1,\\ldots,n$）。",
+      "card_statement_en": "Diagonalizing the projected perturbation gives $PVP|g_a\\rangle=v_a|g_a\\rangle$ for orthonormal good states $|g_a\\rangle\\in D$, $a=1,\\ldots,n$.",
+      "lean_declaration": "`DPT.exists_goodStateBasis`, `DPT.IsGoodState`, `DPT.IsGoodStateBasis`, `DPT.goodEq_of_isGoodStateBasis`",
+      "mapping_zh": "`exists_goodStateBasis` 对对称压缩算符 `projectedPerturbation D V` 应用 Mathlib 有限维谱定理 `LinearMap.IsSymmetric.eigenvectorBasis`，给出正交归一基 `g : OrthonormalBasis (Fin n) ℂ D` 与实本征值 `v : Fin n → ℝ`，并满足 `IsGoodStateBasis D V g v`。",
+      "mapping_en": "`exists_goodStateBasis` applies Mathlib's finite-dimensional spectral theorem `LinearMap.IsSymmetric.eigenvectorBasis` to the symmetric compression `projectedPerturbation D V`, producing an orthonormal basis `g : OrthonormalBasis (Fin n) ℂ D` and real eigenvalues `v : Fin n → ℝ` satisfying `IsGoodStateBasis D V g v`."
+    },
+    {
+      "card_statement_zh": "当 $\\lambda\\to0$ 时，解析本征值分支满足 $E_a(\\lambda)=E_0+\\lambda v_a+O(\\lambda^2)$，且相应本征矢量趋于 $|g_a\\rangle$ 而不是 $D$ 中的任意基。",
+      "card_statement_en": "Analytic eigenvalue branches satisfy $E_a(\\lambda)=E_0+\\lambda v_a+O(\\lambda^2)$ as $\\lambda\\to0$, and the corresponding eigenvectors approach $|g_a\\rangle$ rather than an arbitrary basis of $D$.",
+      "lean_declaration": "`DPT.first_order_projected_equation`, `DPT.analytic_branch_first_order`, `DPT.analytic_branch_continuous_goodState`",
+      "mapping_zh": "`first_order_projected_equation` 证明任意可微分支的零阶矢量必满足 $PVP\\psi(0)=E'(0)\\psi(0)$，故是自由好状态；`analytic_branch_first_order` 在 `ψ 0 = g a` 下证明 `deriv Efun 0 = v a` 与 $E(\\lambda)=E_0+\\lambda v_a+O(\\lambda^2)$；`analytic_branch_continuous_goodState` 证明解析分支 $\\psi(\\lambda)\\to g_a$。",
+      "mapping_en": "`first_order_projected_equation` proves that the zeroth-order vector of any differentiable branch satisfies $PVP\\psi(0)=E'(0)\\psi(0)$, hence is a good state; `analytic_branch_first_order` proves `deriv Efun 0 = v a` and $E(\\lambda)=E_0+\\lambda v_a+O(\\lambda^2)$ under `ψ 0 = g a`; `analytic_branch_continuous_goodState` proves that the analytic branch satisfies $\\psi(\\lambda)\\to g_a$."
+    },
+    {
+      "card_statement_zh": "若所有 $v_a$ 互不相同（简并在一阶完全解除），则 $E_a(\\lambda)=E_0+\\lambda v_a+\\lambda^2\\sum_{m:E_m\\ne E_0}|\\langle m|V|g_a\\rangle|^2/(E_0-E_m)+O(\\lambda^3)$，其中 $|m\\rangle$ 为 $H_0$ 在 $D$ 外的正交归一本征基，$E_m$ 为相应本征值。",
+      "card_statement_en": "If all $v_a$ are distinct so that degeneracy is fully lifted at first order, then $E_a(\\lambda)=E_0+\\lambda v_a+\\lambda^2\\sum_{m:E_m\\ne E_0}|\\langle m|V|g_a\\rangle|^2/(E_0-E_m)+O(\\lambda^3)$, where $|m\\rangle$ is an orthonormal eigenbasis of $H_0$ outside $D$ and $E_m$ is the corresponding eigenvalue.",
+      "lean_declaration": "`DPT.analytic_branch_second_order`, `DPT.second_order_algebra_from_jet`, `DPT.secondOrderEnergyCoefficient`, `DPT.first_order_energies_injective`",
+      "mapping_zh": "`analytic_branch_second_order` 假设 `Function.Injective v` 并断言存在 `D` 的正交补的正交归一 `H0`-本征基 `b`（本征值 `Eout`），使 `deriv (deriv Efun) 0 / 2 = secondOrderEnergyCoefficient E0 Eout V (g a) b`，即展开后的 $\\sum_m |\\langle m|V|g_a\\rangle|^2/(E_0-E_m)$，同时给出 $O(\\lambda^3)$ 余项；`first_order_energies_injective` 形式化一阶完全解除简并。",
+      "mapping_en": "`analytic_branch_second_order` assumes `Function.Injective v` and asserts the existence of an orthonormal `H0`-eigenbasis `b` of the orthogonal complement of `D` (with eigenvalues `Eout`) such that `deriv (deriv Efun) 0 / 2 = secondOrderEnergyCoefficient E0 Eout V (g a) b`, i.e. the sum $\\sum_m |\\langle m|V|g_a\\rangle|^2/(E_0-E_m)$, together with the $O(\\lambda^3)$ remainder; `first_order_energies_injective` formalizes full first-order lifting."
+    },
+    {
+      "card_statement_zh": "这是解析性和外部正能隙条件下的局部微扰结论，不保证任意 $\\lambda$ 下收敛，也不是在任意简并基中只取对角期望值的规则。残余一阶简并和能级交叉需要高阶分析。",
+      "card_statement_en": "This is a local perturbative statement under analyticity and a nonzero outside gap, not a convergence guarantee for arbitrary $\\lambda$ or a prescription using only diagonal expectation values in an arbitrary degenerate basis. Residual first-order degeneracy and level crossings require higher-order analysis.",
+      "lean_declaration": "`DPT.diagonal_expectation_witness`, `DPT.witness_second_order_instance`",
+      "mapping_zh": "`diagonal_expectation_witness` 给出具体二维反例：计算基中对角期望值 $\\langle e_0|\\sigma_x|e_0\\rangle=\\langle e_1|\\sigma_x|e_1\\rangle=0$，但 $e_0\\pm e_1$ 是 $\\sigma_x$ 的本征向量（本征值 $\\pm1$），说明任意简并基的对角期望值不是 $PVP$ 的本征值；所有渐近定理均位于 $\\lambda\\to0$ 的滤子邻域且显式以解析分支为条件；主定理仅在 `Function.Injective v` 下处理完全一阶解除简并的情形，未声称残余简并或能级交叉的公式。",
+      "mapping_en": "`diagonal_expectation_witness` gives a concrete two-dimensional counterexample: the computational-basis diagonal expectations are $\\langle e_0|\\sigma_x|e_0\\rangle=\\langle e_1|\\sigma_x|e_1\\rangle=0$, while $e_0\\pm e_1$ are eigenvectors of $\\sigma_x$ with eigenvalues $\\pm1$, showing that diagonal expectations in an arbitrary degenerate basis are not eigenvalues of $PVP$; all asymptotic theorems are stated in the $\\lambda\\to0$ filter neighborhood and explicitly condition on an analytic branch; the main theorem treats only full first-order lifting under `Function.Injective v` and makes no formula claim for residual degeneracy or level crossings."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "DPT.diagonal_expectation_witness",
+      "kind": "concrete_counterexample",
+      "detail_zh": "在 `TwoD = EuclideanSpace ℂ (Fin 2)` 上取 $V=\\sigma_x$，标准基对角期望均为 $0$，但 $e_0+e_1$ 与 $e_0-e_1$ 为非零本征向量，本征值分别为 $+1$ 与 $-1$，直接反证“任意简并基对角期望值即可给出好状态能量”的错误做法。",
+      "detail_en": "On `TwoD = EuclideanSpace ℂ (Fin 2)` with $V=\\sigma_x$, both computational-basis diagonal expectations vanish, while $e_0+e_1$ and $e_0-e_1$ are nonzero eigenvectors with eigenvalues $+1$ and $-1$, directly disproving the incorrect prescription of reading first-order energies from diagonal expectations in an arbitrary degenerate basis."
+    },
+    {
+      "check": "DPT.witnessG_good",
+      "kind": "concrete_witness",
+      "detail_zh": "在 $H_0=0$、$V=\\operatorname{diag}(1,-1)$ 的二维见证模型中构造了显式正交归一好状态基 `witnessG`，并验证 `IsGoodStateBasis` 与互异的一阶位移 `vals = (1,-1)`（`vals_injective`）。",
+      "detail_en": "In the two-dimensional witness model $H_0=0$, $V=\\operatorname{diag}(1,-1)$, an explicit orthonormal good-state basis `witnessG` is constructed and `IsGoodStateBasis` is verified together with the distinct first-order shifts `vals = (1,-1)` (`vals_injective`)."
+    },
+    {
+      "check": "DPT.witness_second_order_instance",
+      "kind": "concrete_instance",
+      "detail_zh": "用上述二维见证模型实例化主定理 `analytic_branch_second_order`：解析分支 $E(\\lambda)=\\lambda$、常数本征向量 $\\psi(\\lambda)=g_0$ 满足全部假设（正能隙因 $D=E$ 而真空成立），从而主定理结论非空。",
+      "detail_en": "Instantiates the main theorem `analytic_branch_second_order` in the two-dimensional witness model: the analytic branch $E(\\lambda)=\\lambda$ and constant eigenvector $\\psi(\\lambda)=g_0$ satisfy all hypotheses (the positive outside gap holds vacuously since $D=E$), so the main theorem's conclusion is non-vacuous."
+    },
+    {
+      "check": "DPT.analytic_branch_first_order",
+      "kind": "derived_nonvacuous_statement",
+      "detail_zh": "该定理非纯定义展开：它从解析本征分支、好状态方程与幂级数 Taylor 估计推出 `deriv Efun 0 = v a` 与 $O(\\lambda^2)$ 余项；其假设在 `witness_second_order_instance` 中有具体满足实例。",
+      "detail_en": "This theorem is not a mere definitional unfolding: it derives `deriv Efun 0 = v a` and an $O(\\lambda^2)$ remainder from an analytic eigenbranch, good-state equation, and power-series Taylor estimate; its hypotheses are concretely satisfied in `witness_second_order_instance`."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": [
+    "有限维复 Hilbert 空间上的 Hermitian 算符用 Mathlib `LinearMap.IsSymmetric` 表示；未微扰简并本征子空间复用 `Module.End.eigenspace`。",
+    "正交投影 $P$ 使用 Mathlib `Submodule.starProjection`，压缩微扰 $PVP$ 同时定义在全空间（`compressedOperator`）与子空间 `D`（`projectedPerturbation`）上，并用引理证明二者兼容。",
+    "$O(\\lambda^2)$ 与 $O(\\lambda^3)$ 用 `Filter` 邻域上的 `Asymptotics.IsBigO` 表示，并通过解析函数的幂级数部分和余项定理证明；二阶系数用 `deriv (deriv Efun) 0 / 2` 表示。",
+    "二阶求和 `secondOrderEnergyCoefficient` 对选定的外部正交归一本征基 `b`（`Dᗮ` 的 `OrthonormalBasis`）定义；主定理以存在量词给出这样的基，有限维谱定理保证存在，且公式与基选择无关（由完备正交基展开得到）。",
+    "外部正能隙 `HasPositiveOutsideGap` 以复谱本征值到 `E0` 的范数距离量化；对 Hermitian 算符本征值为实数，该距离等于 $|E_m-E_0|$。"
+  ],
+  "definition_decisions_en": [
+    "Hermitian operators on a finite-dimensional complex Hilbert space are represented by Mathlib `LinearMap.IsSymmetric`; the unperturbed degenerate eigenspace reuses `Module.End.eigenspace`.",
+    "The orthogonal projection $P$ uses Mathlib `Submodule.starProjection`; the compressed perturbation $PVP$ is defined both on the ambient space (`compressedOperator`) and on the subspace `D` (`projectedPerturbation`), with lemmas proving they agree.",
+    "$O(\\lambda^2)$ and $O(\\lambda^3)$ are represented by `Asymptotics.IsBigO` on a `Filter` neighborhood and proved from power-series partial-sum remainder theorems for analytic functions; the second-order coefficient is represented by `deriv (deriv Efun) 0 / 2`.",
+    "The second-order sum `secondOrderEnergyCoefficient` is defined for a chosen outside orthonormal eigenbasis `b` (an `OrthonormalBasis` of `Dᗮ`); the main theorem states its existence existentially, which is guaranteed by the finite-dimensional spectral theorem, and the formula is basis-independent via the complete orthonormal expansion.",
+    "The positive outside gap `HasPositiveOutsideGap` is quantified as the norm distance of complex spectral eigenvalues from `E0`; for Hermitian operators the eigenvalues are real, so this distance equals $|E_m-E_0|$."
+  ],
+  "units_conventions_zh": "相干能量单位约定：`H0`、`V`、本征值 `E0`、`Efun`、`v_a` 及二阶系数 $\\sum_m |\\langle m|V|g_a\\rangle|^2/(E_0-E_m)$ 具有能量单位，微扰参数 $\\lambda$ 无量纲，态矢量与好状态基无量纲且归一化；内积采用 Mathlib 约定（对第二变量线性、对第一变量共轭线性）。无热力学标准态；参考为 $\\lambda=0$ 的简并级 `E0`。",
+  "units_conventions_en": "Coherent energy units: `H0`, `V`, eigenvalues `E0`, `Efun`, `v_a`, and the second-order coefficient $\\sum_m |\\langle m|V|g_a\\rangle|^2/(E_0-E_m)$ have energy units; the perturbation parameter $\\lambda$ is dimensionless; state vectors and good-state basis vectors are dimensionless and normalized. The inner product follows Mathlib's convention (linear in the second argument, conjugate-linear in the first). There is no thermodynamic standard state; the reference is the degenerate level `E0` at $\\lambda=0$.",
+  "limitations_zh": [
+    "结论仅在 $\\lambda\\to 0$ 的局部解析微扰意义下成立，不声称任意 $\\lambda$ 的收敛性，也不涉及能级交叉或一阶残余简并的高阶分析。",
+    "解析本征分支的存在性（Rellich 定理）作为显式假设保留，见 `premise_gaps`。",
+    "对角期望值的反例 `diagonal_expectation_witness` 只说明任意简并基中对角期望值不等于投影微扰本征值；它不否定在好状态基中 $PVP$ 已经对角化的结论。"
+  ],
+  "limitations_en": [
+    "The conclusions hold only in the local analytic perturbation sense as $\\lambda\\to 0$; no convergence for arbitrary $\\lambda$ is asserted, and level crossings or residual first-order degeneracy requiring higher-order analysis are outside the scope.",
+    "Existence of the analytic eigenbranch (Rellich's theorem) is retained as an explicit hypothesis; see `premise_gaps`.",
+    "The counterexample `diagonal_expectation_witness` only shows that diagonal expectations in an arbitrary degenerate basis are not the eigenvalues of the projected perturbation; it does not contradict the fact that $PVP$ is diagonal in a good-state basis."
+  ]
+}
