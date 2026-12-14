@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `d511cdcc8dadcede6c71200518c56a5c76b92e85`
-- Generated from commit date: `2026-12-14T09:35:49+08:00`
-- Theories: 232
-- Accepted submissions: 186
+- Source commit: `d3edd249b36400d80ac5a5891a58cdc4115d07ff`
+- Generated from commit date: `2026-12-14T09:51:08+08:00`
+- Theories: 233
+- Accepted submissions: 187
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1657,6 +1657,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e82b39f0f48b2e5a234478ed` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000212 · Debye–Waller热衍射衰减
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_82bf3e18c3baa09c315ecb33` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
