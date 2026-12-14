@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `f3f76ebe87bcb12f7c0943e36c67c14cd6628b87`
-- Generated from commit date: `2026-12-15T03:12:00+08:00`
+- Source commit: `a1f05b49002de56902bc62243e397442284cd3e2`
+- Generated from commit date: `2026-12-15T04:08:13+08:00`
 - Theories: 258
 - Accepted submissions: 212
-- Accepted relation packages: 95
+- Accepted relation packages: 96
 
 ## Trust and verification
 
@@ -2375,6 +2375,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_eab685774c1406c315a00a8b` | `TH-000053` ↔ `TH-000058` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `unknown unknown` | mismatch |
 | `sub_c77fb571feb8de6ed2707095` | `TH-000053` ↔ `TH-000063` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 | `sub_340c58335ca4ba6b9224875b` | `TH-000053` ↔ `TH-000075` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
+| `sub_4ae90a045049378418c79d05` | `TH-000053` ↔ `TH-000218` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 | `sub_7c905efc437678e31484a303` | `TH-000054` ↔ `TH-000062` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.2.0` | mismatch |
 | `sub_76e565b5ec4ee4df454efd2f` | `TH-000054` ↔ `TH-000073` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 | `sub_9f1e55492f2afdd84ca91938` | `TH-000055` ↔ `TH-000079` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
