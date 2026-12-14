@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `503e0e8e61782103ece3ac0038a58ef11c57640a`
-- Generated from commit date: `2026-12-14T17:54:46+08:00`
-- Theories: 243
-- Accepted submissions: 197
+- Source commit: `d8bfce6e824ccb1e46904dd12561b0b2c462dab9`
+- Generated from commit date: `2026-12-14T17:55:06+08:00`
+- Theories: 244
+- Accepted submissions: 198
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1729,6 +1729,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_82bf3e18c3baa09c315ecb33` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000213 · Kato电子-核与电子-电子尖点条件
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f6d4c463e6d495d19ab57ad2` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `zcode 4.2.0` | mismatch |
 
 ### TH-000215 · CASSCF活性空间酉不变性
 
