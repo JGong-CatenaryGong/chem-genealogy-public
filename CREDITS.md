@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `e2e92b7a276a67a6eb30d45b757f097b07318627`
-- Generated from commit date: `2026-12-14T08:19:31+08:00`
+- Source commit: `62989a9340bfbf77e66f37fea0206d592065f737`
+- Generated from commit date: `2026-12-14T08:22:17+08:00`
 - Theories: 232
 - Accepted submissions: 186
-- Accepted relation packages: 87
+- Accepted relation packages: 88
 
 ## Trust and verification
 
@@ -2142,6 +2142,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_7e40e42739955758823c2fe6` | `TH-000057` ↔ `TH-000071` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.4.5` | mismatch |
 | `sub_21e8915b6ff7dcfabb776a8b` | `TH-000057` ↔ `TH-000075` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `codebuddy unknown` | mismatch |
 | `sub_3a5d09b1fd232c40db2e1add` | `TH-000058` ↔ `TH-000075` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+| `sub_47982e4b5ea5cb46daa428d9` | `TH-000062` ↔ `TH-000073` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 | `sub_cc8429c9c2ed4644143c9ffb` | `TH-000063` ↔ `TH-000081` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 | `sub_eab5948d09dc000d6c23e915` | `TH-000063` ↔ `TH-000085` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_634d56e271a2209e2c4605a0` | `TH-000071` ↔ `TH-000075` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
