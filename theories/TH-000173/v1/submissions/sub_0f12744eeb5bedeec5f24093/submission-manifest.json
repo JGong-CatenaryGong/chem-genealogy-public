@@ -1,0 +1,491 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms are used; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem, the multiplet theorem, and the concrete witness.",
+    "policy_zh": "仅使用 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理、多重态定理及具体见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "LEIG.AngularMomentum.comm_xy_apply",
+      "LEIG.AngularMomentum.comm_yz_apply",
+      "LEIG.AngularMomentum.comm_zx_apply",
+      "LEIG.AngularMomentum.Lminus_mul_Lplus_apply",
+      "LEIG.AngularMomentum.Lplus_mul_Lminus_apply",
+      "LEIG.AngularMomentum.L2_eq_Lminus_Lplus",
+      "LEIG.AngularMomentum.L2_eq_Lplus_Lminus",
+      "LEIG.AngularMomentum.Lz_Lplus_apply",
+      "LEIG.AngularMomentum.Lz_Lminus_apply",
+      "LEIG.AngularMomentum.norm_sq_Lplus_of_joint",
+      "LEIG.AngularMomentum.norm_sq_Lminus_of_joint",
+      "LEIG.AngularMomentum.bounds_of_joint",
+      "LEIG.AngularMomentum.Lplus_eq_zero_iff_of_joint",
+      "LEIG.AngularMomentum.Lminus_eq_zero_iff_of_joint",
+      "LEIG.AngularMomentum.ladder_state",
+      "LEIG.AngularMomentum.ladderVec_top_zero",
+      "LEIG.AngularMomentum.weight_eigenvalue_injective",
+      "LEIG.AngularMomentum.multiplet_linearIndependent",
+      "LEIG.AngularMomentum.multiplet_dimension"
+    ],
+    "definitions": [
+      "LEIG.hbar",
+      "LEIG.AngularMomentum",
+      "LEIG.AngularMomentum.L2",
+      "LEIG.AngularMomentum.Lplus",
+      "LEIG.AngularMomentum.Lminus",
+      "LEIG.AngularMomentum.coeffPlus",
+      "LEIG.AngularMomentum.coeffMinus",
+      "LEIG.AngularMomentum.ladderVec",
+      "LEIG.AngularMomentum.weight",
+      "LEIG.AngularMomentum.JointEigenvector",
+      "LEIG.AngularMomentum.LowestWeight",
+      "LEIG.AngularMomentum.IsLadderState"
+    ],
+    "main_theorems": [
+      "LEIG.AngularMomentum.orbital_angular_momentum_quantization",
+      "LEIG.AngularMomentum.multiplet_structure",
+      "LEIG.AngularMomentum.L2_comm_Lz"
+    ],
+    "nontriviality_checks": [
+      "LEIG.witness_quantization",
+      "LEIG.witness_multiplet_dimension",
+      "LEIG.witness_L2_e0",
+      "LEIG.witness_L2_e2"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The reduced Planck constant is the kernel `PhysicalConstants.h` divided by $2\\pi$: $\\hbar = h/(2\\pi)$, with $\\hbar>0$ from `h_pos`.",
+        "statement_zh": "约化 Planck 常量取 kernel 的 `PhysicalConstants.h` 除以 $2\\pi$：$\\hbar = h/(2\\pi)$，并由 `h_pos` 得到 $\\hbar>0$。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The state space is a complex inner-product space `H`; the model class is the spinless orbital angular-momentum representation on the sphere, without constructing the concrete differential-operator realization on $L^2(S^2)$ in this artifact.",
+        "statement_zh": "状态空间取复内积空间 `H`（模型类为球面上的无自旋轨道角动量表示；本形式化不构造具体的 $L^2(S^2)$ 微分算子实现）。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "`Lx, Ly, Lz` are symmetric (Hermitian) linear operators satisfying $[L_x,L_y]=i\\hbar L_z$, $[L_y,L_z]=i\\hbar L_x$, and $[L_z,L_x]=i\\hbar L_y$; both symmetry and the commutation relations are explicit structure fields of `AngularMomentum`.",
+        "statement_zh": "`Lx, Ly, Lz` 是对称（Hermitian）线性算子，并满足 $[L_x,L_y]=i\\hbar L_z$、$[L_y,L_z]=i\\hbar L_x$、$[L_z,L_x]=i\\hbar L_y$；对称性与对易关系均为 `AngularMomentum` 的显式结构字段。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "A simultaneous eigenvector `E : JointEigenvector A l m` explicitly carries nonvanishing, $L^2 E.vec = l(l+1)\\hbar^2 E.vec$, and $L_z E.vec = m\\hbar E.vec$; `l : ℕ` and `m : ℤ`.",
+        "statement_zh": "共同本征向量 `E : JointEigenvector A l m` 显式携带非零性、$L^2 E.vec = l(l+1)\\hbar^2 E.vec$ 与 $L_z E.vec = m\\hbar E.vec$；`l : ℕ`、`m : ℤ`。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "A lowest-weight vector `W : LowestWeight A l` explicitly carries nonvanishing, $L^2$ eigenvalue $l(l+1)\\hbar^2$, $L_z$ eigenvalue $-l\\hbar$, and $L_- W.vec = 0$; the multiplet-dimension theorem uses this lowest-weight vector as the cyclic generator.",
+        "statement_zh": "最低权向量 `W : LowestWeight A l` 显式携带非零性、$L^2$ 本征值 $l(l+1)\\hbar^2$、$L_z$ 本征值 $-l\\hbar$，以及 $L_- W.vec = 0$；多重态维数定理以该最低权向量为生成元。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "The spherical harmonics $Y_l^m(\\theta,\\phi)$ and their explicit construction on $L^2(S^2)$ are not formalized; this artifact abstracts simultaneous eigenfunctions as `JointEigenvector` and proves their quantum-number properties in `orbital_angular_momentum_quantization`.",
+        "statement_zh": "球谐函数 $Y_l^m(\\theta,\\phi)$ 及其在 $L^2(S^2)$ 上的显式构造未被形式化；本工件把共同本征函数抽象为 `JointEigenvector`，并由 `orbital_angular_momentum_quantization` 证明其量子数性质。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "LEIG.hbar",
+        "role_en": "Defines the reduced Planck constant `ℏ = C.h / (2π)` from the kernel Planck constant and proves positivity.",
+        "role_zh": "由 kernel 的 Planck 常量定义约化 Planck 常量 `ℏ = C.h / (2π)`，并证明其正性。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : ℝ",
+        "units_en": "Action units, $\\mathrm{J\\,s}$; the numerical value is supplied by `PhysicalConstants.h` in $\\mathrm{J\\,s}$.",
+        "units_zh": "作用量单位，$\\mathrm{J\\,s}$；数值由 `PhysicalConstants.h` 以 $\\mathrm{J\\,s}$ 给出。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "LEIG.AngularMomentum",
+        "role_en": "Spinless orbital angular momentum model: three symmetric linear operators `Lx, Ly, Lz` on a complex inner-product space `H`, carrying the cyclic commutation relations `[Lx,Ly]=iℏLz`, `[Ly,Lz]=iℏLx`, `[Lz,Lx]=iℏLy` as explicit fields.",
+        "role_zh": "无自旋轨道角动量模型：复内积空间 `H` 上的三个对称线性算子 `Lx, Ly, Lz`，并显式携带循环对易关系 `[Lx,Ly]=iℏLz`、`[Ly,Lz]=iℏLx`、`[Lz,Lx]=iℏLy`。",
+        "signature": "{H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (C : PhysicalConstants) : Type*",
+        "units_en": "`Lx,Ly,Lz` are in action units $\\mathrm{J\\,s}$; the model does not track dimensions internally, and the unit convention is fixed by `ℏ`.",
+        "units_zh": "`Lx,Ly,Lz` 以作用量单位 $\\mathrm{J\\,s}$ 计；模型本身不追踪量纲，量纲约定由 `ℏ` 固定。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "LEIG.AngularMomentum.L2",
+        "role_en": "Squared angular momentum operator `L² = Lx² + Ly² + Lz²`.",
+        "role_zh": "角动量平方算子 `L² = Lx² + Ly² + Lz²`。",
+        "signature": "(A : AngularMomentum C) : H →ₗ[ℂ] H",
+        "units_en": "Squared action units, $\\mathrm{(J\\,s)^2}$.",
+        "units_zh": "作用量平方单位，$\\mathrm{(J\\,s)^2}$。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "LEIG.AngularMomentum.Lplus",
+        "role_en": "Raising ladder operator `L+ = Lx + i Ly`.",
+        "role_zh": "升阶梯算子 `L+ = Lx + i Ly`。",
+        "signature": "(A : AngularMomentum C) : H →ₗ[ℂ] H",
+        "units_en": "Action units, $\\mathrm{J\\,s}$.",
+        "units_zh": "作用量单位，$\\mathrm{J\\,s}$。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "LEIG.AngularMomentum.Lminus",
+        "role_en": "Lowering ladder operator `L- = Lx - i Ly`.",
+        "role_zh": "降阶梯算子 `L- = Lx - i Ly`。",
+        "signature": "(A : AngularMomentum C) : H →ₗ[ℂ] H",
+        "units_en": "Action units, $\\mathrm{J\\,s}$.",
+        "units_zh": "作用量单位，$\\mathrm{J\\,s}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "LEIG.AngularMomentum.coeffPlus",
+        "role_en": "Raising-ladder norm coefficient `ℏ² (l(l+1) - m(m+1))`, used in the `‖L+ v‖²` formula and ladder termination.",
+        "role_zh": "升阶梯范数系数 `ℏ² (l(l+1) - m(m+1))`，用于 `‖L+ v‖²` 公式与阶梯终止。",
+        "signature": "(C : PhysicalConstants) (l : ℕ) (m : ℤ) : ℝ",
+        "units_en": "Squared action units, $\\mathrm{(J\\,s)^2}$.",
+        "units_zh": "作用量平方单位，$\\mathrm{(J\\,s)^2}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "LEIG.AngularMomentum.coeffMinus",
+        "role_en": "Lowering-ladder norm coefficient `ℏ² (l(l+1) - m(m-1))`, used in the `‖L- v‖²` formula and ladder termination.",
+        "role_zh": "降阶梯范数系数 `ℏ² (l(l+1) - m(m-1))`，用于 `‖L- v‖²` 公式与阶梯终止。",
+        "signature": "(C : PhysicalConstants) (l : ℕ) (m : ℤ) : ℝ",
+        "units_en": "Squared action units, $\\mathrm{(J\\,s)^2}$.",
+        "units_zh": "作用量平方单位，$\\mathrm{(J\\,s)^2}$。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "LEIG.AngularMomentum.ladderVec",
+        "role_en": "Ladder vector `L+^n v`, the `n`-th state obtained from a lowest-weight vector.",
+        "role_zh": "阶梯向量 `L+^n v`，表示从最低权向量出发的第 `n` 级态。",
+        "signature": "(A : AngularMomentum C) (v : H) (n : ℕ) : H",
+        "units_en": "State vector; its norm and normalization convention are those of the inner-product space.",
+        "units_zh": "态矢量；其范数与归一化约定由内积空间给出。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "LEIG.AngularMomentum.weight",
+        "role_en": "Magnetic quantum number of the `n`-th ladder state, `m_n = n - l`.",
+        "role_zh": "第 `n` 级阶梯的磁量子数 `m_n = n - l`。",
+        "signature": "(l n : ℕ) : ℤ",
+        "units_en": "Integer quantum number, dimensionless.",
+        "units_zh": "整数量子数，无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "LEIG.AngularMomentum.JointEigenvector",
+        "role_en": "Nonzero simultaneous eigenvector with explicit fields `vec`, `ne_zero`, `L2_eigen : L² vec = l(l+1)ℏ² vec`, and `Lz_eigen : Lz vec = mℏ vec`.",
+        "role_zh": "非零共同本征向量：显式字段 `vec`、`ne_zero`、`L2_eigen : L² vec = l(l+1)ℏ² vec`、`Lz_eigen : Lz vec = mℏ vec`。",
+        "signature": "(A : AngularMomentum C) (l : ℕ) (m : ℤ) : Type*",
+        "units_en": "Eigenvalues carry squared-action and action units respectively; `ℏ` fixes the action scale.",
+        "units_zh": "本征值分别以 $\\mathrm{(J\\,s)^2}$ 与 $\\mathrm{J\\,s}$ 计，$ℏ$ 固定作用量标度。"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "name": "LEIG.AngularMomentum.LowestWeight",
+        "role_en": "Lowest-weight vector: nonzero, `L² vec = l(l+1)ℏ² vec`, `Lz vec = -lℏ vec`, with the explicit condition `Lminus vec = 0`.",
+        "role_zh": "最低权向量：非零、`L² vec = l(l+1)ℏ² vec`、`Lz vec = -lℏ vec`，并显式给出 `Lminus vec = 0`。",
+        "signature": "(A : AngularMomentum C) (l : ℕ) : Type*",
+        "units_en": "State vector; eigenvalue units as in `JointEigenvector`.",
+        "units_zh": "态矢量，本征值单位同 `JointEigenvector`。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "name": "LEIG.AngularMomentum.IsLadderState",
+        "role_en": "Predicate for the `n`-th ladder state: `w ≠ 0`, `L² w = l(l+1)ℏ² w`, and `Lz w = (n-l)ℏ w`.",
+        "role_zh": "第 `n` 级阶梯态谓词：`w ≠ 0`、`L² w = l(l+1)ℏ² w`、`Lz w = (n-l)ℏ w`。",
+        "signature": "(A : AngularMomentum C) (l n : ℕ) (w : H) : Prop",
+        "units_en": "As in `JointEigenvector`.",
+        "units_zh": "同 `JointEigenvector`。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`H` is a complex inner-product space; `Lx, Ly, Lz` are symmetric linear operators on it satisfying the cyclic commutation relations (fields of `AngularMomentum`).",
+          "`C : PhysicalConstants` supplies `ℏ = C.h/(2π) > 0`.",
+          "`E : JointEigenvector A l m` explicitly carries `E.ne_zero`, `E.L2_eigen`, and `E.Lz_eigen`."
+        ],
+        "explicit_assumptions_zh": [
+          "`H` 是复内积空间；`Lx, Ly, Lz` 是其上的对称线性算子，并满足循环对易关系（`AngularMomentum` 结构字段）。",
+          "`C : PhysicalConstants` 提供 `ℏ = C.h/(2π) > 0`。",
+          "`E : JointEigenvector A l m` 显式携带 `E.ne_zero`、`E.L2_eigen`、`E.Lz_eigen`。"
+        ],
+        "name": "LEIG.AngularMomentum.orbital_angular_momentum_quantization",
+        "proof_type_en": "Theorem: uses the operator identities `L² = L- L+ + Lz² + ℏLz` and `L² = L+ L- + Lz² - ℏLz`, symmetry-derived norm formulas, positivity of real coefficients, and integer/real casting to prove the eigenvalue bounds and ladder termination.",
+        "proof_type_zh": "定理：由 `L² = L- L+ + Lz² + ℏLz` 与 `L² = L+ L- + Lz² - ℏLz` 的算子恒等式、对称性给出的范数公式、实系数正性与整数/实数转换，证明本征值界与阶梯终止。",
+        "relation_relevant": true,
+        "signature": "(A : AngularMomentum C) {l : ℕ} {m : ℤ} (E : A.JointEigenvector l m) : (-(l:ℤ) ≤ m ∧ m ≤ l) ∧ (A.Lplus E.vec = 0 ↔ m = l) ∧ (A.Lminus E.vec = 0 ↔ m = -l)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`W : LowestWeight A l` explicitly carries nonvanishing, `L²` eigenvalue `l(l+1)ℏ²`, `Lz` eigenvalue `-lℏ`, and `Lminus W.vec = 0`.",
+          "`A : AngularMomentum C` supplies symmetry and the cyclic commutation relations; `ℏ > 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`W : LowestWeight A l` 显式携带非零、`L²` 本征值 `l(l+1)ℏ²`、`Lz` 本征值 `-lℏ`，以及 `Lminus W.vec = 0`。",
+          "`A : AngularMomentum C` 提供对称性与循环对易关系；`ℏ > 0`。"
+        ],
+        "name": "LEIG.AngularMomentum.multiplet_structure",
+        "proof_type_en": "Theorem: inductively proves nonvanishing and `L²/Lz` eigenproperties of each `L+^n W.vec`; uses linear independence of eigenvectors with distinct eigenvalues and `finrank_span_eq_card` to obtain dimension `2l+1`, and derives top termination from the vanishing norm coefficient.",
+        "proof_type_zh": "定理：对最低权向量归纳证明每一级 `L+^n W.vec` 的非零性、`L²/Lz` 本征性；再用不同本征值的本征向量线性无关性与 `finrank_span_eq_card` 得到 `2l+1` 维，并由顶端范数系数为零推出第 `2l+1` 级为零。",
+        "relation_relevant": true,
+        "signature": "(A : AngularMomentum C) {l : ℕ} (W : A.LowestWeight l) : LinearIndependent ℂ (fun i : Fin (2*l+1) => A.ladderVec W.vec i) ∧ finrank ℂ (span ℂ (range ...)) = 2*l+1 ∧ A.ladderVec W.vec (2*l+1) = 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "The cyclic commutation relations of `A : AngularMomentum C`; `ℏ` is supplied by `C`."
+        ],
+        "explicit_assumptions_zh": [
+          "`A : AngularMomentum C` 的循环对易关系；`ℏ` 由 `C` 给出。"
+        ],
+        "name": "LEIG.AngularMomentum.L2_comm_Lz",
+        "proof_type_en": "Theorem: computes `[L²,Lz] = 0` from `L² = L- L+ + Lz² + ℏLz` and `[Lz,L±] = ±ℏL±`.",
+        "proof_type_zh": "定理：由 `L² = L- L+ + Lz² + ℏLz` 及 `[Lz,L±] = ±ℏL±` 计算 `[L²,Lz] = 0`。",
+        "relation_relevant": true,
+        "signature": "(A : AngularMomentum C) : A.L2 * A.Lz = A.Lz * A.L2"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "The cyclic commutation relations of `A : AngularMomentum C`."
+        ],
+        "explicit_assumptions_zh": [
+          "`A : AngularMomentum C` 的循环对易关系。"
+        ],
+        "name": "LEIG.AngularMomentum.Lz_Lplus_apply",
+        "proof_type_en": "Theorem: expands `Lz(L+ v)` using the `[Lz,Lx]` and `[Ly,Lz]` commutators, yielding the projection-shift identity for the raising operator.",
+        "proof_type_zh": "定理：由 `[Lz,Lx]`、`[Ly,Lz]` 对易关系展开 `Lz(L+ v)`，得到升阶梯算子的投影移动恒等式。",
+        "relation_relevant": true,
+        "signature": "(A : AngularMomentum C) (v : H) : A.Lz (A.Lplus v) = A.Lplus (A.Lz v) + ℏ • A.Lplus v"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "The cyclic commutation relations of `A : AngularMomentum C`."
+        ],
+        "explicit_assumptions_zh": [
+          "`A : AngularMomentum C` 的循环对易关系。"
+        ],
+        "name": "LEIG.AngularMomentum.Lz_Lminus_apply",
+        "proof_type_en": "Theorem: expands `Lz(L- v)` using the `[Lz,Lx]` and `[Ly,Lz]` commutators, yielding the projection-shift identity for the lowering operator.",
+        "proof_type_zh": "定理：由 `[Lz,Lx]`、`[Ly,Lz]` 对易关系展开 `Lz(L- v)`，得到降阶梯算子的投影移动恒等式。",
+        "relation_relevant": true,
+        "signature": "(A : AngularMomentum C) (v : H) : A.Lz (A.Lminus v) = A.Lminus (A.Lz v) - ℏ • A.Lminus v"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Supplies the Planck constant `C.h > 0`; the reduced constant is defined by `ℏ = C.h/(2π)`.",
+        "constraint_zh": "提供 Planck 常量 `C.h > 0`；约化常量由 `ℏ = C.h/(2π)` 定义。",
+        "name": "C",
+        "type": "ChemLean.Kernel.PhysicalConstants"
+      },
+      {
+        "constraint_en": "Complex inner-product space; finite dimensionality is not required (the multiplet theorem only concerns the subspace spanned by a finite ladder).",
+        "constraint_zh": "复内积空间；本形式化不要求有限维（多重态定理只涉及有限阶梯张成的子空间）。",
+        "name": "H",
+        "type": "Type* with NormedAddCommGroup H and InnerProductSpace ℂ H"
+      },
+      {
+        "constraint_en": "Explicitly carries symmetric `Lx, Ly, Lz` and the cyclic commutation relations.",
+        "constraint_zh": "显式携带对称的 `Lx, Ly, Lz` 与循环对易关系。",
+        "name": "A",
+        "type": "AngularMomentum C"
+      },
+      {
+        "constraint_en": "Orbital quantum number, a nonnegative integer; the card's $l\\in\\mathbb N_0$ corresponds to `l : ℕ`.",
+        "constraint_zh": "轨道量子数，取非负整数；卡片中的 $l\\in\\mathbb N_0$ 对应 `l : ℕ`。",
+        "name": "l",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Magnetic quantum number, an integer; the main theorem proves `-l ≤ m ≤ l`.",
+        "constraint_zh": "磁量子数，取整数；主定理证明 `-l ≤ m ≤ l`。",
+        "name": "m",
+        "type": "ℤ"
+      },
+      {
+        "constraint_en": "Nonzero simultaneous eigenvector explicitly carrying `L2_eigen` and `Lz_eigen`.",
+        "constraint_zh": "非零共同本征向量，显式携带 `L2_eigen` 与 `Lz_eigen`。",
+        "name": "E",
+        "type": "JointEigenvector A l m"
+      },
+      {
+        "constraint_en": "Nonzero lowest-weight vector explicitly carrying `Lminus_zero`, `L2_eigen`, and `Lz_eigen`.",
+        "constraint_zh": "非零最低权向量，显式携带 `Lminus_zero`、`L2_eigen` 与 `Lz_eigen`。",
+        "name": "W",
+        "type": "LowestWeight A l"
+      }
+    ],
+    "units_conventions_en": "Coherent SI units are used: position in $\\mathrm{m}$, angular momentum and action in $\\mathrm{J\\,s}$, and the reduced Planck constant $\\hbar=h/(2\\pi)$ in $\\mathrm{J\\,s}$. Operator eigenvalues are expressed in multiples of $\\hbar$: $L^2$ as $l(l+1)\\hbar^2$ and $L_z$ as $m\\hbar$. The complex inner product uses the Mathlib convention: conjugate-linear in the first argument and linear in the second. No thermodynamic reference state is involved.",
+    "units_conventions_zh": "采用相干 SI 单位：位置以 $\\mathrm{m}$ 计，角动量与作用量以 $\\mathrm{J\\,s}$ 计，约化 Planck 常量 $\\hbar=h/(2\\pi)$ 以 $\\mathrm{J\\,s}$ 计。算符本征值以 $\\hbar$ 的倍数表示：$L^2$ 为 $l(l+1)\\hbar^2$，$L_z$ 为 $m\\hbar$。复内积采用 Mathlib 约定：对第一变量共轭线性、对第二变量线性。无热力学参考态。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "LEIG.AngularMomentum.orbital_angular_momentum_quantization",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "LEIG.hbar",
+    "LEIG.AngularMomentum",
+    "LEIG.AngularMomentum.L2",
+    "LEIG.AngularMomentum.Lplus",
+    "LEIG.AngularMomentum.Lminus",
+    "LEIG.AngularMomentum.cCoeff",
+    "LEIG.AngularMomentum.coeffPlus",
+    "LEIG.AngularMomentum.coeffMinus",
+    "LEIG.AngularMomentum.ladderVec",
+    "LEIG.AngularMomentum.weight",
+    "LEIG.AngularMomentum.JointEigenvector",
+    "LEIG.AngularMomentum.LowestWeight",
+    "LEIG.AngularMomentum.IsLadderState",
+    "LEIG.wc",
+    "LEIG.s",
+    "LEIG.Mx",
+    "LEIG.My",
+    "LEIG.Mz",
+    "LEIG.Lx",
+    "LEIG.Ly",
+    "LEIG.Lz",
+    "LEIG.witnessAngularMomentum",
+    "LEIG.witnessJoint",
+    "LEIG.witnessLowest"
+  ],
+  "relation_relevant_results": [
+    "LEIG.AngularMomentum.orbital_angular_momentum_quantization",
+    "LEIG.AngularMomentum.multiplet_structure",
+    "LEIG.AngularMomentum.multiplet_dimension",
+    "LEIG.AngularMomentum.L2_comm_Lz",
+    "LEIG.AngularMomentum.Lz_Lplus_apply",
+    "LEIG.AngularMomentum.Lz_Lminus_apply",
+    "LEIG.AngularMomentum.norm_sq_Lplus_of_joint",
+    "LEIG.AngularMomentum.norm_sq_Lminus_of_joint",
+    "LEIG.AngularMomentum.bounds_of_joint",
+    "LEIG.AngularMomentum.Lplus_eq_zero_iff_of_joint",
+    "LEIG.AngularMomentum.Lminus_eq_zero_iff_of_joint",
+    "LEIG.AngularMomentum.ladder_state"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build_all.sh",
+      "./check.sh CheckAxioms.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed with no `sorry`/`admit`/custom axiom; `#print axioms` shows that the main theorem, multiplet theorem, commutation relations, and concrete witness depend only on `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "本地逐文件编译通过，无 `sorry`/`admit`/自定义公理；`#print axioms` 显示主定理、多重态定理、对易关系与具体见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "a5e0d61637705d21ea76d59154ebeba352cf1a837b20421c7577b424ba33c029",
+  "theory_no": "TH-000173",
+  "theory_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
