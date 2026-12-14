@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `528c599ae18d6c172008252a021ec3d70cc6593d`
-- Generated from commit date: `2026-12-15T03:05:22+08:00`
-- Theories: 256
-- Accepted submissions: 210
+- Source commit: `2f5d6e393cbf5bc85874273d6e8a8fed51653843`
+- Generated from commit date: `2026-12-15T03:11:14+08:00`
+- Theories: 257
+- Accepted submissions: 211
 - Accepted relation packages: 95
 
 ## Trust and verification
@@ -1711,6 +1711,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8e26622a84390d92b22e15f6` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000190 · Bloch周期势本征函数与能带倒易周期性
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0538db89a5cf92b43499f0ac` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 
 ### TH-000191 · Fick扩散方程与Gaussian均方位移
 
