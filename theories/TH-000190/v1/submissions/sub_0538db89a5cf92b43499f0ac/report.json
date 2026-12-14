@@ -1,0 +1,187 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片写出具体微分 Hamilton 量 $\\hat H=-\\hbar^2(2m)^{-1}\\nabla^2+V$ 并称其为适当自伴算符、平移算符与它及彼此对易，但本工件没有构造微分 Laplacian 的函数空间实现、定义域或自伴谱定理，也没有从 $V$ 的周期性内部证明 $H$ 与 $T_R$ 对易。形式化把 $H$ 抽象为 `PeriodicHamiltonian.H`，并显式给出平移协变字段 `H_translation_covariant`、周期势字段与质量/常量字段；相关定理均以这些结构字段为条件。",
+      "description_en": "The card writes the concrete differential Hamiltonian $\\hat H=-\\hbar^2(2m)^{-1}\\nabla^2+V$ and states it is a suitable self-adjoint operator commuting with translation operators, but this artifact does not construct a function-space realization of the differential Laplacian, its domain, or the self-adjoint spectral theorem, nor does it derive $T_R$-commutation internally from periodicity of $V$. The formalization abstracts $H$ as `PeriodicHamiltonian.H` and makes translation covariance, periodic potential, mass, and constants explicit structure fields; the relevant results are conditional on these fields.",
+      "affected_results": [
+        "BLOCH.translate_eigenfunction",
+        "BLOCH.sectorSpectrum_reciprocal",
+        "BLOCH.bandEnergy_reciprocal",
+        "BLOCH.bloch_theorem_summary"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片断言“能量本征函数可选为 Bloch 函数”以及扩展区能带满足 $E_n(k+G)=E_n(k)$。从无限体积自伴周期算子得到完整同时 Bloch 本征基/能带枚举需要泛函分析谱定理，本工件没有证明该存在性；改用 `BlochBandStructure` 显式携带能带本征态、能量函数、严格递增性与扇区谱穷尽字段。能带倒易关系在此结构假设下证明。",
+      "description_en": "The card asserts that energy eigenfunctions can be chosen as Bloch functions and that extended-zone bands obey $E_n(k+G)=E_n(k)$. Obtaining a complete simultaneous Bloch eigenbasis/band enumeration for an infinite-volume self-adjoint periodic operator requires functional-analytic spectral theory, whose existence is not proved here; instead `BlochBandStructure` explicitly carries band eigenstates, energy functions, strict monotonicity, and sector-spectral exhaustiveness fields. Band reciprocity is proved under this structural assumption.",
+      "affected_results": [
+        "BLOCH.bandEnergy_reciprocal",
+        "BLOCH.bloch_theorem_summary"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "`BlochBandStructure.energy_strictMono` 要求对每个波矢能带能量按能带指标严格递增，从而可通过严格递增枚举唯一性识别第 $n$ 条带并证明 $E_n(k+G)=E_n(k)$；真实能带可能存在带交叠/简并（如忽略自旋后的偶然简并），本陈述只在该理想化能带接口模型内成立。",
+      "description_en": "`BlochBandStructure.energy_strictMono` requires band energies to be strictly increasing in band index at each wavevector, so the $n$-th band is identified by uniqueness of strictly increasing enumerations to prove $E_n(k+G)=E_n(k)$; physical bands may cross or be degenerate (e.g. accidental degeneracies when spin is ignored). The statement holds only in this idealized band-interface model.",
+      "affected_results": [
+        "BLOCH.bandEnergy_reciprocal",
+        "BLOCH.bloch_theorem_summary"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片称三维 Bravais 点阵；形式化在 `BravaisLattice` 中显式增加非退化条件 `0 < cellVolume basis`（取向原胞体积为正），确保三个原胞基矢线性无关。该条件为 Bravais 点阵的标准隐含要求并作为结构字段导出。",
+      "description_en": "The card refers to a three-dimensional Bravais lattice; the formalization explicitly adds the nondegeneracy condition `0 < cellVolume basis` (positive oriented primitive-cell volume) in `BravaisLattice`, ensuring the three primitive basis vectors are linearly independent. This is a standard implicit requirement for a Bravais lattice and is exported as a structure field.",
+      "affected_results": [
+        "BLOCH.cellVolume",
+        "BLOCH.BravaisLattice",
+        "BLOCH.firstReciprocal_isReciprocal"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确说明无限晶体中 Bloch 态是广义态或原胞归一化态而非全空间平方可积本征函数。本工件在点态波函数 `Vec3 → ℂ` 上操作，不声明全局 $L^2$ 可积性；平移算符“酉性”以双射可逆性 `translate_bijective` 与 Bloch 特征相位模一 `blochPhase_norm_one` 表示，而不构造测度论 $L^2$ 酉算符。",
+      "description_en": "The card explicitly notes that in an infinite crystal Bloch states are generalized or cell-normalized states rather than globally square-integrable eigenfunctions. This artifact works on pointwise wavefunctions `Vec3 → ℂ` without asserting global $L^2$ integrability; 'unitarity' of translations is represented by bijective invertibility `translate_bijective` and unit-modulus Bloch eigenvalues `blochPhase_norm_one`, not by a measure-theoretic $L^2$ unitary operator.",
+      "affected_results": [
+        "BLOCH.translate_bijective",
+        "BLOCH.blochPhase_norm_one",
+        "BLOCH.bloch_theorem_summary"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "BLOCH.bloch_theorem_summary",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "$L$ 是三维 Bravais 点阵（`BravaisLattice`，三个原胞基矢且 `cellVolume basis > 0`）。",
+      "$G$ 是倒易矢量：对所有点阵平移 $R\\in\\Lambda$，$e^{iG·R}=1$（`IsReciprocal L G`）。",
+      "$\\psi$ 是复值波函数；平移算符 $T_R\\psi(r)=\\psi(r+R)$；Bloch 相位采用 $e^{+ik·R}$。",
+      "周期势单粒子模型 `PeriodicHamiltonian` 提供正质量、kernel 常量（$\\hbar=h/(2π)$）、周期势 $V$、抽象 Hamilton 算符 $H$ 及平移协变字段。",
+      "`BlochBandStructure` 提供显式非零 Bloch 本征态、严格递增能带能量 `energy : ℕ → Vec3 → ℝ` 与扇区谱穷尽字段（存在性作为显式接口假设，见 `premise_gaps`）。",
+      "常数 $\\hbar=h/(2π)$、$k$ 以 m⁻¹ 计、无限晶体 Bloch 态为广义/原胞归一化态，不声明全局 $L^2$ 可积。"
+    ],
+    "assumptions_en": [
+      "$L$ is a three-dimensional Bravais lattice (`BravaisLattice`, three primitive basis vectors with `cellVolume basis > 0`).",
+      "$G$ is reciprocal: $e^{iG·R}=1$ for every lattice translation $R\\in\\Lambda$ (`IsReciprocal L G`).",
+      "$\\psi$ is a complex wavefunction; $T_R\\psi(r)=\\psi(r+R)$; the Bloch phase uses $e^{+ik·R}$.",
+      "The `PeriodicHamiltonian` model supplies positive mass, kernel constants ($\\hbar=h/(2π)$), periodic potential $V$, an abstract Hamiltonian operator $H$, and translation covariance.",
+      "`BlochBandStructure` supplies explicit nonzero Bloch eigenstates, strictly increasing band energies `energy : ℕ → Vec3 → ℝ`, and spectral-exhaustiveness fields (existence is an explicit interface assumption, see `premise_gaps`).",
+      "$\\hbar=h/(2π)$, $k$ is in m⁻¹, and infinite-crystal Bloch states are generalized/cell-normalized with no assertion of global $L^2$ integrability."
+    ],
+    "summary_zh": "本工件形式化 Bloch 定理：定义三维 Bravais 点阵与点阵矢量、Bloch 相位 $e^{ik·x}$、倒易条件 $e^{iG·R}=1$、平移算符、Bloch 边界条件、原胞周期因子以及周期势单粒子 Hamilton 模型接口。主定理证明：(1) 平移算符 $T_R$ 两两对易且可逆（逆为 $T_{-R}$），Bloch 相位模为 1；(2) Bloch 边界条件 $\\psi(r+R)=e^{ik·R}\\psi(r)$ 等价于分解 $\\psi(r)=e^{ik·r}u(r)$ 且 $u$ 原胞周期，并证明因子唯一；(3) 若 $G$ 满足倒易条件，则 $k$ 与 $k+G$ 标记等价 Bloch 边界条件，原胞周期因子按 $u'=e^{-iG·r}u$ 变换；(4) Bloch 扇区能量谱在 $k\\mapsto k+G$ 下不变；(5) 在显式能带结构接口下扩展区能带满足 $E_n(k+G)=E_n(k)$。并给出标准立方点阵、倒易矢量 $2π e_0$、平面波、周期势与完整 `BlochBandStructure` 的非空具体见证。",
+    "summary_en": "This artifact formalizes Bloch's theorem: it defines a three-dimensional Bravais lattice and lattice vectors, the Bloch phase $e^{ik·x}$, the reciprocal condition $e^{iG·R}=1$, translation operators, the Bloch boundary condition, cell-periodic factors, and a periodic-potential one-particle Hamiltonian model interface. The main theorems prove: (1) translation operators $T_R$ commute pairwise and are invertible (inverse $T_{-R}$), and the Bloch phase has modulus 1; (2) the Bloch boundary condition $\\psi(r+R)=e^{ik·R}\\psi(r)$ is equivalent to a decomposition $\\psi(r)=e^{ik·r}u(r)$ with cell-periodic $u$, with uniqueness of the factor; (3) if $G$ satisfies the reciprocal condition, then $k$ and $k+G$ label equivalent Bloch boundary conditions, with cell-periodic factor transforming as $u'=e^{-iG·r}u$; (4) the Bloch-sector energy spectrum is invariant under $k\\mapsto k+G$; (5) under the explicit band-structure interface, extended-zone bands obey $E_n(k+G)=E_n(k)$. Concrete nonempty witnesses are provided for the standard cubic lattice, the reciprocal vector $2π e_0$, plane waves, a periodic potential, and a complete `BlochBandStructure`.",
+    "proof_type_zh": "代数与构造性证明：复指数相位加法律、单位模与域化简；平移算符组合/逆；由 $u=e^{-ik·r}\\psi$ 构造分解并证明周期性与唯一性；倒易相位在点阵矢量上为 1 推出边界等价；扇区谱不变性直接迁移同一本征函数；能带倒易性由谱范围相等与严格递增枚举唯一性引理 `strictMono_eq_of_range_eq` 推出。具体见证由立方点阵、轨道支撑函数、周期势与乘法 Hamilton 算符显式构造。",
+    "proof_type_en": "Algebraic and constructive proof: complex-exponential phase additivity, unit modulus, and field simplification; translation composition/inverse; decomposition constructed by $u=e^{-ik·r}\\psi$ with periodicity and uniqueness proofs; reciprocal phase equal to 1 on lattice vectors yields boundary equivalence; sector-spectrum invariance carries the same eigenfunction across; band reciprocity follows from equal spectral ranges and the strict-increasing enumeration uniqueness lemma `strictMono_eq_of_range_eq`. Concrete witnesses are explicitly constructed from the cubic lattice, orbit-supported functions, a periodic potential, and a multiplication Hamiltonian."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对三维 Bravais 点阵 $\\Lambda$ 与周期势 $V(\\mathbf r+\\mathbf R)=V(\\mathbf r)$，平移算符 $T_{\\mathbf R}\\psi(\\mathbf r)=\\psi(\\mathbf r+\\mathbf R)$ 与 $\\hat H$ 及彼此对易。",
+      "card_statement_en": "For a three-dimensional Bravais lattice $\\Lambda$ and periodic potential $V(\\mathbf r+\\mathbf R)=V(\\mathbf r)$, the translation operators $T_{\\mathbf R}\\psi(\\mathbf r)=\\psi(\\mathbf r+\\mathbf R)$ commute with $\\hat H$ and with each other.",
+      "lean_declaration": "BLOCH.translate_commute",
+      "mapping_zh": "`BLOCH.translate` 定义 $T_R$，`BLOCH.translate_commute` 证明 $T_R T_S=T_S T_R$；`BLOCH.PeriodicHamiltonian.H_translation_covariant` 是 $H$ 与 $T_R$ 对易的显式模型字段，`BLOCH.PeriodicHamiltonian.potential_periodic` 记录 $V$ 周期性。具体微分 Laplacian/自伴实现见 `premise_gaps`。",
+      "mapping_en": "`BLOCH.translate` defines $T_R$, `BLOCH.translate_commute` proves $T_R T_S=T_S T_R$; `BLOCH.PeriodicHamiltonian.H_translation_covariant` is the explicit model field for $H$ commuting with $T_R$, and `BLOCH.PeriodicHamiltonian.potential_periodic` records $V$ periodicity. The concrete differential Laplacian/self-adjoint realization is in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "平移算符为酉算符。",
+      "card_statement_en": "The translation operators are unitary.",
+      "lean_declaration": "BLOCH.translate_bijective",
+      "mapping_zh": "`BLOCH.translate_bijective` 证明每个 `translate R` 是双射（逆为 `translate (-R)`），`BLOCH.blochPhase_norm_one` 证明 Bloch 特征值 $e^{ik·R}$ 模为 1；L² 测度论酉性未构造并在 `applicability` 缺口与 limitations 中说明。",
+      "mapping_en": "`BLOCH.translate_bijective` proves every `translate R` is bijective (inverse `translate (-R)`), and `BLOCH.blochPhase_norm_one` proves the Bloch eigenvalue $e^{ik·R}$ has modulus 1; measure-theoretic L² unitarity is not constructed and is documented in the `applicability` gap and limitations."
+    },
+    {
+      "card_statement_zh": "能量本征函数可选为 Bloch 函数 $\\psi_{n\\mathbf k}(\\mathbf r)=e^{i\\mathbf k·\\mathbf r}u_{n\\mathbf k}(\\mathbf r)$，其中 $u_{n\\mathbf k}(\\mathbf r+\\mathbf R)=u_{n\\mathbf k}(\\mathbf r)$，等价地 $\\psi_{n\\mathbf k}(\\mathbf r+\\mathbf R)=e^{i\\mathbf k·\\mathbf R}\\psi_{n\\mathbf k}(\\mathbf r)$。",
+      "card_statement_en": "Energy eigenfunctions can be chosen as Bloch functions $\\psi_{n\\mathbf k}(\\mathbf r)=e^{i\\mathbf k·\\mathbf r}u_{n\\mathbf k}(\\mathbf r)$ with $u_{n\\mathbf k}(\\mathbf r+\\mathbf R)=u_{n\\mathbf k}(\\mathbf r)$, equivalently $\\psi_{n\\mathbf k}(\\mathbf r+\\mathbf R)=e^{i\\mathbf k·\\mathbf R}\\psi_{n\\mathbf k}(\\mathbf r)$.",
+      "lean_declaration": "BLOCH.bloch_decomposition_iff",
+      "mapping_zh": "`BLOCH.BlochCondition` 定义 $\\psi(r+R)=e^{ik·R}\\psi(r)$，`BLOCH.CellPeriodic` 定义 $u(r+R)=u(r)$；`bloch_decomposition_iff` 证明两者等价（构造 $u(r)=e^{-ik·r}\\psi(r)$ 并证明唯一性），`blochCondition_iff_translation_eigen` 将其写成 $T_R\\psi=e^{ik·R}\\psi$ 的本征方程形式。",
+      "mapping_en": "`BLOCH.BlochCondition` defines $\\psi(r+R)=e^{ik·R}\\psi(r)$ and `BLOCH.CellPeriodic` defines $u(r+R)=u(r)$; `bloch_decomposition_iff` proves their equivalence (constructing $u(r)=e^{-ik·r}\\psi(r)$ and proving uniqueness), while `blochCondition_iff_translation_eigen` writes it as the eigenvalue equation $T_R\\psi=e^{ik·R}\\psi$."
+    },
+    {
+      "card_statement_zh": "对任意满足 $e^{i\\mathbf G·\\mathbf R}=1$ 的倒易矢量 $\\mathbf G$，波矢 $\\mathbf k$ 与 $\\mathbf k+\\mathbf G$ 标记等价的 Bloch 边界条件。",
+      "card_statement_en": "For every reciprocal vector $\\mathbf G$ satisfying $e^{i\\mathbf G·\\mathbf R}=1$, wavevectors $\\mathbf k$ and $\\mathbf k+\\mathbf G$ label equivalent Bloch boundary conditions.",
+      "lean_declaration": "BLOCH.blochCondition_reciprocal",
+      "mapping_zh": "`BLOCH.IsReciprocal` 直接编码条件 $e^{iG·R}=1$（对所有点阵 R）；`blochCondition_reciprocal` 证明 `BlochCondition L k ψ ↔ BlochCondition L (k+G) ψ`；`bloch_decomposition_reciprocal` 给出原胞周期因子变换 $u' = e^{-iG·r}u$ 且保持周期性。",
+      "mapping_en": "`BLOCH.IsReciprocal` directly encodes $e^{iG·R}=1$ for all lattice $R$; `blochCondition_reciprocal` proves `BlochCondition L k ψ ↔ BlochCondition L (k+G) ψ`; `bloch_decomposition_reciprocal` gives the cell-periodic factor transformation $u' = e^{-iG·r}u$, preserving periodicity."
+    },
+    {
+      "card_statement_zh": "扩展区约定下能带满足 $E_n(\\mathbf k+\\mathbf G)=E_n(\\mathbf k)$。",
+      "card_statement_en": "Bands in the extended-zone convention obey $E_n(\\mathbf k+\\mathbf G)=E_n(\\mathbf k)$.",
+      "lean_declaration": "BLOCH.bandEnergy_reciprocal",
+      "mapping_zh": "`BLOCH.SectorSpectrum` 定义波矢 $k$ 的 Bloch 扇区能量谱，`sectorSpectrum_reciprocal` 证明其在 $k\\mapsto k+G$ 下不变；`bandEnergy_reciprocal` 在 `BlochBandStructure`（显式 Bloch 本征态、严格递增与谱穷尽字段）下证明逐条能带满足 `B.energy n (k+G) = B.energy n k`。",
+      "mapping_en": "`BLOCH.SectorSpectrum` defines the Bloch-sector energy spectrum at wavevector $k$, and `sectorSpectrum_reciprocal` proves invariance under $k\\mapsto k+G$; `bandEnergy_reciprocal` proves the band-wise equality `B.energy n (k+G) = B.energy n k` under `BlochBandStructure` (explicit Bloch eigenstates, strict ordering, and spectral exhaustiveness)."
+    },
+    {
+      "card_statement_zh": "$\\mathbf k$ 以 $\\mathrm{m^{-1}}$ 计；无限晶体中这些态是广义态或原胞归一化态，而不是全空间通常的平方可积本征函数；无序、表面、外场及相互作用多电子 Hamilton 量不在该单粒子周期陈述范围内。",
+      "card_statement_en": "$\\mathbf k$ has units $\\mathrm{m^{-1}}$; in an infinite crystal these states are generalized or cell-normalized states rather than ordinary square-integrable eigenfunctions over all space; disorder, surfaces, external fields, and interacting many-electron Hamiltonians are outside this one-particle periodic statement.",
+      "lean_declaration": "BLOCH.Wavefunction",
+      "mapping_zh": "`BLOCH.wavevectorComponentQuantity` 与 `Dimension.wavenumber` 标注 m⁻¹；`BLOCH.Wavefunction` 是点态复波函数而非 $L^2$ 空间元素，`BLOCH.PeriodicHamiltonian` 只包含单个周期势与正质量单粒子参数，无无序/表面/外场/多体字段；适用域边界记录于 `limitations` 与 `premise_gaps`。",
+      "mapping_en": "`BLOCH.wavevectorComponentQuantity` and kernel `Dimension.wavenumber` tag m⁻¹; `BLOCH.Wavefunction` is a pointwise complex wavefunction rather than an $L^2$ space element, and `BLOCH.PeriodicHamiltonian` contains only a single periodic potential and positive-mass one-particle parameters, with no disorder/surface/external-field/many-body fields; applicability bounds are recorded in `limitations` and `premise_gaps`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "BLOCH.witnessBandStructure",
+      "kind": "concrete_model",
+      "detail_zh": "构造完整具体 `BlochBandStructure` 见证：标准立方点阵、周期势 $V$（取值遍历 $\\mathbb N$）、乘法 Hamilton 算符 $H\\psi=V\\psi$、能带能量 $E_n(k)=n$ 及显式非零 Bloch 本征态 `orbitState n k`；证明所有结构字段（非零、Bloch 条件、本征方程、严格递增、谱穷尽）成立，说明主模型接口非空且一致。",
+      "detail_en": "Constructs a complete concrete `BlochBandStructure` witness: standard cubic lattice, periodic potential $V$ with range $\\mathbb N$, multiplication Hamiltonian $H\\psi=V\\psi$, band energies $E_n(k)=n$, and explicit nonzero Bloch eigenstates `orbitState n k`; proves every structure field (nonzero, Bloch condition, eigen-equation, strict monotonicity, spectral exhaustiveness) holds, showing the main model interface is nonempty and consistent."
+    },
+    {
+      "check": "BLOCH.witnessPeriodicHamiltonian",
+      "kind": "concrete_model",
+      "detail_zh": "由显式 `witnessConstants`、立方点阵、正质量 $m=1$、周期势 `periodicPotentialValue` 与乘法算符 `witnessHamiltonianOp` 构造 `PeriodicHamiltonian` 见证，验证 `potential_periodic` 与 `H_translation_covariant` 字段，并证明 `witness_hbar_pos` 与 `witness_kineticCoefficient_pos`。",
+      "detail_en": "Constructs a `PeriodicHamiltonian` witness from explicit `witnessConstants`, the cubic lattice, positive mass $m=1$, periodic potential `periodicPotentialValue`, and multiplication operator `witnessHamiltonianOp`, verifying `potential_periodic` and `H_translation_covariant` fields and proving `witness_hbar_pos` and `witness_kineticCoefficient_pos`."
+    },
+    {
+      "check": "BLOCH.firstReciprocal_isReciprocal",
+      "kind": "concrete_reciprocal_vector",
+      "detail_zh": "对标准立方点阵证明显式非零倒易矢量 `firstReciprocal` $=2\\pi e_0$ 满足 `IsReciprocal cubicLattice firstReciprocal`，即对每个整数点阵矢量 $e^{i(2\\pi e_0)·R}=1$；同时 `cubicVolume` 验证原胞体积为 1。",
+      "detail_en": "For the standard cubic lattice, proves the explicit nonzero reciprocal vector `firstReciprocal` $=2\\pi e_0$ satisfies `IsReciprocal cubicLattice firstReciprocal`, i.e. $e^{i(2\\pi e_0)·R}=1$ for every integer lattice vector; `cubicVolume` verifies the primitive-cell volume is 1."
+    },
+    {
+      "check": "BLOCH.witness_planeWave_decomposition",
+      "kind": "concrete_bloch_function",
+      "detail_zh": "对任意 $k$ 与任意 Bravais 点阵，平面波 `planeWave k` $\\psi_k(r)=e^{ik·r}$ 满足 `BlochCondition`（`planeWave_bloch`），并由 `bloch_decomposition_iff` 得到存在原胞周期因子 $u$ 的显式分解见证。",
+      "detail_en": "For arbitrary $k$ and any Bravais lattice, the plane wave `planeWave k` $\\psi_k(r)=e^{ik·r}$ satisfies `BlochCondition` (`planeWave_bloch`), and `bloch_decomposition_iff` yields an explicit decomposition witness with a cell-periodic factor $u$."
+    },
+    {
+      "check": "BLOCH.witness_bandEnergy_reciprocal",
+      "kind": "concrete_values",
+      "detail_zh": "在 `witnessBandStructure` 上应用主定理 `bandEnergy_reciprocal` 得 `witness_bandEnergy_reciprocal`：$E_n(k+2\\pi e_0)=E_n(k)$；`witness_energy_values` 进一步验证 $E_0=0,E_1=1,E_2=2$，且 `witness_sectorSpectrum` 给出每个 $(n,k)$ 的具体 Bloch 扇区谱见证。",
+      "detail_en": "Applies the main theorem `bandEnergy_reciprocal` on `witnessBandStructure` to obtain `witness_bandEnergy_reciprocal`: $E_n(k+2\\pi e_0)=E_n(k)$; `witness_energy_values` further verifies $E_0=0,E_1=1,E_2=2$, and `witness_sectorSpectrum` gives a concrete Bloch-sector spectral witness for every $(n,k)$."
+    },
+    {
+      "check": "BLOCH.witness_translation_commute",
+      "kind": "concrete_algebra",
+      "detail_zh": "在具体平面波 `planeWave 0` 上实例化 `translate_commute`，验证 $T_R T_S=T_S T_R$ 的非平凡实例；`witness_dimension_consistency` 验证 $[k]+[R]=L^{-1}+L=0$ 的量纲账。",
+      "detail_en": "Instantiates `translate_commute` on the concrete plane wave `planeWave 0`, verifying a nontrivial instance of $T_R T_S=T_S T_R$; `witness_dimension_consistency` verifies the dimension bookkeeping $[k]+[R]=L^{-1}+L=0$."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "bravais_lattice_bloch_interface",
+      "concept_zh": "三维 Bravais 点阵/点阵矢量、Bloch 相位 $e^{i k·x}$、倒易条件 $e^{iG·R}=1$ 以及平移算符/ Bloch 边界条件的公共接口。当前 `kernel-1.0.0` 无晶体点阵或波矢对象；TH-000142 等晶体学理论也各自在本地定义原胞基/倒易点阵，而本理论新增平面波相位、平移代数与 Bloch 扇区接口，故登记为跨理论复用的本地 provisional 概念。",
+      "concept_en": "Shared interface for a three-dimensional Bravais lattice/lattice vectors, Bloch phase $e^{i k·x}$, reciprocal condition $e^{iG·R}=1$, and translation operators/Bloch boundary conditions. `kernel-1.0.0` has no crystal-lattice or wavevector objects; crystallography theories such as TH-000142 also define primitive/reciprocal lattices locally, while this theory adds plane-wave phases, translation algebra, and the Bloch-sector interface, so it is registered as a cross-theory reusable local provisional concept.",
+      "signature": "BLOCH.Vec3, BLOCH.dot, BLOCH.blochPhase, BLOCH.BravaisLattice, BLOCH.BravaisLattice.latticeVector, BLOCH.BravaisLattice.IsLatticeVector, BLOCH.IsReciprocal, BLOCH.Wavefunction, BLOCH.translate, BLOCH.BlochCondition, BLOCH.CellPeriodic",
+      "status": "local_provisional"
+    },
+    {
+      "id": "reduced_planck_constant",
+      "concept_zh": "复用既有缺口 `reduced_planck_constant`：$\\hbar=h/(2\\pi)$ 作为 kernel `PhysicalConstants.h` 的派生量。本工件在 `BLOCH.PeriodicHamiltonian.hbar` 以相同定义构造，并由 `BLOCH.PeriodicHamiltonian.hbar_pos` 证明正性。",
+      "concept_en": "Reuses the existing gap `reduced_planck_constant`: $\\hbar=h/(2\\pi)$ as a derived quantity from kernel `PhysicalConstants.h`. This artifact constructs it identically in `BLOCH.PeriodicHamiltonian.hbar` and proves positivity by `BLOCH.PeriodicHamiltonian.hbar_pos`.",
+      "signature": "BLOCH.PeriodicHamiltonian.hbar : PeriodicHamiltonian → ℝ, BLOCH.PeriodicHamiltonian.hbar_pos : 0 < M.hbar",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions_zh": "1) `BravaisLattice` 采用三个原胞基矢加 `0 < cellVolume basis` 非退化字段，点阵矢量用整数线性组合显式定义，而不引入线性代数子群/矩阵行列式框架。2) 倒易矢量按卡片直接定义为相位条件 `IsReciprocal L G := ∀R∈Λ, blochPhase G R = 1`，不重建倒易基（避免与 TH-000142 的倒易点阵构造重复且保持卡片量词）。3) Bloch 相位取卡片符号 $e^{+ik·x}$，波函数为点态复值函数 `Vec3 → ℂ`；`BlochCondition` 写成 $\\psi(r+R)=e^{ik·R}\\psi(r)$，`BlochCondition_iff_translation_eigen` 给出 $T_R\\psi=e^{ik·R}\\psi$ 的形式。4) 周期势模型以 `PeriodicHamiltonian` 结构承载质量正性、kernel 常量、势周期性、抽象算符 $H$ 与平移协变；能带结构以 `BlochBandStructure` 结构承载显式 Bloch 本征态、严格递增能量与扇区谱穷尽字段，所有额外前提均在 `premise_gaps` 记录。5) 能量与波矢单位通过 kernel `Dimension`/`Quantity` 与 `QuantityConvention` 标签表达，`wavevector_length_dimensionless` 用 `decide` 检查量纲一致性。",
+  "definition_decisions_en": "1) `BravaisLattice` uses three primitive basis vectors plus the nondegeneracy field `0 < cellVolume basis`, with lattice vectors defined explicitly as integer linear combinations rather than through linear-algebraic subgroups or matrix determinants. 2) A reciprocal vector is defined directly by the card's phase condition `IsReciprocal L G := ∀R∈Λ, blochPhase G R = 1`, without rebuilding a dual basis (avoiding duplication with TH-000142 and preserving the card quantifier). 3) The Bloch phase uses the card sign $e^{+ik·x}$ and wavefunctions are pointwise complex functions `Vec3 → ℂ`; `BlochCondition` is written as $\\psi(r+R)=e^{ik·R}\\psi(r)$ and `BlochCondition_iff_translation_eigen` gives the form $T_R\\psi=e^{ik·R}\\psi$. 4) The periodic-potential model is carried by the `PeriodicHamiltonian` structure with positive mass, kernel constants, potential periodicity, abstract operator $H$, and translation covariance; band structure is carried by `BlochBandStructure` with explicit Bloch eigenstates, strictly increasing energies, and sector-spectral exhaustiveness, with all extra premises recorded in `premise_gaps`. 5) Energy and wavevector units are expressed by kernel `Dimension`/`Quantity` tags and `QuantityConvention`; `wavevector_length_dimensionless` checks dimension consistency by `decide`.",
+  "units_conventions_zh": "k、G 以 m⁻¹（kernel `Dimension.wavenumber`）；R 以 m（`Dimension.length`）；$k·R$ 无量纲；质量 kg、势能/能量 J（kernel `PhysicalConstants` / `Dimension.energy`）；$\\hbar=h/(2π)$ 以 J·s 计。Bloch 相位采用卡片约定 $e^{+ik·R}$；原胞周期因子在点阵平移下严格周期。",
+  "units_conventions_en": "k and G in m⁻¹ (kernel `Dimension.wavenumber`); R in m (`Dimension.length`); k·R dimensionless; mass in kg and potential/energy in J (kernel `PhysicalConstants` / `Dimension.energy`); $\\hbar=h/(2π)$ in J·s. Bloch phase uses the card convention $e^{+ik·R}$; the cell-periodic factor is strictly periodic under lattice translations.",
+  "limitations_zh": "本工件在点态波函数的代数/谱接口层形式化 Bloch 定理：不构造微分 Laplacian、自伴定义域、无限体积谱定理或完整 Bloch 本征基存在性证明；不构造测度论 $L^2$ 空间或平移算符的测度论酉性，而用双射可逆性与相位模一表达“酉性”的代数内容。能带倒易性定理依赖显式 `BlochBandStructure`（严格递增能带枚举/谱穷尽）接口假设，并排除带间简并。由于卡片非声称范围，不处理无序、表面、外场、相互作用多电子 Hamilton 量、自旋或数值能带计算；不证明与倒易点阵构造（TH-000142）的桥接等价，仅用卡片直接量词 $e^{iG·R}=1$。",
+  "limitations_en": "This artifact formalizes Bloch's theorem at the algebraic/spectral interface level of pointwise wavefunctions: it does not construct the differential Laplacian, self-adjoint domain, infinite-volume spectral theorem, or existence of a complete Bloch eigenbasis; it does not construct a measure-theoretic $L^2$ space or measure-theoretic unitarity of translations but expresses the algebraic content of unitarity via bijective invertibility and unit-modulus phases. Band-reciprocity relies on the explicit `BlochBandStructure` interface assumptions (strictly increasing band enumeration and spectral exhaustiveness) and excludes inter-band degeneracy. Per the card's non-claims, disorder, surfaces, external fields, interacting many-electron Hamiltonians, spin, and numerical band calculations are not treated; no bridge equivalence to the reciprocal-lattice construction (TH-000142) is proved, only the card's direct quantifier $e^{iG·R}=1$ is used."
+}
