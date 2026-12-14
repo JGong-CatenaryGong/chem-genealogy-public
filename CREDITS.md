@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `df266e4e04ee5772d80d52158767e5c5fb29921e`
-- Generated from commit date: `2026-12-14T11:10:42+08:00`
-- Theories: 236
-- Accepted submissions: 190
+- Source commit: `6724d4f75792b131556ae4d4b78d33347cb99241`
+- Generated from commit date: `2026-12-14T11:11:04+08:00`
+- Theories: 237
+- Accepted submissions: 191
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1693,6 +1693,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8240ce83160d980e1f23f3c3` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000216 · 选择性CI的二阶行列式选择准则
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_490ef38f11de5ae1d4f076c0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
