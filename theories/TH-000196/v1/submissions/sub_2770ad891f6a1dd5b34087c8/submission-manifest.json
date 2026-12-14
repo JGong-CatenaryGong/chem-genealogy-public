@@ -1,0 +1,736 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem, Pauli/spin algebra, projection spectra, $S_z$ eigenspaces, Pauli basis expansion, and the concrete witness.",
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理、Pauli/自旋代数、投影谱、$S_z$ 特征子空间、Pauli 基展开与具体见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "SPINHALF.sum_axis_mat",
+      "SPINHALF.hbar_pos",
+      "SPINHALF.hbar_ne_zero",
+      "SPINHALF.spinOf_commutator",
+      "SPINHALF.spinOf_casimir",
+      "SPINHALF.trace_identity",
+      "SPINHALF.trace_neg_identity",
+      "SPINHALF.eigenvector_neg_one_of_sq_one_of_ne_identity",
+      "SPINHALF.eigenvector_one_of_sq_one_of_ne_neg_identity",
+      "SPINHALF.eigenvalues_of_sq_one_trace_zero",
+      "SPINHALF.scaled_eigenvalues",
+      "SPINHALF.nDotSigma_eigenvalues",
+      "SPINHALF.nDotSpinOf_eigenvalues",
+      "SPINHALF.spinUp_ne_zero",
+      "SPINHALF.spinDown_ne_zero",
+      "SPINHALF.mem_matrixEigenspace_iff",
+      "SPINHALF.spinZ_mulVec_up",
+      "SPINHALF.spinZ_mulVec_down",
+      "SPINHALF.nDotSigma_unitZ",
+      "SPINHALF.witness_commutator_xy",
+      "SPINHALF.witness_bundle"
+    ],
+    "definitions": [
+      "SPINHALF.Mat2",
+      "SPINHALF.Axis",
+      "SPINHALF.commutator",
+      "SPINHALF.anticommutator",
+      "SPINHALF.identity",
+      "SPINHALF.sigmaX",
+      "SPINHALF.sigmaY",
+      "SPINHALF.sigmaZ",
+      "SPINHALF.pauli",
+      "SPINHALF.leviCivita",
+      "SPINHALF.kroneckerDelta",
+      "SPINHALF.hbar",
+      "SPINHALF.spinOf",
+      "SPINHALF.spin",
+      "SPINHALF.spinSquared",
+      "SPINHALF.RealUnitVector",
+      "SPINHALF.nDotSigma",
+      "SPINHALF.nDotSpinOf",
+      "SPINHALF.nDotSpin",
+      "SPINHALF.MatrixEigenvector",
+      "SPINHALF.MatrixEigenvalue",
+      "SPINHALF.spinUp",
+      "SPINHALF.spinDown",
+      "SPINHALF.matrixEigenspace",
+      "SPINHALF.witnessConstants",
+      "SPINHALF.unitZ",
+      "SPINHALF.unitX"
+    ],
+    "main_theorems": [
+      "SPINHALF.sigma_commutator",
+      "SPINHALF.sigma_anticommutator",
+      "SPINHALF.spin_commutator",
+      "SPINHALF.spin_casimir",
+      "SPINHALF.nDotSigma_sq",
+      "SPINHALF.nDotSigma_trace",
+      "SPINHALF.nDotSpin_eigenvalues",
+      "SPINHALF.spinZ_eigenspace_up",
+      "SPINHALF.spinZ_eigenspace_down",
+      "SPINHALF.spinZ_eigenspace_up_finrank",
+      "SPINHALF.spinZ_eigenspace_down_finrank",
+      "SPINHALF.matrix_eq_pauli_expansion",
+      "SPINHALF.spin_half"
+    ],
+    "nontriviality_checks": [
+      "SPINHALF.witness_bundle",
+      "SPINHALF.witness_commutator_xy",
+      "SPINHALF.nDotSigma_unitZ",
+      "SPINHALF.matrix_eq_pauli_expansion",
+      "SPINHALF.spinZ_eigenspace_up_finrank",
+      "SPINHALF.spinZ_eigenspace_down_finrank"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "gap",
+        "statement_en": "The reduced Planck constant is constructed by the standard convention as $\\hbar=h/(2\\pi)$ from the kernel `PhysicalConstants.h`, and $\\hbar>0$ follows from `h_pos` and $\\pi>0$; the formalization does not fix a numerical value of $h$.",
+        "statement_zh": "约化 Planck 常数按标准约定由 kernel 的 `PhysicalConstants.h` 构造为 $\\hbar=h/(2\\pi)$，并由 `h_pos` 与 $\\pi>0$ 推出 $\\hbar>0$；形式化不固定 $h$ 的数值。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "A real unit vector $\\mathbf n$ is encoded as a `RealUnitVector`, whose three real components explicitly satisfy $n_x^2+n_y^2+n_z^2=1$.",
+        "statement_zh": "实单位矢量 $\\mathbf n$ 编码为 `RealUnitVector`，其三个实分量显式满足 $n_x^2+n_y^2+n_z^2=1$。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.Mat2",
+        "role_en": "The type of two-by-two complex matrices, representing operators on $\\mathbb C^2$.",
+        "role_zh": "二维复矩阵类型，表示作用在 $\\mathbb C^2$ 上的算符。",
+        "signature": "Type (abbrev Mat2 := Matrix (Fin 2) (Fin 2) ℂ)",
+        "units_en": "Dimensionless matrix operators.",
+        "units_zh": "无量纲矩阵算符。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.Axis",
+        "role_en": "The three coordinate axes `x, y, z`, used to index Pauli matrices, the Levi-Civita symbol, and angular-momentum components.",
+        "role_zh": "三个坐标轴类型 `x, y, z`，用于索引 Pauli 矩阵、Levi-Civita 符号与角动量分量。",
+        "signature": "inductive Axis | x | y | z (deriving DecidableEq, Repr, Fintype)",
+        "units_en": "Discrete index type, dimensionless.",
+        "units_zh": "离散指标类型，无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.commutator",
+        "role_en": "The matrix commutator $[A,B]=AB-BA$.",
+        "role_zh": "矩阵对易子 $[A,B]=AB-BA$。",
+        "signature": "(A B : Mat2) : Mat2 := A * B - B * A",
+        "units_en": "Same units as the matrix entries.",
+        "units_zh": "与矩阵元同量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.anticommutator",
+        "role_en": "The matrix anticommutator $\\{A,B\\}=AB+BA$.",
+        "role_zh": "矩阵反对易子 $\\{A,B\\}=AB+BA$。",
+        "signature": "(A B : Mat2) : Mat2 := A * B + B * A",
+        "units_en": "Same units as the matrix entries.",
+        "units_zh": "与矩阵元同量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.identity",
+        "role_en": "The $2\\times2$ identity matrix $I$.",
+        "role_zh": "$2\\times2$ 单位矩阵 $I$。",
+        "signature": "Mat2 := 1",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.sigmaX",
+        "role_en": "The Pauli matrix $\\sigma_x$.",
+        "role_zh": "Pauli 矩阵 $\\sigma_x$。",
+        "signature": "Mat2 := !![0, 1; 1, 0]",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.sigmaY",
+        "role_en": "The Pauli matrix $\\sigma_y$.",
+        "role_zh": "Pauli 矩阵 $\\sigma_y$。",
+        "signature": "Mat2 := !![0, -I; I, 0]",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.sigmaZ",
+        "role_en": "The Pauli matrix $\\sigma_z$.",
+        "role_zh": "Pauli 矩阵 $\\sigma_z$。",
+        "signature": "Mat2 := !![1, 0; 0, -1]",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.pauli",
+        "role_en": "The Pauli matrices indexed by coordinate axis: `pauli x = sigmaX`, `pauli y = sigmaY`, `pauli z = sigmaZ`.",
+        "role_zh": "按坐标轴索引的 Pauli 矩阵族 `pauli x = sigmaX`、`pauli y = sigmaY`、`pauli z = sigmaZ`。",
+        "signature": "Axis → Mat2",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.leviCivita",
+        "role_en": "The Levi-Civita symbol $\\epsilon_{ijk}\\in\\{1,-1,0\\}$ on the three axes.",
+        "role_zh": "三轴上的 Levi-Civita 符号 $\\epsilon_{ijk}\\in\\{1,-1,0\\}$。",
+        "signature": "Axis → Axis → Axis → ℤ",
+        "units_en": "Dimensionless integer.",
+        "units_zh": "无量纲整数。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.kroneckerDelta",
+        "role_en": "The Kronecker delta $\\delta_{ij}$, encoded as the complex scalar `1` or `0` for matrix scalar multiplication.",
+        "role_zh": "Kronecker delta $\\delta_{ij}$，在矩阵标量乘法中编码为复数 `1` 或 `0`。",
+        "signature": "(i j : Axis) : ℂ := if i = j then 1 else 0",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "SPINHALF.hbar",
+        "role_en": "Constructs the reduced Planck constant $\\hbar=h/(2\\pi)$ from the kernel's positive Planck constant.",
+        "role_zh": "由 kernel 的正 Planck 常数构造约化 Planck 常数 $\\hbar=h/(2\\pi)$。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : ℝ := C.h / (2 * Real.pi)",
+        "units_en": "Action/angular-momentum dimension, represented as a real scalar in coherent units.",
+        "units_zh": "作用量/角动量量纲，相干单位下为实数标量。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "SPINHALF.spinOf",
+        "role_en": "Defines $S_i(\\hbar)=\\hbar\\sigma_i/2$ for an arbitrary real scale `hb`.",
+        "role_zh": "对任意实数标度 `hb` 定义 $S_i(\\hbar)=\\hbar\\sigma_i/2$。",
+        "signature": "(hb : ℝ) (i : Axis) : Mat2 := ((hb : ℂ) / 2) • pauli i",
+        "units_en": "Same units as `hb` (angular momentum/action).",
+        "units_zh": "与 `hb` 同量纲（角动量/作用量）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "SPINHALF.spin",
+        "role_en": "Defines the physical spin operators $S_i=\\hbar\\sigma_i/2$, with $\\hbar$ derived from `PhysicalConstants`.",
+        "role_zh": "以 $S_i=\\hbar\\sigma_i/2$ 定义物理自旋算符，其中 $\\hbar$ 来自 `PhysicalConstants`。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) (i : Axis) : Mat2 := spinOf (hbar C) i",
+        "units_en": "Angular momentum/action.",
+        "units_zh": "角动量/作用量。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "SPINHALF.spinSquared",
+        "role_en": "The total angular-momentum square operator $\\mathbf S^2 = S_x^2+S_y^2+S_z^2$.",
+        "role_zh": "总角动量平方算符 $\\mathbf S^2 = S_x^2+S_y^2+S_z^2$。",
+        "signature": "(hb : ℝ) : Mat2 := S_x^2 + S_y^2 + S_z^2",
+        "units_en": "Angular momentum squared.",
+        "units_zh": "角动量平方。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "SPINHALF.RealUnitVector",
+        "role_en": "A real unit vector $\\mathbf n$, with its components and unit-length constraint stored as explicit fields.",
+        "role_zh": "实单位矢量 $\\mathbf n$，其分量与单位长度约束作为显式字段保存。",
+        "signature": "structure RealUnitVector where x y z : ℝ; norm_sq : x^2 + y^2 + z^2 = 1",
+        "units_en": "Dimensionless direction vector.",
+        "units_zh": "无量纲方向矢量。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "SPINHALF.nDotSigma",
+        "role_en": "Defines $\\mathbf n\\cdot\\boldsymbol\\sigma = n_x\\sigma_x+n_y\\sigma_y+n_z\\sigma_z$.",
+        "role_zh": "定义 $\\mathbf n\\cdot\\boldsymbol\\sigma = n_x\\sigma_x+n_y\\sigma_y+n_z\\sigma_z$。",
+        "signature": "(u : RealUnitVector) : Mat2 := u.x • sigmaX + u.y • sigmaY + u.z • sigmaZ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "SPINHALF.nDotSpinOf",
+        "role_en": "Defines $\\mathbf n\\cdot\\mathbf S$ for an arbitrary scale `hb`.",
+        "role_zh": "对任意标度 `hb` 定义 $\\mathbf n\\cdot\\mathbf S$。",
+        "signature": "(hb : ℝ) (u : RealUnitVector) : Mat2 := (hb / 2) • nDotSigma u",
+        "units_en": "Angular momentum/action.",
+        "units_zh": "角动量/作用量。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "SPINHALF.nDotSpin",
+        "role_en": "The projection $\\mathbf n\\cdot\\mathbf S$ of the physical spin operators along a real unit vector $\\mathbf n$.",
+        "role_zh": "物理自旋算符沿实单位矢量 $\\mathbf n$ 的投影 $\\mathbf n\\cdot\\mathbf S$。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) (u : RealUnitVector) : Mat2 := nDotSpinOf (hbar C) u",
+        "units_en": "Angular momentum/action.",
+        "units_zh": "角动量/作用量。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.MatrixEigenvector",
+        "role_en": "A nonzero column vector `v` is an eigenvector of `A` with eigenvalue `μ`: `v ≠ 0` and `A *ᵥ v = μ • v`.",
+        "role_zh": "非零列向量 `v` 是 `A` 的属于特征值 `μ` 的特征向量：`v ≠ 0` 且 `A *ᵥ v = μ • v`。",
+        "signature": "(A : Mat2) (μ : ℂ) (v : Fin 2 → ℂ) : Prop",
+        "units_en": "The eigenvalue `μ` has the same units as the matrix `A`.",
+        "units_zh": "特征值 `μ` 与矩阵 `A` 同量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.MatrixEigenvalue",
+        "role_en": "`μ` is an eigenvalue of the matrix `A` iff a nonzero complex eigenvector exists.",
+        "role_zh": "`μ` 是矩阵 `A` 的特征值，当且仅当存在非零复特征向量。",
+        "signature": "(A : Mat2) (μ : ℂ) : Prop := ∃ v, MatrixEigenvector A μ v",
+        "units_en": "Same units as the matrix `A`.",
+        "units_zh": "与矩阵 `A` 同量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.spinUp",
+        "role_en": "The spin-up basis vector $(1,0)^\\top$.",
+        "role_zh": "自旋向上基矢量 $(1,0)^\\top$。",
+        "signature": "Fin 2 → ℂ := (1, 0)^T",
+        "units_en": "Dimensionless normalized spinor.",
+        "units_zh": "无量纲归一化旋量。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.spinDown",
+        "role_en": "The spin-down basis vector $(0,1)^\\top$.",
+        "role_zh": "自旋向下基矢量 $(0,1)^\\top$。",
+        "signature": "Fin 2 → ℂ := (0, 1)^T",
+        "units_en": "Dimensionless normalized spinor.",
+        "units_zh": "无量纲归一化旋量。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.matrixEigenspace",
+        "role_en": "The eigenspace of matrix `A` for eigenvalue `μ`, as a complex submodule of $\\mathbb C^2$.",
+        "role_zh": "矩阵 `A` 关于特征值 `μ` 的特征子空间，作为 $\\mathbb C^2$ 的复子模。",
+        "signature": "(A : Mat2) (μ : ℂ) : Submodule ℂ (Fin 2 → ℂ)",
+        "units_en": "The eigenvalue parameter `μ` has the units of `A`; submodule elements are dimensionless spinors.",
+        "units_zh": "特征值参数 `μ` 与矩阵 `A` 同量纲；子空间元素为无量纲旋量。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "SPINHALF.witnessConstants",
+        "role_en": "Concrete constants for non-vacuity: all fields set to `1`, satisfying the kernel positivity and $R=N_Ak_B$, $F=N_Ae$ constraints.",
+        "role_zh": "具体非空性见证用常数：所有字段取 `1`，满足 kernel 的正性及 $R=N_Ak_B$、$F=N_Ae$ 约束。",
+        "signature": "ChemLean.Kernel.PhysicalConstants",
+        "units_en": "Formal witness; numerical physical constants are set to 1.",
+        "units_zh": "形式见证；物理常数数值固定为 1。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "SPINHALF.unitZ",
+        "role_en": "The concrete real unit vector $(0,0,1)$ along the $z$ axis.",
+        "role_zh": "沿 $z$ 轴的具体实单位矢量 $(0,0,1)$。",
+        "signature": "RealUnitVector",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "SPINHALF.unitX",
+        "role_en": "The concrete real unit vector $(1,0,0)$ along the $x$ axis.",
+        "role_zh": "沿 $x$ 轴的具体实单位矢量 $(1,0,0)$。",
+        "signature": "RealUnitVector",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [],
+        "explicit_assumptions_en": [
+          "`i, j : SPINHALF.Axis` range over the three coordinate axes."
+        ],
+        "explicit_assumptions_zh": [
+          "`i, j : SPINHALF.Axis` 为三个坐标轴指标之一。"
+        ],
+        "name": "SPINHALF.sigma_commutator",
+        "proof_type_en": "Finite case split over the three axes and entrywise computation of $2\\times2$ complex matrices, simplifying with $i^2=-1$.",
+        "proof_type_zh": "有限枚举三轴指标并对 $2\\times2$ 复矩阵逐项计算，用 $i^2=-1$ 化简。",
+        "relation_relevant": true,
+        "signature": "(i j : Axis) : commutator (pauli i) (pauli j) = ∑ k : Axis, ((2 * I * (leviCivita i j k : ℂ)) • pauli k)"
+      },
+      {
+        "assumption_ids": [],
+        "explicit_assumptions_en": [
+          "`i, j : SPINHALF.Axis` range over the three coordinate axes."
+        ],
+        "explicit_assumptions_zh": [
+          "`i, j : SPINHALF.Axis` 为三个坐标轴指标之一。"
+        ],
+        "name": "SPINHALF.sigma_anticommutator",
+        "proof_type_en": "Case split over the axes and entrywise matrix computation, using $\\sigma_i^2=I$, $\\sigma_i\\sigma_j+\\sigma_j\\sigma_i=0$ for $i\\ne j$, and $i^2=-1$.",
+        "proof_type_zh": "按轴指标分类并对矩阵逐项计算，结合 $\\sigma_i^2=I$、$\\sigma_i\\sigma_j+\\sigma_j\\sigma_i=0$（$i\\ne j$）与 $i^2=-1$。",
+        "relation_relevant": true,
+        "signature": "(i j : Axis) : anticommutator (pauli i) (pauli j) = ((2 * kroneckerDelta i j) • identity)"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants` supplies the positive Planck constant `C.h`, hence $\\hbar=h/(2\\pi)>0$.",
+          "`i, j : SPINHALF.Axis`."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants` 提供正 Planck 常数 `C.h`，从而 $\\hbar=h/(2\\pi)>0$。",
+          "`i, j : SPINHALF.Axis`。"
+        ],
+        "name": "SPINHALF.spin_commutator",
+        "proof_type_en": "Obtained from the general-scale theorem `spinOf_commutator` together with $S_i = \\hbar\\sigma_i/2$.",
+        "proof_type_zh": "由一般标度 `spinOf_commutator` 与 $S_i = \\hbar\\sigma_i/2$ 得到角动量对易关系。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) (i j : Axis) : commutator (spin C i) (spin C j) = ∑ k : Axis, ((I * (hbar C : ℂ) * (leviCivita i j k : ℂ)) • spin C k)"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants`; $\\hbar$ and $S_i$ are defined by the card formulas."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants`，由此 $\\hbar$ 与 $S_i$ 由卡片公式定义。"
+        ],
+        "name": "SPINHALF.spin_casimir",
+        "proof_type_en": "Substitutes $S_i=(\\hbar/2)\\sigma_i$ and computes $S_x^2+S_y^2+S_z^2$ entrywise, simplifying with the Pauli squares and $i^2=-1$.",
+        "proof_type_zh": "将 $S_i=(\\hbar/2)\\sigma_i$ 代入并逐项计算 $S_x^2+S_y^2+S_z^2$，用 Pauli 矩阵平方与 $i^2=-1$ 化简。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : spinSquared (hbar C) = ((3 * (hbar C : ℂ) ^ 2 / 4) • identity)"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`u : SPINHALF.RealUnitVector` explicitly carries $u_x^2+u_y^2+u_z^2=1$."
+        ],
+        "explicit_assumptions_zh": [
+          "`u : SPINHALF.RealUnitVector` 显式携带 $u_x^2+u_y^2+u_z^2=1$。"
+        ],
+        "name": "SPINHALF.nDotSigma_sq",
+        "proof_type_en": "Expands the four matrix entries of $(\\mathbf n\\cdot\\boldsymbol\\sigma)^2$ and simplifies using the unit-vector constraint $n_x^2+n_y^2+n_z^2=1$, $i^2=-1$, and complex algebra.",
+        "proof_type_zh": "展开 $(\\mathbf n\\cdot\\boldsymbol\\sigma)^2$ 的四个矩阵元，用单位矢量约束 $n_x^2+n_y^2+n_z^2=1$、$i^2=-1$ 和复数代数化简。",
+        "relation_relevant": true,
+        "signature": "(u : RealUnitVector) : nDotSigma u * nDotSigma u = identity"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`u : SPINHALF.RealUnitVector`."
+        ],
+        "explicit_assumptions_zh": [
+          "`u : SPINHALF.RealUnitVector`。"
+        ],
+        "name": "SPINHALF.nDotSigma_trace",
+        "proof_type_en": "Direct computation of the $2\\times2$ trace gives $n_z+(-n_z)=0$.",
+        "proof_type_zh": "直接计算 $2\\times2$ 矩阵的迹 $n_z+(-n_z)=0$。",
+        "relation_relevant": true,
+        "signature": "(u : RealUnitVector) : Matrix.trace (nDotSigma u) = 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants` ($\\hbar>0$).",
+          "`u : SPINHALF.RealUnitVector`."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants`（$\\hbar>0$）。",
+          "`u : SPINHALF.RealUnitVector`。"
+        ],
+        "name": "SPINHALF.nDotSpin_eigenvalues",
+        "proof_type_en": "Uses $(\\mathbf n\\cdot\\boldsymbol\\sigma)^2=I$ and zero trace to prove the complete spectrum is $\\{1,-1\\}$, then scales by $\\hbar/2$ to obtain the two eigenvalues of $\\mathbf n\\cdot\\mathbf S$ and completeness of the spectrum.",
+        "proof_type_zh": "由 $(\\mathbf n\\cdot\\boldsymbol\\sigma)^2=I$ 与迹为零推出其完整谱为 $\\{1,-1\\}$，再对 $(\\hbar/2)$ 标度推出 $\\mathbf n\\cdot\\mathbf S$ 的两个特征值以及谱完整性。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) (u : RealUnitVector) : MatrixEigenvalue (nDotSpin C u) ((hbar C : ℂ) / 2) ∧ MatrixEigenvalue (nDotSpin C u) (-((hbar C : ℂ) / 2)) ∧ ∀ μ, MatrixEigenvalue (nDotSpin C u) μ → μ = (hbar C : ℂ) / 2 ∨ μ = -((hbar C : ℂ) / 2)"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants` ($\\hbar>0$)."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants`（$\\hbar>0$）。"
+        ],
+        "name": "SPINHALF.spinZ_eigenspace_up",
+        "proof_type_en": "Solves the eigenvalue equation coordinatewise; since $\\hbar>0$ gives $\\hbar/2\\ne0$, the lower component vanishes and the eigenspace is exactly the one-dimensional span of `spinUp`.",
+        "proof_type_zh": "对特征方程逐坐标求解；$\\hbar>0$ 使 $\\hbar/2\\ne0$，于是下分量必为零，解空间正是一维的 `spinUp` 张成。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : matrixEigenspace (spin C .z) ((hbar C : ℂ) / 2) = Submodule.span ℂ {spinUp}"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants` ($\\hbar>0$)."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants`（$\\hbar>0$）。"
+        ],
+        "name": "SPINHALF.spinZ_eigenspace_down",
+        "proof_type_en": "Solves the $-\\hbar/2$ eigenvalue equation coordinatewise; $\\hbar>0$ forces the upper component to vanish, giving the one-dimensional span of `spinDown`.",
+        "proof_type_zh": "对 $-\\hbar/2$ 特征方程逐坐标求解；$\\hbar>0$ 使上分量必为零，解空间是 `spinDown` 的一维张成。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : matrixEigenspace (spin C .z) (-((hbar C : ℂ) / 2)) = Submodule.span ℂ {spinDown}"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants` ($\\hbar>0$)."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants`（$\\hbar>0$）。"
+        ],
+        "name": "SPINHALF.spinZ_eigenspace_up_finrank",
+        "proof_type_en": "Identifies the eigenspace with `span ℂ {spinUp}` and applies `finrank_span_singleton` for a nonzero vector.",
+        "proof_type_zh": "将特征子空间识别为 `span ℂ {spinUp}`，再用非零向量单生成子空间的维数公式 `finrank_span_singleton`。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : Module.finrank ℂ (matrixEigenspace (spin C .z) ((hbar C : ℂ) / 2)) = 1"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants` ($\\hbar>0$)."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants`（$\\hbar>0$）。"
+        ],
+        "name": "SPINHALF.spinZ_eigenspace_down_finrank",
+        "proof_type_en": "Identifies the eigenspace with `span ℂ {spinDown}` and applies the dimension formula for the span of a nonzero vector.",
+        "proof_type_zh": "将特征子空间识别为 `span ℂ {spinDown}`，再用非零向量单生成子空间的维数公式。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : Module.finrank ℂ (matrixEigenspace (spin C .z) (-((hbar C : ℂ) / 2))) = 1"
+      },
+      {
+        "assumption_ids": [],
+        "explicit_assumptions_en": [
+          "`A : SPINHALF.Mat2` is an arbitrary $2\\times2$ complex matrix."
+        ],
+        "explicit_assumptions_zh": [
+          "`A : SPINHALF.Mat2` 为任意 $2\\times2$ 复矩阵。"
+        ],
+        "name": "SPINHALF.matrix_eq_pauli_expansion",
+        "proof_type_en": "Expands the right-hand side entrywise for an arbitrary $2\\times2$ complex matrix and uses $i^2=-1$ to show that $\\{I,\\sigma_x,\\sigma_y,\\sigma_z\\}$ spans the full matrix algebra.",
+        "proof_type_zh": "对任意 $2\\times2$ 复矩阵逐项展开右端并利用 $i^2=-1$，证明 $\\{I,\\sigma_x,\\sigma_y,\\sigma_z\\}$ 张成完整矩阵代数。",
+        "relation_relevant": true,
+        "signature": "(A : Mat2) : A = (((A 0 0 + A 1 1) / 2 : ℂ) • identity) + (((A 0 1 + A 1 0) / 2 : ℂ) • sigmaX) + ((I * (A 0 1 - A 1 0) / 2 : ℂ) • sigmaY) + (((A 0 0 - A 1 1) / 2 : ℂ) • sigmaZ)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`C : ChemLean.Kernel.PhysicalConstants` supplies the positive Planck constant `C.h`, hence $\\hbar=C.h/(2\\pi)>0$.",
+          "Every `u : SPINHALF.RealUnitVector` explicitly satisfies $u_x^2+u_y^2+u_z^2=1$."
+        ],
+        "explicit_assumptions_zh": [
+          "`C : ChemLean.Kernel.PhysicalConstants` 给出正的 Planck 常数 `C.h`，进而 $\\hbar=C.h/(2\\pi)>0$。",
+          "任意 `u : SPINHALF.RealUnitVector` 显式满足 $u_x^2+u_y^2+u_z^2=1$。"
+        ],
+        "name": "SPINHALF.spin_half",
+        "proof_type_en": "The main theorem bundles `sigma_commutator`, `sigma_anticommutator`, `spin_commutator`, `spin_casimir`, `nDotSigma_sq`, `nDotSigma_trace`, `nDotSpin_eigenvalues`, and the two $S_z$ eigenspace span and dimension theorems.",
+        "proof_type_zh": "主定理打包组合 `sigma_commutator`、`sigma_anticommutator`、`spin_commutator`、`spin_casimir`、`nDotSigma_sq`、`nDotSigma_trace`、`nDotSpin_eigenvalues` 及两个 $S_z$ 特征子空间的张成与维数定理。",
+        "relation_relevant": true,
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : 0 < hbar C ∧ (Pauli commutator) ∧ (Pauli anticommutator) ∧ (spin commutator) ∧ (Casimir) ∧ (∀ u, (n·σ)^2 = I ∧ Tr(n·σ)=0 ∧ eigenvalues ±hbar/2) ∧ (Sz up/down eigenspaces are spans and have finrank 1)"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Kernel physical-constants record explicitly carrying `h > 0` and the remaining positivity fields; `hbar C = C.h / (2 * Real.pi)` is derived from it.",
+        "constraint_zh": "kernel 物理常数记录，显式携带 `h > 0` 以及其余正性字段；由此定义 `hbar C = C.h / (2 * Real.pi)`。",
+        "name": "C",
+        "type": "ChemLean.Kernel.PhysicalConstants"
+      },
+      {
+        "constraint_en": "Arbitrary real scale parameter used by the generic forms `spinOf hb` and `nDotSpinOf hb`; the physical instance takes `hb = hbar C`, which is positive.",
+        "constraint_zh": "任意实标度参数，用于一般形式 `spinOf hb` 与 `nDotSpinOf hb`；物理实例取 `hb = hbar C`，此时 `hb > 0`。",
+        "name": "hb",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Real unit vector explicitly satisfying $u_x^2+u_y^2+u_z^2=1$.",
+        "constraint_zh": "实单位矢量，显式满足 $u_x^2+u_y^2+u_z^2=1$。",
+        "name": "u",
+        "type": "SPINHALF.RealUnitVector"
+      },
+      {
+        "constraint_en": "Coordinate-axis indices, taking only `Axis.x`, `Axis.y`, or `Axis.z`.",
+        "constraint_zh": "坐标轴指标，只能取 `Axis.x`、`Axis.y`、`Axis.z`。",
+        "name": "i, j, k",
+        "type": "SPINHALF.Axis"
+      },
+      {
+        "constraint_en": "An arbitrary $2\\times2$ complex matrix, used in the Pauli basis expansion and general eigenvalue lemmas.",
+        "constraint_zh": "任意 $2\\times2$ 复矩阵，用于 Pauli 基展开与一般特征值引理。",
+        "name": "A",
+        "type": "SPINHALF.Mat2"
+      },
+      {
+        "constraint_en": "A column vector in $\\mathbb C^2$; the eigenvector definition explicitly requires `v ≠ 0`.",
+        "constraint_zh": "$\\mathbb C^2$ 中的列向量；特征向量定义显式要求 `v ≠ 0`。",
+        "name": "v",
+        "type": "Fin 2 → ℂ"
+      },
+      {
+        "constraint_en": "Complex eigenvalue parameter; for `nDotSpin` results it is constrained to $\\pm\\hbar/2$.",
+        "constraint_zh": "复特征值参数；在 `nDotSpin` 结果中只允许 $\\pm\\hbar/2$。",
+        "name": "μ",
+        "type": "ℂ"
+      }
+    ],
+    "units_conventions_en": "Coherent units and dimensionless spinor conventions are used: $\\sigma_i$ and $\\mathbf n$ are dimensionless, $\\hbar$ has action/angular-momentum dimension (e.g. $\\mathrm{J\\,s}$), and $S_i$, $\\mathbf n\\cdot\\mathbf S$, and $\\mathbf S^2$ have angular-momentum, angular-momentum, and angular-momentum-squared dimensions respectively; the eigenvalues $\\pm\\hbar/2$ share the operator's dimension. Lean represents these quantities as real/complex scalars in the same coherent unit system without unit conversion; no thermodynamic reference state is involved, and the spinor space is the standard $\\mathbb C^2$ with its canonical basis.",
+    "units_conventions_zh": "采用相干单位与无量纲旋量约定：$\\sigma_i$ 与 $\\mathbf n$ 无量纲，$\\hbar$ 取作用量/角动量量纲（如 $\\mathrm{J\\,s}$），$S_i$、$\\mathbf n\\cdot\\mathbf S$ 与 $\\mathbf S^2$ 分别具有角动量、角动量与角动量平方量纲；特征值 $\\pm\\hbar/2$ 与算符同量纲。Lean 中以同一相干单位下的实数/复标量表示这些量，不做单位换算；无热力学参考态，旋量空间固定为标准 $\\mathbb C^2$ 基。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "SPINHALF.spin_half",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "SPINHALF.Mat2",
+    "SPINHALF.Axis",
+    "SPINHALF.commutator",
+    "SPINHALF.anticommutator",
+    "SPINHALF.identity",
+    "SPINHALF.sigmaX",
+    "SPINHALF.sigmaY",
+    "SPINHALF.sigmaZ",
+    "SPINHALF.pauli",
+    "SPINHALF.leviCivita",
+    "SPINHALF.kroneckerDelta",
+    "SPINHALF.hbar",
+    "SPINHALF.spinOf",
+    "SPINHALF.spin",
+    "SPINHALF.spinSquared",
+    "SPINHALF.RealUnitVector",
+    "SPINHALF.nDotSigma",
+    "SPINHALF.nDotSpinOf",
+    "SPINHALF.nDotSpin",
+    "SPINHALF.MatrixEigenvector",
+    "SPINHALF.MatrixEigenvalue",
+    "SPINHALF.spinUp",
+    "SPINHALF.spinDown",
+    "SPINHALF.matrixEigenspace",
+    "SPINHALF.witnessConstants",
+    "SPINHALF.unitZ",
+    "SPINHALF.unitX"
+  ],
+  "relation_relevant_results": [
+    "SPINHALF.spin_half",
+    "SPINHALF.sigma_commutator",
+    "SPINHALF.sigma_anticommutator",
+    "SPINHALF.spin_commutator",
+    "SPINHALF.spin_casimir",
+    "SPINHALF.nDotSigma_sq",
+    "SPINHALF.nDotSigma_trace",
+    "SPINHALF.nDotSpin_eigenvalues",
+    "SPINHALF.spinZ_eigenspace_up",
+    "SPINHALF.spinZ_eigenspace_down",
+    "SPINHALF.spinZ_eigenspace_up_finrank",
+    "SPINHALF.spinZ_eigenspace_down_finrank",
+    "SPINHALF.matrix_eq_pauli_expansion"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Witness, Proofs, Theory) with no `sorry`, `admit`, or custom axiom; `#print axioms` shows that the main theorem and all audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Witness、Proofs、Theory），无 `sorry`/`admit`/自定义公理；`#print axioms` 显示主定理与所有审计声明仅依赖 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "889e12a0cfa46ecf72a442a25db3484aa1ee5dfbdfec06e1def4d1b00537a5da",
+  "theory_no": "TH-000196",
+  "theory_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
