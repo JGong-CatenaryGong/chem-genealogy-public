@@ -1,0 +1,189 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片称 `n` 为无量纲的 `n` 电子反应电子数，但未规定其类型；本工件将 `n` 编码为满足 `n>0` 的实数 `n : ℝ`，而非显式正整数。所有电流/电荷恒等式对任意正实数 `n` 成立。",
+      "description_en": "The card describes `n` as the dimensionless electron number of an `n`-electron reaction but does not specify its type; this artifact encodes `n` as a real number `n : ℝ` with `n>0`, rather than explicitly as a positive integer. All current/charge identities hold for arbitrary positive real `n`.",
+      "affected_results": [
+        "COTTRELL.CottrellModel",
+        "COTTRELL.current_formula",
+        "COTTRELL.current_mul_sqrt_time",
+        "COTTRELL.charge_formula",
+        "COTTRELL.cottrell_equation"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把 `A` 称为面积（单位 $\\mathrm{m^2}$），隐含 `A>0`；本工件把电极面积正性显式记录为 `CottrellModel.A_pos`。`c_b>0`、`D>0` 与 `F>0` 则按卡片和 kernel 的 `PhysicalConstants.F_pos` 显式携带。",
+      "description_en": "The card calls `A` the area (in $\\mathrm{m^2}$), implicitly requiring `A>0`; this artifact records electrode-area positivity explicitly as `CottrellModel.A_pos`. The conditions `c_b>0`, `D>0`, and `F>0` are carried explicitly from the card and the kernel `PhysicalConstants.F_pos`.",
+      "affected_results": [
+        "COTTRELL.CottrellModel",
+        "COTTRELL.current_pos",
+        "COTTRELL.current_antitone",
+        "COTTRELL.current_formula",
+        "COTTRELL.charge_formula"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "形式化证明了卡片给出的相似解满足扩散方程、表面零浓度、初值与远场条件，并由此导出表面梯度、电流和电荷公式；没有证明该初边值问题解的唯一性（或一般正则性/存在性理论）。",
+      "description_en": "The formalization proves that the card's similarity formula satisfies the diffusion equation, zero surface concentration, initial value, and far-field condition, and derives the surface gradient, current, and charge laws from it; it does not prove uniqueness (or a general existence/regularity theory) for the initial-boundary value problem.",
+      "affected_results": [
+        "COTTRELL.profile_heat_equation",
+        "COTTRELL.profile_tendsto_atTop",
+        "COTTRELL.cottrell_equation"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片只规定 $x>0$ 时 $c(x,0)=c_b$ 与 $t>0$ 时 $c(0,t)=0$，未规定角点 $(0,0)$ 的取值；本工件将 `profile 0 0` 取为 0。电荷定义中的区间积分在端点 $\\tau=0$ 处的单点取值不影响积分值，电荷公式对所有 $t>0$ 证明。",
+      "description_en": "The card specifies $c(x,0)=c_b$ for $x>0$ and $c(0,t)=0$ for $t>0$ but leaves the corner value at $(0,0)$ unspecified; this artifact sets `profile 0 0` to 0. The interval integral defining charge is insensitive to the value at the single endpoint $\\tau=0$, and the charge formula is proved for all $t>0$.",
+      "affected_results": [
+        "COTTRELL.CottrellModel.profile",
+        "COTTRELL.CottrellModel.charge",
+        "COTTRELL.charge_formula"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片只给出电流大小 `i(t)`，未规定电流方向或符号约定；本工件按卡片取正电流大小定义 `current`。Faraday 常量使用 kernel `PhysicalConstants.F` 而未固定数值，不引入热力学参考态。",
+      "description_en": "The card gives only the current magnitude `i(t)` without a direction or sign convention; this artifact follows the card and defines `current` as a positive magnitude. The Faraday constant uses the kernel `PhysicalConstants.F` without fixing a numerical value, and no thermodynamic reference state is introduced.",
+      "affected_results": [
+        "COTTRELL.CottrellModel.current",
+        "COTTRELL.current_formula",
+        "COTTRELL.current_pos"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "模型严格限于卡片声明的理想扩散控制范围：不包含有限电极动力学、迁移、对流、双电层充电、有限电解池边界以及瞬时阶跃在非物理短时区的发散；Lean 定义中没有对应附加项。",
+      "description_en": "The model is restricted to the card's ideal diffusion-controlled regime: finite electrode kinetics, migration, convection, double-layer charging, finite-cell boundaries, and nonphysical short-time divergences of an instantaneous step are excluded; the Lean definitions contain no corresponding additional terms.",
+      "affected_results": [
+        "COTTRELL.CottrellModel",
+        "COTTRELL.CottrellModel.profile",
+        "COTTRELL.cottrell_equation"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "COTTRELL.cottrell_equation",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`M : CottrellModel` 显式携带 `n>0`、`A>0`、`c_b>0`、`D>0` 以及 kernel `PhysicalConstants` 中的 `F>0`。",
+      "空间坐标满足 `0 ≤ x`，且 `t > 0`。",
+      "理想电势阶跃与无限快表面反应由 `profile 0 t = 0`、`profile x 0 = c_b`（`x>0`）和远场 `profile x t → c_b`（`x→∞`）编码。",
+      "误差函数按卡片积分公式定义；扩散方程的解由相似公式 `c_b erf(x/(2√(D t)))` 给出。"
+    ],
+    "assumptions_en": [
+      "`M : CottrellModel` explicitly carries `n>0`, `A>0`, `c_b>0`, `D>0`, and `F>0` from the kernel `PhysicalConstants`.",
+      "The spatial coordinate satisfies `0 ≤ x`, and `t > 0`.",
+      "The ideal potential step and infinitely fast surface reaction are encoded by `profile 0 t = 0`, `profile x 0 = c_b` (`x>0`), and the far-field condition `profile x t → c_b` as `x→∞`.",
+      "The error function is defined by the card's integral formula; the diffusion-equation solution is the similarity formula `c_b erf(x/(2√(D t)))`."
+    ],
+    "summary_zh": "对平面半无限扩散受限电势阶跃模型，主定理 `COTTRELL.cottrell_equation` 组合证明了相似浓度剖面 `c(x,t)=c_b erf(x/(2√(D t)))` 满足热方程 `∂_t c=D∂_xx c` 与表面、初值、远场条件，表面梯度为 `c_b/√(π D t)`，Faraday 电流为 `i(t)=nFAc_b√(D/(π t))`，`i(t)√t=nFAc_b√(D/π)` 为时间无关常数，累积电荷为 `Q(t)=2nFAc_b√(D t/π)`；`current_antitone` 另证明电流随时间衰减。",
+    "summary_en": "For the planar semi-infinite diffusion-limited potential-step model, the main theorem `COTTRELL.cottrell_equation` bundles the proofs that the similarity profile `c(x,t)=c_b erf(x/(2√(D t)))` satisfies the heat equation `∂_t c=D∂_xx c` together with the surface, initial, and far-field conditions; that the surface gradient is `c_b/√(π D t)`; that the faradaic current is `i(t)=nFAc_b√(D/(π t))`; that `i(t)√t=nFAc_b√(D/π)` is time-independent; and that the accumulated charge is `Q(t)=2nFAc_b√(D t/π)`. `current_antitone` separately proves that the current decays in time.",
+    "proof_type_zh": "定理：组合 FTC 误差函数导数、半直线高斯积分极限、相似变量链式法则、二阶导数热方程恒等式、平方根代数化简，以及 FTC-2 对 `∫_0^t τ^{-1/2} dτ=2√t` 的计算。",
+    "proof_type_en": "Theorem: combines FTC derivatives of the error function, the half-line Gaussian integral limit, chain rule in the similarity variable, the second-derivative heat-equation identity, square-root algebraic simplifications, and an FTC-2 computation of `∫_0^t τ^{-1/2} dτ=2√t`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "误差函数定义为 $\\operatorname{erf}(z)=2\\pi^{-1/2}\\int_0^z e^{-s^2}ds$；扩散模型为 $\\partial_t c=D\\partial_{xx}c$，满足 $c(x,0)=c_b$（$x>0$）、$c(0,t)=0$（$t>0$）及 $x\\to\\infty$ 时 $c(x,t)\\to c_b$。",
+      "card_statement_en": "The error function is defined by $\\operatorname{erf}(z)=2\\pi^{-1/2}\\int_0^z e^{-s^2}ds$; the diffusion model is $\\partial_t c=D\\partial_{xx}c$ with $c(x,0)=c_b$ for $x>0$, $c(0,t)=0$ for $t>0$, and $c(x,t)\\to c_b$ as $x\\to\\infty$.",
+      "lean_declaration": "`COTTRELL.erf`, `COTTRELL.CottrellModel.profile`, `COTTRELL.profile_initial`, `COTTRELL.profile_surface_zero`, `COTTRELL.profile_tendsto_atTop`, `COTTRELL.profile_heat_equation`",
+      "mapping_zh": "`COTTRELL.erf` 直接实现卡片积分定义；`COTTRELL.CottrellModel.profile` 在 $t>0$ 给出 `c_b erf(x/(2√(D t)))` 并在 $t=0$ 实现初值；三个边界/初值/远场定理与 `profile_heat_equation` 分别验证各条件与偏微分方程。",
+      "mapping_en": "`COTTRELL.erf` directly implements the card's integral definition; `COTTRELL.CottrellModel.profile` gives `c_b erf(x/(2√(D t)))` for $t>0$ and realizes the initial condition at $t=0$; the three boundary/initial/far-field theorems and `profile_heat_equation` verify the conditions and PDE respectively."
+    },
+    {
+      "card_statement_zh": "扩散问题的解为 $c(x,t)=c_b\\operatorname{erf}[x/(2\\sqrt{Dt})]$，从而 $(\\partial c/\\partial x)_{x=0}=c_b/\\sqrt{\\pi Dt}$。",
+      "card_statement_en": "The solution is $c(x,t)=c_b\\operatorname{erf}[x/(2\\sqrt{Dt})]$, hence $(\\partial c/\\partial x)_{x=0}=c_b/\\sqrt{\\pi Dt}$.",
+      "lean_declaration": "`COTTRELL.CottrellModel.interiorProfile`, `COTTRELL.surface_gradient_formula`",
+      "mapping_zh": "`interiorProfile` 定义相似解；`surface_gradient_formula` 证明在 $x=0$ 处导数为 `c_b / √(π D t)`。",
+      "mapping_en": "`interiorProfile` defines the similarity solution; `surface_gradient_formula` proves that the derivative at $x=0$ equals `c_b / √(π D t)`."
+    },
+    {
+      "card_statement_zh": "对 $n$ 电子反应，电流大小为 $i(t)=nFAc_b\\sqrt{D/(\\pi t)}$，其中 $F$ 以 $\\mathrm{C\\,mol^{-1}}$ 计、$A$ 以 $\\mathrm{m^2}$ 计、$t>0$ 以秒计。",
+      "card_statement_en": "For an $n$-electron reaction the current magnitude is $i(t)=nFAc_b\\sqrt{D/(\\pi t)}$, with $F$ in $\\mathrm{C\\,mol^{-1}}$, area $A$ in $\\mathrm{m^2}$, and $t>0$ in seconds.",
+      "lean_declaration": "`COTTRELL.current_formula`",
+      "mapping_zh": "`current` 由 `n F A D (∂c/∂x)_{x=0}` 定义；`current_formula` 代入表面梯度并用平方根恒等式证明卡片公式。",
+      "mapping_en": "`current` is defined by `n F A D (∂c/∂x)_{x=0}`; `current_formula` substitutes the surface gradient and uses square-root identities to prove the card formula."
+    },
+    {
+      "card_statement_zh": "因此 $i(t)\\sqrt t=nFAc_b\\sqrt{D/\\pi}$，且累积 Faraday 电荷为 $Q(t)=\\int_0^t i(\\tau)d\\tau=2nFAc_b\\sqrt{Dt/\\pi}$。",
+      "card_statement_en": "Hence $i(t)\\sqrt t=nFAc_b\\sqrt{D/\\pi}$ and the accumulated faradaic charge is $Q(t)=\\int_0^t i(\\tau)d\\tau=2nFAc_b\\sqrt{Dt/\\pi}$.",
+      "lean_declaration": "`COTTRELL.current_mul_sqrt_time`, `COTTRELL.charge_formula`",
+      "mapping_zh": "`current_mul_sqrt_time` 证明 `i(t)√t = nFAc_b√(D/π)` 且与时间无关；`charge_formula` 对 `charge = ∫_0^t current` 证明精确累积电荷公式。",
+      "mapping_en": "`current_mul_sqrt_time` proves `i(t)√t = nFAc_b√(D/π)` is time-independent; `charge_formula` proves the exact accumulated-charge formula for `charge = ∫_0^t current`."
+    },
+    {
+      "card_statement_zh": "该理想扩散控制模型不含有限电极动力学、迁移、对流、双电层充电、有限电解池边界及瞬时阶跃在非物理短时区的发散。",
+      "card_statement_en": "This ideal diffusion-controlled model excludes finite electrode kinetics, migration, convection, double-layer charging, finite-cell boundaries, and nonphysical short-time divergences of an instantaneous step.",
+      "lean_declaration": "`COTTRELL.CottrellModel`",
+      "mapping_zh": "`CottrellModel` 只包含理想扩散模型参数（`n, F, A, c_b, D`）与相应浓度/通量定义，没有动力学、迁移、对流、双电层或有限池项；短时 $t\\to 0^+$ 的发散未被排除或正则化，符合卡片非声明范围。",
+      "mapping_en": "`CottrellModel` contains only the ideal diffusion-model parameters (`n, F, A, c_b, D`) and the associated concentration/flux definitions, with no kinetic, migration, convection, double-layer, or finite-cell terms; the short-time $t\\to 0^+$ divergence is not removed or regularized, consistent with the card's non-claims."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "COTTRELL.witness_bundle",
+      "kind": "concrete_model",
+      "detail_zh": "定义具体见证 `witnessModel`（`n=A=c_b=D=1`, `F=1`）并证明 `profile 0 1=0`、`current 1=1/√π`、`charge 1=2/√π` 以及 `current 4 < current 1`，说明主定理的前提非空且结论可取具体值。",
+      "detail_en": "Defines the concrete witness `witnessModel` (`n=A=c_b=D=1`, `F=1`) and proves `profile 0 1=0`, `current 1=1/√π`, `charge 1=2/√π`, and `current 4 < current 1`, showing the main theorem's hypotheses are nonempty and the conclusions take concrete values."
+    },
+    {
+      "check": "COTTRELL.profile_heat_equation",
+      "kind": "nontrivial_identity",
+      "detail_zh": "热方程恒等式不是定义展开：证明使用误差函数的一阶与二阶导数计算、`diffusionArgument` 对 $t$ 与 $x$ 的链式法则以及 $x/(2√(D t))$ 的代数消去。",
+      "detail_en": "The heat-equation identity is not a definitional unfolding: its proof uses first- and second-derivative computations of the error function, chain rules for `diffusionArgument` in $t$ and $x$, and algebraic cancellation in $x/(2√(D t))$."
+    },
+    {
+      "check": "COTTRELL.charge_formula",
+      "kind": "nontrivial_identity",
+      "detail_zh": "电荷公式需要证明奇点可积的幂函数积分 `∫_0^t τ^{-1/2} dτ=2√t`（由 `integral_rpow_neg_half` 与 FTC-2 完成）并处理 `current` 在 $t=0$ 的单点无关性。",
+      "detail_en": "The charge formula requires proving the integrable-singularity power integral `∫_0^t τ^{-1/2} dτ=2√t` (via `integral_rpow_neg_half` and FTC-2) and handling the single-point irrelevance of `current` at $t=0$."
+    },
+    {
+      "check": "COTTRELL.erf_tendsto_atTop",
+      "kind": "nontrivial_limit",
+      "detail_zh": "远场条件 `erf z → 1` 由 Mathlib 的半直线高斯积分 `∫_0^∞ e^{-s^2} ds=√π/2` 与区间积分极限定理证明，而非在定义中假设。",
+      "detail_en": "The far-field condition `erf z → 1` is proved from Mathlib's half-line Gaussian integral `∫_0^∞ e^{-s^2} ds=√π/2` and the interval-integral limit theorem, rather than assumed in the definition."
+    },
+    {
+      "check": "COTTRELL.current_antitone",
+      "kind": "decay_monotonicity",
+      "detail_zh": "证明电流随时间反单调衰减，是 `t^{-1/2}` 电流衰减的实质关系结果，可用于后续关系分析。",
+      "detail_en": "Proves that the current decays antitonically in time, a substantive relation-relevant result capturing the `t^{-1/2}` current decay."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": [
+    "Faraday 常量直接复用 `ChemLean.Kernel.Units` 的 `PhysicalConstants.F`，不重新定义常数或公理；其余正性条件作为 `CottrellModel` 的显式字段。",
+    "误差函数 `erf` 用卡片积分公式本地定义（Mathlib v4.36.0 未提供 `Real.erf`），其导数与远端极限由 Mathlib 的 FTC 与高斯积分定理证明。",
+    "浓度剖面在 `t=0` 使用分片初值（`x>0` 为 `c_b`，`(0,0)` 为 0），在 `t>0` 使用相似解；所有微分/积分主结果明确要求 `t>0`。",
+    "电流定义为 `n F A D (∂c/∂x)_{x=0}` 的正大小，累积电荷用 Mathlib 区间积分 `∫ τ in 0..t, current τ` 定义。"
+  ],
+  "definition_decisions_en": [
+    "The Faraday constant is reused directly from `PhysicalConstants.F` in `ChemLean.Kernel.Units`, without redefining the constant or adding an axiom; the remaining positivity conditions are explicit fields of `CottrellModel`.",
+    "The error function `erf` is defined locally by the card's integral formula (Mathlib v4.36.0 does not provide `Real.erf`), and its derivative and far-field limit are proved from Mathlib's FTC and Gaussian-integral theorems.",
+    "The concentration profile uses a piecewise initial slice at `t=0` (`c_b` for `x>0`, `0` at `(0,0)`) and the similarity solution for `t>0`; all derivative/integral main results explicitly require `t>0`.",
+    "The current is defined as the positive magnitude `n F A D (∂c/∂x)_{x=0}`, and the accumulated charge is defined by the Mathlib interval integral `∫ τ in 0..t, current τ`."
+  ],
+  "units_conventions_zh": "相干 SI：$x$（$\\mathrm{m}$）、$t$（$\\mathrm{s}$）、$c$（$\\mathrm{mol\\,m^{-3}}$）、$D$（$\\mathrm{m^2\\,s^{-1}}$）、$A$（$\\mathrm{m^2}$）、$F$（$\\mathrm{C\\,mol^{-1}}$）、$n$（无量纲）、$i$（$\\mathrm{A}=\\mathrm{C\\,s^{-1}}$）、$Q$（$\\mathrm{C}$）、$i\\sqrt t$（$\\mathrm{C\\,s^{-1/2}}$）。无热力学参考态；$c_b$ 为阶跃前体相浓度。",
+  "units_conventions_en": "Coherent SI: $x$ ($\\mathrm{m}$), $t$ ($\\mathrm{s}$), $c$ ($\\mathrm{mol\\,m^{-3}}$), $D$ ($\\mathrm{m^2\\,s^{-1}}$), $A$ ($\\mathrm{m^2}$), $F$ ($\\mathrm{C\\,mol^{-1}}$), $n$ (dimensionless), $i$ ($\\mathrm{A}=\\mathrm{C\\,s^{-1}}$), $Q$ ($\\mathrm{C}$), and $i\\sqrt t$ ($\\mathrm{C\\,s^{-1/2}}$). No thermodynamic reference state is involved; $c_b$ is the pre-step bulk concentration.",
+  "limitations_zh": [
+    "仅形式化卡片给出的理想平面半无限扩散控制电势阶跃模型；不包含有限电极动力学、迁移、对流、双电层充电、有限电解池边界或短时物理正则化。",
+    "证明相似解满足 PDE 与边界/初始/远场条件，但不证明该初边值问题解的唯一性。",
+    "`n` 取正实数、`A` 取正实数；不限定 `n` 为整数或限定具体物理常量数值。"
+  ],
+  "limitations_en": [
+    "Only the card's ideal planar semi-infinite diffusion-controlled potential-step model is formalized; finite electrode kinetics, migration, convection, double-layer charging, finite-cell boundaries, and short-time physical regularization are excluded.",
+    "The similarity solution is proved to satisfy the PDE and boundary/initial/far-field conditions, but uniqueness of the initial-boundary value problem solution is not proved.",
+    "`n` and `A` are positive reals; `n` is not restricted to integers and no numerical physical constants are fixed."
+  ]
+}

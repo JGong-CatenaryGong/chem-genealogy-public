@@ -1,0 +1,508 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000188",
+  "theory_version": 1,
+  "statement_hash": "a798699927bdf1489868a03990c785f71a7ac9b1dc183e0b3b589d3525cbe088",
+  "module": "Theory",
+  "primary_declaration": "COTTRELL.cottrell_equation",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Units"
+  ],
+  "provisional_definitions": [
+    "COTTRELL.erf",
+    "COTTRELL.erfDeriv",
+    "COTTRELL.CottrellModel",
+    "COTTRELL.CottrellModel.diffusionArgument",
+    "COTTRELL.CottrellModel.interiorProfile",
+    "COTTRELL.CottrellModel.profile",
+    "COTTRELL.CottrellModel.surfaceGradient",
+    "COTTRELL.CottrellModel.diffusionFlux",
+    "COTTRELL.CottrellModel.current",
+    "COTTRELL.CottrellModel.charge",
+    "COTTRELL.CottrellModel.constantK",
+    "COTTRELL.witnessConstants",
+    "COTTRELL.witnessModel"
+  ],
+  "declarations": {
+    "definitions": [
+      "COTTRELL.erf",
+      "COTTRELL.erfDeriv",
+      "COTTRELL.CottrellModel",
+      "COTTRELL.CottrellModel.diffusionArgument",
+      "COTTRELL.CottrellModel.interiorProfile",
+      "COTTRELL.CottrellModel.profile",
+      "COTTRELL.CottrellModel.surfaceGradient",
+      "COTTRELL.CottrellModel.diffusionFlux",
+      "COTTRELL.CottrellModel.current",
+      "COTTRELL.CottrellModel.charge",
+      "COTTRELL.CottrellModel.constantK",
+      "COTTRELL.witnessConstants",
+      "COTTRELL.witnessModel"
+    ],
+    "main_theorems": [
+      "COTTRELL.cottrell_equation",
+      "COTTRELL.profile_heat_equation",
+      "COTTRELL.surface_gradient_formula",
+      "COTTRELL.current_formula",
+      "COTTRELL.current_mul_sqrt_time",
+      "COTTRELL.charge_formula",
+      "COTTRELL.current_antitone"
+    ],
+    "auxiliary_theorems": [
+      "COTTRELL.erf_zero",
+      "COTTRELL.erfDeriv_zero",
+      "COTTRELL.hasDerivAt_erf",
+      "COTTRELL.hasDerivAt_erfDeriv",
+      "COTTRELL.erf_tendsto_atTop",
+      "COTTRELL.profile_initial",
+      "COTTRELL.profile_surface_zero",
+      "COTTRELL.profile_tendsto_atTop",
+      "COTTRELL.hasDerivAt_interiorProfile_x",
+      "COTTRELL.hasDerivAt_profile_x",
+      "COTTRELL.diffusionFlux_formula",
+      "COTTRELL.current_pos",
+      "COTTRELL.hasDerivAt_diffusionArgument_t",
+      "COTTRELL.hasDerivAt_interiorProfile_t",
+      "COTTRELL.hasDerivAt_profile_t",
+      "COTTRELL.hasDerivAt_profile_xx",
+      "COTTRELL.integral_rpow_neg_half",
+      "COTTRELL.current_eq_constantK_mul_rpow"
+    ],
+    "nontriviality_checks": [
+      "COTTRELL.witness_bundle",
+      "COTTRELL.witness_current_at_one",
+      "COTTRELL.witness_current_mul_sqrt_time",
+      "COTTRELL.witness_charge_at_one",
+      "COTTRELL.witness_surface_zero",
+      "COTTRELL.witness_current_decay"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "COTTRELL.cottrell_equation",
+    "COTTRELL.profile_heat_equation",
+    "COTTRELL.surface_gradient_formula",
+    "COTTRELL.current_formula",
+    "COTTRELL.current_mul_sqrt_time",
+    "COTTRELL.charge_formula",
+    "COTTRELL.current_antitone",
+    "COTTRELL.erf_tendsto_atTop",
+    "COTTRELL.diffusionFlux_formula"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "COTTRELL.erf",
+        "signature": "(z : ℝ) : ℝ",
+        "role_zh": "按卡片积分定义误差函数：`erf z = 2 / √π * ∫_0^z exp(-s^2) ds`。",
+        "role_en": "Defines the error function by the card's integral formula: `erf z = 2 / √π * ∫_0^z exp(-s^2) ds`.",
+        "assumption_ids": [],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless."
+      },
+      {
+        "name": "COTTRELL.erfDeriv",
+        "signature": "(z : ℝ) : ℝ",
+        "role_zh": "误差函数的逐点导数表达式 `2 / √π * exp(-z^2)`，用于 `erf` 的导数与热方程证明。",
+        "role_en": "Pointwise derivative expression `2 / √π * exp(-z^2)` for `erf`, used in the derivative and heat-equation proofs.",
+        "assumption_ids": [],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless."
+      },
+      {
+        "name": "COTTRELL.CottrellModel",
+        "signature": "structure CottrellModel where constants : PhysicalConstants; n A cb D : ℝ; n_pos A_pos cb_pos D_pos : 0 < ...; convention : QuantityConvention",
+        "role_zh": "平面半无限扩散受限电势阶跃模型数据：电子数 `n>0`（无量纲）、面积 `A>0`、体相浓度 `c_b>0`、扩散系数 `D>0`，以及 kernel 的 `PhysicalConstants`。正性条件为显式字段。",
+        "role_en": "Data of the planar semi-infinite diffusion-limited potential-step model: electron number `n>0` (dimensionless), area `A>0`, bulk concentration `c_b>0`, diffusion coefficient `D>0`, and the kernel `PhysicalConstants`. Positivity conditions are explicit fields.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "相干 SI：`A` 以 $\\mathrm{m^2}$、`cb` 以 $\\mathrm{mol\\,m^{-3}}$、`D` 以 $\\mathrm{m^2\\,s^{-1}}$、`n` 无量纲、`constants.F` 以 $\\mathrm{C\\,mol^{-1}}$ 计。",
+        "units_en": "Coherent SI: `A` in $\\mathrm{m^2}$, `cb` in $\\mathrm{mol\\,m^{-3}}$, `D` in $\\mathrm{m^2\\,s^{-1}}$, `n` dimensionless, and `constants.F` in $\\mathrm{C\\,mol^{-1}}$."
+      },
+      {
+        "name": "COTTRELL.CottrellModel.diffusionArgument",
+        "signature": "(M : CottrellModel) (x t : ℝ) : ℝ",
+        "role_zh": "无量纲相似变量 `u = x / (2 √(D t))`。",
+        "role_en": "Dimensionless similarity variable `u = x / (2 √(D t))`.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless."
+      },
+      {
+        "name": "COTTRELL.CottrellModel.interiorProfile",
+        "signature": "(M : CottrellModel) (x t : ℝ) : ℝ",
+        "role_zh": "`t` 分支下的浓度相似解 `c(x,t) = c_b erf(x / (2 √(D t)))`。",
+        "role_en": "Concentration similarity solution on the `t` branch: `c(x,t) = c_b erf(x / (2 √(D t)))`.",
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "units_zh": "浓度，$\\mathrm{mol\\,m^{-3}}$。",
+        "units_en": "Concentration, $\\mathrm{mol\\,m^{-3}}$."
+      },
+      {
+        "name": "COTTRELL.CottrellModel.profile",
+        "signature": "(M : CottrellModel) (x t : ℝ) : ℝ",
+        "role_zh": "完整浓度剖面：`t=0` 时取初始条件（`x>0` 为 `c_b`，`(0,0)` 取 0），`t>0` 时为 `interiorProfile`。",
+        "role_en": "Full concentration profile: at `t=0` it realizes the initial condition (`c_b` for `x>0`, `0` at `(0,0)`), and for `t>0` it equals `interiorProfile`.",
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "units_zh": "浓度，$\\mathrm{mol\\,m^{-3}}$。",
+        "units_en": "Concentration, $\\mathrm{mol\\,m^{-3}}$."
+      },
+      {
+        "name": "COTTRELL.CottrellModel.surfaceGradient",
+        "signature": "(M : CottrellModel) (t : ℝ) : ℝ",
+        "role_zh": "电极表面浓度梯度 `(∂c/∂x)_{x=0} = deriv (fun x => profile x t) 0`。",
+        "role_en": "Surface concentration gradient `(∂c/∂x)_{x=0} = deriv (fun x => profile x t) 0`.",
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "units_zh": "$\\mathrm{mol\\,m^{-4}}$。",
+        "units_en": "$\\mathrm{mol\\,m^{-4}}$."
+      },
+      {
+        "name": "COTTRELL.CottrellModel.diffusionFlux",
+        "signature": "(M : CottrellModel) (t : ℝ) : ℝ",
+        "role_zh": "表面扩散通量大小 `D (∂c/∂x)_{x=0}`。",
+        "role_en": "Surface diffusional flux magnitude `D (∂c/∂x)_{x=0}`.",
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "units_zh": "$\\mathrm{mol\\,m^{-2}\\,s^{-1}}$。",
+        "units_en": "$\\mathrm{mol\\,m^{-2}\\,s^{-1}}$."
+      },
+      {
+        "name": "COTTRELL.CottrellModel.current",
+        "signature": "(M : CottrellModel) (t : ℝ) : ℝ",
+        "role_zh": "Faraday 电流大小 `i(t) = n F A D (∂c/∂x)_{x=0}`。",
+        "role_en": "Faradaic current magnitude `i(t) = n F A D (∂c/∂x)_{x=0}`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "units_zh": "电流，$\\mathrm{A} = \\mathrm{C\\,s^{-1}}$。",
+        "units_en": "Current, $\\mathrm{A} = \\mathrm{C\\,s^{-1}}$."
+      },
+      {
+        "name": "COTTRELL.CottrellModel.charge",
+        "signature": "(M : CottrellModel) (t : ℝ) : ℝ",
+        "role_zh": "累积 Faraday 电荷 `Q(t) = ∫_0^t i(τ) dτ`（区间积分）。",
+        "role_en": "Accumulated faradaic charge `Q(t) = ∫_0^t i(τ) dτ` (interval integral).",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "units_zh": "电荷，$\\mathrm{C}$。",
+        "units_en": "Charge, $\\mathrm{C}$."
+      },
+      {
+        "name": "COTTRELL.CottrellModel.constantK",
+        "signature": "(M : CottrellModel) : ℝ",
+        "role_zh": "常数 `n F A c_b √(D/π)`，等于 `i(t) √t`。",
+        "role_en": "Constant `n F A c_b √(D/π)`, equal to `i(t) √t`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "$\\mathrm{C\\,s^{-1/2}}$。",
+        "units_en": "$\\mathrm{C\\,s^{-1/2}}$."
+      },
+      {
+        "name": "COTTRELL.witnessConstants",
+        "signature": "ChemLean.Kernel.PhysicalConstants",
+        "role_zh": "具体见证用正常数 `PhysicalConstants`（`F=1`，其余正性字段取 1），用于非空性检验。",
+        "role_en": "Concrete positive `PhysicalConstants` for the witness (`F=1`, other positivity fields set to 1), used for the non-vacuity check.",
+        "assumption_ids": [],
+        "units_zh": "无关（形式见证）；`F` 数值为 1。",
+        "units_en": "Not physical (formal witness); `F` has value 1."
+      },
+      {
+        "name": "COTTRELL.witnessModel",
+        "signature": "CottrellModel",
+        "role_zh": "单位参数见证模型：`n=A=c_b=D=1` 且 `F=1`。",
+        "role_en": "Unit-parameter witness model: `n=A=c_b=D=1` and `F=1`.",
+        "assumption_ids": [],
+        "units_zh": "相干 SI，数值均为 1。",
+        "units_en": "Coherent SI, all numerical values equal to 1."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "COTTRELL.cottrell_equation",
+        "signature": "(M : CottrellModel) {x t : ℝ} (hx : 0 ≤ x) (ht : 0 < t) : profile 0 t = 0 ∧ (0 < x → profile x 0 = cb) ∧ Tendsto (fun ξ => profile ξ t) atTop (𝓝 cb) ∧ deriv (fun τ => profile x τ) t = D * deriv (fun ξ => deriv (fun η => profile η t) ξ) x ∧ surfaceGradient t = cb / √(π D t) ∧ current t = n F A cb √(D/(π t)) ∧ current t * √t = constantK ∧ charge t = 2 n F A cb √(D t / π)",
+        "proof_type_zh": "定理：组合误差函数微积分（FTC 与半直线高斯积分）、相似剖面边界/初值/远场条件、二阶导数热方程恒等式、表面梯度计算，以及利用 `∫_0^t τ^{-1/2} dτ = 2√t` 的累积电荷计算。",
+        "proof_type_en": "Theorem: combines error-function calculus (FTC and the half-line Gaussian integral), the boundary/initial/far-field conditions of the similarity profile, the second-derivative heat-equation identity, the surface-gradient computation, and the accumulated-charge computation using `∫_0^t τ^{-1/2} dτ = 2√t`.",
+        "explicit_assumptions_zh": [
+          "`M : CottrellModel` 为平面半无限扩散模型，显式携带 `n>0`、`A>0`、`c_b>0`、`D>0` 和 kernel `PhysicalConstants`。",
+          "空间位置 `x ≥ 0`，时间 `t > 0`。",
+          "理想电势阶跃与无限快表面反应由边界条件 `profile 0 t = 0`（`t>0`）、初值 `profile x 0 = c_b`（`x>0`）及远场 `profile x t → c_b`（`x→∞`）编码。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : CottrellModel` is the planar semi-infinite diffusion model with explicit `n>0`, `A>0`, `c_b>0`, `D>0`, and the kernel `PhysicalConstants`.",
+          "Spatial position `x ≥ 0` and time `t > 0`.",
+          "The ideal potential step and infinitely fast surface reaction are encoded by the boundary condition `profile 0 t = 0` (`t>0`), the initial condition `profile x 0 = c_b` (`x>0`), and the far-field condition `profile x t → c_b` as `x→∞`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "COTTRELL.profile_heat_equation",
+        "signature": "(M : CottrellModel) {x t : ℝ} (hx : 0 ≤ x) (ht : 0 < t) : deriv (fun τ => profile x τ) t = D * deriv (fun ξ => deriv (fun η => profile η t) ξ) x",
+        "proof_type_zh": "定理：由 `hasDerivAt_profile_t` 与 `hasDerivAt_profile_xx` 分别计算 `∂_t c` 与 `∂_xx c`，再代入 `u = x/(2√(D t))` 和 `erf''(u) = -(4u/√π)e^{-u^2}` 化简得到两边相等。",
+        "proof_type_en": "Theorem: computes `∂_t c` and `∂_xx c` separately via `hasDerivAt_profile_t` and `hasDerivAt_profile_xx`, then substitutes `u = x/(2√(D t))` and `erf''(u) = -(4u/√π)e^{-u^2}` to show both sides coincide.",
+        "explicit_assumptions_zh": [
+          "`M : CottrellModel` 的模型参数，`x ≥ 0`，`t > 0`。"
+        ],
+        "explicit_assumptions_en": [
+          "The model parameters of `M : CottrellModel`, `x ≥ 0`, and `t > 0`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "COTTRELL.surface_gradient_formula",
+        "signature": "(M : CottrellModel) {t : ℝ} (ht : 0 < t) : surfaceGradient t = cb / √(π D t)",
+        "proof_type_zh": "定理：对 `profile` 关于 `x` 求导得 `c_b erf'(u)/(2√(D t))`，在 `x=0` 使用 `erf'(0)=2/√π` 并用平方根乘法化简。",
+        "proof_type_en": "Theorem: differentiates `profile` in `x` to get `c_b erf'(u)/(2√(D t))`, evaluates at `x=0` using `erf'(0)=2/√π`, and simplifies with the square-root product rule.",
+        "explicit_assumptions_zh": [
+          "`M : CottrellModel` 的模型参数，`t > 0`。"
+        ],
+        "explicit_assumptions_en": [
+          "The model parameters of `M : CottrellModel` and `t > 0`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "COTTRELL.current_formula",
+        "signature": "(M : CottrellModel) {t : ℝ} (ht : 0 < t) : current t = n F A cb √(D / (π t))",
+        "proof_type_zh": "定理：把 `current = n F A D * surfaceGradient` 与 `surface_gradient_formula` 代入，并用正平方根恒等式 `D/√(π D t) = √(D/(π t))` 化简。",
+        "proof_type_en": "Theorem: substitutes `current = n F A D * surfaceGradient` and `surface_gradient_formula`, and simplifies using the positive square-root identity `D/√(π D t) = √(D/(π t))`.",
+        "explicit_assumptions_zh": [
+          "`M : CottrellModel` 的模型参数，`t > 0`。"
+        ],
+        "explicit_assumptions_en": [
+          "The model parameters of `M : CottrellModel` and `t > 0`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "COTTRELL.current_mul_sqrt_time",
+        "signature": "(M : CottrellModel) {t : ℝ} (ht : 0 < t) : current t * √t = constantK",
+        "proof_type_zh": "定理：将 `current_formula` 乘以 `√t` 并用 `√(D/(π t)) * √t = √(D/π)` 化简为与时间无关的常数 `constantK`。",
+        "proof_type_en": "Theorem: multiplies `current_formula` by `√t` and uses `√(D/(π t)) * √t = √(D/π)` to reduce to the time-independent constant `constantK`.",
+        "explicit_assumptions_zh": [
+          "`M : CottrellModel` 的模型参数，`t > 0`。"
+        ],
+        "explicit_assumptions_en": [
+          "The model parameters of `M : CottrellModel` and `t > 0`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "COTTRELL.charge_formula",
+        "signature": "(M : CottrellModel) {t : ℝ} (ht : 0 < t) : charge t = 2 * n * F * A * cb * √(D * t / π)",
+        "proof_type_zh": "定理：在 `(0,t)` 上把 `current` 改写为 `constantK * τ^{-1/2}`，由区间积分同值性与 FTC-2 计算 `∫_0^t τ^{-1/2} dτ = 2√t`，再用 `√(D/π)√t = √(D t/π)` 化简。",
+        "proof_type_en": "Theorem: rewrites `current` on `(0,t)` as `constantK * τ^{-1/2}`, uses equality of interval integrals and FTC-2 to compute `∫_0^t τ^{-1/2} dτ = 2√t`, then simplifies with `√(D/π)√t = √(D t/π)`.",
+        "explicit_assumptions_zh": [
+          "`M : CottrellModel` 的模型参数，`t > 0`。"
+        ],
+        "explicit_assumptions_en": [
+          "The model parameters of `M : CottrellModel` and `t > 0`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "COTTRELL.current_antitone",
+        "signature": "(M : CottrellModel) {t₁ t₂ : ℝ} (h₁ : 0 < t₁) (h₁₂ : t₁ ≤ t₂) : current t₂ ≤ current t₁",
+        "proof_type_zh": "定理：由 `current_formula` 与 `√` 的单调性，结合 `t₁ ≤ t₂` 推出 `current` 随时间反单调衰减。",
+        "proof_type_en": "Theorem: combines `current_formula` with monotonicity of `√`, using `t₁ ≤ t₂` to show that `current` decays antitonically in time.",
+        "explicit_assumptions_zh": [
+          "`M : CottrellModel` 的模型参数，`0 < t₁ ≤ t₂`。"
+        ],
+        "explicit_assumptions_en": [
+          "The model parameters of `M : CottrellModel` and `0 < t₁ ≤ t₂`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement_zh": "平面半无限扩散模型：`c_b>0`、`D>0`，空间坐标 $x\\ge 0$，时间 $t>0$；解为扩散方程 $\\partial_t c=D\\partial_{xx}c$ 的平面相似解。",
+        "statement_en": "Planar semi-infinite diffusion model: `c_b>0`, `D>0`, spatial coordinate $x\\ge 0$, and time $t>0$; the solution is the planar similarity solution of the diffusion equation $\\partial_t c=D\\partial_{xx}c$.",
+        "source": "card"
+      },
+      {
+        "id": "A2",
+        "statement_zh": "`n` 为非负电子数（形式化为正实数 `n>0`，无量纲），`A` 为电极面积（形式化为正实数 `A>0`，单位 $\\mathrm{m^2}$）。",
+        "statement_en": "`n` is the electron number (formalized as a positive real `n>0`, dimensionless) and `A` is the electrode area (formalized as a positive real `A>0`, in $\\mathrm{m^2}$).",
+        "source": "gap"
+      },
+      {
+        "id": "A3",
+        "statement_zh": "Faraday 常量由 kernel 的 `ChemLean.Kernel.PhysicalConstants` 提供，`F>0`，单位 $\\mathrm{C\\,mol^{-1}}$。",
+        "statement_en": "The Faraday constant is supplied by the kernel `ChemLean.Kernel.PhysicalConstants`, with `F>0` in $\\mathrm{C\\,mol^{-1}}$.",
+        "source": "card"
+      },
+      {
+        "id": "A4",
+        "statement_zh": "理想电势阶跃且表面反应无限快：$c(0,t)=0$（$t>0$）、$c(x,0)=c_b$（$x>0$）、$x\\to\\infty$ 时 $c(x,t)\\to c_b$；误差函数按卡片积分定义。",
+        "statement_en": "Ideal potential step with infinitely fast surface reaction: $c(0,t)=0$ for $t>0$, $c(x,0)=c_b$ for $x>0$, and $c(x,t)\\to c_b$ as $x\\to\\infty$; the error function is defined by the card's integral formula.",
+        "source": "card"
+      }
+    ],
+    "units_conventions_zh": "采用相干 SI 单位：$x$ 以 $\\mathrm{m}$ 计，$t$ 以 $\\mathrm{s}$ 计，$c(x,t)$ 以 $\\mathrm{mol\\,m^{-3}}$ 计，$D$ 以 $\\mathrm{m^2\\,s^{-1}}$ 计，$A$ 以 $\\mathrm{m^2}$ 计，$F$ 以 $\\mathrm{C\\,mol^{-1}}$ 计，$n$ 无量纲，$i(t)$ 以 $\\mathrm{A}=\\mathrm{C\\,s^{-1}}$ 计，$Q(t)$ 以 $\\mathrm{C}$ 计。电流按卡片取大小（正量），$i(t)\\sqrt t$ 以 $\\mathrm{C\\,s^{-1/2}}$ 计。无热力学标准态/参考态；体相浓度 $c_b$ 为阶跃前均匀初值。",
+    "units_conventions_en": "Coherent SI units are used: $x$ in $\\mathrm{m}$, $t$ in $\\mathrm{s}$, $c(x,t)$ in $\\mathrm{mol\\,m^{-3}}$, $D$ in $\\mathrm{m^2\\,s^{-1}}$, $A$ in $\\mathrm{m^2}$, $F$ in $\\mathrm{C\\,mol^{-1}}$, $n$ dimensionless, $i(t)$ in $\\mathrm{A}=\\mathrm{C\\,s^{-1}}$, and $Q(t)$ in $\\mathrm{C}$. The current is taken as a positive magnitude as on the card, and $i(t)\\sqrt t$ is in $\\mathrm{C\\,s^{-1/2}}$. No thermodynamic standard/reference state is involved; the bulk concentration $c_b$ is the uniform pre-step initial value.",
+    "model_parameters": [
+      {
+        "name": "M",
+        "type": "COTTRELL.CottrellModel",
+        "constraint_zh": "平面半无限扩散模型，显式携带 `n>0`、`A>0`、`c_b>0`、`D>0` 和 kernel `PhysicalConstants`。",
+        "constraint_en": "Planar semi-infinite diffusion model explicitly carrying `n>0`, `A>0`, `c_b>0`, `D>0`, and the kernel `PhysicalConstants`."
+      },
+      {
+        "name": "constants",
+        "type": "ChemLean.Kernel.PhysicalConstants",
+        "constraint_zh": "提供正的 Faraday 常量 `F>0`（以及 kernel 的其余正性字段）。",
+        "constraint_en": "Supplies the positive Faraday constant `F>0` (and the remaining positivity fields of the kernel)."
+      },
+      {
+        "name": "n",
+        "type": "ℝ",
+        "constraint_zh": "无量纲电子数，显式约束 `n>0`；形式化为正实数。",
+        "constraint_en": "Dimensionless electron number with explicit constraint `n>0`; formalized as a positive real."
+      },
+      {
+        "name": "A",
+        "type": "ℝ",
+        "constraint_zh": "平面电极面积，显式约束 `A>0`，单位 $\\mathrm{m^2}$。",
+        "constraint_en": "Planar electrode area with explicit constraint `A>0`, in $\\mathrm{m^2}$."
+      },
+      {
+        "name": "cb",
+        "type": "ℝ",
+        "constraint_zh": "初始及远场体相浓度，显式约束 `c_b>0`，单位 $\\mathrm{mol\\,m^{-3}}$。",
+        "constraint_en": "Initial and far-field bulk concentration with explicit constraint `c_b>0`, in $\\mathrm{mol\\,m^{-3}}$."
+      },
+      {
+        "name": "D",
+        "type": "ℝ",
+        "constraint_zh": "恒定扩散系数，显式约束 `D>0`，单位 $\\mathrm{m^2\\,s^{-1}}$。",
+        "constraint_en": "Constant diffusion coefficient with explicit constraint `D>0`, in $\\mathrm{m^2\\,s^{-1}}$."
+      },
+      {
+        "name": "x",
+        "type": "ℝ",
+        "constraint_zh": "距离电极表面的空间坐标，主结果中显式约束 `x≥0`，单位 $\\mathrm{m}$。",
+        "constraint_en": "Spatial coordinate measured from the electrode surface, explicitly constrained by `x≥0` in main results, in $\\mathrm{m}$."
+      },
+      {
+        "name": "t",
+        "type": "ℝ",
+        "constraint_zh": "电势阶跃后的时间，显式约束 `t>0`，单位 $\\mathrm{s}$。",
+        "constraint_en": "Time after the potential step, explicitly constrained by `t>0`, in $\\mathrm{s}$."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_zh": "仅使用 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理、热方程、表面梯度、电流/电荷公式与具体见证运行 `#print axioms` 审计。",
+    "policy_en": "Only the three standard Lean axioms are used; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem, the heat equation, surface gradient, current/charge laws, and the concrete witness."
+  },
+  "self_check": {
+    "commands": [
+      "./build_all.sh",
+      "./check.sh CheckAxioms.lean"
+    ],
+    "status": "passed",
+    "passed": true,
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "summary_zh": "本地逐文件编译通过，无 `sorry`/`admit`/自定义公理；`#print axioms` 显示主定理、误差函数极限、热方程、表面梯度、电流与电荷公式、反单调性与具体见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+    "summary_en": "Local per-file compilation passed with no `sorry`/`admit`/custom axiom; `#print axioms` shows that the main theorem, error-function limit, heat equation, surface gradient, current and charge laws, antitone decay, and concrete witness depend only on `propext`, `Classical.choice`, and `Quot.sound`."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "opencode",
+    "harness_version": "unknown"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0"
+}
