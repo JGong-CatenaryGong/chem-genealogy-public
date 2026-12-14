@@ -1,0 +1,302 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片写出 `Q = ∫₀ᵗ I(τ) dτ`，但未声明电流在积分区间上可积。本工件在 `chargeOfCurrent_split` 中显式要求 `IntervalIntegrable I volume 0 t₁` 与 `IntervalIntegrable I volume t₁ t₂`，在 `chargeOfCurrent_nonneg` 中要求 `0 ≤ t` 与 `∀ τ ∈ Icc 0 t, 0 ≤ I τ`；常值电流与线性电流 `I(τ) = 2τ` 的情形分别由 `chargeOfCurrent_const` 与 `chargeOfCurrent_linear` 直接求值，不需要额外可积性假设。",
+      "description_en": "The card writes `Q = ∫₀ᵗ I(τ) dτ` without stating that the current is integrable on the integration interval. This artifact explicitly requires `IntervalIntegrable I volume 0 t₁` and `IntervalIntegrable I volume t₁ t₂` in `chargeOfCurrent_split`, and `0 ≤ t` together with `∀ τ ∈ Icc 0 t, 0 ≤ I τ` in `chargeOfCurrent_nonneg`; the constant-current and linear-current cases are evaluated directly by `chargeOfCurrent_const` and `chargeOfCurrent_linear` without extra integrability hypotheses.",
+      "affected_results": [
+        "FARADAY.chargeOfCurrent_split",
+        "FARADAY.chargeOfCurrent_nonneg",
+        "FARADAY.constant_current_amount",
+        "FARADAY.constant_current_mass"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片说“由电荷守恒和化学计量关系得 `n_j = Q/(νF)`”，但没有把这两条前提写成公式。本工件把它们显式化为 `ChargeConservation`（`Q = n_e F`）与 `ElectronStoichiometry`（`n_e = ν n_j`），并把摩尔质量关系 `MolarMassRelation`（`m_j = M_j n_j`）作为第三条显式前提；`amount_eq_iff_conservation` 证明闭式与这两条守恒前提严格等价，`FaradaicConversion` 把三条前提作为结构字段保留并由 `ofCharge` 实例化。",
+      "description_en": "The card says that “conservation of charge and stoichiometry gives `n_j = Q/(νF)`” but does not write those two premises as formulas. This artifact makes them explicit as `ChargeConservation` (`Q = n_e F`) and `ElectronStoichiometry` (`n_e = ν n_j`), with the molar-mass relation `MolarMassRelation` (`m_j = M_j n_j`) as a third explicit premise; `amount_eq_iff_conservation` proves that the closed form is equivalent to the two conservation premises, and `FaradaicConversion` keeps all three as structure fields instantiated by `ofCharge`.",
+      "affected_results": [
+        "FARADAY.faraday_laws",
+        "FARADAY.amount_law",
+        "FARADAY.mass_law",
+        "FARADAY.amount_eq_iff_conservation",
+        "FARADAY.FaradaicConversion.amount_eq",
+        "FARADAY.FaradaicConversion.mass_eq",
+        "FARADAY.FaradaicConversion.ofCharge_spec"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只说 `M_j` 是“以 `kg mol⁻¹` 计的摩尔质量”，未显式声明 `M_j > 0`。本工件在 `FaradaicChannel.M_pos` 中要求摩尔质量为正；该假设用于第二定律的质量比（分母非零）以及产物质量的正性与单调性结论。电子数 `ν > 0` 则是卡片显式给出的。",
+      "description_en": "The card only says that `M_j` is “a molar mass in `kg mol⁻¹`” and does not state `M_j > 0`. This artifact requires a positive molar mass in `FaradaicChannel.M_pos`; the hypothesis is used for the mass ratio of the second law (nonzero denominator) and for the positivity and monotonicity results about the product mass. The condition `ν > 0` is stated explicitly by the card.",
+      "affected_results": [
+        "FARADAY.second_law_equivalent_weight",
+        "FARADAY.second_law",
+        "FARADAY.massOfCharge_pos",
+        "FARADAY.massOfCharge_nonneg",
+        "FARADAY.massWithEfficiency_le_unit",
+        "FARADAY.witness_second_law"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片的“单位 Faraday 效率”未给出形式定义。本工件把它形式化为 `UnitFaradaicEfficiency`（`η = 1`），并把部分效率形式化为 `IsFaradaicEfficiency`（`0 ≤ η ≤ 1`）与 `amountWithEfficiency η Q = amountOfCharge (η Q)`；代数恒等式 `n_j = η Q/(νF)` 对任意 `η` 成立，而界 `0 ≤ η ≤ 1` 只在 `amountWithEfficiency_le_unit`、`massWithEfficiency_le_unit` 与 `partition_charge_conservation` 的非负性结论中被使用。",
+      "description_en": "The card's “unit faradaic efficiency” is not formally defined. This artifact formalizes it as `UnitFaradaicEfficiency` (`η = 1`) and the partial efficiency as `IsFaradaicEfficiency` (`0 ≤ η ≤ 1`) together with `amountWithEfficiency η Q = amountOfCharge (η Q)`; the algebraic identity `n_j = η Q/(νF)` holds for every `η`, while the bound `0 ≤ η ≤ 1` is used only in `amountWithEfficiency_le_unit`, `massWithEfficiency_le_unit` and the non-negativity part of `partition_charge_conservation`.",
+      "affected_results": [
+        "FARADAY.amountWithEfficiency_eq",
+        "FARADAY.amountWithEfficiency_unit",
+        "FARADAY.amountWithEfficiency_of_unit",
+        "FARADAY.amountWithEfficiency_le_unit",
+        "FARADAY.massWithEfficiency_le_unit",
+        "FARADAY.partition_charge_conservation"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片指出单通道形式排除未计量的电荷存储，电容充电、副反应与随时间变化的效率需要显式分配电荷。本工件以 `partition_charge_conservation`（`∑ i ∈ s, η i = 1`）形式化“显式分配”：各通道消耗的电荷 `ν_i F n_i` 之和恰为测量电荷 `Q`。随时间变化的效率 `η(t)`、双电层电容的电荷存储过程以及副反应动力学本身未被形式化。",
+      "description_en": "The card notes that the single-channel form excludes uncounted charge storage and that capacitive charging, side reactions and time-dependent efficiency require explicit charge partitioning. This artifact formalizes “explicit partitioning” by `partition_charge_conservation` (`∑ i ∈ s, η i = 1`): the charges `ν_i F n_i` consumed by the channels add up to the measured charge `Q`. Time-dependent efficiency `η(t)`, the charge-storage process of the double-layer capacitance and side-reaction kinetics are not formalized.",
+      "affected_results": [
+        "FARADAY.partition_charge_conservation",
+        "FARADAY.partition_two_channels",
+        "FARADAY.chargePartitionLaw_holds",
+        "FARADAY.witness_partition"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片给出 `F = N_A e`（`N_A` 为 Avogadro 常量，`e` 为元电荷），但未写出微观计数形式。本工件复用 kernel `PhysicalConstants.F_eq`（`F = NA * eCharge`），并另外给出微观路径 `amount_of_electron_count`：电荷量子化 `Q = N_e e`、电子计数 `N_e = ν N_j`、物质的量 `n_j = N_j / N_A`，三条假设显式列出并推出同一个 `n_j = Q/(νF)`。",
+      "description_en": "The card gives `F = N_A e` (with `N_A` Avogadro's constant and `e` the elementary charge) but does not write the microscopic counting form. This artifact reuses the kernel `PhysicalConstants.F_eq` (`F = NA * eCharge`) and additionally provides the microscopic route `amount_of_electron_count`: charge quantization `Q = N_e e`, electron counting `N_e = ν N_j` and amount of substance `n_j = N_j / N_A` are stated explicitly and yield the same `n_j = Q/(νF)`.",
+      "affected_results": [
+        "FARADAY.amount_of_electron_count",
+        "FARADAY.amountOfCharge_eq_avogadro",
+        "FARADAY.electronCountLaw_holds",
+        "FARADAY.witness_faraday_value"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "第二定律比较“分别在相同电荷 `Q` 和单位效率下形成”的不同产物，隐含两通道使用同一个 Faraday 常量。本工件把这一点显式化为假设 `ci.constants = cj.constants`（`second_law_equivalent_weight`）；若两通道常量不同，质量比会多出因子 `F_j / F_i`。",
+      "description_en": "The second law compares products “formed separately by the same charge `Q` at unit efficiency”, which implicitly requires the same Faraday constant for both channels. This artifact makes this explicit as the hypothesis `ci.constants = cj.constants` (`second_law_equivalent_weight`); with different constants the mass ratio would carry an extra factor `F_j / F_i`.",
+      "affected_results": [
+        "FARADAY.second_law_equivalent_weight",
+        "FARADAY.second_law",
+        "FARADAY.amountOfCharge_anti_stoich",
+        "FARADAY.equivalentWeightLaw_holds",
+        "FARADAY.witness_second_law"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片给出 SI 单位（`C`、`mol`、`kg`、`C mol⁻¹`、`kg mol⁻¹`）。本工件以实数表示各量并在 `FaradaicChannel.convention`（复用 kernel `QuantityConvention`）中记录符号与单位，量纲一致性由 `charge_dim_eq`、`faraday_dim_eq`、`amount_dim_eq`、`mass_dim_eq` 机械检查；本工件不执行单位换算。",
+      "description_en": "The card gives SI units (`C`, `mol`, `kg`, `C mol⁻¹`, `kg mol⁻¹`). This artifact represents the quantities as reals and records symbols and units in `FaradaicChannel.convention` (reusing the kernel `QuantityConvention`), with dimensional consistency checked mechanically by `charge_dim_eq`, `faraday_dim_eq`, `amount_dim_eq` and `mass_dim_eq`; no unit conversion is performed.",
+      "affected_results": [
+        "FARADAY.molarMassDim",
+        "FARADAY.FaradaicChannel",
+        "FARADAY.chargeOfCurrent",
+        "FARADAY.witnessCopper",
+        "FARADAY.witnessSilver"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "FARADAY.faraday_laws",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`hcharge : ChargeConservation c Q n_e`，即 `Q = n_e * c.faraday`：电荷守恒（A5）",
+      "`hstoich : ElectronStoichiometry c n_e n_j`，即 `n_e = c.ν * n_j`：每化学式单位产物需 `ν > 0` 个电子，电子化学计量固定（A1、A6）",
+      "`hmass : MolarMassRelation c n_j m_j`，即 `m_j = c.M * n_j`：摩尔质量定义，`M_j` 以 `kg mol⁻¹` 计（A7、A11）",
+      "`c.ν_pos : 0 < c.ν` 与 `c.constants.F_pos : 0 < c.constants.F`：分母 `ν F` 非零（A1、A2）",
+      "单位 Faraday 效率：该电荷全部进入本通道（A4）"
+    ],
+    "assumptions_en": [
+      "`hcharge : ChargeConservation c Q n_e`, i.e. `Q = n_e * c.faraday`: conservation of charge (A5)",
+      "`hstoich : ElectronStoichiometry c n_e n_j`, i.e. `n_e = c.ν * n_j`: `ν > 0` electrons per formula unit of product, fixed electron stoichiometry (A1, A6)",
+      "`hmass : MolarMassRelation c n_j m_j`, i.e. `m_j = c.M * n_j`: definition of the molar mass, with `M_j` in `kg mol⁻¹` (A7, A11)",
+      "`c.ν_pos : 0 < c.ν` and `c.constants.F_pos : 0 < c.constants.F`: the denominator `ν F` is nonzero (A1, A2)",
+      "Unit faradaic efficiency: the whole charge enters this channel (A4)"
+    ],
+    "summary_zh": "主定理 `FARADAY.faraday_laws` 证明：对任意 Faraday 半反应通道 `c`，只要电荷守恒 `Q = n_e F`、电子化学计量 `n_e = ν n_j` 与摩尔质量关系 `m_j = M_j n_j` 成立，就有 $n_j=Q/(\\nu F)$（摩尔）与 $m_j=M_jQ/(\\nu F)$（千克）。证明把两条守恒前提合并为 `Q = ν n_j F`，再用 `eq_div_iff`（`ν F ≠ 0`，由 `ν_pos` 与 kernel 的 `F_pos` 得到）消去分母并由 `ring` 收尾。配套的 `amount_eq_iff_conservation` 证明该闭式与两条守恒前提严格等价，`charge_matter_equivalence` 与 `mass_charge_equivalence` 给出不含量词的电荷-物质当量形式。",
+    "summary_en": "The primary theorem `FARADAY.faraday_laws` proves that for every faradaic half-reaction channel `c`, charge conservation `Q = n_e F`, electron stoichiometry `n_e = ν n_j` and the molar-mass relation `m_j = M_j n_j` imply $n_j=Q/(\\nu F)$ in moles and $m_j=M_jQ/(\\nu F)$ in kilograms. The proof combines the two conservation premises into `Q = ν n_j F`, clears the denominator with `eq_div_iff` (`ν F ≠ 0` from `ν_pos` and the kernel `F_pos`) and finishes with `ring`. The companion `amount_eq_iff_conservation` proves that the closed form is equivalent to the two conservation premises, while `charge_matter_equivalence` and `mass_charge_equivalence` give the quantifier-free charge–matter equivalences."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对一个每生成一化学式单位产物 $j$ 需转移 $\\nu>0$ 个电子的电极半反应，令 $\\nu$ 无量纲，$F=N_Ae$ 为以 $\\mathrm{C\\,mol^{-1}}$ 计的 Faraday 常量，其中 $N_A$ 为 Avogadro 常量，$e$ 为元电荷。",
+      "card_statement_en": "For an electrode half-reaction in which $\\nu>0$ electrons are transferred per formula unit of product $j$, let $\\nu$ be dimensionless, $F=N_Ae$ the Faraday constant in $\\mathrm{C\\,mol^{-1}}$, with $N_A$ Avogadro's constant and $e$ the elementary charge.",
+      "lean_declaration": "FARADAY.FaradaicChannel",
+      "mapping_zh": "`FARADAY.FaradaicChannel` 的字段 `ν`/`ν_pos` 承载 `ν > 0`（无量纲），字段 `constants : PhysicalConstants` 承载 kernel 常量，`FaradaicChannel.faraday_eq` 给出 `F = N_A e`；`witnessCopper`、`witnessSilver` 给出具体通道。",
+      "mapping_en": "The fields `ν`/`ν_pos` of `FARADAY.FaradaicChannel` carry `ν > 0` (dimensionless), the field `constants : PhysicalConstants` carries the kernel constants, and `FaradaicChannel.faraday_eq` gives `F = N_A e`; `witnessCopper` and `witnessSilver` provide concrete channels."
+    },
+    {
+      "card_statement_zh": "$Q=\\int_0^tI(\\tau)d\\tau$ 为通过该半反应的正电荷量，单位为库仑。",
+      "card_statement_en": "$Q=\\int_0^tI(\\tau)d\\tau$ the positive charge transferred through that half-reaction in coulombs.",
+      "lean_declaration": "FARADAY.chargeOfCurrent",
+      "mapping_zh": "`FARADAY.chargeOfCurrent I t := ∫ τ in (0 : ℝ)..t, I τ`；正性由 `FaradaicConversion.Q_pos` 承载，`chargeOfCurrent_nonneg` 把非负电流与非负时间转为 `Q ≥ 0`。",
+      "mapping_en": "`FARADAY.chargeOfCurrent I t := ∫ τ in (0 : ℝ)..t, I τ`; positivity is carried by `FaradaicConversion.Q_pos`, and `chargeOfCurrent_nonneg` turns a non-negative current and non-negative time into `Q ≥ 0`."
+    },
+    {
+      "card_statement_zh": "在该通道具有单位 Faraday 效率时，由电荷守恒和化学计量关系得 $n_j=Q/(\\nu F)$（摩尔）及 $m_j=M_jQ/(\\nu F)$（千克），其中 $M_j$ 为以 $\\mathrm{kg\\,mol^{-1}}$ 计的摩尔质量。",
+      "card_statement_en": "With unit faradaic efficiency for this channel, conservation of charge and stoichiometry gives $n_j=Q/(\\nu F)$ in moles and $m_j=M_jQ/(\\nu F)$ in kilograms, where $M_j$ is molar mass in $\\mathrm{kg\\,mol^{-1}}$.",
+      "lean_declaration": "FARADAY.faraday_laws",
+      "mapping_zh": "主定理 `FARADAY.faraday_laws` 由 `ChargeConservation`（`Q = n_e F`）、`ElectronStoichiometry`（`n_e = ν n_j`）与 `MolarMassRelation`（`m_j = M_j n_j`）推出两个闭式；`amount_eq_iff_conservation` 给出闭式与守恒前提的等价性。",
+      "mapping_en": "The primary theorem `FARADAY.faraday_laws` derives both closed forms from `ChargeConservation` (`Q = n_e F`), `ElectronStoichiometry` (`n_e = ν n_j`) and `MolarMassRelation` (`m_j = M_j n_j`); `amount_eq_iff_conservation` gives the equivalence between the closed form and the conservation premises."
+    },
+    {
+      "card_statement_zh": "恒电流 $I$ 下 $Q=It$ 且 $n_j=It/(\\nu F)$。",
+      "card_statement_en": "For constant current $I$, $Q=It$ and $n_j=It/(\\nu F)$.",
+      "lean_declaration": "FARADAY.constant_current_amount",
+      "mapping_zh": "`FARADAY.chargeOfCurrent_const` 证明 `chargeOfCurrent (fun _ => I) t = I * t`，`FARADAY.constant_current_amount` 与 `FARADAY.constant_current_mass` 给出 `n_j = I t / (ν F)` 与 `m_j = M_j I t / (ν F)`。",
+      "mapping_en": "`FARADAY.chargeOfCurrent_const` proves `chargeOfCurrent (fun _ => I) t = I * t`, and `FARADAY.constant_current_amount` and `FARADAY.constant_current_mass` give `n_j = I t / (ν F)` and `m_j = M_j I t / (ν F)`."
+    },
+    {
+      "card_statement_zh": "不同产物分别在相同电荷 $Q$ 和单位效率下形成时，$m_i/m_j=(M_i/\\nu_i)/(M_j/\\nu_j)$，这就是第二定律的化学当量形式。",
+      "card_statement_en": "For different products formed separately by the same charge $Q$ at unit efficiency, $m_i/m_j=(M_i/\\nu_i)/(M_j/\\nu_j)$, which is the equivalent-weight form of the second law.",
+      "lean_declaration": "FARADAY.second_law_equivalent_weight",
+      "mapping_zh": "`FARADAY.second_law_equivalent_weight` 对 `ci.constants = cj.constants` 与 `0 < Q` 证明质量比等于化学当量 `M / ν` 之比；`FARADAY.second_law` 是对显式给出 `m_i`、`m_j` 的同一结论，`witness_second_law` 在铜/银通道上实例化。",
+      "mapping_en": "`FARADAY.second_law_equivalent_weight` proves for `ci.constants = cj.constants` and `0 < Q` that the mass ratio equals the ratio of the equivalent weights `M / ν`; `FARADAY.second_law` is the same conclusion for explicitly given `m_i` and `m_j`, and `witness_second_law` instantiates it on the copper/silver channels."
+    },
+    {
+      "card_statement_zh": "若总测量电荷中只有分数 $\\eta_j$ 进入通道 $j$，则以 $\\eta_jQ$ 替代 $Q$，其中 $0\\le\\eta_j\\le1$。",
+      "card_statement_en": "If only a fraction $\\eta_j$ of total measured charge goes to channel $j$, replace $Q$ by $\\eta_jQ$ with $0\\le\\eta_j\\le1$.",
+      "lean_declaration": "FARADAY.amountWithEfficiency_eq",
+      "mapping_zh": "`FARADAY.amountWithEfficiency` 按定义以 `η * Q` 替代 `Q`；`amountWithEfficiency_eq` 给出 `η Q / (ν F)`，`amountWithEfficiency_le_unit` 与 `massWithEfficiency_le_unit` 使用 `0 ≤ η ≤ 1`，`amountWithEfficiency_unit` 说明 `η = 1` 回到未修正公式。",
+      "mapping_en": "`FARADAY.amountWithEfficiency` replaces `Q` by `η * Q` by definition; `amountWithEfficiency_eq` gives `η Q / (ν F)`, `amountWithEfficiency_le_unit` and `massWithEfficiency_le_unit` use `0 ≤ η ≤ 1`, and `amountWithEfficiency_unit` shows that `η = 1` recovers the unmodified formula."
+    },
+    {
+      "card_statement_zh": "这些关系要求电子化学计量固定，单通道形式还排除未计量的电荷存储。电容充电、副反应和随时间变化的效率需要显式分配电荷，不能直接使用未修正的产物公式。",
+      "card_statement_en": "The relations assume fixed electron stoichiometry and no uncounted charge storage in the single-channel form. Capacitive charging, side reactions, and time-dependent efficiency require explicit charge partitioning rather than the unmodified product formula.",
+      "lean_declaration": "FARADAY.partition_charge_conservation",
+      "mapping_zh": "`FARADAY.ElectronStoichiometry` 承载“电子化学计量固定”；`FARADAY.partition_charge_conservation` 以 `∑ i ∈ s, η i = 1` 形式化显式电荷分配（各通道电荷之和为 `Q`），并由 `premise_gaps` 记录电容充电、副反应与随时间变化效率未被形式化。",
+      "mapping_en": "`FARADAY.ElectronStoichiometry` carries “fixed electron stoichiometry”; `FARADAY.partition_charge_conservation` formalizes explicit charge partitioning by `∑ i ∈ s, η i = 1` (the channel charges add up to `Q`), while `premise_gaps` records that capacitive charging, side reactions and time-dependent efficiency are not formalized."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "FARADAY.witness_faraday_laws",
+      "kind": "witness_instantiation",
+      "detail_zh": "在铜通道上给出满足主定理全部前提的具体数据（`Q = 2F`、`n_e = 2 mol`、`n_j = 1 mol`、`m_j = 63.5 g`），说明 `FARADAY.faraday_laws` 的假设可满足而非空真。",
+      "detail_en": "Provides concrete data satisfying all premises of the primary theorem on the copper channel (`Q = 2F`, `n_e = 2 mol`, `n_j = 1 mol`, `m_j = 63.5 g`), showing that the hypotheses of `FARADAY.faraday_laws` are satisfiable and the theorem is not vacuous."
+    },
+    {
+      "check": "FARADAY.witness_primary_instance",
+      "kind": "witness_instantiation",
+      "detail_zh": "对任意满足卡片前提的数据应用主定理，推出 `n_j = 1 mol`、`m_j = 63.5 g`；证明主定理确实给出数值结论，而不只是定义展开。",
+      "detail_en": "Applies the primary theorem to any data satisfying the card's premises and derives `n_j = 1 mol` and `m_j = 63.5 g`; this shows that the primary theorem yields numerical conclusions rather than a definitional unfolding."
+    },
+    {
+      "check": "FARADAY.witness_conversion_amount",
+      "kind": "witness_instantiation",
+      "detail_zh": "由 `FaradaicConversion.ofCharge` 实例化转换记录并得到 `n_j = 1 mol`，说明结构字段可被实例化，未隐藏额外前提。",
+      "detail_en": "Instantiates the conversion record with `FaradaicConversion.ofCharge` and obtains `n_j = 1 mol`, showing that the structure fields are instantiable and hide no extra premise."
+    },
+    {
+      "check": "FARADAY.witness_faraday_value",
+      "kind": "numeric_sanity_check",
+      "detail_zh": "由 SI 定义常量 `N_A = 6.02214076 × 10²³ mol⁻¹` 与 `e = 1.602176634 × 10⁻¹⁹ C` 机械验证 `F = 96485.3321233100184 C mol⁻¹`。",
+      "detail_en": "Mechanically verifies `F = 96485.3321233100184 C mol⁻¹` from the SI defining constants `N_A = 6.02214076 × 10²³ mol⁻¹` and `e = 1.602176634 × 10⁻¹⁹ C`."
+    },
+    {
+      "check": "FARADAY.witness_copper_amount",
+      "kind": "numeric_sanity_check",
+      "detail_zh": "两个 Faraday 电荷沉积 1 mol 铜（`ν = 2`），与 `witness_copper_mass`（63.5 g）一起检验第一定律的数值。",
+      "detail_en": "Two faradays of charge deposit 1 mol of copper (`ν = 2`); together with `witness_copper_mass` (63.5 g) this checks the numerical content of the first law."
+    },
+    {
+      "check": "FARADAY.witness_silver_amount",
+      "kind": "numeric_sanity_check",
+      "detail_zh": "一个 Faraday 电荷沉积 1 mol 银（`ν = 1`），与 `witness_silver_mass`（107.9 g）一起检验 `ν` 的作用。",
+      "detail_en": "One faraday of charge deposits 1 mol of silver (`ν = 1`); together with `witness_silver_mass` (107.9 g) this checks the role of `ν`."
+    },
+    {
+      "check": "FARADAY.witness_copper_const_current",
+      "kind": "witness_instantiation",
+      "detail_zh": "恒电流 `I = F`、时间 `t = 2` 时由电荷积分路线得到 `n_j = 1 mol`，检验 `Q = I t` 与 `n_j = I t / (ν F)`。",
+      "detail_en": "For the constant current `I = F` over `t = 2`, the charge-integral route gives `n_j = 1 mol`, checking `Q = I t` and `n_j = I t / (ν F)`."
+    },
+    {
+      "check": "FARADAY.witness_copper_linear_current",
+      "kind": "witness_instantiation",
+      "detail_zh": "非恒定电流 `I(τ) = 2τ`、时间 `t = 2` 时 `Q = t² = 4`，得到 `n_j = 2 / F`，检验微积分基本定理求值的电荷积分。",
+      "detail_en": "For the non-constant current `I(τ) = 2τ` over `t = 2`, `Q = t² = 4` and `n_j = 2 / F`, checking the charge integral evaluated by the fundamental theorem of calculus."
+    },
+    {
+      "check": "FARADAY.witness_second_law",
+      "kind": "witness_instantiation",
+      "detail_zh": "在铜/银通道上实例化第二定律；`witness_equivalent_weight_value` 给出化学当量之比 `635 / 2158`，`witness_equivalent_weight_ne_one` 说明该比值不为 1，第二定律不退化。",
+      "detail_en": "Instantiates the second law on the copper/silver channels; `witness_equivalent_weight_value` gives the equivalent-weight ratio `635 / 2158` and `witness_equivalent_weight_ne_one` shows that the ratio is not 1, so the second law is not degenerate."
+    },
+    {
+      "check": "FARADAY.witness_copper_half_efficiency",
+      "kind": "witness_instantiation",
+      "detail_zh": "半效率 `η = 1/2` 下两个 Faraday 电荷沉积 0.5 mol 铜；`witness_half_efficiency_le` 检验部分效率不超过单位效率。",
+      "detail_en": "At half efficiency `η = 1/2`, two faradays deposit 0.5 mol of copper; `witness_half_efficiency_le` checks that a partial efficiency does not exceed unit efficiency."
+    },
+    {
+      "check": "FARADAY.witness_partition",
+      "kind": "witness_instantiation",
+      "detail_zh": "把测量电荷在铜、银两通道间各分一半（`η = 1/2`），两通道消耗的电荷之和恰为 `Q`，检验显式电荷分配。",
+      "detail_en": "Splits the measured charge equally (`η = 1/2`) between the copper and silver channels; the charges consumed by the two channels add up to `Q`, checking explicit charge partitioning."
+    },
+    {
+      "check": "FARADAY.amount_eq_iff_conservation",
+      "kind": "non_definitional_proof",
+      "detail_zh": "主定理不是定义展开：`amountOfCharge` 由“电荷守恒 → 电子化学计量”两步构造，`amount_eq_iff_conservation` 需要构造 `n_e = ν n_j` 并用 `eq_div_iff` 双向验证，因此 `formalization_kind` 为 `substantive`。",
+      "detail_en": "The primary theorem is not a definitional unfolding: `amountOfCharge` is built from the two steps “charge conservation → electron stoichiometry”, and `amount_eq_iff_conservation` must construct `n_e = ν n_j` and verify both directions with `eq_div_iff`, so the `formalization_kind` is `substantive`."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "faradaic_charge_conversion",
+      "concept_zh": "Faraday 电荷-物质转换接口：半反应通道（每化学式单位产物的电子数 `ν > 0`、摩尔质量 `M > 0`、kernel `PhysicalConstants` 中的 `F = N_A e`）、电荷积分 `Q = ∫₀ᵗ I(τ) dτ`、单位效率与部分效率 `0 ≤ η ≤ 1` 下的产物量 `n_j = Q/(ν F)`、`m_j = M_j Q/(ν F)`、化学当量 `M/ν` 以及显式电荷分配 `∑ η = 1`。当前 kernel-1.0.0 的 `ChemLean.Kernel.Electrochem` 只有电池电势与 Gibbs 能（`ElectrochemicalCell.deltaG`）以及过电势接口（`OverpotentialInterface`），`ChemLean.Kernel.Stoichiometry` 只有反应系数与反应商，没有任何把电荷、Faraday 常量与电极产物量联系起来的接口；该概念在电解、库仑分析、电池理论容量、电镀与腐蚀等理论之间复用，故登记。本工件在 `FARADAY.FaradaicChannel`、`FARADAY.chargeOfCurrent`、`FARADAY.FaradaicConversion` 等本地定义中给出临时接口。",
+      "concept_en": "A faradaic charge–matter conversion interface: the half-reaction channel (electron number `ν > 0` per formula unit of product, molar mass `M > 0`, `F = N_A e` from the kernel `PhysicalConstants`), the charge integral `Q = ∫₀ᵗ I(τ) dτ`, the product amounts `n_j = Q/(ν F)` and `m_j = M_j Q/(ν F)` at unit and partial efficiency `0 ≤ η ≤ 1`, the equivalent weight `M/ν` and explicit charge partitioning `∑ η = 1`. The current kernel-1.0.0 `ChemLean.Kernel.Electrochem` only provides the cell potential and Gibbs energy (`ElectrochemicalCell.deltaG`) and the overpotential interface (`OverpotentialInterface`), while `ChemLean.Kernel.Stoichiometry` only provides reaction coefficients and reaction quotients; nothing connects charge, the Faraday constant and the amount of electrode product. The concept is reused across electrolysis, coulometry, theoretical battery capacity, electroplating and corrosion theories, hence this entry. This artifact provides the provisional interface in the local definitions `FARADAY.FaradaicChannel`, `FARADAY.chargeOfCurrent`, `FARADAY.FaradaicConversion` and related declarations.",
+      "signature": "FARADAY.FaradaicChannel (constants : PhysicalConstants) (ν : ℝ) (ν_pos : 0 < ν) (M : ℝ) (M_pos : 0 < M) (convention : QuantityConvention), FARADAY.FaradaicChannel.amountOfCharge (c : FaradaicChannel) (Q : ℝ) : ℝ, FARADAY.FaradaicChannel.massOfCharge (c : FaradaicChannel) (Q : ℝ) : ℝ, FARADAY.FaradaicChannel.equivalentWeight (c : FaradaicChannel) : ℝ, FARADAY.FaradaicChannel.amountWithEfficiency (c : FaradaicChannel) (η Q : ℝ) : ℝ, FARADAY.chargeOfCurrent (I : ℝ → ℝ) (t : ℝ) : ℝ, FARADAY.FaradaicConversion (c : FaradaicChannel)",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision_zh": "产物物质的量按卡片的两步物理过程构造（先 `n_e = Q / F`，再 `n_j = n_e / ν`），而不是直接定义为 `Q / (ν F)`；闭式由 `amountOfCharge_eq` 推出，使主定理不是定义展开。",
+      "decision_en": "The product amount is constructed by the card's two physical steps (first `n_e = Q / F`, then `n_j = n_e / ν`) rather than defined directly as `Q / (ν F)`; the closed form is derived in `amountOfCharge_eq`, so the primary theorem is not a definitional unfolding."
+    },
+    {
+      "decision_zh": "Faraday 常量复用 kernel `PhysicalConstants`（`F`、`NA`、`eCharge` 与 `F_eq : F = NA * eCharge`），不重写常量；单位与符号约定复用 kernel `QuantityConvention`。",
+      "decision_en": "The Faraday constant reuses the kernel `PhysicalConstants` (`F`, `NA`, `eCharge` and `F_eq : F = NA * eCharge`) without redefining constants; the unit and symbol convention reuses the kernel `QuantityConvention`."
+    },
+    {
+      "decision_zh": "`ν` 取正实数（卡片只要求 `ν > 0` 且无量纲），不加强为自然数；`M_j` 取正实数并在 `premise_gaps` 中登记。",
+      "decision_en": "`ν` is taken as a positive real (the card only requires `ν > 0` and dimensionlessness) and is not strengthened to a natural number; `M_j` is taken as a positive real and registered in `premise_gaps`."
+    },
+    {
+      "decision_zh": "电荷 `Q` 以 `chargeOfCurrent I t := ∫ τ in 0..t, I τ` 定义（Mathlib 区间积分），恒电流与线性电流分别由 `intervalIntegral.integral_const` 与微积分基本定理求值。",
+      "decision_en": "The charge `Q` is defined as `chargeOfCurrent I t := ∫ τ in 0..t, I τ` (Mathlib interval integral); the constant-current and linear-current cases are evaluated by `intervalIntegral.integral_const` and the fundamental theorem of calculus."
+    },
+    {
+      "decision_zh": "卡片的“单通道形式排除未计量的电荷存储”以显式电荷分配 `∑ i ∈ s, η i = 1` 形式化；电容充电与副反应的动力学过程本身不形式化。",
+      "decision_en": "The card's “single-channel form excludes uncounted charge storage” is formalized by explicit charge partitioning `∑ i ∈ s, η i = 1`; the dynamics of capacitive charging and side reactions are not formalized."
+    }
+  ],
+  "units_conventions_zh": "全部量取 SI 单位并以实数表示：电荷 `Q` 以 `C` 计，电流 `I` 以 `A` 计，时间 `t` 以 `s` 计，Faraday 常量 `F` 以 `C mol⁻¹` 计，摩尔质量 `M_j` 以 `kg mol⁻¹` 计，物质的量 `n_j`、电子物质的量 `n_e` 以 `mol` 计，质量 `m_j` 以 `kg` 计，电子数 `ν` 与效率 `η_j` 无量纲。量纲一致性由 `charge_dim_eq`（`[Q] = I T`）、`faraday_dim_eq`（`[F] = [Q] N⁻¹`）、`amount_dim_eq`（`[n_j] = N`）与 `mass_dim_eq`（`[m_j] = M`）机械检查。本工件不做单位换算（例如 `g mol⁻¹` 与 `kg mol⁻¹` 需由使用者先行换算）。参考态约定：单通道形式对应单位 Faraday 效率、固定电子化学计量与无未计量的电荷存储，记录于 `FaradaicChannel.convention`（复用 kernel 的 `QuantityConvention`）；不引入 298.15 K / 1 bar 之类的热力学标准态。",
+  "units_conventions_en": "All quantities are real-valued in SI units: charge `Q` in `C`, current `I` in `A`, time `t` in `s`, the Faraday constant `F` in `C mol⁻¹`, molar mass `M_j` in `kg mol⁻¹`, the amounts `n_j` and `n_e` in `mol`, the mass `m_j` in `kg`, and the electron number `ν` and efficiency `η_j` dimensionless. Dimensional consistency is checked mechanically by `charge_dim_eq` (`[Q] = I T`), `faraday_dim_eq` (`[F] = [Q] N⁻¹`), `amount_dim_eq` (`[n_j] = N`) and `mass_dim_eq` (`[m_j] = M`). This artifact performs no unit conversion (for example `g mol⁻¹` versus `kg mol⁻¹` must be converted by the user). Reference-state convention: the single-channel form corresponds to unit faradaic efficiency, fixed electron stoichiometry and no uncounted charge storage, recorded in `FaradaicChannel.convention` (reusing the kernel `QuantityConvention`); no thermodynamic standard state such as 298.15 K / 1 bar is introduced.",
+  "limitations": [
+    {
+      "limitation_zh": "形式化限于固定化学计量的 Faraday 电极转换模型；随时间变化的效率、双电层电容的电荷存储过程与副反应动力学未被形式化。",
+      "limitation_en": "The formalization is restricted to the fixed-stoichiometry faradaic electrode-conversion model; time-dependent efficiency, the charge storage of the double-layer capacitance and side-reaction kinetics are not formalized."
+    },
+    {
+      "limitation_zh": "各量以实数表示并按 SI 单位解释，本工件不执行单位换算，也不验证具体电池或电极的实验数据。",
+      "limitation_en": "All quantities are real-valued and interpreted in SI units; this artifact performs no unit conversion and does not validate experimental data of any particular cell or electrode."
+    },
+    {
+      "limitation_zh": "`ν` 不要求为整数，电子数与效率均按实数处理；微观计数路径 `amount_of_electron_count` 以实数计数 `N_e`、`N_j` 为前提。",
+      "limitation_en": "`ν` is not required to be an integer, and electron numbers and efficiencies are treated as reals; the microscopic route `amount_of_electron_count` assumes real-valued counts `N_e` and `N_j`."
+    }
+  ]
+}
