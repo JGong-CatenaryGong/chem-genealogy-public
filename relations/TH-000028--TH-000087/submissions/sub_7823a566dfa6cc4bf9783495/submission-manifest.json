@@ -1,0 +1,280 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.2.2-rc.5",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "All public declarations were audited with `#print axioms` and depend only on [propext, Classical.choice, Quot.sound]; there is no sorry/admit/custom axiom/native_decide/unsafe and no umbrella `import Mathlib`.",
+    "audit_result_zh": "全部公开声明经 `#print axioms` 审计仅依赖 [propext, Classical.choice, Quot.sound]；无 sorry/admit/自定义 axiom/native_decide/unsafe，且未使用 `import Mathlib` 全量导入。",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "native_decide",
+      "unsafe",
+      "custom axiom",
+      "import Mathlib"
+    ]
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "`ChemRelation.transferEfficiency_eq_forsterProfile`, `ChemRelation.modelEfficiency_eq_forsterProfile`, `ChemRelation.modelIntensity_zero_eq_fcProfile` (all `rfl`)",
+      "id": "B1",
+      "source": "relation_mapping (`ChemRelation.forsterRatio`, `forsterProfile`, `fcProfile`)",
+      "statement_en": "The symbol mapping is definitional: $q:=\\mathtt{forsterRatio}\\,R\\,R_0=R/R_0$, the left profile $\\mathtt{forsterProfile}:=\\mathtt{Forster.ratioEfficiency}$, the right profile $\\mathtt{fcProfile}:=\\mathtt{FCPOIS.fcIntensity}\\;\\cdot\\;0$.",
+      "statement_zh": "符号映射是定义性的：$q:=\\mathtt{forsterRatio}\\,R\\,R_0=R/R_0$，左剖面 $\\mathtt{forsterProfile}:=\\mathtt{Forster.ratioEfficiency}$，右剖面 $\\mathtt{fcProfile}:=\\mathtt{FCPOIS.fcIntensity}\\;\\cdot\\;0$。",
+      "status": "discharged"
+    },
+    {
+      "discharged_by": "`ChemRelation.bridgeS_identity_all`, `ChemRelation.bridgeS_identity`",
+      "id": "B2",
+      "source": "relation_bridge (`ChemRelation.bridgeS`)",
+      "statement_en": "The bridge map is definitional: $S(q):=\\mathtt{bridgeS}\\,q=\\log(1+q^6)$ and satisfies the bridge identity `fcProfile (bridgeS q) = forsterProfile q` for every real $q$.",
+      "statement_zh": "桥映射是定义性的：$S(q):=\\mathtt{bridgeS}\\,q=\\log(1+q^6)$，且满足桥恒等式 `fcProfile (bridgeS q) = forsterProfile q`（对一切实数 $q$）。",
+      "status": "discharged"
+    },
+    {
+      "discharged_by": "`ChemRelation.bridgeS_nonneg`, `ChemRelation.bridgeS_strictMono`, `ChemRelation.bridgeS_admissible`, `ChemRelation.bridgeIdentity_admissible`",
+      "id": "B3",
+      "source": "left_card A2 + right_card A3 + relation_bridge",
+      "statement_en": "Domain admissibility: the bridge always lands in the right card's probabilistic domain $S\\ge0$ and is strictly increasing on the left card's physical domain $q\\ge0$; it therefore matches both sides' nonnegative domains (left A2 / right A3).",
+      "statement_zh": "定义域可容许性：桥总落在右卡的概率定义域 $S\\ge0$ 内，并在左卡的物理定义域 $q\\ge0$ 上严格递增；因此它匹配双方各自的非负定义域（左 A2 / 右 A3）。",
+      "status": "discharged"
+    },
+    {
+      "discharged_by": "candidate-space restriction; premise gaps `PG-NO-PHYSICAL-BRIDGE`, `PG-CLOSED-FORM-ADOPTED`; no Lean theorem asserts a physical bridge",
+      "id": "B4",
+      "source": "both_cards (left card premise gap on the spectral overlap integral; right card scope: no spectral density/line shape/continuum)",
+      "statement_en": "The bridge is a **formal** reparameterization: it denotes no physical coupling constant, performs no unit conversion and does not claim that $R_0$ is determined by $S$. The physical object that would genuinely link FC vibrational weights to $R_0$ (acceptor absorption line shape → spectral overlap integral $J$ → $R_0^6$) exists on neither side, so the physical implication is `not_established` inside the declared interfaces and is recorded as premise gap `PG-NO-PHYSICAL-BRIDGE`.",
+      "statement_zh": "桥是**形式**重参数化：它不表示任何物理耦合常数，不做单位换算，也不声称 $R_0$ 由 $S$ 决定。把 FC 振动权重与 $R_0$ 真正联系起来的物理对象（受体吸收线形 → 光谱重叠积分 $J$ → $R_0^6$）在双方接口中都不存在，故物理蕴含在声明的接口内 `not_established`，记载为 premise gap `PG-NO-PHYSICAL-BRIDGE`。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`ChemRelation.bridge_forced`, `ChemRelation.bridge_iff`, `ChemRelation.no_affine_bridge`, `ChemRelation.bridgeS_lt_sixth_power`, `ChemRelation.bridgeS_log_growth`",
+      "id": "B5",
+      "source": "both_cards (the two closed forms)",
+      "statement_en": "Nonlinearity of the parameter identification: the bridge is forced and unique (any bridge equals $\\log(1+q^6)$ on $q\\ge0$), no affine bridge exists, and $S(q)<q^6$, $S(q)=O(\\log q)$.",
+      "statement_zh": "参数识别的非线性：桥是被迫且唯一的（任何桥在 $q\\ge0$ 上都等于 $\\log(1+q^6)$），不存在仿射桥，且 $S(q)<q^6$、$S(q)=O(\\log q)$。",
+      "status": "discharged"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Left: positive Förster radius $0<R_0$ (`Forster.ForsterModel.R0_pos`), physical donor–acceptor distance $0\\le R$ (left assumption A2), dimensionless efficiency.",
+      "Right: $m>0$, $\\omega>0$, $\\hbar=h/2\\pi>0$ (`FCPOIS.DisplacedEqualFrequencyModel.mass_pos`, `omega_pos`, `hbar_pos`), hence $S\\ge0$ (right assumption A3).",
+      "Bridge B2: $S(q)=\\log(1+q^6)$ is a total real-valued map; `ChemRelation.bridgeS_nonneg` proves it always lands in $S\\ge0$ and `ChemRelation.bridgeS_strictMono` proves it is strictly increasing on $q\\ge0$.",
+      "The comparison is between dimensionless scalars only: $q=R/R_0$ and $S$ are bare reals and no unit conversion is performed.",
+      "Kernel: both artifacts are based on kernel-1.0.0 (`ChemLean.Kernel`); the left interface uses the length/dimensionless tags of `ChemLean.Kernel.Dimensions`, the right one uses `ChemLean.Kernel.Units` and `PhysicalConstants`."
+    ],
+    "assumptions_zh": [
+      "左卡侧：Förster 半径为正 $0<R_0$（`Forster.ForsterModel.R0_pos`），供体—受体距离为物理距离 $0\\le R$（左卡 A2），效率为无量纲量。",
+      "右卡侧：$m>0$、$\\omega>0$，$\\hbar=h/2\\pi>0$（`FCPOIS.DisplacedEqualFrequencyModel.mass_pos`、`omega_pos`、`hbar_pos`），故 $S\\ge0$（右卡 A3）。",
+      "桥 B2：$S(q)=\\log(1+q^6)$ 是全定义的实值映射；`ChemRelation.bridgeS_nonneg` 证明它总落在 $S\\ge0$，`ChemRelation.bridgeS_strictMono` 证明它在 $q\\ge0$ 上严格递增。",
+      "比较只在无量纲标量上进行：$q=R/R_0$ 与 $S$ 都是纯实数，不做任何单位换算。",
+      "kernel：双方工件都基于 kernel-1.0.0（`ChemLean.Kernel`）；左接口用 `ChemLean.Kernel.Dimensions` 的长度/无量纲标签，右接口用 `ChemLean.Kernel.Units` 与 `PhysicalConstants`。"
+    ],
+    "description": "The candidate space is the class of **single-scalar profiles** of the two accepted formalizations, compared through the explicit real-valued map $S=\\log(1+q^6)$. Left: the Förster efficiency `Forster.transferEfficiency R R₀ = 1/(1+(R/R₀)^6)` and its dimensionless core `Forster.ratioEfficiency q = 1/(1+q^6)` (including the exact 50% point $E(R_0)=1/2$ at $q=1$, strict antitonicity and the $(0,1]$ bounds). Right: the Franck–Condon Poisson weights `FCPOIS.fcIntensity S v = e^{-S}S^v/v!` of the displaced equal-frequency harmonic model, their normalized law on $\\mathbb N$ (sum, mean, variance, generating function) and the bundled model `FCPOIS.DisplacedEqualFrequencyModel`. Comparison is made only between `forsterProfile` (= `Forster.ratioEfficiency`) and `fcProfile` (= `FCPOIS.fcIntensity · 0`), and between the bridged parameter $S=\\mathtt{bridgeS}\\,q$ and the right card's Huang–Rhys factor $S$.",
+    "description_en": "The candidate space is the class of **single-scalar profiles** of the two accepted formalizations, compared through the explicit real-valued map $S=\\log(1+q^6)$. Left: the Förster efficiency `Forster.transferEfficiency R R₀ = 1/(1+(R/R₀)^6)` and its dimensionless core `Forster.ratioEfficiency q = 1/(1+q^6)` (including the exact 50% point $E(R_0)=1/2$ at $q=1$, strict antitonicity and the $(0,1]$ bounds). Right: the Franck–Condon Poisson weights `FCPOIS.fcIntensity S v = e^{-S}S^v/v!` of the displaced equal-frequency harmonic model, their normalized law on $\\mathbb N$ (sum, mean, variance, generating function) and the bundled model `FCPOIS.DisplacedEqualFrequencyModel`. Comparison is made only between `forsterProfile` (= `Forster.ratioEfficiency`) and `fcProfile` (= `FCPOIS.fcIntensity · 0`), and between the bridged parameter $S=\\mathtt{bridgeS}\\,q$ and the right card's Huang–Rhys factor $S$.",
+    "description_zh": "候选空间 = 双方已接受形式化的**单标量剖面**，通过显式实值映射 $S=\\log(1+q^6)$ 比较。左侧：Förster 效率 `Forster.transferEfficiency R R₀ = 1/(1+(R/R₀)^6)` 及其无量纲核 `Forster.ratioEfficiency q = 1/(1+q^6)`（含 $q=1$ 即 $R=R_0$ 处恰为 $1/2$、严格反单调与 $(0,1]$ 界）；右侧：等频纯位移谐振模型的 Franck–Condon Poisson 权重 `FCPOIS.fcIntensity S v = e^{-S}S^v/v!`，其在 $\\mathbb N$ 上的归一化律（求和、均值、方差、生成函数）与打包模型 `FCPOIS.DisplacedEqualFrequencyModel`。比较只在 `forsterProfile`（= `Forster.ratioEfficiency`）与 `fcProfile`（= `FCPOIS.fcIntensity · 0`）之间、以及桥接参数 $S=\\mathtt{bridgeS}\\,q$ 与右卡 Huang–Rhys 因子 $S$ 之间进行。",
+    "exclusions_en": [
+      "No spectral overlap integral $J$, no dipole–dipole coupling, no orientation factor $\\kappa^2$, no emission or absorption spectrum is introduced: the physical object linking FC weights to $R_0$ exists on neither side.",
+      "No claim that FRET and FC describe the same physical process, and no claim that either theory entails the other.",
+      "No claim that $R_0$ is determined by $S$, or conversely.",
+      "No vibrational resolution of the FRET profile is claimed: only the $v=0$ slice of the FC law is compared; $v\\ge1$, the mean, the variance and the generating function have no FRET counterpart.",
+      "No multimode, Duschinsky rotation, different frequencies or anharmonicity (the right card's own scope restriction).",
+      "No temperature, Boltzmann populations, rotational structure, electronic degeneracy or continua.",
+      "No unit conversion; kernel dimension tags are used only by the left card's tagged interface, while the relation itself is at the level of bare reals.",
+      "No claim that $S(q)=\\log(1+q^6)$ is any physical coupling constant; it is a formal reparameterization."
+    ],
+    "exclusions_zh": [
+      "不引入光谱重叠积分 $J$、偶极—偶极耦合、取向因子 $\\kappa^2$、发射谱或吸收谱：把 FC 振动权重与 $R_0$ 联系起来的物理对象在双方接口中都不存在。",
+      "不声称 FRET 与 FC 描述同一物理过程，也不声称任一理论蕴含另一理论。",
+      "不声称 $R_0$ 由 $S$ 决定，或反过来源。",
+      "不对 FRET 剖面作振动分辨：只比较 FC 分布的 $v=0$ 切片；$v\\ge1$、均值、方差与生成函数没有 FRET 对应物。",
+      "不涉及多模、Duschinsky 转动、频率改变或非谐性（右卡自身的适用范围限制）。",
+      "不涉及温度、Boltzmann 布居、转动结构、电子简并或连续谱。",
+      "不做单位换算；kernel 量纲标签只用于左卡带量纲接口，关系本身是纯实数层面的。",
+      "不声称 $S(q)=\\log(1+q^6)$ 是任何物理耦合常数；它是形式重参数化。"
+    ]
+  },
+  "declarations": {
+    "boundary_and_exclusion": [
+      "ChemRelation.boundary_zero",
+      "ChemRelation.bridgeS_neg",
+      "ChemRelation.bridgeS_not_injective",
+      "ChemRelation.boundary_negative_ratio",
+      "ChemRelation.exclusion_natural_identification",
+      "ChemRelation.no_affine_bridge",
+      "ChemRelation.fcProfile_one_lt_forsterProfile_one",
+      "ChemRelation.forsterProfile_two_lt_fcProfile_two"
+    ],
+    "definitions": [
+      "ChemRelation.forsterRatio",
+      "ChemRelation.forsterProfile",
+      "ChemRelation.fcProfile",
+      "ChemRelation.bridgeS",
+      "ChemRelation.BridgeIdentity",
+      "ChemRelation.Admissible",
+      "ChemRelation.affineBridge",
+      "ChemRelation.AffineBridge"
+    ],
+    "main_theorems": [
+      "ChemRelation.Result",
+      "ChemRelation.witness_unit_ratio",
+      "ChemRelation.witness_double_ratio"
+    ],
+    "nontriviality_checks": [
+      "ChemRelation.witness_unit_ratio",
+      "ChemRelation.witness_double_ratio",
+      "ChemRelation.bridge_normalization"
+    ],
+    "supporting_theorems": [
+      "ChemRelation.transferEfficiency_eq_forsterProfile",
+      "ChemRelation.modelEfficiency_eq_forsterProfile",
+      "ChemRelation.modelIntensity_zero_eq_fcProfile",
+      "ChemRelation.forsterProfile_eq",
+      "ChemRelation.forsterProfile_pos",
+      "ChemRelation.forsterProfile_le_one",
+      "ChemRelation.forsterProfile_at_zero",
+      "ChemRelation.forsterProfile_at_one",
+      "ChemRelation.forsterProfile_at_two",
+      "ChemRelation.forsterProfile_strictAnti",
+      "ChemRelation.fcProfile_eq",
+      "ChemRelation.fcProfile_pos",
+      "ChemRelation.fcProfile_strictAnti",
+      "ChemRelation.fcProfile_le_one",
+      "ChemRelation.profiles_strictAnti",
+      "ChemRelation.bridgeS_zero",
+      "ChemRelation.bridgeS_one",
+      "ChemRelation.bridgeS_two",
+      "ChemRelation.bridgeS_nonneg",
+      "ChemRelation.bridgeS_strictMono",
+      "ChemRelation.bridgeS_admissible",
+      "ChemRelation.bridgeS_identity_all",
+      "ChemRelation.bridgeS_identity",
+      "ChemRelation.bridge_forced",
+      "ChemRelation.bridge_iff",
+      "ChemRelation.bridgeIdentity_admissible",
+      "ChemRelation.bridgeS_lt_sixth_power",
+      "ChemRelation.bridgeS_log_growth",
+      "ChemRelation.generating_at_zero",
+      "ChemRelation.bridge_on_model",
+      "ChemRelation.bridge_mean",
+      "ChemRelation.bridge_variance",
+      "ChemRelation.bridge_normalization",
+      "ChemRelation.fcProfile_one_lt_forsterProfile_one",
+      "ChemRelation.forsterProfile_two_lt_fcProfile_two",
+      "ChemRelation.bridgeS_one_lt_one",
+      "ChemRelation.bridgeS_one_ne_one",
+      "ChemRelation.no_affine_bridge",
+      "ChemRelation.witness_unit_ratio",
+      "ChemRelation.witness_double_ratio",
+      "ChemRelation.boundary_zero",
+      "ChemRelation.bridgeS_neg",
+      "ChemRelation.bridgeS_not_injective",
+      "ChemRelation.boundary_negative_ratio",
+      "ChemRelation.exclusion_natural_identification"
+    ]
+  },
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "declarations_used": [
+        "Forster.transferEfficiency",
+        "Forster.efficiency",
+        "Forster.ForsterModel",
+        "Forster.modelEfficiency",
+        "Forster.ratioEfficiency",
+        "Forster.transferEfficiency_eq_ratio",
+        "Forster.ratioEfficiency_pos",
+        "Forster.ratioEfficiency_le_one",
+        "Forster.ratioEfficiency_at_one",
+        "Forster.ratioEfficiency_strictAnti"
+      ],
+      "name_en": "Forster Resonance Energy Transfer",
+      "name_zh": "Förster 共振能量转移",
+      "submission_id": "sub_0c2125bf0220d6f5fb2da864",
+      "theory_no": "TH-000028",
+      "version": 3
+    },
+    "right": {
+      "declarations_used": [
+        "FCPOIS.fcIntensity",
+        "FCPOIS.fcIntensity_tsum_sum",
+        "FCPOIS.fcIntensity_generating",
+        "FCPOIS.fcIntensity_tsum_mean",
+        "FCPOIS.fcIntensity_tsum_variance",
+        "FCPOIS.DisplacedEqualFrequencyModel",
+        "FCPOIS.DisplacedEqualFrequencyModel.S",
+        "FCPOIS.DisplacedEqualFrequencyModel.intensity"
+      ],
+      "name_en": "Franck–Condon Factors and Huang–Rhys Poisson Distribution",
+      "name_zh": "Franck–Condon因子与Huang–Rhys Poisson分布",
+      "submission_id": "sub_04525a6ce697185b75ba959f",
+      "theory_no": "TH-000087",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    "Proofs/LeftInterface.lean — verbatim interface of TH-000028 v3 (submission sub_0c2125bf0220d6f5fb2da864); internal imports dropped, remaining imports hoisted",
+    "Proofs/RightInterface.lean — verbatim interface of TH-000087 v3 (submission sub_04525a6ce697185b75ba959f); internal imports dropped, remaining imports hoisted",
+    "ChemLean.Kernel.Dimensions (kernel-1.0.0, Dimension/Quantity)",
+    "ChemLean.Kernel.Units (kernel-1.0.0, PhysicalConstants/SIUnit)",
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_notes": {
+    "left_kernel_release": "kernel-1.0.0",
+    "note_en": "Both artifacts are based on kernel-1.0.0 (`ChemLean.Kernel`). The left interface imports `ChemLean.Kernel.Dimensions` (`Dimension.length`, `Dimension.dimensionless`, `Quantity`); the right interface imports `ChemLean.Kernel.Dimensions` and `ChemLean.Kernel.Units` (`PhysicalConstants`, `SIUnit`). There is no cross-major version and no mixing of same-name modules of different versions, so `kernel_compatibility` is `same`.",
+    "note_zh": "两侧工件均基于 kernel-1.0.0（`ChemLean.Kernel`）。左接口 import `ChemLean.Kernel.Dimensions`（`Dimension.length`、`Dimension.dimensionless`、`Quantity`）；右接口 import `ChemLean.Kernel.Dimensions` 与 `ChemLean.Kernel.Units`（`PhysicalConstants`、`SIUnit`）。无跨 major 版本、无同名不同版本模块混用，故 `kernel_compatibility` 为 `same`。",
+    "right_kernel_release": "kernel-1.0.0"
+  },
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "relation_kind": "mathematicalCoincidence",
+  "self_check": {
+    "interfaces_verbatim": true,
+    "layout": "Proofs/LeftInterface.lean + Proofs/RightInterface.lean + Definitions.lean + Proofs.lean + Statements.lean + Theory.lean",
+    "locally_compiled": true,
+    "main_declaration_mentions_both_sides": true,
+    "witness_nonempty": true
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "265334c8aa3a26ecf78a19a0ddabc2e8de76f0ccedfe3e5739758d2dce375910",
+  "task_id": "job_453b93f19b5e240b001b1dad"
+}
