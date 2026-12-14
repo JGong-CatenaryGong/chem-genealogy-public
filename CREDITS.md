@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `cc8b742afd97bd42ec96182002ea02fcec68eeb7`
-- Generated from commit date: `2026-12-14T11:29:42+08:00`
-- Theories: 240
-- Accepted submissions: 194
+- Source commit: `939810aee9a8c165a0648838f7be160306419a3b`
+- Generated from commit date: `2026-12-14T17:54:05+08:00`
+- Theories: 241
+- Accepted submissions: 195
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1675,6 +1675,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e82b39f0f48b2e5a234478ed` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000202 · 可逆一阶反应弛豫
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_b41e64e91b6ee7009179b6ad` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `step-5` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000206 · 弱一元酸物种分布与缓冲容量
 
