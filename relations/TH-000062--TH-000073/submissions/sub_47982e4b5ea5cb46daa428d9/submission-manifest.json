@@ -1,0 +1,247 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "2.4.5",
+    "model_id": "deepseek-v4.1-flash",
+    "model_provider": "custom"
+  },
+  "bridge_premises": [
+    {
+      "discharged_by": "`LCAOBridge.orbital_eq`",
+      "id": "B1",
+      "source": "standard LCAO expansion; left card's real LCAO coefficients; right `KSDFT.density`",
+      "source_en": "standard LCAO expansion; left card's real LCAO coefficients; right `KSDFT.density`",
+      "source_zh": "标准 LCAO 展开；左端卡片的实 LCAO 系数；右端 `KSDFT.density`",
+      "statement_en": "LCAO representation: there exist real basis functions $\\chi_\\mu$, real amplitudes $a_i$ and real coefficients $c_{\\mu i}$ such that every occupied right Kohn–Sham orbital satisfies $\\phi_i(x)=a_i\\sum_\\mu c_{\\mu i}\\chi_\\mu(x)$.",
+      "statement_zh": "LCAO 表示：存在实基函数 $\\chi_\\mu$、实振幅 $a_i$ 与实系数 $c_{\\mu i}$，使右端每个占据 Kohn–Sham 轨道满足 $\\phi_i(x)=a_i\\sum_\\mu c_{\\mu i}\\chi_\\mu(x)$。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`LCAOBridge.Λ_add`, `LCAOBridge.Λ_smul`, `LCAOBridge.Λ_chi`",
+      "id": "B2",
+      "source": "standard overlap integral for real normalized basis functions; agent bridge because the accepted right interface has no integral of the density",
+      "source_en": "standard overlap integral for real normalized basis functions; an agent bridge because the accepted right interface has no density integral",
+      "source_zh": "实归一基函数的标准重叠积分；由于已接受右端接口没有密度积分，作为 agent 桥前提显式给出",
+      "statement_en": "Population functional/overlap decoding: $\\Lambda$ is additive, homogeneous and $\\Lambda(\\chi_\\mu\\chi_\\nu)=S_{\\mu\\nu}$; it represents the electron count (density integral) and is not constructed from a concrete measure.",
+      "statement_zh": "布居泛函/重叠解码：$\\Lambda$ 可加、齐次，且 $\\Lambda(\\chi_\\mu\\chi_\\nu)=S_{\\mu\\nu}$；它表示电子数（密度积分）而不由具体测度构造。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`LCAOBridge.amp_sq`",
+      "id": "B3",
+      "source": "agent bridge between left `occ` and right squared amplitudes",
+      "source_en": "agent bridge between left `occ` and right squared amplitudes",
+      "source_zh": "左端 `occ` 与右端平方振幅之间的 agent 桥",
+      "statement_en": "Occupation encoding: $a_i^2=n_i$. This encodes the left occupations as right squared amplitudes; if the right orbital is required to be normalized, take $n_i=1$.",
+      "statement_zh": "占据数编码：$a_i^2=n_i$。这把左端占据数编码为右端平方振幅；若要求右端轨道归一，则取 $n_i=1$。",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "discharged_by": "`LCAOBridge.rho_eq`; `KSDFT.selfConsistent`",
+      "id": "B4",
+      "source": "right `KSDFT.selfConsistent` and `KSDFT.density`",
+      "source_en": "right `KSDFT.selfConsistent` and `KSDFT.density`",
+      "source_zh": "右端 `KSDFT.selfConsistent` 与 `KSDFT.density`",
+      "statement_en": "Density closure: $\\rho=\\sum_i|\\phi_i|^2$, the first component of the full right `KSDFT.selfConsistent`.",
+      "statement_zh": "密度闭合：$\\rho=\\sum_i|\\phi_i|^2$，即右端完整 `KSDFT.selfConsistent` 的第一分量。",
+      "status": "discharged"
+    },
+    {
+      "discharged_by": "`Mulliken.PopulationModel.orbital_normalized`, `LCAOBridge.density_eq_double_sum`",
+      "id": "B5",
+      "source": "left `Mulliken.PopulationModel.orbital_normalized`",
+      "source_en": "left `Mulliken.PopulationModel.orbital_normalized`",
+      "source_zh": "左端 `Mulliken.PopulationModel.orbital_normalized`",
+      "statement_en": "Left orbital normalization transferred to the right: $\\sum_{\\mu\\nu}c_{\\mu i}c_{\\nu i}S_{\\mu\\nu}=1$ is the left `orbital_normalized` field; with B2/B3 it gives $\\Lambda(|\\phi_i|^2)=n_i$.",
+      "statement_zh": "左端轨道归一化转移到右端：$\\sum_{\\mu\\nu}c_{\\mu i}c_{\\nu i}S_{\\mu\\nu}=1$ 是左端 `orbital_normalized` 字段；结合 B2/B3 得 $\\Lambda(|\\phi_i|^2)=n_i$。",
+      "status": "discharged"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "The basis, atom and occupied-index sets are finite (`Fintype`).",
+      "Coefficients and basis functions are real; complex phases and complex basis functions are outside the candidate space.",
+      "The overlap matrix is symmetric with unit diagonal ($S_{\\mu\\nu}=S_{\\nu\\mu}$, $S_{\\mu\\mu}=1$), and every LCAO orbital is normalized in the overlap metric.",
+      "Occupations are nonnegative; if the right orbital itself is required to be normalized, take $n_i=1$ (one electron per spin-orbital).",
+      "The population functional $\\Lambda$ is additive, homogeneous and satisfies $\\Lambda(\\chi_\\mu\\chi_\\nu)=S_{\\mu\\nu}$; it is a bridge premise, not constructed from a measure.",
+      "The right density is the density closure $\\rho=\\sum_i|\\phi_i|^2$ (the first component of `KSDFT.selfConsistent`)."
+    ],
+    "assumptions_zh": [
+      "基函数、原子与占据指标的索引集均有限（`Fintype`）。",
+      "系数与基函数取实值；复相位/复基函数不在候选空间内。",
+      "重叠矩阵对称且对角为 1（$S_{\\mu\\nu}=S_{\\nu\\mu}$，$S_{\\mu\\mu}=1$），每个 LCAO 轨道按重叠度规归一。",
+      "占据数非负；若要求右端轨道本身归一，则取 $n_i=1$（每个自旋轨道一个电子）。",
+      "布居泛函 $\\Lambda$ 可加、齐次，并满足 $\\Lambda(\\chi_\\mu\\chi_\\nu)=S_{\\mu\\nu}$；它是桥前提，不由测度构造。",
+      "右端密度取密度闭合 $\\rho=\\sum_i|\\phi_i|^2$（`KSDFT.selfConsistent` 的第一分量）。"
+    ],
+    "description": "The candidate space is a Kohn–Sham density in a finite real-LCAO representation: a finite basis set `Basis`, a finite occupied index set `Fin n`, real coefficients $c_{\\mu i}$, nonnegative occupations $n_i$, a symmetric overlap matrix with unit diagonal, real basis functions $\\chi_\\mu:\\mathrm{Space}\\to\\mathbb R$, real amplitudes $a_i$ with $a_i^2=n_i$, and an electron-population functional $\\Lambda$ that is additive, homogeneous and takes the value $S_{\\mu\\nu}$ on basis products. The right Kohn–Sham orbitals are the occupation-weighted LCAO expansions $\\phi_i(x)=a_i\\sum_\\mu c_{\\mu i}\\chi_\\mu(x)$, with density closure $\\rho=\\sum_i|\\phi_i|^2$. The atom assignment $\\mathrm{atomOf}$ is an extra partition supplied by the left endpoint. The space covers only the finite-LCAO intersection; it does not cover plane-wave/non-LCAO densities, complex coefficients, the infinite-basis limit, separate spin-resolved $\\alpha/\\beta$ partitions, actual approximate exchange-correlation functionals, ground-state minimisation, or uniqueness of per-atom charges.",
+    "description_en": "The candidate space is a Kohn–Sham density in a finite real-LCAO representation: a finite basis set `Basis`, a finite occupied index set `Fin n`, real coefficients $c_{\\mu i}$, nonnegative occupations $n_i$, a symmetric overlap matrix with unit diagonal, real basis functions $\\chi_\\mu:\\mathrm{Space}\\to\\mathbb R$, real amplitudes $a_i$ with $a_i^2=n_i$, and an electron-population functional $\\Lambda$ that is additive, homogeneous and takes the value $S_{\\mu\\nu}$ on basis products. The right Kohn–Sham orbitals are the occupation-weighted LCAO expansions $\\phi_i(x)=a_i\\sum_\\mu c_{\\mu i}\\chi_\\mu(x)$, with density closure $\\rho=\\sum_i|\\phi_i|^2$. The atom assignment $\\mathrm{atomOf}$ is an extra partition supplied by the left endpoint. The space covers only the finite-LCAO intersection; it does not cover plane-wave/non-LCAO densities, complex coefficients, the infinite-basis limit, separate spin-resolved $\\alpha/\\beta$ partitions, actual approximate exchange-correlation functionals, ground-state minimisation, or uniqueness of per-atom charges.",
+    "description_zh": "候选空间是“有限实 LCAO 表示下的 Kohn–Sham 密度”：给定有限基函数集 `Basis`、有限占据指标 `Fin n`、实系数 $c_{\\mu i}$、非负占据数 $n_i$、对称且对角为 1 的重叠矩阵 $S_{\\mu\\nu}$、实基函数 $\\chi_\\mu:\\mathrm{Space}\\to\\mathbb R$、满足 $a_i^2=n_i$ 的实振幅 $a_i$，以及一个可加、齐次且在基函数乘积上取 $S_{\\mu\\nu}$ 的电子数布居泛函 $\\Lambda$。右端 Kohn–Sham 轨道取为占据加权 LCAO 展开 $\\phi_i(x)=a_i\\sum_\\mu c_{\\mu i}\\chi_\\mu(x)$，密度闭合为 $\\rho=\\sum_i|\\phi_i|^2$。原子归属 $\\mathrm{atomOf}$ 是左端附带的额外划分。该空间只覆盖有限 LCAO 交集；不覆盖平面波/非 LCAO 密度、复系数、无限基极限、自旋分辨的独立 $\\alpha/\\beta$ 划分、实际近似交换相关泛函、基态极小化或逐原子电荷的唯一性。",
+    "exclusions_en": [
+      "Kohn–Sham densities in non-LCAO or plane-wave representations; the infinite/complete-basis limit is not proved.",
+      "Complex LCAO coefficients, complex basis functions or non-real amplitudes.",
+      "Separate spin-resolved $\\alpha/\\beta$ populations, Pauli filling and the $n_i\\le 2$ constraint (the left endpoint only assumes $n_i\\ge 0$).",
+      "Pseudopotentials, frozen core electrons or the physical total-charge reading in a non-all-electron representation.",
+      "Numerical values of a specific approximate $E_{xc}$, global ground-state minimisation and the exact interacting ground-state density (right G2/G3 are outside the bridge).",
+      "Uniqueness/observability of per-atom Mulliken charges; the relation explicitly proves their dependence on the basis and the atom partition.",
+      "Equivalence of the right `KSDFT.occupied_balance` and Mulliken conservation: the former is an energy-weighted local balance, the latter an electron-number sum rule; they are not the same result."
+    ],
+    "exclusions_zh": [
+      "非 LCAO 或平面波表示的 Kohn–Sham 密度；无限基/完备基极限未证明。",
+      "复 LCAO 系数、复基函数或非实振幅。",
+      "自旋分辨的独立 $\\alpha/\\beta$ 布居、Pauli 填充与 $n_i\\le 2$ 约束（左端只假设 $n_i\\ge 0$）。",
+      "赝势、冻结核心电子或“非全电子表示”下的物理总电荷解释。",
+      "具体近似 $E_{xc}$ 的数值、基态全局极小化与精确相互作用基态密度（右端 G2/G3 不在桥内）。",
+      "逐原子 Mulliken 电荷的唯一性/可观测量性；本关系明确证明其依赖基组与原子划分。",
+      "右端 `KSDFT.occupied_balance` 与 Mulliken 守恒的等价性：前者是能量加权局部平衡，后者是电子数求和规则，二者不是同一个结果。"
+    ]
+  },
+  "discipline_hash": "bfd5fd7e28faf73fcf2ab945286635b82cefa104305181273e9259749a47bfa0",
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "Mulliken.PopulationModel",
+        "Mulliken.PopulationModel.coeff",
+        "Mulliken.PopulationModel.occ",
+        "Mulliken.PopulationModel.overlap",
+        "Mulliken.PopulationModel.atomOf",
+        "Mulliken.PopulationModel.nuclearCharge",
+        "Mulliken.PopulationModel.overlap_symm",
+        "Mulliken.PopulationModel.overlap_diag",
+        "Mulliken.PopulationModel.orbital_normalized",
+        "Mulliken.PopulationModel.occ_nonneg",
+        "Mulliken.PopulationModel.densityMatrix",
+        "Mulliken.PopulationModel.psDiagonal",
+        "Mulliken.PopulationModel.grossPopulationBasis",
+        "Mulliken.PopulationModel.atomPopulation",
+        "Mulliken.PopulationModel.netCharge",
+        "Mulliken.PopulationModel.electronNumber",
+        "Mulliken.PopulationModel.totalNuclearCharge",
+        "Mulliken.PopulationModel.psDiagonal_eq_grossPopulationBasis",
+        "Mulliken.PopulationModel.sum_psDiagonal_eq_electronNumber",
+        "Mulliken.PopulationModel.sum_grossPopulationBasis_eq_electronNumber",
+        "Mulliken.PopulationModel.sum_atomPopulation_eq_electronNumber",
+        "Mulliken.PopulationModel.sum_netCharge_eq",
+        "Mulliken.mullikenConservation"
+      ],
+      "name": "Mulliken Population Analysis",
+      "name_en": "Mulliken Population Analysis",
+      "name_zh": "Mulliken布居分析",
+      "primary_declaration": "Mulliken.PopulationModel.mullikenConservation",
+      "repo_commit": "6d47f45f657e7601be2b17cc72c59ff9ed757ee1",
+      "repo_path": "theories/TH-000062/v3/submissions/sub_943cb1993e47e7eb39df6b2f",
+      "submission_id": "sub_943cb1993e47e7eb39df6b2f",
+      "theory_no": "TH-000062",
+      "version": 3
+    },
+    "right": {
+      "accepted_module": "Theory",
+      "declarations_used": [
+        "KSDFT.Space",
+        "KSDFT.Density",
+        "KSDFT.Orbital",
+        "KSDFT.density",
+        "KSDFT.energy",
+        "KSDFT.hamiltonian",
+        "KSDFT.selfConsistent",
+        "KSDFT.minimizes",
+        "KSDFT.occupied_balance",
+        "KSDFT.potential_shift_iff",
+        "KSDFT.ground_energy_bound"
+      ],
+      "name": "Kohn–Sham Density-Functional Theory",
+      "name_en": "Kohn–Sham Density-Functional Theory",
+      "name_zh": "Kohn–Sham密度泛函理论",
+      "primary_declaration": "KSDFT.occupied_balance",
+      "repo_commit": "28a27d8cc702f8000899c3cdd06c876ca8a4706d",
+      "repo_path": "theories/TH-000073/v3/submissions/sub_f8955ccb7ca41f17f0f273f6",
+      "submission_id": "sub_f8955ccb7ca41f17f0f273f6",
+      "theory_no": "TH-000073",
+      "version": 3
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.LeftInterface",
+      "mode": "interface_copy",
+      "namespace": "Mulliken",
+      "reason_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously into one module tree; following relation discipline v2 section 3, a source-annotated interface copy is provided with declaration names, signatures and proof texts copied verbatim.",
+      "reason_zh": "两侧已接受工件都声明模块名 `Theory`，不能在同一模块树中同时 import；按关系纪律 v2 §3 提供带来源注释的接口副本，声明名、签名与证明文本逐字保留。",
+      "repo_commit": "6d47f45f657e7601be2b17cc72c59ff9ed757ee1",
+      "side": "left",
+      "source_path": "theories/TH-000062/v3/submissions/sub_943cb1993e47e7eb39df6b2f",
+      "theory_no": "TH-000062"
+    },
+    {
+      "accepted_module": "Theory",
+      "copy_module": "Proofs.RightInterface",
+      "mode": "interface_copy",
+      "namespace": "KSDFT",
+      "reason_en": "Both accepted artifacts declare the module name `Theory`, so they cannot be imported simultaneously into one module tree; following relation discipline v2 section 3, a source-annotated interface copy is provided with declaration names, signatures and proof texts copied verbatim.",
+      "reason_zh": "两侧已接受工件都声明模块名 `Theory`，不能在同一模块树中同时 import；按关系纪律 v2 §3 提供带来源注释的接口副本，声明名、签名与证明文本逐字保留。",
+      "repo_commit": "28a27d8cc702f8000899c3cdd06c876ca8a4706d",
+      "side": "right",
+      "source_path": "theories/TH-000073/v3/submissions/sub_f8955ccb7ca41f17f0f273f6",
+      "theory_no": "TH-000073"
+    },
+    {
+      "module": "ChemLean.Kernel.Dimensions",
+      "role_en": "Shared `Quantity`/`Dimension` interface; the right `KSDFT.energy` uses `ChemLean.Kernel.Dimension.energy`.",
+      "role_zh": "双方共享的 `Quantity`/`Dimension` 接口；右端 `KSDFT.energy` 使用 `ChemLean.Kernel.Dimension.energy`。",
+      "side": "shared"
+    },
+    {
+      "modules": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "role_en": "Only the concrete Mathlib modules actually needed; no full `import Mathlib` is used.",
+      "role_zh": "仅按需使用的具体 Mathlib 模块；未使用全量 `import Mathlib`。",
+      "side": "proof"
+    }
+  ],
+  "kernel_compatibility": "same",
+  "kernel_compatibility_note_en": "Both artifacts use `kernel-1.0.0` / `leanprover/lean4:v4.36.0`, so the kernel versions are the same; this artifact compiles under the same toolchain.",
+  "kernel_compatibility_note_zh": "双方工件均使用 `kernel-1.0.0` / `leanprover/lean4:v4.36.0`，内核版本相同；本工件在同一工具链下编译。",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "protocol_version": 1,
+  "relation_kind": "resultEquivalence",
+  "secondary_declaration": "ChemRelation.TotalPopulationAgreement",
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "136d65c86760dc1105a731f76c8bada1e22c4e108c51267df57d5cadca400852"
+}
