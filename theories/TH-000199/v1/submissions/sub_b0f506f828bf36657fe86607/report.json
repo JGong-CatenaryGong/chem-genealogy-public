@@ -1,0 +1,146 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "理论卡只写“有限状态空间 S”，未显式写出 S 非空；但平稳分布要求 ∑ᵢπᵢ=1，空状态空间上不存在这样的概率向量，因此主存在/唯一/收敛定理显式加入类型类假设 `[Nonempty S]`。该假设不改变卡片在通常有限非空状态空间上的数学内容。",
+      "description_en": "The card says 'finite state space S' without explicitly stating that S is nonempty; however a stationary distribution requires ∑ᵢπᵢ=1, which is impossible on an empty state space. The main existence/uniqueness/convergence theorem therefore makes the typeclass hypothesis `[Nonempty S]` explicit. This does not change the card's mathematical content on the usual finite nonempty state space.",
+      "affected_results": [
+        "CTMC.irreducible_stationary_convergence",
+        "CTMC.irreducible_stationary_exists",
+        "CTMC.irreducible_stationary_unique",
+        "CTMC.irreducible_stationary_pos",
+        "CTMC.irreducible_expQ_tendsto"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "CTMC.irreducible_stationary_convergence",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`S` 是有限非空状态空间（`[Fintype S] [DecidableEq S] [Nonempty S]`）。",
+      "`Q : CTMC.Mat S` 满足 `IsRateMatrix Q`：`i≠j` 时 `Qᵢⱼ≥0` 且 `Qᵢᵢ=-∑_{j≠i}Qᵢⱼ`（行和为零）。",
+      "`Q` 满足不可约性 `Irreducible Q`：任意不同有序状态对之间存在正速率有向路径。",
+      "矩阵指数定义为 `expQ t Q = NormedSpace.exp (t • Q)`；时间 `t` 以秒计、速率以 s⁻¹ 计，`t≥0` 时 `expQ t Q` 为随机矩阵。"
+    ],
+    "assumptions_en": [
+      "`S` is a finite nonempty state space (`[Fintype S] [DecidableEq S] [Nonempty S]`).",
+      "`Q : CTMC.Mat S` satisfies `IsRateMatrix Q`: `Qᵢⱼ ≥ 0` for `i ≠ j` and `Qᵢᵢ = -∑_{j≠i}Qᵢⱼ` (zero row sums).",
+      "`Q` is irreducible, `Irreducible Q`: every ordered pair of distinct states is connected by a directed path of positive rates.",
+      "The matrix exponential is `expQ t Q = NormedSpace.exp (t • Q)`; time `t` is in seconds and rates in s⁻¹, and `expQ t Q` is row-stochastic for `t ≥ 0`."
+    ],
+    "summary_zh": "本工件形式化有限连续时间 Markov 链与 Kolmogorov 方程：定义速率矩阵 `IsRateMatrix`、矩阵指数 `expQ t Q = e^{tQ}`、不可约性 `Irreducible` 与平稳分布 `Stationary`；证明 `expQ t Q` 满足初值 `I`、前向方程 `P'(t)=P(t)Q`、后向方程 `P'(t)=QP(t)`、半群律 `P(t+s)=P(t)P(s)`，且 `t≥0` 时为随机矩阵；证明前向初值问题的唯一解为 `expQ t Q`，并证明行概率演化 `p(t)=p(0)P(t)` 满足 `p'(t)=p(t)Q`。在有限非空不可约情形下，证明存在唯一严格正平稳分布 `π`（`πQ=0`，`πᵢ≥0`，`∑πᵢ=1`）且 `expQ t Q i j → π j`（`t→∞`）。",
+    "summary_en": "This artifact formalizes finite continuous-time Markov chains and the Kolmogorov equations: it defines rate matrices `IsRateMatrix`, the matrix exponential `expQ t Q = e^{tQ}`, irreducibility `Irreducible`, and stationary distributions `Stationary`. It proves that `expQ t Q` has initial value `I`, satisfies the forward equation `P'(t)=P(t)Q`, the backward equation `P'(t)=QP(t)`, and the semigroup law `P(t+s)=P(t)P(s)`, and is row-stochastic for `t ≥ 0`; it proves uniqueness of the forward initial-value solution as `expQ t Q` and that row probability evolution `p(t)=p(0)P(t)` satisfies `p'(t)=p(t)Q`. Under finite nonempty irreducibility it proves existence and uniqueness of a strictly positive stationary distribution `π` (`πQ=0`, `πᵢ ≥ 0`, `∑πᵢ=1`) and convergence `expQ t Q i j → π j` as `t → ∞`.",
+    "proof_type_zh": "组合定理：Mathlib 的 Banach 代数矩阵指数与导数引理给出 Kolmogorov 方程与半群；均匀化 `A=I+λ⁻¹Q` 给出非负性与不可约情形下的严格正性；ℓ¹ Dobrushin 压缩估计和正随机矩阵幂的 Cauchy 序列构造平稳分布；`expQ 1` 的严格正随机矩阵结构把连续时间不变性化为 `πQ=0`，最后用 `t=⌊t⌋+s` 分解与压缩估计得到连续时间收敛。",
+    "proof_type_en": "Combining theorem: Mathlib's Banach-algebra matrix exponential and derivative lemmas give the Kolmogorov equations and semigroup law; uniformization `A=I+λ⁻¹Q` gives nonnegativity and strict positivity in the irreducible case; an ℓ¹ Dobrushin contraction estimate and Cauchy sequences of positive stochastic matrix powers construct the stationary distribution; the strictly positive stochastic matrix `expQ 1` converts continuous-time invariance into `πQ=0`; finally the decomposition `t=⌊t⌋+s` and the contraction estimate yield continuous-time convergence."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对有限状态空间 $S$，设 $Q$ 为实矩阵，其中 $i\\ne j$ 时 $Q_{ij}\\ge0$，且 $Q_{ii}=-\\sum_{j\\ne i}Q_{ij}$，故非对角元是以 $\\mathrm{s^{-1}}$ 计的转移速率且每行之和为零。",
+      "card_statement_en": "For a finite state space $S$, let $Q$ be a real matrix with $Q_{ij}\\ge0$ for $i\\ne j$ and $Q_{ii}=-\\sum_{j\\ne i}Q_{ij}$, so each off-diagonal entry is a transition rate in $\\mathrm{s^{-1}}$ and every row sums to zero.",
+      "lean_declaration": "CTMC.IsRateMatrix",
+      "mapping_zh": "定义 `CTMC.IsRateMatrix Q` 精确编码非对角元非负与对角元公式；辅助引理 `CTMC.IsRateMatrix.row_sum_zero` 证明等价的行和为零性质。",
+      "mapping_en": "`CTMC.IsRateMatrix Q` encodes the nonnegative off-diagonal entries and the diagonal formula; the auxiliary lemma `CTMC.IsRateMatrix.row_sum_zero` proves the equivalent zero-row-sum property."
+    },
+    {
+      "card_statement_zh": "前向和后向Kolmogorov方程分别为 $P'(t)=P(t)Q$ 和 $P'(t)=QP(t)$，初值 $P(0)=I$。",
+      "card_statement_en": "The forward and backward Kolmogorov equations are $P'(t)=P(t)Q$ and $P'(t)=QP(t)$ with $P(0)=I$.",
+      "lean_declaration": "CTMC.expQ_joint_solution",
+      "mapping_zh": "`CTMC.expQ_joint_solution` 同时给出 `expQ 0 Q = 1`、`HasDerivAt (expQ · Q) (expQ t Q * Q) t` 与 `HasDerivAt (expQ · Q) (Q * expQ t Q) t`；底层由 `CTMC.expQ_hasDerivAt_forward`、`CTMC.expQ_hasDerivAt_backward` 证明。",
+      "mapping_en": "`CTMC.expQ_joint_solution` bundles `expQ 0 Q = 1`, `HasDerivAt (expQ · Q) (expQ t Q * Q) t`, and `HasDerivAt (expQ · Q) (Q * expQ t Q) t`; it is assembled from `CTMC.expQ_hasDerivAt_forward` and `CTMC.expQ_hasDerivAt_backward`."
+    },
+    {
+      "card_statement_zh": "其唯一共同解为 $P(t)=e^{tQ}$，对每个 $t\\ge0$ 均为随机矩阵，并满足 $P(t+s)=P(t)P(s)$。",
+      "card_statement_en": "Their unique joint solution is $P(t)=e^{tQ}$, which is a stochastic matrix for every $t\\ge0$ and obeys $P(t+s)=P(t)P(s)$.",
+      "lean_declaration": "CTMC.expQ_stochastic",
+      "mapping_zh": "唯一解由 `CTMC.expQ_ode_solution_unique` 形式化；随机矩阵性由 `CTMC.expQ_stochastic` 给出（`expQ t Q ∈ Matrix.rowStochastic ℝ S`）；半群律由 `CTMC.expQ_add` 给出。",
+      "mapping_en": "Uniqueness is formalized by `CTMC.expQ_ode_solution_unique`; stochasticity by `CTMC.expQ_stochastic` (`expQ t Q ∈ Matrix.rowStochastic ℝ S`); and the semigroup law by `CTMC.expQ_add`."
+    },
+    {
+      "card_statement_zh": "行概率矢量满足 $p(t)=p(0)P(t)$，故 $\\dot p=pQ$。",
+      "card_statement_en": "A row probability vector evolves as $p(t)=p(0)P(t)$, hence $\\dot p=pQ$.",
+      "lean_declaration": "CTMC.rowEvolution_hasDerivAt'",
+      "mapping_zh": "定义 `CTMC.rowEvolution p0 Q t = p0 ᵥ* expQ t Q` 对应 $p(t)=p(0)P(t)$；`CTMC.rowEvolution_hasDerivAt'` 证明其导数为 `rowEvolution p0 Q t ᵥ* Q`（即 $\\dot p=pQ$）；`CTMC.rowEvolution_isProb` 证明概率性保持；`CTMC.rowEvolution_zero` 给出初值。",
+      "mapping_en": "`CTMC.rowEvolution p0 Q t = p0 ᵥ* expQ t Q` encodes $p(t)=p(0)P(t)$; `CTMC.rowEvolution_hasDerivAt'` proves its derivative is `rowEvolution p0 Q t ᵥ* Q` (i.e. $\\dot p=pQ$); `CTMC.rowEvolution_isProb` proves preservation of probability vectors; `CTMC.rowEvolution_zero` gives the initial value."
+    },
+    {
+      "card_statement_zh": "平稳分布 $\\pi$ 满足 $\\pi Q=0$、$\\pi_i\\ge0$ 及 $\\sum_i\\pi_i=1$。",
+      "card_statement_en": "A stationary distribution $\\pi$ satisfies $\\pi Q=0$ with $\\pi_i\\ge0$ and $\\sum_i\\pi_i=1$.",
+      "lean_declaration": "CTMC.Stationary",
+      "mapping_zh": "`CTMC.Stationary Q π := IsProb π ∧ π ᵥ* Q = 0`，其中 `CTMC.IsProb π` 编码 `∀i, 0≤π i` 与 `∑ i, π i=1`。",
+      "mapping_en": "`CTMC.Stationary Q π := IsProb π ∧ π ᵥ* Q = 0`, where `CTMC.IsProb π` encodes `∀i, 0 ≤ π i` and `∑ i, π i = 1`."
+    },
+    {
+      "card_statement_zh": "若 $Q$ 不可约，即任意有序不同状态对之间均存在正速率有向路径，则 $\\pi$ 存在、唯一且严格为正，并对所有 $i,j$ 有 $t\\to\\infty$ 时 $P_{ij}(t)\\to\\pi_j$。",
+      "card_statement_en": "If $Q$ is irreducible in the sense that every ordered pair of distinct states has a directed path of positive rates, then $\\pi$ exists, is unique and strictly positive, and $P_{ij}(t)\\to\\pi_j$ as $t\\to\\infty$ for all $i,j$.",
+      "lean_declaration": "CTMC.irreducible_stationary_convergence",
+      "mapping_zh": "主定理 `CTMC.irreducible_stationary_convergence` 给出 `∃π, Stationary Q π ∧ (∀i,0<π i) ∧ (∀σ, Stationary Q σ → σ=π) ∧ (∀i j, Tendsto (expQ · Q i j) atTop (𝓝 (π j)))`；分量结论分别由 `CTMC.irreducible_stationary_exists`、`CTMC.irreducible_stationary_unique`、`CTMC.irreducible_stationary_pos`、`CTMC.irreducible_expQ_tendsto` 导出；不可约性由 `CTMC.Irreducible`/`CTMC.PosPath` 编码。",
+      "mapping_en": "The main theorem `CTMC.irreducible_stationary_convergence` supplies `∃π, Stationary Q π ∧ (∀i, 0<π i) ∧ (∀σ, Stationary Q σ → σ=π) ∧ (∀i j, Tendsto (expQ · Q i j) atTop (𝓝 (π j)))`; component corollaries are `CTMC.irreducible_stationary_exists`, `CTMC.irreducible_stationary_unique`, `CTMC.irreducible_stationary_pos`, and `CTMC.irreducible_expQ_tendsto`; irreducibility is encoded by `CTMC.Irreducible`/`CTMC.PosPath`."
+    },
+    {
+      "card_statement_zh": "有限状态假设排除了非正规或爆炸的可数状态情形，而可约链的平稳分布不必唯一。",
+      "card_statement_en": "The finite-state assumption excludes nonregular or explosive countable-state cases, while reducible chains need not have a unique stationary distribution.",
+      "lean_declaration": "CTMC.IsRateMatrix",
+      "mapping_zh": "有限状态假设显式编码为主定理与定义中的 `[Fintype S]`；本工件只在有限非空状态空间上形式化，不形式化可数状态爆炸/非正规情形，也不声称可约链平稳分布唯一（该说明作为限制记录）。",
+      "mapping_en": "The finite-state assumption is encoded explicitly by `[Fintype S]` in the definitions and main theorem; this artifact formalizes only finite nonempty state spaces, does not formalize countable-state explosive/nonregular cases, and makes no claim that reducible chains have unique stationary distributions (recorded as a limitation)."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "CTMC.witness_rateMatrix",
+      "kind": "concrete_model",
+      "detail_zh": "在 `Fin 2` 上验证二状态矩阵 `twoStateQ = [[-1,1],[1,-1]]` 满足 `IsRateMatrix`，说明速率矩阵假设非空。",
+      "detail_en": "On `Fin 2`, verifies that the two-state matrix `twoStateQ = [[-1,1],[1,-1]]` satisfies `IsRateMatrix`, showing the rate-matrix hypothesis is nonempty."
+    },
+    {
+      "check": "CTMC.witness_irreducible",
+      "kind": "concrete_model",
+      "detail_zh": "验证 `twoStateQ` 的任意不同状态对都有正速率边，因此 `Irreducible twoStateQ` 成立。",
+      "detail_en": "Verifies that every distinct pair of states of `twoStateQ` has a positive-rate edge, so `Irreducible twoStateQ` holds."
+    },
+    {
+      "check": "CTMC.witness_stationary",
+      "kind": "concrete_model",
+      "detail_zh": "验证均匀分布 `(1/2,1/2)` 满足 `Stationary twoStateQ uniformTwo`，即非负、归一且 `uniformTwo ᵥ* twoStateQ = 0`。",
+      "detail_en": "Verifies that the uniform distribution `(1/2,1/2)` satisfies `Stationary twoStateQ uniformTwo`, i.e. it is nonnegative, normalized, and `uniformTwo ᵥ* twoStateQ = 0`."
+    },
+    {
+      "check": "CTMC.witness_expQ_stochastic",
+      "kind": "concrete_model",
+      "detail_zh": "把 `expQ_stochastic` 实例化到 `twoStateQ` 与 `t=1`，得到具体随机矩阵结论，检验随机性主定理非空实例。",
+      "detail_en": "Instantiates `expQ_stochastic` at `twoStateQ` and `t=1`, obtaining a concrete stochastic-matrix conclusion and witnessing a nonempty instance of the stochasticity theorem."
+    },
+    {
+      "check": "CTMC.witness_expQ_semigroup",
+      "kind": "concrete_model",
+      "detail_zh": "把 `expQ_add` 实例化到 `twoStateQ` 与 `t=s=1`，得到具体半群等式 `expQ 2 Q = expQ 1 Q * expQ 1 Q`。",
+      "detail_en": "Instantiates `expQ_add` at `twoStateQ` and `t=s=1`, obtaining the concrete semigroup identity `expQ 2 Q = expQ 1 Q * expQ 1 Q`."
+    },
+    {
+      "check": "CTMC.witness_joint_solution",
+      "kind": "concrete_model",
+      "detail_zh": "把 `expQ_joint_solution` 实例化到 `twoStateQ`，得到初值、前向与后向 Kolmogorov 方程的具体联合结论。",
+      "detail_en": "Instantiates `expQ_joint_solution` at `twoStateQ`, obtaining the concrete initial-value, forward, and backward Kolmogorov conclusions."
+    },
+    {
+      "check": "CTMC.witness_stationary_unique",
+      "kind": "concrete_model",
+      "detail_zh": "把 `irreducible_stationary_unique` 实例化到 `twoStateQ` 与已证明的均匀平稳分布，得到任意平稳分布都等于 `(1/2,1/2)` 的具体唯一性结论。",
+      "detail_en": "Instantiates `irreducible_stationary_unique` at `twoStateQ` and the proved uniform stationary distribution, yielding the concrete uniqueness conclusion that every stationary distribution equals `(1/2,1/2)`."
+    },
+    {
+      "check": "CTMC.witness_tendsto",
+      "kind": "concrete_model",
+      "detail_zh": "把 `irreducible_expQ_tendsto` 实例化到 `twoStateQ` 与均匀平稳分布，得到具体条目收敛陈述 `expQ t twoStateQ i j → 1/2`。",
+      "detail_en": "Instantiates `irreducible_expQ_tendsto` at `twoStateQ` and the uniform stationary distribution, yielding the concrete entrywise convergence statement `expQ t twoStateQ i j → 1/2`."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "所有概率、矩阵指数与 Markov 链概念在本地 `Definitions.lean` 中定义，因为 kernel-1.0.0 未提供连续时间 Markov 链/速率矩阵接口；`expQ` 使用 Mathlib 的 `NormedSpace.exp` 并选取 `Matrix.linftyOpNormedRing` 作为局部算子范数实例；`IsRateMatrix` 采用卡片原始对角公式，并由 `row_sum_zero` 证明等价行和为零；不可约性用归纳谓词 `PosPath` 编码正速率有向路径。",
+  "definition_decisions_en": "All probability, matrix-exponential, and Markov-chain notions are defined locally in `Definitions.lean` because kernel-1.0.0 has no continuous-time Markov-chain/rate-matrix interface. `expQ` uses Mathlib's `NormedSpace.exp` with `Matrix.linftyOpNormedRing` as a local operator-norm instance. `IsRateMatrix` follows the card's original diagonal formula and proves the equivalent zero-row-sum property in `row_sum_zero`. Irreducibility uses the inductive predicate `PosPath` for directed positive-rate paths.",
+  "units_conventions_zh": "非对角转移速率与对角退出率统一以 s⁻¹ 计，时间 `t` 以秒计；`expQ t Q` 为无量纲转移概率矩阵，`π` 为无量纲概率分布。形式化使用裸实数标量，不对接 kernel `SIUnit`。",
+  "units_conventions_en": "Off-diagonal transition rates and diagonal exit rates are in s⁻¹; time `t` is in seconds; `expQ t Q` is a dimensionless transition-probability matrix and `π` is a dimensionless probability distribution. The formalization uses bare real scalars and does not attach kernel `SIUnit` objects.",
+  "limitations_zh": "本工件仅覆盖有限非空状态空间，不形式化可数状态非正规、爆炸或可约链平稳分布不唯一等反面/边界情形；也不包含概率测度空间上的过程构造，而是以矩阵指数与有限维矩阵分析给出卡片陈述的全部正面结论。",
+  "limitations_en": "This artifact covers only finite nonempty state spaces and does not formalize countable-state nonregular/explosive cases or failure of uniqueness for reducible chains; it does not construct a process on a probability-measure space, but proves all positive statements of the card via the matrix exponential and finite-dimensional matrix analysis."
+}

@@ -1,0 +1,566 @@
+{
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms are used; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on all main theorems, key auxiliary theorems, and concrete witnesses.",
+    "policy_zh": "仅使用 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对全部主定理、主要辅助定理与具体见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "CTMC.IsRateMatrix.row_sum_zero",
+      "CTMC.IsRateMatrix.diag_nonpos",
+      "CTMC.expQ_zero",
+      "CTMC.expQ_hasDerivAt_forward",
+      "CTMC.expQ_hasDerivAt_backward",
+      "CTMC.rowEvolution_zero",
+      "CTMC.rowEvolution_hasDerivAt",
+      "CTMC.rowEvolution_isProb",
+      "CTMC.uniformizedMatrix_nonneg",
+      "CTMC.expQ_pos_of_irreducible",
+      "CTMC.expQ_commute",
+      "CTMC.expQ_mul_Q",
+      "CTMC.expQ_mulVec_one",
+      "CTMC.uniformizedMatrix_pow_pos_of_path",
+      "CTMC.exp_smul_matrix_nonneg",
+      "CTMC.exp_smul_matrix_pos",
+      "CTMC.expQ_eq_smul_exp_uniformized",
+      "CTMC.rowStochastic_exists_contraction_factor",
+      "CTMC.contraction_iterate",
+      "CTMC.rowStochastic_positive_exists_unique_tendsto",
+      "CTMC.expQ_nat",
+      "CTMC.fixed_expQ_one_of_stationary",
+      "CTMC.stationary_of_fixed_expQ_one",
+      "CTMC.rowFun_expQ_floor",
+      "CTMC.irreducible_generator_theory"
+    ],
+    "definitions": [
+      "CTMC.Mat",
+      "CTMC.expQ",
+      "CTMC.IsRateMatrix",
+      "CTMC.rowEvolution",
+      "CTMC.rateShift",
+      "CTMC.uniformizedMatrix",
+      "CTMC.PosPath",
+      "CTMC.Irreducible",
+      "CTMC.l1",
+      "CTMC.IsProb",
+      "CTMC.Stationary",
+      "CTMC.deltaVec",
+      "CTMC.rowFun",
+      "CTMC.twoStateQ",
+      "CTMC.uniformTwo"
+    ],
+    "main_theorems": [
+      "CTMC.expQ_joint_solution",
+      "CTMC.expQ_stochastic",
+      "CTMC.expQ_add",
+      "CTMC.expQ_ode_solution_unique",
+      "CTMC.rowEvolution_hasDerivAt'",
+      "CTMC.irreducible_stationary_convergence",
+      "CTMC.irreducible_stationary_exists",
+      "CTMC.irreducible_stationary_unique",
+      "CTMC.irreducible_stationary_pos",
+      "CTMC.irreducible_expQ_tendsto"
+    ],
+    "nontriviality_checks": [
+      "CTMC.witness_rateMatrix",
+      "CTMC.witness_irreducible",
+      "CTMC.witness_stationary",
+      "CTMC.witness_expQ_stochastic",
+      "CTMC.witness_expQ_semigroup",
+      "CTMC.witness_joint_solution",
+      "CTMC.witness_stationary_unique",
+      "CTMC.witness_tendsto"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Finite state space `S`, formalized as `[Fintype S] [DecidableEq S]`; matrix entries and initial vectors are real-valued.",
+        "statement_zh": "有限状态空间 `S`，形式化为 `[Fintype S] [DecidableEq S]`；矩阵条目与初始向量取值于实数 `ℝ`。"
+      },
+      {
+        "id": "A2",
+        "source": "gap",
+        "statement_en": "Nonempty state-space hypothesis `[Nonempty S]` needed for the main existence/uniqueness/convergence theorem; it is implicit in the stationarity normalization condition although not written explicitly in the card.",
+        "statement_zh": "主存在/唯一/收敛定理所需的非空状态空间假设 `[Nonempty S]`；理论卡未显式写出但由平稳分布归一化条件隐含。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "`Q` is a rate matrix: `Qᵢⱼ ≥ 0` for `i ≠ j` and `Qᵢᵢ = -∑_{j≠i}Qᵢⱼ` (equivalently, row sums vanish).",
+        "statement_zh": "`Q` 是速率矩阵：对 `i≠j` 有 `Qᵢⱼ≥0`，且 `Qᵢᵢ=-∑_{j≠i}Qᵢⱼ`（等价于行和为零）。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "Irreducibility: every ordered pair of distinct states `(i,j)` admits a directed path of positive-rate edges.",
+        "statement_zh": "不可约性：每个有序不同于状态对 `(i,j)` 之间存在由正速率边组成的有向路径。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The time parameter `t` (and evolution time) is a nonnegative real number in seconds; the matrix exponential is also defined analytically for all real `t`, while stochasticity and probability-evolution conclusions require `t ≥ 0`.",
+        "statement_zh": "时间参数 `t`（及演化时间）为非负实数（秒）；矩阵指数对全体实 `t` 也有解析定义，但随机矩阵与概率演化结论要求 `t≥0`。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CTMC.Mat",
+        "role_en": "Type alias for real matrices Matrix S S ℝ on the finite state space S.",
+        "role_zh": "有限状态空间 S 上的实矩阵类型别名 Matrix S S ℝ。",
+        "signature": "{S : Type*} → Type*",
+        "units_en": "Space of matrix entries; entries are numerical rates or probabilities under the declared conventions.",
+        "units_zh": "无量纲的矩阵条目空间；条目按约定为速率或概率数值。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "CTMC.expQ",
+        "role_en": "Matrix exponential P(t) = e^{tQ} = NormedSpace.exp (t • Q).",
+        "role_zh": "矩阵指数 P(t) = e^{tQ} = NormedSpace.exp (t • Q)。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (t : ℝ) (Q : CTMC.Mat S) : CTMC.Mat S",
+        "units_en": "P(t) is a dimensionless transition-probability matrix; in tQ, t is in seconds and Q is in s⁻¹.",
+        "units_zh": "P(t) 为无量纲转移概率矩阵；tQ 中 t 以秒计、Q 以 s⁻¹ 计。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "CTMC.IsRateMatrix",
+        "role_en": "Rate-matrix predicate: off-diagonal entries are nonnegative and each diagonal entry is minus the row sum of the other entries.",
+        "role_zh": "速率矩阵谓词：非对角元非负且对角元等于该行其余元素之和的相反数。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (Q : CTMC.Mat S) : Prop",
+        "units_en": "Off-diagonal entries are transition rates in s⁻¹; diagonal entries are negative values in the same units.",
+        "units_zh": "非对角元为 s⁻¹ 的转移速率；对角元无量纲同单位负值。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A5"
+        ],
+        "name": "CTMC.rowEvolution",
+        "role_en": "Row probability-vector evolution p(t) = p0 ᵥ* expQ t Q.",
+        "role_zh": "行概率向量演化 p(t) = p0 ᵥ* expQ t Q。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (p0 : S → ℝ) (Q : CTMC.Mat S) (t : ℝ) : S → ℝ",
+        "units_en": "Output is a dimensionless probability row vector; time t is in seconds.",
+        "units_zh": "输出为无量纲概率行向量；时间 t 以秒计。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "CTMC.rateShift",
+        "role_en": "Uniformization shift λ = 1 + ∑ i (-Qᵢᵢ) > 0.",
+        "role_zh": "均匀化平移 λ = 1 + ∑ i (-Qᵢᵢ) > 0。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (Q : CTMC.Mat S) : ℝ",
+        "units_en": "Same units as diagonal entries of Q (s⁻¹).",
+        "units_zh": "与 Q 对角元同单位（s⁻¹）。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "CTMC.uniformizedMatrix",
+        "role_en": "Uniformized nonnegative matrix A = I + λ⁻¹ Q.",
+        "role_zh": "均匀化非负矩阵 A = I + λ⁻¹ Q。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (Q : CTMC.Mat S) : CTMC.Mat S",
+        "units_en": "Dimensionless matrix; entries are probability/rate ratios.",
+        "units_zh": "无量纲矩阵；非对角元为概率/速率比。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "CTMC.PosPath",
+        "role_en": "Inductive directed path formed by positive-rate edges.",
+        "role_zh": "由正速率边构成的归纳有向路径。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (Q : CTMC.Mat S) : S → S → Prop",
+        "units_en": "Edges carry positive rates in s⁻¹; the path predicate is dimensionless.",
+        "units_zh": "边权为 s⁻¹ 正速率，路径谓词本身无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4"
+        ],
+        "name": "CTMC.Irreducible",
+        "role_en": "Irreducibility: every ordered pair of distinct states admits a directed path of positive rates.",
+        "role_zh": "不可约性：任意不同状态有序对之间存在正速率有向路径。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (Q : CTMC.Mat S) : Prop",
+        "units_en": "Dimensionless graph-connectivity predicate.",
+        "units_zh": "无量纲图连通性谓词。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CTMC.l1",
+        "role_en": "ℓ¹ norm ∑ i, |v i| on finite vectors, used for Dobrushin contraction estimates.",
+        "role_zh": "有限向量上的 ℓ¹ 范数 ∑ i, |v i|，用于 Dobrushin 压缩估计。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (v : S → ℝ) : ℝ",
+        "units_en": "Same units as vector entries (probability or probability differences, dimensionless).",
+        "units_zh": "与向量条目同单位（概率或概率差，无量纲）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CTMC.IsProb",
+        "role_en": "Probability row-vector predicate: all entries nonnegative and sum to 1.",
+        "role_zh": "概率行向量谓词：所有分量非负且总和为 1。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (μ : S → ℝ) : Prop",
+        "units_en": "Dimensionless probabilities.",
+        "units_zh": "无量纲概率。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "CTMC.Stationary",
+        "role_en": "Stationary distribution predicate: π is a probability vector and πQ = 0.",
+        "role_zh": "平稳分布谓词：π 为概率向量且 πQ = 0。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (Q : CTMC.Mat S) (π : S → ℝ) : Prop",
+        "units_en": "π is dimensionless; in the balance equation πQ, Q is in s⁻¹.",
+        "units_zh": "π 无量纲；平衡式 πQ 中 Q 以 s⁻¹ 计。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CTMC.deltaVec",
+        "role_en": "Dirac probability vector concentrated at state i.",
+        "role_zh": "状态 i 处的 Dirac 概率向量。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (i : S) : S → ℝ",
+        "units_en": "Dimensionless probabilities.",
+        "units_zh": "无量纲概率。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CTMC.rowFun",
+        "role_en": "The i-th row of matrix A as a function S → ℝ.",
+        "role_zh": "矩阵 A 的第 i 行作为函数 S → ℝ。",
+        "signature": "{S : Type*} [Fintype S] [DecidableEq S] (A : CTMC.Mat S) (i : S) : S → ℝ",
+        "units_en": "Same units as matrix entries.",
+        "units_zh": "与矩阵条目同单位。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`Q` is a finite matrix; the statement holds for every real matrix `Q` and does not require rate-matrix hypotheses."
+        ],
+        "explicit_assumptions_zh": [
+          "`Q` 为有限矩阵；结论对任意实矩阵 `Q` 成立，不依赖速率矩阵条件。"
+        ],
+        "name": "CTMC.expQ_joint_solution",
+        "proof_type_en": "Theorem: directly combines `NormedSpace.exp_zero` with Mathlib's scalar-line derivative formulas `hasDerivAt_exp_smul_const` and `hasDerivAt_exp_smul_const'` for the Banach-algebra exponential.",
+        "proof_type_zh": "定理：由 `NormedSpace.exp_zero` 与 Mathlib 中 Banach 代数指数沿标量乘法的导数公式 `hasDerivAt_exp_smul_const` / `hasDerivAt_exp_smul_const'` 直接组合。",
+        "relation_relevant": true,
+        "signature": "(Q : Mat S) : expQ 0 Q = 1 ∧ (∀ t : ℝ, HasDerivAt (fun u : ℝ => expQ u Q) (expQ t Q * Q) t) ∧ (∀ t : ℝ, HasDerivAt (fun u : ℝ => expQ u Q) (Q * expQ t Q) t)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`Q` is a rate matrix (off-diagonal nonnegative and the equivalent diagonal/row-sum condition).",
+          "`t ≥ 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`Q` 为速率矩阵（非对角元非负、行和为零的等价对角条件）。",
+          "`t ≥ 0`。"
+        ],
+        "name": "CTMC.expQ_stochastic",
+        "proof_type_en": "Theorem: uniformization identity `expQ t Q = exp(-tλ) • exp(tλ A)` with nonnegative `A = I + λ⁻¹Q` gives entrywise nonnegativity; the matrix-exponential series and `Q *ᵥ 1 = 0` give unit row sums.",
+        "proof_type_zh": "定理：用均匀化恒等式 `expQ t Q = exp(-tλ) • exp(tλ A)`（`A = I + λ⁻¹Q` 非负）推出条目非负；用矩阵指数级数与 `Q *ᵥ 1 = 0` 推出每行和为 1。",
+        "relation_relevant": true,
+        "signature": "{Q : Mat S} (hQ : IsRateMatrix Q) {t : ℝ} (ht : 0 ≤ t) : expQ t Q ∈ Matrix.rowStochastic ℝ S"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "Any finite matrix `Q` and real numbers `t,s`."
+        ],
+        "explicit_assumptions_zh": [
+          "任意有限矩阵 `Q` 与实数 `t,s`。"
+        ],
+        "name": "CTMC.expQ_add",
+        "proof_type_en": "Theorem: rewrite `(t+s)•Q = t•Q + s•Q`, use commutativity of scalar multiples, and apply `NormedSpace.exp_add_of_commute`.",
+        "proof_type_zh": "定理：`(t+s)•Q = t•Q + s•Q`，两项可交换，应用 `NormedSpace.exp_add_of_commute`。",
+        "relation_relevant": true,
+        "signature": "(t s : ℝ) (Q : Mat S) : expQ (t + s) Q = expQ t Q * expQ s Q"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`P : ℝ → Mat S` satisfies the forward equation `P'(t)=P(t)Q` everywhere.",
+          "Initial condition `P(0)=I`."
+        ],
+        "explicit_assumptions_zh": [
+          "`P : ℝ → Mat S` 处处满足前向方程 `P'(t)=P(t)Q`。",
+          "初值 `P(0)=I`。"
+        ],
+        "name": "CTMC.expQ_ode_solution_unique",
+        "proof_type_en": "Theorem: prove entrywise that `F(t)=P(t) expQ(-t)Q` has zero derivative using commutation of `expQ(-t)Q` with `Q`; apply the scalar zero-derivative constancy theorem entrywise to get `F(t)=F(0)=I`, then multiply on the right by `expQ t Q` to obtain uniqueness.",
+        "proof_type_zh": "定理：对 `F(t)=P(t) expQ(-t)Q` 逐条目证明导数为零（利用 `expQ(-t)Q` 与 `Q` 可交换），用标量中值定理的常数性逐条目得到 `F(t)=F(0)=I`，再右乘 `expQ t Q` 得唯一性。",
+        "relation_relevant": true,
+        "signature": "{Q : Mat S} {P : ℝ → Mat S} (hP : ∀ t : ℝ, HasDerivAt P (P t * Q) t) (h0 : P 0 = 1) (t : ℝ) : P t = expQ t Q"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "Any row vector `p0`, real time `t`, and matrix `Q`."
+        ],
+        "explicit_assumptions_zh": [
+          "任意行向量 `p0`、实数时间 `t` 与矩阵 `Q`。"
+        ],
+        "name": "CTMC.rowEvolution_hasDerivAt'",
+        "proof_type_en": "Theorem: compute coordinatewise `d/dt (p0 ᵥ* expQ t Q) = (p0 ᵥ* expQ t Q) ᵥ* Q` using entrywise derivatives of the matrix exponential and finite-sum differentiation.",
+        "proof_type_zh": "定理：逐坐标用矩阵指数的条目导数公式与有限和求导计算 `d/dt (p0 ᵥ* expQ t Q) = (p0 ᵥ* expQ t Q) ᵥ* Q`。",
+        "relation_relevant": true,
+        "signature": "(p0 : S → ℝ) (t : ℝ) (Q : Mat S) : HasDerivAt (fun u : ℝ => rowEvolution p0 Q u) (rowEvolution p0 Q t ᵥ* Q) t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "Finite nonempty state space `S` (typeclasses `[Fintype S] [DecidableEq S] [Nonempty S]`).",
+          "`Q` is a rate matrix, `IsRateMatrix Q`.",
+          "`Q` is irreducible, `Irreducible Q`."
+        ],
+        "explicit_assumptions_zh": [
+          "有限非空状态空间 `S`（类型类 `[Fintype S] [DecidableEq S] [Nonempty S]`）。",
+          "`Q` 为速率矩阵 `IsRateMatrix Q`。",
+          "`Q` 不可约 `Irreducible Q`。"
+        ],
+        "name": "CTMC.irreducible_stationary_convergence",
+        "proof_type_en": "Main theorem: uniformization gives strict positivity of `P(t)` for `t>0` under irreducibility; for `M=P(1)` an ℓ¹ Dobrushin contraction estimate yields a unique stationary distribution `π` via Cauchy sequences of positive stochastic matrix powers; the semigroup and positivity of `expQ 1` show `π` is invariant for all `t>0` and differentiation at `t=1` gives `πQ=0`; finally the floor decomposition `t=⌊t⌋+s` combined with the contraction estimate yields `Pᵢⱼ(t)→πⱼ`.",
+        "proof_type_zh": "主定理：由均匀化证明不可约生成元的 `P(t)` 在 `t>0` 时严格正；对 `M=P(1)` 建立 ℓ¹ Dobrushin 压缩估计，由正随机矩阵幂的 Cauchy 序列构造唯一平稳分布 `π`；再用半群与 `expQ 1` 正性证明 `π` 对所有 `t>0` 不变并由 t=1 处导数得 `πQ=0`；最后用 `t=⌊t⌋+s` 分解与压缩估计得到连续时间 `Pᵢⱼ(t)→πⱼ`。",
+        "relation_relevant": true,
+        "signature": "{Q : Mat S} [Nonempty S] (hQ : IsRateMatrix Q) (hirr : Irreducible Q) : ∃ π : S → ℝ, Stationary Q π ∧ (∀ i, 0 < π i) ∧ (∀ σ, Stationary Q σ → σ = π) ∧ (∀ i j, Tendsto (fun t : ℝ => expQ t Q i j) atTop (𝓝 (π j)))"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "Finite nonempty state space, `IsRateMatrix Q`, and `Irreducible Q`."
+        ],
+        "explicit_assumptions_zh": [
+          "有限非空状态空间、`IsRateMatrix Q` 与 `Irreducible Q`。"
+        ],
+        "name": "CTMC.irreducible_stationary_exists",
+        "proof_type_en": "Corollary: projection of the main theorem `irreducible_stationary_convergence`.",
+        "proof_type_zh": "推论：投影自主定理 `irreducible_stationary_convergence`。",
+        "relation_relevant": true,
+        "signature": "{Q : Mat S} [Nonempty S] (hQ : IsRateMatrix Q) (hirr : Irreducible Q) : ∃ π : S → ℝ, Stationary Q π ∧ (∀ i, 0 < π i)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "Finite nonempty state space, `IsRateMatrix Q`, `Irreducible Q`, and both `π,σ` satisfy `Stationary Q`."
+        ],
+        "explicit_assumptions_zh": [
+          "有限非空状态空间、`IsRateMatrix Q`、`Irreducible Q`，以及 `π,σ` 都满足 `Stationary Q`。"
+        ],
+        "name": "CTMC.irreducible_stationary_unique",
+        "proof_type_en": "Corollary: any two stationary distributions equal the unique stationary distribution supplied by the main theorem.",
+        "proof_type_zh": "推论：任意两个平稳分布都等于主定理给出的唯一平稳分布。",
+        "relation_relevant": true,
+        "signature": "{Q : Mat S} [Nonempty S] (hQ : IsRateMatrix Q) (hirr : Irreducible Q) {π σ : S → ℝ} (hπ : Stationary Q π) (hσ : Stationary Q σ) : π = σ"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "Finite nonempty state space, `IsRateMatrix Q`, `Irreducible Q`, and `Stationary Q π`."
+        ],
+        "explicit_assumptions_zh": [
+          "有限非空状态空间、`IsRateMatrix Q`、`Irreducible Q`，以及 `Stationary Q π`。"
+        ],
+        "name": "CTMC.irreducible_stationary_pos",
+        "proof_type_en": "Corollary: any stationary distribution equals the strictly positive one supplied by the main theorem.",
+        "proof_type_zh": "推论：任意平稳分布等于主定理给出的严格正分布。",
+        "relation_relevant": true,
+        "signature": "{Q : Mat S} [Nonempty S] (hQ : IsRateMatrix Q) (hirr : Irreducible Q) {π : S → ℝ} (hπ : Stationary Q π) : ∀ i, 0 < π i"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "Finite nonempty state space, `IsRateMatrix Q`, `Irreducible Q`, and `Stationary Q π`."
+        ],
+        "explicit_assumptions_zh": [
+          "有限非空状态空间、`IsRateMatrix Q`、`Irreducible Q`，以及 `Stationary Q π`。"
+        ],
+        "name": "CTMC.irreducible_expQ_tendsto",
+        "proof_type_en": "Corollary: any stationary distribution equals the limiting distribution of the main theorem, so entries of `expQ t Q` converge to that `π`.",
+        "proof_type_zh": "推论：任意平稳分布等于主定理的极限分布，因此 `expQ t Q` 的条目趋于该 `π`。",
+        "relation_relevant": true,
+        "signature": "{Q : Mat S} [Nonempty S] (hQ : IsRateMatrix Q) (hirr : Irreducible Q) {π : S → ℝ} (hπ : Stationary Q π) : ∀ i j : S, Tendsto (fun t : ℝ => expQ t Q i j) atTop (𝓝 (π j))"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Finite state space; the irreducible stationary theorem requires it to be nonempty.",
+        "constraint_zh": "有限状态空间；不可约平稳定理要求非空。",
+        "name": "S",
+        "type": "Type* with [Fintype S] [DecidableEq S]; main stationary theorem adds [Nonempty S]"
+      },
+      {
+        "constraint_en": "Rate matrix: `i≠j → 0 ≤ Qᵢⱼ` and `Qᵢᵢ = -∑_{j≠i}Qᵢⱼ` (zero row sums); irreducibility is supplied separately by `Irreducible Q`.",
+        "constraint_zh": "速率矩阵：`i≠j → 0≤Qᵢⱼ` 且 `Qᵢᵢ=-∑_{j≠i}Qᵢⱼ`（行和为零）；不可约性由 `Irreducible Q` 单独给出。",
+        "name": "Q",
+        "type": "CTMC.Mat S = Matrix S S ℝ"
+      },
+      {
+        "constraint_en": "Time variable (seconds); stochasticity/probability-evolution results require `t ≥ 0`, while ODE identities and the semigroup law hold for all real `t`.",
+        "constraint_zh": "时间变量（秒）；随机性/概率演化结论要求 `t≥0`，微分方程与半群恒等式对任意实 `t` 成立。",
+        "name": "t",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "For a row probability vector one requires `IsProb p0`: all entries nonnegative and `∑ᵢ p0ᵢ = 1`; the evolution derivative theorem itself holds for any row vector.",
+        "constraint_zh": "行概率向量时要求 `IsProb p0`：所有分量非负且 `∑ᵢ p0ᵢ=1`；行演化定理本身对任意行向量成立。",
+        "name": "p0",
+        "type": "S → ℝ"
+      },
+      {
+        "constraint_en": "Stationary distribution: `Stationary Q π` means `IsProb π` and `π ᵥ* Q = 0`; in the irreducible case it is unique and every component is strictly positive.",
+        "constraint_zh": "平稳分布：`Stationary Q π` 即 `IsProb π` 且 `π ᵥ* Q = 0`；不可约时为唯一且每分量严格为正。",
+        "name": "π",
+        "type": "S → ℝ"
+      }
+    ],
+    "units_conventions_en": "Off-diagonal entries `Qᵢⱼ` and diagonal entries `Qᵢᵢ` of the rate matrix are in s⁻¹; time `t` is in seconds; `P(t)=exp(tQ)` is a dimensionless stochastic matrix; the stationary distribution `π` is a dimensionless probability row vector. The Lean formalization represents these quantities as bare real scalars without attaching kernel `SIUnit` objects; under the stated conventions unit conversions are the identity.",
+    "units_conventions_zh": "速率矩阵的非对角元 `Qᵢⱼ` 与对角元 `Qᵢᵢ` 以 s⁻¹ 计；时间 `t` 以秒计；`P(t)=exp(tQ)` 为无量纲随机矩阵；平稳分布 `π` 为无量纲概率行向量。Lean 形式化直接使用实数标量表示这些量，不挂接 kernel `SIUnit` 对象；在所述约定下单位换算为恒等映射。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "CTMC.irreducible_stationary_convergence",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "CTMC.Mat",
+    "CTMC.expQ",
+    "CTMC.IsRateMatrix",
+    "CTMC.rowEvolution",
+    "CTMC.rateShift",
+    "CTMC.uniformizedMatrix",
+    "CTMC.PosPath",
+    "CTMC.Irreducible",
+    "CTMC.l1",
+    "CTMC.IsProb",
+    "CTMC.Stationary",
+    "CTMC.deltaVec",
+    "CTMC.rowFun",
+    "CTMC.twoStateQ",
+    "CTMC.uniformTwo"
+  ],
+  "relation_relevant_results": [
+    "CTMC.irreducible_stationary_convergence",
+    "CTMC.irreducible_expQ_tendsto",
+    "CTMC.expQ_joint_solution",
+    "CTMC.expQ_stochastic",
+    "CTMC.expQ_add",
+    "CTMC.expQ_ode_solution_unique",
+    "CTMC.rowEvolution_hasDerivAt'"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build_all.sh",
+      "./check.sh CheckAxioms.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed with no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; `#print axioms` shows that all main theorems, key auxiliary theorems, and concrete witnesses depend only on `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "本地逐文件编译通过，无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；`#print axioms` 显示全部主定理、主要辅助定理与具体见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "72d07e5202b6815493bcbdbcfc35f325e58e43b113e9039fd22372ece08f412a",
+  "theory_no": "TH-000199",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
