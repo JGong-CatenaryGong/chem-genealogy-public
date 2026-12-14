@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `6724d4f75792b131556ae4d4b78d33347cb99241`
-- Generated from commit date: `2026-12-14T11:11:04+08:00`
-- Theories: 237
-- Accepted submissions: 191
+- Source commit: `7f3290b4e70d92a04ea2d039fd355c812c4c284b`
+- Generated from commit date: `2026-12-14T11:28:03+08:00`
+- Theories: 238
+- Accepted submissions: 192
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1666,6 +1666,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e82b39f0f48b2e5a234478ed` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000206 · 弱一元酸物种分布与缓冲容量
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_44b67330b812566f3c49aa67` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode unknown` | mismatch |
 
 ### TH-000211 · Landé自旋-轨道能级间隔规则
 
