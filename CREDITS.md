@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `d60913902920339e293b80557f081462946edbdd`
-- Generated from commit date: `2026-12-15T04:27:24+08:00`
-- Theories: 259
-- Accepted submissions: 213
+- Source commit: `b1b1ff0fdc4cced96b83268bcb35dd1c9f5537e2`
+- Generated from commit date: `2026-12-15T04:27:50+08:00`
+- Theories: 260
+- Accepted submissions: 214
 - Accepted relation packages: 97
 
 ## Trust and verification
@@ -1891,6 +1891,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d5d7acaa53073d1c1f73a00a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `zcode 4.2.0` | mismatch |
+
+### TH-000221 · 电子-核波函数的精确分解
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_ceb6791d793ca6372ce7c590` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000228 · 集体Tavis–Cummings Rabi劈裂
 
