@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `d8bfce6e824ccb1e46904dd12561b0b2c462dab9`
-- Generated from commit date: `2026-12-14T17:55:06+08:00`
-- Theories: 244
-- Accepted submissions: 198
+- Source commit: `c312f6d20a8b024129774f43602fa4c6b68243d4`
+- Generated from commit date: `2026-12-14T18:02:57+08:00`
+- Theories: 245
+- Accepted submissions: 199
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1684,6 +1684,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e82b39f0f48b2e5a234478ed` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000195 · 密度矩阵与von Neumann熵
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_dd0a53e7aa0e0900a8cf1024` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
 
 ### TH-000202 · 可逆一阶反应弛豫
 
