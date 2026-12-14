@@ -1,0 +1,673 @@
+{
+  "agent_disclosure": {
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem, the local continuity equation, box and smooth-domain balance laws, current-formula equivalence, and the concrete witness.",
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理、局部连续性方程、长方体与光滑区域平衡律、流公式等价性及具体见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "QPC.hbar_pos",
+      "QPC.re_I_mul_ofReal_mul",
+      "QPC.re_I_mul_ofReal_mul_ofReal",
+      "QPC.algebra_continuity",
+      "QPC.hasDerivAt_normSq",
+      "QPC.fderiv_star_apply",
+      "QPC.hasFDerivAt_im_star_mul_coord",
+      "QPC.fderiv_star_mul_coord_im",
+      "QPC.current_eq_alt_formula",
+      "QPC.density_hasDerivAt",
+      "QPC.current_divergence_eq",
+      "QPC.deriv_density_eq",
+      "QPC.current_component_differentiableAt",
+      "QPC.current_differentiableAt",
+      "QPC.sum_fderiv_current_eq_divergence",
+      "QPC.sum_fderiv_apply_eq_divergence",
+      "QPC.box_divergence_identity",
+      "QPC.continuous_coordDeriv_of_contDiff",
+      "QPC.continuous_current_of_space_smooth",
+      "QPC.deriv_fixed_fst_eq_fderiv_prod",
+      "QPC.continuous_deriv_fixed_of_contDiff_one",
+      "QPC.continuous_divergence_current",
+      "QPC.boxParametricDerivative",
+      "QPC.boxDensityHasDerivAt",
+      "QPC.box_closed_compact",
+      "QPC.domainParametricDerivative",
+      "QPC.domainDensityHasDerivAt",
+      "QPC.current_apply_eq_gradient",
+      "QPC.witnessLinear_apply",
+      "QPC.witnessWave_fderiv",
+      "QPC.witnessWave_space_fderiv",
+      "QPC.witnessWave_coordDeriv",
+      "QPC.witnessWave_second_zero",
+      "QPC.witnessLinear_axis0",
+      "QPC.witnessLinear_axis1",
+      "QPC.witnessLinear_axis2",
+      "QPC.witness_time_deriv",
+      "QPC.witness_laplacian",
+      "QPC.witnessLinear_contDiff",
+      "QPC.witness_density_apply",
+      "QPC.witness_density_joint_contDiff",
+      "QPC.witness_current_component_at_unit",
+      "QPC.witness_current_nonzero",
+      "QPC.witness_flow_bundle",
+      "QPC.witness_smooth_flow_nonempty",
+      "QPC.witness_domain_nonempty"
+    ],
+    "definitions": [
+      "QPC.Point",
+      "QPC.axis",
+      "QPC.coordDeriv",
+      "QPC.laplacian",
+      "QPC.density",
+      "QPC.current",
+      "QPC.divergence",
+      "QPC.hbar",
+      "QPC.QuantumFlow",
+      "QPC.gradient",
+      "QPC.SmoothQuantumFlow",
+      "QPC.SmoothDomain",
+      "QPC.Box",
+      "QPC.boxBoundaryFlux",
+      "QPC.boxProbability",
+      "QPC.regionProbability",
+      "QPC.totalProbability",
+      "QPC.boxDomain",
+      "QPC.witnessConstants",
+      "QPC.witnessLinear",
+      "QPC.witnessWave",
+      "QPC.witnessFlow",
+      "QPC.witnessSmoothFlow"
+    ],
+    "main_theorems": [
+      "QPC.continuity_equation",
+      "QPC.density_hasDerivAt_neg_divergence",
+      "QPC.current_complex_formula",
+      "QPC.box_balance_law",
+      "QPC.box_balance_law_conserved",
+      "QPC.smooth_domain_balance_law",
+      "QPC.smooth_domain_balance_law_conserved",
+      "QPC.boxDomain_balance_law",
+      "QPC.quantum_probability_continuity"
+    ],
+    "nontriviality_checks": [
+      "QPC.witness_flow_bundle",
+      "QPC.witness_current_nonzero",
+      "QPC.witness_smooth_flow_nonempty",
+      "QPC.witness_domain_nonempty",
+      "QPC.current_complex_formula",
+      "QPC.boxDomain_balance_law"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "gap",
+        "statement_en": "The reduced Planck constant is constructed by the standard convention from the kernel `PhysicalConstants.h` as $\\hbar=h/(2\\pi)$, and $\\hbar>0$ follows from `h_pos` and $\\pi>0$; no numerical value is fixed.",
+        "statement_zh": "约化 Planck 常量按标准约定由 kernel `PhysicalConstants.h` 构造为 $\\hbar=h/(2\\pi)$，并由 `h_pos` 与 $\\pi>0$ 推出 $\\hbar>0$；不固定数值。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The particle mass satisfies $m>0$, stored explicitly as `QuantumFlow.mass_pos`.",
+        "statement_zh": "粒子质量 $m>0$，显式保存为 `QuantumFlow.mass_pos`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The wavefunction $\\Psi(\\mathbf r,t)$ is differentiable in time and twice differentiable in space, the potential $V(\\mathbf r,t)$ is real-valued, and the Schrödinger equation $i\\hbar\\partial_t\\Psi=[-\\hbar^2(2m)^{-1}\\nabla^2+V]\\Psi$ holds.",
+        "statement_zh": "波函数 $\\Psi(\\mathbf r,t)$ 对时间可微、对空间二阶可微，势能 $V(\\mathbf r,t)$ 为实函数，并满足 $i\\hbar\\partial_t\\Psi=[-\\hbar^2(2m)^{-1}\\nabla^2+V]\\Psi$。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "Extra regularity needed for the integral form: `SmoothQuantumFlow` explicitly requires each spatial wavefunction to be $C^2$ and the density to be jointly $C^1$ in $(t,\\mathbf r)$, supplying the continuity and integrability conditions for parametric differentiation and the divergence theorem.",
+        "statement_zh": "积分形式所需的额外正则性：`SmoothQuantumFlow` 显式要求每个时刻空间波函数为 $C^2$，且密度关于 $(t,\\mathbf r)$ 联合 $C^1$；用于参数积分微分与散度定理的连续性/可积性条件。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "Divergence-theorem interface for a general bounded smooth-boundary region: `SmoothDomain` explicitly stores compactness of the closure, the boundary-flux functional, and a divergence-theorem field; the box instance is implemented using Mathlib's box divergence theorem.",
+        "statement_zh": "一般有界光滑边界区域的散度定理接口：`SmoothDomain` 显式保存区域闭包紧致性、边界通量泛函与散度定理字段；长方体实例用 Mathlib 长方体散度定理实现。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [],
+        "name": "QPC.Point",
+        "role_en": "Three-dimensional position-space coordinate type, using three real coordinates $\\mathbf r=(x_0,x_1,x_2)$ in the standard basis.",
+        "role_zh": "三维位置空间坐标类型，使用标准基上的三个实坐标表示 $\\mathbf r=(x_0,x_1,x_2)$。",
+        "signature": "abbrev Point : Type := Fin 3 → ℝ",
+        "units_en": "Coherent SI length units (metres).",
+        "units_zh": "相干 SI 长度单位（米）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.axis",
+        "role_en": "Standard coordinate-axis unit vector $e_i$, used for coordinate partial derivatives and the divergence sum.",
+        "role_zh": "标准坐标轴方向单位向量 $e_i$，用于坐标偏导数与散度求和。",
+        "signature": "(i : Fin 3) : Point := Pi.single i 1",
+        "units_en": "Discrete basis direction vectors (dimensionless directions acting on coordinate length units).",
+        "units_zh": "坐标方向的离散基向量（无量纲方向，作用于坐标长度单位）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.coordDeriv",
+        "role_en": "Coordinate partial derivative $\\partial_i f$ of a complex-valued wavefunction (or complex field) along the $i$-th direction.",
+        "role_zh": "复值波函数（或复场）沿第 $i$ 个坐标方向的偏导数 $\\partial_i f$。",
+        "signature": "(i : Fin 3) (f : Point → ℂ) (r : Point) : ℂ := fderiv ℝ f r (axis i)",
+        "units_en": "Spatial-coordinate derivative; same dimension as $f$ divided by metre.",
+        "units_zh": "对空间坐标求导；与 $f$ 同量纲除以米。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.laplacian",
+        "role_en": "Coordinate Laplacian $\\nabla^2 f=\\sum_{i=0}^2\\partial_i^2 f$ in the standard basis.",
+        "role_zh": "标准基下的坐标 Laplacian $\\nabla^2 f=\\sum_{i=0}^2\\partial_i^2 f$。",
+        "signature": "(f : Point → ℂ) (r : Point) : ℂ := ∑ i : Fin 3, coordDeriv i (fun x => coordDeriv i f x) r",
+        "units_en": "Two spatial coordinate derivatives acting on $f$; dimension of $f$ divided by metre squared.",
+        "units_zh": "对 $f$ 作用两次空间坐标偏导；量纲为 $f$ 除以平方米。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.density",
+        "role_en": "Probability density $\\rho(\\mathbf r,t)=|\\Psi(\\mathbf r,t)|^2$.",
+        "role_zh": "概率密度 $\\rho(\\mathbf r,t)=|\\Psi(\\mathbf r,t)|^2$。",
+        "signature": "(Ψ : Point → ℝ → ℂ) (r : Point) (t : ℝ) : ℝ := Complex.normSq (Ψ r t)",
+        "units_en": "In coherent SI units, $\\mathrm{m^{-3}}$.",
+        "units_zh": "相干 SI 下为 $\\mathrm{m^{-3}}$。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.current",
+        "role_en": "The three real components of the probability-current vector $\\mathbf j=(\\hbar/m)\\operatorname{Im}(\\Psi^*\\nabla\\Psi)$.",
+        "role_zh": "概率流向量 $\\mathbf j=(\\hbar/m)\\operatorname{Im}(\\Psi^*\\nabla\\Psi)$ 的三个实分量。",
+        "signature": "(m hbar : ℝ) (Ψ : Point → ℝ → ℂ) (r : Point) (t : ℝ) : Fin 3 → ℝ",
+        "units_en": "In coherent SI units, $\\mathrm{m^{-2}\\,s^{-1}}$.",
+        "units_zh": "相干 SI 下为 $\\mathrm{m^{-2}\\,s^{-1}}$。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.divergence",
+        "role_en": "Coordinate divergence $\\nabla\\cdot F=\\sum_i\\partial_i F_i$ of a real vector field.",
+        "role_zh": "实向量场的坐标散度 $\\nabla\\cdot F=\\sum_i\\partial_i F_i$。",
+        "signature": "(F : Point → Fin 3 → ℝ) (r : Point) : ℝ := ∑ i : Fin 3, fderiv ℝ (fun x => F x i) r (axis i)",
+        "units_en": "Same dimension as the vector field divided by metre.",
+        "units_zh": "与向量场同量纲除以米。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.hbar",
+        "role_en": "Constructs the reduced Planck constant $\\hbar=h/(2\\pi)$ from the kernel's positive Planck constant.",
+        "role_zh": "由 kernel 的正 Planck 常数构造约化 Planck 常量 $\\hbar=h/(2\\pi)$。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) : ℝ := C.h / (2 * Real.pi)",
+        "units_en": "Action dimension (in coherent SI, $\\mathrm{J\\,s}$).",
+        "units_zh": "作用量量纲（相干 SI 下 $\\mathrm{J\\,s}$）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.QuantumFlow",
+        "role_en": "Spinless real-scalar-potential Schrödinger probability-flow model: mass $m>0$, a wavefunction $\\Psi$ differentiable in time and twice differentiable in space, a real potential $V$, and the Schrödinger equation.",
+        "role_zh": "无自旋实标量势 Schrödinger 概率流模型：质量 $m>0$、对时间可微且对空间二阶可微的波函数 $\\Psi$、实势能 $V$ 及 Schrödinger 方程。",
+        "signature": "structure QuantumFlow where constants : PhysicalConstants; mass : ℝ; mass_pos : 0 < mass; wave : Point → ℝ → ℂ; potential : Point → ℝ → ℝ; time_differentiable ...; space_differentiable ...; space_twice_differentiable ...; schrodinger ...",
+        "units_en": "Mass in $\\mathrm{kg}$, potential energy in $\\mathrm{J}$, wavefunction normalized so that $\\rho=|\\Psi|^2$ has units $\\mathrm{m^{-3}}$, time in $\\mathrm{s}$; all represented as coherent SI scalars.",
+        "units_zh": "质量以 $\\mathrm{kg}$、势能以 $\\mathrm{J}$、波函数按 $\\rho=|\\Psi|^2$ 的 $\\mathrm{m^{-3}}$ 约定、时间以 $\\mathrm{s}$ 计量；均为相干 SI 标量。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.gradient",
+        "role_en": "Coordinate gradient $\\nabla f=(\\partial_0 f,\\partial_1 f,\\partial_2 f)$ of a complex-valued function.",
+        "role_zh": "复值函数的坐标梯度 $\\nabla f=(\\partial_0 f,\\partial_1 f,\\partial_2 f)$。",
+        "signature": "(f : Point → ℂ) (r : Point) : Fin 3 → ℂ := fun i => coordDeriv i f r",
+        "units_en": "Same dimension as $f$ divided by metre.",
+        "units_zh": "与 $f$ 同量纲除以米。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.SmoothQuantumFlow",
+        "role_en": "Smooth quantum probability-flow model with the extra regularity needed for integral theorems (spatial $C^2$ and joint $C^1$ density in $(t,\\mathbf r)$).",
+        "role_zh": "带有积分定理所需正则性（空间 $C^2$ 与密度关于 $(t,\\mathbf r)$ 联合 $C^1$）的平滑量子概率流模型。",
+        "signature": "structure SmoothQuantumFlow where flow : QuantumFlow; space_smooth : ∀ t, ContDiff ℝ 2 (fun x => flow.wave x t); density_joint_smooth : ContDiff ℝ 1 (fun p : ℝ × Point => density flow.wave p.2 p.1)",
+        "units_en": "Inherits the coherent SI conventions of `QuantumFlow`; no additional unit conversion.",
+        "units_zh": "继承 `QuantumFlow` 的相干 SI 约定，无额外单位换算。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.SmoothDomain",
+        "role_en": "Bounded smooth-boundary region interface: the region set, compactness of its closure, the outward-flux functional, and an explicitly declared divergence-theorem field.",
+        "role_zh": "有界光滑边界区域接口：区域集合、闭包紧性、外通量泛函，以及显式声明的散度定理字段。",
+        "signature": "structure SmoothDomain where region : Set Point; closure_compact : IsCompact (closure region); boundaryFlux : (Point → Fin 3 → ℝ) → ℝ; divergence_theorem : ...",
+        "units_en": "The region is measured by Lebesgue volume ($\\mathrm{m^3}$); the flux functional is the corresponding boundary flux (a vector field in $\\mathrm{m^{-2}\\,s^{-1}}$ integrated over the boundary gives $\\mathrm{s^{-1}}$).",
+        "units_zh": "区域用 Lebesgue 体积测度（$\\mathrm{m^3}$），通量泛函为相应边界通量（向量场 $\\mathrm{m^{-2}s^{-1}}$ 穿过边界得到 $\\mathrm{s^{-1}}$）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.Box",
+        "role_en": "Axis-aligned closed rectangular box $[a,b]\\subset\\mathbb R^3$.",
+        "role_zh": "轴对齐闭长方体 $[a,b]\\subset\\mathbb R^3$。",
+        "signature": "abbrev Box (a b : Point) : Set Point := Set.Icc a b",
+        "units_en": "Coordinates in metres, volume in $\\mathrm{m^3}$.",
+        "units_zh": "坐标以米计，体积以 $\\mathrm{m^3}$ 计。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.boxBoundaryFlux",
+        "role_en": "Outward-normal flux of a vector field through the six faces of the box: front face $x_i=b_i$ has positive sign and back face $x_i=a_i$ has negative sign.",
+        "role_zh": "向量场穿过长方体六个面的外法向通量，前表面 $x_i=b_i$ 取正号、后表面 $x_i=a_i$ 取负号。",
+        "signature": "(a b : Point) (F : Point → Fin 3 → ℝ) : ℝ",
+        "units_en": "Same as `F` in $\\mathrm{m^{-2}\\,s^{-1}}$ times area $\\mathrm{m^2}$ giving $\\mathrm{s^{-1}}$ (or corresponding field dimension).",
+        "units_zh": "与 `F` 的 $\\mathrm{m^{-2}s^{-1}}$ 乘以面积 $\\mathrm{m^2}$ 得到 $\\mathrm{s^{-1}}$（或对应字段量纲）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.boxProbability",
+        "role_en": "Total probability in the box $[a,b]$ at time $t$: $\\int_{[a,b]}\\rho\\,d^3r$.",
+        "role_zh": "时刻 $t$ 长方体 $[a,b]$ 内的总概率 $\\int_{[a,b]}\\rho\\,d^3r$。",
+        "signature": "(a b : Point) (Ψ : Point → ℝ → ℂ) (t : ℝ) : ℝ := ∫ x in Set.Icc a b, density Ψ x t",
+        "units_en": "Dimensionless probability (if $\\rho$ is $\\mathrm{m^{-3}}$ and volume is $\\mathrm{m^3}$).",
+        "units_zh": "无量纲概率（若 $\\rho$ 为 $\\mathrm{m^{-3}}$ 且体积为 $\\mathrm{m^3}$）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.regionProbability",
+        "role_en": "Total probability in the smooth region $D$ at time $t$: $\\int_\\Omega\\rho\\,d^3r$.",
+        "role_zh": "时刻 $t$ 光滑区域 $D$ 内的总概率 $\\int_\\Omega\\rho\\,d^3r$。",
+        "signature": "(D : SmoothDomain) (Ψ : Point → ℝ → ℂ) (t : ℝ) : ℝ := ∫ x in D.region, density Ψ x t",
+        "units_en": "Dimensionless probability.",
+        "units_zh": "无量纲概率。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.totalProbability",
+        "role_en": "Total normalization integral over all space, $\\int_{\\mathbb R^3}\\rho\\,d^3r$.",
+        "role_zh": "全空间总归一化积分 $\\int_{\\mathbb R^3}\\rho\\,d^3r$。",
+        "signature": "(Ψ : Point → ℝ → ℂ) (t : ℝ) : ℝ := ∫ x : Point, density Ψ x t",
+        "units_en": "Dimensionless (equal to the normalization constant when the integral is well-defined).",
+        "units_zh": "无量纲（适定积分时等于归一化常数）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.boxDomain",
+        "role_en": "Instantiates the closed box $[a,b]$ as a `SmoothDomain`, filling its divergence-theorem field with the Mathlib box divergence theorem proof `box_divergence_identity`.",
+        "role_zh": "把闭长方体 $[a,b]$ 实例化为 `SmoothDomain`，其散度定理字段由 Mathlib 长方体散度定理证明 `box_divergence_identity` 填充。",
+        "signature": "(a b : Point) (hle : a ≤ b) : SmoothDomain",
+        "units_en": "Uses Lebesgue volume and outward-normal flux on the six faces.",
+        "units_zh": "使用 Lebesgue 体积与六个面的外法向通量。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.witnessConstants",
+        "role_en": "Non-vacuity witness constants: all fields set to `1`, satisfying the kernel positivity and $R=N_Ak_B$, $F=N_Ae$ constraints.",
+        "role_zh": "非空性见证常数：所有字段取 `1`，满足 kernel 的正性及 $R=N_Ak_B$、$F=N_Ae$ 约束。",
+        "signature": "ChemLean.Kernel.PhysicalConstants",
+        "units_en": "Formal witness; numerical physical constants are set to 1.",
+        "units_zh": "形式见证；物理常数数值固定为 1。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.witnessLinear",
+        "role_en": "Linear harmonic witness wavefunction $x\\mapsto x_0+i x_1$, as a real-linear continuous map.",
+        "role_zh": "线性调和见证波函数 $x\\mapsto x_0+i x_1$，作为实线性连续映射。",
+        "signature": "Point →L[ℝ] ℂ",
+        "units_en": "Same wavefunction convention; formal witness uses coherent scalar units.",
+        "units_zh": "与波函数同约定；形式见证取质量、$\\hbar$ 等为相干标量。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.witnessWave",
+        "role_en": "Time-independent harmonic witness wavefunction $\\Psi(x,t)=x_0+i x_1$.",
+        "role_zh": "时间无关的调和见证波函数 $\\Psi(x,t)=x_0+i x_1$。",
+        "signature": "(x : Point) (t : ℝ) : ℂ := witnessLinear x",
+        "units_en": "Used to check $\\rho=x_0^2+x_1^2$ and nonzero current; coherent SI scalars.",
+        "units_zh": "用于验证 $\\rho=x_0^2+x_1^2$ 与非零流；相干 SI 标量。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.witnessFlow",
+        "role_en": "Concrete `QuantumFlow` witness built from `witnessWave`, mass 1, and zero potential.",
+        "role_zh": "由 `witnessWave`、质量 1 与零势能构造的具体 `QuantumFlow` 见证。",
+        "signature": "QuantumFlow",
+        "units_en": "Formal witness; mass set to 1 and potential set to 0.",
+        "units_zh": "形式见证；质量取 1，势能取 0。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "QPC.witnessSmoothFlow",
+        "role_en": "Concrete `SmoothQuantumFlow` witness obtained by supplying spatial $C^2$ and joint $C^1$ density regularity to `witnessFlow`.",
+        "role_zh": "给 `witnessFlow` 填充空间 $C^2$ 与联合 $C^1$ 密度正则性得到的具体 `SmoothQuantumFlow` 见证。",
+        "signature": "SmoothQuantumFlow",
+        "units_en": "Formal witness; inherits coherent SI conventions.",
+        "units_zh": "形式见证；继承相干 SI 约定。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "`M : QPC.QuantumFlow`, carrying $m>0$, the real potential $V$, the time/space differentiability hypotheses, and the Schrödinger equation.",
+          "The reduced Planck constant is given by `QPC.hbar M.constants`."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : QPC.QuantumFlow`，携带 $m>0$、实势能 $V$、时间/空间可微条件及 Schrödinger 方程。",
+          "约化 Planck 常量由 `QPC.hbar M.constants` 给出。"
+        ],
+        "name": "QPC.continuity_equation",
+        "proof_type_en": "Theorem: combines the Schrödinger equation with complex conjugation, differentiates $\\rho$ in time and computes the divergence of $j$; the real potential term cancels because it contributes only an imaginary part, and $i^2=-1$ gives the local balance.",
+        "proof_type_zh": "定理：由 `QuantumFlow.schrodinger` 乘以共轭波函数、对时间与坐标求导，利用 $i^2=-1$ 与实势能项为纯虚数消去势能项，分别计算 $\\partial_t\\rho$ 与 $\\nabla\\cdot j$ 后相加。",
+        "relation_relevant": true,
+        "signature": "(M : QuantumFlow) (r : Point) (t : ℝ) : deriv (fun s => density M.wave r s) t + divergence (fun x => current M.mass (hbar M.constants) M.wave x t) r = 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "`M : QPC.QuantumFlow` with its explicit differentiability and Schrödinger-equation fields."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : QPC.QuantumFlow` 及其显式可微性与 Schrödinger 方程字段。"
+        ],
+        "name": "QPC.density_hasDerivAt_neg_divergence",
+        "proof_type_en": "Theorem: rewrites the pointwise continuity equation using the already proved `HasDerivAt` form of the density derivative, yielding derivative equal to minus the divergence.",
+        "proof_type_zh": "定理：把已证明的 `HasDerivAt` 形式密度导数与局部连续性方程结合，改写为导数等于散度负值。",
+        "relation_relevant": true,
+        "signature": "(M : QuantumFlow) (r : Point) (t : ℝ) : HasDerivAt (fun s => density M.wave r s) (-divergence (fun x => current M.mass (hbar M.constants) M.wave x t) r) t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`M : QPC.QuantumFlow` ($m>0$, $\\hbar>0$) and arbitrary position, time, and coordinate component."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : QPC.QuantumFlow`（$m>0$、$\\hbar>0$）及任意位置、时间与坐标分量。"
+        ],
+        "name": "QPC.current_complex_formula",
+        "proof_type_en": "Theorem: proves the equivalence of the two current formulas on the card using $z-\\bar z=2i\\operatorname{Im}z$ and the nonzero denominators ensured by $m>0$ and $\\hbar>0$.",
+        "proof_type_zh": "定理：通过复数共轭恒等式 $z-\\bar z=2i\\operatorname{Im}z$ 与 $m>0$、$\\hbar>0$ 的场除法，证明流密度的两种卡片表达式一致。",
+        "relation_relevant": true,
+        "signature": "(M : QuantumFlow) (r : Point) (t : ℝ) (i : Fin 3) : ((current M.mass (hbar M.constants) M.wave r t i : ℝ) : ℂ) = (hbar M.constants : ℂ) / (2 * (M.mass : ℂ) * Complex.I) * (star (M.wave r t) * coordDeriv i (fun x => M.wave x t) r - M.wave r t * star (coordDeriv i (fun x => M.wave x t) r))"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`S : QPC.SmoothQuantumFlow` (including spatial $C^2$ and joint $C^1$ density regularity).",
+          "`a b : QPC.Point` with `a ≤ b` (coordinatewise order)."
+        ],
+        "explicit_assumptions_zh": [
+          "`S : QPC.SmoothQuantumFlow`（含空间 $C^2$ 与联合 $C^1$ 密度正则性）。",
+          "`a b : QPC.Point` 且 `a ≤ b`（逐坐标有序）。"
+        ],
+        "name": "QPC.box_balance_law",
+        "proof_type_en": "Theorem: differentiates the time-dependent box integral using Mathlib parametric differentiation, substitutes the local continuity equation, and applies Mathlib's box divergence theorem `integral_divergence_of_hasFDerivAt_off_countable` to convert the divergence integral into the six-face flux.",
+        "proof_type_zh": "定理：用 Mathlib 参数积分微分法对时间求导，用局部连续性方程替换时间导数，再用 Mathlib 长方体散度定理 `integral_divergence_of_hasFDerivAt_off_countable` 把散度体积分化为六面通量。",
+        "relation_relevant": true,
+        "signature": "(S : SmoothQuantumFlow) (a b : Point) (hle : a ≤ b) (t : ℝ) : HasDerivAt (fun τ => ∫ x in Set.Icc a b, density S.flow.wave x τ) (-(boxBoundaryFlux a b (fun x => current S.flow.mass (hbar S.flow.constants) S.flow.wave x t))) t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`S : QPC.SmoothQuantumFlow`, `a ≤ b`, and `boxBoundaryFlux a b (current at t) = 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`S : QPC.SmoothQuantumFlow`，`a ≤ b`，且 `boxBoundaryFlux a b (current at t) = 0`。"
+        ],
+        "name": "QPC.box_balance_law_conserved",
+        "proof_type_en": "Theorem: substitutes zero boundary flux into `box_balance_law` to obtain zero time derivative of the probability in the box.",
+        "proof_type_zh": "定理：在 `box_balance_law` 中代入边界通量为零的假设，得到框内概率时间导数为零。",
+        "relation_relevant": true,
+        "signature": "(S : SmoothQuantumFlow) (a b : Point) (hle : a ≤ b) (t : ℝ) (hflux : boxBoundaryFlux a b (fun x => current S.flow.mass (hbar S.flow.constants) S.flow.wave x t) = 0) : HasDerivAt (fun τ => ∫ x in Set.Icc a b, density S.flow.wave x τ) 0 t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`S : QPC.SmoothQuantumFlow`.",
+          "`D : QPC.SmoothDomain`, whose fields explicitly carry compactness of the closure and the divergence-theorem interface for that region."
+        ],
+        "explicit_assumptions_zh": [
+          "`S : QPC.SmoothQuantumFlow`。",
+          "`D : QPC.SmoothDomain`，其字段显式携带区域闭包紧致性与该区域的散度定理接口。"
+        ],
+        "name": "QPC.smooth_domain_balance_law",
+        "proof_type_en": "Theorem: combines parametric differentiation over a general region with the local continuity equation and the explicit `SmoothDomain.divergence_theorem` field to obtain the boundary-flux balance law.",
+        "proof_type_zh": "定理：平滑流下对一般区域用参数积分微分，再用局部连续性方程与 `SmoothDomain.divergence_theorem` 字段得到边界通量平衡律。",
+        "relation_relevant": true,
+        "signature": "(S : SmoothQuantumFlow) (D : SmoothDomain) (t : ℝ) : HasDerivAt (fun τ => ∫ x in D.region, density S.flow.wave x τ) (-(D.boundaryFlux (fun x => current S.flow.mass (hbar S.flow.constants) S.flow.wave x t))) t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`S : QPC.SmoothQuantumFlow`, `D : QPC.SmoothDomain`, and zero boundary flux at that time."
+        ],
+        "explicit_assumptions_zh": [
+          "`S : QPC.SmoothQuantumFlow`，`D : QPC.SmoothDomain`，且该时刻边界通量为零。"
+        ],
+        "name": "QPC.smooth_domain_balance_law_conserved",
+        "proof_type_en": "Theorem: substitutes zero boundary flux into the smooth-domain balance law to obtain zero time derivative of region probability.",
+        "proof_type_zh": "定理：把零边界通量代入光滑区域平衡律得到区域概率导数为零。",
+        "relation_relevant": true,
+        "signature": "(S : SmoothQuantumFlow) (D : SmoothDomain) (t : ℝ) (hflux : D.boundaryFlux (fun x => current S.flow.mass (hbar S.flow.constants) S.flow.wave x t) = 0) : HasDerivAt (fun τ => ∫ x in D.region, density S.flow.wave x τ) 0 t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`S : QPC.SmoothQuantumFlow`, `a ≤ b`."
+        ],
+        "explicit_assumptions_zh": [
+          "`S : QPC.SmoothQuantumFlow`，`a ≤ b`。"
+        ],
+        "name": "QPC.boxDomain_balance_law",
+        "proof_type_en": "Theorem: direct instantiation of `smooth_domain_balance_law` at `boxDomain`, showing compatibility of the general smooth-domain interface with the proved box divergence theorem.",
+        "proof_type_zh": "定理：`smooth_domain_balance_law` 在 `boxDomain` 实例上的直接实例化，展示一般光滑区域接口与已证明的长方体散度定理相容。",
+        "relation_relevant": true,
+        "signature": "(S : SmoothQuantumFlow) (a b : Point) (hle : a ≤ b) (t : ℝ) : HasDerivAt (fun τ => ∫ x in (boxDomain a b hle).region, density S.flow.wave x τ) (-((boxDomain a b hle).boundaryFlux (fun x => current S.flow.mass (hbar S.flow.constants) S.flow.wave x t))) t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "Local part: the `QuantumFlow` model fields (real potential, wavefunction differentiability, and Schrödinger equation).",
+          "Integral parts: the regularity fields of `SmoothQuantumFlow`, `a ≤ b`, or the explicit divergence-theorem field of `SmoothDomain`."
+        ],
+        "explicit_assumptions_zh": [
+          "局部部分：`QuantumFlow` 模型字段（实势能、波函数可微性与 Schrödinger 方程）。",
+          "积分部分：`SmoothQuantumFlow` 正则性字段、`a ≤ b` 或 `SmoothDomain` 的显式散度定理字段。"
+        ],
+        "name": "QPC.quantum_probability_continuity",
+        "proof_type_en": "Main theorem: bundles the local continuity equation, box balance law, zero-flux conservation law, and general smooth-domain conditional balance law from the substantive theorems proved above.",
+        "proof_type_zh": "主定理：打包局部连续性方程、长方体平衡律、零通量守恒律与一般光滑区域条件平衡律；各部分由前述实质定理直接组合。",
+        "relation_relevant": true,
+        "signature": "(∀ (M : QuantumFlow) (r : Point) (t : ℝ), deriv (fun s => density M.wave r s) t + divergence (fun x => current M.mass (hbar M.constants) M.wave x t) r = 0) ∧ (∀ (S : SmoothQuantumFlow) (a b : Point), a ≤ b → ∀ t, HasDerivAt (fun τ => ∫ x in Set.Icc a b, density S.flow.wave x τ) (-(boxBoundaryFlux a b (fun x => current S.flow.mass (hbar S.flow.constants) S.flow.wave x t))) t) ∧ (∀ (S : SmoothQuantumFlow) (a b : Point), a ≤ b → ∀ t, boxBoundaryFlux a b (fun x => current S.flow.mass (hbar S.flow.constants) S.flow.wave x t) = 0 → HasDerivAt (fun τ => ∫ x in Set.Icc a b, density S.flow.wave x τ) 0 t) ∧ (∀ (S : SmoothQuantumFlow) (D : SmoothDomain) (t : ℝ), HasDerivAt (fun τ => ∫ x in D.region, density S.flow.wave x τ) (-(D.boundaryFlux (fun x => current S.flow.mass (hbar S.flow.constants) S.flow.wave x t))) t)"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Kernel physical-constants record explicitly carrying `h > 0` and other positivity fields; `hbar C = C.h / (2 * Real.pi)` is constructed from it and satisfies `hbar C > 0`.",
+        "constraint_zh": "kernel 物理常数记录，显式携带 `h > 0` 等正性字段；`hbar C = C.h / (2 * Real.pi)` 由此构造并满足 `hbar C > 0`。",
+        "name": "C",
+        "type": "ChemLean.Kernel.PhysicalConstants"
+      },
+      {
+        "constraint_en": "Particle mass, explicitly constrained by `0 < m`.",
+        "constraint_zh": "粒子质量，显式约束 `0 < m`。",
+        "name": "m",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Spinless complex-valued wavefunction; in `QuantumFlow` it is time-differentiable, twice spatially differentiable, and satisfies the real-potential Schrödinger equation; in `SmoothQuantumFlow` it is additionally spatially $C^2$ with jointly $C^1$ density.",
+        "constraint_zh": "无自旋复值波函数；在 `QuantumFlow` 中对时间可微且对空间二阶可微并满足实势 Schrödinger 方程；在 `SmoothQuantumFlow` 中额外空间 $C^2$ 且密度联合 $C^1$。",
+        "name": "Ψ",
+        "type": "Point → ℝ → ℂ"
+      },
+      {
+        "constraint_en": "Real scalar potential energy function valued in $\\mathbb R$ (coerced to $\\mathbb C$ in the Schrödinger equation), with no absorbing imaginary part.",
+        "constraint_zh": "实标量势能函数，取值于 $\\mathbb R$（在 Schrödinger 方程中强制转换为 $\\mathbb C$），不含吸收性虚部。",
+        "name": "V",
+        "type": "Point → ℝ → ℝ"
+      },
+      {
+        "constraint_en": "Arbitrary spatial position $\\mathbf r\\in\\mathbb R^3$ and time $t\\in\\mathbb R$, used in the pointwise local continuity equation.",
+        "constraint_zh": "任意空间位置 $\\mathbf r\\in\\mathbb R^3$ 与时间 $t\\in\\mathbb R$，用于逐点局部连续性方程。",
+        "name": "r, t",
+        "type": "Point, ℝ"
+      },
+      {
+        "constraint_en": "Lower and upper corner points of the axis-aligned box $[a,b]$; the balance-law theorems require coordinatewise `a ≤ b`.",
+        "constraint_zh": "轴对齐长方体 $[a,b]$ 的下上角点，平衡律定理要求逐坐标 `a ≤ b`。",
+        "name": "a, b",
+        "type": "Point"
+      },
+      {
+        "constraint_en": "General bounded smooth-boundary region interface explicitly carrying compactness of the closure and a divergence-theorem field; the box instance is provided by `boxDomain`.",
+        "constraint_zh": "一般有界光滑边界区域接口，显式携带闭包紧致性与散度定理字段；长方体实例由 `boxDomain` 提供。",
+        "name": "D",
+        "type": "SmoothDomain"
+      }
+    ],
+    "units_conventions_en": "Coherent SI units and Lebesgue volume measure are used: position $\\mathbf r$ in $\\mathrm m$, time $t$ in $\\mathrm s$, mass $m$ in $\\mathrm{kg}$, potential energy $V$ in $\\mathrm J$, and $\\hbar$ in $\\mathrm{J\\,s}$; the wavefunction is normalized so that $\\rho=|\\Psi|^2$ has dimensions $\\mathrm{m^{-3}}$ and the probability current $\\mathbf j$ has dimensions $\\mathrm{m^{-2}\\,s^{-1}}$. Lean represents all quantities as real/complex scalars in the same coherent unit system, with spatial integrals taken against Lebesgue volume measure on $\\mathbb R^3$; box face fluxes are oriented along the outward normal $+e_i$ at $x_i=b_i$ and $-e_i$ at $x_i=a_i$; no thermodynamic reference state is involved.",
+    "units_conventions_zh": "采用相干 SI 单位与 Lebesgue 体积测度：空间坐标 $\\mathbf r$ 以 $\\mathrm m$ 计，时间 $t$ 以 $\\mathrm s$ 计，质量 $m$ 以 $\\mathrm{kg}$ 计，势能 $V$ 以 $\\mathrm J$ 计，$\\hbar$ 以 $\\mathrm{J\\,s}$ 计；波函数按 $\\rho=|\\Psi|^2$ 具有 $\\mathrm{m^{-3}}$ 量纲，概率流 $\\mathbf j$ 具有 $\\mathrm{m^{-2}\\,s^{-1}}$ 量纲。Lean 中均以同一相干单位下的实/复标量表示，区域积分使用 $\\mathbb R^3$ 上的 Lebesgue 体积测度；长方体面通量按外法向 $+e_i$（$x_i=b_i$）与 $-e_i$（$x_i=a_i$）定向；无热力学参考态。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "QPC.quantum_probability_continuity",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "QPC.Point",
+    "QPC.axis",
+    "QPC.coordDeriv",
+    "QPC.laplacian",
+    "QPC.density",
+    "QPC.current",
+    "QPC.divergence",
+    "QPC.hbar",
+    "QPC.QuantumFlow",
+    "QPC.gradient",
+    "QPC.SmoothQuantumFlow",
+    "QPC.SmoothDomain",
+    "QPC.Box",
+    "QPC.boxBoundaryFlux",
+    "QPC.boxProbability",
+    "QPC.regionProbability",
+    "QPC.totalProbability",
+    "QPC.boxDomain",
+    "QPC.witnessConstants",
+    "QPC.witnessLinear",
+    "QPC.witnessWave",
+    "QPC.witnessFlow",
+    "QPC.witnessSmoothFlow"
+  ],
+  "relation_relevant_results": [
+    "QPC.continuity_equation",
+    "QPC.density_hasDerivAt_neg_divergence",
+    "QPC.current_complex_formula",
+    "QPC.box_balance_law",
+    "QPC.box_balance_law_conserved",
+    "QPC.smooth_domain_balance_law",
+    "QPC.smooth_domain_balance_law_conserved",
+    "QPC.boxDomain_balance_law",
+    "QPC.quantum_probability_continuity"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Witness, Proofs, Theory) with no `sorry`, `admit`, or custom axiom; `#print axioms` shows that the main theorem and all audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Witness、Proofs、Theory），无 `sorry`/`admit`/自定义公理；`#print axioms` 显示主定理与所有审计声明仅依赖 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "bd036cf4d4900fc8741db44812b70accda8798f75098db977e0a40774f35b088",
+  "theory_no": "TH-000193",
+  "theory_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

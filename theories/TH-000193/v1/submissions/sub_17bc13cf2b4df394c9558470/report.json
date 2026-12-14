@@ -1,0 +1,191 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片称 $\\hbar$ 为约化 Planck 常量但未在陈述中给出其与 kernel 中 Planck 常数 `h` 的关系。本工件按标准约定定义 `hbar C = C.h / (2 * Real.pi)`，并由 `PhysicalConstants.h_pos` 与 $\\pi>0$ 证明 $\\hbar>0$；未固定任何数值。",
+      "description_en": "The card calls $\\hbar$ the reduced Planck constant but does not state its relation to the kernel Planck constant `h` in the formal statement. This artifact uses the standard convention `hbar C = C.h / (2 * Real.pi)` and proves $\\hbar>0$ from `PhysicalConstants.h_pos` and $\\pi>0$; no numerical value is fixed.",
+      "affected_results": [
+        "QPC.hbar",
+        "QPC.hbar_pos",
+        "QPC.continuity_equation",
+        "QPC.box_balance_law",
+        "QPC.smooth_domain_balance_law",
+        "QPC.quantum_probability_continuity"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只假设波函数对时间可微、对空间二阶可微。为严格证明积分形式，`SmoothQuantumFlow` 额外显式要求 $\\Psi(\\cdot,t)$ 为空间 $C^2$ 且密度 $(t,\\mathbf r)\\mapsto|\\Psi(\\mathbf r,t)|^2$ 联合 $C^1$，以保证参数积分求导与散度定理所需的连续性和可积性；该加强假设是结构字段而非隐藏前提，局部连续性方程不依赖它。",
+      "description_en": "The card assumes only time differentiability and twice spatial differentiability of the wavefunction. To prove the integral form rigorously, `SmoothQuantumFlow` additionally and explicitly requires $\\Psi(\\cdot,t)$ to be spatially $C^2$ and the density $(t,\\mathbf r)\\mapsto|\\Psi(\\mathbf r,t)|^2$ to be jointly $C^1$, supplying the continuity and integrability conditions for parametric integral differentiation and the divergence theorem; this stronger hypothesis is an explicit structure field, not a hidden premise, and the local continuity equation does not depend on it.",
+      "affected_results": [
+        "QPC.SmoothQuantumFlow",
+        "QPC.box_balance_law",
+        "QPC.box_balance_law_conserved",
+        "QPC.smooth_domain_balance_law",
+        "QPC.smooth_domain_balance_law_conserved",
+        "QPC.quantum_probability_continuity"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "other",
+      "description_zh": "当前 Mathlib v4.36.0 只提供长方体（以及矩形）散度定理，没有任意有界光滑边界区域的散度定理。本工件对一般光滑区域把散度定理作为 `SmoothDomain.divergence_theorem` 显式字段/假设保存，并在其上证明条件平衡律；长方体情形用 Mathlib 的 `integral_divergence_of_hasFDerivAt_off_countable` 无条件证明 `box_divergence_identity` 并通过 `boxDomain` 实例化 `SmoothDomain`。",
+      "description_en": "Mathlib v4.36.0 provides a divergence theorem for rectangular boxes (and rectangles), but not for arbitrary bounded smooth-boundary regions. This artifact stores the divergence theorem for a general smooth region as the explicit field/hypothesis `SmoothDomain.divergence_theorem` and proves the conditional balance law from it; the box case is proved unconditionally as `box_divergence_identity` using Mathlib's `integral_divergence_of_hasFDerivAt_off_countable` and instantiates `SmoothDomain` via `boxDomain`.",
+      "affected_results": [
+        "QPC.SmoothDomain",
+        "QPC.smooth_domain_balance_law",
+        "QPC.smooth_domain_balance_law_conserved",
+        "QPC.boxDomain",
+        "QPC.boxDomain_balance_law",
+        "QPC.quantum_probability_continuity"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片使用 $\\nabla$、$\\nabla^2$ 与 $\\nabla\\cdot$ 的向量微积分记号。Lean 中在标准坐标基 `Fin 3 → ℝ` 上把偏导、Laplacian 与散度展开为有限坐标分量定义；长方体边界通量按外法向约定：前表面 $x_i=b_i$ 取 $+e_i$、后表面 $x_i=a_i$ 取 $-e_i$。",
+      "description_en": "The card uses vector-calculus notation $\\nabla$, $\\nabla^2$, and $\\nabla\\cdot$. In Lean these are expanded on the standard coordinate basis `Fin 3 → ℝ` into finite coordinate-component definitions; box boundary flux uses the outward-normal convention: the front face $x_i=b_i$ is oriented by $+e_i$ and the back face $x_i=a_i$ by $-e_i$.",
+      "affected_results": [
+        "QPC.coordDeriv",
+        "QPC.gradient",
+        "QPC.laplacian",
+        "QPC.divergence",
+        "QPC.boxBoundaryFlux",
+        "QPC.continuity_equation",
+        "QPC.box_balance_law"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "形式化严格限制在卡片声明的无自旋实标量势 Schrödinger 概率流模型：势能 `V` 为实值函数，不含电磁矢势、自旋相关流、相对论波动方程或吸收性复势；这些超出范围的情形需要修正概率流与平衡律。",
+      "description_en": "The formalization is strictly restricted to the card's spinless real-scalar-potential Schrödinger probability-flow model: the potential `V` is real-valued, and electromagnetic vector potentials, spin-dependent currents, relativistic wave equations, and absorbing complex potentials are excluded; those out-of-scope cases require modifying the current and balance law.",
+      "affected_results": [
+        "QPC.QuantumFlow",
+        "QPC.continuity_equation",
+        "QPC.box_balance_law",
+        "QPC.smooth_domain_balance_law",
+        "QPC.quantum_probability_continuity"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "QPC.quantum_probability_continuity",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`QuantumFlow` 提供质心（粒子）质量 $m>0$、实标量势能 $V(\\mathbf r,t)$、对时间可微且对空间二阶可微的复波函数 $\\Psi$，以及实势 Schrödinger 方程 $i\\hbar\\partial_t\\Psi=[-\\hbar^2(2m)^{-1}\\nabla^2+V]\\Psi$。",
+      "约化 Planck 常量由 kernel `PhysicalConstants.h` 通过 `hbar C = C.h / (2 * Real.pi)` 构造并满足 `hbar C > 0`。",
+      "积分部分额外要求 `SmoothQuantumFlow` 的空间 $C^2$ 与密度联合 $C^1$ 正则性；一般光滑区域部分还显式要求 `SmoothDomain.divergence_theorem` 字段，长方体情形由 Mathlib 长方体散度定理无条件实现。"
+    ],
+    "assumptions_en": [
+      "`QuantumFlow` supplies particle mass $m>0$, a real scalar potential $V(\\mathbf r,t)$, a wavefunction $\\Psi$ differentiable in time and twice differentiable in space, and the real-potential Schrödinger equation $i\\hbar\\partial_t\\Psi=[-\\hbar^2(2m)^{-1}\\nabla^2+V]\\Psi$.",
+      "The reduced Planck constant is constructed from the kernel `PhysicalConstants.h` via `hbar C = C.h / (2 * Real.pi)` and satisfies `hbar C > 0`.",
+      "The integral parts additionally require the spatial $C^2$ and joint $C^1$ density regularity of `SmoothQuantumFlow`; the general smooth-region part explicitly requires the `SmoothDomain.divergence_theorem` field, while the box case is implemented unconditionally from Mathlib's box divergence theorem."
+    ],
+    "summary_zh": "主定理 `QPC.quantum_probability_continuity` 打包证明了：对任意 `QuantumFlow`，概率密度 $\\rho=|\\Psi|^2$ 与概率流 $\\mathbf j=(\\hbar/m)\\operatorname{Im}(\\Psi^*\\nabla\\Psi)$ 满足局域连续性方程 $\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0$；对 `SmoothQuantumFlow` 与轴对齐长方体 $[a,b]$，框内概率满足 $d(\\int_{[a,b]}\\rho)/dt=-\\int_{\\partial[a,b]}\\mathbf j\\cdot\\mathbf n\\,dS$，边界通量为零时导数为零；对显式携带散度定理的 `SmoothDomain`，同一平衡律对一般有界光滑边界区域成立，且长方体 `boxDomain` 是其已证明的实例。",
+    "summary_en": "The main theorem `QPC.quantum_probability_continuity` bundles: for every `QuantumFlow`, the probability density $\\rho=|\\Psi|^2$ and current $\\mathbf j=(\\hbar/m)\\operatorname{Im}(\\Psi^*\\nabla\\Psi)$ satisfy the local continuity equation $\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0$; for every `SmoothQuantumFlow` and axis-aligned box $[a,b]$, the enclosed probability satisfies $d(\\int_{[a,b]}\\rho)/dt=-\\int_{\\partial[a,b]}\\mathbf j\\cdot\\mathbf n\\,dS$, with zero derivative when the boundary flux vanishes; for a `SmoothDomain` explicitly carrying its divergence theorem, the same balance law holds on a general bounded smooth-boundary region, and the box `boxDomain` is a proved instance.",
+    "proof_type_zh": "定理：局部部分由复数求导与 $i^2=-1$ 的代数消去（`algebra_continuity`）结合坐标偏导计算完成；积分部分结合 Mathlib 参数积分求导、局部连续性方程、Mathlib 长方体散度定理与显式 `SmoothDomain.divergence_theorem` 字段完成。",
+    "proof_type_en": "Theorem: the local part combines complex differentiation and algebraic cancellation with $i^2=-1$ (`algebra_continuity`) with coordinate partial-derivative computations; the integral part combines Mathlib parametric differentiation under the integral, the local continuity equation, Mathlib's box divergence theorem, and the explicit `SmoothDomain.divergence_theorem` field."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对质量 $m>0$ 的无自旋粒子，设 $\\Psi(\\mathbf r,t)$ 对时间可微并对空间二阶可微，满足 $i\\hbar\\partial_t\\Psi=[-\\hbar^2(2m)^{-1}\\nabla^2+V(\\mathbf r,t)]\\Psi$，其中势能 $V$ 为以焦耳计的实函数。",
+      "card_statement_en": "For a spinless particle of mass $m>0$, let $\\Psi(\\mathbf r,t)$ be differentiable in time and twice differentiable in space, and let it obey $i\\hbar\\partial_t\\Psi=[-\\hbar^2(2m)^{-1}\\nabla^2+V(\\mathbf r,t)]\\Psi$ with real potential energy $V$ in joules.",
+      "lean_declaration": "`QPC.QuantumFlow`, `QPC.QuantumFlow.mass_pos`, `QPC.QuantumFlow.potential`, `QPC.QuantumFlow.schrodinger`, `QPC.hbar`",
+      "mapping_zh": "`QuantumFlow` 结构把质量正性、实势能 `potential : Point → ℝ → ℝ`、时间与空间可微性字段及 Schrödinger 方程字段显式保存；约化 Planck 常量 `hbar C` 由 kernel 的 `C.h / (2*pi)` 构造。",
+      "mapping_en": "The `QuantumFlow` structure explicitly stores mass positivity, the real potential `potential : Point → ℝ → ℝ`, the time/space differentiability fields, and the Schrödinger equation field; `hbar C` is constructed from the kernel `C.h / (2*pi)`."
+    },
+    {
+      "card_statement_zh": "定义概率密度 $\\rho=|\\Psi|^2$ 和概率流 $\\mathbf j=(\\hbar/m)\\operatorname{Im}(\\Psi^*\\nabla\\Psi)=\\hbar(2mi)^{-1}(\\Psi^*\\nabla\\Psi-\\Psi\\nabla\\Psi^*)$。",
+      "card_statement_en": "Define probability density $\\rho=|\\Psi|^2$ and current $\\mathbf j=(\\hbar/m)\\operatorname{Im}(\\Psi^*\\nabla\\Psi)=\\hbar(2mi)^{-1}(\\Psi^*\\nabla\\Psi-\\Psi\\nabla\\Psi^*)$.",
+      "lean_declaration": "`QPC.density`, `QPC.current`, `QPC.gradient`, `QPC.current_apply_eq_gradient`, `QPC.current_complex_formula`, `QPC.current_eq_alt_formula`",
+      "mapping_zh": "`density` 用 `Complex.normSq (Ψ r t)` 实现 $|\\Psi|^2$；`current` 逐分量实现 $(\\hbar/m)\\operatorname{Im}(\\Psi^*\\partial_i\\Psi)$；`current_complex_formula` 证明其与 $\\hbar(2mi)^{-1}(\\Psi^*\\partial_i\\Psi-\\Psi\\partial_i\\Psi^*)$ 一致。",
+      "mapping_en": "`density` implements $|\\Psi|^2$ with `Complex.normSq (Ψ r t)`; `current` implements $(\\hbar/m)\\operatorname{Im}(\\Psi^*\\partial_i\\Psi)$ componentwise; `current_complex_formula` proves its agreement with $\\hbar(2mi)^{-1}(\\Psi^*\\partial_i\\Psi-\\Psi\\partial_i\\Psi^*)$."
+    },
+    {
+      "card_statement_zh": "直接求导并消去实势能项可得，在所需导数存在处，$\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0$。",
+      "card_statement_en": "Direct differentiation and cancellation of the real potential terms give $\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0$ wherever the required derivatives exist.",
+      "lean_declaration": "`QPC.continuity_equation`, `QPC.density_hasDerivAt_neg_divergence`, `QPC.current_divergence_eq`, `QPC.algebra_continuity`",
+      "mapping_zh": "`continuity_equation` 对任意 `M : QuantumFlow`、位置与时间证明 `deriv (density) + divergence (current) = 0`；`density_hasDerivAt_neg_divergence` 给出等价的 `HasDerivAt` 导数形式。",
+      "mapping_en": "`continuity_equation` proves `deriv (density) + divergence (current) = 0` for every `M : QuantumFlow`, position, and time; `density_hasDerivAt_neg_divergence` gives the equivalent `HasDerivAt` derivative form."
+    },
+    {
+      "card_statement_zh": "对具有光滑边界和外法向 $\\mathbf n$ 的有界区域 $\\Omega$，有 $d(\\int_\\Omega\\rho\\,d^3r)/dt=-\\int_{\\partial\\Omega}\\mathbf j\\cdot\\mathbf n\\,dS$。",
+      "card_statement_en": "For a bounded region $\\Omega$ with smooth boundary and outward normal $\\mathbf n$, $d(\\int_\\Omega\\rho\\,d^3r)/dt=-\\int_{\\partial\\Omega}\\mathbf j\\cdot\\mathbf n\\,dS$.",
+      "lean_declaration": "`QPC.box_balance_law`, `QPC.boxBoundaryFlux`, `QPC.box_divergence_identity`, `QPC.smooth_domain_balance_law`, `QPC.boxDomain_balance_law`",
+      "mapping_zh": "`box_balance_law` 对轴对齐长方体 $[a,b]$ 证明时间导数等于负外通量 `boxBoundaryFlux`；`smooth_domain_balance_law` 对带有显式散度定理字段的 `SmoothDomain` 证明一般光滑区域的同一公式；`boxDomain` 给出长方体的具体实例。",
+      "mapping_en": "`box_balance_law` proves for an axis-aligned box $[a,b]$ that the time derivative equals minus the outward flux `boxBoundaryFlux`; `smooth_domain_balance_law` proves the same formula on a general smooth region represented by a `SmoothDomain` carrying its divergence theorem explicitly; `boxDomain` gives the concrete box instance."
+    },
+    {
+      "card_statement_zh": "因此 $\\Omega$ 内概率只通过边界通量改变，边界通量消失时总归一化保持。",
+      "card_statement_en": "Hence probability in $\\Omega$ changes only through boundary flux, and total normalization is conserved when boundary flux vanishes.",
+      "lean_declaration": "`QPC.box_balance_law_conserved`, `QPC.smooth_domain_balance_law_conserved`, `QPC.boxProbability`, `QPC.regionProbability`, `QPC.totalProbability`",
+      "mapping_zh": "`box_balance_law_conserved` 与 `smooth_domain_balance_law_conserved` 分别在长方体与光滑区域上证明：当相应边界通量为零时，区域概率的 `HasDerivAt` 导数为 0；`boxProbability`、`regionProbability` 与 `totalProbability` 定义相应概率积分。",
+      "mapping_en": "`box_balance_law_conserved` and `smooth_domain_balance_law_conserved` prove on boxes and smooth regions respectively that when the corresponding boundary flux is zero, the `HasDerivAt` derivative of region probability is 0; `boxProbability`, `regionProbability`, and `totalProbability` define the corresponding probability integrals."
+    },
+    {
+      "card_statement_zh": "该陈述要求上述可微性和实标量势，不涵盖电磁矢势、自旋相关流、相对论波动方程或吸收性复势，这些情形需要修正概率流与平衡律。",
+      "card_statement_en": "The statement assumes the stated differentiability and a real scalar potential. It does not cover electromagnetic vector potentials, spin-dependent currents, relativistic wave equations, or absorbing complex potentials without modifying the current and balance law.",
+      "lean_declaration": "`QPC.QuantumFlow.potential`, `QPC.SmoothQuantumFlow`, `QPC.continuity_equation`, `QPC.quantum_probability_continuity`",
+      "mapping_zh": "模型结构把 `potential` 固定为实值函数 `Point → ℝ → ℝ`，不含矢势、自旋指标或复吸收项；所有主定理只在此范围内陈述，不在形式化中声称覆盖卡片列出的范围外情形。",
+      "mapping_en": "The model structure fixes `potential` to be a real-valued function `Point → ℝ → ℝ`, with no vector potential, spin index, or complex absorbing term; all main theorems are stated only in this scope and the formalization makes no claim covering the out-of-scope cases listed by the card."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "QPC.witness_flow_bundle",
+      "kind": "concrete_witness",
+      "detail_zh": "用 `witnessConstants`（所有 kernel 常数字段取 1）与自由调和波函数 $\\Psi(x,t)=x_0+i x_1$ 构造 `witnessFlow : QuantumFlow`，证明 $\\hbar>0$、流不为零、密度等于 $x_0^2+x_1^2$，并在该模型上验证局部连续性方程逐点成立。",
+      "detail_en": "Constructs `witnessFlow : QuantumFlow` from `witnessConstants` (all kernel constant fields set to 1) and the free harmonic wavefunction $\\Psi(x,t)=x_0+i x_1$, proving $\\hbar>0$, nonzero current, density equal to $x_0^2+x_1^2$, and the pointwise local continuity equation for this model."
+    },
+    {
+      "check": "QPC.witness_current_nonzero",
+      "kind": "nonzero_current_check",
+      "detail_zh": "在位置 `axis 0`、时刻 0、分量 1 处显式计算 `current ... = hbar witnessConstants > 0 ≠ 0`，说明概率流定义不是恒零的平凡展开。",
+      "detail_en": "Explicitly computes `current ... = hbar witnessConstants > 0 ≠ 0` at position `axis 0`, time 0, component 1, showing that the probability-current definition is not a trivially vanishing unfolding."
+    },
+    {
+      "check": "QPC.current_complex_formula",
+      "kind": "nontrivial_identity",
+      "detail_zh": "证明两种卡片流定义在任意 `QuantumFlow` 上逐分量相等，需要共轭恒等式与 $m>0$、$\\hbar>0$ 的除法化简，不是定义展开。",
+      "detail_en": "Proves the equality of the two current formulas from the card componentwise on every `QuantumFlow`, using a conjugation identity and division simplification with $m>0$, $\\hbar>0$; it is not a definitional unfolding."
+    },
+    {
+      "check": "QPC.witness_smooth_flow_nonempty",
+      "kind": "nonempty_model",
+      "detail_zh": "构造 `witnessSmoothFlow : SmoothQuantumFlow`，验证带有空间 $C^2$ 与联合 $C^1$ 密度正则性的积分模型类非空。",
+      "detail_en": "Constructs `witnessSmoothFlow : SmoothQuantumFlow`, verifying that the class of integral models with spatial $C^2$ and joint $C^1$ density regularity is nonempty."
+    },
+    {
+      "check": "QPC.boxDomain_balance_law",
+      "kind": "instance_check",
+      "detail_zh": "`boxDomain_balance_law` 把一般光滑区域平衡律实例化到由 Mathlib 长方体散度定理实现的具体 `boxDomain`，验证 `SmoothDomain.divergence_theorem` 接口非空且与长方体公式相容。",
+      "detail_en": "`boxDomain_balance_law` instantiates the general smooth-domain balance law at the concrete `boxDomain` implemented via Mathlib's box divergence theorem, verifying that the `SmoothDomain.divergence_theorem` interface is nonempty and compatible with the box formula."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "reduced_planck_constant",
+      "concept_zh": "$\\hbar=h/(2\\pi)$ 作为 kernel `PhysicalConstants.h` 的派生量：当前 kernel 只提供正 Planck 常数 `h`，没有约化 Planck 常量。本工件复用已有 gap id `reduced_planck_constant`，在本地定义 `QPC.hbar` 并证明 `QPC.hbar_pos`。",
+      "concept_en": "$\\hbar=h/(2\\pi)$ as a derived quantity from the kernel `PhysicalConstants.h`: the current kernel provides only the positive Planck constant `h`, not the reduced Planck constant. This artifact reuses the existing gap id `reduced_planck_constant`, locally defining `QPC.hbar` and proving `QPC.hbar_pos`.",
+      "signature": "QPC.hbar (C : ChemLean.Kernel.PhysicalConstants) : ℝ, QPC.hbar_pos",
+      "status": "local_provisional"
+    },
+    {
+      "id": "born_probability_density",
+      "concept_zh": "连续空间波函数的 Born 概率密度 $\\rho=|\\Psi|^2$、长方体/光滑区域及全空间概率积分，是跨量子化学与量子理论复用的基础接口；当前 kernel `ChemLean.Kernel.Spectral` 只有离散能级结构，没有连续概率密度接口。本工件复用已有 gap id `born_probability_density`，本地定义 `QPC.density`、`QPC.boxProbability`、`QPC.regionProbability` 与 `QPC.totalProbability`。",
+      "concept_en": "The Born probability density $\\rho=|\\Psi|^2$ of a continuous-space wavefunction, together with box, smooth-region, and whole-space probability integrals, is a foundational interface reused across quantum chemistry and quantum theory; the current kernel `ChemLean.Kernel.Spectral` provides only discrete spectral structures and no continuous probability-density interface. This artifact reuses the existing gap id `born_probability_density` and locally defines `QPC.density`, `QPC.boxProbability`, `QPC.regionProbability`, and `QPC.totalProbability`.",
+      "signature": "QPC.density (Ψ : Point → ℝ → ℂ) (r : Point) (t : ℝ) : ℝ, QPC.boxProbability, QPC.regionProbability, QPC.totalProbability",
+      "status": "local_provisional"
+    }
+  ],
+  "definition_decisions_zh": "选择在标准坐标型 `Point = Fin 3 → ℝ` 上显式展开 $\\nabla$、$\\nabla^2$ 与 $\\nabla\\cdot$，以便使用 Mathlib 的长方体散度定理与参数积分定理；概率流采用卡的实分量定义 $(\\hbar/m)\\operatorname{Im}(\\Psi^*\\partial_i\\Psi)$，另证明与复形式 $\\hbar(2mi)^{-1}(\\Psi^*\\partial_i\\Psi-\\Psi\\partial_i\\Psi^*)$ 一致。`SmoothQuantumFlow` 与 `SmoothDomain` 把积分形式所需的额外正则性与光滑边界散度定理作为显式结构字段，非隐藏前提。",
+  "definition_decisions_en": "The formalization uses the standard coordinate type `Point = Fin 3 → ℝ` with explicit coordinate expansions of $\\nabla$, $\\nabla^2$, and $\\nabla\\cdot$ in order to use Mathlib's box divergence theorem and parametric integral theorem. The probability current is defined by the card's real-component formula $(\\hbar/m)\\operatorname{Im}(\\Psi^*\\partial_i\\Psi)$, and its equivalence with the complex form $\\hbar(2mi)^{-1}(\\Psi^*\\partial_i\\Psi-\\Psi\\partial_i\\Psi^*)$ is proved separately. `SmoothQuantumFlow` and `SmoothDomain` store the extra regularity and smooth-boundary divergence theorem needed by the integral form as explicit structure fields rather than hidden premises.",
+  "units_conventions_zh": "相干 SI 单位与 Lebesgue 测度：位置 $\\mathrm m$、时间 $\\mathrm s$、质量 $\\mathrm{kg}$、势能 $\\mathrm J$、$\\hbar$ 为 $\\mathrm{J\\,s}$；$\\rho$ 为 $\\mathrm{m^{-3}}$、$\\mathbf j$ 为 $\\mathrm{m^{-2}\\,s^{-1}}$；区域积分以 $\\mathbb R^3$ 上 Lebesgue 体积测度计，长方体六个面按外法向定向；无参考态约定。",
+  "units_conventions_en": "Coherent SI units and Lebesgue measure: position in $\\mathrm m$, time in $\\mathrm s$, mass in $\\mathrm{kg}$, potential energy in $\\mathrm J$, and $\\hbar$ in $\\mathrm{J\\,s}$; $\\rho$ in $\\mathrm{m^{-3}}$ and $\\mathbf j$ in $\\mathrm{m^{-2}\\,s^{-1}}$; region integrals use Lebesgue volume measure on $\\mathbb R^3$, and the six box faces are oriented by outward normals; no reference-state convention is involved.",
+  "limitations_zh": "形式化只覆盖无自旋非相对论粒子在实标量势下的 Schrödinger 概率流模型；不包含电磁矢势、自旋相关流、相对论波动方程或吸收性复势。一般光滑边界区域的散度定理没有在 Mathlib 中从零证明，而是作为 `SmoothDomain` 的显式字段条件使用；长方体情形已无条件证明。积分形式额外要求空间 $C^2$ 与密度联合 $C^1$ 光滑性。",
+  "limitations_en": "The formalization covers only the spinless non-relativistic Schrödinger probability-flow model with a real scalar potential; it excludes electromagnetic vector potentials, spin-dependent currents, relativistic wave equations, and absorbing complex potentials. The divergence theorem for general smooth-boundary regions is not proved from scratch in Mathlib and is used conditionally as an explicit field of `SmoothDomain`; the box case is proved unconditionally. The integral form additionally assumes spatial $C^2$ regularity and joint $C^1$ smoothness of the density."
+}
