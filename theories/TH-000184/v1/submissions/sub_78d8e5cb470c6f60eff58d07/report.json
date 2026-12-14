@@ -1,0 +1,198 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把稳态近似写作 $d[A^*]/dt\\simeq0$ 并由此直接代入代数公式；Lean 将稳态条件形式化为代数净生成速率 `intermediateNetRate mech A Astar M = 0` 的精确成立（并证明解存在唯一），不建立含时 ODE 或其稳态前瞬态。",
+      "description_en": "The card writes the steady-state approximation as $d[A^*]/dt\\simeq0$ and substitutes it directly into the algebraic formula; Lean formalizes the steady-state condition as the exact algebraic vanishing `intermediateNetRate mech A Astar M = 0` (and proves existence and uniqueness of the solution), without constructing a time-dependent ODE or its pre-steady transient.",
+      "affected_results": [
+        "LINDEMANN.steadyState_netRate_zero",
+        "LINDEMANN.steadyState_unique",
+        "LINDEMANN.lindemann_steadyState_rate_law",
+        "LINDEMANN.productRate_eq_effectiveRateCoefficient",
+        "LINDEMANN.lindemann_pressure_falloff",
+        "LINDEMANN.productRate_lowPressure_limit",
+        "LINDEMANN.productRate_lowPressure_equiv",
+        "LINDEMANN.productRate_highPressure_limit"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片使用渐近记号 `∼` 但未定义其拓扑含义；形式化将其具体化为比值极限趋于 1：低压沿单侧滤子 `𝓝[>] 0`，高压沿 `atTop`。产物速率的未归一化形式 `v/(k1[M]) → [A]` 对任意实数 `A` 成立。",
+      "description_en": "The card uses the asymptotic notation `∼` without specifying its topological meaning; the formalization instantiates it as a ratio limit tending to 1: along the one-sided filter `𝓝[>] 0` at low pressure and along `atTop` at high pressure. The unnormalized product-rate form `v/(k1[M]) → [A]` holds for every real `A`.",
+      "affected_results": [
+        "LINDEMANN.effectiveRateCoefficient_lowPressure",
+        "LINDEMANN.productRate_lowPressure_limit",
+        "LINDEMANN.productRate_lowPressure_equiv",
+        "LINDEMANN.effectiveRateCoefficient_highPressure",
+        "LINDEMANN.lindemann_pressure_falloff"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片未显式声明反应物浓度 $[A]>0$。归一化低压等价 `productRate/(k1[A][M]) → 1` 需要 `0 < A`；未归一化极限 `productRate/(k1[M]) → [A]` 及恒等速率关系 `v = k_uni([M])[A]` 对所有实数 `[A]` 成立。",
+      "description_en": "The card does not explicitly state $[A]>0$. The normalized low-pressure equivalence `productRate/(k1[A][M]) → 1` requires `0 < A`; the unnormalized limit `productRate/(k1[M]) → [A]` and the exact rate identity `v = k_uni([M])[A]` hold for every real `[A]`.",
+      "affected_results": [
+        "LINDEMANN.productRate_lowPressure_equiv"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "LINDEMANN.lindemann_pressure_falloff",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`mech : LINDEMANN.LindemannMechanism` 显式给出 `k1 > 0`、`km1 > 0`、`k2 > 0`，对应卡片中的 $k_1,k_{-1},k_2>0$。",
+      "所有点态公式、导数与倒数式在碰撞伙伴浓度 `0 < M` 下陈述；低压极限沿 `𝓝[>] 0`，高压极限沿 `atTop`。",
+      "稳态近似由 `LINDEMANN.lindemann_steadyState_rate_law` 中的代数净速率零条件承载；速率常数与能量无关且碰撞伙伴固定，不涉及瞬态或 RRKM 内能分布。",
+      "渐近等价 `∼` 由比值极限趋于 1 编码。"
+    ],
+    "assumptions_en": [
+      "`mech : LINDEMANN.LindemannMechanism` explicitly supplies `k1 > 0`, `km1 > 0`, and `k2 > 0`, matching $k_1,k_{-1},k_2>0$ in the card.",
+      "All pointwise formulas, derivatives, and reciprocal statements are stated for collision-partner concentration `0 < M`; the low-pressure limit is along `𝓝[>] 0` and the high-pressure limit along `atTop`.",
+      "The steady-state approximation is carried by the algebraic zero-net-rate condition in `LINDEMANN.lindemann_steadyState_rate_law`; rate constants are energy-independent and the collision partner is fixed, with no transient or RRKM internal-energy distribution.",
+      "Asymptotic equivalence `∼` is encoded as a ratio limit tending to 1."
+    ],
+    "summary_zh": "主定理 `LINDEMANN.lindemann_pressure_falloff` 汇集有效单分子速率系数 $k_{\\mathrm{uni}}([M])$ 的核心性质：在 $[M]>0$ 上严格单调且为正；其导数为 $k_1k_2^2/(k_{-1}[M]+k_2)^2$ 且严格为正；倒数满足 $k_{\\mathrm{uni}}^{-1}=k_{-1}/(k_1k_2)+1/(k_1[M])$；低压下 $k_{\\mathrm{uni}}/(k_1[M])\\to1$，高压下 $k_{\\mathrm{uni}}\\to k_1k_2/k_{-1}$。配套定理 `LINDEMANN.lindemann_steadyState_rate_law` 给出 $[A^*]_{\\mathrm{ss}}$ 的稳态解、唯一性及 $v=k_{\\mathrm{uni}}[A]$，`LINDEMANN.productRate_lowPressure_limit`、`LINDEMANN.productRate_lowPressure_equiv` 与 `LINDEMANN.productRate_highPressure_limit` 给出产物速率的低压二级与高压一级极限。",
+    "summary_en": "The primary theorem `LINDEMANN.lindemann_pressure_falloff` collects the core properties of the effective unimolecular rate coefficient $k_{\\mathrm{uni}}([M])$: it is strictly monotone and positive on $[M]>0$; its derivative is $k_1k_2^2/(k_{-1}[M]+k_2)^2$ and strictly positive; its reciprocal satisfies $k_{\\mathrm{uni}}^{-1}=k_{-1}/(k_1k_2)+1/(k_1[M])$; at low pressure $k_{\\mathrm{uni}}/(k_1[M])\\to1$, and at high pressure $k_{\\mathrm{uni}}\\to k_1k_2/k_{-1}$. The companion theorem `LINDEMANN.lindemann_steadyState_rate_law` supplies the steady-state solution $[A^*]_{\\mathrm{ss}}$, its uniqueness, and $v=k_{\\mathrm{uni}}[A]$, while `LINDEMANN.productRate_lowPressure_limit`, `LINDEMANN.productRate_lowPressure_equiv`, and `LINDEMANN.productRate_highPressure_limit` give the second-order low-pressure and first-order high-pressure limits of the product rate."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "在稳态近似 $d[A^*]/dt\\simeq0$ 下，$[A^*]_{\\mathrm{ss}}=k_1[A][M]/(k_{-1}[M]+k_2)$。",
+      "card_statement_en": "Under the steady-state approximation $d[A^*]/dt\\simeq0$, $[A^*]_{\\mathrm{ss}}=k_1[A][M]/(k_{-1}[M]+k_2)$.",
+      "lean_declaration": "LINDEMANN.lindemann_steadyState_rate_law",
+      "mapping_zh": "`steadyStateIntermediate` 直接定义 $[A^*]_{\\mathrm{ss}}$；`lindemann_steadyState_rate_law` 证明它使 `intermediateNetRate` 恰好为零，并且是 $[M]>0$ 下唯一的稳态解。",
+      "mapping_en": "`steadyStateIntermediate` directly defines $[A^*]_{\\mathrm{ss}}$; `lindemann_steadyState_rate_law` proves that it makes `intermediateNetRate` vanish exactly and is the unique steady-state solution for $[M]>0$."
+    },
+    {
+      "card_statement_zh": "产物生成速率 $v=k_2[A^*]_{\\mathrm{ss}}=k_{\\mathrm{uni}}[A]$，其中 $k_{\\mathrm{uni}}([M])=k_1k_2[M]/(k_{-1}[M]+k_2)$ 对 $[M]>0$。",
+      "card_statement_en": "Product formation has rate $v=k_2[A^*]_{\\mathrm{ss}}=k_{\\mathrm{uni}}[A]$, where $k_{\\mathrm{uni}}([M])=k_1k_2[M]/(k_{-1}[M]+k_2)$ for $[M]>0$.",
+      "lean_declaration": "LINDEMANN.productRate_eq_effectiveRateCoefficient",
+      "mapping_zh": "`productRate` 定义为 $k_2$ 乘 `steadyStateIntermediate`；`productRate_eq_effectiveRateCoefficient` 证明 $v=k_{\\mathrm{uni}}([M])[A]$，`effectiveRateCoefficient` 的定义与卡片的 $k_{\\mathrm{uni}}$ 公式一致。",
+      "mapping_en": "`productRate` is defined as $k_2$ times `steadyStateIntermediate`; `productRate_eq_effectiveRateCoefficient` proves $v=k_{\\mathrm{uni}}([M])[A]$, and the definition of `effectiveRateCoefficient` matches the card's $k_{\\mathrm{uni}}$ formula."
+    },
+    {
+      "card_statement_zh": "其导数 $dk_{\\mathrm{uni}}/d[M]=k_1k_2^2/(k_{-1}[M]+k_2)^2$ 严格为正。",
+      "card_statement_en": "Its derivative $dk_{\\mathrm{uni}}/d[M]=k_1k_2^2/(k_{-1}[M]+k_2)^2$ is strictly positive.",
+      "lean_declaration": "LINDEMANN.hasDerivAt_effectiveRateCoefficient",
+      "mapping_zh": "`hasDerivAt_effectiveRateCoefficient` 给出精确的 `HasDerivAt` 导数公式；`derivative_effectiveRateCoefficient_pos` 与 `deriv_effectiveRateCoefficient_pos` 证明该导数在 $[M]>0$ 上严格为正。",
+      "mapping_en": "`hasDerivAt_effectiveRateCoefficient` gives the exact `HasDerivAt` derivative formula; `derivative_effectiveRateCoefficient_pos` and `deriv_effectiveRateCoefficient_pos` prove that it is strictly positive on $[M]>0$."
+    },
+    {
+      "card_statement_zh": "描述中有效系数随碰撞伙伴浓度单调增加。",
+      "card_statement_en": "The description states that the effective coefficient increases monotonically with collision partner concentration.",
+      "lean_declaration": "LINDEMANN.effectiveRateCoefficient_strictMonoOn",
+      "mapping_zh": "`effectiveRateCoefficient_strictMonoOn` 证明 `effectiveRateCoefficient mech` 在 `Set.Ioi 0` 上严格单调递增。",
+      "mapping_en": "`effectiveRateCoefficient_strictMonoOn` proves that `effectiveRateCoefficient mech` is strictly monotone increasing on `Set.Ioi 0`."
+    },
+    {
+      "card_statement_zh": "$k_{\\mathrm{uni}}^{-1}=k_{-1}/(k_1k_2)+1/(k_1[M])$。",
+      "card_statement_en": "$k_{\\mathrm{uni}}^{-1}=k_{-1}/(k_1k_2)+1/(k_1[M])$.",
+      "lean_declaration": "LINDEMANN.effectiveRateCoefficient_inv",
+      "mapping_zh": "`effectiveRateCoefficient_inv` 在 $[M]>0$ 下证明该倒数恒等式。",
+      "mapping_en": "`effectiveRateCoefficient_inv` proves this reciprocal identity for $[M]>0$."
+    },
+    {
+      "card_statement_zh": "因此 $k_{\\mathrm{uni}}\\sim k_1[M]$ 当 $[M]\\to0$，给出 $v\\sim k_1[A][M]$。",
+      "card_statement_en": "Thus $k_{\\mathrm{uni}}\\sim k_1[M]$ as $[M]\\to0$, giving $v\\sim k_1[A][M]$.",
+      "lean_declaration": "LINDEMANN.effectiveRateCoefficient_lowPressure",
+      "mapping_zh": "`effectiveRateCoefficient_lowPressure` 证明 $k_{\\mathrm{uni}}([M])/(k_1[M])\\to1$；产物速率的 `productRate_lowPressure_limit` 证明 $v/(k_1[M])\\to[A]$，`productRate_lowPressure_equiv` 在 `[A]>0` 下证明 $v/(k_1[A][M])\\to1$。",
+      "mapping_en": "`effectiveRateCoefficient_lowPressure` proves $k_{\\mathrm{uni}}([M])/(k_1[M])\\to1$; for the product rate, `productRate_lowPressure_limit` proves $v/(k_1[M])\\to[A]$, and `productRate_lowPressure_equiv` proves $v/(k_1[A][M])\\to1$ when `[A]>0`."
+    },
+    {
+      "card_statement_zh": "而 $[M]\\to\\infty$ 时 $k_{\\mathrm{uni}}\\to k_1k_2/k_{-1}$，给出高压一级极限。",
+      "card_statement_en": "Whereas $k_{\\mathrm{uni}}\\to k_1k_2/k_{-1}$ as $[M]\\to\\infty$, giving a first-order high-pressure limit.",
+      "lean_declaration": "LINDEMANN.effectiveRateCoefficient_highPressure",
+      "mapping_zh": "`effectiveRateCoefficient_highPressure` 证明 `Tendsto (effectiveRateCoefficient mech) atTop (𝓝 (k1*k2/km1))`；`productRate_highPressure_limit` 证明对任意固定 $[A]$，$v\\to(k_1k_2/k_{-1})[A]$，即关于 $[A]$ 的一级极限。",
+      "mapping_en": "`effectiveRateCoefficient_highPressure` proves `Tendsto (effectiveRateCoefficient mech) atTop (𝓝 (k1*k2/km1))`; `productRate_highPressure_limit` proves that for any fixed $[A]$, $v\\to(k_1k_2/k_{-1})[A]$, i.e. a first-order limit in $[A]$."
+    },
+    {
+      "card_statement_zh": "该模型采用稳态机理、与能量无关的速率常数和固定碰撞伙伴，不是精确的稳态前瞬态，也不是处理内能分布的 RRKM 理论。",
+      "card_statement_en": "This is a steady-state mechanism with energy-independent rate constants and a fixed collision partner, not an exact pre-steady transient or an RRKM treatment of internal-energy distributions.",
+      "lean_declaration": "LINDEMANN.lindemann_steadyState_rate_law",
+      "mapping_zh": "`LindemannMechanism` 只含三个常数正速率常数且不含能量变量或时间轨迹；`lindemann_steadyState_rate_law` 的稳态条件是代数净速率零而非 ODE 瞬态，因此形式化范围与卡片非声明一致。",
+      "mapping_en": "`LindemannMechanism` contains only three constant positive rate constants and no energy variable or time trajectory; the steady-state condition in `lindemann_steadyState_rate_law` is algebraic zero net rate rather than an ODE transient, so the formalized scope matches the card's non-claims."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "LINDEMANN.exists_nontrivial_mechanism",
+      "kind": "nonempty_model",
+      "detail_zh": "构造 `benchmarkMechanism`（$k_1=2,k_{-1}=1,k_2=3$），并证明 $0<k_{\\mathrm{uni}}(1)<k_{\\mathrm{uni}}(2)$；因此 `LindemannMechanism` 非空且压力依赖不是恒常平凡情形。",
+      "detail_en": "Constructs `benchmarkMechanism` ($k_1=2,k_{-1}=1,k_2=3$) and proves $0<k_{\\mathrm{uni}}(1)<k_{\\mathrm{uni}}(2)$; hence `LindemannMechanism` is inhabited and the pressure dependence is not a constant trivial case."
+    },
+    {
+      "check": "LINDEMANN.benchmark_nontrivial",
+      "kind": "concrete_model",
+      "detail_zh": "对 `benchmarkMechanism` 数值验证 $k_{\\mathrm{uni}}(1)=3/2$、$k_{\\mathrm{uni}}(2)=12/5$、导数分子值 $9/8$ 及 $(k_{\\mathrm{uni}}(1))^{-1}=2/3$。",
+      "detail_en": "Numerically verifies for `benchmarkMechanism` that $k_{\\mathrm{uni}}(1)=3/2$, $k_{\\mathrm{uni}}(2)=12/5$, the derivative value is $9/8$, and $(k_{\\mathrm{uni}}(1))^{-1}=2/3$."
+    },
+    {
+      "check": "LINDEMANN.benchmark_low_high_limits_distinct",
+      "kind": "falloff_witness",
+      "detail_zh": "对 `benchmarkMechanism` 证明低压斜率 $k_1=2$ 与高压极限 $k_1k_2/k_{-1}=6$ 不相等，说明衰落从不同渐近系数过渡。",
+      "detail_en": "For `benchmarkMechanism`, proves that the low-pressure slope $k_1=2$ differs from the high-pressure limit $k_1k_2/k_{-1}=6$, so the falloff interpolates between distinct asymptotic coefficients."
+    },
+    {
+      "check": "LINDEMANN.bimolecular_rate_dimension_consistent",
+      "kind": "dimension_witness",
+      "detail_zh": "证明双分子速率常数量纲加两个浓度量纲等于产物速率量纲，检验 $k_1[A][M]$ 的量纲一致性。",
+      "detail_en": "Proves that the bimolecular rate-constant dimension plus two concentration dimensions equals the product-rate dimension, checking the dimensional consistency of $k_1[A][M]$."
+    },
+    {
+      "check": "LINDEMANN.unimolecular_rate_dimension_consistent",
+      "kind": "dimension_witness",
+      "detail_zh": "证明单分子速率系数量纲加一个浓度量纲等于产物速率量纲，检验 $k_{\\mathrm{uni}}[A]$ 的量纲一致性。",
+      "detail_en": "Proves that the unimolecular rate-coefficient dimension plus one concentration dimension equals the product-rate dimension, checking the dimensional consistency of $k_{\\mathrm{uni}}[A]$."
+    },
+    {
+      "check": "LINDEMANN.benchmark_effectiveRateCoefficient_one",
+      "kind": "concrete_model",
+      "detail_zh": "直接计算 `benchmarkMechanism` 在 $[M]=1$ 处的有效速率系数为 $3/2$，验证公式给出非零有限值。",
+      "detail_en": "Directly computes the effective rate coefficient of `benchmarkMechanism` at $[M]=1$ as $3/2$, verifying that the formula gives a nonzero finite value."
+    },
+    {
+      "check": "LINDEMANN.benchmark_effectiveRateCoefficient_two",
+      "kind": "concrete_model",
+      "detail_zh": "直接计算 `benchmarkMechanism` 在 $[M]=2$ 处的有效速率系数为 $12/5$，与 $[M]=1$ 处不同，验证压力依赖非平凡。",
+      "detail_en": "Directly computes the effective rate coefficient of `benchmarkMechanism` at $[M]=2$ as $12/5$, differing from its value at $[M]=1$ and verifying nontrivial pressure dependence."
+    },
+    {
+      "check": "LINDEMANN.benchmark_derivative_at_one",
+      "kind": "concrete_model",
+      "detail_zh": "直接计算 `benchmarkMechanism` 在 $[M]=1$ 处的导数公式值为 $9/8>0$，验证导数公式的严格正性。",
+      "detail_en": "Directly computes the derivative formula value for `benchmarkMechanism` at $[M]=1$ as $9/8>0$, verifying strict positivity of the derivative."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": [
+    "将 $k_{-1}$ 命名为 `km1`，并将三个速率常数及正性字段封装为 `LindemannMechanism`；`LindemannMechanism.unpack` 解包正性字段，避免把正性前提藏在类型类中。",
+    "稳态近似 $d[A^*]/dt\\simeq0$ 编码为 `intermediateNetRate mech A Astar M = 0` 的代数等式，并通过 `steadyStateApproxFor`  inhabit 共享 kernel 的 `SteadyStateApprox` 标记接口；不构造含时 ODE。",
+    "浓度和速率常数使用实数相干 SI 数值，并同时导出量纲标签（`bimolecularRateConstantDim`、`unimolecularRateConstantDim`、`productRateDim`）、单位 `molePerCubicMeter` 与 `QuantityConvention` 记录单位；共享 kernel 的 `Kinetics` 默认使用 `mol/L`，而卡片指定 `mol m^-3`，故在本地定义一致的 `concentrationConvention`。",
+    "渐近等价 `∼` 形式化为比值极限趋于 1：`effectiveRateCoefficient_lowPressure` 沿 `𝓝[>] 0`；产物速率同时提供未归一化极限 `productRate/(k1[M]) → [A]`（对所有实数 `A`）与 `[A]>0` 下的归一化比值极限。",
+    "导数结论同时提供 `HasDerivAt` 形式与 `deriv` 等式，并分别证明导数值和 `deriv` 的严格正性；单调性通过直接代数比较证明为 `StrictMonoOn`。"
+  ],
+  "definition_decisions_en": [
+    "The constant $k_{-1}$ is named `km1`, and the three rate constants with positivity fields are packaged in `LindemannMechanism`; `LindemannMechanism.unpack` unpacks positivity so no premise is hidden in a typeclass.",
+    "The steady-state approximation $d[A^*]/dt\\simeq0$ is encoded as the algebraic equation `intermediateNetRate mech A Astar M = 0`, and `steadyStateApproxFor` inhabits the shared kernel's `SteadyStateApprox` marker interface; no time-dependent ODE is constructed.",
+    "Concentrations and rate constants use real coherent-SI numerical values, with exported dimension tags (`bimolecularRateConstantDim`, `unimolecularRateConstantDim`, `productRateDim`), the unit `molePerCubicMeter`, and `QuantityConvention` records; the shared kernel's `Kinetics` defaults to `mol/L` while the card specifies `mol m^-3`, so a consistent local `concentrationConvention` is defined.",
+    "Asymptotic equivalence `∼` is formalized as a ratio limit tending to 1: `effectiveRateCoefficient_lowPressure` is along `𝓝[>] 0`; the product rate supplies both the unnormalized limit `productRate/(k1[M]) → [A]` for every real `A` and the normalized ratio limit under `[A]>0`.",
+    "Derivative results provide both the `HasDerivAt` form and the `deriv` equality, and prove strict positivity of the derivative value and of `deriv` separately; monotonicity is proved directly by algebraic comparison as `StrictMonoOn`."
+  ],
+  "units_conventions_zh": "相干 SI 数值约定：$[A],[M],[A^*]$（$\\mathrm{mol\\,m^{-3}}$），$k_1,k_{-1}$（$\\mathrm{m^3\\,mol^{-1}\\,s^{-1}}$），$k_2,k_{\\mathrm{uni}}$（$\\mathrm{s^{-1}}$），$v$（$\\mathrm{mol\\,m^{-3}\\,s^{-1}}$）。压力依赖变量为碰撞伙伴浓度 $[M]$，点态公式限于 $[M]>0$；低压极限沿 $[M]\\to0^+$，高压极限沿 $[M]\\to\\infty$。不与 $\\mathrm{mol\\,L^{-1}}$ 或压力单位混用；所有计算在相干 SI 实数值上进行，量纲由共享 kernel 的 `Dimension` 标签校验。",
+  "units_conventions_en": "Coherent-SI numerical conventions: $[A],[M],[A^*]$ in $\\mathrm{mol\\,m^{-3}}$, $k_1,k_{-1}$ in $\\mathrm{m^3\\,mol^{-1}\\,s^{-1}}$, $k_2,k_{\\mathrm{uni}}$ in $\\mathrm{s^{-1}}$, and $v$ in $\\mathrm{mol\\,m^{-3}\\,s^{-1}}$. The pressure-dependent variable is collision-partner concentration $[M]$, with pointwise formulas restricted to $[M]>0$; the low-pressure limit is along $[M]\\to0^+$ and the high-pressure limit along $[M]\\to\\infty$. No mixing with $\\mathrm{mol\\,L^{-1}}$ or pressure units occurs; all computations use coherent-SI real numbers and dimensions are checked with shared kernel `Dimension` tags.",
+  "limitations_zh": [
+    "仅形式化稳态代数 Lindemann 机理；不含精确的稳态前含时 ODE 解、瞬态诱导期或非稳态动力学。",
+    "不包含 RRKM 或任何内能分辨的活化中间体分布；速率常数显式取为与能量无关的常数，碰撞伙伴固定且单一。",
+    "不指定具体数值速率常数或实验温度/压力；结论对任意满足正性约束的 $k_1,k_{-1},k_2$ 成立，具体数值只用于见证非平凡性。",
+    "产物速率只作为稳态速率表达式处理，不建模混合、扩散、空间非均匀性或与压力单位换算有关的额外气体状态方程。"
+  ],
+  "limitations_en": [
+    "Only the steady-state algebraic Lindemann mechanism is formalized; no exact pre-steady time-dependent ODE solution, transient induction period, or nonstationary kinetics is included.",
+    "No RRKM or internal-energy-resolved activated-intermediate distribution is included; rate constants are explicitly energy-independent constants and the collision partner is fixed and single.",
+    "No numerical rate constants or experimental temperature/pressure values are fixed; the results hold for arbitrary positive $k_1,k_{-1},k_2$, with concrete numbers used only as nontriviality witnesses.",
+    "The product rate is treated only as a steady-state rate expression; mixing, diffusion, spatial inhomogeneity, and extra gas-state equations relating pressure units are not modeled."
+  ]
+}
