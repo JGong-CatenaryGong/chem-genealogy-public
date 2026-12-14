@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `87cf5cc081aa0b58c8b0caa6806e929b0b169bac`
-- Generated from commit date: `2026-12-14T22:42:20+08:00`
-- Theories: 247
-- Accepted submissions: 201
+- Source commit: `c9be37d1e1cc6fb0b4a09cbfaead19676280a226`
+- Generated from commit date: `2026-12-14T22:42:39+08:00`
+- Theories: 248
+- Accepted submissions: 202
 - Accepted relation packages: 91
 
 ## Trust and verification
@@ -1657,6 +1657,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8e18401835f5f728902882e3` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000184 · Lindemann机理与单分子反应压力衰落
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_78d8e5cb470c6f60eff58d07` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 
 ### TH-000185 · Morse振子能谱与非谐性能级间距
 
