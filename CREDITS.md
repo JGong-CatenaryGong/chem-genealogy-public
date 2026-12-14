@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `b1b1ff0fdc4cced96b83268bcb35dd1c9f5537e2`
-- Generated from commit date: `2026-12-15T04:27:50+08:00`
-- Theories: 260
-- Accepted submissions: 214
+- Source commit: `6005064d297c492504e39dff6c64a3ade9c40b6a`
+- Generated from commit date: `2026-12-15T04:28:14+08:00`
+- Theories: 261
+- Accepted submissions: 215
 - Accepted relation packages: 97
 
 ## Trust and verification
@@ -1900,6 +1900,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ceb6791d793ca6372ce7c590` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000226 · NEVPT2的Dyall Hamilton量非零分母条件
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_3da7cc16e7e1ea8c74798cb9` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 
 ### TH-000228 · 集体Tavis–Cummings Rabi劈裂
 
