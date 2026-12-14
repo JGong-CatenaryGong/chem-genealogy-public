@@ -1,0 +1,173 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片写出 Gibbs 吸附微分式 `-dγ = Σ_i Γ_i dμ_i`，但没有显式陈述 `γ` 在平衡态沿各化学势方向可微。形式化通过在 `PlanarInterface.isotherm` 中显式要求所有方向上的 `HasDerivAt` 来承载这一前提，并由 `partial_deriv_eq_neg_excess` 解包为坐标偏导。",
+      "description_en": "The card writes the Gibbs adsorption differential `-dγ = Σ_i Γ_i dμ_i` but does not explicitly state that `γ` is differentiable at the equilibrium state along each chemical-potential direction. The formalization carries this premise explicitly as `HasDerivAt` along every direction in `PlanarInterface.isotherm`, unpacked to coordinate partial derivatives by `partial_deriv_eq_neg_excess`.",
+      "affected_results": [
+        "GIBBSADS.gibbs_adsorption_derivative",
+        "GIBBSADS.partial_deriv_eq_neg_excess",
+        "GIBBSADS.activity_log_derivative",
+        "GIBBSADS.concentration_log_derivative",
+        "GIBBSADS.binary_zero_solvent_reduction"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片隐含使用正的 `R`、`T`、压力 `p`、界面面积 `A` 以及正活度/浓度/比例常数，但未逐项列为前提。Lean 结构字段显式要求 `R>0`、`T>0`、`P>0`、`area>0`、`a_i>0`、`K_i>0`、`C_i>0`，这些正性用于除以 `R T`、取对数和定义 `Γ_i = n_i^σ/A`。",
+      "description_en": "The card implicitly uses positive `R`, `T`, pressure `p`, interface area `A`, and positive activities/concentrations/proportionality constants, but does not list them individually. Lean structure fields explicitly require `R>0`, `T>0`, `P>0`, `area>0`, `a_i>0`, `K_i>0`, and `C_i>0`, used for division by `R T`, logarithms, and defining `Γ_i = n_i^σ/A`.",
+      "affected_results": [
+        "GIBBSADS.gibbs_adsorption_derivative",
+        "GIBBSADS.surface_excess_from_activity_slope",
+        "GIBBSADS.surface_excess_from_concentration_slope",
+        "GIBBSADS.sign_of_activity_slope",
+        "GIBBSADS.sign_of_concentration_slope"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片规定指定绝对 `Γ_i` 时必须固定分割面，并仅在二元溶液例子中举出零溶剂过剩约定；它没有唯一指定分割面位置或要求所有理论都采用零溶剂过剩。形式化将固定分割面记录为 `PlanarInterface.dividingSurface` 参数，并把 `ZeroSolventExcess` 作为二元约化的显式条件（`binary_zero_solvent_reduction` 与 `binary_zero_solvent_solute_derivative`）。",
+      "description_en": "The card requires a fixed dividing surface when assigning absolute `Γ_i` and gives zero solvent excess only as an example of a binary relative-excess convention; it does not uniquely fix the dividing-surface location or require zero solvent excess for every theory. The formalization records the fixed dividing surface as `PlanarInterface.dividingSurface` and uses `ZeroSolventExcess` as an explicit hypothesis for the binary reduction (`binary_zero_solvent_reduction` and `binary_zero_solvent_solute_derivative`).",
+      "affected_results": [
+        "GIBBSADS.PlanarInterface",
+        "GIBBSADS.ZeroSolventExcess",
+        "GIBBSADS.binary_zero_solvent_reduction",
+        "GIBBSADS.binary_zero_solvent_solute_derivative"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "reference",
+      "description_zh": "卡片给出 `μ_i = μ_i° + R T ln a_i`，但未固定标准化学势 `μ_i°` 的数值参考态（例如 1 bar、298.15 K）。形式化把 `μ_i°` 视为任意固定实偏移（`ActivityModel.muStd`），定理只涉及导数，因此不依赖具体参考态数值。",
+      "description_en": "The card gives `μ_i = μ_i° + R T ln a_i` without fixing a numerical reference state for the standard chemical potential `μ_i°` (for example 1 bar or 298.15 K). The formalization treats `μ_i°` as an arbitrary fixed real offset (`ActivityModel.muStd`); the theorems concern derivatives and therefore do not depend on a numerical reference state.",
+      "affected_results": [
+        "GIBBSADS.ActivityModel",
+        "GIBBSADS.activity_log_derivative",
+        "GIBBSADS.surface_excess_from_activity_slope"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "GIBBSADS.gibbs_adsorption_derivative",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`I : PlanarInterface ι` 为平面平衡 Gibbs 分割面模型：`R>0`、`T>0`、`P>0`、`area>0`、固定分割面 `dividingSurface`、表面过剩 `Γ_i = nSigma_i / area`，以及显式 Gibbs 微分场 `I.isotherm`。",
+      "`A : ActivityModel I` 满足 `μ_i = μ_i° + R T ln a_i` 且 `a_i>0`。",
+      "`D : DiluteConcentrationModel I A` 满足理想稀溶质关系 `a_i = K_i C_i`，且 `K_i>0`、`C_i>0`。",
+      "`i : ι` 为有限可判定物种指标类型中的选定物种；所有切片保持其他 `μ_{j≠i}` 或 `C_{j≠i}` 及 `T,p` 固定。",
+      "`γ` 在平衡态的每个化学势方向可微（由 `I.isotherm` 的 `HasDerivAt` 显式给出）。"
+    ],
+    "assumptions_en": [
+      "`I : PlanarInterface ι` is a planar equilibrium Gibbs dividing-surface model: `R>0`, `T>0`, `P>0`, `area>0`, fixed `dividingSurface`, surface excess `Γ_i = nSigma_i / area`, and the explicit Gibbs differential field `I.isotherm`.",
+      "`A : ActivityModel I` satisfies `μ_i = μ_i° + R T ln a_i` with `a_i>0`.",
+      "`D : DiluteConcentrationModel I A` satisfies the ideal dilute solute relation `a_i = K_i C_i` with `K_i>0` and `C_i>0`.",
+      "`i : ι` is a selected species in a finite decidable index type; all slices hold the other `μ_{j≠i}` or `C_{j≠i}` as well as `T,p` fixed.",
+      "`γ` is differentiable along every chemical-potential direction at the equilibrium state (explicitly supplied by the `HasDerivAt` content of `I.isotherm`)."
+    ],
+    "summary_zh": "在平面平衡 Gibbs 分割面模型下，主定理 `GIBBSADS.gibbs_adsorption_derivative` 从方向 Gibbs 吸附微分 `-dγ = Σ_i Γ_i dμ_i` 导出对数活度导数 `(∂γ/∂ln a_i)_{T,μ_{j≠i}} = -R T Γ_i` 与理想稀溶质对数浓度导数 `(∂γ/∂ln C_i)_{T,p,C_{j≠i}} = -R T Γ_i`，并给出 `Γ_i = -(R T)^{-1} s_i` 及符号对应：负斜率给出正表面过剩，正斜率给出负表面过剩。辅助定理 `partial_deriv_eq_neg_excess` 解包微分场，`binary_zero_solvent_reduction` 给出二元零溶剂过剩约定下的单溶质约化；具体见证证明结构可满足且两种符号分支均可实现。",
+    "summary_en": "Under the planar equilibrium Gibbs dividing-surface model, the main theorem `GIBBSADS.gibbs_adsorption_derivative` derives from the directional Gibbs adsorption differential `-dγ = Σ_i Γ_i dμ_i` the logarithmic activity derivative `(∂γ/∂ln a_i)_{T,μ_{j≠i}} = -R T Γ_i` and the ideal-dilute logarithmic concentration derivative `(∂γ/∂ln C_i)_{T,p,C_{j≠i}} = -R T Γ_i`, together with `Γ_i = -(R T)^{-1} s_i` and the sign correspondence: a negative slope gives positive surface excess, and a positive slope gives negative surface excess. The auxiliary theorem `partial_deriv_eq_neg_excess` unpacks the differential field, `binary_zero_solvent_reduction` gives the single-solute reduction under the binary zero-solvent-excess convention, and concrete witnesses show the structures are inhabited and both sign branches occur."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对温度 `T` 固定且处于平衡的平面两相界面，Gibbs 吸附等温式为 `-dγ = Σ_i Γ_i dμ_i`，其中 `Γ_i = n_i^σ/A` 为单位面积表面过剩量。",
+      "card_statement_en": "For a planar two-phase interface at equilibrium and fixed temperature `T`, the Gibbs adsorption isotherm is `-dγ = Σ_i Γ_i dμ_i`, where `Γ_i = n_i^σ/A` is the surface-excess amount per area.",
+      "lean_declaration": "GIBBSADS.partial_deriv_eq_neg_excess",
+      "mapping_zh": "微分式由 `GIBBSADS.HasGibbsAdsorptionDifferential` 与 `GIBBSADS.PlanarInterface.isotherm` 以方向导数 `HasDerivAt` 编码；`GIBBSADS.partial_deriv_eq_neg_excess` 将其解包为坐标偏导 `∂γ/∂μ_i = -Γ_i`，`GIBBSADS.surfaceExcessDensity` 与 `GIBBSADS.PlanarInterface.excess` 定义 `Γ_i = n_i^σ/A`。",
+      "mapping_en": "The differential form is encoded by `GIBBSADS.HasGibbsAdsorptionDifferential` and `GIBBSADS.PlanarInterface.isotherm` as directional `HasDerivAt`; `GIBBSADS.partial_deriv_eq_neg_excess` unpacks it to the coordinate partial derivative `∂γ/∂μ_i = -Γ_i`, and `GIBBSADS.surfaceExcessDensity` with `GIBBSADS.PlanarInterface.excess` defines `Γ_i = n_i^σ/A`."
+    },
+    {
+      "card_statement_zh": "若 `μ_i = μ_i° + R T ln a_i` 且活度 `a_i` 无量纲，则 `Γ_i = -(R T)^{-1}(∂γ/∂ln a_i)_{T,μ_{j≠i}}`。",
+      "card_statement_en": "With `μ_i = μ_i° + R T ln a_i` and dimensionless activity `a_i`, one has `Γ_i = -(R T)^{-1}(∂γ/∂ln a_i)_{T,μ_{j≠i}}`.",
+      "lean_declaration": "GIBBSADS.surface_excess_from_activity_slope",
+      "mapping_zh": "`GIBBSADS.ActivityModel` 编码 `μ_i = μ_i° + R T ln a_i` 与 `a_i>0`；`GIBBSADS.activity_log_derivative` 与 `GIBBSADS.surface_excess_from_activity_slope` 证明对数活度导数恒等式与 `Γ_i = -activityLogSlope / (R T)`，且 `GIBBSADS.gibbs_adsorption_derivative` 将其与浓度形式和符号对应合取。",
+      "mapping_en": "`GIBBSADS.ActivityModel` encodes `μ_i = μ_i° + R T ln a_i` with `a_i>0`; `GIBBSADS.activity_log_derivative` and `GIBBSADS.surface_excess_from_activity_slope` prove the logarithmic activity derivative identity and `Γ_i = -activityLogSlope / (R T)`, and `GIBBSADS.gibbs_adsorption_derivative` bundles it with the concentration form and sign correspondence."
+    },
+    {
+      "card_statement_zh": "对活度正比于体相浓度 `C_i`（单位 `mol m^-3`）的理想稀溶质，相应形式为 `Γ_i = -(R T)^{-1}(∂γ/∂ln C_i)_{T,p,C_{j≠i}}`。",
+      "card_statement_en": "For an ideal dilute solute whose activity is proportional to bulk concentration `C_i` in `mol m^-3`, the corresponding form is `Γ_i = -(R T)^{-1}(∂γ/∂ln C_i)_{T,p,C_{j≠i}}`.",
+      "lean_declaration": "GIBBSADS.surface_excess_from_concentration_slope",
+      "mapping_zh": "`GIBBSADS.DiluteConcentrationModel` 编码 `a_i = K_i C_i` 与正性；`GIBBSADS.concentration_mu_eq` 把 `ln a_i` 分解为 `ln K_i + ln C_i`，`GIBBSADS.concentration_log_derivative` 与 `GIBBSADS.surface_excess_from_concentration_slope` 证明对应导数与表面过剩公式。",
+      "mapping_en": "`GIBBSADS.DiluteConcentrationModel` encodes `a_i = K_i C_i` and positivity; `GIBBSADS.concentration_mu_eq` decomposes `ln a_i` as `ln K_i + ln C_i`, and `GIBBSADS.concentration_log_derivative` with `GIBBSADS.surface_excess_from_concentration_slope` prove the corresponding derivative and surface-excess formula."
+    },
+    {
+      "card_statement_zh": "因此在同一约定下，负对数斜率给出正表面过剩，正斜率给出负表面过剩。",
+      "card_statement_en": "Hence a negative logarithmic slope gives positive surface excess and a positive slope gives negative surface excess under the same convention.",
+      "lean_declaration": "GIBBSADS.sign_of_activity_slope",
+      "mapping_zh": "`GIBBSADS.sign_of_activity_slope` 与 `GIBBSADS.sign_of_concentration_slope` 分别证明活动与浓度对数斜率的符号等价；`GIBBSADS.sign_of_log_slope` 是通用符号引理。",
+      "mapping_en": "`GIBBSADS.sign_of_activity_slope` and `GIBBSADS.sign_of_concentration_slope` prove the sign equivalences for activity and concentration logarithmic slopes respectively; `GIBBSADS.sign_of_log_slope` is the shared sign lemma."
+    },
+    {
+      "card_statement_zh": "指定绝对 `Γ_i` 时必须固定分割面；对二元溶液还须说明所用相对过剩约定，例如溶剂过剩取零。",
+      "card_statement_en": "The dividing surface must be fixed when assigning absolute `Γ_i`, with the relative-excess convention such as zero solvent excess stated for a binary solution.",
+      "lean_declaration": "GIBBSADS.binary_zero_solvent_reduction",
+      "mapping_zh": "`GIBBSADS.PlanarInterface` 显式携带固定参数 `dividingSurface` 与 `Γ_i = nSigma_i / area`；`GIBBSADS.ZeroSolventExcess` 编码二元相对过剩约定，`GIBBSADS.binary_zero_solvent_reduction` 与 `GIBBSADS.binary_zero_solvent_solute_derivative` 证明在此约定下 Gibbs 和只保留溶质项。",
+      "mapping_en": "`GIBBSADS.PlanarInterface` explicitly carries the fixed parameter `dividingSurface` and `Γ_i = nSigma_i / area`; `GIBBSADS.ZeroSolventExcess` encodes the binary relative-excess convention, and `GIBBSADS.binary_zero_solvent_reduction` with `GIBBSADS.binary_zero_solvent_solute_derivative` prove the Gibbs sum reduces to the solute term under this convention."
+    },
+    {
+      "card_statement_zh": "主结论的整体陈述：Gibbs 吸附方程把可测的对数活度或浓度斜率在同一固定分割面约定下转化为带符号的表面过剩密度，并给出斜率符号与表面过剩符号的对应。",
+      "card_statement_en": "Overall statement: the Gibbs adsorption equation converts a measured logarithmic activity or concentration slope into a signed surface-excess density under the same fixed dividing-surface convention and gives the sign correspondence between slope and surface excess.",
+      "lean_declaration": "GIBBSADS.gibbs_adsorption_derivative",
+      "mapping_zh": "`GIBBSADS.gibbs_adsorption_derivative` 在参数 `(I, A, D, i)` 下以合取形式统一定理：包含两个 `HasDerivAt` 导数恒等式、两个 `Γ_i = -slope/(R T)` 恒等式以及活动/浓度斜率的全部符号等价。",
+      "mapping_en": "`GIBBSADS.gibbs_adsorption_derivative` bundles the result for parameters `(I, A, D, i)` as a conjunction: two `HasDerivAt` derivative identities, two `Γ_i = -slope/(R T)` identities, and all sign equivalences for activity and concentration slopes."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "GIBBSADS.witness_nonempty",
+      "kind": "nonempty_model",
+      "detail_zh": "给出 `linearInterface 2`、`unitActivityModel 2` 与 `unitConcentrationModel 2`，证明 `PlanarInterface (Fin 2)`、`ActivityModel`、`DiluteConcentrationModel` 所组成的模型结构非空。",
+      "detail_en": "Provides `linearInterface 2`, `unitActivityModel 2`, and `unitConcentrationModel 2`, proving that the model structures `PlanarInterface (Fin 2)`, `ActivityModel`, and `DiluteConcentrationModel` are inhabited."
+    },
+    {
+      "check": "GIBBSADS.witness_positive_excess",
+      "kind": "signed_witness",
+      "detail_zh": "对 `k=2` 的线性见证，主定理适用并得到 `Γ_solute = 2`、`activityLogSlope = -2 < 0`，实现“负斜率给出正表面过剩”分支。",
+      "detail_en": "For the `k=2` linear witness, the main theorem applies and yields `Γ_solute = 2` and `activityLogSlope = -2 < 0`, realizing the “negative slope gives positive surface excess” branch."
+    },
+    {
+      "check": "GIBBSADS.witness_negative_excess",
+      "kind": "signed_witness",
+      "detail_zh": "对 `k=-2` 的线性见证，主定理适用并得到 `Γ_solute = -2`、`activityLogSlope = 2 > 0`，实现“正斜率给出负表面过剩”分支。",
+      "detail_en": "For the `k=-2` linear witness, the main theorem applies and yields `Γ_solute = -2` and `activityLogSlope = 2 > 0`, realizing the “positive slope gives negative surface excess” branch."
+    },
+    {
+      "check": "GIBBSADS.linearWitness_zero_solvent_excess",
+      "kind": "convention_witness",
+      "detail_zh": "线性见证的溶剂表面过剩为零，因而满足 `ZeroSolventExcess`，说明二元零溶剂过剩约定可满足且与 `binary_zero_solvent_reduction` 相容。",
+      "detail_en": "The linear witness has zero solvent surface excess, hence satisfies `ZeroSolventExcess`, showing the binary zero-solvent-excess convention is satisfiable and compatible with `binary_zero_solvent_reduction`."
+    },
+    {
+      "check": "GIBBSADS.linearWitness_concentration_slope",
+      "kind": "slope_witness",
+      "detail_zh": "线性见证的对数浓度斜率也等于 `-k`，与活动斜率一致，检验了理想稀溶质浓度形式与活动形式的一致性。",
+      "detail_en": "The logarithmic concentration slope of the linear witness also equals `-k`, matching the activity slope and checking consistency between the ideal dilute concentration and activity forms."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": [
+    "Gibbs 吸附方程在固定平衡态被编码为对所有化学势方向 `v` 的一维方向导数 `HasDerivAt (fun t => γ (μ + t • v)) (-Σ_i Γ_i v_i) 0`，而不是仅写坐标偏导，以忠实对应全微分式 `-dγ = Σ_i Γ_i dμ_i`。",
+    "对数活度/浓度导数用一维切片 `logActivitySlice` 与 `logConcentrationSlice` 表达：固定其他化学势/浓度，只让 `u = ln a_i` 或 `u = ln C_i` 变化，这与卡片下标 `T, μ_{j≠i}` 及 `T,p,C_{j≠i}` 对齐。",
+    "表面过剩直接由 `surfaceExcessDensity nSigma area i = nSigma i / area` 定义，并通过 `PlanarInterface.excess` 导出；固定分割面由显式参数 `dividingSurface` 记录，二元零溶剂过剩由谓词 `ZeroSolventExcess` 表示。"
+  ],
+  "definition_decisions_en": [
+    "The Gibbs adsorption equation is encoded at a fixed equilibrium state as the one-dimensional directional derivative `HasDerivAt (fun t => γ (μ + t • v)) (-Σ_i Γ_i v_i) 0` for every chemical-potential direction `v`, rather than only coordinate partial derivatives, to match the total differential `-dγ = Σ_i Γ_i dμ_i`.",
+    "Logarithmic activity/concentration derivatives are expressed through the one-dimensional slices `logActivitySlice` and `logConcentrationSlice`: only `u = ln a_i` or `u = ln C_i` varies while the other chemical potentials/concentrations are fixed, matching the card subscripts `T, μ_{j≠i}` and `T,p,C_{j≠i}`.",
+    "Surface excess is defined directly by `surfaceExcessDensity nSigma area i = nSigma i / area` and exported through `PlanarInterface.excess`; the fixed dividing surface is recorded by the explicit parameter `dividingSurface`, and binary zero solvent excess by the predicate `ZeroSolventExcess`."
+  ],
+  "units_conventions_zh": "相干 SI：$\\gamma$（$\\mathrm{J\\,m^{-2}}$）、$\\Gamma_i$（$\\mathrm{mol\\,m^{-2}}$）、$\\mu_i$（$\\mathrm{J\\,mol^{-1}}$）、$C_i$（$\\mathrm{mol\\,m^{-3}}$）、$a_i$（无量纲）、$R$（$\\mathrm{J\\,mol^{-1}\\,K^{-1}}$）、$T$（$\\mathrm{K}$）、$p$（$\\mathrm{Pa}$）、$A$（$\\mathrm{m^2}$）。固定 `T,p` 与固定分割面；标准化学势参考偏移任意。",
+  "units_conventions_en": "Coherent SI: $\\gamma$ ($\\mathrm{J\\,m^{-2}}$), $\\Gamma_i$ ($\\mathrm{mol\\,m^{-2}}$), $\\mu_i$ ($\\mathrm{J\\,mol^{-1}}$), $C_i$ ($\\mathrm{mol\\,m^{-3}}$), $a_i$ (dimensionless), $R$ ($\\mathrm{J\\,mol^{-1}\\,K^{-1}}$), $T$ ($\\mathrm{K}$), $p$ ($\\mathrm{Pa}$), $A$ ($\\mathrm{m^2}$). Fixed `T,p` and fixed dividing surface; standard chemical-potential reference offsets arbitrary.",
+  "limitations_zh": [
+    "仅形式化平面平衡 Gibbs 分割面模型；不涵盖非平衡吸附、界面曲率修正，也不含依赖解离与反离子条件的电解质前因子。",
+    "不固定具体数值标准态（如 1 bar、298.15 K）或具体物系数值；结果是对任意正 $R,T$ 与任意固定标准化学势偏移的符号/导数关系。",
+    "模型把 `Γ_i` 视为给定固定分割面下的输入表面过剩向量，并未从微观分子模拟或统计力学推出表面过剩或表面张力函数。"
+  ],
+  "limitations_en": [
+    "Only the planar equilibrium Gibbs dividing-surface model is formalized; nonequilibrium adsorption, curvature corrections, and electrolyte prefactors depending on dissociation and counterion conditions are excluded.",
+    "No numerical standard state (such as 1 bar or 298.15 K) or numerical physical coefficients are fixed; the results are symbolic derivative/sign relations for arbitrary positive $R,T$ and arbitrary fixed standard chemical-potential offsets.",
+    "The model treats `Γ_i` as an input surface-excess vector under a fixed dividing surface and does not derive surface excess or the surface-tension function from microscopic molecular simulation or statistical mechanics."
+  ]
+}
