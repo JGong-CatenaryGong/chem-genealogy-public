@@ -1,0 +1,200 @@
+{
+ "theory_no": "TH-000212",
+ "theory_version": 1,
+ "task_id": "job_5805fbae95cec5df4c6708a0",
+ "language": "zh-en",
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "description_zh": "把“零均值 Gaussian 位移、协方差矩阵 $U$”实现为 Mathlib 的多元 Gaussian 测度 `multivariateGaussian 0 U`，需要 $U$ 半正定（`hU : U.PosSemidef`）才能保证该测度确实以 $U$ 为协方差矩阵；卡片只写“协方差矩阵”，而协方差矩阵本身必然半正定。主定理把 `hU` 作为显式假设，并由 `ChemLean.DWF.variance_eq_quadForm` 导出 $\\operatorname{Var}[\\mathbf q\\cdot\\mathbf u]=\\mathbf q^{T}U\\mathbf q$。",
+   "description_en": "Representing “zero-mean Gaussian displacement with covariance matrix $U$” by Mathlib's multivariate Gaussian measure `multivariateGaussian 0 U` requires $U$ to be positive semidefinite (`hU : U.PosSemidef`) so that the measure really has covariance $U$; the card only says “covariance matrix”, and a covariance matrix is automatically positive semidefinite. The primary theorem takes `hU` as an explicit hypothesis and exports $\\operatorname{Var}[\\mathbf q\\cdot\\mathbf u]=\\mathbf q^{T}U\\mathbf q$ via `ChemLean.DWF.variance_eq_quadForm`.",
+   "affected_results": [
+    "ChemLean.DWF.debyeWaller",
+    "ChemLean.DWF.charFun_multivariateGaussian_zero",
+    "ChemLean.DWF.variance_eq_quadForm",
+    "ChemLean.DWF.secondMoment_eq_quadForm"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "model_assumption",
+   "description_zh": "可乘静态结构因子模型 $F(\\mathbf q,\\mathbf u)=F_0(\\mathbf q)e^{i\\mathbf q\\cdot\\mathbf u}$ 是卡片明确声明的模型假设（“独立位移使平均结构振幅分解”），不是从第一性原理导出的定理；形式化把它放在 `ChemLean.DWF.meanAmplitude` 的定义中，并只用积分线性性得到分解恒等式。多原子独立位移求和的推广没有形式化。",
+   "description_en": "The multiplicative static structure-factor model $F(\\mathbf q,\\mathbf u)=F_0(\\mathbf q)e^{i\\mathbf q\\cdot\\mathbf u}$ is a model assumption explicitly stated by the card (“independent displacements factor the mean structure amplitude”), not a theorem derived from first principles; the formalization places it in the definition of `ChemLean.DWF.meanAmplitude` and obtains the factorization identity from linearity of the integral alone. The multi-atom independent-displacement sum is not formalized.",
+   "affected_results": [
+    "ChemLean.DWF.debyeWaller",
+    "ChemLean.DWF.meanAmplitude_eq",
+    "ChemLean.DWF.meanAmplitude_multivariateGaussian"
+   ],
+   "resolution": "conditional"
+  },
+  {
+   "category": "convention",
+   "description_zh": "单位约定：卡片以 $\\mathrm{m^{-1}}$ 计 $\\mathbf q$、以 $\\mathrm{m^2}$ 计 $U$；Lean 模型把它们实现为同一相干 SI 单位制下的实数，量纲一致性由约定保证而非类型系统检查。为此显式给出 $\\mathrm{cm^{-1}}\\to\\mathrm{m^{-1}}$ 的标度定理 `ChemLean.DWF.debyeWaller_invCm`，复用 kernel 的 `SIUnit.invCentimeter`（因子 $100$）。",
+   "description_en": "Unit convention: the card measures $\\mathbf q$ in $\\mathrm{m^{-1}}$ and $U$ in $\\mathrm{m^2}$; the Lean model represents them as real numbers in the same coherent SI system, so dimensional consistency is a convention rather than a type-system check. For this reason an explicit $\\mathrm{cm^{-1}}\\to\\mathrm{m^{-1}}$ scaling theorem `ChemLean.DWF.debyeWaller_invCm` is provided, reusing the kernel `SIUnit.invCentimeter` (factor $100$).",
+   "affected_results": [
+    "ChemLean.DWF.debyeWaller_invCm",
+    "ChemLean.DWF.quadForm_invCmScattering",
+    "ChemLean.DWF.intensityFactor_invCmScattering",
+    "ChemLean.DWF.amplitudeFactor_invCmScattering"
+   ],
+   "resolution": "resolved"
+  },
+  {
+   "category": "applicability",
+   "description_zh": "各向同性分支 $\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle=q^2\\langle u_\\parallel^2\\rangle$ 中的方向 $\\hat{\\mathbf q}=\\|\\mathbf q\\|^{-1}\\mathbf q$ 只在 $\\mathbf q\\ne0$ 时有定义；形式化把 `hq : q ≠ 0` 作为显式假设。$\\mathbf q=0$ 时强度因子恒为 $1$（`ChemLean.DWF.intensityFactor_zero`），与公式的极限一致。",
+   "description_en": "In the isotropic branch $\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle=q^2\\langle u_\\parallel^2\\rangle$ the direction $\\hat{\\mathbf q}=\\|\\mathbf q\\|^{-1}\\mathbf q$ is defined only for $\\mathbf q\\ne0$; the formalization takes `hq : q ≠ 0` as an explicit hypothesis. At $\\mathbf q=0$ the intensity factor equals $1$ (`ChemLean.DWF.intensityFactor_zero`), consistent with the limit of the formula.",
+   "affected_results": [
+    "ChemLean.DWF.debyeWaller_isotropic",
+    "ChemLean.DWF.parallelVariance",
+    "ChemLean.DWF.intensityFactor_isotropic_parallel"
+   ],
+   "resolution": "conditional"
+  }
+ ],
+ "premise_gaps_note_zh": "缺口只记录数学/物理推导所需但卡片未显式给出的前提；文献出处属于卡片元数据，未列入此数组。",
+ "premise_gaps_note_en": "The gaps record only premises needed by the mathematical/physical derivation that the card does not state explicitly; bibliographic provenance is card metadata and is not listed here.",
+ "formalization_kind": "substantive",
+ "main_result": {
+  "declaration": "ChemLean.DWF.debyeWaller",
+  "kind": "theorem",
+  "proof_type_zh": "定理（完整证明；主定理是六个已证结论的合取；无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；只依赖 `ChemLean.Kernel.Units` 与按需导入的 Mathlib 概率/指数引理）。",
+  "proof_type_en": "theorem (closed proof; the primary theorem is a conjunction of six proved results; no `sorry`/`admit`/custom axiom/`native_decide`/`unsafe`; uses only `ChemLean.Kernel.Units` and minimal on-demand Mathlib probability/exponential lemmas).",
+  "assumptions_zh": [
+   "`hU : U.PosSemidef`：协方差矩阵半正定（A2）。",
+   "位移分布为 `multivariateGaussian 0 U`（零均值 Gaussian，A1）。",
+   "结构振幅取可乘模型 $F(\\mathbf q,\\mathbf u)=F_0(\\mathbf q)e^{i\\mathbf q\\cdot\\mathbf u}$（A3）。",
+   "`hF₀ : F₀ q ≠ 0`：静态结构因子非零（A4）。"
+  ],
+  "assumptions_en": [
+   "`hU : U.PosSemidef`: the covariance matrix is positive semidefinite (A2).",
+   "The displacement law is `multivariateGaussian 0 U` (zero-mean Gaussian, A1).",
+   "The structure amplitude is the multiplicative model $F(\\mathbf q,\\mathbf u)=F_0(\\mathbf q)e^{i\\mathbf q\\cdot\\mathbf u}$ (A3).",
+   "`hF₀ : F₀ q ≠ 0`: the static structure factor is nonzero (A4)."
+  ],
+  "summary_zh": "在零均值 Gaussian 位移与可乘静态结构因子下：平均振幅分解；特征函数 $\\langle e^{i\\mathbf q\\cdot\\mathbf u}\\rangle=e^{-\\mathbf q^{T}U\\mathbf q/2}=e^{-\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle/2}$；相干强度比 $|\\langle F\\rangle/F_0|^2=e^{-\\mathbf q^{T}U\\mathbf q}$；强度因子 $0<e^{-\\mathbf q^{T}U\\mathbf q}\\le1$ 且在 $\\mathbf q^{T}U\\mathbf q>0$ 时严格小于 $1$。强度只是被衰减，Bragg 峰位（由 $F_0(\\mathbf q)$ 决定）不变。",
+  "summary_en": "Under a zero-mean Gaussian displacement and a multiplicative static structure factor: the mean amplitude factorizes; the characteristic function is $\\langle e^{i\\mathbf q\\cdot\\mathbf u}\\rangle=e^{-\\mathbf q^{T}U\\mathbf q/2}=e^{-\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle/2}$; the coherent intensity ratio is $|\\langle F\\rangle/F_0|^2=e^{-\\mathbf q^{T}U\\mathbf q}$; the intensity factor satisfies $0<e^{-\\mathbf q^{T}U\\mathbf q}\\le1$ and is strictly below $1$ when $\\mathbf q^{T}U\\mathbf q>0$. Only the intensity is attenuated; the Bragg peak positions (fixed by $F_0(\\mathbf q)$) are unchanged."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "独立位移使平均结构振幅分解为 $\\langle F(\\mathbf q,\\mathbf u)\\rangle=F_0(\\mathbf q)\\langle e^{i\\mathbf q\\cdot\\mathbf u}\\rangle$。",
+   "card_statement_en": "Independent displacements factor the mean structure amplitude as $\\langle F(\\mathbf q,\\mathbf u)\\rangle=F_0(\\mathbf q)\\langle e^{i\\mathbf q\\cdot\\mathbf u}\\rangle$.",
+   "lean_declaration": "ChemLean.DWF.meanAmplitude_eq",
+   "mapping_zh": "`ChemLean.DWF.meanAmplitude_eq` 对任意位移分布 $\\mu$ 证明该分解；`ChemLean.DWF.debyeWaller` 的第一个合取分量把它特化到 `multivariateGaussian 0 U`。$F_0(\\mathbf q)$ 由 `F₀ q` 表示，$\\langle\\cdot\\rangle$ 为对 `μ` 的 Bochner 积分。",
+   "mapping_en": "`ChemLean.DWF.meanAmplitude_eq` proves the factorization for an arbitrary displacement law $\\mu$; the first conjunct of `ChemLean.DWF.debyeWaller` specializes it to `multivariateGaussian 0 U`. Here $F_0(\\mathbf q)$ is `F₀ q` and $\\langle\\cdot\\rangle$ is the Bochner integral against `μ`."
+  },
+  {
+   "card_statement_zh": "若 $\\mathbf u$ 为零均值 Gaussian 随机矢量，协方差矩阵 $U=\\langle\\mathbf u\\mathbf u^{T}\\rangle$，则 $\\langle e^{i\\mathbf q\\cdot\\mathbf u}\\rangle=e^{-\\mathbf q^{T}U\\mathbf q/2}=e^{-\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle/2}$。",
+   "card_statement_en": "If $\\mathbf u$ is a zero-mean Gaussian random vector with covariance matrix $U=\\langle\\mathbf u\\mathbf u^{T}\\rangle$, then $\\langle e^{i\\mathbf q\\cdot\\mathbf u}\\rangle=e^{-\\mathbf q^{T}U\\mathbf q/2}=e^{-\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle/2}$.",
+   "lean_declaration": "ChemLean.DWF.charFun_multivariateGaussian_zero",
+   "mapping_zh": "`ChemLean.DWF.charFun_multivariateGaussian_zero` 给出第一个等号（`charFun` 即特征函数），`ChemLean.DWF.secondMoment_eq_quadForm` 给出 $\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle=\\mathbf q^{T}U\\mathbf q$，`ChemLean.DWF.amplitudeFactor_eq_exp_neg_secondMoment` 把它改写成第二个等号。",
+   "mapping_en": "`ChemLean.DWF.charFun_multivariateGaussian_zero` gives the first equality (`charFun` is the characteristic function), `ChemLean.DWF.secondMoment_eq_quadForm` gives $\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle=\\mathbf q^{T}U\\mathbf q$, and `ChemLean.DWF.amplitudeFactor_eq_exp_neg_secondMoment` rewrites it into the second equality."
+  },
+  {
+   "card_statement_zh": "当 $F_0\\ne0$ 时，相干强度比为 $I_{\\mathrm{coh}}(\\mathbf q)/I_0(\\mathbf q)=|\\langle F\\rangle/F_0|^2=e^{-\\mathbf q^{T}U\\mathbf q}$；相干强度被衰减而不改变 Bragg 条件。",
+   "card_statement_en": "For nonzero $F_0$, the coherent intensity ratio is $I_{\\mathrm{coh}}(\\mathbf q)/I_0(\\mathbf q)=|\\langle F\\rangle/F_0|^2=e^{-\\mathbf q^{T}U\\mathbf q}$; the coherent intensity is attenuated without changing the Bragg condition.",
+   "lean_declaration": "ChemLean.DWF.coherentIntensityRatio_eq_intensityFactor",
+   "mapping_zh": "`ChemLean.DWF.coherentIntensityRatio_eq_intensityFactor` 在 `hF₀ : F₀ q ≠ 0` 与 `hU : U.PosSemidef` 下证明该恒等式；`ChemLean.DWF.debyeWaller` 的第 3 个合取分量给出同一结论。强度比以 $|F_0|^2$ 为参考，衰减因子只依赖 $\\mathbf q$ 与 $U$，不移动由 $F_0(\\mathbf q)$ 决定的 Bragg 峰位。",
+   "mapping_en": "`ChemLean.DWF.coherentIntensityRatio_eq_intensityFactor` proves the identity under `hF₀ : F₀ q ≠ 0` and `hU : U.PosSemidef`; the third conjunct of `ChemLean.DWF.debyeWaller` states the same result. The intensity ratio is referenced to $|F_0|^2$; the attenuation factor depends only on $\\mathbf q$ and $U$ and does not shift the Bragg peak positions fixed by $F_0(\\mathbf q)$."
+  },
+  {
+   "card_statement_zh": "相干强度被衰减而不改变 Bragg 条件（峰位由 $F_0(\\mathbf q)$ 决定）。",
+   "card_statement_en": "The coherent intensity is attenuated without changing the Bragg condition (peak positions are fixed by $F_0(\\mathbf q)$).",
+   "lean_declaration": "ChemLean.DWF.coherentIntensity_eq_staticIntensity_mul_intensityFactor",
+   "mapping_zh": "`ChemLean.DWF.coherentIntensity_eq_staticIntensity_mul_intensityFactor` 把“不改变 Bragg 条件”形式化为乘性恒等式 $I_{\\mathrm{coh}}(\\mathbf q)=e^{-\\mathbf q^{T}U\\mathbf q}I_0(\\mathbf q)$：强度恰为静态强度乘以正的衰减因子，不含任何移动峰位的附加项。`ChemLean.DWF.coherentIntensityRatio_pos` 给出该因子严格为正；`ChemLean.DWF.coherentIntensityRatio_eq_zero_iff` 还把零点集写成 $F_0(\\mathbf q)=0$（其反向方向依赖 Lean 的 $0/0=0$ 约定，物理上有意义的是正向：$F_0\\ne0$ 时强度比严格为正）。",
+   "mapping_en": "`ChemLean.DWF.coherentIntensity_eq_staticIntensity_mul_intensityFactor` formalizes “without changing the Bragg condition” as the multiplicative identity $I_{\\mathrm{coh}}(\\mathbf q)=e^{-\\mathbf q^{T}U\\mathbf q}I_0(\\mathbf q)$: the intensity is exactly the static intensity times a positive attenuation factor, with no additive term that would shift peak positions. `ChemLean.DWF.coherentIntensityRatio_pos` shows the factor is strictly positive; `ChemLean.DWF.coherentIntensityRatio_eq_zero_iff` further identifies the zero set with $F_0(\\mathbf q)=0$ (its reverse direction relies on Lean's $0/0=0$ convention; the physically meaningful direction is the forward one: for $F_0\\ne0$ the intensity ratio is strictly positive)."
+  },
+  {
+   "card_statement_zh": "对各向同性位移，$\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle=q^2\\langle u_\\parallel^2\\rangle$，振幅因子为 $e^{-q^2\\langle u_\\parallel^2\\rangle/2}$、强度因子为 $e^{-q^2\\langle u_\\parallel^2\\rangle}$。",
+   "card_statement_en": "For isotropic displacement, $\\langle(\\mathbf q\\cdot\\mathbf u)^2\\rangle=q^2\\langle u_\\parallel^2\\rangle$, with amplitude factor $e^{-q^2\\langle u_\\parallel^2\\rangle/2}$ and intensity factor $e^{-q^2\\langle u_\\parallel^2\\rangle}$.",
+   "lean_declaration": "ChemLean.DWF.debyeWaller_isotropic",
+   "mapping_zh": "`ChemLean.DWF.debyeWaller_isotropic` 在 $U=s\\,\\mathbf 1$、$s\\ge0$、$\\mathbf q\\ne0$ 下给出：$\\langle u_\\parallel^2\\rangle=s$（`parallelVariance_isotropic`）、二阶矩分解 $\\|\\mathbf q\\|^2\\langle u_\\parallel^2\\rangle$（`secondMoment_eq_norm_sq_mul_parallelVariance`）、振幅因子 $e^{-s\\|\\mathbf q\\|^2/2}$ 与强度因子 $e^{-s\\|\\mathbf q\\|^2}$。$q^2$ 即 $\\|\\mathbf q\\|^2$。",
+   "mapping_en": "`ChemLean.DWF.debyeWaller_isotropic` works with $U=s\\,\\mathbf 1$, $s\\ge0$, $\\mathbf q\\ne0$ and gives: $\\langle u_\\parallel^2\\rangle=s$ (`parallelVariance_isotropic`), the second-moment factorization $\\|\\mathbf q\\|^2\\langle u_\\parallel^2\\rangle$ (`secondMoment_eq_norm_sq_mul_parallelVariance`), the amplitude factor $e^{-s\\|\\mathbf q\\|^2/2}$ and the intensity factor $e^{-s\\|\\mathbf q\\|^2}$. Here $q^2$ is $\\|\\mathbf q\\|^2$."
+  },
+  {
+   "card_statement_zh": "这些恒等式要求独立零均值 Gaussian 位移和可乘的静态结构因子；不涵盖非谐和、非 Gaussian 无序、非弹性与漫散射贡献以及 Williamson–Hall 峰宽模型。",
+   "card_statement_en": "These identities assume independent zero-mean Gaussian displacements and a multiplicative static structure factor; they exclude anharmonic and non-Gaussian disorder, inelastic and diffuse-scattering contributions, and peak-broadening models such as Williamson–Hall analysis.",
+   "lean_declaration": "ChemLean.DWF.debyeWaller",
+   "mapping_zh": "主定理的假设恰好对应卡片列出的前提：`hU : U.PosSemidef`（Gaussian 协方差）、`multivariateGaussian 0 U`（零均值）与可乘结构因子（`meanAmplitude` 的定义）；被排除的物理内容没有在任何 Lean 声明中断言，只记录在 `limitations` 中。",
+   "mapping_en": "The primary theorem's hypotheses correspond exactly to the card's stated assumptions: `hU : U.PosSemidef` (Gaussian covariance), `multivariateGaussian 0 U` (zero mean) and the multiplicative structure factor (the definition of `meanAmplitude`); the excluded physics is not asserted by any Lean declaration and is only recorded under `limitations`."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "ChemLean.DWF.charFun_multivariateGaussian_zero",
+   "kind": "not_definitional",
+   "detail_zh": "特征函数恒等式不是定义展开：证明调用 Mathlib 的 `charFun_multivariateGaussian`（多元 Gaussian 特征函数定理）并化简零均值项，而不是 `rfl` 或单纯 `simp`。",
+   "detail_en": "The characteristic-function identity is not a definitional unfolding: the proof invokes Mathlib's `charFun_multivariateGaussian` (the multivariate Gaussian characteristic-function theorem) and simplifies the zero-mean term, rather than using `rfl` or `simp` alone."
+  },
+  {
+   "check": "ChemLean.DWF.secondMoment_eq_quadForm",
+   "kind": "not_definitional",
+   "detail_zh": "二阶矩恒等式使用 `variance_eq_sub`、`MemLp` 与零均值（连续线性映射与积分交换）以及 `variance_eq_quadForm` 组合而成，不是定义展开。",
+   "detail_en": "The second-moment identity combines `variance_eq_sub`, `MemLp`, the zero mean (commuting a continuous linear map with the integral) and `variance_eq_quadForm`; it is not a definitional unfolding."
+  },
+  {
+   "check": "ChemLean.DWF.attenuation_strict_one",
+   "kind": "strict_witness",
+   "detail_zh": "具体见证：取 $U=\\mathbf 1$，对任意 $\\mathbf q\\ne0$ 有 $\\mathbf q^{T}\\mathbf q=\\|\\mathbf q\\|^2>0$，故强度因子 $e^{-\\|\\mathbf q\\|^2}<1$——衰减真实发生，而不是恒等于 $1$ 的退化情形。",
+   "detail_en": "Concrete witness: with $U=\\mathbf 1$, for every $\\mathbf q\\ne0$ we have $\\mathbf q^{T}\\mathbf q=\\|\\mathbf q\\|^2>0$, hence the intensity factor $e^{-\\|\\mathbf q\\|^2}<1$; attenuation genuinely occurs rather than being the degenerate constant $1$."
+  },
+  {
+   "check": "ChemLean.DWF.stdGaussian_coherentIntensityRatio",
+   "kind": "non_vacuity",
+   "detail_zh": "非空性：把 `stdGaussian` 识别为 `multivariateGaussian 0 1`，主恒等式给出相干强度比 $e^{-\\|\\mathbf q\\|^2}$，说明主定理的假设可同时满足且结论非平凡。",
+   "detail_en": "Non-vacuity: identifying `stdGaussian` with `multivariateGaussian 0 1`, the main identity yields the coherent intensity ratio $e^{-\\|\\mathbf q\\|^2}$, showing the primary theorem's hypotheses are simultaneously satisfiable and its conclusion is nontrivial."
+  },
+  {
+   "check": "ChemLean.DWF.coherentIntensityRatio_zero",
+   "kind": "boundary_check",
+   "detail_zh": "边界检查：$\\mathbf q=0$ 时强度比为 $1$，与“前向不衰减”一致，说明衰减因子不是人为添加的常数偏移。",
+   "detail_en": "Boundary check: at $\\mathbf q=0$ the intensity ratio is $1$, consistent with “no forward attenuation”, showing the attenuation factor is not an artificial constant offset."
+  }
+ ],
+ "kernel_gaps": [],
+ "definition_decisions": [
+  {
+   "decision_zh": "用 Mathlib 的 `multivariateGaussian 0 U` 实现“零均值 Gaussian 位移、协方差 $U$”，而不是自建概率结构；该测度以 $U$ 为协方差矩阵这一事实由 `variance_eq_quadForm` 显式导出。",
+   "decision_en": "“Zero-mean Gaussian displacement with covariance $U$” is represented by Mathlib's `multivariateGaussian 0 U` rather than a bespoke probabilistic structure; the fact that this measure has covariance matrix $U$ is explicitly exported by `variance_eq_quadForm`.",
+   "reason_zh": "复用 kernel 版本对应的 Mathlib 多元 Gaussian 特征函数与协方差 API，避免隐藏假设与重复实现。",
+   "reason_en": "Reuses the Mathlib multivariate Gaussian characteristic-function and covariance API available at the pinned kernel version, avoiding hidden assumptions and duplicate implementations."
+  },
+  {
+   "decision_zh": "把“可乘静态结构因子”放在 `meanAmplitude` 的定义中，$F(\\mathbf q,\\mathbf u)=F_0(\\mathbf q)e^{i\\mathbf q\\cdot\\mathbf u}$；这样“独立位移分解”由积分线性性给出，而不需要额外的独立性概率假设。",
+   "decision_en": "The “multiplicative static structure factor” is encoded in the definition of `meanAmplitude`, $F(\\mathbf q,\\mathbf u)=F_0(\\mathbf q)e^{i\\mathbf q\\cdot\\mathbf u}$; the “independent-displacement factorization” then follows from linearity of the integral without extra probabilistic independence assumptions.",
+   "reason_zh": "忠实于卡片把结构振幅写成 $F(\\mathbf q,\\mathbf u)$ 且静态因子为 $F_0(\\mathbf q)$ 的形式；单原子模型是卡片陈述的范围。",
+   "reason_en": "Faithful to the card writing the structure amplitude as $F(\\mathbf q,\\mathbf u)$ with static factor $F_0(\\mathbf q)$; the single-atom model is the card's stated scope."
+  },
+  {
+   "decision_zh": "各向同性分支用 `parallelVariance U q = quadForm U (‖q‖⁻¹ • q)` 表示 $\\langle u_\\parallel^2\\rangle$，并用 `quadForm_eq_norm_sq_mul_parallelVariance` 证明 $\\mathbf q^{T}U\\mathbf q=\\|\\mathbf q\\|^2\\langle u_\\parallel^2\\rangle$。",
+   "decision_en": "The isotropic branch represents $\\langle u_\\parallel^2\\rangle$ by `parallelVariance U q = quadForm U (‖q‖⁻¹ • q)` and proves $\\mathbf q^{T}U\\mathbf q=\\|\\mathbf q\\|^2\\langle u_\\parallel^2\\rangle$ via `quadForm_eq_norm_sq_mul_parallelVariance`.",
+   "reason_zh": "把卡片中的 $u_\\parallel$ 显式实现为沿 $\\hat{\\mathbf q}$ 的投影，避免引入未定义的“平行分量”。",
+   "reason_en": "Makes the card's $u_\\parallel$ an explicit projection along $\\hat{\\mathbf q}$, avoiding an undefined “parallel component”."
+  },
+  {
+   "decision_zh": "$\\mathrm{cm^{-1}}\\to\\mathrm{m^{-1}}$ 换算复用 kernel 的 `ChemLean.Kernel.SIUnit.invCentimeter`（`toSI = 100`），并在 `debyeWaller_invCm` 中给出显式指数标度。",
+   "decision_en": "The $\\mathrm{cm^{-1}}\\to\\mathrm{m^{-1}}$ conversion reuses the kernel `ChemLean.Kernel.SIUnit.invCentimeter` (`toSI = 100`) and gives the explicit exponent scaling in `debyeWaller_invCm`.",
+   "reason_zh": "满足纪律“优先 import 并复用 kernel 模块”的要求，且使单位约定可机械检查。",
+   "reason_en": "Satisfies the discipline's “prefer importing and reusing kernel modules” requirement and makes the unit convention mechanically checkable."
+  }
+ ],
+ "units_conventions_zh": "所有物理量取相干 SI 单位制下的实数：$\\mathbf q$ 以 $\\mathrm{m^{-1}}$ 计，$U$ 与 $\\langle u_\\parallel^2\\rangle$ 以 $\\mathrm{m^2}$ 计，$\\mathbf q^{T}U\\mathbf q$ 与相位 $\\mathbf q\\cdot\\mathbf u$ 无量纲。强度以无位移静态强度 $I_0(\\mathbf q)=|F_0(\\mathbf q)|^2$ 为参考；不涉及热力学标准态。$\\mathrm{cm^{-1}}$ 输入按 kernel 的 `SIUnit.invCentimeter` 换算（因子 $100$）。",
+ "units_conventions_en": "All quantities are real numbers in coherent SI units: $\\mathbf q$ in $\\mathrm{m^{-1}}$, $U$ and $\\langle u_\\parallel^2\\rangle$ in $\\mathrm{m^2}$, with $\\mathbf q^{T}U\\mathbf q$ and the phase $\\mathbf q\\cdot\\mathbf u$ dimensionless. Intensities are referenced to the undisplaced static intensity $I_0(\\mathbf q)=|F_0(\\mathbf q)|^2$; no thermodynamic standard state is involved. $\\mathrm{cm^{-1}}$ input is converted through the kernel `SIUnit.invCentimeter` (factor $100$).",
+ "limitations": [
+  {
+   "limitation_zh": "只形式化单原子的可乘模型 $F=F_0(\\mathbf q)e^{i\\mathbf q\\cdot\\mathbf u}$；多原子求和（每个原子独立位移）的晶格结构与声子微观推导没有形式化。",
+   "limitation_en": "Only the single-atom multiplicative model $F=F_0(\\mathbf q)e^{i\\mathbf q\\cdot\\mathbf u}$ is formalized; the multi-atom lattice sum with independent displacements per atom and the microscopic phonon derivation are not formalized."
+  },
+  {
+   "limitation_zh": "只覆盖零均值 Gaussian（谐）无序：非谐/非 Gaussian 无序、非弹性与漫散射、Williamson–Hall 峰宽模型均被排除，未在 Lean 中断言。",
+   "limitation_en": "Only zero-mean Gaussian (harmonic) disorder is covered: anharmonic / non-Gaussian disorder, inelastic and diffuse scattering, and Williamson–Hall peak-broadening models are excluded and not asserted in Lean."
+  },
+  {
+   "limitation_zh": "各向同性分支只处理 $U=s\\,\\mathbf 1$ 的标量协方差；一般的各向异性 $U$ 由主定理覆盖，但未讨论主轴的分解或 ADP 张量的实验拟合。",
+   "limitation_en": "The isotropic branch only treats the scalar covariance $U=s\\,\\mathbf 1$; general anisotropic $U$ is covered by the primary theorem, but principal-axis decompositions or experimental ADP-tensor fitting are not discussed."
+  },
+  {
+   "limitation_zh": "单位一致性由约定与显式换算定理保证，不由 Lean 类型系统检查；量纲错误在模型层不可被类型检查捕获。",
+   "limitation_en": "Unit consistency is guaranteed by convention and the explicit conversion theorem, not by Lean's type system; dimensional mistakes cannot be caught by type checking at the model level."
+  }
+ ]
+}
