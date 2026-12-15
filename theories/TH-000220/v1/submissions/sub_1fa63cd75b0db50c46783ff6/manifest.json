@@ -1,0 +1,550 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000220",
+  "theory_version": 1,
+  "statement_hash": "e0240a7109cad31119b0c713f1eb9fbc0e965c3317eee1705220eaeacfbb8299",
+  "module": "Theory",
+  "primary_declaration": "VPT2.zeroPointEnergy_eq_formula",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "provisional_definitions": [
+    "VPT2.Mode",
+    "VPT2.orderedPairs",
+    "VPT2.VPT2Model",
+    "VPT2.chiDiag",
+    "VPT2.chiOff",
+    "VPT2.chi",
+    "VPT2.vpt2Energy",
+    "VPT2.groundState",
+    "VPT2.zeroPointEnergy",
+    "VPT2.harmonicZeroPoint",
+    "VPT2.anharmonicZeroPoint",
+    "VPT2.Regular",
+    "VPT2.resonantModel",
+    "VPT2.oneModeModel"
+  ],
+  "declarations": {
+    "definitions": [
+      "VPT2.Mode",
+      "VPT2.orderedPairs",
+      "VPT2.VPT2Model",
+      "VPT2.chiDiag",
+      "VPT2.chiOff",
+      "VPT2.chi",
+      "VPT2.vpt2Energy",
+      "VPT2.groundState",
+      "VPT2.zeroPointEnergy",
+      "VPT2.harmonicZeroPoint",
+      "VPT2.anharmonicZeroPoint",
+      "VPT2.Regular",
+      "VPT2.resonantModel",
+      "VPT2.oneModeModel"
+    ],
+    "main_theorems": [
+      "VPT2.zeroPointEnergy_eq_formula",
+      "VPT2.chi_symm",
+      "VPT2.not_regular_of_fermi",
+      "VPT2.not_regular_of_fermi_sign",
+      "VPT2.not_regular_of_combination",
+      "VPT2.not_regular_of_combination_plus",
+      "VPT2.not_regular_of_combination_rs",
+      "VPT2.not_regular_of_combination_sr"
+    ],
+    "auxiliary_theorems": [
+      "VPT2.chiOff_symm",
+      "VPT2.zeroPointEnergy_eq_harmonic_add_anharmonic",
+      "VPT2.oneModeModel_chiDiag",
+      "VPT2.oneModeModel_anharmonicZeroPoint",
+      "VPT2.oneModeModel_zeroPointEnergy",
+      "VPT2.oneModeModel_regular",
+      "VPT2.oneModeModel_anharmonic_negative",
+      "VPT2.oneModeModel_anharmonic_positive",
+      "VPT2.resonantModel_not_regular"
+    ],
+    "nontriviality_checks": [
+      "VPT2.oneModeModel_regular",
+      "VPT2.oneModeModel_zeroPointEnergy",
+      "VPT2.oneModeModel_anharmonic_negative",
+      "VPT2.oneModeModel_anharmonic_positive",
+      "VPT2.resonantModel_not_regular"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "VPT2.zeroPointEnergy_eq_formula",
+    "VPT2.chi_symm",
+    "VPT2.not_regular_of_fermi",
+    "VPT2.not_regular_of_fermi_sign",
+    "VPT2.not_regular_of_combination",
+    "VPT2.not_regular_of_combination_plus",
+    "VPT2.not_regular_of_combination_rs",
+    "VPT2.not_regular_of_combination_sr",
+    "VPT2.oneModeModel_zeroPointEnergy",
+    "VPT2.oneModeModel_anharmonic_negative",
+    "VPT2.oneModeModel_anharmonic_positive"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "VPT2.Mode",
+        "signature": "abbrev Mode (N : ℕ) : Type := Fin N",
+        "role_zh": "有限振动模式指标类型；卡中的 $r,s,t$ 遍历 `Fin N`。",
+        "role_en": "Finite vibrational-mode index type; $r,s,t$ in the Theory Card range over `Fin N`.",
+        "assumption_ids": [],
+        "units_zh": "无量纲模式指标。",
+        "units_en": "Dimensionless mode index."
+      },
+      {
+        "name": "VPT2.orderedPairs",
+        "signature": "(N : ℕ) : Finset (Fin N × Fin N) := Finset.univ.filter (fun p => p.1 ≤ p.2)",
+        "role_zh": "按 $r\\le s$ 索引无序模式对，用来实现式(25)中每个等价对 $\\{\\chi_{rs},\\chi_{sr}\\}$ 只计一次的求和。",
+        "role_en": "Indexes unordered mode pairs by $r\\le s$, implementing the sum in Eq. (25) where each equivalent pair $\\{\\chi_{rs},\\chi_{sr}\\}$ is counted once.",
+        "assumption_ids": [],
+        "units_zh": "无量纲指标集合。",
+        "units_en": "Dimensionless index set."
+      },
+      {
+        "name": "VPT2.VPT2Model",
+        "signature": "structure VPT2Model (N : ℕ) where omega : Fin N → ℝ; phi3 : Fin N → Fin N → Fin N → ℝ; phi4 : Fin N → Fin N → Fin N → Fin N → ℝ; Be : Fin 3 → ℝ; zeta : Fin 3 → Fin N → Fin N → ℝ; G0 : ℝ; phi3_swap; phi4_rrss_swap; zeta_swap; convention",
+        "role_zh": "VPT2 模型数据：谐振波数、三次与四次力常数、平衡转动常数、Coriolis 常数、与量子数无关的常数偏移 `G0`，以及显式的力常数对称性和单位约定字段。",
+        "role_en": "VPT2 model data: harmonic wavenumbers, cubic and quartic force constants, equilibrium rotational constants, Coriolis constants, the quantum-number-independent offset `G0`, and explicit force-constant symmetry and unit-convention fields.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "units_zh": "`omega`、`phi3`、`phi4`、`Be`、`G0` 以 $\\mathrm{cm^{-1}}$ 计；`zeta` 无量纲；不固定数值。",
+        "units_en": "`omega`, `phi3`, `phi4`, `Be`, and `G0` are in $\\mathrm{cm^{-1}}$; `zeta` is dimensionless; no numerical values are fixed."
+      },
+      {
+        "name": "VPT2.chiDiag",
+        "signature": "(M : VPT2Model N) (r : Fin N) : ℝ",
+        "role_zh": "式(23)的对角非谐性常数 $\\chi_{rr}$，包含四次常数 $\\phi_{rrrr}$ 和全部三次项 $\\phi_{rrs}$ 的求和。",
+        "role_en": "Diagonal anharmonicity constant $\\chi_{rr}$ of Eq. (23), containing the quartic constant $\\phi_{rrrr}$ and the sum over all cubic terms $\\phi_{rrs}$.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "units_zh": "$\\mathrm{cm^{-1}}$。",
+        "units_en": "$\\mathrm{cm^{-1}}$."
+      },
+      {
+        "name": "VPT2.chiOff",
+        "signature": "(M : VPT2Model N) (r s : Fin N) : ℝ",
+        "role_zh": "式(24)的非对角非谐性常数 $\\chi_{rs}$：$\\phi_{rrss}$、$\\phi_{rrt}\\phi_{sst}$ 项、$\\phi_{rst}^2$ 的四个分母，以及式(24)中显式的 Coriolis 项。",
+        "role_en": "Off-diagonal anharmonicity constant $\\chi_{rs}$ of Eq. (24): the $\\phi_{rrss}$ term, the $\\phi_{rrt}\\phi_{sst}$ term, all four denominators of the $\\phi_{rst}^2$ term, and the explicit Coriolis term of Eq. (24).",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "$\\mathrm{cm^{-1}}$。",
+        "units_en": "$\\mathrm{cm^{-1}}$."
+      },
+      {
+        "name": "VPT2.chi",
+        "signature": "(M : VPT2Model N) (r s : Fin N) : ℝ",
+        "role_zh": "完整非谐性矩阵：对角用 `chiDiag`，非对角用 `chiOff`；用于式(25)的 $s\\ge r$ 求和。",
+        "role_en": "Full anharmonicity matrix: `chiDiag` on the diagonal and `chiOff` off the diagonal; used in the $s\\ge r$ sum of Eq. (25).",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "units_zh": "$\\mathrm{cm^{-1}}$。",
+        "units_en": "$\\mathrm{cm^{-1}}$."
+      },
+      {
+        "name": "VPT2.vpt2Energy",
+        "signature": "(M : VPT2Model N) (v : Fin N → ℕ) : ℝ",
+        "role_zh": "式(25)的紧凑二阶振动能量 $G(v)=G_0+\\sum_r\\omega_r(v_r+\\frac12)+\\sum_{s\\ge r}\\chi_{rs}(v_r+\\frac12)(v_s+\\frac12)$。",
+        "role_en": "The compact second-order vibrational energy of Eq. (25), $G(v)=G_0+\\sum_r\\omega_r(v_r+\\frac12)+\\sum_{s\\ge r}\\chi_{rs}(v_r+\\frac12)(v_s+\\frac12)$.",
+        "assumption_ids": [
+          "A1",
+          "A5"
+        ],
+        "units_zh": "$\\mathrm{cm^{-1}}$。",
+        "units_en": "$\\mathrm{cm^{-1}}$."
+      },
+      {
+        "name": "VPT2.groundState",
+        "signature": "(N : ℕ) : Fin N → ℕ := fun _ => 0",
+        "role_zh": "振动基态 $v_r=0$（对所有模式）。",
+        "role_en": "The vibrational ground state $v_r=0$ for every mode.",
+        "assumption_ids": [],
+        "units_zh": "无量纲量子数。",
+        "units_en": "Dimensionless quantum numbers."
+      },
+      {
+        "name": "VPT2.zeroPointEnergy",
+        "signature": "(M : VPT2Model N) : ℝ := vpt2Energy M (groundState N)",
+        "role_zh": "零点能 $G(0)$。",
+        "role_en": "The zero-point energy $G(0)$.",
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "units_zh": "$\\mathrm{cm^{-1}}$。",
+        "units_en": "$\\mathrm{cm^{-1}}$."
+      },
+      {
+        "name": "VPT2.harmonicZeroPoint",
+        "signature": "(M : VPT2Model N) : ℝ := ∑ r, M.omega r / 2",
+        "role_zh": "零点能中的谐振部分 $\\sum_r\\omega_r/2$。",
+        "role_en": "The harmonic part $\\sum_r\\omega_r/2$ of the zero-point energy.",
+        "assumption_ids": [],
+        "units_zh": "$\\mathrm{cm^{-1}}$。",
+        "units_en": "$\\mathrm{cm^{-1}}$."
+      },
+      {
+        "name": "VPT2.anharmonicZeroPoint",
+        "signature": "(M : VPT2Model N) : ℝ := ∑ p ∈ orderedPairs N, chi M p.1 p.2 / 4",
+        "role_zh": "零点能中的非谐部分 $\\sum_{s\\ge r}\\chi_{rs}/4$。",
+        "role_en": "The anharmonic part $\\sum_{s\\ge r}\\chi_{rs}/4$ of the zero-point energy.",
+        "assumption_ids": [],
+        "units_zh": "$\\mathrm{cm^{-1}}$。",
+        "units_en": "$\\mathrm{cm^{-1}}$."
+      },
+      {
+        "name": "VPT2.Regular",
+        "signature": "(M : VPT2Model N) : Prop",
+        "role_zh": "所有式(23)–(24)分母均非零的条件：$\\omega_r,\\omega_s,\\omega_t\\ne0$、$2\\omega_r\\pm\\omega_s\\ne0$ 以及四个 $\\omega_r\\pm\\omega_s\\pm\\omega_t$ 组合均非零。",
+        "role_en": "The nonzero-denominator condition for all denominators in Eqs. (23)–(24): $\\omega_r,\\omega_s,\\omega_t\\ne0$, $2\\omega_r\\pm\\omega_s\\ne0$, and all four $\\omega_r\\pm\\omega_s\\pm\\omega_t$ combinations are nonzero.",
+        "assumption_ids": [
+          "A4"
+        ],
+        "units_zh": "关于以 $\\mathrm{cm^{-1}}$ 计的分母的命题。",
+        "units_en": "A proposition over denominators measured in $\\mathrm{cm^{-1}}$."
+      },
+      {
+        "name": "VPT2.resonantModel",
+        "signature": "VPT2Model 2",
+        "role_zh": "二模测试模型：$\\omega_0=1$、$\\omega_1=2$，一个非零三次常数，其余力常数和转动项为零；用于见证 Fermi 共振使模型非正则。",
+        "role_en": "Two-mode test model: $\\omega_0=1$, $\\omega_1=2$, one nonzero cubic constant, and all other force and rotational constants zero; it witnesses that a Fermi resonance makes the model non-regular.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "$\\mathrm{cm^{-1}}$（模式频率与力常数），`zeta` 无量纲。",
+        "units_en": "$\\mathrm{cm^{-1}}$ for mode frequencies and force constants; `zeta` is dimensionless."
+      },
+      {
+        "name": "VPT2.oneModeModel",
+        "signature": "(a : ℝ) : VPT2Model 1",
+        "role_zh": "单模测试模型：$\\omega_0=1$、三次常数与转动项为零、$G_0=0$、四次常数取 $a$；用于正则性及非谐零点修正符号的具体见证。",
+        "role_en": "One-mode test model: $\\omega_0=1$, zero cubic and rotational terms, $G_0=0$, and quartic constant $a$; used for concrete regularity and sign witnesses of the anharmonic zero-point correction.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "units_zh": "$\\mathrm{cm^{-1}}$（$a$ 与能量）；`zeta` 无量纲。",
+        "units_en": "$\\mathrm{cm^{-1}}$ for $a$ and energies; `zeta` is dimensionless."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "VPT2.zeroPointEnergy_eq_formula",
+        "signature": "{N : ℕ} (M : VPT2Model N) (hregular : Regular M) : zeroPointEnergy M = M.G0 + (∑ r, M.omega r / 2) + ∑ p ∈ orderedPairs N, chi M p.1 p.2 / 4",
+        "proof_type_zh": "定理：展开 `zeroPointEnergy`、`vpt2Energy` 与 `groundState`，把每个 $(0+1/2)$ 因子化简为 $1/2$，用有限和同余与 `ring` 完成代数；`hregular` 是显式的适用性假设，证明不依赖任何正的 $\\omega$ 或 $\\chi$ 符号。",
+        "proof_type_en": "Theorem: unfolds `zeroPointEnergy`, `vpt2Energy`, and `groundState`, simplifies each $(0+1/2)$ factor to $1/2$, and closes the arithmetic with finite-sum congruence and `ring`; `hregular` is the explicit applicability hypothesis and no positivity of $\\omega$ or any sign of $\\chi$ is used.",
+        "explicit_assumptions_zh": [
+          "`M : VPT2Model N`，携带式(23)–(24)的 $\\chi$ 定义和第二项的二阶能量式(25)。",
+          "`hregular : Regular M`：所有式(23)–(24)分母非零。",
+          "力常数交换对称性与 Coriolis 反对称性是结构字段。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : VPT2Model N`, carrying the $\\chi$ definitions of Eqs. (23)–(24) and the second-order energy Eq. (25).",
+          "`hregular : Regular M`: all denominators in Eqs. (23)–(24) are nonzero.",
+          "Force-constant exchange symmetries and Coriolis antisymmetry are structure fields."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "VPT2.chi_symm",
+        "signature": "{N : ℕ} (M : VPT2Model N) (r s : Fin N) : chi M r s = chi M s r",
+        "proof_type_zh": "定理：对角情形为 `rfl`；非对角情形用 `phi4_rrss_swap`、`phi3_swap`、`zeta_swap` 将式(24)的每个和项与交换后的对应项逐一匹配，再对两个有限和用 `Finset.sum_congr`。",
+        "proof_type_en": "Theorem: the diagonal case is `rfl`; off the diagonal, `phi4_rrss_swap`, `phi3_swap`, and `zeta_swap` match every summand of Eq. (24) with the swapped summand, and `Finset.sum_congr` handles the two finite sums.",
+        "explicit_assumptions_zh": [
+          "`M : VPT2Model N` 及其显式力常数与 Coriolis 对称性字段。",
+          "式(24)中的四个组合分母与 Coriolis 比值按实除法解释；该对称性命题本身不需要 `Regular`。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : VPT2Model N` with its explicit force-constant and Coriolis symmetry fields.",
+          "The four combination denominators and Coriolis ratios in Eq. (24) are interpreted with real division; this symmetry statement itself does not require `Regular`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "VPT2.not_regular_of_fermi",
+        "signature": "{N : ℕ} (M : VPT2Model N) (r s : Fin N) (h : 2 * M.omega r - M.omega s = 0) : ¬ Regular M",
+        "proof_type_zh": "定理：从 `Regular` 的第二个合取项中取 $2\\omega_r-\\omega_s\\ne0$ 分量，与假设矛盾。",
+        "proof_type_en": "Theorem: takes the component $2\\omega_r-\\omega_s\\ne0$ from the second conjunct of `Regular` and contradicts the hypothesis.",
+        "explicit_assumptions_zh": [
+          "`M : VPT2Model N`、模式指标 `r s` 以及 `2ω_r-ω_s=0`。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : VPT2Model N`, mode indices `r s`, and `2ω_r-ω_s=0`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "VPT2.not_regular_of_fermi_sign",
+        "signature": "{N : ℕ} (M : VPT2Model N) (r s : Fin N) (h : M.omega s - 2 * M.omega r = 0) : ¬ Regular M",
+        "proof_type_zh": "定理：把卡片写法的 $\\omega_s-2\\omega_r=0$ 改写为 $-(2\\omega_r-\\omega_s)=0$，再用 `not_regular_of_fermi`。",
+        "proof_type_en": "Theorem: rewrites the card's sign convention $\\omega_s-2\\omega_r=0$ as $-(2\\omega_r-\\omega_s)=0$ and applies `not_regular_of_fermi`.",
+        "explicit_assumptions_zh": [
+          "`M : VPT2Model N`、模式指标 `r s` 以及 $\\omega_s-2\\omega_r=0$。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : VPT2Model N`, mode indices `r s`, and $\\omega_s-2\\omega_r=0$."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "VPT2.not_regular_of_combination",
+        "signature": "{N : ℕ} (M : VPT2Model N) (r s t : Fin N) (h : M.omega r + M.omega s - M.omega t = 0) : ¬ Regular M",
+        "proof_type_zh": "定理：从 `Regular` 的第三个合取项中取 $\\omega_r+\\omega_s-\\omega_t\\ne0$ 分量，与假设矛盾。",
+        "proof_type_en": "Theorem: takes the component $\\omega_r+\\omega_s-\\omega_t\\ne0$ from the third conjunct of `Regular` and contradicts the hypothesis.",
+        "explicit_assumptions_zh": [
+          "`M : VPT2Model N`、模式指标 `r s t` 以及 $\\omega_r+\\omega_s-\\omega_t=0$。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : VPT2Model N`, mode indices `r s t`, and $\\omega_r+\\omega_s-\\omega_t=0$."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "VPT2.not_regular_of_combination_plus",
+        "signature": "{N : ℕ} (M : VPT2Model N) (r s t : Fin N) (h : M.omega r + M.omega s + M.omega t = 0) : ¬ Regular M",
+        "proof_type_zh": "定理：取 `Regular` 中 $\\omega_r+\\omega_s+\\omega_t\\ne0$ 的分量。",
+        "proof_type_en": "Theorem: takes the $\\omega_r+\\omega_s+\\omega_t\\ne0$ component of `Regular`.",
+        "explicit_assumptions_zh": [
+          "`M : VPT2Model N`、模式指标 `r s t` 以及 $\\omega_r+\\omega_s+\\omega_t=0$。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : VPT2Model N`, mode indices `r s t`, and $\\omega_r+\\omega_s+\\omega_t=0$."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "VPT2.not_regular_of_combination_rs",
+        "signature": "{N : ℕ} (M : VPT2Model N) (r s t : Fin N) (h : M.omega r - M.omega s + M.omega t = 0) : ¬ Regular M",
+        "proof_type_zh": "定理：取 `Regular` 中 $\\omega_r-\\omega_s+\\omega_t\\ne0$ 的分量。",
+        "proof_type_en": "Theorem: takes the $\\omega_r-\\omega_s+\\omega_t\\ne0$ component of `Regular`.",
+        "explicit_assumptions_zh": [
+          "`M : VPT2Model N`、模式指标 `r s t` 以及 $\\omega_r-\\omega_s+\\omega_t=0$。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : VPT2Model N`, mode indices `r s t`, and $\\omega_r-\\omega_s+\\omega_t=0$."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "VPT2.not_regular_of_combination_sr",
+        "signature": "{N : ℕ} (M : VPT2Model N) (r s t : Fin N) (h : -M.omega r + M.omega s + M.omega t = 0) : ¬ Regular M",
+        "proof_type_zh": "定理：取 `Regular` 中 $-\\omega_r+\\omega_s+\\omega_t\\ne0$ 的分量。",
+        "proof_type_en": "Theorem: takes the $-\\omega_r+\\omega_s+\\omega_t\\ne0$ component of `Regular`.",
+        "explicit_assumptions_zh": [
+          "`M : VPT2Model N`、模式指标 `r s t` 以及 $-\\omega_r+\\omega_s+\\omega_t=0$。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : VPT2Model N`, mode indices `r s t`, and $-\\omega_r+\\omega_s+\\omega_t=0$."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement_zh": "采用卡片规定的四次于力场二阶振动模型：有限个无量纲简正坐标模式、$v_r\\in\\mathbb N_0$、以 $\\mathrm{cm^{-1}}$ 计的 $\\omega_r$，以及式(25)的紧凑能量 $G(v)=G_0+\\sum_r\\omega_r(v_r+\\tfrac12)+\\sum_{s\\ge r}\\chi_{rs}(v_r+\\tfrac12)(v_s+\\tfrac12)$；$G_0$ 是与量子数无关的常数。",
+        "statement_en": "The card's quartic-force-field second-order vibrational model is used: finitely many dimensionless normal-coordinate modes, $v_r\\in\\mathbb N_0$, $\\omega_r$ in $\\mathrm{cm^{-1}}$, and the compact energy Eq. (25) $G(v)=G_0+\\sum_r\\omega_r(v_r+\\tfrac12)+\\sum_{s\\ge r}\\chi_{rs}(v_r+\\tfrac12)(v_s+\\tfrac12)$; $G_0$ is a quantum-number-independent constant.",
+        "source": "card"
+      },
+      {
+        "id": "A2",
+        "statement_zh": "为证明 $\\chi_{rs}=\\chi_{sr}$ 并使 $s\\ge r$ 求和中的等价常数只计一次，显式假设标准力常数交换对称性 $\\phi_{rst}=\\phi_{srt}$、$\\phi_{rrss}=\\phi_{ssrr}$，以及标准 Coriolis 反对称性 $\\zeta_{sr}=-\\zeta_{rs}$。这些是 `VPT2Model` 的结构字段，不是隐藏前提。",
+        "statement_en": "To prove $\\chi_{rs}=\\chi_{sr}$ and make the $s\\ge r$ sum count equivalent constants once, the standard exchange symmetries $\\phi_{rst}=\\phi_{srt}$ and $\\phi_{rrss}=\\phi_{ssrr}$, together with the standard Coriolis antisymmetry $\\zeta_{sr}=-\\zeta_{rs}$, are assumed explicitly. These are structure fields of `VPT2Model`, not hidden premises.",
+        "source": "gap"
+      },
+      {
+        "id": "A3",
+        "statement_zh": "式(24)在力常数项之外还包含平衡转动常数与 Coriolis 项 $\\sum_\\tau B_e^\\tau(\\zeta_{rs}^{(\\tau)})^2(\\omega_r/\\omega_s+\\omega_s/\\omega_r)$。卡片散文只强调了四次力场项；本工件为忠实于所引式(24)而显式保留该转动—振动项，并令 $B_e$、$\\zeta$ 作为结构字段可为零。",
+        "statement_en": "In addition to the force-constant terms, Eq. (24) contains the equilibrium-rotational-constant and Coriolis term $\\sum_\\tau B_e^\\tau(\\zeta_{rs}^{(\\tau)})^2(\\omega_r/\\omega_s+\\omega_s/\\omega_r)$. The card's prose emphasizes the quartic-force-field terms; to stay faithful to the cited Eq. (24), this artifact explicitly retains the rotation–vibration term, with $B_e$ and $\\zeta$ as structure fields that may be zero.",
+        "source": "gap"
+      },
+      {
+        "id": "A4",
+        "statement_zh": "普通二阶 VPT2 的适用性以 `Regular M` 为显式假设：所有在式(23)–(24)中出现过的分母（$\\omega_s$、$2\\omega_r\\pm\\omega_s$、四个 $\\omega_r\\pm\\omega_s\\pm\\omega_t$ 组合，以及 Coriolis 比值中的 $\\omega_r,\\omega_s$）均非零。该条件对所有模式统一施加，比卡片所说的“对所评价的状态和模式组合”更强，但在所有 $v_r\\ge0$ 时每个 $v_r+\\tfrac12$ 都非零，故对所有模式对都相关。",
+        "statement_en": "The applicability of ordinary second-order VPT2 is the explicit hypothesis `Regular M`: every denominator appearing in Eqs. (23)–(24) ($\\omega_s$, $2\\omega_r\\pm\\omega_s$, all four $\\omega_r\\pm\\omega_s\\pm\\omega_t$ combinations, and $\\omega_r,\\omega_s$ in the Coriolis ratios) is nonzero. This condition is imposed uniformly over all modes, which is stronger than the card's state-and-mode-combination wording, but every $v_r+\\tfrac12$ is nonzero for all $v_r\\ge0$, so all mode pairs are relevant.",
+        "source": "gap"
+      },
+      {
+        "id": "A5",
+        "statement_zh": "卡片英文/中文陈述把 $\\phi_{rrr}$ 称为四次常数；式(23)中实际出现的是四指标 $\\phi_{rrrr}$。本工件按式(23)和指标/量纲一致性将其读作 $\\phi_{rrrr}$，而非三指标常数。",
+        "statement_en": "The card's English/Chinese statement calls $\\phi_{rrr}$ a quartic constant; Eq. (23) actually contains the four-index quantity $\\phi_{rrrr}$. This artifact reads it as $\\phi_{rrrr}$ by Eq. (23) and index/dimension consistency, not as a three-index constant.",
+        "source": "gap"
+      },
+      {
+        "id": "A6",
+        "statement_zh": "不假设 $\\omega_r>0$、力常数正性，也不假设非谐零点能修正有固定符号；$G_0$ 保持任意常数。卡片明确否认“非谐零点能修正总为正”，`oneModeModel` 的正负见证在 `Regular` 模型上实现了两种符号。",
+        "statement_en": "No positivity of $\\omega_r$ or of the force constants is assumed, and the anharmonic zero-point correction is not assumed to have a fixed sign; $G_0$ is left arbitrary. The card explicitly denies that the anharmonic zero-point correction is always positive, and the positive/negative `oneModeModel` witnesses realize both signs on `Regular` models.",
+        "source": "card"
+      }
+    ],
+    "units_conventions_zh": "采用所引综述的波数约定：在无量纲简正坐标下，$\\omega_r$、三次与四次力常数、平衡转动常数 $B_e^\\tau$、$G_0$、$G(v)$ 和 $\\chi_{rs}$ 均以 $\\mathrm{cm^{-1}}$ 计；$v_r$ 与 $\\zeta_{rs}^{(\\tau)}$ 无量纲。能量对应 $J=0$ 的不对称顶振动 VPT2 表达式（式 23–25）；无热力学标准态或参考态约定。Lean 中所有量均为实数，未固定任何数值。",
+    "units_conventions_en": "The wavenumber convention of the cited review is used: in dimensionless normal coordinates, $\\omega_r$, the cubic and quartic force constants, the equilibrium rotational constants $B_e^\\tau$, $G_0$, $G(v)$, and $\\chi_{rs}$ are all in $\\mathrm{cm^{-1}}$; $v_r$ and $\\zeta_{rs}^{(\\tau)}$ are dimensionless. The energy is the $J=0$ asymmetric-top vibrational VPT2 expression (Eqs. 23–25); no thermodynamic standard-state or reference-state convention is involved. All Lean quantities are real numbers, with no numerical values fixed.",
+    "model_parameters": [
+      {
+        "name": "N",
+        "type": "ℕ",
+        "constraint_zh": "振动模式数；`Fin N` 为模式指标类型。对任意有限 $N$ 形式化；见证使用 $N=1,2$，未强制 $N>0$。",
+        "constraint_en": "Number of vibrational modes; `Fin N` is the mode index type. Formalized for arbitrary finite $N$; witnesses use $N=1,2$, and $N>0$ is not forced."
+      },
+      {
+        "name": "omega",
+        "type": "Fin N → ℝ",
+        "constraint_zh": "谐振波数 $\\omega_r$，以 $\\mathrm{cm^{-1}}$ 计；不假设严格为正。分母的非零组合由 `Regular` 显式要求。",
+        "constraint_en": "Harmonic wavenumbers $\\omega_r$ in $\\mathrm{cm^{-1}}$; strict positivity is not assumed. Nonzero denominator combinations are required explicitly by `Regular`."
+      },
+      {
+        "name": "phi3",
+        "type": "Fin N → Fin N → Fin N → ℝ",
+        "constraint_zh": "三次力常数 $\\phi_{rst}$，以 $\\mathrm{cm^{-1}}$ 计；显式满足 $\\phi_{rst}=\\phi_{srt}$（`phi3_swap`）。",
+        "constraint_en": "Cubic force constants $\\phi_{rst}$ in $\\mathrm{cm^{-1}}$; they explicitly satisfy $\\phi_{rst}=\\phi_{srt}$ (`phi3_swap`)."
+      },
+      {
+        "name": "phi4",
+        "type": "Fin N → Fin N → Fin N → Fin N → ℝ",
+        "constraint_zh": "四次力常数 $\\phi_{rstu}$，以 $\\mathrm{cm^{-1}}$ 计；显式满足半对角交换对称性 $\\phi_{rrss}=\\phi_{ssrr}$（`phi4_rrss_swap`）。",
+        "constraint_en": "Quartic force constants $\\phi_{rstu}$ in $\\mathrm{cm^{-1}}$; they explicitly satisfy the semidiagonal exchange symmetry $\\phi_{rrss}=\\phi_{ssrr}$ (`phi4_rrss_swap`)."
+      },
+      {
+        "name": "Be",
+        "type": "Fin 3 → ℝ",
+        "constraint_zh": "三个惯性轴的平衡转动常数 $B_e^\\tau$，以 $\\mathrm{cm^{-1}}$ 计；来自式(24)的 Coriolis 项，可取零，不假设正性。",
+        "constraint_en": "Equilibrium rotational constants $B_e^\\tau$ for the three inertial axes in $\\mathrm{cm^{-1}}$; they enter Eq. (24)'s Coriolis term, may be zero, and positivity is not assumed."
+      },
+      {
+        "name": "zeta",
+        "type": "Fin 3 → Fin N → Fin N → ℝ",
+        "constraint_zh": "无量纲 Coriolis 常数 $\\zeta_{rs}^{(\\tau)}$；显式满足 $\\zeta_{sr}=-\\zeta_{rs}$（`zeta_swap`），在 `chiOff` 中只以平方出现。",
+        "constraint_en": "Dimensionless Coriolis constants $\\zeta_{rs}^{(\\tau)}$; they explicitly satisfy $\\zeta_{sr}=-\\zeta_{rs}$ (`zeta_swap`) and appear only squared in `chiOff`."
+      },
+      {
+        "name": "G0",
+        "type": "ℝ",
+        "constraint_zh": "与振动量子数无关的常数能量偏移，以 $\\mathrm{cm^{-1}}$ 计；卡片未给出其数值，本工件保持为任意实数。",
+        "constraint_en": "Quantum-number-independent constant energy offset in $\\mathrm{cm^{-1}}$; the card gives no value, and this artifact leaves it as an arbitrary real number."
+      },
+      {
+        "name": "v",
+        "type": "Fin N → ℕ",
+        "constraint_zh": "振动量子数 $v_r\\in\\mathbb N_0$；能量函数 `vpt2Energy` 对其任意取值。",
+        "constraint_en": "Vibrational quantum numbers $v_r\\in\\mathbb N_0$; `vpt2Energy` is defined for arbitrary values."
+      },
+      {
+        "name": "Regular",
+        "type": "(M : VPT2Model N) → Prop",
+        "constraint_zh": "所有式(23)–(24)分母均非零的谓词；它是显式适用性条件，不是由模型自动推出的恒真式。",
+        "constraint_en": "Predicate that all denominators in Eqs. (23)–(24) are nonzero; it is an explicit applicability condition, not an automatic tautology of the model."
+      },
+      {
+        "name": "convention",
+        "type": "ChemLean.Kernel.QuantityConvention",
+        "constraint_zh": "模型自带的单位/符号约定记录：符号为 $G(v),\\omega_r,\\chi_{rs},\\phi$，单位为 $\\mathrm{cm^{-1}}$，参考为 $J=0$ 的不对称顶振动 VPT2 能量；不固定数值。",
+        "constraint_en": "The model's unit/symbol convention record: symbols $G(v),\\omega_r,\\chi_{rs},\\phi$, unit $\\mathrm{cm^{-1}}$, reference the $J=0$ asymmetric-top vibrational VPT2 energy; no numerical values are fixed."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已用 `#print axioms` 审计主零点能定理、对称性定理、共振非正则性定理和全部具体见证。",
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main zero-point theorem, the symmetry theorem, the resonance non-regularity theorems, and all concrete witnesses."
+  },
+  "self_check": {
+    "commands": [
+      "./build.sh"
+    ],
+    "status": "passed",
+    "passed": true,
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Witness、Proofs、Theory），无 `sorry`/`admit`/自定义公理；`#print axioms` 显示主定理与所有审计声明仅依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Witness, Proofs, Theory) with no `sorry`, `admit`, or custom axiom; `#print axioms` shows that the main theorem and all audited declarations depend only on `propext`, `Classical.choice`, and `Quot.sound`."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0"
+}
