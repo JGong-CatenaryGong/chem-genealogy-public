@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `68f6e1ed15f181114d12862b479abcbf6b69221a`
-- Generated from commit date: `2026-12-16T00:13:01+08:00`
+- Source commit: `23e2a5c8b4e89d4e165c87af40e4d7ee5f3cd606`
+- Generated from commit date: `2026-12-16T00:24:27+08:00`
 - Theories: 266
 - Accepted submissions: 220
-- Accepted relation packages: 109
+- Accepted relation packages: 110
 
 ## Trust and verification
 
@@ -2484,4 +2484,5 @@ No accepted Lean submission is recorded in this repository.
 | `sub_cc6b1f6905014f694ad6df75` | `TH-000123` ↔ `TH-000124` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_da892aeb1e71b382d00b2da3` | `TH-000128` ↔ `TH-000130` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness unknown` | mismatch |
 | `sub_885954ca576e10c19d0203b9` | `TH-000177` ↔ `TH-000180` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
+| `sub_99cc0b36387fc63b4a450108` | `TH-000178` ↔ `TH-000180` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 | `sub_0d722574d12b2bfd5b288f11` | `TH-000213` ↔ `TH-000218` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
