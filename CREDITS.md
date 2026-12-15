@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `622e741b69a8ee63eb7536d92dc30790e38a609e`
-- Generated from commit date: `2026-12-15T11:17:43+08:00`
-- Theories: 262
-- Accepted submissions: 216
+- Source commit: `476afdba4f06e7ddf2a8d3964961f3d195d712e9`
+- Generated from commit date: `2026-12-15T11:18:08+08:00`
+- Theories: 263
+- Accepted submissions: 217
 - Accepted relation packages: 98
 
 ## Trust and verification
@@ -1900,6 +1900,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_d5d7acaa53073d1c1f73a00a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `zcode 4.2.0` | mismatch |
+
+### TH-000219 · 线性响应TDDFT的Casida方程与Hermitian约化
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8aadcea7c496fec0ba17bff6` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000221 · 电子-核波函数的精确分解
 
