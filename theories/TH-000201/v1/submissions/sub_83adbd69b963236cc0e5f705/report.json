@@ -1,0 +1,168 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片使用 $\\nabla$、$\\nabla\\cdot$ 的三维向量微积分记号但未规定坐标实现。本工件在标准基 `Point = Fin 3 → ℝ` 上把梯度、散度展开为坐标偏导的有限和，并把长方体面通量按外法向约定（$x_i=b_i$ 为 $+e_i$，$x_i=a_i$ 为 $-e_i$）定义。",
+      "description_en": "The card uses three-dimensional vector-calculus notation $\\nabla$, $\\nabla\\cdot$ without fixing a coordinate realization. This artifact expands gradient and divergence into finite sums of coordinate partial derivatives on the standard basis `Point = Fin 3 → ℝ`, and defines box face flux with the outward-normal convention ($x_i=b_i$ by $+e_i$, $x_i=a_i$ by $-e_i$).",
+      "affected_results": [
+        "NPFLUX.Point",
+        "NPFLUX.coordDeriv",
+        "NPFLUX.gradient",
+        "NPFLUX.divergence",
+        "NPFLUX.boxBoundaryFlux",
+        "NPFLUX.charge_current_conservation",
+        "NPFLUX.box_balance_law"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只作物理陈述而未显式列出可微阶数。为严格证明局部恒等式与积分平衡律，`NernstPlanckSystem` 显式保存时间/空间一阶与二阶可微性字段，`SmoothNernstPlanckSystem` 额外保存空间 $C^2$ 及 $(t,\\mathbf x)$ 联合 $C^1$ 正则性；这些是结构字段而非隐藏假设，局部电荷平衡与零通量梯度条件仅需基础字段。",
+      "description_en": "The card states the physics without explicitly listing differentiability orders. To prove the local identities and integral balance laws rigorously, `NernstPlanckSystem` explicitly stores first/second time/space differentiability fields and `SmoothNernstPlanckSystem` additionally stores spatial $C^2$ and joint $C^1$ regularity in $(t,\\mathbf x)$; these are visible structure fields rather than hidden assumptions, and the local charge balance and zero-flux gradient condition need only the base fields.",
+      "affected_results": [
+        "NPFLUX.NernstPlanckSystem",
+        "NPFLUX.SmoothNernstPlanckSystem",
+        "NPFLUX.charge_current_conservation",
+        "NPFLUX.zero_flux_log_potential_gradient",
+        "NPFLUX.box_balance_law",
+        "NPFLUX.smooth_domain_balance_law"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "零通量对数条件与 Boltzmann 分布直接写作 $\\nabla[\\ln c_i+z_iF\\phi/(RT)]=0$，需要 $c_i>0$ 才能定义 $\\ln c_i$ 并除以 $c_i$。该正性作为显式假设 `hcpos` 出现在 `zero_flux_log_potential_gradient` 与 `boltzmann_profile_of_zero_flux` 中；卡片理想稀溶液语境下视为自然适用条件。",
+      "description_en": "The zero-flux logarithmic condition and Boltzmann profile are stated using $\\nabla[\\ln c_i+z_iF\\phi/(RT)]=0$, requiring $c_i>0$ so that $\\ln c_i$ is defined and one can divide by $c_i$. This positivity is an explicit hypothesis `hcpos` of `zero_flux_log_potential_gradient` and `boltzmann_profile_of_zero_flux`; it is treated as a natural ideal-dilute applicability condition.",
+      "affected_results": [
+        "NPFLUX.logPotential",
+        "NPFLUX.zero_flux_log_potential_gradient",
+        "NPFLUX.boltzmann_profile_of_zero_flux"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "other",
+      "description_zh": "当前 Mathlib v4.36.0 只提供长方体（及矩形）散度定理，没有任意有界光滑边界区域散度定理。长方体上的积分平衡律由 `box_divergence_identity` 无条件证明；一般区域通过 `SmoothDomain.divergence_theorem` 显式字段条件化，`boxDomain` 给出长方体实例。Boltzmann 分布在凸空间 $\\mathbb R^3$ 上直接由零 `fderiv` 推出常值；若限制到一般区域还需连通性。",
+      "description_en": "Mathlib v4.36.0 provides a divergence theorem only for boxes (and rectangles), not arbitrary bounded smooth-boundary regions. The box integral balance law is proved unconditionally from `box_divergence_identity`; general regions are conditional on the explicit `SmoothDomain.divergence_theorem` field, with `boxDomain` providing the box instance. The Boltzmann profile is derived directly on the convex space $\\mathbb R^3$ from zero `fderiv`; restricting to general domains would additionally require connectedness.",
+      "affected_results": [
+        "NPFLUX.SmoothDomain",
+        "NPFLUX.boxDomain",
+        "NPFLUX.box_balance_law",
+        "NPFLUX.smooth_domain_balance_law",
+        "NPFLUX.boltzmann_profile_of_zero_flux"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "形式化严格限定在卡片声明的模型：理想稀溶液、恒定活度系数（通量直接用浓度梯度）、恒定正扩散率、无体相平流、时间无关静电标量势；不包含浓溶液关联、体相平流、含时磁矢势或未建模缔合平衡。该适用域边界与卡片陈述一致。",
+      "description_en": "The formalization is strictly restricted to the card's model: ideal dilute solution, constant activity coefficients (flux directly uses concentration gradient), constant positive diffusivity, no bulk advection, and a time-independent electrostatic scalar potential; concentrated-solution correlations, bulk convection, time-dependent magnetic vector potentials, and unmodelled association equilibria are excluded. This applicability boundary matches the card statement.",
+      "affected_results": [
+        "NPFLUX.NernstPlanckSystem",
+        "NPFLUX.speciesFlux",
+        "NPFLUX.box_total_amount_conserved",
+        "NPFLUX.boltzmann_profile_of_zero_flux"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "NPFLUX.charge_current_conservation",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`M : NernstPlanckSystem ι` 携带 kernel `PhysicalConstants`、$T>0$、$D_i>0$、$z_i\\in\\mathbb Z$、时间无关静电势 $\\phi$ 与浓度/生成率场，并显式保存证明所需的一阶/二阶可微性字段。",
+      "`hbal : SatisfiesSpeciesBalance M` 给出每个物种的通量平衡 $\\partial_tc_i+\\nabla\\cdot\\mathbf J_i=R_i$。",
+      "有限物种索引 `[Fintype ι]` 用于对物种求和；`chargeDensity` 与 `currentDensity` 由定义与通量平衡导出电荷电流连续性。"
+    ],
+    "assumptions_en": [
+      "`M : NernstPlanckSystem ι` carries kernel `PhysicalConstants`, $T>0$, $D_i>0$, $z_i\\in\\mathbb Z$, a time-independent electrostatic potential $\\phi$, concentration/production fields, and explicit first/second differentiability fields needed for the proof.",
+      "`hbal : SatisfiesSpeciesBalance M` supplies each species' flux balance $\\partial_tc_i+\\nabla\\cdot\\mathbf J_i=R_i$.",
+      "A finite species index `[Fintype ι]` is used for species sums; `chargeDensity` and `currentDensity` definitions together with the flux balance yield charge-current continuity."
+    ],
+    "summary_zh": "主定理 `NPFLUX.charge_current_conservation` 证明由 Nernst–Planck 通量平衡与 $\\rho=F\\sum_iz_ic_i$、$\\mathbf i=F\\sum_iz_i\\mathbf J_i$ 推出局域电荷电流平衡 $\\partial_t\\rho+\\nabla\\cdot\\mathbf i=F\\sum_iz_iR_i$，无生成时退化为 $\\partial_t\\rho+\\nabla\\cdot\\mathbf i=0$。同一工件还证明了零通量时 $\\nabla[\\ln c_i+z_iF\\phi/(RT)]=0$、Boltzmann 分布，以及长方体与显式光滑区域接口上的总摩尔量/总电荷守恒律。",
+    "summary_en": "The main theorem `NPFLUX.charge_current_conservation` proves that the Nernst–Planck flux balance together with $\\rho=F\\sum_iz_ic_i$ and $\\mathbf i=F\\sum_iz_i\\mathbf J_i$ yields the local charge-current balance $\\partial_t\\rho+\\nabla\\cdot\\mathbf i=F\\sum_iz_iR_i$, which reduces to $\\partial_t\\rho+\\nabla\\cdot\\mathbf i=0$ without production. The same artifact also proves the zero-flux condition $\\nabla[\\ln c_i+z_iF\\phi/(RT)]=0$, the Boltzmann profile, and total molar-amount/total-charge conservation laws on boxes and on an explicit smooth-domain interface."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "在电势 $\\phi$（伏特）下且无体相平流时，$\\mathbf J_i=-D_i\\nabla c_i-(D_iz_iF/RT)c_i\\nabla\\phi$，其中 $F$ 为 Faraday 常量，$R$ 为气体常量，$T>0$ 为绝对温度。",
+      "card_statement_en": "In an electrostatic potential $\\phi$ in volts with no bulk advection, $\\mathbf J_i=-D_i\\nabla c_i-(D_iz_iF/RT)c_i\\nabla\\phi$, where $F$ is Faraday's constant, $R$ the gas constant, and $T>0$ absolute temperature.",
+      "lean_declaration": "`NPFLUX.diffusiveFlux`, `NPFLUX.migrationFlux`, `NPFLUX.speciesFlux`, `NPFLUX.speciesFlux_apply`, `NPFLUX.speciesFlux_eq_diffusive_add_migration`",
+      "mapping_zh": "`diffusiveFlux` 定义 $-D_i\\nabla c_i$，`migrationFlux` 定义 $-(D_iz_iF/(RT))c_i\\nabla\\phi$，`speciesFlux` 为二者向量和；`speciesFlux_apply` 与 `speciesFlux_eq_diffusive_add_migration` 证明其逐分量与向量分解符合卡片公式，且模型不含平流项。",
+      "mapping_en": "`diffusiveFlux` defines $-D_i\\nabla c_i$, `migrationFlux` defines $-(D_iz_iF/(RT))c_i\\nabla\\phi$, and `speciesFlux` is their vector sum; `speciesFlux_apply` and `speciesFlux_eq_diffusive_add_migration` establish the componentwise formula and vector decomposition matching the card, with no advection term in the model."
+    },
+    {
+      "card_statement_zh": "若生成速率 $\\mathcal R_i$ 以 $\\mathrm{mol\\,m^{-3}\\,s^{-1}}$ 计，则 $\\partial_tc_i+\\nabla\\cdot\\mathbf J_i=\\mathcal R_i$，电流密度 $\\mathbf i=F\\sum_iz_i\\mathbf J_i$ 以 $\\mathrm{A\\,m^{-2}}$ 计。",
+      "card_statement_en": "With production rate $\\mathcal R_i$ in $\\mathrm{mol\\,m^{-3}\\,s^{-1}}$, $\\partial_tc_i+\\nabla\\cdot\\mathbf J_i=\\mathcal R_i$, and the electric current density is $\\mathbf i=F\\sum_iz_i\\mathbf J_i$ in $\\mathrm{A\\,m^{-2}}$.",
+      "lean_declaration": "`NPFLUX.SatisfiesSpeciesBalance`, `NPFLUX.chargeDensity`, `NPFLUX.currentDensity`, `NPFLUX.charge_current_conservation`",
+      "mapping_zh": "`SatisfiesSpeciesBalance` 保存 $\\partial_tc_i+\\nabla\\cdot\\mathbf J_i=R_i$；`currentDensity` 定义 $F\\sum_iz_i\\mathbf J_i$；`charge_current_conservation` 从通量平衡推出 $\\partial_t\\rho+\\nabla\\cdot\\mathbf i=F\\sum_iz_iR_i$。",
+      "mapping_en": "`SatisfiesSpeciesBalance` stores $\\partial_tc_i+\\nabla\\cdot\\mathbf J_i=R_i$; `currentDensity` defines $F\\sum_iz_i\\mathbf J_i$; `charge_current_conservation` derives $\\partial_t\\rho+\\nabla\\cdot\\mathbf i=F\\sum_iz_iR_i$ from the flux balance."
+    },
+    {
+      "card_statement_zh": "因此无生成且边界法向通量为零时，各物种总量均守恒。",
+      "card_statement_en": "Consequently, with no production and no normal flux through the boundary, every species' total amount is conserved.",
+      "lean_declaration": "`NPFLUX.box_balance_law`, `NPFLUX.box_balance_law_conserved`, `NPFLUX.box_total_amount_conserved`, `NPFLUX.smooth_domain_balance_law`, `NPFLUX.smooth_domain_total_amount_conserved`, `NPFLUX.boxDomain_total_amount_conserved`",
+      "mapping_zh": "长方体上，`box_balance_law` 证明 $d(\\int_{[a,b]}c_i)/dt=\\int_{[a,b]}R_i-\\mathrm{boxBoundaryFlux}(\\mathbf J_i)$；`box_balance_law_conserved` 在 $R_i=0$、边界通量为零时给零导数；`box_total_amount_conserved` 进一步推出不同时刻总摩尔量相等。`SmoothDomain` 版本以显式散度定理字段条件化，`boxDomain` 为长方体实例。",
+      "mapping_en": "On a box, `box_balance_law` proves $d(\\int_{[a,b]}c_i)/dt=\\int_{[a,b]}R_i-\\mathrm{boxBoundaryFlux}(\\mathbf J_i)$; `box_balance_law_conserved` gives zero derivative when $R_i=0$ and boundary flux vanishes; `box_total_amount_conserved` further yields equality of total molar amounts at different times. The `SmoothDomain` version is conditional on the explicit divergence-theorem field, with `boxDomain` as the box instance."
+    },
+    {
+      "card_statement_zh": "若某物种通量处处为零，则 $\\nabla[\\ln c_i+z_iF\\phi/(RT)]=0$。",
+      "card_statement_en": "If a species' flux vanishes everywhere, $\\nabla[\\ln c_i+z_iF\\phi/(RT)]=0$.",
+      "lean_declaration": "`NPFLUX.logPotential`, `NPFLUX.zero_flux_log_potential_gradient`, `NPFLUX.flux_zero_component_relation`",
+      "mapping_zh": "`logPotential` 定义 $\\ln c_i+z_iF\\phi/(RT)$；`flux_zero_component_relation` 给出每个坐标分量在通量为零时满足的代数关系，`zero_flux_log_potential_gradient` 结合链式法则证明其梯度为零（显式假设 $c_i>0$）。",
+      "mapping_en": "`logPotential` defines $\\ln c_i+z_iF\\phi/(RT)$; `flux_zero_component_relation` gives the algebraic relation satisfied by each coordinate component when flux vanishes, and `zero_flux_log_potential_gradient` uses the chain rule to prove its gradient is zero (under the explicit hypothesis $c_i>0$)."
+    },
+    {
+      "card_statement_zh": "从而 $c_i(\\mathbf x)=c_{i,\\infty}\\exp[-z_iF(\\phi(\\mathbf x)-\\phi_\\infty)/(RT)]$，其中 $c_{i,\\infty}$ 为参比电势 $\\phi_\\infty$ 处的浓度。",
+      "card_statement_en": "So $c_i(\\mathbf x)=c_{i,\\infty}\\exp[-z_iF(\\phi(\\mathbf x)-\\phi_\\infty)/(RT)]$, where $c_{i,\\infty}$ is its concentration at reference potential $\\phi_\\infty$.",
+      "lean_declaration": "`NPFLUX.boltzmannProfile`, `NPFLUX.boltzmann_profile_of_zero_flux`",
+      "mapping_zh": "`boltzmannProfile` 定义右端分布；`boltzmann_profile_of_zero_flux` 在零点处取参考点 $\\mathbf x_\\infty$（$\\phi_\\infty=\\phi(\\mathbf x_\\infty)$、$c_{i,\\infty}=c_i(\\mathbf x_\\infty,t)$），由对数势常值指数化得到该公式。",
+      "mapping_en": "`boltzmannProfile` defines the right-hand profile; `boltzmann_profile_of_zero_flux` takes the reference point $\\mathbf x_\\infty$ ($\\phi_\\infty=\\phi(\\mathbf x_\\infty)$, $c_{i,\\infty}=c_i(\\mathbf x_\\infty,t)$) and exponentiates the constancy of the log-potential to obtain the formula."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "NPFLUX.witness_zeroFlux_bundle",
+      "kind": "concrete_witness",
+      "detail_zh": "构造 `zeroFluxSystem`：$T=D=z=F=R=1$，$\\phi(\\mathbf x)=x_0$，$c(\\mathbf x,t)=2e^{-x_0}>0$，$R_i=0$。证明其通量处处为零、浓度与电势非常数（$2e^0\\ne2e^{-1}$），且 `zeroFluxSystem_profile` 验证 Boltzmann 分布公式逐点成立。",
+      "detail_en": "Constructs `zeroFluxSystem`: $T=D=z=F=R=1$, $\\phi(\\mathbf x)=x_0$, $c(\\mathbf x,t)=2e^{-x_0}>0$, $R_i=0$. Proves its flux vanishes everywhere, concentration and potential are non-constant ($2e^0\\ne 2e^{-1}$), and `zeroFluxSystem_profile` verifies the Boltzmann profile formula pointwise."
+    },
+    {
+      "check": "NPFLUX.witness_transport_bundle",
+      "kind": "concrete_witness",
+      "detail_zh": "构造 `transportSystem`：$\\phi=x_0$，$c(t)=1+t^2$，$R(t)=2t$，$D=z=F=R=T=1$。证明物种平衡逐点成立且电流密度在 $(\\mathbf x,t)=(0,0)$ 的分量 0 为 $-1\\ne0$，表明通量平衡与电流非平凡。",
+      "detail_en": "Constructs `transportSystem`: $\\phi=x_0$, $c(t)=1+t^2$, $R(t)=2t$, $D=z=F=R=T=1$. Proves the pointwise species balance holds and component 0 of the current density at $(\\mathbf x,t)=(0,0)$ equals $-1\\ne0$, showing the flux balance and current are non-trivial."
+    },
+    {
+      "check": "NPFLUX.witness_box_amount_bundle",
+      "kind": "concrete_witness",
+      "detail_zh": "构造 `constantSystem`/`constantSmooth`：$c\\equiv2$，$\\phi\\equiv0$，$R\\equiv0$，$D=z=F=R=T=1$。在单位长方体 $[0,1]^3$ 上证明 `boxAmount = 2 > 0`，且对所有 $t_1,t_2$ 总摩尔量相等，验证守恒律非空且有正总量。",
+      "detail_en": "Constructs `constantSystem`/`constantSmooth`: $c\\equiv2$, $\\phi\\equiv0$, $R\\equiv0$, $D=z=F=R=T=1$. On the unit box $[0,1]^3$ it proves `boxAmount = 2 > 0` and equality of total amounts for all $t_1,t_2$, witnessing non-vacuity and positive conserved amount."
+    },
+    {
+      "check": "NPFLUX.witness_box_charge_bundle",
+      "kind": "concrete_witness",
+      "detail_zh": "在同一单位长方体与 `constantSystem` 上，证明总电荷 `boxCharge = 2 > 0`，并用 `box_charge_conserved` 对任意 $t_1,t_2$ 验证总电荷相等。",
+      "detail_en": "On the same unit box and `constantSystem`, proves total charge `boxCharge = 2 > 0` and verifies equality for arbitrary $t_1,t_2$ using `box_charge_conserved`."
+    },
+    {
+      "check": "NPFLUX.witness_smooth_system_nonempty",
+      "kind": "nonemptiness",
+      "detail_zh": "由 `zeroFluxSmooth : SmoothNernstPlanckSystem Unit` 证明光滑 Nernst–Planck 系统类型非空。",
+      "detail_en": "`zeroFluxSmooth : SmoothNernstPlanckSystem Unit` proves the smooth Nernst–Planck system type is nonempty."
+    },
+    {
+      "check": "NPFLUX.witness_domain_nonempty",
+      "kind": "nonemptiness",
+      "detail_zh": "由单位长方体的 `boxDomain` 证明 `SmoothDomain` 接口非空。",
+      "detail_en": "`boxDomain` of the unit box proves the `SmoothDomain` interface is nonempty."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "把 $z_i$ 编码为整数 `ℤ` 并在系数中转换为实数，以忠实于「带符号电荷数」；电势 $\\phi$ 取时间无关标量 `Point → ℝ`，不引入磁矢势；通量拆为 `diffusiveFlux` 与 `migrationFlux` 两个定义后相加，便于复用与关系分析；`SmoothDomain` 显式携带散度定理与边界通量泛函，避免隐藏模型前提。",
+  "definition_decisions_en": "The charge number $z_i$ is encoded as an integer `ℤ` and cast to real in coefficients, faithfully matching the signed charge number; the potential $\\phi$ is a time-independent scalar `Point → ℝ` with no vector potential; flux is split into `diffusiveFlux` and `migrationFlux` and then summed for reuse and relation analysis; `SmoothDomain` explicitly carries the divergence theorem and boundary-flux functional to avoid hidden model premises.",
+  "units_conventions_zh": "采用相干 SI 单位与 Lebesgue 体积测度：浓度 $c_i$ 以 $\\mathrm{mol\\,m^{-3}}$、时间 $t$ 以 $\\mathrm s$、扩散率 $D_i$ 以 $\\mathrm{m^2\\,s^{-1}}$、电势 $\\phi$ 以 $\\mathrm V$、温度 $T$ 以 $\\mathrm K$、通量 $\\mathbf J_i$ 以 $\\mathrm{mol\\,m^{-2}\\,s^{-1}}$、生成率 $R_i$ 以 $\\mathrm{mol\\,m^{-3}\\,s^{-1}}$、电荷密度 $\\rho$ 以 $\\mathrm{C\\,m^{-3}}$、电流密度 $\\mathbf i$ 以 $\\mathrm{A\\,m^{-2}}$ 计；$F$ 以 $\\mathrm{C\\,mol^{-1}}$、$R$ 以 $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$ 计并由 kernel `PhysicalConstants` 提供正值。Lean 中所有场均为同一相干单位下的实标量，区域积分使用体积测度；不固定任何数值常数。",
+  "units_conventions_en": "Coherent SI units and Lebesgue volume measure are used: concentration $c_i$ in $\\mathrm{mol\\,m^{-3}}$, time $t$ in $\\mathrm s$, diffusivity $D_i$ in $\\mathrm{m^2\\,s^{-1}}$, potential $\\phi$ in $\\mathrm V$, temperature $T$ in $\\mathrm K$, flux $\\mathbf J_i$ in $\\mathrm{mol\\,m^{-2}\\,s^{-1}}$, production rate $R_i$ in $\\mathrm{mol\\,m^{-3}\\,s^{-1}}$, charge density $\\rho$ in $\\mathrm{C\\,m^{-3}}$, and current density $\\mathbf i$ in $\\mathrm{A\\,m^{-2}}$; $F$ is in $\\mathrm{C\\,mol^{-1}}$ and $R$ in $\\mathrm{J\\,mol^{-1}\\,K^{-1}}$, with positivity supplied by kernel `PhysicalConstants`. All fields in Lean are real scalars in the same coherent unit system, and spatial integrals use the volume measure; no numerical constants are fixed.",
+  "limitations_zh": "不形式化浓溶液活度系数模型、体相平流、含时磁矢势、缔合平衡或电中性/泊松方程耦合；仅对轴对齐长方体无条件证明积分守恒，对任意光滑区域则条件化于显式散度定理字段；Boltzmann 定理在 $\\mathbb R^3$ 上陈述并要求浓度处处为正。",
+  "limitations_en": "The artifact does not formalize concentrated-solution activity-coefficient models, bulk advection, time-dependent magnetic vector potentials, association equilibria, or electroneutrality/Poisson coupling; integral conservation is unconditional only on axis-aligned boxes and conditional on the explicit divergence-theorem field for general smooth regions; the Boltzmann theorem is stated on $\\mathbb R^3$ and requires positive concentration everywhere."
+}
