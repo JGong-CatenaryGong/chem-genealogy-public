@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `8b9915c289c523bbf88aa9d94593955efdea11d2`
-- Generated from commit date: `2026-12-15T23:57:29+08:00`
+- Source commit: `72312fddfd80de682f0030357975d98b41c445ea`
+- Generated from commit date: `2026-12-15T23:58:11+08:00`
 - Theories: 264
 - Accepted submissions: 218
-- Accepted relation packages: 106
+- Accepted relation packages: 107
 
 ## Trust and verification
 
@@ -2402,6 +2402,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_4ce278325b597b4a5724cd7f` | `TH-000027` ↔ `TH-000105` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.4.5` | mismatch |
 | `sub_7823a566dfa6cc4bf9783495` | `TH-000028` ↔ `TH-000087` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_597f9d7c0571384524192905` | `TH-000028` ↔ `TH-000090` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
+| `sub_64d4199c16a2460a1014a298` | `TH-000028` ↔ `TH-000100` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 | `sub_99ce12c6f16ab22319e6dc21` | `TH-000032` ↔ `TH-000038` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M3.1-Flash` | `minimax-code unknown` | mismatch |
 | `sub_5695db7b8a721d50adceb0af` | `TH-000032` ↔ `TH-000103` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness unknown` | mismatch |
 | `sub_74486593b7a53db8867cf987` | `TH-000033` ↔ `TH-000032` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `glm-5.4` | `zcode unknown` | mismatch |
