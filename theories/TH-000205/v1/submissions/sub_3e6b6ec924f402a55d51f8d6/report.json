@@ -1,0 +1,182 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片称 $n_{i\\infty}$ 为体相数密度、$\\varepsilon$ 为恒定溶剂介电常量；Lean 结构 `Electrolyte` 显式保存 $\\varepsilon>0$ 与 $n_{i\\infty}>0$ 的正性字段 `ε_pos`、`n_pos`，用于 $\\kappa^2>0$、$\\lambda_D>0$ 与电场屏蔽的物理解释。",
+      "description_en": "The card calls $n_{i\\infty}$ bulk number densities and $\\varepsilon$ the constant solvent permittivity; the Lean structure `Electrolyte` explicitly stores positivity fields `ε_pos` and `n_pos` for $\\varepsilon>0$ and $n_{i\\infty}>0$, used for $\\kappa^2>0$, $\\lambda_D>0$, and the physical screening interpretation.",
+      "affected_results": [
+        "LPB.Electrolyte",
+        "LPB.kappaSq_pos_of_charged",
+        "LPB.kappa_pos_of_charged",
+        "LPB.debyeLength_pos_of_charged"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片的弱电势条件 $|z_i e\\psi|\\ll k_BT$ 是渐近表述；形式化在精确代数分解 `nonlinearSource_eq_kappaSq_mul_add_remainder`（无条件）之外，把定量余项界 `abs_linearizationRemainder_le` 条件化于显式充分条件 `hsmall : ∀ i, |z_i e\\psi/(k_BT)| ≤ 1`，并用 `Real.abs_exp_sub_one_sub_id_le` 给出二阶余项界。",
+      "description_en": "The card's weak-potential condition $|z_i e\\psi|\\ll k_BT$ is asymptotic; besides the unconditional exact algebraic decomposition `nonlinearSource_eq_kappaSq_mul_add_remainder`, the formalization conditions the quantitative remainder bound `abs_linearizationRemainder_le` on the explicit sufficient hypothesis `hsmall : ∀ i, |z_i e\\psi/(k_BT)| ≤ 1` and proves the quadratic remainder bound using `Real.abs_exp_sub_one_sub_id_le`.",
+      "affected_results": [
+        "LPB.linearizationRemainder",
+        "LPB.abs_linearizationRemainder_le",
+        "LPB.nonlinearPBE_eq_linearized_add_remainder"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片未显式陈述 $\\kappa>0$；对 Debye 长度 $\\lambda_D=\\kappa^{-1}$ 的正性及衰减/唯一性结论，形式化要求存在带非零电荷数的物种 `i0`（`hz : E.z i0 ≠ 0`），与正密度字段共同推出 `0 < kappaSq E` 与 `0 < kappa E`。主定理显式携带该假设。",
+      "description_en": "The card does not explicitly state $\\kappa>0$; for positivity of the Debye length $\\lambda_D=\\kappa^{-1}$ and for decay/uniqueness, the formalization requires a species `i0` with nonzero charge number (`hz : E.z i0 ≠ 0`), which together with positive densities yields `0 < kappaSq E` and `0 < kappa E`. The main theorem carries this hypothesis explicitly.",
+      "affected_results": [
+        "LPB.kappaSq_pos_of_charged",
+        "LPB.kappa_pos_of_charged",
+        "LPB.debyeLength_pos_of_charged",
+        "LPB.planar_solution_tendsto_zero",
+        "LPB.planar_decay_solution_unique",
+        "LPB.yukawa_tendsto_zero",
+        "LPB.lpb_main_theorem"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "other",
+      "description_zh": "对任意候选平面解的唯一性定理 `planar_decay_solution_unique` 需要二阶可微性以使用导数计算与零导数常值定理；该正则性作为显式假设 `hu_diff : Differentiable ℝ u`、`hu_second : Differentiable ℝ (deriv u)` 出现，不隐藏在结构或类型类中。",
+      "description_en": "The uniqueness theorem `planar_decay_solution_unique` for arbitrary planar candidates requires twice differentiability to use derivative computations and the zero-derivative constancy theorem; this regularity appears as the explicit hypotheses `hu_diff : Differentiable ℝ u` and `hu_second : Differentiable ℝ (deriv u)`, not hidden in a structure or typeclass.",
+      "affected_results": [
+        "LPB.planar_decay_solution_unique",
+        "LPB.lpb_main_theorem"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "径向 Yukawa 势仅在穿孔区域 $r\\ne0$ 上形式化；`screenedCoulomb` 使用总除法因式形式，原点处按 Lean 除法约定取值，不声称分布意义下的点电荷源方程或包含原点的全局解。$\\kappa\\to0$ 的 Coulomb 极限对固定 $r$ 逐点陈述。",
+      "description_en": "The radial Yukawa potential is formalized only on the punctured domain $r\\ne0$; `screenedCoulomb` uses a factored total-division form, takes the Lean division value at the origin, and makes no claim about a distributional point-charge source equation or a global solution across the origin. The $\\kappa\\to0$ Coulomb limit is stated pointwise at fixed $r$.",
+      "affected_results": [
+        "LPB.screenedCoulomb",
+        "LPB.yukawaPotential",
+        "LPB.yukawa_radial_helmholtz",
+        "LPB.screenedCoulomb_tendsto_coulomb",
+        "LPB.yukawaPotential_eq_card_form"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片使用 $\\nabla^2$ 与 $\\kappa$ 记号但未规定坐标实现；本工件把平面情形实现为 `secondDeriv` $=\\psi''$，球对称情形实现为 `radialLaplacian` $=\\psi''+(2/r)\\psi'$，并取相干 SI 单位使 $\\kappa^2$ 为 m$^{-2}$、$\\lambda_D=\\kappa^{-1}$ 为 m。",
+      "description_en": "The card uses $\\nabla^2$ and $\\kappa$ notation without fixing a coordinate realization; this artifact implements the planar case as `secondDeriv` $=\\psi''$ and the spherically symmetric case as `radialLaplacian` $=\\psi''+(2/r)\\psi'$, and uses coherent SI units so $\\kappa^2$ is in m$^{-2}$ and $\\lambda_D=\\kappa^{-1}$ is in m.",
+      "affected_results": [
+        "LPB.secondDeriv",
+        "LPB.radialLaplacian",
+        "LPB.kappaSq",
+        "LPB.kappa",
+        "LPB.debyeLength"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "形式化严格限定在卡片声明的弱电势平均场模型：恒定溶剂介电常量、有限离子种类、无离子尺寸、无离子关联、无介电饱和、无高电势非线性修正；不包含卡片明确排除的 Debye–Hückel 活度系数极限律所需的额外热力学分析。",
+      "description_en": "The formalization is strictly restricted to the card's weak-potential mean-field model: constant solvent permittivity, finitely many ion species, no ion-size effects, no ion correlations, no dielectric saturation, and no nonlinear high-potential corrections; it does not include the additional thermodynamic analysis needed for the Debye–Hückel activity-coefficient limiting law, which the card explicitly excludes.",
+      "affected_results": [
+        "LPB.Electrolyte",
+        "LPB.nonlinearSource",
+        "LPB.lpb_main_theorem"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "LPB.lpb_main_theorem",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`E : Electrolyte ι` 携带有限物种索引 `[Fintype ι]`、恒定正介电常量 $\\varepsilon>0$、温度 $T>0$、正体相数密度 $n_{i\\infty}>0$、带符号电荷数 $z_i\\in\\mathbb Z$、体相电中性字段 `E.electroneutral`，以及 kernel `ChemLean.Kernel.PhysicalConstants` 的正基本电荷与 Boltzmann 常量。",
+      "显式假设 `i0 : ι` 与 `hz : E.z i0 ≠ 0` 保证 $\\kappa^2>0$、$\\kappa>0$ 且 $\\lambda_D=\\kappa^{-1}>0$，并使平面/径向衰减结论非平凡。",
+      "平面唯一性分支显式假设候选解 $u$ 满足 `Differentiable ℝ u`、`Differentiable ℝ (deriv u)`、`u 0 = ψ0` 与 $u\\to0$（$x\\to+\\infty$）；定量余项界分支另需弱电势条件 `hsmall : ∀ i, |z_i eψ/(k_BT)| ≤ 1`（不属于主定理合取项）。"
+    ],
+    "assumptions_en": [
+      "`E : Electrolyte ι` carries a finite species index `[Fintype ι]`, constant positive permittivity $\\varepsilon>0$, temperature $T>0$, positive bulk number densities $n_{i\\infty}>0$, signed charge numbers $z_i\\in\\mathbb Z$, the bulk electroneutrality field `E.electroneutral`, and positive elementary charge and Boltzmann constant from kernel `ChemLean.Kernel.PhysicalConstants`.",
+      "The explicit hypotheses `i0 : ι` and `hz : E.z i0 ≠ 0` ensure $\\kappa^2>0$, $\\kappa>0$, and $\\lambda_D=\\kappa^{-1}>0$, and make the planar/radial decay results non-trivial.",
+      "The planar uniqueness branch explicitly assumes a candidate solution $u$ satisfies `Differentiable ℝ u`, `Differentiable ℝ (deriv u)`, `u 0 = ψ0`, and $u\\to0$ as $x\\to+\\infty$; the quantitative remainder-bound branch additionally needs the weak-potential hypothesis `hsmall : ∀ i, |z_i eψ/(k_BT)| ≤ 1` (not a conjunct of the main theorem)."
+    ],
+    "summary_zh": "主定理 `LPB.lpb_main_theorem` 汇总线性化 Poisson–Boltzmann 方程的核心结论：在体相电中性下，一阶展开的离子电荷源给出 Helmholtz 源 $\\kappa^2\\psi$，其中 $\\kappa^2=e^2(\\varepsilon k_BT)^{-1}\\sum_i n_{i\\infty}z_i^2$，非线性源等于 $\\kappa^2\\psi$ 加指数 Taylor 余项；$\\kappa>0$ 时 $\\lambda_D=\\kappa^{-1}>0$ 且 $\\kappa\\lambda_D=1$；平面边界值问题的衰减解为 $\\psi(x)=\\psi_0e^{-\\kappa x}$ 并具唯一性；中心点电荷 $q$ 外的衰减解为 Yukawa 势 $\\psi(r)=qe^{-\\kappa r}/(4\\pi\\varepsilon r)$，满足径向 Helmholtz 方程、在 $r\\to\\infty$ 衰减并在 $\\kappa\\to0$ 时退化为 Coulomb 势。",
+    "summary_en": "The main theorem `LPB.lpb_main_theorem` bundles the central conclusions of the linearized Poisson–Boltzmann equation: under bulk electroneutrality, the first-order ionic charge source gives the Helmholtz source $\\kappa^2\\psi$ with $\\kappa^2=e^2(\\varepsilon k_BT)^{-1}\\sum_i n_{i\\infty}z_i^2$, while the nonlinear source equals $\\kappa^2\\psi$ plus an exponential Taylor remainder; when $\\kappa>0$, $\\lambda_D=\\kappa^{-1}>0$ and $\\kappa\\lambda_D=1$; the decaying planar boundary-value solution is $\\psi(x)=\\psi_0e^{-\\kappa x}$ and is unique; outside a central point charge $q$, the decaying solution is the Yukawa potential $\\psi(r)=qe^{-\\kappa r}/(4\\pi\\varepsilon r)$, which satisfies the radial Helmholtz equation, decays as $r\\to\\infty$, and reduces to the Coulomb potential as $\\kappa\\to0$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对具有恒定溶剂介电常量 $\\varepsilon$ 的平均场电解质，Poisson 方程和 Boltzmann 占据给出 $\\nabla^2\\psi=-\\varepsilon^{-1}\\sum_i z_i e n_{i\\infty}e^{-z_i e\\psi/(k_BT)}$，且体相电中性 $\\sum_i z_i e n_{i\\infty}=0$。",
+      "card_statement_en": "For a mean-field electrolyte with constant solvent permittivity $\\varepsilon$, Poisson's equation and Boltzmann occupation give $\\nabla^2\\psi=-\\varepsilon^{-1}\\sum_i z_i e n_{i\\infty}e^{-z_i e\\psi/(k_BT)}$, with bulk electroneutrality $\\sum_i z_i e n_{i\\infty}=0$.",
+      "lean_declaration": "`LPB.Electrolyte`, `LPB.boltzmannOccupancy`, `LPB.nonlinearChargeDensity`, `LPB.nonlinearSource`, `LPB.SatisfiesNonlinearPBE1D`, `LPB.SatisfiesNonlinearPBERadial`, `LPB.nonlinearPBE_eq_linearized_add_remainder`",
+      "mapping_zh": "`Electrolyte` 保存 $\\varepsilon>0$、$T>0$、$n_{i\\infty}>0$、$z_i$ 与 `electroneutral`；`nonlinearSource` 定义 $-\\varepsilon^{-1}\\rho(\\psi)$；`SatisfiesNonlinearPBE1D`/`SatisfiesNonlinearPBERadial` 把 $\\nabla^2\\psi=\\text{nonlinearSource}$ 表示为平面 $\\psi''$ 或径向 $\\psi''+(2/r)\\psi'$ 的方程。",
+      "mapping_en": "`Electrolyte` stores $\\varepsilon>0$, $T>0$, $n_{i\\infty}>0$, $z_i$, and `electroneutral`; `nonlinearSource` defines $-\\varepsilon^{-1}\\rho(\\psi)$; `SatisfiesNonlinearPBE1D`/`SatisfiesNonlinearPBERadial` express $\\nabla^2\\psi=\\text{nonlinearSource}$ as the planar $\\psi''$ or radial $\\psi''+(2/r)\\psi'$ equation."
+    },
+    {
+      "card_statement_zh": "当 $|z_i e\\psi|\\ll k_BT$ 时线性化得 $\\nabla^2\\psi=\\kappa^2\\psi$，其中 $\\kappa^2=e^2(\\varepsilon k_BT)^{-1}\\sum_i n_{i\\infty}z_i^2$ 以 $\\mathrm{m^{-2}}$ 计，Debye 长度为 $\\lambda_D=\\kappa^{-1}$。",
+      "card_statement_en": "Linearizing at $|z_i e\\psi|\\ll k_BT$ yields $\\nabla^2\\psi=\\kappa^2\\psi$, where $\\kappa^2=e^2(\\varepsilon k_BT)^{-1}\\sum_i n_{i\\infty}z_i^2$ in $\\mathrm{m^{-2}}$ and the Debye length is $\\lambda_D=\\kappa^{-1}$.",
+      "lean_declaration": "`LPB.linearizedSource_eq_kappaSq_mul`, `LPB.nonlinearSource_eq_kappaSq_mul_add_remainder`, `LPB.abs_linearizationRemainder_le`, `LPB.kappaSq`, `LPB.kappa`, `LPB.debyeLength`, `LPB.kappaSq_pos_of_charged`, `LPB.debyeLength_pos_of_charged`, `LPB.kappa_mul_debyeLength`",
+      "mapping_zh": "`linearizedSource_eq_kappaSq_mul` 用体相电中性严格证明一阶源等于 `kappaSq E * ψ`；`nonlinearSource_eq_kappaSq_mul_add_remainder` 给出精确余项分解，`abs_linearizationRemainder_le` 在显式 `hsmall` 下证明余项为二阶小量；`kappaSq`、`kappa`、`debyeLength` 按卡片公式定义并证明正性及 $\\kappa\\lambda_D=1$。",
+      "mapping_en": "`linearizedSource_eq_kappaSq_mul` rigorously proves the first-order source equals `kappaSq E * ψ` using bulk electroneutrality; `nonlinearSource_eq_kappaSq_mul_add_remainder` gives the exact remainder decomposition, and `abs_linearizationRemainder_le` proves the remainder is second order under the explicit `hsmall` hypothesis; `kappaSq`, `kappa`, and `debyeLength` follow the card formulas with positivity and $\\kappa\\lambda_D=1$ proved."
+    },
+    {
+      "card_statement_zh": "对平面边界条件 $\\psi(0)=\\psi_0$ 及 $x\\to\\infty$ 时 $\\psi(x)\\to0$，有 $\\psi(x)=\\psi_0e^{-\\kappa x}$。",
+      "card_statement_en": "For planar boundary conditions $\\psi(0)=\\psi_0$ and $\\psi(x)\\to0$ as $x\\to\\infty$, $\\psi(x)=\\psi_0e^{-\\kappa x}$.",
+      "lean_declaration": "`LPB.planarPotential`, `LPB.planar_solution_satisfies_helmholtz`, `LPB.planar_solution_boundary`, `LPB.planar_solution_tendsto_zero`, `LPB.planar_decay_solution_unique`",
+      "mapping_zh": "`planarPotential E ψ0 x` 定义 $\\psi_0e^{-\\kappa x}$；前三个定理验证它满足 $\\psi''=\\kappa^2\\psi$、$\\psi(0)=\\psi_0$ 与 $\\psi\\to0$；`planar_decay_solution_unique` 证明任意满足同一方程、边界与衰减条件的二次可微解都等于该式。",
+      "mapping_en": "`planarPotential E ψ0 x` defines $\\psi_0e^{-\\kappa x}$; the first three theorems verify it satisfies $\\psi''=\\kappa^2\\psi$, $\\psi(0)=\\psi_0$, and $\\psi\\to0$; `planar_decay_solution_unique` proves that every twice-differentiable solution of the same equation, boundary, and decay conditions equals this formula."
+    },
+    {
+      "card_statement_zh": "中心点电荷 $q$ 外部的衰减解为 $\\psi(r)=qe^{-\\kappa r}/(4\\pi\\varepsilon r)$，并在 $\\kappa\\to0$ 时退化为 Coulomb 形式。",
+      "card_statement_en": "Outside a central point charge $q$, the decaying solution is $\\psi(r)=qe^{-\\kappa r}/(4\\pi\\varepsilon r)$, reducing to the Coulomb form as $\\kappa\\to0$.",
+      "lean_declaration": "`LPB.screenedCoulomb`, `LPB.yukawaPotential`, `LPB.coulombPotential`, `LPB.yukawaPotential_eq_card_form`, `LPB.yukawa_radial_helmholtz`, `LPB.yukawa_tendsto_zero`, `LPB.screenedCoulomb_tendsto_coulomb`",
+      "mapping_zh": "`yukawaPotential` 实现卡片分式形式（并由 `yukawaPotential_eq_card_form` 对 $r\\ne0$ 显式核对），`yukawa_radial_helmholtz` 验证 $r\\ne0$ 上的径向线性化方程，`yukawa_tendsto_zero` 验证衰减，`screenedCoulomb_tendsto_coulomb` 证明固定 $r$ 下 $\\kappa\\to0$ 的逐点极限等于 `coulombPotential`。",
+      "mapping_en": "`yukawaPotential` implements the card's fractional form (explicitly checked for $r\\ne0$ by `yukawaPotential_eq_card_form`), `yukawa_radial_helmholtz` verifies the radial linearized equation for $r\\ne0$, `yukawa_tendsto_zero` verifies decay, and `screenedCoulomb_tendsto_coulomb` proves the pointwise limit as $\\kappa\\to0$ at fixed $r$ equals `coulombPotential`."
+    },
+    {
+      "card_statement_zh": "这些是弱电势平均场结果，采用恒定介电常量，不含离子尺寸、关联、介电饱和或非线性高电势效应；该陈述不直接给出 Debye–Hückel 活度系数极限律。",
+      "card_statement_en": "These are weak-potential mean-field results with constant permittivity and no ion-size, correlation, dielectric-saturation, or nonlinear high-potential effects; the statement does not reproduce the Debye–Hückel activity-coefficient limiting law without additional thermodynamic analysis.",
+      "lean_declaration": "`LPB.Electrolyte`, `LPB.linearizationRemainder`, `LPB.abs_linearizationRemainder_le`, `LPB.lpb_main_theorem`",
+      "mapping_zh": "`Electrolyte` 只携带恒定 $\\varepsilon$、有限离子种类与体相数密度，不含离子尺寸/关联/饱和场；`linearizationRemainder` 与 `hsmall` 条件明确标记非线性高电势效应的余项；工件没有陈述或声称 Debye–Hückel 活度系数极限律。",
+      "mapping_en": "`Electrolyte` carries only constant $\\varepsilon$, finite ion species, and bulk number densities, with no ion-size/correlation/saturation fields; `linearizationRemainder` and the `hsmall` hypothesis explicitly flag nonlinear high-potential effects; the artifact neither states nor claims the Debye–Hückel activity-coefficient limiting law."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "LPB.witness_electrolyte_nontrivial",
+      "kind": "concrete_witness",
+      "detail_zh": "构造 1:1 对称电解质 `witnessElectrolyte`（`Bool` 物种，$z=+1,-1$，$n=1$，$\\varepsilon=T=e=k_B=1$），证明体相电中性成立且 $\\kappa^2=2$、$\\kappa>0$、$\\lambda_D>0$、$\\kappa\\lambda_D=1$，排除空物种或零屏蔽常数的退化情形。",
+      "detail_en": "Constructs the 1:1 symmetric electrolyte `witnessElectrolyte` (`Bool` species, $z=+1,-1$, $n=1$, $\\varepsilon=T=e=k_B=1$), proving bulk electroneutrality and $\\kappa^2=2$, $\\kappa>0$, $\\lambda_D>0$, $\\kappa\\lambda_D=1$, ruling out empty-species or zero-screening degeneracy."
+    },
+    {
+      "check": "LPB.witness_linearization_nontrivial",
+      "kind": "concrete_witness",
+      "detail_zh": "在同一见证电解质上证明 `linearizedSource witnessElectrolyte 1 = 2`、`linearizedSource witnessElectrolyte 0 = 0`，且非线性源逐点等于 $2\\psi$ 加余项；显示线性化恒等式在 $\\psi=1$ 时给出非零数值而非仅有定义展开。",
+      "detail_en": "On the same witness electrolyte, proves `linearizedSource witnessElectrolyte 1 = 2`, `linearizedSource witnessElectrolyte 0 = 0`, and that the nonlinear source equals $2\\psi$ plus the remainder pointwise; this shows the linearization identity yields a nonzero numerical value at $\\psi=1$, not just definitional unfolding."
+    },
+    {
+      "check": "LPB.witness_planar_nontrivial",
+      "kind": "concrete_witness",
+      "detail_zh": "对 `ψ0 = 1` 证明 `planarPotential witnessElectrolyte 1 0 = 1` 且 `planarPotential witnessElectrolyte 1 1 < 1`，及该函数满足平面 Helmholtz 方程；显示平面解非恒定且满足边界条件。",
+      "detail_en": "For `ψ0 = 1`, proves `planarPotential witnessElectrolyte 1 0 = 1`, `planarPotential witnessElectrolyte 1 1 < 1`, and that the function satisfies the planar Helmholtz equation, showing the planar profile is non-constant and satisfies the boundary condition."
+    },
+    {
+      "check": "LPB.witness_yukawa_nontrivial",
+      "kind": "concrete_witness",
+      "detail_zh": "对 `q = 1` 证明 Yukawa 势满足径向线性化方程、在 $r\\to\\infty$ 趋于 0，且 $0 < \\text{yukawaPotential witnessElectrolyte 1 1}$；显示径向解非零、满足方程且具衰减性。",
+      "detail_en": "For `q = 1`, proves the Yukawa potential satisfies the radial linearized equation, tends to 0 as $r\\to\\infty$, and $0 < \\text{yukawaPotential witnessElectrolyte 1 1}$, showing the radial solution is nonzero, satisfies the equation, and decays."
+    },
+    {
+      "check": "LPB.witness_main_bundle",
+      "kind": "nonemptiness",
+      "detail_zh": "汇聚 `κ² = 2`、平面解边界值与非常值性、正径向势以及平面/径向方程满足性，作为主定理假设可满足且结论非平凡的综合性检查。",
+      "detail_en": "Bundles `κ² = 2`, the planar solution boundary value and nonconstancy, positivity of the radial potential, and satisfaction of the planar/radial equations as a combined check that the main theorem's hypotheses are satisfiable and its conclusions nontrivial."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "`Electrolyte` 用有限类型 `ι` 与 `[Fintype ι]` 表示离子种类；`boltzmannExponent` 写成 `-((z_i e ψ)/(k_B T))` 以便与 `weakPotentialVariables` 定义对齐。`kappa = Real.sqrt (kappaSq)` 与 `debyeLength = (kappa)⁻¹` 直接对应 $\\lambda_D=\\kappa^{-1}$。`screenedCoulomb` 采用因式形式 $(q/(4\\pi\\varepsilon))(\\exp(-\\kappa r)/r)$ 以稳定处理 $r=0$ 的总除法，并通过 `yukawaPotential_eq_card_form` 在 $r\\ne0$ 上恢复卡片分式。平面情形用 `secondDeriv`，球对称情形用 `radialLaplacian`。",
+  "definition_decisions_en": "`Electrolyte` uses a finite type `ι` with `[Fintype ι]` for ion species; `boltzmannExponent` is written `-((z_i e ψ)/(k_B T))` to align definitionally with `weakPotentialVariables`. `kappa = Real.sqrt (kappaSq)` and `debyeLength = (kappa)⁻¹` directly encode $\\lambda_D=\\kappa^{-1}$. `screenedCoulomb` uses the factored form $(q/(4\\pi\\varepsilon))(\\exp(-\\kappa r)/r)$ to handle Lean's total division at $r=0$ robustly and recovers the card fraction on $r\\ne0$ via `yukawaPotential_eq_card_form`. The planar case uses `secondDeriv` and the spherically symmetric case uses `radialLaplacian`.",
+  "units_conventions_zh": "采用相干 SI 单位与数值实标量表示：电势 $\\psi,\\psi_0$ 及 Yukawa/Coulomb 势以 $\\mathrm V$ 计，介电常量 $\\varepsilon$ 以 $\\mathrm{F\\,m^{-1}}$ 计，体相数密度 $n_{i\\infty}$ 以 $\\mathrm{m^{-3}}$ 计，温度 $T$ 以 $\\mathrm K$ 计，基本电荷 $e$ 以 $\\mathrm C$、Boltzmann 常量 $k_B$ 以 $\\mathrm{J\\,K^{-1}}$ 计并由 kernel `ChemLean.Kernel.PhysicalConstants` 提供正值；电荷数 $z_i$ 无量纲。屏蔽常数 $\\kappa^2$ 以 $\\mathrm{m^{-2}}$、$\\kappa$ 以 $\\mathrm{m^{-1}}$、Debye 长度 $\\lambda_D=\\kappa^{-1}$ 以 $\\mathrm m$ 计，平面坐标 $x$ 与径向坐标 $r$ 均以 $\\mathrm m$ 计。不固定任何数值常数；见证仅取数值 1 作非空性检查。",
+  "units_conventions_en": "Coherent SI units with real scalar representations are used: potentials $\\psi,\\psi_0$ and the Yukawa/Coulomb potentials are in $\\mathrm V$, permittivity $\\varepsilon$ in $\\mathrm{F\\,m^{-1}}$, bulk number densities $n_{i\\infty}$ in $\\mathrm{m^{-3}}$, temperature $T$ in $\\mathrm K$, elementary charge $e$ in $\\mathrm C$, and Boltzmann constant $k_B$ in $\\mathrm{J\\,K^{-1}}$, with positivity supplied by kernel `ChemLean.Kernel.PhysicalConstants`; charge numbers $z_i$ are dimensionless. The squared screening constant $\\kappa^2$ is in $\\mathrm{m^{-2}}$, $\\kappa$ in $\\mathrm{m^{-1}}$, and the Debye length $\\lambda_D=\\kappa^{-1}$ in $\\mathrm m$; planar coordinate $x$ and radial coordinate $r$ are both in $\\mathrm m$. No numerical constants are fixed; witnesses use numerical value 1 only for non-emptiness checks.",
+  "limitations_zh": "工件只覆盖卡片声明的弱电势平均场理论；不包含离子尺寸、离子关联、介电饱和、非线性高电势修正、分布意义下原点处的点电荷源，也不包含 Debye–Hückel 活度系数极限律（后者需要额外热力学分析）。唯一性定理需要显式二阶可微性假设；定量余项界使用充分条件 $|z_i e\\psi/(k_BT)|\\le1$ 而非渐近极限。",
+  "limitations_en": "The artifact covers only the card's weak-potential mean-field theory; it excludes ion-size effects, ion correlations, dielectric saturation, nonlinear high-potential corrections, a distributional point-charge source at the origin, and the Debye–Hückel activity-coefficient limiting law (which requires additional thermodynamic analysis). The uniqueness theorem requires explicit twice-differentiability hypotheses, and the quantitative remainder bound uses the sufficient condition $|z_i e\\psi/(k_BT)|\\le1$ rather than an asymptotic limit."
+}
