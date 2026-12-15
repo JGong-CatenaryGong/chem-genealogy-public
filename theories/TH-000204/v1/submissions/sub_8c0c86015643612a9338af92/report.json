@@ -1,0 +1,197 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把复体平衡写成近似 $d[ES]/dt \\simeq 0$，而本工件的 `MMKIN.michaelisMenten_rateLaw`、`MMKIN.qssa_unique`、`MMKIN.qssa_balance` 与 `MMKIN.qssa_rateLaw` 都使用精确等式 `complexNetRate = 0` 作为显式假设。近似误差的阶、误差界以及从动力学方程推出 QSSA 的条件未形式化。",
+      "description_en": "The card writes the complex balance as the approximation $d[ES]/dt \\simeq 0$, whereas `MMKIN.michaelisMenten_rateLaw`, `MMKIN.qssa_unique`, `MMKIN.qssa_balance`, and `MMKIN.qssa_rateLaw` use the exact equality `complexNetRate = 0` as an explicit hypothesis. The order of the approximation error, error bounds, and the derivation of QSSA from the dynamical equations are not formalized.",
+      "affected_results": [
+        "MMKIN.michaelisMenten_rateLaw",
+        "MMKIN.qssa_unique",
+        "MMKIN.qssa_balance",
+        "MMKIN.qssa_rateLaw",
+        "MMKIN.complexSteady_rate"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片只明确写出 $k_1,k_{-1},k_{\\mathrm{cat}}>0$，没有明确写出 $e_0>0$ 与 $s\\ge0$。主定理的导数正性、$v(K_M)=V_{\\max}/2$、饱和极限以及 $0\\le[ES]\\le e_0$ 都需要这些符号条件；本工件把 `he0 : 0 < e0` 与 `hs : 0 ≤ s` 作为显式假设加入，并记录为缺口。",
+      "description_en": "The card explicitly states only $k_1,k_{-1},k_{\\mathrm{cat}}>0$ and does not explicitly state $e_0>0$ and $s\\ge0$. Positivity of the derivative, $v(K_M)=V_{\\max}/2$, the saturation limit, and $0\\le[ES]\\le e_0$ require these sign conditions; the artifact adds `he0 : 0 < e0` and `hs : 0 ≤ s` as explicit hypotheses and records them as gaps.",
+      "affected_results": [
+        "MMKIN.michaelisMenten_rateLaw",
+        "MMKIN.mmRate_deriv_hasDerivAt_pos",
+        "MMKIN.mmRate_ratio_tendsto_zero",
+        "MMKIN.mmRate_tendsto_atTop",
+        "MMKIN.complexConcentration_le_total",
+        "MMKIN.freeEnzyme_nonneg"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片“仅当 $k_{\\mathrm{cat}}\\ll k_{-1}$ 时才有 $K_M=K_d$”中的渐近记号 $\\ll$ 没有精确数学定义。本工件把它分解为：精确恒等式 $K_M=K_d+k_{\\mathrm{cat}}/k_1$、相对因子 $K_M=K_d(1+k_{\\mathrm{cat}}/k_{-1})$、$k_{\\mathrm{cat}}>0$ 时的严格不等式 $K_d<K_M$、以及当 $k_{\\mathrm{cat}}\\to0$（固定 $k_1,k_{-1}$）时 $K_M\\to K_d$ 的极限定理；不使用未定义的 $\\ll$ 谓词。",
+      "description_en": "The card's asymptotic notation $\\ll$ in “$K_M=K_d$ only when $k_{\\mathrm{cat}}\\ll k_{-1}$” has no precise mathematical definition. The artifact decomposes it into the exact identity $K_M=K_d+k_{\\mathrm{cat}}/k_1$, the relative factor $K_M=K_d(1+k_{\\mathrm{cat}}/k_{-1})$, the strict inequality $K_d<K_M$ for $k_{\\mathrm{cat}}>0$, and the limit theorem $K_M\\to K_d$ as $k_{\\mathrm{cat}}\\to0$ at fixed $k_1,k_{-1}$; it does not introduce an undefined $\\ll$ predicate.",
+      "affected_results": [
+        "MMKIN.KM_eq_Kd_add",
+        "MMKIN.KM_eq_Kd_mul",
+        "MMKIN.KM_eq_Kd_iff",
+        "MMKIN.Kd_lt_KM",
+        "MMKIN.KM_tendsto_Kd"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片声明 $s$ 以 mol m^-3 计且 $K_M$ 具有浓度单位；本工件的速率律运算在实数上完成，并不使用量纲类型。为保留这一约定，另用 kernel 的 `ChemLean.Kernel.Dimension` 定义 `k1Dimension`、`firstOrderDimension`、`rateDimension`，并由 `MMKIN.KM_dimension` 与 `MMKIN.Vmax_dimension` 验证量纲；`MMKIN.molPerCubicMeter` 复用 kernel `SIUnit` 记录 mol m^-3。",
+      "description_en": "The card states that $s$ is in mol m^-3 and that $K_M$ has concentration units; the rate-law calculations are performed on real numbers without a dimension type. To retain this convention, the artifact separately defines `k1Dimension`, `firstOrderDimension`, and `rateDimension` using the kernel `ChemLean.Kernel.Dimension`, verifies the dimensions in `MMKIN.KM_dimension` and `MMKIN.Vmax_dimension`, and represents mol m^-3 by the kernel `SIUnit` record `MMKIN.molPerCubicMeter`.",
+      "affected_results": [
+        "MMKIN.KM_dimension",
+        "MMKIN.Vmax_dimension",
+        "MMKIN.molPerCubicMeter"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片列出初速率条件（底物与总酶近似不变，复合物形成后、显著消耗前）以及无抑制、无协同效应、无其他底物。本工件的 Lean 结论是在固定 $e_0,s$ 下的代数/分析命题，不建立时间依赖动力学，也不证明这些条件从具体实验装置成立；它们作为模型适用范围保留在 `limitations` 中。",
+      "description_en": "The card lists initial-rate conditions (substrate and total enzyme effectively constant, after complex formation but before significant depletion) and the absence of inhibition, cooperativity, and additional substrates. The Lean conclusions are algebraic/analytic statements at fixed $e_0,s$; they do not establish a time-dependent dynamics or prove that these conditions hold in a particular experiment. They are retained as model-applicability boundaries in `limitations`.",
+      "affected_results": [
+        "MMKIN.michaelisMenten_rateLaw",
+        "MMKIN.velocity_tendsto_atTop",
+        "MMKIN.velocity_ratio_tendsto_zero"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "MMKIN.michaelisMenten_rateLaw",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`hk1 : 0 < k1`（A1）、`hm1 : 0 < km1`（A2）、`hc : 0 < kcat`（A3）：三个速率常数均为正。",
+      "`he0 : 0 < e0`（A4）：总酶浓度为正；卡片隐含，已记入 `premise_gaps`。",
+      "`hs : 0 ≤ s`（A5）：底物浓度非负；卡片隐含，已记入 `premise_gaps`。",
+      "`hbal : complexNetRate k1 km1 kcat e0 s x = 0`（A6）：精确的准稳态复体平衡；卡片写的是 `≃ 0`，精确化已记入 `premise_gaps`。",
+      "`A7` 的初速率、无抑制、无协同效应、无其他底物条件约束模型解释，不进入 Lean 假设；其范围说明见 `limitations`。"
+    ],
+    "assumptions_en": [
+      "`hk1 : 0 < k1` (`A1`), `hm1 : 0 < km1` (`A2`), `hc : 0 < kcat` (`A3`): the three rate constants are positive.",
+      "`he0 : 0 < e0` (`A4`): the total enzyme concentration is positive; the card leaves this implicit and it is recorded in `premise_gaps`.",
+      "`hs : 0 ≤ s` (`A5`): the substrate concentration is nonnegative; the card leaves this implicit and it is recorded in `premise_gaps`.",
+      "`hbal : complexNetRate k1 km1 kcat e0 s x = 0` (`A6`): the exact quasi-steady-state complex balance; the card writes `≃ 0` and the exact replacement is recorded in `premise_gaps`.",
+      "The card's `A7` initial-rate, no-inhibition, no-cooperativity, and no-additional-substrate conditions constrain the model interpretation and are not Lean hypotheses; their scope is described in `limitations`."
+    ],
+    "summary_zh": "主定理 `MMKIN.michaelisMenten_rateLaw` 在三个速率常数为正、总酶为正、底物非负及精确复体平衡下证明：$[ES]=e_0s/(K_M+s)$，其中 $K_M=(k_{-1}+k_{\\mathrm{cat}})/k_1$；速率律 $v=k_{\\mathrm{cat}}[ES]=V_{\\max}s/(K_M+s)$，其中 $V_{\\max}=k_{\\mathrm{cat}}e_0$；导数 $dv/ds=V_{\\max}K_M/(K_M+s)^2>0$；半饱和值 $v(K_M)=V_{\\max}/2$；低底物极限 $v(s)/s\\to V_{\\max}/K_M$（$s\\to0^+$）与饱和极限 $v(s)\\to V_{\\max}$（$s\\to\\infty$）；以及 $K_M=K_d+k_{\\mathrm{cat}}/k_1$ 且 $K_d<K_M$。此外 `MMKIN.mmRate_strictMonoOn` 给出 $v$ 在 $s\\ge0$ 上的严格单调性，`MMKIN.KM_tendsto_Kd` 把“$k_{\\mathrm{cat}}\\ll k_{-1}$ 的极限”形式化为 $k_{\\mathrm{cat}}\\to0$。",
+    "summary_en": "Under positive rate constants, positive total enzyme, nonnegative substrate, and the exact complex balance, the main theorem `MMKIN.michaelisMenten_rateLaw` proves $[ES]=e_0s/(K_M+s)$ with $K_M=(k_{-1}+k_{\\mathrm{cat}})/k_1$; the rate law $v=k_{\\mathrm{cat}}[ES]=V_{\\max}s/(K_M+s)$ with $V_{\\max}=k_{\\mathrm{cat}}e_0$; the derivative $dv/ds=V_{\\max}K_M/(K_M+s)^2>0$; the half-saturation value $v(K_M)=V_{\\max}/2$; the low-substrate limit $v(s)/s\\to V_{\\max}/K_M$ as $s\\to0^+$ and the saturation limit $v(s)\\to V_{\\max}$ as $s\\to\\infty$; and $K_M=K_d+k_{\\mathrm{cat}}/k_1$ with $K_d<K_M$. In addition, `MMKIN.mmRate_strictMonoOn` gives strict monotonicity of $v$ on $s\\ge0$, and `MMKIN.KM_tendsto_Kd` formalizes the “$k_{\\mathrm{cat}}\\ll k_{-1}$ limit” as $k_{\\mathrm{cat}}\\to0$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "在准稳态近似 $d[ES]/dt=k_1(e_0-[ES])s-(k_{-1}+k_{\\mathrm{cat}})[ES]\\simeq0$ 下，$[ES]=e_0s/(K_M+s)$，其中 $K_M=(k_{-1}+k_{\\mathrm{cat}})/k_1$ 具有浓度单位。",
+      "card_statement_en": "Under the quasi-steady-state approximation $d[ES]/dt=k_1(e_0-[ES])s-(k_{-1}+k_{\\mathrm{cat}})[ES]\\simeq0$, $[ES]=e_0s/(K_M+s)$, where $K_M=(k_{-1}+k_{\\mathrm{cat}})/k_1$ has concentration units.",
+      "lean_declaration": "`MMKIN.qssa_unique`, `MMKIN.qssa_balance`, `MMKIN.complexNetRate`, `MMKIN.complexConcentration`",
+      "mapping_zh": "`complexNetRate k1 km1 kcat e0 s x` 就是卡片中的 $d[ES]/dt$ 表达式；`qssa_unique` 从 `complexNetRate = 0` 唯一解出 $x=e_0s/(K_M+s)$，`qssa_balance` 验证反向代入。形式化使用精确等式而非 `≃`，见 `premise_gaps`。$K_M$ 的浓度量纲由 `KM_dimension` 验证。",
+      "mapping_en": "`complexNetRate k1 km1 kcat e0 s x` is the card's $d[ES]/dt$ expression; `qssa_unique` solves `complexNetRate = 0` uniquely for $x=e_0s/(K_M+s)$, and `qssa_balance` verifies the converse substitution. The formalization uses exact equality rather than `≃`; see `premise_gaps`. The concentration dimension of $K_M$ is verified by `KM_dimension`."
+    },
+    {
+      "card_statement_zh": "因此 $v=k_{\\mathrm{cat}}[ES]=V_{\\max}s/(K_M+s)$，其中 $V_{\\max}=k_{\\mathrm{cat}}e_0$。",
+      "card_statement_en": "Therefore $v=k_{\\mathrm{cat}}[ES]=V_{\\max}s/(K_M+s)$, where $V_{\\max}=k_{\\mathrm{cat}}e_0$.",
+      "lean_declaration": "`MMKIN.qssa_rateLaw`, `MMKIN.mechanismRate_eq`, `MMKIN.mmRate`",
+      "mapping_zh": "`mechanismRate k1 km1 kcat e0 s` 定义为 `mmRate (KM k1 km1 kcat) (Vmax kcat e0) s`，即 $V_{\\max}s/(K_M+s)$；`qssa_rateLaw` 结合 `qssa_unique` 与 `mechanismRate_eq` 证明 $k_{\\mathrm{cat}}x=v$。`Vmax` 的定义就是 $k_{\\mathrm{cat}}e_0$。",
+      "mapping_en": "`mechanismRate k1 km1 kcat e0 s` is defined as `mmRate (KM k1 km1 kcat) (Vmax kcat e0) s`, i.e. $V_{\\max}s/(K_M+s)$; `qssa_rateLaw` combines `qssa_unique` and `mechanismRate_eq` to prove $k_{\\mathrm{cat}}x=v$. The definition of `Vmax` is $k_{\\mathrm{cat}}e_0$."
+    },
+    {
+      "card_statement_zh": "求导得 $dv/ds=V_{\\max}K_M/(K_M+s)^2>0$。",
+      "card_statement_en": "Differentiation gives $dv/ds=V_{\\max}K_M/(K_M+s)^2>0$.",
+      "lean_declaration": "`MMKIN.mmRate_hasDerivAt`, `MMKIN.mmRate_deriv_hasDerivAt_pos`, `MMKIN.mmRate_strictMonoOn`",
+      "mapping_zh": "`mmRate_hasDerivAt` 用商法则证明导数公式；`mmRate_deriv_hasDerivAt_pos` 在 $K_M>0$、$V_{\\max}>0$、$s\\ge0$ 下证明其严格为正；`mmRate_strictMonoOn` 给出严格单调性。",
+      "mapping_en": "`mmRate_hasDerivAt` proves the derivative formula with the quotient rule; `mmRate_deriv_hasDerivAt_pos` proves strict positivity under $K_M>0$, $V_{\\max}>0$, and $s\\ge0$; `mmRate_strictMonoOn` gives strict monotonicity."
+    },
+    {
+      "card_statement_zh": "且 $v(K_M)=V_{\\max}/2$。",
+      "card_statement_en": "and $v(K_M)=V_{\\max}/2$.",
+      "lean_declaration": "`MMKIN.mmRate_half`",
+      "mapping_zh": "`mmRate_half` 在最优点 $s=K_M$ 直接约分得到 $V_{\\max}/2$；主定理把该值写入结论。",
+      "mapping_en": "`mmRate_half` cancels directly at $s=K_M$ to give $V_{\\max}/2$; the main theorem includes this value in its conclusion."
+    },
+    {
+      "card_statement_zh": "$s\\to0$ 时 $v\\sim V_{\\max}s/K_M$。",
+      "card_statement_en": "$v\\sim V_{\\max}s/K_M$ as $s\\to0$.",
+      "lean_declaration": "`MMKIN.mmRate_ratio_tendsto_zero`, `MMKIN.velocity_ratio_tendsto_zero`",
+      "mapping_zh": "`mmRate_ratio_tendsto_zero` 证明在单侧滤子 `𝓝[>] 0` 上 $v(s)/s\\to V_{\\max}/K_M$，即 $v\\sim (V_{\\max}/K_M)s$；`velocity_ratio_tendsto_zero` 把它转写为机理参数的版本。",
+      "mapping_en": "`mmRate_ratio_tendsto_zero` proves $v(s)/s\\to V_{\\max}/K_M$ on the one-sided filter `𝓝[>] 0`, i.e. $v\\sim (V_{\\max}/K_M)s$; `velocity_ratio_tendsto_zero` rewrites it in terms of the mechanism parameters."
+    },
+    {
+      "card_statement_zh": "$s\\to\\infty$ 时 $v\\to V_{\\max}$。",
+      "card_statement_en": "$v\\to V_{\\max}$ as $s\\to\\infty$.",
+      "lean_declaration": "`MMKIN.mmRate_tendsto_atTop`, `MMKIN.velocity_tendsto_atTop`",
+      "mapping_zh": "`mmRate_tendsto_atTop` 使用 $v(s)=V_{\\max}-V_{\\max}K_M/(K_M+s)$ 与 `Filter.Tendsto.div_atTop` 证明极限；`velocity_tendsto_atTop` 给出机理参数版本。",
+      "mapping_en": "`mmRate_tendsto_atTop` uses $v(s)=V_{\\max}-V_{\\max}K_M/(K_M+s)$ and `Filter.Tendsto.div_atTop` to prove the limit; `velocity_tendsto_atTop` gives the mechanism-parameter version."
+    },
+    {
+      "card_statement_zh": "结合解离常数为 $K_d=k_{-1}/k_1$，故 $K_M=K_d+k_{\\mathrm{cat}}/k_1$，仅当 $k_{\\mathrm{cat}}\\ll k_{-1}$ 时才有 $K_M=K_d$。",
+      "card_statement_en": "The binding dissociation constant is $K_d=k_{-1}/k_1$, so $K_M=K_d+k_{\\mathrm{cat}}/k_1$ and equals $K_d$ only in the limit $k_{\\mathrm{cat}}\\ll k_{-1}$.",
+      "lean_declaration": "`MMKIN.Kd`, `MMKIN.KM_eq_Kd_add`, `MMKIN.KM_eq_Kd_mul`, `MMKIN.Kd_lt_KM`, `MMKIN.KM_eq_Kd_iff`, `MMKIN.KM_tendsto_Kd`",
+      "mapping_zh": "`Kd` 定义为 $k_{-1}/k_1$；`KM_eq_Kd_add` 给出卡片恒等式，`KM_eq_Kd_mul` 给出相对因子 $1+k_{\\mathrm{cat}}/k_{-1}$，`Kd_lt_KM` 在 $k_{\\mathrm{cat}}>0$ 时给出严格不等式，`KM_eq_Kd_iff` 给出 $K_M=K_d\\iff k_{\\mathrm{cat}}=0$，`KM_tendsto_Kd` 把极限形式化为 $k_{\\mathrm{cat}}\\to0$；未定义的 $\\ll$ 解释见 `premise_gaps`。",
+      "mapping_en": "`Kd` is defined as $k_{-1}/k_1$; `KM_eq_Kd_add` gives the card's identity, `KM_eq_Kd_mul` gives the relative factor $1+k_{\\mathrm{cat}}/k_{-1}$, `Kd_lt_KM` gives the strict inequality for $k_{\\mathrm{cat}}>0$, `KM_eq_Kd_iff` gives $K_M=K_d\\iff k_{\\mathrm{cat}}=0$, and `KM_tendsto_Kd` formalizes the limit as $k_{\\mathrm{cat}}\\to0$. The interpretation of the undefined $\\ll$ is recorded in `premise_gaps`."
+    },
+    {
+      "card_statement_zh": "该速率律要求底物和总酶近似不变、复合物形成后而显著消耗前的初速率条件，并且不存在抑制、协同效应或其他底物。",
+      "card_statement_en": "The rate law assumes effectively constant substrate and total enzyme, initial-rate conditions after complex formation but before significant depletion, and no inhibition, cooperativity, or additional substrates.",
+      "lean_declaration": "`MMKIN.freeEnzyme`, `MMKIN.freeEnzyme_add_complex`, `MMKIN.michaelisMenten_rateLaw`",
+      "mapping_zh": "总酶守恒通过 `freeEnzyme k1 km1 kcat e0 s = e0 - [ES]` 与 `freeEnzyme_add_complex` 实现；主定理固定 $e_0$ 与 $s$，不含时间变量。卡片所列初速率与无抑制/无协同/无其他底物条件是模型适用边界，未被编码为 Lean 假设，见 `limitations`。",
+      "mapping_en": "Total enzyme conservation is implemented by `freeEnzyme k1 km1 kcat e0 s = e0 - [ES]` and `freeEnzyme_add_complex`; the main theorem fixes $e_0$ and $s$ and contains no time variable. The card's initial-rate and no-inhibition/no-cooperativity/no-additional-substrate conditions are model-applicability boundaries, not encoded Lean hypotheses; see `limitations`."
+    },
+    {
+      "card_statement_zh": "底物浓度 $s$ 以 $\\mathrm{mol\\,m^{-3}}$ 计；$K_M$ 具有浓度单位；速率律使用一致单位的速率常数。",
+      "card_statement_en": "The substrate concentration $s$ is in $\\mathrm{mol\\,m^{-3}}$; $K_M$ has concentration units; the rate constants use consistent units.",
+      "lean_declaration": "`MMKIN.molPerCubicMeter`, `MMKIN.k1Dimension`, `MMKIN.firstOrderDimension`, `MMKIN.rateDimension`, `MMKIN.KM_dimension`, `MMKIN.Vmax_dimension`",
+      "mapping_zh": "`molPerCubicMeter` 复用 kernel `SIUnit` 表示 mol m^-3；`k1Dimension`、`firstOrderDimension`、`rateDimension` 给出三个量纲；`KM_dimension` 证明 $(k_{-1}+k_{\\mathrm{cat}})/k_1$ 的量纲是浓度，`Vmax_dimension` 证明 $k_{\\mathrm{cat}}e_0$ 与 $k_{\\mathrm{cat}}[ES]$ 的量纲是速率。",
+      "mapping_en": "`molPerCubicMeter` reuses the kernel `SIUnit` for mol m^-3; `k1Dimension`, `firstOrderDimension`, and `rateDimension` give the three dimensions; `KM_dimension` proves that $(k_{-1}+k_{\\mathrm{cat}})/k_1$ has concentration dimension, and `Vmax_dimension` proves that $k_{\\mathrm{cat}}e_0$ and $k_{\\mathrm{cat}}[ES]$ have rate dimension."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "MMKIN.witness_instance_exists",
+      "kind": "assumption_satisfiability",
+      "detail_zh": "具体参数 $(k_1,k_{-1},k_{\\mathrm{cat}},e_0,s,x)=(2,3,4,5,1,10/9)$ 满足全部正性假设与精确复体平衡 `complexNetRate 2 3 4 5 1 (10/9) = 0`；因此主定理的前提非空、非矛盾。",
+      "detail_en": "The concrete parameters $(k_1,k_{-1},k_{\\mathrm{cat}},e_0,s,x)=(2,3,4,5,1,10/9)$ satisfy all positivity hypotheses and the exact complex balance `complexNetRate 2 3 4 5 1 (10/9) = 0`; hence the main theorem's hypotheses are nonempty and consistent."
+    },
+    {
+      "check": "MMKIN.witness_parameters",
+      "kind": "numerical_evaluation",
+      "detail_zh": "同一参数下 `norm_num` 计算得到 $K_M=(3+4)/2=7/2$、$V_{\\max}=4\\cdot5=20$、$[ES]=10/9$ 与 $v=40/9$，不是定义展开的空命题。",
+      "detail_en": "For the same parameters, `norm_num` computes $K_M=(3+4)/2=7/2$, $V_{\\max}=4\\cdot5=20$, $[ES]=10/9$, and $v=40/9$; this is numerical content rather than a vacuous unfolding."
+    },
+    {
+      "check": "MMKIN.witness_derivative_value",
+      "kind": "calculus_witness",
+      "detail_zh": "在 $s=1$ 处导数值为 $V_{\\max}K_M/(K_M+1)^2=280/81>0$，具体验证严格递增的局部证据。",
+      "detail_en": "At $s=1$ the derivative equals $V_{\\max}K_M/(K_M+1)^2=280/81>0$, providing a concrete local witness of strict increase."
+    },
+    {
+      "check": "MMKIN.witness_half_value",
+      "kind": "half_saturation_witness",
+      "detail_zh": "同一参数下 $K_M=7/2$，`mechanismRate 2 3 4 5 (KM 2 3 4)=10=V_{\\max}/2$，具体验证半饱和点。",
+      "detail_en": "For the same parameters $K_M=7/2$ and `mechanismRate 2 3 4 5 (KM 2 3 4)=10=V_{\\max}/2`, concretely verifying the half-saturation point."
+    },
+    {
+      "check": "MMKIN.witness_main_instantiation",
+      "kind": "main_theorem_instance",
+      "detail_zh": "`witness_main_instantiation` 直接实例化 `MMKIN.michaelisMenten_rateLaw` 并取出具体浓度、速率、导数正性、半饱和与 $K_d<K_M$ 结论；这把主定理与一个非空数值实例连接起来。",
+      "detail_en": "`witness_main_instantiation` instantiates `MMKIN.michaelisMenten_rateLaw` directly and extracts concrete concentration, rate, derivative positivity, half-saturation, and $K_d<K_M$ conclusions; this connects the main theorem to a nonempty numerical instance."
+    },
+    {
+      "check": "MMKIN.mmRate_strictMonoOn",
+      "kind": "structural_strict_positivity",
+      "detail_zh": "对任意 $K_M,V_{\\max}>0$，差商公式 $v(b)-v(a)=V_{\\max}K_M(b-a)/((K_M+b)(K_M+a))$ 在 $0\\le a<b$ 时严格为正；这是由参数正性推出的结构性结论，不只是定义展开。",
+      "detail_en": "For arbitrary $K_M,V_{\\max}>0$, the difference formula $v(b)-v(a)=V_{\\max}K_M(b-a)/((K_M+b)(K_M+a))$ is strictly positive for $0\\le a<b$; this is a structural consequence of parameter positivity, not merely a definitional unfolding."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "本工件在本地定义 Michaelis–Menten 专用对象 `KM`、`Kd`、`Vmax`、`complexNetRate`、`complexConcentration`、`freeEnzyme`、`mmRate` 与 `mechanismRate`，同时复用共享 kernel 的通用接口：`ChemLean.Kernel.RateLaw`（`rateLaw`）、`ChemLean.Kernel.SteadyStateApprox`（`complexSteady`）、`ChemLean.Kernel.QuantityConvention`（`velocityConvention`）、`ChemLean.Kernel.SIUnit`（`molPerCubicMeter`）与 `ChemLean.Kernel.Dimension`（量纲检查）。QSSA 假设以精确等式 `complexNetRate = 0` 表达，并通过 `complexSteady` 包装为 kernel 标记。未加入自定义 axiom 或结构隐藏假设；所有参数通过定理假设显式给出。",
+  "definition_decisions_en": "The artifact defines the Michaelis–Menten-specific objects `KM`, `Kd`, `Vmax`, `complexNetRate`, `complexConcentration`, `freeEnzyme`, `mmRate`, and `mechanismRate` locally while reusing the shared kernel interfaces: `ChemLean.Kernel.RateLaw` (`rateLaw`), `ChemLean.Kernel.SteadyStateApprox` (`complexSteady`), `ChemLean.Kernel.QuantityConvention` (`velocityConvention`), `ChemLean.Kernel.SIUnit` (`molPerCubicMeter`), and `ChemLean.Kernel.Dimension` (dimension checks). The QSSA assumption is expressed by the exact equality `complexNetRate = 0` and packaged as a kernel marker through `complexSteady`. No custom axiom or hidden structural assumption is added; every parameter is explicit in the theorem hypotheses.",
+  "units_conventions_zh": "全部浓度以 mol m^-3 计（`s`、`e0`、`[ES]`、`[E]`、`K_M`、`K_d`），`k1` 以 m^3 mol^-1 s^-1 计，`km1` 与 `kcat` 以 s^-1 计，速率 `v` 与 $V_{\\max}$ 以 mol m^-3 s^-1 计。Lean 中这些量是实数，量纲由 `Dimension` 运算单独验证；`molPerCubicMeter` 复用 kernel `SIUnit` 记录 mol m^-3。无热力学标准态参考；参考条件为固定总酶 `e0` 下的初速率 QSSA。",
+  "units_conventions_en": "All concentrations are in mol m^-3 (`s`, `e0`, `[ES]`, `[E]`, `K_M`, `K_d`), `k1` is in m^3 mol^-1 s^-1, `km1` and `kcat` in s^-1, and the rate `v` and $V_{\\max}$ in mol m^-3 s^-1. In Lean these quantities are real numbers and the dimensions are checked separately with `Dimension` arithmetic; `molPerCubicMeter` reuses the kernel `SIUnit` record for mol m^-3. There is no thermodynamic standard-state reference; the reference condition is the initial-rate QSSA at fixed total enzyme `e0`.",
+  "limitations_zh": "本工件只形式化固定总酶 `e0` 与固定底物 `s` 下的准稳态代数/分析速率律。它不建立完整的时变 ODE 解、复合物形成前的预稳态动力学，也不量化 QSSA 的近似误差；不处理底物消耗、产物抑制、可逆催化的完整时间演化、协同效应、别构效应或其他底物。`A7` 的初速率与无抑制/无协同/无其他底物条件作为模型适用边界保留。$k_{\\mathrm{cat}}\\ll k_{-1}$ 仅以 $k_{\\mathrm{cat}}\\to0$ 的极限与 $K_M=K_d(1+k_{\\mathrm{cat}}/k_{-1})$ 的精确因子表示，不宣称对固定正参数存在 $K_M=K_d$。",
+  "limitations_en": "This artifact formalizes only the quasi-steady-state algebraic/analytic rate law at fixed total enzyme `e0` and fixed substrate `s`. It does not establish a full time-dependent ODE solution, pre-steady-state kinetics before complex formation, or a quantitative QSSA error bound; it does not treat substrate depletion, product inhibition, the full time course of reversible catalysis, cooperativity, allostery, or additional substrates. The `A7` initial-rate and no-inhibition/no-cooperativity/no-additional-substrate conditions are retained as model-applicability boundaries. The condition $k_{\\mathrm{cat}}\\ll k_{-1}$ is represented only by the $k_{\\mathrm{cat}}\\to0$ limit and the exact factor $K_M=K_d(1+k_{\\mathrm{cat}}/k_{-1})$; no equality $K_M=K_d$ is claimed for fixed positive parameters."
+}
