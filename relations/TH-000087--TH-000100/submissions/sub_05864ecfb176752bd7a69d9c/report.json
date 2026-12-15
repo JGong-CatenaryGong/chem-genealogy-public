@@ -1,0 +1,383 @@
+{
+  "discipline_version": "v2",
+  "discipline_hash": "b90ee105418b944d0df7e6a070a1a92e5efdf68a09c5dfe0af81ad6b0fa95834",
+  "task_id": "job_bb1df0f98c777fe291f157e3",
+  "left_theory_no": "TH-000087",
+  "right_theory_no": "TH-000100",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "桥前提 BR-FC-BAND 把谱带的振动包络取为左理论的归一化 Poisson 权重。这一步是建模选择而非定理：真实电子跃迁把 Franck–Condon 包络与谱线展宽、转动结构混在一起，本关系只保留纯振动部分。",
+      "description_en": "Bridge premise BR-FC-BAND takes the band's vibronic envelope to be the left theory's normalised Poisson weights. This is a modelling choice, not a theorem: a real electronic transition mixes the Franck–Condon envelope with line broadening and rotational structure, and only the purely vibrational part is retained here.",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.fcBandRate_eq_sum_lineRates",
+        "ChemRelation.fcBandWeight_sum_one",
+        "ChemRelation.Result"
+      ],
+      "id": "PG-FC-ENVELOPE"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "桥前提 BR-CONST-MOMENT（Condon 近似，$\\varepsilon_i=g\\,w_i$）两侧都未证明：左理论把重叠积分取作定义（其 `premise_gaps` 第 1 项），右理论把常数跃迁矩作为卡片假设 A1。本关系把它作为显式假设保留，未从电子波函数推导因子化。",
+      "description_en": "Bridge premise BR-CONST-MOMENT (Condon approximation, $\\varepsilon_i=g\\,w_i$) is unproved on both sides: the left theory takes the overlap integral as a definition (its `premise_gaps` item 1) and the right theory assumes a constant transition moment in card assumption A1. It is kept here as an explicit hypothesis; the factorisation is not derived from electronic wavefunctions.",
+      "resolution": "open",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.fcBandEps",
+        "ChemRelation.fcBandRate_eq_sum_lineRates",
+        "ChemRelation.demo_constMoment_lt"
+      ],
+      "id": "PG-CONDON"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "桥前提 BR-FC-SHAPE 把发射谱形取为 $F_i\\propto\\varepsilon_i\\tilde\\nu_i^3$。这等价于假定每条谱线的发射强度正比于 $\\tilde\\nu_i^3$ 乘以其吸收强度（Einstein 系数关系），并忽略线型与展宽；未从 Einstein $A,B$ 系数与线型函数推导。",
+      "description_en": "Bridge premise BR-FC-SHAPE takes the emission shape to be $F_i\\propto\\varepsilon_i\\tilde\\nu_i^3$. This amounts to assuming that each line's emission intensity is proportional to $\\tilde\\nu_i^3$ times its absorption strength (the Einstein-coefficient relation) and ignores line shape and broadening; it is not derived from the Einstein $A,B$ coefficients and a line-shape function.",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.fcShape",
+        "ChemRelation.avgInvCube_fcShape",
+        "ChemRelation.fcBandRate_eq_sum_lineRates"
+      ],
+      "id": "PG-SHAPE"
+    },
+    {
+      "category": "definition",
+      "description_zh": "有限带与无穷级数的衔接：左理论的权重定义在 $\\mathbb{N}$ 上，右理论的带只有 $N$ 个分量。本包在每个有限带上重新归一化（$w_i=P_{v_i}/\\sum_j P_{v_j}$），故求和定则在带上精确成立；但 $\\sum_{i<N}P_{v_i}\\to1$（$N\\to\\infty$）与由求积到连续积分的收敛均未形式化。",
+      "description_en": "Matching the finite band to the infinite series: the left theory's weights live on $\\mathbb{N}$ while the right theory's band has $N$ components. Each finite band is renormalised here ($w_i=P_{v_i}/\\sum_j P_{v_j}$), so the sum rule holds exactly on the band; however $\\sum_{i<N}P_{v_i}\\to1$ as $N\\to\\infty$ and the convergence of the quadrature to the continuous integral are not formalised.",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.fcBandWeight",
+        "ChemRelation.fcBandWeight_sum_one",
+        "ChemRelation.fcBandRate_eq_sum_lineRates"
+      ],
+      "id": "PG-FINITE-BAND"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "右理论的适用域（强允许跃迁、宽分子谱带、稀溶液、谱线展宽与溶剂效应未建模）在本关系中只落实为「正参数 + 有限分量带 + 恒定矩谱形」。一旦出现谱带重叠、溶剂位移或跃迁矩随核坐标显著变化，S3 的桥前提失效，须逐体系重新检验。",
+      "description_en": "The right theory's domain (strongly allowed transition, broad molecular band, dilute solution, line broadening and solvent effects unmodelled) is realised here only as positive parameters plus a finite-component band plus the constant-moment shape. Once bands overlap, solvent shifts appear or the transition moment varies appreciably with nuclear coordinates, the bridge of S3 fails and each system must be re-checked.",
+      "resolution": "open",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.fcBandRate_eq_sum_lineRates",
+        "ChemRelation.Result"
+      ],
+      "id": "PG-DOMAIN"
+    },
+    {
+      "category": "convention",
+      "description_zh": "数值前因子与单位：$\\kappa=2.880\\times10^{-9}$ 与 $\\mathrm{cm^{-1}}$ 波数约定绑定（右 `SB.sbRate_wavenumber_rescale`）；本关系不重新推导该前因子，也不把 $n^2$ 替换为 Lorentz 局域场因子。",
+      "description_en": "Numerical prefactor and units: $\\kappa=2.880\\times10^{-9}$ is tied to the $\\mathrm{cm^{-1}}$ convention (right `SB.sbRate_wavenumber_rescale`); the relation neither re-derives the prefactor nor replaces $n^2$ by a Lorentz local-field factor.",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.demo_fcBandRate",
+        "ChemRelation.demo_constMoment_lt"
+      ],
+      "id": "PG-UNITS"
+    },
+    {
+      "category": "reference",
+      "description_zh": "初始振动态取零温基态（继承左理论），故本关系的带权重不含温度；热布居需另行加权，均值与方差将随之改变。",
+      "description_en": "The initial vibrational state is the zero-temperature ground state (inherited from the left theory), so the band weights carry no temperature; a thermal population would need reweighting and the mean and variance would change.",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.fcBand_centroid",
+        "ChemRelation.fcBand_variance"
+      ],
+      "id": "PG-ZERO-TEMP"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间 = 左理论的模型类「单模、等频、纯位移谐振子振动电子模型」（TH-000087，`FCPOIS.DisplacedEqualFrequencyModel`：两个势能面共享质量 $m$ 与角频率 $\\omega$，只有平衡位置相差 $\\Delta q$，无 Duschinsky 转动、无模式混合）× 右理论的模型类「有限分量宽分子谱带上的 Einstein 吸收-发射关系」（TH-000100：$N\\ge 1$ 个波数 $\\tilde\\nu_i>0$ 的振动分量、常数电子跃迁矩、$n>0$、$g_l,g_u>0$、$\\mathrm{cm^{-1}}$ 波数形式、$\\kappa=2.880\\times10^{-9}$）。两侧共享同一 kernel（`ChemLean.Kernel`，release `kernel-1.0.0`）与同一工具链 `lean-4.36.0-mathlib-v4.36.0`，故候选空间内不存在 kernel 版本屏障。关系只在「把左理论的 Poisson 权重作为右理论谱带的振动包络」这一桥接下定义：带的每个分量 `i` 携带末振动量子数 `v i`，权重 $w_i=P_{v_i}/\\sum_j P_{v_j}$，发射谱形 $F_i\\propto w_i\\tilde\\nu_i^3$，带积分贡献 $\\varepsilon_i=g\\,w_i$。",
+    "description_en": "Candidate space = the left theory's model class, the displaced equal-frequency single-mode harmonic vibronic model (TH-000087, `FCPOIS.DisplacedEqualFrequencyModel`: both surfaces share the mass $m$ and angular frequency $\\omega$, only their equilibria differ by $\\Delta q$, no Duschinsky rotation, no mode mixing) × the right theory's model class, the Einstein absorption–emission relation on a finite-component broad molecular band (TH-000100: $N\\ge 1$ vibronic components with wavenumbers $\\tilde\\nu_i>0$, constant electronic transition moment, $n>0$, $g_l,g_u>0$, the $\\mathrm{cm^{-1}}$ wavenumber form with $\\kappa=2.880\\times10^{-9}$). Both sides share the same kernel (`ChemLean.Kernel`, release `kernel-1.0.0`) and the same toolchain `lean-4.36.0-mathlib-v4.36.0`, so the candidate space contains no kernel-version barrier. A relation is only defined under the bridge that the left theory's Poisson weights are the vibronic envelope of the right theory's band: component `i` carries the final vibrational quantum number `v i`, with weights $w_i=P_{v_i}/\\sum_j P_{v_j}$, emission shape $F_i\\propto w_i\\tilde\\nu_i^3$ and band-integral contributions $\\varepsilon_i=g\\,w_i$.",
+    "assumptions_zh": [
+      "等频、单模、纯位移：两个势能面共享 $m,\\omega$，只有平衡位置位移 $\\Delta q$；无 Duschinsky 转动、无模式混合、无多模与非谐修正（左 A1）。",
+      "带用有限个振动分量建模：$N\\ge1$，波数 $\\tilde\\nu_i>0$（$\\mathrm{cm^{-1}}$），右理论的两个积分取为对分量的求积和（右 A2）。",
+      "带分量与末振动量子数一一对应：分量 `i` 的权重是左理论 Poisson 强度在该能级上的归一化值 $w_i=P_{v_i}/\\sum_j P_{v_j}$，$S>0$（桥前提 BR-FC-BAND）。",
+      "常数电子跃迁矩（Condon 近似）：$\\varepsilon_i=g\\,w_i$，$g>0$ 在带上为常数（桥前提 BR-CONST-MOMENT）。",
+      "发射谱形与带积分共享同一组权重：$F_i\\propto\\varepsilon_i\\tilde\\nu_i^3\\propto w_i\\tilde\\nu_i^3$（恒定矩下逐线 $A_i\\propto\\tilde\\nu_i^3|\\mathrm{FC}_i|^2$，桥前提 BR-FC-SHAPE）。",
+      "单位与数值约定：波数 $\\mathrm{cm^{-1}}$、消光系数 $\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$、$k_r$ 取 $\\mathrm{s^{-1}}$、$\\kappa=2.880\\times10^{-9}$、$n^2$ 局域场约定（右 A5）。",
+      "初始振动态为零温基态，无 Boltzmann 热布居；$m>0$、$\\omega>0$、$\\hbar>0$ 保证 $S\\ge0$（左 A3、左 reference gap）。"
+    ],
+    "assumptions_en": [
+      "Equal frequency, single mode, purely displaced: the two surfaces share $m,\\omega$ and differ only in the equilibrium displacement $\\Delta q$; no Duschinsky rotation, no mode mixing, no multimode or anharmonic corrections (left A1).",
+      "The band is modelled by finitely many vibronic components: $N\\ge1$, wavenumbers $\\tilde\\nu_i>0$ in $\\mathrm{cm^{-1}}$, and the right theory's two integrals are read as quadrature sums over them (right A2).",
+      "Band components are indexed by the final vibrational quantum number: the weight of component `i` is the left theory's Poisson intensity renormalised on the band, $w_i=P_{v_i}/\\sum_j P_{v_j}$ with $S>0$ (bridge premise BR-FC-BAND).",
+      "Constant electronic transition moment (Condon approximation): $\\varepsilon_i=g\\,w_i$ with $g>0$ constant across the band (bridge premise BR-CONST-MOMENT).",
+      "The emission shape and the band integral carry the same weights: $F_i\\propto\\varepsilon_i\\tilde\\nu_i^3\\propto w_i\\tilde\\nu_i^3$ (at constant moment the per-line rate is $A_i\\propto\\tilde\\nu_i^3|\\mathrm{FC}_i|^2$; bridge premise BR-FC-SHAPE).",
+      "Units and numerical convention: wavenumber in $\\mathrm{cm^{-1}}$, extinction coefficient in $\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$, $k_r$ in $\\mathrm{s^{-1}}$, $\\kappa=2.880\\times10^{-9}$, $n^2$ local-field convention (right A5).",
+      "The initial vibrational state is the zero-temperature ground state, with no Boltzmann populations; $m>0$, $\\omega>0$, $\\hbar>0$ guarantee $S\\ge0$ (left A3 and the left reference gap)."
+    ],
+    "exclusions_zh": [
+      "频率改变（不等频）或 Duschinsky 转动：左理论不建模，关系不适用于此类谱带。",
+      "多模耦合、非谐修正、连续谱、转动结构与电子简并：两侧都未形式化。",
+      "热布居初始态：左理论的 $P_v$ 是零温基态重叠强度，热混合需另行加权。",
+      "跃迁矩随核坐标显著变化（Condon 近似失效）：此时 $\\varepsilon_i=g\\,w_i$ 与 $F_i\\propto\\varepsilon_i\\tilde\\nu_i^3$ 均失效，S3 的桥前提不成立。",
+      "谱线展宽机制、溶剂效应、自吸收/再吸收、浓度效应：右理论自身也记为未建模，本关系不涉及。",
+      "非物理参数区间：$n\\le0$、$g_l,g_u\\le0$、$\\varepsilon_i<0$、$S<0$。",
+      "寿命与非辐射通道（$\\tau_0,\\tau,\\Phi_f$）：右理论有定义，但与左理论无符号对应，未纳入关系。"
+    ],
+    "exclusions_en": [
+      "Changed frequencies (unequal frequencies) or Duschinsky rotation: the left theory does not model them and the relation does not apply to such bands.",
+      "Multimode coupling, anharmonic corrections, continua, rotational structure and electronic degeneracy: neither side formalises them.",
+      "Thermally populated initial states: the left theory's $P_v$ is a zero-temperature ground-state overlap; a thermal mixture would need reweighting.",
+      "Transition moments varying appreciably with nuclear coordinates (Condon approximation failing): then neither $\\varepsilon_i=g\\,w_i$ nor $F_i\\propto\\varepsilon_i\\tilde\\nu_i^3$ holds and the bridge of S3 is void.",
+      "Line-broadening mechanisms, solvent effects, self-absorption/reabsorption and concentration effects: recorded as unmodelled by the right theory itself and not touched here.",
+      "Non-physical parameter ranges: $n\\le0$, $g_l,g_u\\le0$, $\\varepsilon_i<0$, $S<0$.",
+      "Lifetimes and the nonradiative channel ($\\tau_0,\\tau,\\Phi_f$): defined on the right but with no symbol on the left, hence outside the relation."
+    ],
+    "description": "Displaced equal-frequency harmonic vibronic model (TH-000087) × finite-component broad-band Strickler–Berg relation (TH-000100), composed through the bridge that the Poisson Franck–Condon weights populate both the emission shape and the band integral of the band."
+  },
+  "symbol_mapping": [
+    {
+      "left": "FCPOIS.fcIntensity S v  ($P_v=e^{-S}S^v/v!$)",
+      "right": "ChemRelation.fcBandWeight S v i  (weight $w_i$ of the band component $i$)",
+      "mapping_zh": "把左理论的 Poisson 强度 $P_{v_i}$ 在有限带上归一化：$w_i=P_{v_i}/\\sum_j P_{v_j}$。这是唯一把右理论的指标 $i:\\mathrm{Fin}\\,N$ 与左理论的量子数 $v:\\mathbb{N}$ 相连的映射；`ChemRelation.fcBandWeight_sum_one` 证明 $\\sum_i w_i=1$。",
+      "mapping_en": "Renormalise the left theory's Poisson intensity $P_{v_i}$ over the finite band: $w_i=P_{v_i}/\\sum_j P_{v_j}$. This is the only map linking the right theory's index $i:\\mathrm{Fin}\\,N$ to the left theory's quantum number $v:\\mathbb{N}$; `ChemRelation.fcBandWeight_sum_one` proves $\\sum_i w_i=1$."
+    },
+    {
+      "left": "FCPOIS.fcIntensity S v  (vibrational overlap intensity)",
+      "right": "SB.constMomentShape nu / SB.avgInvCube 的谱形权重 $F_i$",
+      "mapping_zh": "右理论的发射谱形 $F_i$（`SB.avgInvCube` 分子与分母中的权重）被映射为 $F_i=w_i\\tilde\\nu_i^3/\\sum_j w_j\\tilde\\nu_j^3$（`ChemRelation.fcShape`）；右理论原有的 `SB.constMomentShape` 是 $w\\equiv1$ 的特例（`ChemRelation.fcShape_uniform_eq_constMomentShape`）。",
+      "mapping_en": "The right theory's emission shape $F_i$ (the weights in the numerator and denominator of `SB.avgInvCube`) is mapped to $F_i=w_i\\tilde\\nu_i^3/\\sum_j w_j\\tilde\\nu_j^3$ (`ChemRelation.fcShape`); the right theory's own `SB.constMomentShape` is the $w\\equiv1$ special case (`ChemRelation.fcShape_uniform_eq_constMomentShape`)."
+    },
+    {
+      "left": "$|\\langle v'|0\\rangle|^2$  (Franck–Condon factor)",
+      "right": "$\\varepsilon_i$，`SB.integratedAbsorption` 的被加项（带积分 $\\int\\varepsilon\\,d\\ln\\tilde\\nu$ 的分量贡献）",
+      "mapping_zh": "在常数电子跃迁矩下 $\\varepsilon_i=g\\,w_i$（`ChemRelation.fcBandEps`），从而 $\\int\\varepsilon\\,d\\ln\\tilde\\nu=\\sum_i\\varepsilon_i=g\\sum_i w_i=g$（`ChemRelation.integratedAbsorption_fcBandEps`）。",
+      "mapping_en": "At constant electronic transition moment $\\varepsilon_i=g\\,w_i$ (`ChemRelation.fcBandEps`), so $\\int\\varepsilon\\,d\\ln\\tilde\\nu=\\sum_i\\varepsilon_i=g\\sum_i w_i=g$ (`ChemRelation.integratedAbsorption_fcBandEps`)."
+    },
+    {
+      "left": "振动量子数 $v:\\mathbb{N}$ 与 Huang–Rhys 因子 $S$",
+      "right": "分量指标 $i:\\mathrm{Fin}\\,N$、波数 $\\tilde\\nu_i$ 与 `SB.lineRate` 的单线速率",
+      "mapping_zh": "经波数阶梯 $\\tilde\\nu_v=\\tilde\\nu_{00}-v\\,\\tilde\\omega$（`ChemRelation.fcLineWavenumber`）把左理论关于 $v$ 的分布变成带上波数的分布；由此得带质心 $\\tilde\\nu_{00}-S\\tilde\\omega$ 与带宽 $S\\tilde\\omega^2$。",
+      "mapping_en": "Through the wavenumber ladder $\\tilde\\nu_v=\\tilde\\nu_{00}-v\\,\\tilde\\omega$ (`ChemRelation.fcLineWavenumber`) the left theory's distribution over $v$ becomes a distribution over the band's wavenumbers, giving the centroid $\\tilde\\nu_{00}-S\\tilde\\omega$ and the width $S\\tilde\\omega^2$."
+    },
+    {
+      "left": "$S=\\lambda/(\\hbar\\omega)=m\\omega(\\Delta q)^2/(2\\hbar)$（Huang–Rhys 因子的两种显示）",
+      "right": "谱带形状与位置的控制参数（无同名符号）",
+      "mapping_zh": "右理论没有 Huang–Rhys 因子的对应符号；本关系通过 `ChemRelation.fcBand_centroid` 与 `ChemRelation.fcBand_variance` 把它映射为可观测的谱带质心移动 $S\\tilde\\omega$ 与带宽 $S\\tilde\\omega^2$。",
+      "mapping_en": "The right theory has no symbol for the Huang–Rhys factor; the relation maps it onto the observable band-centroid shift $S\\tilde\\omega$ and band width $S\\tilde\\omega^2$ via `ChemRelation.fcBand_centroid` and `ChemRelation.fcBand_variance`."
+    },
+    {
+      "left": "`FCPOIS.fcIntensity_tsum_sum`: $\\sum_v P_v=1$（求和定则）",
+      "right": "归一化发射谱形（$\\int F\\,d\\tilde\\nu$ 作分母；`SB.constMomentShape_sum`）",
+      "mapping_zh": "左理论的求和定则正是右理论谱形归一化的来源：`ChemRelation.fcBandWeight_sum_one` 给出有限带上 $\\sum_i w_i=1$，`ChemRelation.sum_fcShape` 给出 $\\sum_i F_i=1$。",
+      "mapping_en": "The left theory's sum rule is exactly the origin of the right theory's shape normalisation: `ChemRelation.fcBandWeight_sum_one` gives $\\sum_i w_i=1$ on a finite band and `ChemRelation.sum_fcShape` gives $\\sum_i F_i=1$."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BR-FC-BAND",
+      "statement_zh": "带的每个振动分量携带左理论的末振动量子数，权重是 Poisson 强度在带上的归一化值：$w=\\texttt{fcBandWeight}\\ S\\ v$，$S>0$（结构 `ChemRelation.FCBandBridge` 的字段 `weights_eq`、`S_pos`）。",
+      "statement_en": "Every vibronic component of the band carries a final vibrational quantum number of the left theory and the weight is the Poisson intensity normalised on the band: $w=\\texttt{fcBandWeight}\\ S\\ v$ with $S>0$ (fields `weights_eq`, `S_pos` of `ChemRelation.FCBandBridge`).",
+      "source": "This artifact: the left theory supplies $P_v=$ `FCPOIS.fcIntensity S v`; the finite-band normalisation is a modelling choice recorded here.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Kept as the explicit hypothesis structure `ChemRelation.FCBandBridge`; inhabited by `ChemRelation.demoBridge`."
+    },
+    {
+      "id": "BR-FC-NORMALISATION",
+      "statement_zh": "带上权重之和为一，即左理论求和定则的有限带版本：$\\sum_i w_i=1$，从而发射谱形归一（$\\sum_i F_i=1$）。",
+      "statement_en": "The band weights sum to one — the finite-band shadow of the left theory's sum rule: $\\sum_i w_i=1$, hence the emission shape is normalised ($\\sum_i F_i=1$).",
+      "source": "Left theory `FCPOIS.fcIntensity_tsum_sum` plus the positivity `FCPOIS.fcIntensity_pos`.",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.fcBandWeight_sum_one` (weights) and `ChemRelation.sum_fcShape` (shape), both proved in this package."
+    },
+    {
+      "id": "BR-FC-SHAPE",
+      "statement_zh": "发射谱形与带积分共享同一组权重：$F_i=w_i\\tilde\\nu_i^3/\\sum_j w_j\\tilde\\nu_j^3$（`ChemRelation.fcShape`），即恒定电子跃迁矩下逐线 $A_i\\propto\\tilde\\nu_i^3|\\mathrm{FC}_i|^2$。",
+      "statement_en": "The emission shape and the band integral carry the same weights: $F_i=w_i\\tilde\\nu_i^3/\\sum_j w_j\\tilde\\nu_j^3$ (`ChemRelation.fcShape`), i.e. at constant electronic transition moment the per-line rate is $A_i\\propto\\tilde\\nu_i^3|\\mathrm{FC}_i|^2$.",
+      "source": "This artifact: it replaces the right theory's `SB.constMomentShape` ($w\\equiv1$) by the Franck–Condon-weighted shape.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Definition `ChemRelation.fcShape`; its uniform case is proved to coincide with `SB.constMomentShape` in `ChemRelation.fcShape_uniform_eq_constMomentShape`."
+    },
+    {
+      "id": "BR-CONST-MOMENT",
+      "statement_zh": "电子跃迁矩在带上为常数（Condon 近似）：$\\varepsilon_i=g\\,w_i$，$g>0$（`ChemRelation.fcBandEps`）。左侧明确记为未证明的缺口（未从两个位移谐振子本征函数证明 Condon 因子化），右侧把它作为卡片假设 A1。",
+      "statement_en": "The electronic transition moment is constant across the band (Condon approximation): $\\varepsilon_i=g\\,w_i$ with $g>0$ (`ChemRelation.fcBandEps`). The left side records the Condon factorisation as an unproved gap; the right side assumes it in card assumption A1.",
+      "source": "Inherited from both sides: left `premise_gaps` item 1 (Condon factorisation not derived) and right assumption A1.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Definition `ChemRelation.fcBandEps`; positivity of $g$ is the field `g_pos` of `ChemRelation.FCBandBridge`."
+    },
+    {
+      "id": "BR-FINITE-BAND",
+      "statement_zh": "把右理论的连续带积分与谱平均取为 $N$ 个振动分量的求积和（右 A2），并把这些分量视为左理论 $\\mathbb{N}$ 上无穷振动序列的有限截断；由求积到连续积分、由 $N$ 到 $\\infty$ 的收敛未形式化。",
+      "statement_en": "The right theory's continuous band integrals and spectral average are read as quadrature sums over $N$ vibronic components (right A2), regarded as a finite truncation of the left theory's infinite progression over $\\mathbb{N}$; the passage from quadrature to the continuous integral and from $N$ to $\\infty$ is not formalised.",
+      "source": "Right theory assumption A2 and its `premise_gaps` item 1 (resolution `conditional`).",
+      "status": "inherited",
+      "discharged_by": "Carried as inherited; not discharged in this package."
+    },
+    {
+      "id": "BR-UNITS",
+      "statement_zh": "单位与数值约定：波数 $\\tilde\\nu_i$ 取 $\\mathrm{cm^{-1}}$（kernel `SIUnit.invCentimeter`，`toSI = 100`），消光系数取 $\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$，$k_r$ 取 $\\mathrm{s^{-1}}$，$\\kappa=2.880\\times10^{-9}$，$n^2$ 局域场约定。",
+      "statement_en": "Units and numerical convention: wavenumbers $\\tilde\\nu_i$ in $\\mathrm{cm^{-1}}$ (kernel `SIUnit.invCentimeter`, `toSI = 100`), extinction coefficient in $\\mathrm{L\\,mol^{-1}\\,cm^{-1}}$, $k_r$ in $\\mathrm{s^{-1}}$, $\\kappa=2.880\\times10^{-9}$, $n^2$ local-field convention.",
+      "source": "Right theory assumption A5 / convention gap.",
+      "status": "convention",
+      "discharged_by": "Adopted verbatim from the right interface (`SB.kappaSB`, `SB.wavenumberUnit`, `SB.rateUnit`, `SB.sbConvention`); the left wavenumbers are fed in the same unit."
+    },
+    {
+      "id": "BR-EQUAL-FREQ",
+      "statement_zh": "左理论的模型类约束：等频、单模、纯位移、无模式混合、无 Duschinsky 转动；频率改变或 Duschinsky 转动需换重叠模型，本关系不适用。",
+      "statement_en": "The left theory's model-class constraint: equal frequencies, single mode, purely displaced, no mode mixing, no Duschinsky rotation; changed frequencies or Duschinsky rotation need another overlap model and lie outside the relation.",
+      "source": "Left theory assumption A1 and `premise_gaps` item 2 (resolution `conditional`).",
+      "status": "inherited",
+      "discharged_by": "Carried as inherited from the left interface (`FCPOIS.DisplacedEqualFrequencyModel`)."
+    },
+    {
+      "id": "BR-ZERO-TEMP",
+      "statement_zh": "初始振动态为零温基态，不做 Boltzmann 热布居平均；无标准态或参考压力/温度。",
+      "statement_en": "The initial vibrational state is the zero-temperature ground state with no Boltzmann averaging and no standard state or reference pressure/temperature.",
+      "source": "Left theory `premise_gaps` item 6 (category `reference`, resolution `resolved`).",
+      "status": "inherited",
+      "discharged_by": "Carried as inherited; `FCPOIS.fcIntensity` is defined relative to the vibrational ground state."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "A1 等频、单模、纯位移谐振面（无 Duschinsky、无模式混合）",
+        "right": "A1 跃迁强允许、电子跃迁矩与核坐标无关",
+        "status": "independent",
+        "note_zh": "两者管的是不同对象：前者约束核势能面，后者约束电子跃迁偶极矩。可以同时成立，互不蕴含也互不矛盾。",
+        "note_en": "They constrain different objects: the former the nuclear potential surfaces, the latter the electronic transition dipole. They may hold simultaneously and neither implies the other."
+      },
+      {
+        "left": "A2 $P_v=e^{-S}S^v/v!$（$S>0$ 时非平坦包络）",
+        "right": "A1 + `SB.ConstantTransitionMoment eps`（每个分量的带积分贡献相同）",
+        "status": "incompatible",
+        "note_zh": "非平坦包络下 $\\varepsilon_i=g\\,P_{v_i}$ 随分量变化，不可能为常数；故本关系不采用右理论的 `ConstantTransitionMoment` 作为桥前提，而用 BR-FC-SHAPE（谱形与带积分共享同一权重）取代它。右理论自己的带恒等式只对应 $w\\equiv1$ 的平坦包络情形（`ChemRelation.sb_band_identity_is_uniform_case`）。",
+        "note_en": "With a non-flat envelope $\\varepsilon_i=g\\,P_{v_i}$ varies across the components and cannot be constant; hence this relation does not adopt the right theory's `ConstantTransitionMoment` as a bridge premise and replaces it by BR-FC-SHAPE (shape and band integral share the same weights). The right theory's own band identity corresponds to the flat envelope $w\\equiv1$ only (`ChemRelation.sb_band_identity_is_uniform_case`)."
+      },
+      {
+        "left": "A2/A5 Poisson 权重定义在 $\\mathbb{N}$ 上的无穷级数上",
+        "right": "A2 有限分量求积带（$N\\ge1$ 个分量）",
+        "status": "conditional",
+        "note_zh": "只在把带看作全谱的有限截断、并把权重在该带上重新归一化时两者同时成立；由求积到连续积分、$N\\to\\infty$ 的收敛未形式化（BR-FINITE-BAND）。",
+        "note_en": "They hold simultaneously only when the band is read as a finite truncation of the full spectrum with the weights renormalised on it; the passage from quadrature to the continuous integral and $N\\to\\infty$ is not formalised (BR-FINITE-BAND)."
+      },
+      {
+        "left": "A3 $S\\ge0$（由 $m,\\omega,\\hbar>0$ 推出）",
+        "right": "A7 各分量的带积分 $\\varepsilon_i>0$",
+        "status": "compatible",
+        "note_zh": "$S>0$ 时每个 FC 权重严格为正（`ChemRelation.fcBandWeight_pos`），乘以 $g>0$ 得 $\\varepsilon_i>0$；$S\\ge0$ 已足以保证非负。",
+        "note_en": "For $S>0$ every FC weight is strictly positive (`ChemRelation.fcBandWeight_pos`), so $\\varepsilon_i=g\\,w_i>0$ for $g>0$; $S\\ge0$ already suffices for nonnegativity."
+      },
+      {
+        "left": "A6 只处理 $|\\langle v'|0\\rangle|^2$；Condon 因子化未证明",
+        "right": "A1 常数电子跃迁矩（把电子因子整体提出）",
+        "status": "conditional",
+        "note_zh": "两侧合起来才给出 $\\varepsilon_i=g\\,w_i$：左侧提供 Franck–Condon 因子，右侧提供被提出的常数电子因子。任一侧都未证明该因子化，故它作为 BR-CONST-MOMENT 显式保留。",
+        "note_en": "Only together do the two sides give $\\varepsilon_i=g\\,w_i$: the left supplies the Franck–Condon factor, the right the factored-out constant electronic factor. Neither side proves the factorisation, so it is kept explicitly as BR-CONST-MOMENT."
+      },
+      {
+        "left": "A5 振动量子数 $v:\\mathbb{N}$；所有求和是 $\\mathbb{N}$ 上的无穷级数",
+        "right": "A2 分量指标 $i:\\mathrm{Fin}\\,N$",
+        "status": "conditional",
+        "note_zh": "映射 $i\\mapsto v_i$ 只在带上定义；求和定则 $\\sum_i w_i=1$ 因归一化而精确成立，而 $\\sum_{i<N}P_{v_i}\\to1$（$N\\to\\infty$）的极限陈述未形式化。",
+        "note_en": "The map $i\\mapsto v_i$ is defined only on the band; the sum rule $\\sum_i w_i=1$ holds exactly by construction, while the limit statement $\\sum_{i<N}P_{v_i}\\to1$ as $N\\to\\infty$ is not formalised."
+      },
+      {
+        "left": "reference gap：零温基态、无热布居、无标准态",
+        "right": "适用域：稀溶液、宽分子谱带（无浓度/溶剂效应）",
+        "status": "independent",
+        "note_zh": "一个约束初始振动态的热布居，一个约束样品与谱带形态；互不矛盾，可同时成立。",
+        "note_en": "One constrains the thermal population of the initial vibrational state, the other the sample and band morphology; they are mutually consistent."
+      },
+      {
+        "left": "A4 重组能关系 $\\lambda=m\\omega^2(\\Delta q)^2/2$（两种 $S$ 显示一致）",
+        "right": "（无对应物）",
+        "status": "no_counterpart",
+        "note_zh": "右理论没有重组能或几何位移的概念；该假设只在左理论内部使用（`FCPOIS.DisplacedEqualFrequencyModel.huangRhys_displays_agree`），在本关系中不承载结论。",
+        "note_en": "The right theory has no notion of reorganization energy or geometric displacement; the assumption is used only inside the left theory and carries no conclusion here."
+      },
+      {
+        "left": "（无对应物）",
+        "right": "A4 $n>0$、$g_l,g_u>0$",
+        "status": "no_counterpart",
+        "note_zh": "左理论没有折射率与电子简并度；本关系对 $n,g_l,g_u$ 只作正性假设（数值见证 `ChemRelation.demo_constMoment_lt` 取 $n=g_l=g_u=1$）。",
+        "note_en": "The left theory has no refractive index or electronic degeneracies; the relation only assumes positivity (the numerical witness `ChemRelation.demo_constMoment_lt` takes $n=g_l=g_u=1$)."
+      },
+      {
+        "left": "（无对应物）",
+        "right": "A5 $\\kappa=2.880\\times10^{-9}$ 与 $\\mathrm{cm^{-1}}$ 波数约定",
+        "status": "no_counterpart",
+        "note_zh": "左理论的 $S$ 与 $\\hbar\\omega$ 无量纲/能量，不涉及 SB 前因子；本关系沿用右理论约定，并把左理论的波数阶梯取同一单位（BR-UNITS）。",
+        "note_en": "The left theory's $S$ and $\\hbar\\omega$ are dimensionless/energetic and do not involve the SB prefactor; the relation adopts the right convention and puts the left wavenumber ladder in the same unit (BR-UNITS)."
+      },
+      {
+        "left": "（无对应物）",
+        "right": "A6 寿命定义 $\\tau_0=k_r^{-1}$、$\\tau=(k_r+k_{nr})^{-1}$、$\\Phi_f$",
+        "status": "no_counterpart",
+        "note_zh": "左理论不含速率或寿命；寿命内容未纳入本关系（见 exclusions）。",
+        "note_en": "The left theory contains no rates or lifetimes; the lifetime content is outside this relation (see exclusions)."
+      },
+      {
+        "left": "A2 非平坦 FC 包络（$S>0$，$P_v$ 随 $v$ 变化）",
+        "right": "A3 归一化发射谱形（除以 $\\int F$）",
+        "status": "compatible",
+        "note_zh": "左理论的求和定则正好提供右理论所需的归一化：$\\sum_i w_i=1$ 与 $\\sum_i F_i=1$ 都在本包中证明；非平坦性只改变谱形，不破坏可归一性。",
+        "note_en": "The left theory's sum rule supplies exactly the normalisation the right theory needs: both $\\sum_i w_i=1$ and $\\sum_i F_i=1$ are proved here; non-flatness changes the shape but not normalisability."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "BR-FC-BAND",
+      "BR-FC-SHAPE",
+      "BR-CONST-MOMENT",
+      "BR-FINITE-BAND",
+      "BR-UNITS"
+    ],
+    "witness": [
+      "ChemRelation.demoBridge",
+      "ChemRelation.demoWeights_eq",
+      "ChemRelation.demo_fcBandRate",
+      "ChemRelation.demo_constMoment_lt"
+    ],
+    "summary_zh": "在候选空间内，两条理论构成条件组合（`conditionalComposition`），不构成模型内等价或结果等价。右理论（TH-000100）提供带速率公式 $k_r=\\kappa n^2\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}^{-1}(g_l/g_u)\\int\\varepsilon\\,d\\ln\\tilde\\nu$ 与单线速率 `SB.lineRate`；左理论（TH-000087）提供振动包络的 Franck–Condon 权重 $P_v=e^{-S}S^v/v!$ 及其求和定则、均值 $\\sum_v vP_v=S$ 与方差 $\\sum_v(v-S)^2P_v=S$。把同一组归一化 FC 权重 $w_i=P_{v_i}/\\sum_jP_{v_j}$ 同时放进右理论的发射谱形（$F_i\\propto w_i\\tilde\\nu_i^3$，`ChemRelation.fcShape`）与各分量的带积分（$\\varepsilon_i=g\\,w_i$，`ChemRelation.fcBandEps`）后，右理论的带公式精确等于单线速率之和：$k_r=\\sum_i\\kappa n^2(g_l/g_u)g\\,w_i\\tilde\\nu_i^3$（`ChemRelation.fcBandRate_eq_sum_lineRates`）。证明是恒等式而非近似：FC 包络在谱平均的分子与分母间相消，谱平均有闭式 $\\langle\\tilde\\nu^{-3}\\rangle_{Av}=(\\sum_iw_i)/(\\sum_iw_i\\tilde\\nu_i^3)$（`ChemRelation.avgInvCube_fcShape`），故结论对任意权重成立。三点定量结论把两侧钉在一起：带质心 $\\langle\\tilde\\nu\\rangle=\\tilde\\nu_{00}-S\\tilde\\omega$（`ChemRelation.fcBand_centroid`）、带宽 $\\mathrm{Var}=S\\tilde\\omega^2$（`ChemRelation.fcBand_variance`），以及 $S=0$ 时 Poisson 包络退化为 $\\delta_{v0}$、组合带速率退化为右理论单线速率（`ChemRelation.fcBandRate_zero_displacement`）。右理论自身的谱形 `SB.constMomentShape`（$F\\propto\\tilde\\nu^3$）恰是权重全等 $w\\equiv1$ 的特例（`ChemRelation.fcShape_uniform_eq_constMomentShape`），即振动包络平坦的隐含假设；右理论自己的带恒等式因此只是本关系在 $w\\equiv1$ 时的特例（`ChemRelation.sb_band_identity_is_uniform_case`）——本关系严格推广了它：右理论证明的是常数带积分加平坦包络，而本关系证明的是同一包络同时进入谱形与带积分，后者才是常数电子跃迁矩的正确逐线表述。前提失效时两者可区分，且区分方式是定量的：若把右理论的均匀谱形与真正 FC 加权的带积分组合（即把 $w\\equiv1$ 强加给非平坦包络），带公式系统性低估单线速率之和——在示例带（$\\tilde\\nu=(20000,25000)\\,\\mathrm{cm^{-1}}$、$S=2$、$w=(1/3,2/3)$）上，带公式给 $(\\tilde\\nu_1^3+\\tilde\\nu_2^3)/2=1.18125\\times10^{13}$，单线速率之和为 $(\\tilde\\nu_1^3+2\\tilde\\nu_2^3)/3=1.30833\\times10^{13}$，相差约 $9.7\\%$（`ChemRelation.demo_constMoment_lt`）；两种谱形作为函数也不相等（`ChemRelation.demo_fcShape_ne_constMomentShape`）。由于该偏差随 FC 包络的偏斜（由 $S$ 与 $\\tilde\\omega$ 控制）增大，积分吸收与谱带形状的联合测量即可判别两种描述：检验测得的 $\\langle\\tilde\\nu^{-3}\\rangle_{Av}$ 与 $\\sum_i\\varepsilon_i\\tilde\\nu_i^3$ 的乘积是否为 $1$。",
+    "summary_en": "Within the candidate space the two theories form a conditional composition (`conditionalComposition`), not a model equivalence or a result equivalence. The right theory (TH-000100) supplies the band-rate formula $k_r=\\kappa n^2\\langle\\tilde\\nu_f^{-3}\\rangle_{Av}^{-1}(g_l/g_u)\\int\\varepsilon\\,d\\ln\\tilde\\nu$ together with the single-line rate `SB.lineRate`; the left theory (TH-000087) supplies the Franck–Condon weights of the vibronic envelope, $P_v=e^{-S}S^v/v!$, with its sum rule, mean $\\sum_v vP_v=S$ and variance $\\sum_v(v-S)^2P_v=S$. Feeding the same normalised FC weights $w_i=P_{v_i}/\\sum_jP_{v_j}$ into both the right theory's emission shape ($F_i\\propto w_i\\tilde\\nu_i^3$, `ChemRelation.fcShape`) and its per-component band integral ($\\varepsilon_i=g\\,w_i$, `ChemRelation.fcBandEps`), the right theory's band formula becomes exactly the sum of its single-line rates: $k_r=\\sum_i\\kappa n^2(g_l/g_u)g\\,w_i\\tilde\\nu_i^3$ (`ChemRelation.fcBandRate_eq_sum_lineRates`). The proof is an identity, not an approximation: the FC envelope cancels between the numerator and the denominator of the spectral average, whose closed form is $\\langle\\tilde\\nu^{-3}\\rangle_{Av}=(\\sum_iw_i)/(\\sum_iw_i\\tilde\\nu_i^3)$ (`ChemRelation.avgInvCube_fcShape`), so the result holds for arbitrary weights. Three quantitative statements pin the two sides together: the band centroid $\\langle\\tilde\\nu\\rangle=\\tilde\\nu_{00}-S\\tilde\\omega$ (`ChemRelation.fcBand_centroid`), the band variance $\\mathrm{Var}=S\\tilde\\omega^2$ (`ChemRelation.fcBand_variance`), and the $S=0$ degeneration of the Poisson envelope to $\\delta_{v0}$, where the composed band rate collapses to the right theory's single-line rate (`ChemRelation.fcBandRate_zero_displacement`). The right theory's own shape `SB.constMomentShape` ($F\\propto\\tilde\\nu^3$) is precisely the uniform-envelope case $w\\equiv1$ (`ChemRelation.fcShape_uniform_eq_constMomentShape`) — the implicit flat-vibronic-envelope assumption — so the right theory's own band identity is the $w\\equiv1$ instance of this relation (`ChemRelation.sb_band_identity_is_uniform_case`); the relation strictly generalises it: the right theory proves constant band integral plus flat envelope, whereas this relation proves that one and the same envelope enters both the shape and the band integral, which is the correct line-by-line reading of a constant electronic transition moment. If the premises fail the two descriptions are distinguishable, and the separation is quantitative: combining the right theory's uniform shape with a genuinely FC-weighted band integral (i.e. imposing $w\\equiv1$ on a non-flat envelope) systematically under-counts the summed line rates. On the demo band ($\\tilde\\nu=(20000,25000)\\,\\mathrm{cm^{-1}}$, $S=2$, $w=(1/3,2/3)$) the band formula returns $(\\tilde\\nu_1^3+\\tilde\\nu_2^3)/2=1.18125\\times10^{13}$ while the line rates sum to $(\\tilde\\nu_1^3+2\\tilde\\nu_2^3)/3=1.30833\\times10^{13}$, a gap of about $9.7\\%$ (`ChemRelation.demo_constMoment_lt`); the two shapes even differ as functions (`ChemRelation.demo_fcShape_ne_constMomentShape`). Since the discrepancy grows with the skewness of the FC envelope (controlled by $S$ and $\\tilde\\omega$), a joint measurement of the integrated absorption and the band shape decides between the two descriptions: whether the product of the measured $\\langle\\tilde\\nu^{-3}\\rangle_{Av}$ and $\\sum_i\\varepsilon_i\\tilde\\nu_i^3$ equals one."
+  },
+  "limitations": [
+    {
+      "zh": "本关系是模型内结论：只在「有限分量带 + 归一化 Poisson 权重 + 常数电子跃迁矩」的桥下成立，未从电子波函数推导 Condon 因子化，也未建模谱线展宽、转动结构与溶剂效应。",
+      "en": "The relation is model-internal: it holds under the bridge finite-component band + normalised Poisson weights + constant electronic transition moment, does not derive the Condon factorisation from electronic wavefunctions, and does not model line broadening, rotational structure or solvent effects."
+    },
+    {
+      "zh": "由有限求积到连续积分（及 $N\\to\\infty$）的收敛未形式化；带上权重按定义重新归一化，故求和定则在带上精确成立而不依赖极限。",
+      "en": "Convergence from the finite quadrature to the continuous integral (and $N\\to\\infty$) is not formalised; the band weights are renormalised by construction, so the sum rule holds exactly on the band without a limit argument."
+    },
+    {
+      "zh": "关系不涉及寿命与非辐射通道（$\\tau_0,\\tau,\\Phi_f$），也不重新推导 $\\kappa=2.880\\times10^{-9}$ 或把 $n^2$ 换成 Lorentz 局域场因子。",
+      "en": "The relation does not touch lifetimes or the nonradiative channel ($\\tau_0,\\tau,\\Phi_f$), nor does it re-derive $\\kappa=2.880\\times10^{-9}$ or replace $n^2$ by a Lorentz local-field factor."
+    },
+    {
+      "zh": "右侧 `SB.ConstantTransitionMoment` 在非平坦 FC 包络下不可能成立（见假设兼容矩阵），本关系因此用 BR-FC-SHAPE 取代它；这不构成对右理论的否定，而是指出其带恒等式的真实适用条件是谱形与带积分的权重一致，而非带积分常数。",
+      "en": "The right theory's `ConstantTransitionMoment` cannot hold for a non-flat FC envelope (see the compatibility matrix); the relation therefore replaces it by BR-FC-SHAPE. This does not refute the right theory but identifies the real condition of its band identity: consistency of the weights in shape and band integral, not constancy of the band integral."
+    }
+  ],
+  "review_notes": [
+    {
+      "zh": "主声明 `ChemRelation.Result` 引用双方具体声明：左侧 `FCPOIS.fcIntensity`、`FCPOIS.fcIntensity_tsum_sum`、`FCPOIS.fcIntensity_tsum_mean`、`FCPOIS.fcIntensity_tsum_variance`、`FCPOIS.fcIntensity_pos`；右侧 `SB.bandRate`、`SB.sbRate`、`SB.lineRate`、`SB.avgInvCube`、`SB.integratedAbsorption`、`SB.constMomentShape`、`SB.avgInvCube_constMomentShape`、`SB.demoNu`。",
+      "en": "The main declaration `ChemRelation.Result` cites concrete declarations of both sides: left `FCPOIS.fcIntensity`, `FCPOIS.fcIntensity_tsum_sum`, `FCPOIS.fcIntensity_tsum_mean`, `FCPOIS.fcIntensity_tsum_variance`, `FCPOIS.fcIntensity_pos`; right `SB.bandRate`, `SB.sbRate`, `SB.lineRate`, `SB.avgInvCube`, `SB.integratedAbsorption`, `SB.constMomentShape`, `SB.avgInvCube_constMomentShape`, `SB.demoNu`."
+    },
+    {
+      "zh": "kernel 兼容性记为 `same`：两侧都编译在同一 kernel release `kernel-1.0.0` 与同一工具链 `lean-4.36.0-mathlib-v4.36.0` 上，模块根同为 `ChemLean.Kernel`，不存在跨 major 版本屏障；本包直接 import 双方接口副本，未改写任何声明签名。",
+      "en": "Kernel compatibility is recorded as `same`: both sides compile against kernel release `kernel-1.0.0` and toolchain `lean-4.36.0-mathlib-v4.36.0` with module root `ChemLean.Kernel`, so there is no cross-major barrier; this package imports both interface copies directly and rewrites no declaration signature."
+    },
+    {
+      "zh": "接口副本 `Proofs/LeftInterface.lean` 与 `Proofs/RightInterface.lean` 是两侧已接受工件（`sub_04525a6ce697185b75ba959f`、`sub_6cd536c5554741cd8649bf75`）的逐字拼接，声明名与签名未改动，仅把模块间 `import` 上提到文件头。",
+      "en": "The interface copies `Proofs/LeftInterface.lean` and `Proofs/RightInterface.lean` are verbatim concatenations of the accepted artifacts (`sub_04525a6ce697185b75ba959f`, `sub_6cd536c5554741cd8649bf75`); declaration names and signatures are untouched and only the inter-module `import` lines were lifted to the header."
+    }
+  ]
+}
