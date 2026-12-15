@@ -1,0 +1,452 @@
+{
+  "premise_gaps": [
+    {
+      "id": "L1_local_differentiability",
+      "category": "model_assumption",
+      "source": "left",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.act_log_activity_deriv",
+        "ChemRelation.act_no_stationary_activity"
+      ],
+      "description_zh": "左端卡片未把局部可微性单列为数学前提，而是把它编码为 `ACT.PureGasIsotherm` 的 `HasDerivAt` 字段。本关系在正压力处直接使用该字段，因此该缺口以「条件性」形式继承，未被消去。",
+      "description_en": "The left card does not list local differentiability as a separate premise; it is encoded in the `HasDerivAt` fields of `ACT.PureGasIsotherm`. The relation uses those fields at positive pressure, so the gap is inherited as a conditional, not discharged."
+    },
+    {
+      "id": "L2_gas_constant_positivity",
+      "category": "model_assumption",
+      "source": "left",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.componentActivity",
+        "ChemRelation.act_normal_form"
+      ],
+      "description_zh": "左端卡片只写 T>0 而未单列 R>0，形式化把 `G.R_pos` 作为显式字段。本关系把 ACT 的 `R` 实例化为 kernel 常量并复用其正性，缺口在桥 B4 中被显式承接。",
+      "description_en": "The left card states T>0 but not R>0 separately; the formalization carries `G.R_pos` as an explicit field. The relation instantiates ACT's `R` at the kernel constant and reuses its positivity, so the gap is explicitly carried by bridge B4."
+    },
+    {
+      "id": "L3_standard_state_not_numerical",
+      "category": "reference",
+      "source": "left",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "description_zh": "左端未指定 P° 与 μ° 的数值，只固定标准态约定。本关系不比较两端 μ° 的数值，只比较正规形的形状，故该缺口保留为条件性（见桥 B5）。",
+      "description_en": "The left end fixes the standard-state convention but not numerical values of P° or μ°. The relation does not compare numerical μ° across the two ends, only the shape of the normal form, so the gap stays conditional (bridge B5)."
+    },
+    {
+      "id": "R1_ideal_configurational_entropy",
+      "category": "model_assumption",
+      "source": "right",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.componentChemicalPotential_eq"
+      ],
+      "description_zh": "右端把构型熵取为理想形式 RT[x ln x+(1-x) ln(1-x)]，其随机混合、分子大小相近、无排除体积等前提不可作为可检验命题形式化，而是模型类的一部分。本关系的恒等式只依赖该模型类的定义，不额外假设。",
+      "description_en": "The right end takes the ideal configurational entropy RT[x ln x+(1-x) ln(1-x)]; its random-mixing, comparable-size and no-excluded-volume premises are not formalizable as testable propositions but are part of the model class. The relation's identity depends only on that definition, with no extra assumption."
+    },
+    {
+      "id": "R2_constant_interaction_parameter",
+      "category": "model_assumption",
+      "source": "right",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.curvature_eq_RT_div_mul_slope",
+        "ChemRelation.critical_temperature_iff_activity_stationary"
+      ],
+      "description_zh": "右端相互作用参数 W 与组成、温度无关（一参数 Margules）。曲率恒等式与临界温度判据都只对该模型类成立，关系结论继承这一限制。",
+      "description_en": "The right interaction parameter W is independent of composition and temperature (one-parameter Margules). The curvature identity and the critical-temperature criterion hold only for this model class, and the relation inherits the restriction."
+    },
+    {
+      "id": "R3_units_by_convention",
+      "category": "convention",
+      "source": "right",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.curvature_pos_iff_slope_pos"
+      ],
+      "description_zh": "右端所有热力学量在 Lean 中是实数标量，单位只按文本约定记录，未使用依类型的量纲检查。关系中的比较（如 g''>0）因此是数值约定下的比较。",
+      "description_en": "All right-hand thermodynamic quantities are real scalars in Lean with units recorded only by textual convention; no dependently typed dimension check is used. Comparisons in the relation (e.g. g''>0) are therefore comparisons under that numerical convention."
+    },
+    {
+      "id": "R4_binodal_not_formalized",
+      "category": "applicability",
+      "source": "right",
+      "resolution": "open",
+      "affected_results": [
+        "ChemRelation.regsol_activity_stationary_exists"
+      ],
+      "description_zh": "右端只形式化曲率（spinodal）判据与临界点，不形式化公切线 binodal。本关系的旋节结论不依赖 binodal，但共存组成问题仍开放。",
+      "description_en": "The right end formalizes only the curvature (spinodal) criterion and the critical point, not the common-tangent binodal. The relation's spinodal conclusions do not depend on the binodal, but coexistence compositions remain open."
+    },
+    {
+      "id": "R5_critical_temperature_for_nonpositive_W",
+      "category": "convention",
+      "source": "right",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.critical_temperature_iff_activity_stationary"
+      ],
+      "description_zh": "右端对 W≤0 仍定义 T_c=W/(2R)（可能非正）但无临界温度含义。本关系的临界温度判据显式要求 W>0，从而不误用该记号。",
+      "description_en": "The right end still defines T_c=W/(2R) for W≤0 (possibly non-positive) without critical-temperature meaning. The relation's critical-temperature criterion explicitly requires W>0, so the notation is not misused."
+    },
+    {
+      "id": "B1_partial_molar_construction",
+      "category": "definition",
+      "source": "relation",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.componentChemicalPotential_eq",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "桥 B1：把右端摩尔混合 Gibbs 能 g 视为一摩尔混合物的摩尔 Gibbs 能，并按 Gibbs–Duhem 取组分 1 的化学势为偏摩尔量 g+(1-x)g'。这是定义性构造（`ChemRelation.componentChemicalPotential`），不是新增物理前提。",
+      "description_en": "Bridge B1: the right molar Gibbs energy of mixing g is read as the molar Gibbs energy of one mole of mixture, and the component-1 chemical potential is taken as the partial molar quantity g+(1-x)g' (Gibbs–Duhem). This is a definitional construction (`ChemRelation.componentChemicalPotential`), not a new physical premise."
+    },
+    {
+      "id": "B2_component_potential_reduction",
+      "category": "definition",
+      "source": "relation",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.componentChemicalPotential_eq"
+      ],
+      "description_zh": "桥 B2：偏摩尔量在 (0,1) 上恰化为 RT ln x + W(1-x)²；其中 RT ln x 是理想混合项、W(1-x)² 是组分 1 的全部超额项。由 `ChemRelation.componentChemicalPotential_eq` 证明。",
+      "description_en": "Bridge B2: on (0,1) the partial molar quantity reduces exactly to RT ln x + W(1-x)², where RT ln x is the ideal-mixing term and W(1-x)² the whole excess term of component 1. Proved by `ChemRelation.componentChemicalPotential_eq`."
+    },
+    {
+      "id": "B3_activity_normal_form",
+      "category": "definition",
+      "source": "relation",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.act_normal_form",
+        "ChemRelation.activityBridge"
+      ],
+      "description_zh": "桥 B3：取 a₁ = x·exp(W(1-x)²/(RT)) 与 μ₁°=0，则组分化学势满足 ACT 正规形 μ₁ = μ₁° + RT ln a₁，且 a₁>0。由 `ChemRelation.componentActivity_pos`、`ChemRelation.log_componentActivity`、`ChemRelation.act_normal_form`、`ChemRelation.activityBridge` 证明。",
+      "description_en": "Bridge B3: with a₁ = x·exp(W(1-x)²/(RT)) and μ₁°=0 the component potential satisfies the ACT normal form μ₁ = μ₁° + RT ln a₁ with a₁>0. Proved by `ChemRelation.componentActivity_pos`, `ChemRelation.log_componentActivity`, `ChemRelation.act_normal_form` and `ChemRelation.activityBridge`."
+    },
+    {
+      "id": "B4_shared_gas_constant",
+      "category": "convention",
+      "source": "relation",
+      "resolution": "resolved",
+      "affected_results": [
+        "ChemRelation.bridgePremise_sharedGasConstant"
+      ],
+      "description_zh": "桥 B4：两端使用同一个正气体常量；ACT 的 `R` 实例化为 `M.constants.R`，其正性来自 kernel `ChemLean.Kernel.PhysicalConstants.R_pos`。由 `ChemRelation.bridgePremise_sharedGasConstant` 证明。",
+      "description_en": "Bridge B4: both ends use the same positive gas constant; ACT's `R` is instantiated at `M.constants.R`, whose positivity is the kernel field `ChemLean.Kernel.PhysicalConstants.R_pos`. Proved by `ChemRelation.bridgePremise_sharedGasConstant`."
+    },
+    {
+      "id": "B5_standard_state_and_variable",
+      "category": "convention",
+      "source": "relation",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "description_zh": "桥 B5：标准态取同温同压的纯组分（混合项规范 μ₁°=0），并把 ACT 的分解按组成而非压力读出。这是把 ACT 的活度分解外推到凝聚相组分的解读约定；ACT 卡片明确声明其关系不是「任意凝聚相混合物的普适活度规则」，因此本关系只迁移正规形，不迁移逸度系数、Z 或剩余体积积分。",
+      "description_en": "Bridge B5: the standard state is the pure component at the same T and P (mixing normalization μ₁°=0), and the ACT decomposition is read with composition rather than pressure as the independent variable. This is the interpretive convention that extends ACT's activity decomposition to a condensed-phase component; the ACT card explicitly disclaims a 'universal activity rule for arbitrary condensed mixtures', so only the normal form is transported, never the fugacity coefficient, Z or the residual-volume integral."
+    },
+    {
+      "id": "B6_positive_molar_volume",
+      "category": "model_assumption",
+      "source": "relation",
+      "resolution": "conditional",
+      "affected_results": [
+        "ChemRelation.act_no_stationary_activity",
+        "ChemRelation.distinguishability_activity_stationarity"
+      ],
+      "description_zh": "桥 B6：可区分性结论需要左端摩尔体积 V_m>0。ACT 工件只要求 V_m=(∂μ/∂P)_T，未假定其正性（`ACT.idealGasIsotherm` 满足 1/P>0），故该假设在本关系中被显式保留。",
+      "description_en": "Bridge B6: the distinguishability result needs a positive molar volume V_m>0 on the left. The ACT artifact only requires V_m=(∂μ/∂P)_T and does not assume positivity (`ACT.idealGasIsotherm` satisfies 1/P>0), so the assumption is kept explicit in the relation."
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间由「把 ACT 的化学势—活度正规形按组分搬到二元正规溶液的组分 1」这一族映射组成：左端为固定温度 T>0、压力 P>0 的平衡纯气体等温线（ACT.PureGasIsotherm），右端为同一温度下摩尔分数 x∈(0,1) 的一摩尔二元正规溶液（ChemLean.REGSOL.Model）。两端共享 kernel-1.0.0 的气体常量 R>0。候选对象只包括：组分偏摩尔 Gibbs 能、由其解出的活度、活度对自变量（左端 P，右端 x）的对数导数、以及正则溶液的曲率 g''。候选空间不包含任何把纯气体与凝聚相混合物视为同一状态方程的候选，也不包含统计系综逸度 e^{βμ}。",
+    "description_en": "The candidate space is the family of maps that transports the ACT chemical-potential/activity normal form componentwise onto component 1 of a binary regular solution: the left end is an equilibrium pure-gas isotherm at fixed T>0 and P>0 (ACT.PureGasIsotherm); the right end is one mole of a binary regular solution at the same temperature with mole fraction x∈(0,1) (ChemLean.REGSOL.Model). Both ends share the kernel-1.0.0 gas constant R>0. The candidate objects are only: the component partial molar Gibbs energy, the activity solved from it, the logarithmic derivative of that activity with respect to the respective independent variable (P on the left, x on the right), and the regular-solution curvature g''. The space excludes any candidate that treats the pure gas and the condensed mixture as one equation of state, and excludes the statistical-ensemble fugacity e^{βμ}.",
+    "assumptions_zh": [
+      "两端共享 kernel-1.0.0 的摩尔气体常量 R>0（左端为结构字段 `R_pos`，右端为 `PhysicalConstants.R_pos`）。",
+      "温度 T>0 固定；左端压力 P>0，右端摩尔分数 x∈(0,1)，两端都在开区间上工作。",
+      "右端为一参数对称 Margules 模型：相互作用项 W·x(1-x)，W 与组成、温度无关。",
+      "左端为标准态约定固定的平衡纯气体关系，所有偏导保持 T 固定。",
+      "关系只在「组分化学势 = 偏摩尔 Gibbs 能 g+(1-x)g'」这一 Gibbs–Duhem 构造下陈述。"
+    ],
+    "assumptions_en": [
+      "Both ends share the kernel-1.0.0 molar gas constant R>0 (left: structure field `R_pos`; right: `PhysicalConstants.R_pos`).",
+      "Temperature is fixed with T>0; pressure P>0 on the left and mole fraction x∈(0,1) on the right, so both ends work on open intervals.",
+      "The right end is the one-parameter symmetric Margules model: interaction term W·x(1-x) with W independent of composition and temperature.",
+      "The left end consists of equilibrium pure-gas relations with a fixed standard-state convention, all partial derivatives holding T fixed.",
+      "The relation is stated only under the Gibbs–Duhem construction 'component chemical potential = partial molar Gibbs energy g+(1-x)g'."
+    ],
+    "exclusions_zh": [
+      "不主张 ACT 的逸度系数恒等式、压缩因子 Z 或剩余体积积分可迁移到正规溶液：右端没有压力变量与摩尔体积。",
+      "不主张正规溶液的 binodal（公切线、化学势相等的共存组成）构造，右端卡片本身把 binodal 列为 non-claim。",
+      "不主张两端标准化学势 μ° 的数值同一：左端 μ°(T) 是积分常数，右端取纯组分混合项规范 μ₁°=0。",
+      "不把 ACT 卡片明确排除的统计系综逸度 e^{βμ}、以及「任意凝聚相混合物的普适活度规则」纳入候选。",
+      "不主张两端模型可互换：本关系是条件组合，且附有可区分性结论。"
+    ],
+    "exclusions_en": [
+      "No claim that the ACT fugacity-coefficient identities, the compression factor Z or the residual-volume integral transfer to the regular solution: the right end has no pressure variable and no molar volume.",
+      "No claim about the regular-solution binodal (common-tangent, equal-chemical-potential coexistence compositions); the right card itself lists the binodal as a non-claim.",
+      "No claim that the standard chemical potentials μ° of the two ends coincide numerically: on the left μ°(T) is an integration constant, on the right the pure-component mixing convention μ₁°=0 is used.",
+      "The statistical-ensemble fugacity e^{βμ} and a 'universal activity rule for arbitrary condensed mixtures', both excluded by the ACT card, are outside the candidate space.",
+      "No claim that the two models are interchangeable: the relation is a conditional composition carrying an explicit distinguishability result."
+    ],
+    "description": "The candidate space is the family of maps that transports the ACT chemical-potential/activity normal form componentwise onto component 1 of a binary regular solution: the left end is an equilibrium pure-gas isotherm at fixed T>0 and P>0 (ACT.PureGasIsotherm); the right end is one mole of a binary regular solution at the same temperature with mole fraction x∈(0,1) (ChemLean.REGSOL.Model). Both ends share the kernel-1.0.0 gas constant R>0. The candidate objects are only: the component partial molar Gibbs energy, the activity solved from it, the logarithmic derivative of that activity with respect to the respective independent variable (P on the left, x on the right), and the regular-solution curvature g''. The space excludes any candidate that treats the pure gas and the condensed mixture as one equation of state, and excludes the statistical-ensemble fugacity e^{βμ}.",
+    "assumptions": [
+      "Both ends share the kernel-1.0.0 molar gas constant R>0 (left: structure field `R_pos`; right: `PhysicalConstants.R_pos`).",
+      "Temperature is fixed with T>0; pressure P>0 on the left and mole fraction x∈(0,1) on the right, so both ends work on open intervals.",
+      "The right end is the one-parameter symmetric Margules model: interaction term W·x(1-x) with W independent of composition and temperature.",
+      "The left end consists of equilibrium pure-gas relations with a fixed standard-state convention, all partial derivatives holding T fixed.",
+      "The relation is stated only under the Gibbs–Duhem construction 'component chemical potential = partial molar Gibbs energy g+(1-x)g'."
+    ],
+    "exclusions": [
+      "No claim that the ACT fugacity-coefficient identities, the compression factor Z or the residual-volume integral transfer to the regular solution: the right end has no pressure variable and no molar volume.",
+      "No claim about the regular-solution binodal (common-tangent, equal-chemical-potential coexistence compositions); the right card itself lists the binodal as a non-claim.",
+      "No claim that the standard chemical potentials μ° of the two ends coincide numerically: on the left μ°(T) is an integration constant, on the right the pure-component mixing convention μ₁°=0 is used.",
+      "The statistical-ensemble fugacity e^{βμ} and a 'universal activity rule for arbitrary condensed mixtures', both excluded by the ACT card, are outside the candidate space.",
+      "No claim that the two models are interchangeable: the relation is a conditional composition carrying an explicit distinguishability result."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "`ACT.PureGasIsotherm.R`",
+      "right": "`ChemLean.REGSOL.Model.constants.R` / `Model.gasConstant`",
+      "mapping_zh": "同一摩尔气体常量：左端结构字段 R（带 `R_pos`）与右端 kernel `PhysicalConstants.R` 同一，桥 B4 直接实例化。",
+      "mapping_en": "Same molar gas constant: the left structure field R (with `R_pos`) is identified with the right kernel `PhysicalConstants.R`; bridge B4 instantiates it directly."
+    },
+    {
+      "left": "`ACT.PureGasIsotherm.T`",
+      "right": "`ChemLean.REGSOL` 的温度参数 `T`",
+      "mapping_zh": "同一固定等温线温度 T>0；左端把它作为结构字段，右端作为 `mixingGibbs`/`curvature` 的显式参数。",
+      "mapping_en": "Same fixed isotherm temperature T>0; the left end stores it as a structure field, the right end passes it as an explicit argument of `mixingGibbs`/`curvature`."
+    },
+    {
+      "left": "`ACT.PureGasIsotherm.mu`（摩尔化学势）",
+      "right": "`ChemRelation.componentChemicalPotential M T`（组分 1 偏摩尔 Gibbs 能）",
+      "mapping_zh": "左端的单组分摩尔化学势对应右端组分 1 的偏摩尔 Gibbs 能 g+(1-x)g'；两者都按 μ=μ°+RT ln a 分解。",
+      "mapping_en": "The left single-component molar chemical potential corresponds to the right partial molar Gibbs energy g+(1-x)g' of component 1; both decompose as μ=μ°+RT ln a."
+    },
+    {
+      "left": "`ACT.PureGasIsotherm.activity`（a=f/P°）",
+      "right": "`ChemRelation.componentActivity M T`（a₁=x·exp(W(1-x)²/(RT))）",
+      "mapping_zh": "活度按定义 a=exp((μ−μ°)/RT)：左端由逸度与参比压力给出，右端由偏摩尔化学势与纯组分标准态解出。",
+      "mapping_en": "Activity is defined by a=exp((μ−μ°)/RT): on the left it is given by fugacity and reference pressure, on the right it is solved from the partial molar potential and the pure-component standard state."
+    },
+    {
+      "left": "`ACT.PureGasIsotherm.standardChemicalPotential`（μ°(T)）",
+      "right": "`0`（纯组分混合项规范）",
+      "mapping_zh": "标准化学势只在「作用」上对应，不在数值上同一：左端 μ° 是积分常数，右端取混合项零点。",
+      "mapping_en": "The standard chemical potentials correspond in role, not in value: on the left μ° is an integration constant, on the right the mixing-only zero point is used."
+    },
+    {
+      "left": "`(∂ ln a/∂P)_T = V_m/(RT)`（`ACT.log_fugacity_derivative` 的活度形式）",
+      "right": "`ChemRelation.logActivitySlope M T x = 1/x − 2W(1−x)/(RT)`",
+      "mapping_zh": "两端各自的「活度对数导数」：左端对压力、右端对组成；正是这两个导数把曲率与活度联系起来。",
+      "mapping_en": "The 'logarithmic activity derivative' of each end: with respect to pressure on the left and composition on the right; these two derivatives are what link curvature to activity."
+    },
+    {
+      "left": "`ACT.PureGasIsotherm.Z` / `residualIntegrand`",
+      "right": "（无对应物）",
+      "mapping_zh": "压缩因子与剩余体积积分在右端没有对应物：正规溶液不可压缩、没有摩尔体积变量，故不建立映射。",
+      "mapping_en": "The compression factor and residual-volume integrand have no counterpart on the right: the regular solution is incompressible and carries no molar-volume variable, so no mapping is established."
+    },
+    {
+      "left": "`ACT.fugacityCoefficient`（φ=f/P）",
+      "right": "`ChemLean.REGSOL.curvature`（g''）经 `ChemRelation.curvature_eq_RT_div_mul_slope`",
+      "mapping_zh": "不是同一对象，而是同一「二阶/对数导数」结构的两端实现：φ 的对数压力导数给出 (Z−1)/P，g'' 给出 RT/(1−x)·d ln a₁/dx。关系只声明后者与活度平稳性的等价，不声明 φ 与 g'' 相等。",
+      "mapping_en": "Not the same object but two implementations of the same second-order/log-derivative structure: the log-pressure derivative of φ gives (Z−1)/P while g'' gives RT/(1−x)·d ln a₁/dx. The relation claims only the equivalence of the latter with activity stationarity, never φ = g''."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1_partial_molar_construction",
+      "statement_zh": "组分 1 的化学势等于右端摩尔混合 Gibbs 能的偏摩尔量 g+(1-x)g'。",
+      "statement_en": "The component-1 chemical potential equals the partial molar quantity g+(1-x)g' of the right molar Gibbs energy of mixing.",
+      "source": "Gibbs–Duhem partial-molar construction; definition `ChemRelation.componentChemicalPotential` in Definitions.lean",
+      "status": "convention",
+      "discharged_by": "Definitional: `ChemRelation.componentChemicalPotential`; no theorem depends on it as a hypothesis."
+    },
+    {
+      "id": "B2_component_potential_reduction",
+      "statement_zh": "在 (0,1) 上 g+(1-x)g' = RT ln x + W(1-x)²。",
+      "statement_en": "On (0,1), g+(1-x)g' = RT ln x + W(1-x)².",
+      "source": "REGSOL definitions `mixingGibbs`, `slope`; proved in Statements.lean",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.componentChemicalPotential_eq` (proof, no hypothesis)."
+    },
+    {
+      "id": "B3_activity_normal_form",
+      "statement_zh": "a₁=x·exp(W(1-x)²/(RT)) 为正，且 μ₁=0+RT ln a₁，即 ACT 正规形在 (0,1) 上成立。",
+      "statement_en": "a₁=x·exp(W(1-x)²/(RT)) is positive and μ₁=0+RT ln a₁, i.e. the ACT normal form holds on (0,1).",
+      "source": "ACT normal form `ACT.chemicalPotential_eq_standard_add_log_activity`; REGSOL partial molar potential; proved in Statements.lean",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.componentActivity_pos`, `ChemRelation.act_normal_form`, `ChemRelation.activityBridge`."
+    },
+    {
+      "id": "B4_shared_gas_constant",
+      "statement_zh": "两端使用同一个正气体常量：ACT 的 R 实例化为 kernel `PhysicalConstants.R`。",
+      "statement_en": "Both ends use the same positive gas constant: ACT's R is instantiated at the kernel `PhysicalConstants.R`.",
+      "source": "kernel-1.0.0 `ChemLean.Kernel.Units.PhysicalConstants.R_pos`",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.bridgePremise_sharedGasConstant`."
+    },
+    {
+      "id": "B5_standard_state_and_variable",
+      "statement_zh": "标准态取同温同压纯组分（μ₁°=0），并把 ACT 的活度分解按组成而非压力读出；只迁移正规形，不迁移逸度系数、Z 与剩余体积积分。",
+      "statement_en": "The standard state is the pure component at the same T and P (μ₁°=0), and the ACT activity decomposition is read with composition rather than pressure; only the normal form is transported, not the fugacity coefficient, Z or the residual-volume integral.",
+      "source": "ACT card non-claim ('not a universal activity rule for arbitrary condensed mixtures') + REGSOL pure-component reference state",
+      "status": "convention",
+      "discharged_by": "Interpretive convention documented in Definitions.lean (`ACTNormalForm`, `componentActivity`); its formal content is proved, the cross-phase naming is not a theorem."
+    },
+    {
+      "id": "B6_positive_molar_volume",
+      "statement_zh": "左端摩尔体积在正压力处为正（V_m>0），用于可区分性结论。",
+      "statement_en": "The left molar volume is positive at positive pressure (V_m>0), used for the distinguishability result.",
+      "source": "Relation analysis hypothesis; not assumed by the ACT artifact (only V_m=(∂μ/∂P)_T is a field)",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Kept as hypothesis `hVm : 0 < G.molarVolume P` in `ChemRelation.act_log_activity_deriv_pos`, `ChemRelation.act_no_stationary_activity` and clauses 6–7 of `ChemRelation.Result`; satisfied by `ACT.idealGasIsotherm` (V_m=1/P)."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "L1 局部可微性（正压力处 `HasDerivAt`）",
+        "right": "R1/R2 混合自由能在 (0,1) 上的可微性与二阶导（`curvature_formula`）",
+        "status": "compatible",
+        "note_zh": "两端都在开区间上用导数工作，互不冲突；本关系只在 x∈(0,1)、P>0 上取导数。",
+        "note_en": "Both ends differentiate on open intervals and do not conflict; the relation differentiates only on x∈(0,1) and P>0."
+      },
+      {
+        "left": "L2 气体常量正性 R>0（`R_pos`）",
+        "right": "R4 气体常量取自 kernel（`PhysicalConstants.R_pos`）",
+        "status": "compatible",
+        "note_zh": "同一正常量，桥 B4 直接实例化，无需附加条件。",
+        "note_en": "Same positive constant, instantiated directly by bridge B4 with no extra condition."
+      },
+      {
+        "left": "L3 标准态约定但无 P°、μ° 数值",
+        "right": "纯组分标准态（混合项规范）",
+        "status": "independent",
+        "note_zh": "两端标准态指不同物理参考（理想气体@P° 与同温同压纯组分），互不蕴含也不矛盾；本关系不比较 μ° 数值。",
+        "note_en": "The two standard states are different physical references (ideal gas at P°, pure component at the same T and P); they neither imply nor contradict each other, and the relation never compares numerical μ°."
+      },
+      {
+        "left": "A4/A7 摩尔体积与压缩因子 Z、剩余体积积分",
+        "right": "（无对应物：正规溶液不可压缩、无 V_m）",
+        "status": "no_counterpart",
+        "note_zh": "右端没有压力变量与摩尔体积，故这些量在右端没有对应物；关系不迁移它们。",
+        "note_en": "The right end has no pressure variable and no molar volume, so these quantities have no counterpart; the relation does not transport them."
+      },
+      {
+        "left": "（无对应物：纯气体无组成变量）",
+        "right": "R1 理想构型熵与组成区间 x∈(0,1)",
+        "status": "no_counterpart",
+        "note_zh": "左端没有组成自由度，右端的熵项在左端没有对应物。",
+        "note_en": "The left end has no composition degree of freedom, so the right entropy term has no counterpart there."
+      },
+      {
+        "left": "B6 V_m>0（关系分析新增）",
+        "right": "（右端无 V_m）",
+        "status": "no_counterpart",
+        "note_zh": "右端不提供摩尔体积，无法推出或反驳 V_m>0；该假设只作用于左端可区分性结论。",
+        "note_en": "The right end supplies no molar volume and can neither imply nor refute V_m>0; the assumption acts only on the left distinguishability result."
+      },
+      {
+        "left": "L3 标准态不固定数值",
+        "right": "R5 W≤0 时 T_c 记号仍定义",
+        "status": "independent",
+        "note_zh": "分属不同对象（标准态 vs 临界温度记号），互不影响。",
+        "note_en": "Different objects (standard state vs critical-temperature notation), mutually irrelevant."
+      },
+      {
+        "left": "（无 binodal 概念）",
+        "right": "R4 binodal 未形式化（开放）",
+        "status": "no_counterpart",
+        "note_zh": "本关系只涉及曲率（spinodal）判据，不触及 binodal；右端该开放项不影响结论。",
+        "note_en": "The relation touches only the curvature (spinodal) criterion, never the binodal; the open item on the right does not affect the conclusion."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "statement_zh": "在候选空间与桥 B1–B6 下，ACT 的化学势—活度正规形 μ=μ°+RT ln a 可由二元正规溶液的组分 1 偏摩尔 Gibbs 能逐字实现（μ₁=g+(1-x)g'=RT ln x+W(1-x)²，a₁=x·exp(W(1-x)²/(RT))>0，μ₁°=0），组合后得到精确恒等式 g''(x,T)=RT/(1-x)·∂ln a₁/∂x，从而旋节判据 g''=0 等价于 ACT 式活度对组成的平稳性、g''>0 等价于活度严格递增；同时两端可区分：V_m>0 的纯气体活度对压力严格递增、不可能平稳，而正规溶液在 0<T<T_c 时确有平稳活度。",
+    "statement_en": "Under the candidate space and bridges B1–B6, the ACT chemical-potential/activity normal form μ=μ°+RT ln a is realized verbatim by the component-1 partial molar Gibbs energy of a binary regular solution (μ₁=g+(1-x)g'=RT ln x+W(1-x)², a₁=x·exp(W(1-x)²/(RT))>0, μ₁°=0). Composing the two yields the exact identity g''(x,T)=RT/(1-x)·∂ln a₁/∂x, hence the spinodal criterion g''=0 is equivalent to stationarity of the ACT-style activity in composition, and g''>0 to strict increase of that activity. The two ends remain distinguishable: for a pure gas with V_m>0 the activity is strictly increasing in pressure and can never be stationary, whereas the regular solution does have stationary activity for 0<T<T_c.",
+    "summary_zh": "结论是**条件组合**而非等价。（1）左端 ACT 在 P>0 上证明 μ=μ°+RT ln a（`ACT.chemicalPotential_eq_standard_add_log_activity`），本关系把它作为一个模式 `ChemRelation.ACTNormalForm` 使用。（2）右端正规溶液的组分 1 偏摩尔 Gibbs 能 g+(1-x)g' 被证明恰等于 RT ln x+W(1-x)²（`ChemRelation.componentChemicalPotential_eq`），于是取 a₁=x·exp(W(1-x)²/(RT))、μ₁°=0 即满足同一模式（`ChemRelation.act_normal_form`、`ChemRelation.activityBridge`）。（3）组合给出 g''=RT/(1-x)·d ln a₁/dx（`ChemRelation.curvature_eq_RT_div_mul_slope`，二阶导形式 `ChemRelation.second_deriv_eq_RT_div_mul_slope` 经 `ChemLean.REGSOL.curvature_formula`），故 g''=0 ⇔ 活度平稳（`ChemRelation.curvature_eq_zero_iff_activity_stationary`）、g''>0 ⇔ 活度严格递增（`ChemRelation.curvature_pos_iff_slope_pos`）、T=T_c ⇔ 临界组成处活度平稳（`ChemRelation.critical_temperature_iff_activity_stationary` 经 `ChemLean.REGSOL.critical_temperature_exact`）。（4）可区分性：V_m>0 时纯气体 ∂ln a/∂P=V_m/(RT)>0，活度不可能平稳（`ChemRelation.act_no_stationary_activity`）；正规溶液在 W>0、0<T<T_c 时 x_± 处活度平稳（`ChemRelation.regsol_activity_stationary_exists`，经 `ChemLean.REGSOL.spinodal_pair`）。因此两端不可互换：ACT 的逸度系数、Z、剩余体积积分都不迁移；只有正规形与曲率—活度恒等式属于本关系。具体见证：R=W=1、T=3/8、x=3/4 时 g''=0、d ln a₁/dx=0、a₁=(3/4)e^{1/6}>0；T=1、x=1/2 时 g''=2、斜率=1；`ACT.idealGasIsotherm` 在 P=2 处 ∂ln a/∂P=1/2>0。",
+    "summary_en": "The conclusion is a **conditional composition**, not an equivalence. (1) The left end ACT proves μ=μ°+RT ln a on P>0 (`ACT.chemicalPotential_eq_standard_add_log_activity`), used here as the schema `ChemRelation.ACTNormalForm`. (2) The right component-1 partial molar Gibbs energy g+(1-x)g' is proved to equal RT ln x+W(1-x)² (`ChemRelation.componentChemicalPotential_eq`), so a₁=x·exp(W(1-x)²/(RT)) with μ₁°=0 satisfies the same schema (`ChemRelation.act_normal_form`, `ChemRelation.activityBridge`). (3) The composition gives g''=RT/(1-x)·d ln a₁/dx (`ChemRelation.curvature_eq_RT_div_mul_slope`; second-derivative form `ChemRelation.second_deriv_eq_RT_div_mul_slope` via `ChemLean.REGSOL.curvature_formula`), hence g''=0 ⇔ stationary activity (`ChemRelation.curvature_eq_zero_iff_activity_stationary`), g''>0 ⇔ strictly increasing activity (`ChemRelation.curvature_pos_iff_slope_pos`), and T=T_c ⇔ stationary activity at the critical composition (`ChemRelation.critical_temperature_iff_activity_stationary` via `ChemLean.REGSOL.critical_temperature_exact`). (4) Distinguishability: with V_m>0 a pure gas has ∂ln a/∂P=V_m/(RT)>0, so its activity can never be stationary (`ChemRelation.act_no_stationary_activity`), while the regular solution has stationary activity at x_± for W>0 and 0<T<T_c (`ChemRelation.regsol_activity_stationary_exists` via `ChemLean.REGSOL.spinodal_pair`). The two ends are therefore not interchangeable: the ACT fugacity coefficient, Z and residual-volume integral are not transported; only the normal form and the curvature–activity identity belong to the relation. Concrete witnesses: R=W=1, T=3/8, x=3/4 gives g''=0, d ln a₁/dx=0, a₁=(3/4)e^{1/6}>0; T=1, x=1/2 gives g''=2 and slope 1; `ACT.idealGasIsotherm` at P=2 has ∂ln a/∂P=1/2>0.",
+    "assumptions_zh": [
+      "T>0 固定；左端 P>0，右端 x∈(0,1)",
+      "两端共享 kernel-1.0.0 的正气体常量 R",
+      "右端为一参数对称 Margules 模型（W 与组成、温度无关）",
+      "桥 B1 的偏摩尔构造（定义性）",
+      "桥 B5 的标准态与自变量约定（只迁移正规形）",
+      "桥 B6 的 V_m>0（仅用于可区分性）"
+    ],
+    "assumptions_en": [
+      "Fixed T>0; P>0 on the left, x∈(0,1) on the right",
+      "Both ends share the kernel-1.0.0 positive gas constant R",
+      "Right end is the one-parameter symmetric Margules model (W independent of composition and temperature)",
+      "Bridge B1 partial-molar construction (definitional)",
+      "Bridge B5 standard-state and independent-variable convention (only the normal form is transported)",
+      "Bridge B6 V_m>0 (used only for distinguishability)"
+    ],
+    "witness": {
+      "spinodal": {
+        "model": "R=W=1 (ChemLean.REGSOL.unitModel)",
+        "T": "3/8",
+        "x": "3/4",
+        "values": "g''=0, d ln a₁/dx=0, a₁=(3/4)·exp(1/6)>0",
+        "declaration": "ChemRelation.witness_spinodal_stationary"
+      },
+      "stable": {
+        "model": "R=W=1 (ChemLean.REGSOL.unitModel)",
+        "T": "1",
+        "x": "1/2",
+        "values": "g''=2>0, d ln a₁/dx=1>0",
+        "declaration": "ChemRelation.witness_stable_increasing"
+      },
+      "gas": {
+        "model": "ACT.idealGasIsotherm (R=T=1, f=P, V_m=1/P)",
+        "P": "2",
+        "values": "∂ln a/∂P=1/2>0",
+        "declaration": "ChemRelation.witness_act_activity_increasing"
+      }
+    },
+    "witnesses": [
+      "ChemRelation.witness_spinodal_stationary",
+      "ChemRelation.witness_stable_increasing",
+      "ChemRelation.witness_act_activity_increasing"
+    ],
+    "assumptions_used": [
+      "Fixed T>0; P>0 on the left (ACT) and x∈(0,1) on the right (REGSOL).",
+      "Both ends share the kernel-1.0.0 positive molar gas constant R (ACT field `R_pos`, kernel `PhysicalConstants.R_pos`).",
+      "The right end is the one-parameter symmetric Margules model: W constant in composition and temperature.",
+      "Bridge B1: component chemical potential = partial molar Gibbs energy g+(1-x)g' (Gibbs–Duhem construction, definitional).",
+      "Bridge B3: activity a₁=x·exp(W(1-x)²/(RT)) solved from the normal form, with μ₁°=0.",
+      "Bridge B5: pure-component standard state and composition as independent variable; only the normal form is transported.",
+      "Bridge B6: V_m>0, used only for the distinguishability clauses.",
+      "`IntervalIntegrable`-type convergence conditions are not needed: the relation uses no residual-volume integral."
+    ]
+  },
+  "limitations": {
+    "zh": [
+      "本关系不形式化公切线 binodal、共存组成或相图，故不涉及两相共存。",
+      "不把 ACT 的逸度系数 φ、压缩因子 Z、剩余体积积分迁移到正规溶液。",
+      "不比较两端标准化学势的数值，也不固定 P° 的数值。",
+      "可区分性结论依赖关系分析新增假设 V_m>0（桥 B6）。"
+    ],
+    "en": [
+      "The relation does not formalize the common-tangent binodal, coexistence compositions or phase diagrams, so two-phase coexistence is out of scope.",
+      "The ACT fugacity coefficient φ, compression factor Z and residual-volume integral are not transported to the regular solution.",
+      "Numerical standard chemical potentials are not compared and P° is not fixed numerically.",
+      "The distinguishability result relies on the relation-analysis hypothesis V_m>0 (bridge B6)."
+    ]
+  },
+  "review_notes": {
+    "zh": "主声明 `ChemRelation.Result` 由 10 个子句合取而成：ACT 正规形实例、桥结构非空、曲率—活度恒等式（一阶与二阶导形式）、临界温度判据、旋节⇔平稳、稳定⇔递增、左端严格递增、左端排除点、右端存在性。所有子句均无 sorry，公理审计仅 propext / Classical.choice / Quot.sound。 两端工件均为 kernel-1.0.0（lean-4.36.0-mathlib-v4.36.0），本关系在同一 kernel 上编译，无需跨版本 bridge。",
+    "en": "The main declaration `ChemRelation.Result` is a conjunction of ten clauses: the ACT normal-form instance, non-emptiness of the bridge structure, the curvature–activity identity (first- and second-derivative forms), the critical-temperature criterion, spinodal ⇔ stationarity, stability ⇔ increase, strict increase on the left, the left exclusion point, and existence on the right. Every clause is proved without admitted goals; the axiom audit lists only propext / Classical.choice / Quot.sound. Both artifacts target kernel-1.0.0 (lean-4.36.0-mathlib-v4.36.0); the relation compiles on the same kernel and needs no cross-version bridge."
+  }
+}
