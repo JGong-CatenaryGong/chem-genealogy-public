@@ -1,0 +1,278 @@
+{
+  "discipline_version": "v2",
+  "premise_gaps": [
+    {
+      "id": "B1",
+      "category": "definition",
+      "description_zh": "桥前提 B1 使右侧理想蒸气对数化学势与左侧活度模型对齐；由 `ChemRelation.bridge_vaporActivity` 与 `gibbsActivityOfKelvin` 在 Lean 中证出，未留作假设。",
+      "description_en": "Bridge premise B1 aligns the right ideal-vapor logarithmic chemical potential with the left activity model; it is proved in Lean by `ChemRelation.bridge_vaporActivity` and `gibbsActivityOfKelvin`, not left as an assumption.",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "resolution": "resolved",
+      "source": "relation analysis"
+    },
+    {
+      "id": "B2",
+      "category": "convention",
+      "description_zh": "桥前提 B2 采用单组分平面零过剩分割面约定并把右侧常值 γ 表示为左侧常值表面张力函数；`ChemRelation.bridge_planarZeroExcess` 证出构造界面的 Γ_0=0 与 isotherm 字段。",
+      "description_en": "Bridge premise B2 adopts the single-component planar zero-excess dividing-surface convention and represents the right constant γ as the left constant surface-tension function; `ChemRelation.bridge_planarZeroExcess` verifies Γ_0=0 and the isotherm field of the constructed interface.",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "resolution": "resolved",
+      "source": "relation analysis"
+    },
+    {
+      "id": "L-gap-differentiability",
+      "category": "model_assumption",
+      "description_zh": "继承自左侧形式化：卡片使用微分记号 -dγ=Σ Γ_i dμ_i，但未显式声明 γ 在平衡态沿每个化学势方向可微；工件以 `PlanarInterface.isotherm` 的 `HasDerivAt` 显式承载。",
+      "description_en": "Inherited from the left formalization: the card uses the differential notation -dγ=Σ Γ_i dμ_i but does not explicitly state differentiability of γ along every chemical-potential direction; the artifact carries this explicitly as `HasDerivAt` in `PlanarInterface.isotherm`.",
+      "affected_results": [
+        "GIBBSADS.activity_log_derivative",
+        "GIBBSADS.partial_deriv_eq_neg_excess"
+      ],
+      "resolution": "conditional",
+      "source": "left theory TH-000181 submission sub_be2c32c9cc22f29f81f34cf0"
+    },
+    {
+      "id": "L-gap-positivity",
+      "category": "model_assumption",
+      "description_zh": "继承自左侧形式化：卡片隐含使用正参数 R,T,P,A,a_i,K_i,C_i（用于除法、对数、定义 Γ_i）；Lean 结构字段显式要求这些正性。",
+      "description_en": "Inherited from the left formalization: the card implicitly uses positive R,T,P,A,a_i,K_i,C_i (for division, logarithms, and defining Γ_i); Lean structure fields require these positivity conditions explicitly.",
+      "affected_results": [
+        "GIBBSADS.gibbs_adsorption_derivative"
+      ],
+      "resolution": "conditional",
+      "source": "left theory TH-000181 submission sub_be2c32c9cc22f29f81f34cf0"
+    },
+    {
+      "id": "R-gap-constitutive",
+      "category": "model_assumption",
+      "description_zh": "继承自右侧形式化：理想蒸气对数化学势与不可压缩液体线性化学势的积分形式由工件定义 `chemicalPotentialVapor`、`chemicalPotentialLiquid` 固定，卡片未写出积分步骤。",
+      "description_en": "Inherited from the right formalization: the integrated logarithmic ideal-vapor and linear incompressible-liquid chemical potentials are fixed by the artifact definitions `chemicalPotentialVapor` and `chemicalPotentialLiquid`; the card does not write the integration steps.",
+      "affected_results": [
+        "Kelvin.kelvin_equation",
+        "Kelvin.chemicalPotentialVapor"
+      ],
+      "resolution": "resolved",
+      "source": "right theory TH-000182 submission sub_dd7da95c737febbade9b5bea"
+    },
+    {
+      "id": "R-gap-scope",
+      "category": "applicability",
+      "description_zh": "继承自右侧形式化：宏观毛细、恒定 γ 与 Vm、纯液体无溶质；曲率依赖表面张力、溶质、分离压力与分子尺度修正均在模型类之外。",
+      "description_en": "Inherited from the right formalization: macroscopic capillarity with constant γ and Vm, pure liquid without solutes; curvature-dependent surface tension, solutes, disjoining pressure, and molecular-scale corrections lie outside the model class.",
+      "affected_results": [
+        "Kelvin.kelvin_equation",
+        "Kelvin.kelvin_kappa_neg"
+      ],
+      "resolution": "conditional",
+      "source": "right theory TH-000182 submission sub_dd7da95c737febbade9b5bea"
+    },
+    {
+      "id": "G-composition-scope",
+      "category": "applicability",
+      "description_zh": "本条件组合只覆盖单组分纯平面参考扇区（ι=Fin 1、Γ=0、γ 恒定）；左右接口均未形式化曲率依赖表面张力、多组分吸附与曲液面耦合、连续谱/界面积分，因此超出该扇区的定量关系未在此建立。",
+      "description_en": "This conditional composition covers only the single-component pure planar-reference sector (ι=Fin 1, Γ=0, constant γ); neither interface formalizes curvature-dependent surface tension, multicomponent adsorption–curvature coupling, or spectral/interface integrals, so quantitative relations beyond this sector are not established here.",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "resolution": "open",
+      "source": "relation analysis"
+    }
+  ],
+  "candidate_space": {
+    "description": "候选空间限定为双方已接受接口直接合成的单组分纯液-气界面扇区：右侧 KelvinModel 提供纯不可压缩液滴/理想蒸气在平面参考态 (p∞, μ0, γ, Vm, R, T>0) 下的本构化学势与 Laplace/Kelvin 关系；左侧 GIBBSADS 提供平面平衡 Gibbs 分割面界面的表面张力函数 γ(μ)、表面过剩 Γ_i=n_i^σ/A、方向微分 -dγ=Σ Γ_i dμ_i 以及活度对数律 μ_i=μ_i°+RT ln a_i。候选关系形式包括：理想蒸气对数化学势与左侧活度模型的对齐、平面参考表面张力常数的嵌入、单组分零过剩分割面约定，以及由两端主定理合成的条件组合。 The candidate space is restricted to the single-component pure liquid–vapor interface sector obtained by directly combining the two accepted interfaces: the right `KelvinModel` supplies the pure incompressible-droplet / ideal-vapor constitutive chemical potentials and Laplace/Kelvin relations at the planar reference state (p∞, μ0, γ, Vm, R, T>0); the left `GIBBSADS` supplies the planar equilibrium Gibbs dividing-surface interface with surface-tension function γ(μ), surface excess Γ_i=n_i^σ/A, directional differential -dγ=Σ Γ_i dμ_i, and activity logarithmic law μ_i=μ_i°+RT ln a_i. Candidate relation forms include alignment of the ideal-vapor logarithmic chemical potential with the left activity model, embedding of the constant planar reference surface tension, a single-component zero-excess dividing-surface convention, and conditional composition of the two main theorem chains.",
+    "description_zh": "候选空间限定为双方已接受接口直接合成的单组分纯液-气界面扇区：右侧 KelvinModel 提供纯不可压缩液滴/理想蒸气在平面参考态 (p∞, μ0, γ, Vm, R, T>0) 下的本构化学势与 Laplace/Kelvin 关系；左侧 GIBBSADS 提供平面平衡 Gibbs 分割面界面的表面张力函数 γ(μ)、表面过剩 Γ_i=n_i^σ/A、方向微分 -dγ=Σ Γ_i dμ_i 以及活度对数律 μ_i=μ_i°+RT ln a_i。候选关系形式包括：理想蒸气对数化学势与左侧活度模型的对齐、平面参考表面张力常数的嵌入、单组分零过剩分割面约定，以及由两端主定理合成的条件组合。",
+    "description_en": "The candidate space is restricted to the single-component pure liquid–vapor interface sector obtained by directly combining the two accepted interfaces: the right `KelvinModel` supplies the pure incompressible-droplet / ideal-vapor constitutive chemical potentials and Laplace/Kelvin relations at the planar reference state (p∞, μ0, γ, Vm, R, T>0); the left `GIBBSADS` supplies the planar equilibrium Gibbs dividing-surface interface with surface-tension function γ(μ), surface excess Γ_i=n_i^σ/A, directional differential -dγ=Σ Γ_i dμ_i, and activity logarithmic law μ_i=μ_i°+RT ln a_i. Candidate relation forms include alignment of the ideal-vapor logarithmic chemical potential with the left activity model, embedding of the constant planar reference surface tension, a single-component zero-excess dividing-surface convention, and conditional composition of the two main theorem chains.",
+    "assumptions_zh": [
+      "右侧：单一纯液体（无溶质）球形液滴 r>0，温度 T>0，表面张力 γ>0 且恒定，摩尔体积 Vm>0 恒定，平面饱和蒸气压 p∞>0，参考化学势 μ0 任意；气体常数 R>0 来自共享内核 `PhysicalConstants`。",
+      "右侧：理想蒸气化学势 `Kelvin.chemicalPotentialVapor M p = M.mu0 + M.constants.R * M.T * Real.log (p / M.pInf)`，不可压缩液体化学势 `Kelvin.chemicalPotentialLiquid M P = M.mu0 + M.Vm * (P - M.pInf)`，液滴平衡条件 `Kelvin.DropletEquilibrium M r p`。",
+      "左侧：平面平衡 Gibbs 分割面模型，固定温度 T 与压力 P，固定分割面；表面张力函数 γ 在平衡态沿所有化学势方向满足 `GIBBSADS.HasGibbsAdsorptionDifferential`（`PlanarInterface.isotherm`）。",
+      "左侧：活度模型 `GIBBSADS.ActivityModel` 给出 μ_i = μ_i° + R T ln a_i（a_i>0）；表面过剩 `PlanarInterface.excess i = n_i^σ / area`；参数正性 R,T,P,area,a_i,K_i,C_i>0。",
+      "桥接限定：单物种指标取 `Fin 1`；将 Kelvin 理想蒸气化学势在压力 p 处实例化为左侧活度模型（μ°=M.mu0，a=p/p∞）；平面表面张力取常量函数 `fun _ => M.gamma`，采用零溶剂/零表面过剩分割面约定 Γ=0，使左侧 Gibbs 微分在构造界面上可证成立。"
+    ],
+    "assumptions_en": [
+      "Right: a single pure liquid (no solutes) spherical droplet with r>0, T>0, constant γ>0, constant Vm>0, planar saturation pressure p∞>0, arbitrary reference chemical potential μ0; gas constant R>0 from shared-kernel `PhysicalConstants`.",
+      "Right: ideal-vapor chemical potential `Kelvin.chemicalPotentialVapor M p = M.mu0 + M.constants.R * M.T * Real.log (p / M.pInf)`, incompressible-liquid chemical potential `Kelvin.chemicalPotentialLiquid M P = M.mu0 + M.Vm * (P - M.pInf)`, and droplet equilibrium `Kelvin.DropletEquilibrium M r p`.",
+      "Left: planar equilibrium Gibbs dividing-surface model with fixed T, pressure P, and fixed dividing surface; surface-tension function γ satisfies `GIBBSADS.HasGibbsAdsorptionDifferential` along every chemical-potential direction (`PlanarInterface.isotherm`).",
+      "Left: `GIBBSADS.ActivityModel` gives μ_i = μ_i° + R T ln a_i (a_i>0); surface excess `PlanarInterface.excess i = n_i^σ / area`; positivity R,T,P,area,a_i,K_i,C_i>0.",
+      "Bridge restriction: species index is `Fin 1`; the Kelvin ideal-vapor chemical potential at pressure p is instantiated as a left activity model (μ°=M.mu0, a=p/p∞); the planar surface tension is the constant function `fun _ => M.gamma` with the zero-excess dividing-surface convention Γ=0, making the left Gibbs differential provable on the constructed interface."
+    ],
+    "exclusions_zh": [
+      "不声称左右两个完整理论模型等价：左侧可有多物种、双组分零溶剂过剩及理想稀溶质浓度分支，右侧明确排除溶质、曲率依赖表面张力、分离压力与分子尺度修正。",
+      "不把左侧的溶质浓度对数导数分支（`GIBBSADS.DiluteConcentrationModel`）与 Kelvin 纯液体模型强行对齐；该分支在合成中未使用。",
+      "不引入任何一侧未定义的新物理桥前提，如曲率依赖 γ(κ,μ)、表面过剩与曲率耦合项、或非理想蒸气逸度系数；合成只在单组分纯平面参考扇区进行。",
+      "不以共享符号 `γ`、`R`、`T`、`μ` 直接断言模型等价；所有桥接均由显式构造 `gibbsPlanarOfKelvin`、`gibbsActivityOfKelvin` 与桥前提 B1/B2 承担。"
+    ],
+    "exclusions_en": [
+      "No claim of equivalence of the two full models: the left allows multiple species, a binary zero-solvent-excess convention, and an ideal-dilute-solute concentration branch, while the right explicitly excludes solutes, curvature-dependent surface tension, disjoining pressure, and molecular-scale corrections.",
+      "The left solute concentration-log derivative branch (`GIBBSADS.DiluteConcentrationModel`) is not forced to align with the pure-liquid Kelvin model; it is unused in the composition.",
+      "No new physical bridge premise absent from either side is introduced, such as curvature-dependent γ(κ,μ), surface-excess–curvature coupling, or non-ideal fugacity coefficients; the composition stays in the single-component pure planar-reference sector.",
+      "Shared symbols `γ`, `R`, `T`, `μ` are not taken to assert model equivalence; every bridge is carried explicitly by the constructions `gibbsPlanarOfKelvin`, `gibbsActivityOfKelvin`, and bridge premises B1/B2."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "GIBBSADS.ActivityModel.mu_eq 与 GIBBSADS.PlanarInterface.mu（μ_i = μ_i° + R T ln a_i）",
+      "right": "Kelvin.chemicalPotentialVapor（μ_v(p) = μ0 + R T ln(p/p∞)）",
+      "mapping_zh": "取单物种指标 `Fin 1`、`muStd = fun _ => M.mu0`、`activity = fun _ => p / M.pInf`（p>0），则左侧活度模型 `ChemRelation.gibbsActivityOfKelvin` 的 `mu_eq` 与右侧 `Kelvin.chemicalPotentialVapor` 的定义逐字一致；桥前提 B1 由 `ChemRelation.bridge_vaporActivity` 证明。",
+      "mapping_en": "With single-species index `Fin 1`, `muStd = fun _ => M.mu0`, and `activity = fun _ => p / M.pInf` (p>0), the left activity-model equation `mu_eq` of `ChemRelation.gibbsActivityOfKelvin` agrees definitionally with the right `Kelvin.chemicalPotentialVapor`; bridge premise B1 is proved by `ChemRelation.bridge_vaporActivity`."
+    },
+    {
+      "left": "GIBBSADS.PlanarInterface.gamma : (ι → ℝ) → ℝ 与 GIBBSADS.PlanarInterface.excess",
+      "right": "Kelvin.KelvinModel.gamma : ℝ（恒定平面表面张力）与 Kelvin.chemicalPotentialLiquid",
+      "mapping_zh": "在构造的平面单组分界面 `ChemRelation.gibbsPlanarOfKelvin` 上取 `gamma = fun _ => M.gamma`、`nSigma = 0`、`area = 1`，故表面过剩 `Γ_0 = 0`（零过剩分割面约定），左侧 Gibbs 方向微分 `-dγ = Γ dμ` 退化为 `0 = 0` 并由 `ChemRelation.bridge_planarZeroExcess` 证明；R、T、p 分别取 `M.constants.R`、`M.T`、`M.pInf`。",
+      "mapping_en": "On the constructed planar single-component interface `ChemRelation.gibbsPlanarOfKelvin`, set `gamma = fun _ => M.gamma`, `nSigma = 0`, `area = 1`, so the surface excess is `Γ_0 = 0` (zero-excess dividing-surface convention); the left Gibbs directional differential `-dγ = Γ dμ` reduces to `0 = 0`, discharged by `ChemRelation.bridge_planarZeroExcess`; R, T, p are taken as `M.constants.R`, `M.T`, `M.pInf`."
+    },
+    {
+      "left": "GIBBSADS.logActivitySlice / activityLogSlope",
+      "right": "Kelvin.chemicalPotentialVapor 的对数变量 Real.log (p / M.pInf)",
+      "mapping_zh": "构造模型的活度坐标 `a = p/p∞`，故左侧对数活度切片变量 `Real.log a` 等于右侧 Kelvin 对数压力比 `Real.log(p/p∞)`；由 `ChemRelation.activity_log_eq_kelvin_log` 与右侧 `Kelvin.kelvin_equation` 得 `Real.log a = kelvinExponent M r`。左侧零过剩界面的对数活度斜率为 0（`ChemRelation.activityLogSlope_zero_of_kelvin`）。",
+      "mapping_en": "The constructed activity coordinate is `a = p/p∞`, so the left logarithmic activity slice variable `Real.log a` equals the right Kelvin log-pressure ratio `Real.log(p/p∞)`; `ChemRelation.activity_log_eq_kelvin_log` together with right `Kelvin.kelvin_equation` yields `Real.log a = kelvinExponent M r`. The left log-activity slope of the zero-excess interface is 0 (`ChemRelation.activityLogSlope_zero_of_kelvin`)."
+    },
+    {
+      "left": "GIBBSADS.DiluteConcentrationModel / concentrationLogSlope / 二元表面过剩 Γ_solute",
+      "right": "Kelvin.KelvinModel（纯液体，无溶质、无曲率依赖 γ）",
+      "mapping_zh": "无对应项，且不纳入本合成：右侧卡片明确排除溶质与多组分；左侧二元见证 `GIBBSADS.linearInterface 2` 的溶质过剩为 2，而合成界面过剩为 0（`ChemRelation.exclusion_binary_solute_outside_bridge` 给出边界/排除见证）。",
+      "mapping_en": "No counterpart and excluded from this composition: the right card explicitly excludes solutes and multiple components; the left binary witness `GIBBSADS.linearInterface 2` has solute excess 2, while the composed interface has excess 0 (`ChemRelation.exclusion_binary_solute_outside_bridge` supplies the boundary/exclusion witness)."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_zh": "理想蒸气对数化学势对齐：对任意 KelvinModel M 与 p>0，右侧 `Kelvin.chemicalPotentialVapor M p` 等于 `M.mu0 + M.constants.R * M.T * Real.log (p / M.pInf)`，即左侧活度模型在对单物种 `Fin 1`、`μ°=M.mu0`、`a=p/p∞` 时的 `μ = μ° + RT ln a` 形式。",
+      "statement_en": "Ideal-vapor logarithmic chemical potential alignment: for any KelvinModel M and p>0, the right `Kelvin.chemicalPotentialVapor M p` equals `M.mu0 + M.constants.R * M.T * Real.log (p / M.pInf)`, which is the left activity-model form `μ = μ° + RT ln a` on the single species `Fin 1` with `μ°=M.mu0` and `a=p/p∞`.",
+      "source": "Independent relation analysis: compares the constitutive definitions `Kelvin.chemicalPotentialVapor` (TH-000182) and `GIBBSADS.ActivityModel.mu_eq` (TH-000181); both are card-level logarithmic chemical-potential laws.",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.bridge_vaporActivity` (proof by definitional unfolding) and the explicit construction `ChemRelation.gibbsActivityOfKelvin`; used in `ChemRelation.Result`."
+    },
+    {
+      "id": "B2",
+      "statement_zh": "平面零过剩界面嵌入约定：对任意 KelvinModel M 与 p>0，构造单组分平面界面 `ChemRelation.gibbsPlanarOfKelvin M p hp`，取 R=M.constants.R、T=M.T、P=M.pInf、area=1、dividingSurface=0、nSigma=0、gamma(μ)=M.gamma 为常值函数、mu=M 的理想蒸气化学势；采用零表面过剩分割面约定 Γ_0=0，使左侧 Gibbs 吸附微分 `-dγ=Σ Γ_i dμ_i` 在构造界面上成立。",
+      "statement_en": "Planar zero-excess interface embedding convention: for any KelvinModel M and p>0, construct the single-component planar interface `ChemRelation.gibbsPlanarOfKelvin M p hp` with R=M.constants.R, T=M.T, P=M.pInf, area=1, dividingSurface=0, nSigma=0, gamma(μ)=M.gamma constant, and mu equal to M's ideal-vapor chemical potential; the zero-surface-excess dividing-surface convention Γ_0=0 makes the left Gibbs adsorption differential `-dγ=Σ Γ_i dμ_i` hold on the constructed interface.",
+      "source": "Independent relation analysis: identifies the right constant planar surface tension with a left constant surface-tension function and selects the zero-excess dividing-surface convention for a single pure component; combines right card A1/A2/A4 with left card A1/A2/A6 conventions.",
+      "status": "convention",
+      "discharged_by": "`ChemRelation.bridge_planarZeroExcess` proves the constructed interface has Γ_0=0, γ=M.gamma and mu=chemicalPotentialVapor; its Gibbs `isotherm` field is filled by construction in `ChemRelation.gibbsPlanarOfKelvin`."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "A1 平面平衡界面、固定 T 与固定分割面",
+        "right": "A1 纯液体球形液滴 r>0；A4 恒定 γ>0；A5 T>0",
+        "status": "conditional",
+        "note_zh": "左侧严格平面，右侧是曲率 κ=2/r 的球形液滴；只有取右侧平面参考态（κ=0, p=p∞, r→∞）并与单组分零过剩界面结合时才兼容，条件组合即在该平面参考扇区成立。",
+        "note_en": "The left is strictly planar while the right is a curved spherical droplet with κ=2/r; they are jointly compatible only at the right planar reference state (κ=0, p=p∞, r→∞) combined with the single-component zero-excess interface, which is the sector used by the composition."
+      },
+      {
+        "left": "A2 Gibbs 吸附微分 -dγ=Σ Γ_i dμ_i",
+        "right": "A4 表面张力 γ 恒定（与曲率、压力无关）",
+        "status": "conditional",
+        "note_zh": "右侧常值 γ 与左侧 Gibbs 微分只在该单组分分割面取零表面过剩 Γ=0 的约定下同时成立；桥前提 B2 显式承担该约定，合成中 `isotherm` 对常值 γ 与 Γ=0 成立。",
+        "note_en": "Right constant γ and left Gibbs differential hold together only under the single-component zero-surface-excess convention Γ=0; bridge premise B2 carries this convention explicitly, and the constructed `isotherm` holds for constant γ with Γ=0."
+      },
+      {
+        "left": "A3 表面过剩 Γ_i = n_i^σ/A",
+        "right": "右侧无表面过剩/吸附量定义",
+        "status": "no_counterpart",
+        "note_zh": "右侧 Kelvin 模型只涉及纯液体与蒸气两相化学势，不定义表面过剩；合成中取 n_i^σ=0 得到 Γ=0，不引入额外吸附物理。",
+        "note_en": "The right Kelvin model only concerns pure liquid/vapor chemical potentials and defines no surface excess; the composition sets n_i^σ=0 giving Γ=0 without introducing extra adsorption physics."
+      },
+      {
+        "left": "A4 μ_i = μ_i° + RT ln a_i（a_i>0）",
+        "right": "A3 理想蒸气 μ_v(p) = μ0 + RT ln(p/p∞)（A8 积分形式）",
+        "status": "conditional",
+        "note_zh": "取 ι=Fin 1、μ_i°=M.mu0、a=p/p∞（p>0, p∞>0）时两式逐字一致，由桥 B1 `bridge_vaporActivity` 证出；对多组分或非理想活度系数不成立。",
+        "note_en": "With ι=Fin 1, μ_i°=M.mu0, and a=p/p∞ (p>0, p∞>0) the two forms coincide definitionally, proved by bridge B1 `bridge_vaporActivity`; it does not extend to multiple species or non-ideal activity coefficients."
+      },
+      {
+        "left": "A5 理想稀溶质 a_i=K_i C_i（浓度对数分支）",
+        "right": "A1 纯液体无溶质；A10 宏观毛细排除溶质",
+        "status": "incompatible",
+        "note_zh": "左侧二元/溶质浓度模型与右侧明确排除溶质的纯液体模型不能用于同一物理体系；合成不使用该分支，排除见证见 `ChemRelation.exclusion_binary_solute_outside_bridge`。",
+        "note_en": "The left binary/solute concentration model and the right pure-liquid model that explicitly excludes solutes cannot describe the same physical system; the composition avoids this branch, with exclusion witness `ChemRelation.exclusion_binary_solute_outside_bridge`."
+      },
+      {
+        "left": "A6 固定分割面与二元零溶剂过剩约定",
+        "right": "右侧无分割面/相对过剩约定",
+        "status": "no_counterpart",
+        "note_zh": "右侧没有分割面变量；合成在单组分界面采用零过剩分割面约定（Γ=0），这是桥 B2 的约定选择而非右侧卡片前提。",
+        "note_en": "The right has no dividing-surface variable; the composition uses a zero-excess dividing-surface convention (Γ=0) on the single-component interface, which is the convention choice in bridge B2 rather than a right-card premise."
+      },
+      {
+        "left": "A7 γ 沿所有化学势方向可微（HasDerivAt）",
+        "right": "A4 γ 为常值标量（自动可微）",
+        "status": "compatible",
+        "note_zh": "构造界面取 γ(μ)=M.gamma 为常值函数，常值函数沿任意方向可微且导数为 0，满足左侧 `HasDerivAt` 要求。",
+        "note_en": "The constructed interface takes γ(μ)=M.gamma constant; a constant function is differentiable in every direction with derivative 0, satisfying the left `HasDerivAt` requirement."
+      },
+      {
+        "left": "A8 R,T,P,area,a_i,K_i,C_i > 0",
+        "right": "A5 T>0,R>0；A4 γ>0；A2 Vm>0；p∞>0",
+        "status": "compatible",
+        "note_zh": "共同的正性前提可同时成立：构造界面取 R=M.constants.R>0、T=M.T>0、P=M.pInf>0、area=1>0、a=p/p∞>0。",
+        "note_en": "Shared positivity assumptions hold simultaneously: the constructed interface takes R=M.constants.R>0, T=M.T>0, P=M.pInf>0, area=1>0, a=p/p∞>0."
+      },
+      {
+        "left": "A9 μ_i° 为任意固定参考偏移",
+        "right": "A7 平面参考态 μ0（液气共同化学势）；A3 理想蒸气参考 p∞",
+        "status": "compatible",
+        "note_zh": "两侧均把标准/参考化学势作为任意固定偏移，不固定数值参考态；桥 B1 取 μ°=M.mu0。",
+        "note_en": "Both sides treat the standard/reference chemical potential as an arbitrary fixed offset without numerical reference-state values; bridge B1 sets μ°=M.mu0."
+      },
+      {
+        "left": "A2/A7 单平衡态 μ 向量与方向微分",
+        "right": "A2/A9 不可压缩液体线性化学势 μ_l(P)=μ0+Vm(P-p∞)",
+        "status": "no_counterpart",
+        "note_zh": "右侧液体化学势依赖压力（Laplace 压力 2γ/r/γκ），左侧只有一个固定平衡态及压力参数 P，不含压力依赖的化学势本构；该压力项未传入左侧 Gibbs 微分。",
+        "note_en": "The right liquid chemical potential depends on pressure (Laplace pressure 2γ/r or γκ), whereas the left has only one fixed equilibrium state and a pressure parameter P, with no pressure-dependent chemical-potential constitutive law; that pressure term is not fed into the left Gibbs differential."
+      },
+      {
+        "left": "A1/A6 平面几何与固定分割面",
+        "right": "A6 Laplace 压力 2γ/r；A10 宏观毛细；A11 有符号曲率 κ",
+        "status": "conditional",
+        "note_zh": "右侧曲率项在平面极限 κ=0/r→∞ 时退化为 `kelvin_kappa_zero` 与 `planar_coexistence`（`boundary_planar_reference`），与左侧平面模型在参考态兼容；有限曲率超出左侧平面模型。",
+        "note_en": "The right curvature term reduces at the planar limit κ=0/r→∞ to `kelvin_kappa_zero` and `planar_coexistence` (`boundary_planar_reference`), compatible with the left planar model at the reference state; finite curvature lies outside the left planar model."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "summary": "在声明的单组分纯平面参考候选空间内，左右两理论形成严格可证明的条件组合（`conditionalComposition`）。主定理 `ChemRelation.Result` 证明：对任意 `Kelvin.KelvinModel M`、`r>0`、`p>0` 且满足液滴平衡 `Kelvin.DropletEquilibrium M r p`，右侧 Kelvin 方程给出 $\\log(p/p_\\infty)=2\\gamma V_m/(rRT)$、$p=p_\\infty\\exp(2\\gamma V_m/(rRT))$ 与 $p_\\infty<p$（经 `Kelvin.kelvin_equation`）；同时右侧理想蒸气化学势可实例化为左侧单组分平面零过剩界面的活度模型 `ChemRelation.gibbsActivityOfKelvin`（活度 $a=p/p_\\infty$、标准偏移 $\\mu^\\circ=\\mu_0$），使左侧 Gibbs 吸附对数导数框架 `GIBBSADS.activity_log_derivative` 在该构造界面上成立（表面过剩 $\\Gamma_0=0$，对数活度斜率 $0$），并且左侧活度对数坐标恰好等于 Kelvin 指数：$\\log a=\\log(p/p_\\infty)=\\kappa_{\\mathrm{Kelvin}}$。桥前提 B1（对数化学势对齐，`bridge_vaporActivity`）已证；B2（平面零过剩分割面与常值 γ 嵌入，`bridge_planarZeroExcess`）为显式约定的构造嵌入。非空具体见证 `ChemRelation.witness_composed_kelvin_gibbs` 在右侧 `Kelvin.witnessModel`、$r=1$、$p=e^2$ 上取到全部结论（指数 2，活度斜率 0，活度对数 2）。该组合不声称两完整模型等价：左侧的二元/溶质浓度分支与右侧纯液体排除溶质不兼容（`exclusion_binary_solute_outside_bridge` 显示二元溶质过剩 2 与合成界面过剩 0 的边界），曲率依赖表面张力与多组分吸附也未形式化。 Within the declared single-component pure planar-reference candidate space, the two theories form a strictly provable conditional composition (`conditionalComposition`). The main theorem `ChemRelation.Result` proves: for any `Kelvin.KelvinModel M`, `r>0`, `p>0` satisfying droplet equilibrium `Kelvin.DropletEquilibrium M r p`, the right Kelvin equation yields $\\log(p/p_\\infty)=2\\gamma V_m/(rRT)$, $p=p_\\infty\\exp(2\\gamma V_m/(rRT))$, and $p_\\infty<p$ (via `Kelvin.kelvin_equation`); simultaneously the right ideal-vapor chemical potential instantiates the left single-component planar zero-excess activity model `ChemRelation.gibbsActivityOfKelvin` (activity $a=p/p_\\infty$, standard offset $\\mu^\\circ=\\mu_0$), making the left Gibbs adsorption logarithmic-derivative framework `GIBBSADS.activity_log_derivative` hold on the constructed interface (surface excess $\\Gamma_0=0$, logarithmic activity slope $0$), with the left logarithmic activity coordinate equal to the Kelvin exponent: $\\log a=\\log(p/p_\\infty)=\\kappa_{\\mathrm{Kelvin}}$. Bridge premise B1 (logarithmic chemical-potential alignment, `bridge_vaporActivity`) is proved; B2 (planar zero-excess dividing surface and constant-γ embedding, `bridge_planarZeroExcess`) is an explicit convention-based construction. The non-empty concrete witness `ChemRelation.witness_composed_kelvin_gibbs` instantiates all conclusions on the right `Kelvin.witnessModel` at $r=1$, $p=e^2$ (exponent 2, activity slope 0, log-activity 2). The composition does not claim full model equivalence: the left binary/solute concentration branch is incompatible with the right pure-liquid exclusion of solutes (`exclusion_binary_solute_outside_bridge` contrasts binary solute excess 2 with composed-interface excess 0), and curvature-dependent surface tension and multicomponent adsorption are not formalized.",
+    "summary_zh": "在声明的单组分纯平面参考候选空间内，左右两理论形成严格可证明的条件组合（`conditionalComposition`）。主定理 `ChemRelation.Result` 证明：对任意 `Kelvin.KelvinModel M`、`r>0`、`p>0` 且满足液滴平衡 `Kelvin.DropletEquilibrium M r p`，右侧 Kelvin 方程给出 $\\log(p/p_\\infty)=2\\gamma V_m/(rRT)$、$p=p_\\infty\\exp(2\\gamma V_m/(rRT))$ 与 $p_\\infty<p$（经 `Kelvin.kelvin_equation`）；同时右侧理想蒸气化学势可实例化为左侧单组分平面零过剩界面的活度模型 `ChemRelation.gibbsActivityOfKelvin`（活度 $a=p/p_\\infty$、标准偏移 $\\mu^\\circ=\\mu_0$），使左侧 Gibbs 吸附对数导数框架 `GIBBSADS.activity_log_derivative` 在该构造界面上成立（表面过剩 $\\Gamma_0=0$，对数活度斜率 $0$），并且左侧活度对数坐标恰好等于 Kelvin 指数：$\\log a=\\log(p/p_\\infty)=\\kappa_{\\mathrm{Kelvin}}$。桥前提 B1（对数化学势对齐，`bridge_vaporActivity`）已证；B2（平面零过剩分割面与常值 γ 嵌入，`bridge_planarZeroExcess`）为显式约定的构造嵌入。非空具体见证 `ChemRelation.witness_composed_kelvin_gibbs` 在右侧 `Kelvin.witnessModel`、$r=1$、$p=e^2$ 上取到全部结论（指数 2，活度斜率 0，活度对数 2）。该组合不声称两完整模型等价：左侧的二元/溶质浓度分支与右侧纯液体排除溶质不兼容（`exclusion_binary_solute_outside_bridge` 显示二元溶质过剩 2 与合成界面过剩 0 的边界），曲率依赖表面张力与多组分吸附也未形式化。",
+    "summary_en": "Within the declared single-component pure planar-reference candidate space, the two theories form a strictly provable conditional composition (`conditionalComposition`). The main theorem `ChemRelation.Result` proves: for any `Kelvin.KelvinModel M`, `r>0`, `p>0` satisfying droplet equilibrium `Kelvin.DropletEquilibrium M r p`, the right Kelvin equation yields $\\log(p/p_\\infty)=2\\gamma V_m/(rRT)$, $p=p_\\infty\\exp(2\\gamma V_m/(rRT))$, and $p_\\infty<p$ (via `Kelvin.kelvin_equation`); simultaneously the right ideal-vapor chemical potential instantiates the left single-component planar zero-excess activity model `ChemRelation.gibbsActivityOfKelvin` (activity $a=p/p_\\infty$, standard offset $\\mu^\\circ=\\mu_0$), making the left Gibbs adsorption logarithmic-derivative framework `GIBBSADS.activity_log_derivative` hold on the constructed interface (surface excess $\\Gamma_0=0$, logarithmic activity slope $0$), with the left logarithmic activity coordinate equal to the Kelvin exponent: $\\log a=\\log(p/p_\\infty)=\\kappa_{\\mathrm{Kelvin}}$. Bridge premise B1 (logarithmic chemical-potential alignment, `bridge_vaporActivity`) is proved; B2 (planar zero-excess dividing surface and constant-γ embedding, `bridge_planarZeroExcess`) is an explicit convention-based construction. The non-empty concrete witness `ChemRelation.witness_composed_kelvin_gibbs` instantiates all conclusions on the right `Kelvin.witnessModel` at $r=1$, $p=e^2$ (exponent 2, activity slope 0, log-activity 2). The composition does not claim full model equivalence: the left binary/solute concentration branch is incompatible with the right pure-liquid exclusion of solutes (`exclusion_binary_solute_outside_bridge` contrasts binary solute excess 2 with composed-interface excess 0), and curvature-dependent surface tension and multicomponent adsorption are not formalized.",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "Kelvin.KelvinModel M (fields constants.R>0, T>0, gamma>0, Vm>0, pInf>0, mu0)",
+      "0 < r",
+      "0 < p",
+      "Kelvin.DropletEquilibrium M r p",
+      "bridgePremise_vaporActivity M p (B1, discharged by ChemRelation.bridge_vaporActivity)",
+      "bridgePremise_planarZeroExcess M p hp (B2, convention discharged by ChemRelation.bridge_planarZeroExcess)",
+      "single-component index ι = Fin 1 and zero-excess dividing surface Γ_0 = 0 in ChemRelation.gibbsPlanarOfKelvin"
+    ],
+    "assumptions_zh": [
+      "`Kelvin.KelvinModel M` 的显式字段：`M.constants.R > 0`、`M.T > 0`、`M.gamma > 0`、`M.Vm > 0`、`M.pInf > 0`、`M.mu0` 任意。",
+      "液滴半径 `r > 0`、蒸气压 `p > 0`，以及液滴等温化学势相等条件 `Kelvin.DropletEquilibrium M r p`。",
+      "桥前提 B1：`bridgePremise_vaporActivity M p`（由 `ChemRelation.bridge_vaporActivity` 证出，理想蒸气化学势与左侧活度模型对齐）。",
+      "桥前提 B2：`bridgePremise_planarZeroExcess M p hp`（单组分 `Fin 1`、常值表面张力函数 `fun _ => M.gamma`、零表面过剩分割面约定，由 `ChemRelation.bridge_planarZeroExcess` 证出）。",
+      "左侧活度模型 `ChemRelation.gibbsActivityOfKelvin` 的显式正性 `p / M.pInf > 0`（来自 `hp` 与 `M.pInf_pos`）。"
+    ],
+    "assumptions_en": [
+      "Explicit fields of `Kelvin.KelvinModel M`: `M.constants.R > 0`, `M.T > 0`, `M.gamma > 0`, `M.Vm > 0`, `M.pInf > 0`, arbitrary `M.mu0`.",
+      "Droplet radius `r > 0`, vapor pressure `p > 0`, and isothermal chemical-potential equality `Kelvin.DropletEquilibrium M r p`.",
+      "Bridge premise B1: `bridgePremise_vaporActivity M p` (proved by `ChemRelation.bridge_vaporActivity`, aligning the ideal-vapor chemical potential with the left activity model).",
+      "Bridge premise B2: `bridgePremise_planarZeroExcess M p hp` (single component `Fin 1`, constant surface-tension function `fun _ => M.gamma`, zero-surface-excess dividing-surface convention, proved by `ChemRelation.bridge_planarZeroExcess`).",
+      "Explicit positivity `p / M.pInf > 0` for the left activity model `ChemRelation.gibbsActivityOfKelvin` (from `hp` and `M.pInf_pos`)."
+    ],
+    "witness": "ChemRelation.witness_composed_kelvin_gibbs",
+    "witness_zh": "非空具体见证 `ChemRelation.witness_composed_kelvin_gibbs`：在 `Kelvin.witnessModel`（R=T=γ=Vm=p∞=1，μ0=0）上取 r=1、p=exp 2（满足 `Kelvin.witness_equilibrium`），合成导出 `Real.log p = 2`、`p∞ < p`、构造界面 `excess 0 = 0`、`activityLogSlope = 0` 且 `Real.log activity = 2`。",
+    "witness_en": "Non-empty concrete witness `ChemRelation.witness_composed_kelvin_gibbs`: on `Kelvin.witnessModel` (R=T=γ=Vm=p∞=1, μ0=0) at r=1, p=exp 2 (satisfying `Kelvin.witness_equilibrium`), the composition yields `Real.log p = 2`, `p∞ < p`, constructed-interface `excess 0 = 0`, `activityLogSlope = 0`, and `Real.log activity = 2`."
+  },
+  "limitations_zh": "本结论是显式桥前提与单组分平面零过剩嵌入下的条件组合，不主张两完整理论模型等价或可直接互换：左侧多组分/溶质浓度与二元零溶剂过剩分支、右侧有限曲率液滴与曲率依赖表面张力、以及两侧均未形式化的界面热力学积分，均不在结论覆盖范围内。",
+  "limitations_en": "This conclusion is a conditional composition under explicit bridge premises and the single-component planar zero-excess embedding; it does not claim equivalence or interchangeability of the two full models: the left multicomponent/solute-concentration and binary zero-solvent-excess branches, the right finite-curvature droplet and curvature-dependent surface tension, and interface thermodynamic integrals unformalized on both sides are outside the scope of the result."
+}
