@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `7a13ff2cb23b759a72996afc5d3750c7e6a07952`
-- Generated from commit date: `2026-12-15T10:18:29+08:00`
-- Theories: 261
-- Accepted submissions: 215
+- Source commit: `622e741b69a8ee63eb7536d92dc30790e38a609e`
+- Generated from commit date: `2026-12-15T11:17:43+08:00`
+- Theories: 262
+- Accepted submissions: 216
 - Accepted relation packages: 98
 
 ## Trust and verification
@@ -1801,6 +1801,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_13bf053bf9eae693a9813cef` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
+
+### TH-000201 · Nernst–Planck电扩散与电流守恒
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_83adbd69b963236cc0e5f705` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 
 ### TH-000202 · 可逆一阶反应弛豫
 
