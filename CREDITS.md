@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `23e2a5c8b4e89d4e165c87af40e4d7ee5f3cd606`
-- Generated from commit date: `2026-12-16T00:24:27+08:00`
+- Source commit: `599b8ac58ab25fd3cbd5c7df7cebe2edfc18f4e4`
+- Generated from commit date: `2026-12-16T02:46:16+08:00`
 - Theories: 266
 - Accepted submissions: 220
-- Accepted relation packages: 110
+- Accepted relation packages: 111
 
 ## Trust and verification
 
@@ -2472,6 +2472,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_ecb01d2872465c3071dc6c3b` | `TH-000088` ↔ `TH-000096` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 | `sub_ad20818e3d25fda53dd697fa` | `TH-000088` ↔ `TH-000097` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `unknown unknown` | mismatch |
 | `sub_01efd0b238efe24577ffa742` | `TH-000088` ↔ `TH-000098` | lovelytoady · @toady · GitHub @lovelytoady | `doubao` | `other unknown` | mismatch |
+| `sub_0c514d1fd053e6dcc5c83562` | `TH-000088` ↔ `TH-000105` | Nemo19951 · @nemo · GitHub @Nemo19951 | `deepseek-v4.1-flash` | `codebuddy unknown` | mismatch |
 | `sub_bf51b0b6c327b001c499f1e5` | `TH-000091` ↔ `TH-000094` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_c3fd8c30fcec9b9305e1de0a` | `TH-000094` ↔ `TH-000102` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_60af98b6dfbd501bac20914b` | `TH-000100` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
