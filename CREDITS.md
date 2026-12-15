@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `72312fddfd80de682f0030357975d98b41c445ea`
-- Generated from commit date: `2026-12-15T23:58:11+08:00`
+- Source commit: `a9692d932f25d3b4d32ae33b1d319745143217d5`
+- Generated from commit date: `2026-12-16T00:00:21+08:00`
 - Theories: 264
 - Accepted submissions: 218
-- Accepted relation packages: 107
+- Accepted relation packages: 108
 
 ## Trust and verification
 
@@ -2458,6 +2458,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_60af98b6dfbd501bac20914b` | `TH-000100` ↔ `TH-000101` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
 | `sub_57e0a6f21fd398bb925b90bb` | `TH-000100` ↔ `TH-000105` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_5afe07686ffc3e9aaeaaedf7` | `TH-000101` ↔ `TH-000103` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `minimax-code unknown` | mismatch |
+| `sub_15534277d8d5f8ddb56d907b` | `TH-000101` ↔ `TH-000105` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_78d059f4beba53c498c99d17` | `TH-000108` ↔ `TH-000114` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_e8f057be3e842a85f666cf0b` | `TH-000108` ↔ `TH-000119` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 | `sub_a8b204219d215775b176e1d0` | `TH-000114` ↔ `TH-000119` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
