@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `6f4e48e057a76d55187dc27a69ea8caac0f7359e`
-- Generated from commit date: `2026-12-16T00:02:47+08:00`
-- Theories: 264
-- Accepted submissions: 218
+- Source commit: `6e255816f4bf0f297729cd3ad6e2dd99f3aa4d75`
+- Generated from commit date: `2026-12-16T00:12:36+08:00`
+- Theories: 265
+- Accepted submissions: 219
 - Accepted relation packages: 109
 
 ## Trust and verification
@@ -1828,6 +1828,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_2522e7fc392f7d2dce65bfa7` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `step-5` | `deepseek-harness unknown` | mismatch |
+
+### TH-000204 · Michaelis–Menten稳态速率律
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8c0c86015643612a9338af92` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000206 · 弱一元酸物种分布与缓冲容量
 
