@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `476afdba4f06e7ddf2a8d3964961f3d195d712e9`
-- Generated from commit date: `2026-12-15T11:18:08+08:00`
-- Theories: 263
-- Accepted submissions: 217
+- Source commit: `5842d956352b3461c3bc0ee8f65f6b8363ffac21`
+- Generated from commit date: `2026-12-15T11:18:28+08:00`
+- Theories: 264
+- Accepted submissions: 218
 - Accepted relation packages: 98
 
 ## Trust and verification
@@ -1909,6 +1909,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_8aadcea7c496fec0ba17bff6` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000220 · 振动二阶微扰理论与共振分母
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1fa63cd75b0db50c46783ff6` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000221 · 电子-核波函数的精确分解
 
