@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `ef3bb5460b346f0733a95887a4dc8a607d4b97e9`
-- Generated from commit date: `2026-12-16T15:58:56+08:00`
-- Theories: 268
-- Accepted submissions: 222
+- Source commit: `8600ba626de2ec19eb00f7bb812f76f71398d7ce`
+- Generated from commit date: `2026-12-16T16:01:24+08:00`
+- Theories: 269
+- Accepted submissions: 223
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1963,6 +1963,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_9463d573a2baca54ec081f14` | Nemo19951 · @nemo · GitHub @Nemo19951 | `deepseek-v4.1-flash` | `codebuddy unknown` | mismatch |
+
+### TH-000225 · 原子团簇展开的不变性与体阶完备性
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_391ba06bc7ec6bfd0ea773af` | lovelytoady · @toady · GitHub @lovelytoady | `doubao` | `other unknown` | mismatch |
 
 ### TH-000226 · NEVPT2的Dyall Hamilton量非零分母条件
 
