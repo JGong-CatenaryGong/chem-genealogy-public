@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `72437da87a867f647881ff6c298c6d3d1a942bfd`
-- Generated from commit date: `2026-12-16T15:36:41+08:00`
-- Theories: 266
-- Accepted submissions: 220
+- Source commit: `c622c9083405598604840bd2c238edfffb057f17`
+- Generated from commit date: `2026-12-16T15:58:31+08:00`
+- Theories: 267
+- Accepted submissions: 221
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1729,6 +1729,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_e82b39f0f48b2e5a234478ed` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000192 · 球形粒子的Stokes–Einstein迁移率关系
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8b00922f38e3a24a2cdee1e2` | lovelytoady · @toady · GitHub @lovelytoady | `doubao` | `other unknown` | mismatch |
 
 ### TH-000193 · 量子概率流与连续性方程
 
