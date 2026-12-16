@@ -1,0 +1,641 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000232",
+  "theory_version": 1,
+  "statement_hash": "acac47e4ec20d6eb2d8cc4df004450580d32a3274c91aafaa84ad8f5e0beeb90",
+  "module": "Theory",
+  "primary_declaration": "PHOTONQY.quantumYield_from_population",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Examples.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Kinetics",
+    "ChemLean.Kernel.Units"
+  ],
+  "provisional_definitions": [
+    "PHOTONQY.totalRate",
+    "PHOTONQY.population",
+    "PHOTONQY.lifetime",
+    "PHOTONQY.photonCount",
+    "PHOTONQY.quantumYield",
+    "PHOTONQY.radiativeRateFromYield",
+    "PHOTONQY.nonradiativeRateFromYield",
+    "PHOTONQY.populationConvention",
+    "PHOTONQY.photonCountConvention",
+    "PHOTONQY.yieldConvention",
+    "PHOTONQY.secondUnit",
+    "PHOTONQY.inverseSecondUnit",
+    "PHOTONQY.countUnit",
+    "PHOTONQY.populationTrajectory"
+  ],
+  "declarations": {
+    "definitions": [
+      "PHOTONQY.totalRate",
+      "PHOTONQY.population",
+      "PHOTONQY.lifetime",
+      "PHOTONQY.photonCount",
+      "PHOTONQY.quantumYield",
+      "PHOTONQY.radiativeRateFromYield",
+      "PHOTONQY.nonradiativeRateFromYield",
+      "PHOTONQY.populationConvention",
+      "PHOTONQY.photonCountConvention",
+      "PHOTONQY.yieldConvention",
+      "PHOTONQY.secondUnit",
+      "PHOTONQY.inverseSecondUnit",
+      "PHOTONQY.countUnit",
+      "PHOTONQY.populationTrajectory"
+    ],
+    "main_theorems": [
+      "PHOTONQY.quantumYield_from_population",
+      "PHOTONQY.population_hasDerivAt",
+      "PHOTONQY.population_zero",
+      "PHOTONQY.photonCount_eq",
+      "PHOTONQY.quantumYield_eq_rateRatio",
+      "PHOTONQY.quantumYield_eq_rate_mul_lifetime",
+      "PHOTONQY.radiativeRate_from_yield",
+      "PHOTONQY.nonradiativeRate_from_yield"
+    ],
+    "auxiliary_theorems": [
+      "PHOTONQY.totalRate_pos",
+      "PHOTONQY.lifetime_pos",
+      "PHOTONQY.population_unique_nonneg",
+      "PHOTONQY.population_pos",
+      "PHOTONQY.photonCount_pos",
+      "PHOTONQY.quantumYield_reference_one",
+      "PHOTONQY.witness_instance_exists",
+      "PHOTONQY.witness_parameters",
+      "PHOTONQY.witness_main_instantiation",
+      "PHOTONQY.witness_two_channel_product"
+    ],
+    "nontriviality_checks": [
+      "PHOTONQY.witness_instance_exists",
+      "PHOTONQY.witness_parameters",
+      "PHOTONQY.witness_main_instantiation",
+      "PHOTONQY.witness_two_channel_product",
+      "PHOTONQY.photonCount_eq",
+      "PHOTONQY.population_unique_nonneg"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "PHOTONQY.quantumYield_from_population",
+    "PHOTONQY.population_hasDerivAt",
+    "PHOTONQY.population_zero",
+    "PHOTONQY.photonCount_eq",
+    "PHOTONQY.quantumYield_eq_rateRatio",
+    "PHOTONQY.quantumYield_eq_rate_mul_lifetime",
+    "PHOTONQY.radiativeRate_from_yield",
+    "PHOTONQY.nonradiativeRate_from_yield",
+    "PHOTONQY.population_unique_nonneg",
+    "PHOTONQY.quantumYield_reference_one",
+    "PHOTONQY.photonCount_pos"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "PHOTONQY.totalRate",
+        "signature": "(kr knr : ℝ) : ℝ := kr + knr",
+        "role_zh": "总衰减速率常数 $k=k_r+k_{nr}$，即辐射通道与非辐射通道的并联总速率。",
+        "role_en": "Total decay rate $k=k_r+k_{nr}$, the sum of the parallel radiative and nonradiative channel rates.",
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "units_zh": "s^-1（一级速率常数单位）；该量本身无额外参考态，时间参考为 $t=0$。",
+        "units_en": "s^-1 (first-order rate-constant unit); the quantity has no additional reference state, with time origin $t=0$."
+      },
+      {
+        "name": "PHOTONQY.population",
+        "signature": "(N0 kr knr : ℝ) (t : ℝ) : ℝ := N0 * Real.exp ((-(totalRate kr knr)) * t)",
+        "role_zh": "单态布居轨迹 $N(t)=N_0e^{-(k_r+k_{nr})t}$，满足 $N(0)=N_0$ 与衰减方程。",
+        "role_en": "Single-state population trajectory $N(t)=N_0e^{-(k_r+k_{nr})t}$, satisfying $N(0)=N_0$ and the decay equation.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "units_zh": "N 取无量纲的激发态计数（参考布居为 N0）；时间 t 以 s 计，参考时间 t=0 时 N(0)=N0。",
+        "units_en": "N is a dimensionless excited-state count with reference population N0; time t is in seconds, with reference time t=0 where N(0)=N0."
+      },
+      {
+        "name": "PHOTONQY.lifetime",
+        "signature": "(kr knr : ℝ) : ℝ := (totalRate kr knr)⁻¹",
+        "role_zh": "寿命 $\\tau=(k_r+k_{nr})^{-1}$。",
+        "role_en": "Lifetime $\\tau=(k_r+k_{nr})^{-1}$.",
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "units_zh": "s；参考态为从 $t=0$ 的初始激发态开始的完整衰减。",
+        "units_en": "s; reference is complete decay starting from the initial excited state at $t=0$."
+      },
+      {
+        "name": "PHOTONQY.photonCount",
+        "signature": "(N0 kr knr : ℝ) : ℝ := ∫ t in Set.Ioi (0 : ℝ), kr * population N0 kr knr t",
+        "role_zh": "总辐射光子数 $N_\\gamma=\\int_0^\\infty k_rN(t)\\,dt$，用 Bochner 积分在 `Set.Ioi 0` 上实现理想全时积分。",
+        "role_en": "Total radiative photon count $N_\\gamma=\\int_0^\\infty k_rN(t)\\,dt$, implemented as a Bochner integral over `Set.Ioi 0` for the ideal complete time integral.",
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "units_zh": "无量纲光子计数（与 N0 使用同一参考布居归一化）；积分时间以 s 计，积分范围为 $t\\in(0,\\infty)$。",
+        "units_en": "Dimensionless photon count (normalized by the same reference population as N0); integration time is in seconds over $t\\in(0,\\infty)$."
+      },
+      {
+        "name": "PHOTONQY.quantumYield",
+        "signature": "(N0 kr knr : ℝ) : ℝ := photonCount N0 kr knr / N0",
+        "role_zh": "光子计数量子产率 $\\Phi=N_\\gamma/N_0$；以积分光子数与初始布居之比定义，而非直接定义为速率比。",
+        "role_en": "Photon-counting quantum yield $\\Phi=N_\\gamma/N_0$; defined as the ratio of the integrated photon count to the initial population, not directly as a rate ratio.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A6"
+        ],
+        "units_zh": "无量纲；参考为初始一个激发态（$N_0=1$）时，$\\Phi$ 数值上等于 $N_\\gamma$。",
+        "units_en": "Dimensionless; with the reference of one initially excited state ($N_0=1$), $\\Phi$ is numerically equal to $N_\\gamma$."
+      },
+      {
+        "name": "PHOTONQY.radiativeRateFromYield",
+        "signature": "(Φ τ : ℝ) : ℝ := Φ / τ",
+        "role_zh": "由量子产率与寿命反演的辐射速率 $k_r=\\Phi/\\tau$。",
+        "role_en": "Radiative rate reconstructed from the quantum yield and lifetime, $k_r=\\Phi/\\tau$.",
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "units_zh": "s^-1。",
+        "units_en": "s^-1."
+      },
+      {
+        "name": "PHOTONQY.nonradiativeRateFromYield",
+        "signature": "(Φ τ : ℝ) : ℝ := (1 - Φ) / τ",
+        "role_zh": "由量子产率与寿命反演的总非辐射速率 $k_{nr}=(1-\\Phi)/\\tau$。",
+        "role_en": "Total nonradiative rate reconstructed from the quantum yield and lifetime, $k_{nr}=(1-\\Phi)/\\tau$.",
+        "assumption_ids": [
+          "A3",
+          "A6"
+        ],
+        "units_zh": "s^-1。",
+        "units_en": "s^-1."
+      },
+      {
+        "name": "PHOTONQY.populationConvention",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "role_zh": "复用 kernel 的单位与参考态记录，给出布居 $N(t)$ 的符号、单位与参考条件。",
+        "role_en": "Reuses the kernel unit and reference-state record for the symbol, unit, and reference condition of the population $N(t)$.",
+        "assumption_ids": [],
+        "units_zh": "符号 `N(t)`；单位为无量纲激发态计数；参考条件为单一均质瞬时发光态与 $N(0)=N_0$。",
+        "units_en": "Symbol `N(t)`; unit is a dimensionless excited-state count; reference condition is a single homogeneous prompt emitting state with $N(0)=N_0$."
+      },
+      {
+        "name": "PHOTONQY.photonCountConvention",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "role_zh": "复用 kernel 的单位与参考态记录，给出积分光子数 $N_\\gamma$ 的符号、单位与理想积分参考条件。",
+        "role_en": "Reuses the kernel unit and reference-state record for the symbol, unit, and ideal-integration reference condition of the integrated photon count $N_\\gamma$.",
+        "assumption_ids": [
+          "A5"
+        ],
+        "units_zh": "符号 `N_γ`；单位为与 N0 同一参考布居归一化的光子计数；参考条件为 $t\\in[0,\\infty)$ 上的理想全时积分且无二次激发。",
+        "units_en": "Symbol `N_γ`; unit is the photon count normalized by the same reference population as N0; reference condition is ideal complete time integration over $t\\in[0,\\infty)$ with no secondary excitation."
+      },
+      {
+        "name": "PHOTONQY.yieldConvention",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "role_zh": "复用 kernel 的单位与参考态记录，给出量子产率 $\\Phi$ 的符号、单位与参考态。",
+        "role_en": "Reuses the kernel unit and reference-state record for the symbol, unit, and reference state of the quantum yield $\\Phi$.",
+        "assumption_ids": [
+          "A6"
+        ],
+        "units_zh": "符号 `Φ`；无量纲；参考态为初始一个激发态（$N_0=1$）。",
+        "units_en": "Symbol `Φ`; dimensionless; reference state is one initially excited state ($N_0=1$)."
+      },
+      {
+        "name": "PHOTONQY.secondUnit",
+        "signature": "ChemLean.Kernel.SIUnit ChemLean.Kernel.Dimension.time",
+        "role_zh": "复用 kernel 的秒单位，用于寿命和时间。",
+        "role_en": "Reuses the kernel second unit for lifetime and time.",
+        "assumption_ids": [],
+        "units_zh": "s（kernel `ChemLean.Kernel.SIUnit.second`，`toSI = 1`）。",
+        "units_en": "s (kernel `ChemLean.Kernel.SIUnit.second`, `toSI = 1`)."
+      },
+      {
+        "name": "PHOTONQY.inverseSecondUnit",
+        "signature": "ChemLean.Kernel.SIUnit ChemLean.Kernel.Dimension.frequency",
+        "role_zh": "复用 kernel 的赫兹记录表示 $s^{-1}$，用于一级速率常数与总衰减速率。",
+        "role_en": "Reuses the kernel hertz record for $s^{-1}$, used for the first-order rate constants and total decay rate.",
+        "assumption_ids": [],
+        "units_zh": "s^-1（kernel `ChemLean.Kernel.SIUnit.hertz`，`toSI = 1`）。",
+        "units_en": "s^-1 (kernel `ChemLean.Kernel.SIUnit.hertz`, `toSI = 1`)."
+      },
+      {
+        "name": "PHOTONQY.countUnit",
+        "signature": "ChemLean.Kernel.SIUnit ChemLean.Kernel.Dimension.dimensionless",
+        "role_zh": "复用 kernel 的无量纲单位记录，用于无量纲的布居与光子计数。",
+        "role_en": "Reuses the kernel dimensionless unit record for the dimensionless population and photon count.",
+        "assumption_ids": [],
+        "units_zh": "1（`toSI = 1`）。",
+        "units_en": "1 (`toSI = 1`)."
+      },
+      {
+        "name": "PHOTONQY.populationTrajectory",
+        "signature": "(N0 kr knr : ℝ) : ChemLean.Kernel.ConcentrationTrajectory",
+        "role_zh": "将布居轨迹包装为共享 kernel 的 `ConcentrationTrajectory` 接口，并附带 `populationConvention`。",
+        "role_en": "Packages the population trajectory into the shared kernel `ConcentrationTrajectory` interface with `populationConvention`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "units_zh": "通过 `populationConvention` 使用无量纲激发态计数与参考时间 $t=0$。",
+        "units_en": "Uses the dimensionless excited-state count and reference time $t=0$ through `populationConvention`."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "PHOTONQY.quantumYield_from_population",
+        "signature": "∀ {N0 kr knr : ℝ}, 0 < N0 → 0 < kr → 0 ≤ knr → (∀ t, 0 ≤ t → PHOTONQY.population N0 kr knr t = N0 * Real.exp (-((kr + knr) * t))) ∧ (∀ t, 0 ≤ t → HasDerivAt (PHOTONQY.population N0 kr knr) (-(kr + knr) * PHOTONQY.population N0 kr knr t) t) ∧ PHOTONQY.population N0 kr knr 0 = N0 ∧ PHOTONQY.lifetime kr knr = (kr + knr)⁻¹ ∧ PHOTONQY.photonCount N0 kr knr = N0 * kr / (kr + knr) ∧ PHOTONQY.quantumYield N0 kr knr = kr / (kr + knr) ∧ PHOTONQY.quantumYield N0 kr knr = kr * PHOTONQY.lifetime kr knr ∧ kr = PHOTONQY.quantumYield N0 kr knr / PHOTONQY.lifetime kr knr ∧ knr = (1 - PHOTONQY.quantumYield N0 kr knr) / PHOTONQY.lifetime kr knr",
+        "proof_type_zh": "定理：主定理把轨迹公式、衰减方程验证、初值、寿命定义、积分光子数计算、量子产率的两条恒等式以及两个速率反演恒等式组合成一个合取命题；积分部分使用非正常指数积分引理，其余部分使用指数函数求导与域运算。",
+        "proof_type_en": "Theorem: the main theorem combines the trajectory formula, the decay-equation verification, the initial condition, the lifetime definition, the integral photon-count computation, the two quantum-yield identities, and the two rate reconstructions into one conjunction; the integral part uses the improper exponential integral lemma, and the remaining parts use the derivative of the exponential and field arithmetic.",
+        "explicit_assumptions_zh": [
+          "`hN0 : 0 < N0`（A1）。",
+          "`hkr : 0 < kr`（A2）。",
+          "`hknr : 0 ≤ knr`（A3）。"
+        ],
+        "explicit_assumptions_en": [
+          "`hN0 : 0 < N0` (`A1`).",
+          "`hkr : 0 < kr` (`A2`).",
+          "`hknr : 0 ≤ knr` (`A3`)."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.population_hasDerivAt",
+        "signature": "∀ (N0 kr knr t : ℝ), HasDerivAt (PHOTONQY.population N0 kr knr) (-(kr + knr) * PHOTONQY.population N0 kr knr t) t",
+        "proof_type_zh": "定理：用复合函数求导计算 $N(t)=N_0e^{-(k_r+k_{nr})t}$ 的导数，得到 $N'(t)=-(k_r+k_{nr})N(t)$。",
+        "proof_type_en": "Theorem: differentiates $N(t)=N_0e^{-(k_r+k_{nr})t}$ by the chain rule to obtain $N'(t)=-(k_r+k_{nr})N(t)$.",
+        "explicit_assumptions_zh": [],
+        "explicit_assumptions_en": [],
+        "assumption_ids": [
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.population_zero",
+        "signature": "∀ (N0 kr knr : ℝ), PHOTONQY.population N0 kr knr 0 = N0",
+        "proof_type_zh": "定理：代入 $t=0$ 并用 $\\exp 0=1$ 得到初值。",
+        "proof_type_en": "Theorem: substitutes $t=0$ and uses $\\exp 0=1$ to obtain the initial value.",
+        "explicit_assumptions_zh": [],
+        "explicit_assumptions_en": [],
+        "assumption_ids": [
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.photonCount_eq",
+        "signature": "∀ {N0 kr knr : ℝ}, 0 < kr → 0 ≤ knr → PHOTONQY.photonCount N0 kr knr = N0 * kr / (kr + knr)",
+        "proof_type_zh": "定理：将积分写成 $k_rN_0\\int_0^\\infty e^{-(k_r+k_{nr})t}dt$，使用 `integral_exp_mul_Ioi` 计算非正常积分并用域运算化简为 $N_0k_r/(k_r+k_{nr})$。",
+        "proof_type_en": "Theorem: rewrites the integral as $k_rN_0\\int_0^\\infty e^{-(k_r+k_{nr})t}dt$, evaluates the improper integral with `integral_exp_mul_Ioi`, and simplifies to $N_0k_r/(k_r+k_{nr})$ by field arithmetic.",
+        "explicit_assumptions_zh": [
+          "`hkr : 0 < kr`（A2）。",
+          "`hknr : 0 ≤ knr`（A3）。"
+        ],
+        "explicit_assumptions_en": [
+          "`hkr : 0 < kr` (`A2`).",
+          "`hknr : 0 ≤ knr` (`A3`)."
+        ],
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.quantumYield_eq_rateRatio",
+        "signature": "∀ {N0 kr knr : ℝ}, 0 < N0 → 0 < kr → 0 ≤ knr → PHOTONQY.quantumYield N0 kr knr = kr / (kr + knr)",
+        "proof_type_zh": "定理：用 `photonCount_eq` 代入 $\\Phi=N_\\gamma/N_0$ 并约去正的 $N_0$。",
+        "proof_type_en": "Theorem: substitutes `photonCount_eq` into $\\Phi=N_\\gamma/N_0$ and cancels the positive $N_0$.",
+        "explicit_assumptions_zh": [
+          "`hN0 : 0 < N0`（A1）。",
+          "`hkr : 0 < kr`（A2）。",
+          "`hknr : 0 ≤ knr`（A3）。"
+        ],
+        "explicit_assumptions_en": [
+          "`hN0 : 0 < N0` (`A1`).",
+          "`hkr : 0 < kr` (`A2`).",
+          "`hknr : 0 ≤ knr` (`A3`)."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A6"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.quantumYield_eq_rate_mul_lifetime",
+        "signature": "∀ {N0 kr knr : ℝ}, 0 < N0 → 0 < kr → 0 ≤ knr → PHOTONQY.quantumYield N0 kr knr = kr * PHOTONQY.lifetime kr knr",
+        "proof_type_zh": "定理：把 `quantumYield_eq_rateRatio` 的速率比与 `lifetime` 的倒数定义合并，得到 $\\Phi=k_r\\tau$。",
+        "proof_type_en": "Theorem: combines the rate ratio from `quantumYield_eq_rateRatio` with the reciprocal definition of `lifetime` to obtain $\\Phi=k_r\\tau$.",
+        "explicit_assumptions_zh": [
+          "`hN0 : 0 < N0`（A1）。",
+          "`hkr : 0 < kr`（A2）。",
+          "`hknr : 0 ≤ knr`（A3）。"
+        ],
+        "explicit_assumptions_en": [
+          "`hN0 : 0 < N0` (`A1`).",
+          "`hkr : 0 < kr` (`A2`).",
+          "`hknr : 0 ≤ knr` (`A3`)."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A6"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.radiativeRate_from_yield",
+        "signature": "∀ {N0 kr knr : ℝ}, 0 < N0 → 0 < kr → 0 ≤ knr → kr = PHOTONQY.radiativeRateFromYield (PHOTONQY.quantumYield N0 kr knr) (PHOTONQY.lifetime kr knr)",
+        "proof_type_zh": "定理：将 $\\Phi=k_r/(k_r+k_{nr})$ 与 $\\tau=(k_r+k_{nr})^{-1}$ 代入 $\\Phi/\\tau$，用域运算约去非零的 $k_r+k_{nr}$，得到 $k_r=\\Phi/\\tau$。",
+        "proof_type_en": "Theorem: substitutes $\\Phi=k_r/(k_r+k_{nr})$ and $\\tau=(k_r+k_{nr})^{-1}$ into $\\Phi/\\tau$, cancels the nonzero $k_r+k_{nr}$ by field arithmetic, and obtains $k_r=\\Phi/\\tau$.",
+        "explicit_assumptions_zh": [
+          "`hN0 : 0 < N0`（A1）。",
+          "`hkr : 0 < kr`（A2）。",
+          "`hknr : 0 ≤ knr`（A3）。"
+        ],
+        "explicit_assumptions_en": [
+          "`hN0 : 0 < N0` (`A1`).",
+          "`hkr : 0 < kr` (`A2`).",
+          "`hknr : 0 ≤ knr` (`A3`)."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A6"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.nonradiativeRate_from_yield",
+        "signature": "∀ {N0 kr knr : ℝ}, 0 < N0 → 0 < kr → 0 ≤ knr → knr = PHOTONQY.nonradiativeRateFromYield (PHOTONQY.quantumYield N0 kr knr) (PHOTONQY.lifetime kr knr)",
+        "proof_type_zh": "定理：将 $1-\\Phi=k_{nr}/(k_r+k_{nr})$ 与 $\\tau^{-1}=k_r+k_{nr}$ 相乘，得到 $k_{nr}=(1-\\Phi)/\\tau$。",
+        "proof_type_en": "Theorem: multiplies $1-\\Phi=k_{nr}/(k_r+k_{nr})$ by $\\tau^{-1}=k_r+k_{nr}$ to obtain $k_{nr}=(1-\\Phi)/\\tau$.",
+        "explicit_assumptions_zh": [
+          "`hN0 : 0 < N0`（A1）。",
+          "`hkr : 0 < kr`（A2）。",
+          "`hknr : 0 ≤ knr`（A3）。"
+        ],
+        "explicit_assumptions_en": [
+          "`hN0 : 0 < N0` (`A1`).",
+          "`hkr : 0 < kr` (`A2`).",
+          "`hknr : 0 ≤ knr` (`A3`)."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A6"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.population_unique_nonneg",
+        "signature": "∀ {N0 kr knr : ℝ} {f : ℝ → ℝ}, (∀ t, 0 ≤ t → HasDerivAt f (-(kr + knr) * f t) t) → f 0 = N0 → ∀ t, 0 ≤ t → f t = PHOTONQY.population N0 kr knr t",
+        "proof_type_zh": "定理：令 $g(t)=f(t)e^{(k_r+k_{nr})t}$，证明 $g'=0$，再用区间上的零导数常值定理得到 $g(t)=g(0)=N_0$，从而 $f(t)=N_0e^{-(k_r+k_{nr})t}$。",
+        "proof_type_en": "Theorem: sets $g(t)=f(t)e^{(k_r+k_{nr})t}$, proves $g'=0$, and uses the interval zero-derivative constancy theorem to get $g(t)=g(0)=N_0$, hence $f(t)=N_0e^{-(k_r+k_{nr})t}$.",
+        "explicit_assumptions_zh": [
+          "`hf : ∀ t, 0 ≤ t → HasDerivAt f (-(kr + knr) * f t) t`：候选解在 $t\\ge0$ 上满足同一衰减方程。",
+          "`h0 : f 0 = N0`：候选解取同一初值。"
+        ],
+        "explicit_assumptions_en": [
+          "`hf : ∀ t, 0 ≤ t → HasDerivAt f (-(kr + knr) * f t) t`: the candidate solution satisfies the same decay equation on $t\\ge0$.",
+          "`h0 : f 0 = N0`: the candidate solution has the same initial value."
+        ],
+        "assumption_ids": [
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.quantumYield_reference_one",
+        "signature": "∀ (kr knr : ℝ), PHOTONQY.quantumYield 1 kr knr = PHOTONQY.photonCount 1 kr knr",
+        "proof_type_zh": "定理：在 $N_0=1$ 时，`quantumYield` 定义中的除以 $N_0$ 化为除以 1，因此 $\\Phi$ 数值上等于 $N_\\gamma$。",
+        "proof_type_en": "Theorem: for $N_0=1$, division by $N_0$ in the definition of `quantumYield` becomes division by 1, so $\\Phi$ is numerically equal to $N_\\gamma$.",
+        "explicit_assumptions_zh": [],
+        "explicit_assumptions_en": [],
+        "assumption_ids": [
+          "A6"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "PHOTONQY.photonCount_pos",
+        "signature": "∀ {N0 kr knr : ℝ}, 0 < N0 → 0 < kr → 0 ≤ knr → 0 < PHOTONQY.photonCount N0 kr knr",
+        "proof_type_zh": "定理：由 `photonCount_eq` 得到 $N_\\gamma=N_0k_r/(k_r+k_{nr})$，其分子为正、分母为正，故光子计数为正。",
+        "proof_type_en": "Theorem: `photonCount_eq` gives $N_\\gamma=N_0k_r/(k_r+k_{nr})$, with positive numerator and denominator, so the photon count is positive.",
+        "explicit_assumptions_zh": [
+          "`hN0 : 0 < N0`（A1）。",
+          "`hkr : 0 < kr`（A2）。",
+          "`hknr : 0 ≤ knr`（A3）。"
+        ],
+        "explicit_assumptions_en": [
+          "`hN0 : 0 < N0` (`A1`).",
+          "`hkr : 0 < kr` (`A2`).",
+          "`hknr : 0 ≤ knr` (`A3`)."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement_zh": "`N0 : ℝ` 满足 `0 < N0`；卡片规定初始布居为正。",
+        "statement_en": "`N0 : ℝ` satisfies `0 < N0`; the card requires the initial population to be positive.",
+        "source": "card"
+      },
+      {
+        "id": "A2",
+        "statement_zh": "`kr : ℝ` 满足 `0 < kr`；卡片规定辐射速率为正。",
+        "statement_en": "`kr : ℝ` satisfies `0 < kr`; the card requires the radiative rate to be positive.",
+        "source": "card"
+      },
+      {
+        "id": "A3",
+        "statement_zh": "`knr : ℝ` 满足 `0 ≤ knr`；卡片规定总非辐射速率非负。",
+        "statement_en": "`knr : ℝ` satisfies `0 ≤ knr`; the card requires the total nonradiative rate to be nonnegative.",
+        "source": "card"
+      },
+      {
+        "id": "A4",
+        "statement_zh": "单一均质瞬时发光态，无馈入与反向布居转移；由一维衰减方程 `N'(t) = -(kr + knr) * N(t)` 实现，作为模型定义而非额外定理假设。",
+        "statement_en": "A single homogeneous prompt emitting state with no feeding or reverse population transfer; implemented by the one-dimensional decay equation `N'(t) = -(kr + knr) * N(t)` as a model definition rather than an extra theorem hypothesis.",
+        "source": "card"
+      },
+      {
+        "id": "A5",
+        "statement_zh": "理想全时积分且无二次激发；`photonCount` 在 `Set.Ioi 0` 上作完整积分，模型中没有源项或二次激发项。",
+        "statement_en": "Ideal complete time integration with no secondary excitation; `photonCount` integrates over `Set.Ioi 0`, and the model has no source term or secondary excitation term.",
+        "source": "card"
+      },
+      {
+        "id": "A6",
+        "statement_zh": "参考归一化：`quantumYield` 定义为 $N_\\gamma/N_0$；当参考为初始一个激发态（`N0 = 1`）时，$\\Phi$ 数值上等于 $N_\\gamma$。",
+        "statement_en": "Reference normalization: `quantumYield` is defined as $N_\\gamma/N_0$; when the reference is one initially excited state (`N0 = 1`), $\\Phi$ is numerically equal to $N_\\gamma$.",
+        "source": "card"
+      }
+    ],
+    "model_parameters": [
+      {
+        "name": "N0",
+        "type": "ℝ",
+        "units_zh": "无量纲激发态计数",
+        "units_en": "dimensionless excited-state count",
+        "constraint_zh": "`0 < N0`（A1）；初始激发态布居。",
+        "constraint_en": "`0 < N0` (`A1`); initial excited-state population."
+      },
+      {
+        "name": "kr",
+        "type": "ℝ",
+        "units_zh": "s^-1",
+        "units_en": "s^-1",
+        "constraint_zh": "`0 < kr`（A2）；辐射速率常数。",
+        "constraint_en": "`0 < kr` (`A2`); radiative rate constant."
+      },
+      {
+        "name": "knr",
+        "type": "ℝ",
+        "units_zh": "s^-1",
+        "units_en": "s^-1",
+        "constraint_zh": "`0 ≤ knr`（A3）；总非辐射速率常数。",
+        "constraint_en": "`0 ≤ knr` (`A3`); total nonradiative rate constant."
+      },
+      {
+        "name": "totalRate",
+        "type": "ℝ",
+        "units_zh": "s^-1",
+        "units_en": "s^-1",
+        "constraint_zh": "由 `PHOTONQY.totalRate kr knr = kr + knr` 定义；在 A2–A3 下为正。",
+        "constraint_en": "Defined by `PHOTONQY.totalRate kr knr = kr + knr`; positive under A2–A3."
+      },
+      {
+        "name": "t",
+        "type": "ℝ",
+        "units_zh": "s",
+        "units_en": "s",
+        "constraint_zh": "物理时间为 $t\\ge0$；主定理的轨迹公式、衰减方程与初值均在 $t\\ge0$ 上陈述。",
+        "constraint_en": "Physical time is $t\\ge0$; the trajectory formula, decay equation, and initial condition of the main theorem are stated on $t\\ge0$."
+      },
+      {
+        "name": "N",
+        "type": "ℝ → ℝ",
+        "units_zh": "无量纲激发态计数",
+        "units_en": "dimensionless excited-state count",
+        "constraint_zh": "由 `PHOTONQY.population N0 kr knr` 定义；满足 `N(0)=N0` 与 `N'(t)=-(kr+knr)N(t)`（A4）。",
+        "constraint_en": "Defined by `PHOTONQY.population N0 kr knr`; satisfies `N(0)=N0` and `N'(t)=-(kr+knr)N(t)` (A4)."
+      },
+      {
+        "name": "τ",
+        "type": "ℝ",
+        "units_zh": "s",
+        "units_en": "s",
+        "constraint_zh": "由 `PHOTONQY.lifetime kr knr = (kr + knr)⁻¹` 定义；在 A2–A3 下为正。",
+        "constraint_en": "Defined by `PHOTONQY.lifetime kr knr = (kr + knr)⁻¹`; positive under A2–A3."
+      },
+      {
+        "name": "Nγ",
+        "type": "ℝ",
+        "units_zh": "无量纲光子计数",
+        "units_en": "dimensionless photon count",
+        "constraint_zh": "由 `PHOTONQY.photonCount N0 kr knr` 定义；为 $\\int_0^\\infty k_rN(t)dt$，在 A1–A3 下为正（A5）。",
+        "constraint_en": "Defined by `PHOTONQY.photonCount N0 kr knr`; equals $\\int_0^\\infty k_rN(t)dt$ and is positive under A1–A3 (A5)."
+      },
+      {
+        "name": "Φ",
+        "type": "ℝ",
+        "units_zh": "无量纲",
+        "units_en": "dimensionless",
+        "constraint_zh": "由 `PHOTONQY.quantumYield N0 kr knr = Nγ / N0` 定义；在 A1–A3 下等于 `kr / (kr + knr)`（A6）。",
+        "constraint_en": "Defined by `PHOTONQY.quantumYield N0 kr knr = Nγ / N0`; equals `kr / (kr + knr)` under A1–A3 (A6)."
+      }
+    ],
+    "units_conventions_zh": "采用相干 SI 单位：`kr`、`knr` 与 `totalRate` 以 s^-1 计，`τ` 与 `t` 以 s 计；`N0`、`N(t)`、`Nγ` 取无量纲的激发态/光子计数，`Φ` 无量纲。`secondUnit` 复用 kernel `ChemLean.Kernel.SIUnit.second`，`inverseSecondUnit` 复用 `ChemLean.Kernel.SIUnit.hertz` 表示 s^-1，`countUnit` 复用 `ChemLean.Kernel.SIUnit` 的无量纲计数单位。无热力学标准态参考；参考态为 $t=0$ 时的初始布居 $N(0)=N_0$、$t\\in[0,\\infty)$ 上的理想全时积分，以及量子产率的“初始一个激发态”（$N_0=1$）归一化。",
+    "units_conventions_en": "Coherent SI units are used: `kr`, `knr`, and `totalRate` in s^-1; `τ` and `t` in s; `N0`, `N(t)`, and `Nγ` are dimensionless excited-state/photon counts; `Φ` is dimensionless. `secondUnit` reuses kernel `ChemLean.Kernel.SIUnit.second`, `inverseSecondUnit` reuses `ChemLean.Kernel.SIUnit.hertz` for s^-1, and `countUnit` reuses the kernel dimensionless count unit. No thermodynamic standard-state reference is used; the reference conditions are the initial population $N(0)=N_0$ at $t=0$, ideal complete time integration over $t\\in[0,\\infty)$, and the \"one initially excited state\" ($N_0=1$) normalization of the quantum yield."
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义公理、`native_decide` 与 `unsafe`。已用 `#print axioms` 审计主定理、轨迹/衰减方程、积分光子数、量子产率、两个速率反演以及全部具体见证。",
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom axioms, `native_decide`, and `unsafe` are forbidden. `#print axioms` was run on the main theorem, the trajectory/decay equation, the integral photon count, the quantum yield, both rate reconstructions, and all concrete witnesses."
+  },
+  "self_check": {
+    "commands": [
+      "./build.sh"
+    ],
+    "status": "passed",
+    "passed": true,
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Examples、Proofs、Theory），无 `sorry`、`admit`、自定义公理、`native_decide` 或 `unsafe`；`#print axioms` 显示主定理、轨迹与衰减方程、积分光子数、量子产率、速率反演及全部具体见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Examples, Proofs, Theory) with no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe`; `#print axioms` shows that the main theorem, trajectory and decay equation, integral photon count, quantum yield, rate reconstructions, and all concrete witnesses depend only on `propext`, `Classical.choice`, and `Quot.sound`."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0"
+}
