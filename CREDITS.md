@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `ce65b812a993358228908a2c035a5a30b1dfdd94`
-- Generated from commit date: `2026-12-16T18:40:57+08:00`
-- Theories: 275
-- Accepted submissions: 229
+- Source commit: `97e59e98a1c7dd594e06ba428de24854c7774b0d`
+- Generated from commit date: `2026-12-16T18:52:27+08:00`
+- Theories: 276
+- Accepted submissions: 230
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1999,6 +1999,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_899d1c38091182c64c2cee15` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.1` | mismatch |
+
+### TH-000237 · 约束二态网络中的扭曲分子内电荷转移
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_5fee3359ef1b948fdd7f63eb` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000238 · 预形成二聚体的质量作用布居模型
 
