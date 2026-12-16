@@ -1,0 +1,525 @@
+{
+ "protocol_version": 1,
+ "discipline_version": "v2",
+ "theory_no": "TH-000231",
+ "theory_version": 1,
+ "statement_hash": "1282e59a4224893b4794b3212ed01a448eb951004e2e9eb6794b229016d51615",
+ "module": "Theory",
+ "primary_declaration": "AIEOBS.aieobs_main",
+ "entry_file": "Theory.lean",
+ "files": [
+  "Theory.lean",
+  "Definitions.lean",
+  "Statements.lean",
+  "Proofs.lean",
+  "Proofs/Basic.lean",
+  "Proofs/Witness.lean",
+  "report.json",
+  "manifest.json"
+ ],
+ "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+ "kernel_release_id": "kernel-1.0.0",
+ "kernel_imports": [
+  "ChemLean.Kernel.Units"
+ ],
+ "provisional_definitions": [
+  "AIEOBS.State",
+  "AIEOBS.jointFactor",
+  "AIEOBS.MeasurementModel",
+  "AIEOBS.gain",
+  "AIEOBS.observedSignal",
+  "AIEOBS.signalRatio",
+  "AIEOBS.Calibrated",
+  "AIEOBS.IntrinsicAIE",
+  "AIEOBS.ObservedEnhancement",
+  "AIEOBS.ObservationLabel",
+  "AIEOBS.ObservationLabel.tag",
+  "AIEOBS.aieobsConvention",
+  "AIEOBS.witnessCalibratedModel",
+  "AIEOBS.witnessUncalibratedModel"
+ ],
+ "declarations": {
+  "definitions": [
+   "AIEOBS.State",
+   "AIEOBS.jointFactor",
+   "AIEOBS.MeasurementModel",
+   "AIEOBS.gain",
+   "AIEOBS.observedSignal",
+   "AIEOBS.signalRatio",
+   "AIEOBS.Calibrated",
+   "AIEOBS.IntrinsicAIE",
+   "AIEOBS.ObservedEnhancement",
+   "AIEOBS.ObservationLabel",
+   "AIEOBS.ObservationLabel.tag",
+   "AIEOBS.aieobsConvention"
+  ],
+  "main_theorems": [
+   "AIEOBS.aieobs_main",
+   "AIEOBS.ratio_identity",
+   "AIEOBS.calibrated_ratio_identity",
+   "AIEOBS.calibrated_iff_intrinsic",
+   "AIEOBS.uncalibrated_threshold_implies_observed",
+   "AIEOBS.uncalibrated_inflation"
+  ],
+  "auxiliary_theorems": [
+   "AIEOBS.jointFactor_pos",
+   "AIEOBS.gain_pos",
+   "AIEOBS.observedSignal_pos",
+   "AIEOBS.observedSignal_eq_gain",
+   "AIEOBS.signalRatio_eq",
+   "AIEOBS.signalRatio_eq_gain",
+   "AIEOBS.calibrated_signalRatio_eq_phi_ratio",
+   "AIEOBS.calibrated_observed_iff_intrinsic",
+   "AIEOBS.threshold_mul_gt",
+   "AIEOBS.threshold_greater_implies_observed_enhancement",
+   "AIEOBS.uncalibrated_recalibration",
+   "AIEOBS.observation_label_AIE_tag",
+   "AIEOBS.observation_label_AIEE_tag",
+   "AIEOBS.observation_label_ACQ_tag",
+   "AIEOBS.observation_label_AIE_ne_ACQ"
+  ],
+  "nontriviality_checks": [
+   "AIEOBS.witness_calibrated_calibrated",
+   "AIEOBS.witness_calibrated_intrinsic",
+   "AIEOBS.witness_calibrated_observed",
+   "AIEOBS.witness_calibrated_ratio",
+   "AIEOBS.witness_calibrated_ref_signal",
+   "AIEOBS.witness_calibrated_agg_signal",
+   "AIEOBS.witness_uncalibrated_not_intrinsic",
+   "AIEOBS.witness_uncalibrated_not_calibrated",
+   "AIEOBS.witness_uncalibrated_observed",
+   "AIEOBS.witness_uncalibrated_ref_signal",
+   "AIEOBS.witness_uncalibrated_agg_signal",
+   "AIEOBS.witness_uncalibrated_threshold_value",
+   "AIEOBS.witness_uncalibrated_threshold_lt_gain",
+   "AIEOBS.witness_jointFactor_value",
+   "AIEOBS.witness_jointFactor_positive",
+   "AIEOBS.witness_observation_labels"
+  ]
+ },
+ "formalization_kind": "substantive",
+ "relation_relevant_results": [
+  "AIEOBS.aieobs_main",
+  "AIEOBS.ratio_identity",
+  "AIEOBS.calibrated_ratio_identity",
+  "AIEOBS.calibrated_iff_intrinsic",
+  "AIEOBS.uncalibrated_threshold_implies_observed",
+  "AIEOBS.uncalibrated_inflation",
+  "AIEOBS.calibrated_observed_iff_intrinsic",
+  "AIEOBS.threshold_greater_implies_observed_enhancement",
+  "AIEOBS.uncalibrated_recalibration"
+ ],
+ "interface": {
+  "definitions": [
+   {
+    "name": "AIEOBS.State",
+    "signature": ": Type",
+    "role_zh": "采集状态类型，含两个构造子 `ref`（参考态）与 `agg`（聚集态），对应卡片中的 $s\\in\\{\\mathrm{ref},\\mathrm{agg}\\}$。",
+    "role_en": "Acquisition-state type with two constructors `ref` (reference state) and `agg` (aggregated state), corresponding to $s\\in\\{\\mathrm{ref},\\mathrm{agg}\\}$ in the card.",
+    "assumption_ids": [
+     "A1",
+     "A7"
+    ],
+    "units_zh": "离散状态标签，无物理单位。",
+    "units_en": "Discrete state label, dimensionless."
+   },
+   {
+    "name": "AIEOBS.jointFactor",
+    "signature": "(transmission collection detection scattering innerFilter reabsorption geometry : ℝ) : ℝ",
+    "role_zh": "联合透射、收集和检测因子的显式乘性分解；散射、内滤、再吸收与几何因子作为额外正乘性通道记录，表达“仅以显式乘性理想化进入 $g_s$”。",
+    "role_en": "Explicit multiplicative decomposition of the joint transmission, collection and detection factor; scattering, inner-filter, reabsorption and geometry enter as additional positive multiplicative channels, expressing that they enter $g_s$ only as an explicit multiplicative idealization.",
+    "assumption_ids": [
+     "A6"
+    ],
+    "units_zh": "各通道因子无量纲；乘积为无量纲联合因子。",
+    "units_en": "Each channel factor is dimensionless; their product is the dimensionless joint factor."
+   },
+   {
+    "name": "AIEOBS.MeasurementModel",
+    "signature": ": Type",
+    "role_zh": "测量模型数据：`B : State → ℝ`、`Phi : State → ℝ`、`g : State → ℝ`，以及显式正性约束 `B_pos`、`Phi_pos`、`g_pos` 与 `Phi_lt_one`。",
+    "role_en": "Measurement-model data: `B : State → ℝ`, `Phi : State → ℝ`, `g : State → ℝ`, together with explicit positivity constraints `B_pos`, `Phi_pos`, `g_pos` and `Phi_lt_one`.",
+    "assumption_ids": [
+     "A1",
+     "A7",
+     "A8"
+    ],
+    "units_zh": "`B` 为光子计数，`Phi` 无量纲于 $(0,1)$，`g` 无量纲且为正。",
+    "units_en": "`B` is a photon count, `Phi` is dimensionless in $(0,1)$, and `g` is dimensionless and positive."
+   },
+   {
+    "name": "AIEOBS.gain",
+    "signature": "(M : MeasurementModel) (s : State) : ℝ",
+    "role_zh": "合并增益乘积 `gain M s = g_s * B_s`，对应校准条件与阈值条件中的 $g_sB_s$ 乘积。",
+    "role_en": "Combined gain product `gain M s = g_s * B_s`, corresponding to the product $g_sB_s$ appearing in the calibration and threshold conditions.",
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ],
+    "units_zh": "无量纲（探测增益乘以光子计数归一化到匹配采集）。",
+    "units_en": "Dimensionless (detector gain times photon count normalized to a matched acquisition)."
+   },
+   {
+    "name": "AIEOBS.observedSignal",
+    "signature": "(M : MeasurementModel) (s : State) : ℝ",
+    "role_zh": "观测探测信号 `observedSignal M s = g_s * B_s * Phi_s`，即卡片中的 $I_s$。",
+    "role_en": "Observed detector signal `observedSignal M s = g_s * B_s * Phi_s`, i.e. $I_s$ in the card.",
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ],
+    "units_zh": "两状态共同单位的探测信号。",
+    "units_en": "Detector signal in common units for both states."
+   },
+   {
+    "name": "AIEOBS.signalRatio",
+    "signature": "(M : MeasurementModel) : ℝ",
+    "role_zh": "观测信号比 `I_agg / I_ref`。",
+    "role_en": "Observed signal ratio `I_agg / I_ref`.",
+    "assumption_ids": [
+     "A2"
+    ],
+    "units_zh": "无量纲比值。",
+    "units_en": "Dimensionless ratio."
+   },
+   {
+    "name": "AIEOBS.Calibrated",
+    "signature": "(M : MeasurementModel) : Prop",
+    "role_zh": "匹配校准谓词 `gain M agg = gain M ref`，即 $g_{\\mathrm{agg}}B_{\\mathrm{agg}}=g_{\\mathrm{ref}}B_{\\mathrm{ref}}$。",
+    "role_en": "Matched-calibration predicate `gain M agg = gain M ref`, i.e. $g_{\\mathrm{agg}}B_{\\mathrm{agg}}=g_{\\mathrm{ref}}B_{\\mathrm{ref}}$.",
+    "assumption_ids": [
+     "A3"
+    ],
+    "units_zh": "命题，比较两个无量纲增益乘积。",
+    "units_en": "Proposition comparing two dimensionless gain products."
+   },
+   {
+    "name": "AIEOBS.IntrinsicAIE",
+    "signature": "(M : MeasurementModel) : Prop",
+    "role_zh": "本征 AIE 增强谓词 `Phi ref < Phi agg`，即校正后的 $\\Phi_{\\mathrm{agg}}>\\Phi_{\\mathrm{ref}}$。",
+    "role_en": "Intrinsic AIE enhancement predicate `Phi ref < Phi agg`, i.e. corrected $\\Phi_{\\mathrm{agg}}>\\Phi_{\\mathrm{ref}}$.",
+    "assumption_ids": [
+     "A5"
+    ],
+    "units_zh": "命题，比较两个无量纲量子产率。",
+    "units_en": "Proposition comparing two dimensionless quantum yields."
+   },
+   {
+    "name": "AIEOBS.ObservedEnhancement",
+    "signature": "(M : MeasurementModel) : Prop",
+    "role_zh": "原始观测增强谓词 `I_ref < I_agg`，即 $I_{\\mathrm{agg}}>I_{\\mathrm{ref}}$。",
+    "role_en": "Raw observed-enhancement predicate `I_ref < I_agg`, i.e. $I_{\\mathrm{agg}}>I_{\\mathrm{ref}}$.",
+    "assumption_ids": [
+     "A2",
+     "A5"
+    ],
+    "units_zh": "命题，比较两个同单位探测信号。",
+    "units_en": "Proposition comparing two detector signals in the same units."
+   },
+   {
+    "name": "AIEOBS.ObservationLabel",
+    "signature": ": Type",
+    "role_zh": "观测标签类型，含 `AIE`、`AIEE`、`ACQ` 三个构造子；仅作为标签，无化学机制字段。",
+    "role_en": "Observation-label type with constructors `AIE`, `AIEE`, `ACQ`; it is a tag vocabulary only and carries no chemical-mechanism fields.",
+    "assumption_ids": [
+     "A5"
+    ],
+    "units_zh": "离散标签，无物理单位。",
+    "units_en": "Discrete label, dimensionless."
+   },
+   {
+    "name": "AIEOBS.ObservationLabel.tag",
+    "signature": ": ObservationLabel → String",
+    "role_zh": "将观测标签映射为字符串 `\"AIE\"`、`\"AIEE\"`、`\"ACQ\"`。",
+    "role_en": "Maps each observation label to the string `\"AIE\"`, `\"AIEE\"`, or `\"ACQ\"`.",
+    "assumption_ids": [
+     "A5"
+    ],
+    "units_zh": "字符串标签，无物理单位。",
+    "units_en": "String tag, dimensionless."
+   },
+   {
+    "name": "AIEOBS.aieobsConvention",
+    "signature": ": ChemLean.Kernel.QuantityConvention",
+    "role_zh": "单位与参考态约定对象，复用 kernel 的 `ChemLean.Kernel.Units.QuantityConvention`；记录 $B_s,\\Phi_s,g_s,I_s$ 的含义与无热力学标准态约定。",
+    "role_en": "Unit and reference-state convention object reusing the kernel `ChemLean.Kernel.Units.QuantityConvention`; records the meanings of $B_s,\\Phi_s,g_s,I_s$ and the absence of a thermodynamic standard state.",
+    "assumption_ids": [
+     "A8"
+    ],
+    "units_zh": "$B_s$ 为光子计数，$\\Phi_s$ 无量纲于 $(0,1)$，$g_s$ 无量纲，$I_s$ 为共同单位探测信号。",
+    "units_en": "$B_s$ is a photon count, $\\Phi_s$ is dimensionless in $(0,1)$, $g_s$ is dimensionless, and $I_s$ is a detector signal in common units."
+   }
+  ],
+  "main_results": [
+   {
+    "name": "AIEOBS.aieobs_main",
+    "signature": "(M : MeasurementModel) : signalRatio M = (M.g State.agg * M.B State.agg * M.Phi State.agg) / (M.g State.ref * M.B State.ref * M.Phi State.ref) ∧ (Calibrated M → (ObservedEnhancement M ↔ IntrinsicAIE M) ∧ signalRatio M = M.Phi State.agg / M.Phi State.ref) ∧ (gain M State.ref * M.Phi State.ref / M.Phi State.agg < gain M State.agg → ObservedEnhancement M) ∧ (¬ IntrinsicAIE M → ∃ M' : MeasurementModel, (∀ s, M'.Phi s = M.Phi s) ∧ M'.g State.ref = M.g State.ref ∧ M'.B State.ref = M.B State.ref ∧ ¬ Calibrated M' ∧ ¬ IntrinsicAIE M' ∧ ObservedEnhancement M')",
+    "proof_type_zh": "主定理捆绑四部分：第一项为信号比定义展开；第二项用校准等式 `gain M agg = gain M ref` 消去正公共因子，再用 `mul_div_mul_left` 与 `mul_lt_mul_iff_right₀` 得到比值化简与严格不等式等价；第三项把阈值不等式乘以正数 `Phi agg` 并约去除法得到 $I_{\\mathrm{agg}}>I_{\\mathrm{ref}}$；第四项保持相同 $\\Phi_s$ 与参考侧，构造 `B_agg = 1`、`g_agg = g_ref B_ref Φ_ref/Φ_agg + 1` 的正模型并证明校准失败、本征不增而观测增强。各部分均非纯定义展开（整体为实质代数推理）。",
+    "proof_type_en": "The primary theorem bundles four parts: the first is the definitional signal-ratio formula; the second cancels the positive common factor via the calibration identity `gain M agg = gain M ref`, then uses `mul_div_mul_left` and `mul_lt_mul_iff_right₀` for the ratio simplification and strict-inequality equivalence; the third multiplies the threshold inequality by positive `Phi agg` and cancels division to obtain $I_{\\mathrm{agg}}>I_{\\mathrm{ref}}$; the fourth keeps the same $\\Phi_s$ and reference side and constructs the positive model with `B_agg = 1` and `g_agg = g_ref B_ref Φ_ref/Φ_agg + 1`, proving calibration failure, absent intrinsic enhancement, and observed enhancement. None of the substantive parts is a pure definitional unfolding (the whole is substantive algebraic reasoning).",
+    "explicit_assumptions_zh": [
+     "`M : MeasurementModel` 提供状态 `State` 上的 `B`、`Phi`、`g` 以及 `B_pos`、`Phi_pos`、`Phi_lt_one`、`g_pos`。",
+     "第二项显式假设 `Calibrated M`，即 `gain M State.agg = gain M State.ref`。",
+     "第三项显式假设阈值不等式 `gain M State.ref * M.Phi State.ref / M.Phi State.agg < gain M State.agg`。",
+     "第四项显式假设 `¬ IntrinsicAIE M`，即 `M.Phi State.agg ≤ M.Phi State.ref`；构造的 `M'` 保持 `Phi` 与参考侧 `g ref`、`B ref` 不变。"
+    ],
+    "explicit_assumptions_en": [
+     "`M : MeasurementModel` provides `B`, `Phi`, `g` on `State` together with `B_pos`, `Phi_pos`, `Phi_lt_one`, `g_pos`.",
+     "The second clause explicitly assumes `Calibrated M`, i.e. `gain M State.agg = gain M State.ref`.",
+     "The third clause explicitly assumes the threshold inequality `gain M State.ref * M.Phi State.ref / M.Phi State.agg < gain M State.agg`.",
+     "The fourth clause explicitly assumes `¬ IntrinsicAIE M`, i.e. `M.Phi State.agg ≤ M.Phi State.ref`; the constructed `M'` keeps `Phi` and the reference-side `g ref`, `B ref` unchanged."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2",
+     "A3",
+     "A4",
+     "A5",
+     "A6",
+     "A7",
+     "A8"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "AIEOBS.ratio_identity",
+    "signature": "(M : MeasurementModel) : signalRatio M = (M.g State.agg * M.B State.agg * M.Phi State.agg) / (M.g State.ref * M.B State.ref * M.Phi State.ref)",
+    "proof_type_zh": "按 `signalRatio`、`observedSignal` 的定义直接展开得到卡片中的信号比公式；该项本身是定义等式，与 `aieobs_main` 中其余非平凡代数结论捆绑。",
+    "proof_type_en": "Direct unfolding of the definitions of `signalRatio` and `observedSignal` yields the card's signal-ratio formula; this clause is a definitional equality and is bundled with the remaining nontrivial algebraic conclusions in `aieobs_main`.",
+    "explicit_assumptions_zh": [
+     "`M : MeasurementModel` 提供模型数据；正性保证分母非零。"
+    ],
+    "explicit_assumptions_en": [
+     "`M : MeasurementModel` supplies the model data; positivity ensures the denominator is nonzero."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "AIEOBS.calibrated_ratio_identity",
+    "signature": "(M : MeasurementModel) (h : Calibrated M) : signalRatio M = M.Phi State.agg / M.Phi State.ref",
+    "proof_type_zh": "把 `signalRatio` 写为 `gain` 形式，用显式校准假设 `h` 将分子中的 `gain M agg` 替换为 `gain M ref`，再由 `gain_pos` 给出非零性并用 `mul_div_mul_left` 约去公共因子。",
+    "proof_type_en": "Rewrite `signalRatio` using `gain`, replace `gain M agg` by `gain M ref` in the numerator via the calibration hypothesis `h`, obtain nonzeroness from `gain_pos`, and cancel the common factor with `mul_div_mul_left`.",
+    "explicit_assumptions_zh": [
+     "`M : MeasurementModel` 的正性字段。",
+     "显式假设 `h : Calibrated M`。"
+    ],
+    "explicit_assumptions_en": [
+     "The positivity fields of `M : MeasurementModel`.",
+     "Explicit hypothesis `h : Calibrated M`."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2",
+     "A3"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "AIEOBS.calibrated_iff_intrinsic",
+    "signature": "(M : MeasurementModel) (h : Calibrated M) : ObservedEnhancement M ↔ IntrinsicAIE M",
+    "proof_type_zh": "将目标改写为 `gain ref * Phi ref < gain agg * Phi agg ↔ Phi ref < Phi agg`，用校准等式替换 `gain agg`，再对正因子 `gain ref` 应用乘法严格单调等价 `mul_lt_mul_iff_right₀`。",
+    "proof_type_en": "Rewrite the goal as `gain ref * Phi ref < gain agg * Phi agg ↔ Phi ref < Phi agg`, substitute `gain agg` by the calibration equality, and apply strict monotonicity of multiplication by the positive factor `gain ref` via `mul_lt_mul_iff_right₀`.",
+    "explicit_assumptions_zh": [
+     "`M : MeasurementModel` 的正性字段（`g_pos`、`B_pos` 给出 `gain_pos`）。",
+     "显式假设 `h : Calibrated M`。"
+    ],
+    "explicit_assumptions_en": [
+     "The positivity fields of `M : MeasurementModel` (`g_pos` and `B_pos` give `gain_pos`).",
+     "Explicit hypothesis `h : Calibrated M`."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2",
+     "A3",
+     "A5"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "AIEOBS.uncalibrated_threshold_implies_observed",
+    "signature": "(M : MeasurementModel) (h : gain M State.ref * M.Phi State.ref / M.Phi State.agg < gain M State.agg) : ObservedEnhancement M",
+    "proof_type_zh": "由 `Phi_pos` 得 `Phi agg > 0`，把阈值不等式两边乘以 `Phi agg`，用 `div_mul_cancel₀` 约去除法，得到 `gain ref * Phi ref < gain agg * Phi agg`，按 `observedSignal` 定义即 `I_ref < I_agg`（核心算术由 `threshold_mul_gt` 完成）。",
+    "proof_type_en": "From `Phi_pos`, `Phi agg > 0`; multiply both sides of the threshold inequality by `Phi agg`, cancel division via `div_mul_cancel₀`, and obtain `gain ref * Phi ref < gain agg * Phi agg`, which is `I_ref < I_agg` by the definition of `observedSignal` (the arithmetic core is `threshold_mul_gt`).",
+    "explicit_assumptions_zh": [
+     "`M : MeasurementModel` 的正性字段。",
+     "显式假设阈值条件 `gain ref * Phi ref / Phi agg < gain agg`。"
+    ],
+    "explicit_assumptions_en": [
+     "The positivity fields of `M : MeasurementModel`.",
+     "Explicit threshold hypothesis `gain ref * Phi ref / Phi agg < gain agg`."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2",
+     "A4",
+     "A5"
+    ],
+    "relation_relevant": true
+   },
+   {
+    "name": "AIEOBS.uncalibrated_inflation",
+    "signature": "(M : MeasurementModel) (hno : ¬ IntrinsicAIE M) : ∃ M' : MeasurementModel, (∀ s, M'.Phi s = M.Phi s) ∧ M'.g State.ref = M.g State.ref ∧ M'.B State.ref = M.B State.ref ∧ ¬ Calibrated M' ∧ ¬ IntrinsicAIE M' ∧ ObservedEnhancement M'",
+    "proof_type_zh": "令 `T = gain ref * Phi ref / Phi agg`；由 `Phi agg ≤ Phi ref` 与正性得 `gain ref ≤ T`，故 `gAgg = T + 1 > 0` 且 `gAgg > gain ref`。构造 `M'`：`Phi` 与 `M` 相同，参考侧 `g,B` 不变，聚集侧 `B = 1`、`g = gAgg`。于是 `I_agg = (T+1) Phi agg > T Phi agg = I_ref`（`ObservedEnhancement M'`），而 `Phi agg ≤ Phi ref` 使本征增强失败，且 `gAgg * 1 > gain ref = g_ref B_ref` 使校准失败。",
+    "proof_type_en": "Let `T = gain ref * Phi ref / Phi agg`; `Phi agg ≤ Phi ref` and positivity give `gain ref ≤ T`, hence `gAgg = T + 1 > 0` and `gAgg > gain ref`. Construct `M'` with the same `Phi` and reference-side `g, B`, and aggregate side `B = 1`, `g = gAgg`. Then `I_agg = (T+1) Phi agg > T Phi agg = I_ref` (`ObservedEnhancement M'`), while `Phi agg ≤ Phi ref` makes intrinsic enhancement fail, and `gAgg * 1 > gain ref = g_ref B_ref` makes calibration fail.",
+    "explicit_assumptions_zh": [
+     "`M : MeasurementModel` 的正性字段与 `Phi` 的上界字段 `Phi_lt_one`。",
+     "显式假设 `hno : ¬ IntrinsicAIE M`，等价于 `M.Phi State.agg ≤ M.Phi State.ref`。"
+    ],
+    "explicit_assumptions_en": [
+     "The positivity fields of `M : MeasurementModel` and its upper-bound field `Phi_lt_one` for `Phi`.",
+     "Explicit hypothesis `hno : ¬ IntrinsicAIE M`, equivalently `M.Phi State.agg ≤ M.Phi State.ref`."
+    ],
+    "assumption_ids": [
+     "A1",
+     "A2",
+     "A4",
+     "A5",
+     "A7"
+    ],
+    "relation_relevant": true
+   }
+  ],
+  "assumptions": [
+   {
+    "id": "A1",
+    "statement_zh": "对状态 $s\\in\\{\\mathrm{ref},\\mathrm{agg}\\}$，$B_s>0$ 为匹配采集期间吸收的激发光子数，$\\Phi_s\\in(0,1)$ 为每个吸收光子对应的发射光子数（校正后的光致发光量子产率），$g_s>0$ 为联合透射、收集和检测因子。",
+    "statement_en": "For states $s\\in\\{\\mathrm{ref},\\mathrm{agg}\\}$, $B_s>0$ is the number of excitation photons absorbed during a matched acquisition, $\\Phi_s\\in(0,1)$ is emitted photons per absorbed photon (the corrected photoluminescence quantum yield), and $g_s>0$ is the joint transmission, collection and detection factor.",
+    "source": "card"
+   },
+   {
+    "id": "A2",
+    "statement_zh": "观测信号为 $I_s=g_sB_s\\Phi_s$，故 $I_{\\mathrm{agg}}/I_{\\mathrm{ref}}=(g_{\\mathrm{agg}}B_{\\mathrm{agg}}\\Phi_{\\mathrm{agg}})/(g_{\\mathrm{ref}}B_{\\mathrm{ref}}\\Phi_{\\mathrm{ref}})$；形式化中用合并增益 `gain M s = g_s B_s` 简写乘积。",
+    "statement_en": "The observed signal is $I_s=g_sB_s\\Phi_s$, hence $I_{\\mathrm{agg}}/I_{\\mathrm{ref}}=(g_{\\mathrm{agg}}B_{\\mathrm{agg}}\\Phi_{\\mathrm{agg}})/(g_{\\mathrm{ref}}B_{\\mathrm{ref}}\\Phi_{\\mathrm{ref}})$; the formalization abbreviates the product by the combined gain `gain M s = g_s B_s`.",
+    "source": "card"
+   },
+   {
+    "id": "A3",
+    "statement_zh": "若 $g_{\\mathrm{agg}}B_{\\mathrm{agg}}=g_{\\mathrm{ref}}B_{\\mathrm{ref}}$（匹配校准），则 $I_{\\mathrm{agg}}>I_{\\mathrm{ref}}\\iff\\Phi_{\\mathrm{agg}}>\\Phi_{\\mathrm{ref}}$，且信号比等于校正量子产率之比 $\\Phi_{\\mathrm{agg}}/\\Phi_{\\mathrm{ref}}$。",
+    "statement_en": "If $g_{\\mathrm{agg}}B_{\\mathrm{agg}}=g_{\\mathrm{ref}}B_{\\mathrm{ref}}$ (matched calibration), then $I_{\\mathrm{agg}}>I_{\\mathrm{ref}}\\iff\\Phi_{\\mathrm{agg}}>\\Phi_{\\mathrm{ref}}$, and the signal ratio equals the corrected quantum-yield ratio $\\Phi_{\\mathrm{agg}}/\\Phi_{\\mathrm{ref}}$.",
+    "source": "card"
+   },
+   {
+    "id": "A4",
+    "statement_zh": "没有校准时，对任意 $\\Phi_{\\mathrm{agg}}\\leq\\Phi_{\\mathrm{ref}}$，只要选择 $g_{\\mathrm{agg}}B_{\\mathrm{agg}}>g_{\\mathrm{ref}}B_{\\mathrm{ref}}\\Phi_{\\mathrm{ref}}/\\Phi_{\\mathrm{agg}}$，就有 $I_{\\mathrm{agg}}>I_{\\mathrm{ref}}$；形式化中保持相同的 $\\Phi_s$ 与参考侧数据并构造满足阈值条件的正因子模型。",
+    "statement_en": "Without that calibration, for any $\\Phi_{\\mathrm{agg}}\\leq\\Phi_{\\mathrm{ref}}$, choosing $g_{\\mathrm{agg}}B_{\\mathrm{agg}}>g_{\\mathrm{ref}}B_{\\mathrm{ref}}\\Phi_{\\mathrm{ref}}/\\Phi_{\\mathrm{agg}}$ gives $I_{\\mathrm{agg}}>I_{\\mathrm{ref}}$; the formalization keeps the same $\\Phi_s$ and reference-side data and constructs a positive-factor model satisfying the threshold condition.",
+    "source": "card"
+   },
+   {
+    "id": "A5",
+    "statement_zh": "在这个测量模型中，本征 AIE 增强定义为校正后的 $\\Phi_{\\mathrm{agg}}>\\Phi_{\\mathrm{ref}}$；AIE、AIEE 和 ACQ 仍是观测标签而非机制，模型不断言普适亮度阈值或化学机制。",
+    "statement_en": "In this measurement model, intrinsic AIE enhancement means corrected $\\Phi_{\\mathrm{agg}}>\\Phi_{\\mathrm{ref}}$; AIE, AIEE and ACQ remain observation labels rather than mechanisms, and no universal brightness threshold or chemical mechanism is asserted.",
+    "source": "card"
+   },
+   {
+    "id": "A6",
+    "statement_zh": "散射、内滤、再吸收和几何效应仅以显式乘性理想化进入 $g_s$；形式化主定理只要求 $g_s>0$，另以 `jointFactor` 记录正因子乘性分解。",
+    "statement_en": "Scattering, inner-filter, reabsorption and geometry effects enter $g_s$ only as an explicit multiplicative idealization; the main theorems require only $g_s>0$, and `jointFactor` records a positive-factor multiplicative decomposition.",
+    "source": "card"
+   },
+   {
+    "id": "A7",
+    "statement_zh": "形式化约定：状态编码为归纳类型 `State`（构造子 `ref` 与 `agg`）；所有量取实数值，正性由结构字段 `B_pos`、`Phi_pos`、`g_pos` 显式携带，且 `Phi_lt_one` 记录 $\\Phi_s<1$。",
+    "statement_en": "Formalization convention: states are encoded by the inductive type `State` (constructors `ref` and `agg`); all quantities are real-valued, positivity is carried explicitly by the structure fields `B_pos`, `Phi_pos`, and `g_pos`, and `Phi_lt_one` records $\\Phi_s<1$.",
+    "source": "gap"
+   },
+   {
+    "id": "A8",
+    "statement_zh": "单位与参考态约定：$B_s$ 为每次匹配采集的吸收光子计数，$\\Phi_s$ 为无量纲且取值于 $(0,1)$，$g_s$ 为无量纲联合透射-收集-检测因子，$I_s$ 为两状态共同单位的探测信号；不引入热力学标准态。",
+    "statement_en": "Unit and reference-state convention: $B_s$ is an absorbed-photon count per matched acquisition, $\\Phi_s$ is dimensionless in $(0,1)$, $g_s$ is a dimensionless joint transmission-collection-detection factor, and $I_s$ is a detector signal in common units for both states; no thermodynamic standard state is introduced.",
+    "source": "gap"
+   }
+  ],
+  "units_conventions_zh": "B_s 为每次匹配采集的吸收激发光子数（正实数计数）；Φ_s ∈ (0,1) 为无量纲的每吸收光子发射光子数（校正后的光致发光量子产率）；g_s > 0 为无量纲联合透射、收集和检测因子（散射、内滤、再吸收和几何效应仅通过该乘性因子进入）；I_s = g_s B_s Φ_s 为两状态共同单位的探测器信号；不引入热力学标准态，匹配校准指 g_agg B_agg = g_ref B_ref。",
+  "units_conventions_en": "B_s is the number of absorbed excitation photons per matched acquisition (a positive real count); Φ_s ∈ (0,1) is the dimensionless emitted-photons-per-absorbed-photon yield (corrected photoluminescence quantum yield); g_s > 0 is the dimensionless joint transmission-collection-detection factor (scattering, inner-filter, reabsorption and geometry effects enter only through this multiplicative factor); I_s = g_s B_s Φ_s is the detector signal in common units for both states; no thermodynamic standard state is introduced, and matched calibration means g_agg B_agg = g_ref B_ref.",
+  "model_parameters": [
+   {
+    "name": "State",
+    "type": "Type",
+    "constraint_zh": "归纳类型，恰有两个构造子 `State.ref` 与 `State.agg`，对应卡片中的 $s\\in\\{\\mathrm{ref},\\mathrm{agg}\\}$。",
+    "constraint_en": "Inductive type with exactly two constructors `State.ref` and `State.agg`, corresponding to $s\\in\\{\\mathrm{ref},\\mathrm{agg}\\}$ in the card."
+   },
+   {
+    "name": "B",
+    "type": "State → ℝ",
+    "constraint_zh": "对每个状态严格为正（`MeasurementModel.B_pos : ∀ s, 0 < B s`）。",
+    "constraint_en": "Strictly positive for each state (`MeasurementModel.B_pos : ∀ s, 0 < B s`)."
+   },
+   {
+    "name": "Phi",
+    "type": "State → ℝ",
+    "constraint_zh": "对每个状态满足 `0 < Phi s` 与 `Phi s < 1`（`Phi_pos` 与 `Phi_lt_one`）。",
+    "constraint_en": "For each state, satisfies `0 < Phi s` and `Phi s < 1` (`Phi_pos` and `Phi_lt_one`)."
+   },
+   {
+    "name": "g",
+    "type": "State → ℝ",
+    "constraint_zh": "对每个状态严格为正（`MeasurementModel.g_pos : ∀ s, 0 < g s`）；吸收联合透射、收集、检测以及散射、内滤、再吸收和几何的乘性效应，不附带任何机制结构。",
+    "constraint_en": "Strictly positive for each state (`MeasurementModel.g_pos : ∀ s, 0 < g s`); absorbs the joint transmission, collection, detection, scattering, inner-filter, reabsorption and geometry effects multiplicatively, with no mechanistic structure."
+   },
+   {
+    "name": "gain",
+    "type": "State → ℝ",
+    "constraint_zh": "派生量 `gain M s = M.g s * M.B s`；由 `g_pos` 与 `B_pos` 自动严格为正（`gain_pos`）。",
+    "constraint_en": "Derived quantity `gain M s = M.g s * M.B s`; automatically strictly positive from `g_pos` and `B_pos` (`gain_pos`)."
+   },
+   {
+    "name": "observedSignal",
+    "type": "State → ℝ",
+    "constraint_zh": "派生量 `observedSignal M s = M.g s * M.B s * M.Phi s`；由正性自动严格为正（`observedSignal_pos`）。",
+    "constraint_en": "Derived quantity `observedSignal M s = M.g s * M.B s * M.Phi s`; automatically strictly positive from positivity (`observedSignal_pos`)."
+   },
+   {
+    "name": "Calibrated",
+    "type": "MeasurementModel → Prop",
+    "constraint_zh": "假设谓词 `gain M agg = gain M ref`，即 $g_{\\mathrm{agg}}B_{\\mathrm{agg}}=g_{\\mathrm{ref}}B_{\\mathrm{ref}}$；在定理中作为显式假设出现，不是模型字段。",
+    "constraint_en": "Hypothesis predicate `gain M agg = gain M ref`, i.e. $g_{\\mathrm{agg}}B_{\\mathrm{agg}}=g_{\\mathrm{ref}}B_{\\mathrm{ref}}$; it appears as an explicit theorem hypothesis, not a model field."
+   },
+   {
+    "name": "jointFactor",
+    "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ",
+    "constraint_zh": "七个通道因子 `transmission, collection, detection, scattering, innerFilter, reabsorption, geometry` 的乘积；`jointFactor_pos` 要求每个因子严格为正，主定理本身只依赖 `g_s > 0`。",
+    "constraint_en": "Product of seven channel factors `transmission, collection, detection, scattering, innerFilter, reabsorption, geometry`; `jointFactor_pos` assumes each factor strictly positive, while the main theorems depend only on `g_s > 0`."
+   }
+  ]
+ },
+ "axioms_policy": {
+  "allowed_axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "forbidden_constructs": [
+   "sorry",
+   "admit",
+   "custom axiom",
+   "native_decide",
+   "unsafe"
+  ],
+  "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对全部主定理、辅助引理与见证声明运行 `#print axioms` 审计。",
+  "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on all main theorems, auxiliary lemmas, and witness declarations."
+ },
+ "self_check": {
+  "commands": [
+   "./build.sh",
+   "./lean.sh CheckAxioms.lean",
+   "./lean.sh CheckDecls.lean"
+  ],
+  "status": "passed",
+  "passed": true,
+  "axiom_audit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "summary_zh": "本地逐文件编译通过（Definitions、Proofs/Basic、Statements、Proofs/Witness、Proofs、Theory）；`#print axioms` 显示主定理、辅助引理与见证只依赖 `propext`、`Classical.choice`、`Quot.sound`（标签等式与标签区分定理不依赖公理）；禁止构造扫描无命中。",
+  "summary_en": "Local per-file compilation passed (Definitions, Proofs/Basic, Statements, Proofs/Witness, Proofs, Theory); `#print axioms` shows that main theorems, auxiliary lemmas, and witnesses depend only on `propext`, `Classical.choice`, `Quot.sound` (the label equality and label distinction theorems depend on no axioms); forbidden-construct scan found no matches."
+ },
+ "agent_disclosure": {
+  "model_id": "deepseek-flash",
+  "harness": "zcode",
+  "harness_version": "4.2.1"
+ }
+}
