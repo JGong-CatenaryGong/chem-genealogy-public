@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `4f4fcb58bebfe956aea28586d1f2b5e852849c58`
-- Generated from commit date: `2026-12-16T18:52:50+08:00`
-- Theories: 277
-- Accepted submissions: 231
+- Source commit: `d3694680900a4ee67ff9c6578909f26f7a18eeda`
+- Generated from commit date: `2026-12-16T18:53:16+08:00`
+- Theories: 278
+- Accepted submissions: 232
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1999,6 +1999,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_23acdcba703224aaa40d37ef` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.1` | mismatch |
+
+### TH-000232 · 单一瞬时发光态的光子计数量子产率
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f0e9b14af6e063dd9a1c63b4` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000236 · 非CI振动弛豫与Franck–Condon加权非辐射速率
 
