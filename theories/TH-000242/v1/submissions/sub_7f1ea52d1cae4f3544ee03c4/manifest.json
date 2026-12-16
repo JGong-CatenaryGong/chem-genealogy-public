@@ -1,0 +1,504 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000242",
+  "theory_version": 1,
+  "statement_hash": "8d348e3f27d51a5bd9050c63cc511a8fe02bcd260c64acc24951c195771cd1b0",
+  "module": "Theory",
+  "primary_declaration": "ESIPT.integrated_yield_and_photon_count",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "provisional_definitions": [
+    "ESIPT.Params",
+    "ESIPT.Γ",
+    "ESIPT.branchYield",
+    "ESIPT.normalPop",
+    "ESIPT.tautomerPop",
+    "ESIPT.photonCount",
+    "ESIPT.networkConvention",
+    "ESIPT.witnessParams",
+    "ESIPT.witnessParamsH"
+  ],
+  "declarations": {
+    "definitions": [
+      "ESIPT.Params",
+      "ESIPT.Γ",
+      "ESIPT.branchYield",
+      "ESIPT.normalPop",
+      "ESIPT.tautomerPop",
+      "ESIPT.photonCount",
+      "ESIPT.networkConvention",
+      "ESIPT.witnessParams",
+      "ESIPT.witnessParamsH"
+    ],
+    "main_theorems": [
+      "ESIPT.integrated_yield_and_photon_count",
+      "ESIPT.isotope_branchYield",
+      "ESIPT.population_ode",
+      "ESIPT.tautomerPop_formation_then_decay",
+      "ESIPT.tautomerPop_eventually_deriv_neg"
+    ],
+    "auxiliary_theorems": [
+      "ESIPT.Params.rate_pos",
+      "ESIPT.Γ_pos",
+      "ESIPT.branchYield_pos",
+      "ESIPT.branchYield_lt_one",
+      "ESIPT.branchYield_compl",
+      "ESIPT.hasDerivAt_exp_neg_mul",
+      "ESIPT.normalPop_hasDerivAt",
+      "ESIPT.tautomerPop_hasDerivAt",
+      "ESIPT.normalPop_zero",
+      "ESIPT.tautomerPop_zero",
+      "ESIPT.normalPop_pos",
+      "ESIPT.normalPop_tendsto_zero",
+      "ESIPT.tautomerPop_pos",
+      "ESIPT.tautomerPop_tendsto_zero",
+      "ESIPT.tautomerPop_deriv_eq_bracket",
+      "ESIPT.integral_exp_neg_mul_Ioi",
+      "ESIPT.integrable_exp_neg_mul_Ioi",
+      "ESIPT.normalFlux_integral",
+      "ESIPT.integrated_branch_yield",
+      "ESIPT.tautomerPop_integral",
+      "ESIPT.photonCount_integral"
+    ],
+    "nontriviality_checks": [
+      "ESIPT.witness_params_rate_pos",
+      "ESIPT.witness_branchYield",
+      "ESIPT.witness_branchYieldH",
+      "ESIPT.witness_photonCount",
+      "ESIPT.witness_isotope_numeric",
+      "ESIPT.witness_main_instance",
+      "ESIPT.witness_tautomerPop_one",
+      "ESIPT.witness_tautomerPop_pos",
+      "ESIPT.witness_population_ode_instance",
+      "ESIPT.witness_formation_then_decay_instance",
+      "ESIPT.witness_eventually_deriv_neg"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "ESIPT.integrated_yield_and_photon_count",
+    "ESIPT.isotope_branchYield",
+    "ESIPT.population_ode",
+    "ESIPT.tautomerPop_formation_then_decay",
+    "ESIPT.tautomerPop_eventually_deriv_neg",
+    "ESIPT.integrated_branch_yield",
+    "ESIPT.photonCount_integral"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "ESIPT.Params",
+        "signature": "structure Params where k_N : ℝ; k_PT : ℝ; k_T : ℝ; hN : 0 < k_N; hPT : 0 < k_PT; hT : 0 < k_T",
+        "role_zh": "不可逆二态 ESIPT 布居网络的速率参数记录；`k_N` 为正常形损失速率，`k_PT` 为不可逆质子转移速率，`k_T` 为互变异构形损失速率。三个正性条件作为显式结构字段，`ESIPT.Params.rate_pos` 给出解包引理。",
+        "role_en": "Rate-parameter record of the irreversible two-state ESIPT population network; `k_N` is the normal-state loss rate, `k_PT` the irreversible proton-transfer rate, and `k_T` the tautomer loss rate. The three positivity conditions are explicit structure fields, with the unpacking lemma `ESIPT.Params.rate_pos`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "速率单位为 s⁻¹；结构本身不引入其他单位。",
+        "units_en": "Rates are in s⁻¹; the structure introduces no other units."
+      },
+      {
+        "name": "ESIPT.Γ",
+        "signature": "def Γ (p : Params) : ℝ := p.k_N + p.k_PT",
+        "role_zh": "正常形激发态的总一阶损失速率 `Γ = k_N + k_PT`。",
+        "role_en": "Total first-order loss rate of the normal excited state, `Γ = k_N + k_PT`.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "s⁻¹。",
+        "units_en": "s⁻¹."
+      },
+      {
+        "name": "ESIPT.branchYield",
+        "signature": "def branchYield (p : Params) : ℝ := p.k_PT / Γ p",
+        "role_zh": "积分互变异构形分支产率 `Y_T = k_PT/(k_N+k_PT)`。",
+        "role_en": "Integrated tautomer branch yield `Y_T = k_PT/(k_N+k_PT)`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless."
+      },
+      {
+        "name": "ESIPT.normalPop",
+        "signature": "def normalPop (p : Params) (N0 t : ℝ) : ℝ := N0 * Real.exp (-(Γ p * t))",
+        "role_zh": "正常形激发态布居 `N(t) = N0 exp(-Γ t)`，满足 `N(0)=N0`。",
+        "role_en": "Normal excited-state population `N(t) = N0 exp(-Γ t)`, satisfying `N(0)=N0`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A7"
+        ],
+        "units_zh": "无量纲布居（相对量）；时间以 s 计。",
+        "units_en": "Dimensionless population (relative amount); time is measured in s."
+      },
+      {
+        "name": "ESIPT.tautomerPop",
+        "signature": "def tautomerPop (p : Params) (N0 t : ℝ) : ℝ := N0 * p.k_PT * (Real.exp (-(p.k_T * t)) - Real.exp (-(Γ p * t))) / (Γ p - p.k_T)",
+        "role_zh": "互变异构形激发态布居在 `Γ ≠ k_T` 时的闭式 `T(t) = N0 k_PT (e^{-k_T t} - e^{-Γ t})/(Γ-k_T)`。",
+        "role_en": "Closed-form tautomer excited-state population for `Γ ≠ k_T`: `T(t) = N0 k_PT (e^{-k_T t} - e^{-Γ t})/(Γ-k_T)`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A6"
+        ],
+        "units_zh": "无量纲布居（相对量）；时间以 s 计。",
+        "units_en": "Dimensionless population (relative amount); time is measured in s."
+      },
+      {
+        "name": "ESIPT.photonCount",
+        "signature": "def photonCount (p : Params) (N0 k_r : ℝ) : ℝ := (k_r / p.k_T) * N0 * branchYield p",
+        "role_zh": "互变异构形辐射通道的总发射光子数（按 `N0` 的相对标度）`N_{γ,T} = (k_r/k_T) N0 Y_T`；`k_r` 即卡片中的 `k_{T,r}`。",
+        "role_en": "Total emitted-photon count from the tautomer radiative channel (relative to `N0`), `N_{γ,T} = (k_r/k_T) N0 Y_T`; `k_r` is the card's `k_{T,r}`.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "units_zh": "光子计数（相对于 `N0` 的标度；在布居无量纲约定下为无量纲）。",
+        "units_en": "Photon count relative to `N0` (dimensionless under the dimensionless-population convention)."
+      },
+      {
+        "name": "ESIPT.networkConvention",
+        "signature": "def networkConvention : ChemLean.Kernel.QuantityConvention",
+        "role_zh": "记录布居与速率单位的约定；复用内核 `ChemLean.Kernel.Units.QuantityConvention`。",
+        "role_en": "Records the population and rate units convention; reuses the kernel `ChemLean.Kernel.Units.QuantityConvention`.",
+        "assumption_ids": [
+          "A8"
+        ],
+        "units_zh": "布居无量纲；速率为 s⁻¹。",
+        "units_en": "Dimensionless populations; rates in s⁻¹."
+      },
+      {
+        "name": "ESIPT.witnessParams",
+        "signature": "def witnessParams : Params := { k_N := 1, k_PT := 1, k_T := 1, hN := by norm_num, hPT := by norm_num, hT := by norm_num }",
+        "role_zh": "数值非平凡性检查用的具体参数记录，取 `k_N=k_PT=k_T=1`；用于展示假设可满足且主定理结论非零。",
+        "role_en": "Concrete parameter record for numerical nontriviality checks, with `k_N=k_PT=k_T=1`; used to show the hypotheses are satisfiable and the main conclusions are nonzero.",
+        "assumption_ids": [],
+        "units_zh": "各速率以 s⁻¹ 计；速率值为 1。",
+        "units_en": "Each rate is in s⁻¹; the numeric rates are 1."
+      },
+      {
+        "name": "ESIPT.witnessParamsH",
+        "signature": "def witnessParamsH : Params := { k_N := 1, k_PT := 2, k_T := 1, hN := by norm_num, hPT := by norm_num, hT := by norm_num }",
+        "role_zh": "同位素比较检查用的较重组分参数记录，取 `k_N=1`、`k_PT=2`、`k_T=1`；与 `ESIPT.witnessParams` 共享 `k_N=k_T=1`。",
+        "role_en": "Heavier-isotopologue parameter record for the isotope-comparison check, with `k_N=1`, `k_PT=2`, `k_T=1`; it shares `k_N=k_T=1` with `ESIPT.witnessParams`.",
+        "assumption_ids": [],
+        "units_zh": "各速率以 s⁻¹ 计；数值为 1 或 2。",
+        "units_en": "Each rate is in s⁻¹; the numeric rates are 1 or 2."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "ESIPT.integrated_yield_and_photon_count",
+        "signature": "(p : Params) (N0 : ℝ) (hN0 : 0 < N0) (k_r : ℝ) (hk_r_nonneg : 0 ≤ k_r) (hk_r_le : k_r ≤ p.k_T) (hne : Γ p ≠ p.k_T) : (∫ t in Set.Ioi 0, p.k_PT * normalPop p N0 t) / N0 = branchYield p ∧ (∫ t in Set.Ioi 0, k_r * tautomerPop p N0 t) = photonCount p N0 k_r",
+        "proof_type_zh": "定理：把正常形转移通量的时间积分除以 `N0` 得到 `Y_T`，并把互变异构形辐射通量的时间积分与卡片光子计数闭式相等；由显式指数轨迹的积分与 `Real.exp_sub`/线性积分计算完成。",
+        "proof_type_en": "Theorem proving that the time integral of the normal-to-tautomer transfer flux divided by `N0` equals `Y_T`, and that the time integral of the tautomer radiative flux equals the card's closed-form photon count; the proof computes the integrals of the explicit exponential trajectories and uses linearity of the integral.",
+        "explicit_assumptions_zh": [
+          "`p : ESIPT.Params`，其中 `k_N > 0`、`k_PT > 0`、`k_T > 0`。",
+          "`hN0 : 0 < N0`。",
+          "`0 ≤ k_r ≤ p.k_T`（`k_r` 是卡片中的 `k_{T,r}`）。",
+          "`hne : Γ p ≠ p.k_T`，其中 `Γ p = p.k_N + p.k_PT`。",
+          "积分在 `(0, ∞)` 上进行；时间以秒计，布居按无量纲相对量解释。"
+        ],
+        "explicit_assumptions_en": [
+          "`p : ESIPT.Params`, where `k_N > 0`, `k_PT > 0`, and `k_T > 0`.",
+          "`hN0 : 0 < N0`.",
+          "`0 ≤ k_r ≤ p.k_T` (`k_r` is the card's `k_{T,r}`).",
+          "`hne : Γ p ≠ p.k_T`, where `Γ p = p.k_N + p.k_PT`.",
+          "Integrals are over `(0, ∞)`; time is in seconds and populations are dimensionless relative amounts."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "ESIPT.isotope_branchYield",
+        "signature": "(p_D p_H : Params) (hkN : p_D.k_N = p_H.k_N) (_hkT : p_D.k_T = p_H.k_T) (hkPT : p_D.k_PT < p_H.k_PT) : branchYield p_D < branchYield p_H",
+        "proof_type_zh": "定理：在共享 `k_N`、`k_T` 且 `k_PT,D < k_PT,H` 时，交叉相乘后用 `k_PT` 的严格不等式证明 `Y_D < Y_H`；`k_T` 不进入 `Y_T`，但为忠实于卡片仍作为显式假设保留。",
+        "proof_type_en": "Theorem proving `Y_D < Y_H` by cross-multiplication from the strict `k_PT` inequality while `k_N` and `k_T` are shared; `k_T` does not enter `Y_T`, but it is retained as an explicit hypothesis to match the card.",
+        "explicit_assumptions_zh": [
+          "两个同位素体的参数记录 `p_D, p_H : ESIPT.Params`，各自速率正。",
+          "`hkN : p_D.k_N = p_H.k_N` 与 `_hkT : p_D.k_T = p_H.k_T`。",
+          "`hkPT : p_D.k_PT < p_H.k_PT`。"
+        ],
+        "explicit_assumptions_en": [
+          "Two isotopologue parameter records `p_D, p_H : ESIPT.Params`, each with positive rates.",
+          "`hkN : p_D.k_N = p_H.k_N` and `_hkT : p_D.k_T = p_H.k_T`.",
+          "`hkPT : p_D.k_PT < p_H.k_PT`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A9"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "ESIPT.population_ode",
+        "signature": "(p : Params) (N0 : ℝ) (_hN0 : 0 < N0) (hne : Γ p ≠ p.k_T) : (∀ t, HasDerivAt (fun s => normalPop p N0 s) (-(Γ p) * normalPop p N0 t) t) ∧ (∀ t, HasDerivAt (fun s => tautomerPop p N0 s) (p.k_PT * normalPop p N0 t - p.k_T * tautomerPop p N0 t) t) ∧ normalPop p N0 0 = N0 ∧ tautomerPop p N0 0 = 0",
+        "proof_type_zh": "定理：对显式指数函数求导，验证正常形与互变异构形轨迹满足卡片给定的两个一阶线性 ODE 以及初值条件。",
+        "proof_type_en": "Theorem differentiating the explicit exponentials to verify that the normal and tautomer trajectories satisfy the two first-order linear ODEs and initial conditions stated in the card.",
+        "explicit_assumptions_zh": [
+          "`p : ESIPT.Params`（`k_N,k_PT,k_T>0`）。",
+          "`N0 : ℝ` 且 `_hN0 : 0 < N0`；初值解释为 `N(0)=N0`、`T(0)=0`。",
+          "`hne : Γ p ≠ p.k_T`，因为 `tautomerPop` 的闭式包含分母 `Γ-k_T`。"
+        ],
+        "explicit_assumptions_en": [
+          "`p : ESIPT.Params` (`k_N,k_PT,k_T>0`).",
+          "`N0 : ℝ` with `_hN0 : 0 < N0`; the initial conditions are `N(0)=N0` and `T(0)=0`.",
+          "`hne : Γ p ≠ p.k_T`, because the closed form of `tautomerPop` has denominator `Γ-k_T`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A6",
+          "A7",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "ESIPT.tautomerPop_formation_then_decay",
+        "signature": "(p : Params) (N0 : ℝ) (hN0 : 0 < N0) (hne : Γ p ≠ p.k_T) : tautomerPop p N0 0 = 0 ∧ (∀ t, 0 < t → 0 < tautomerPop p N0 t) ∧ Tendsto (fun t => tautomerPop p N0 t) atTop (𝓝 0) ∧ HasDerivAt (fun s => tautomerPop p N0 s) (p.k_PT * N0) 0 ∧ 0 < p.k_PT * N0",
+        "proof_type_zh": "定理：证明 `T(0)=0`、正时间上 `T>0`、`T→0`、初始导数 `T'(0)=k_PT N0 > 0`，以这几个性质刻画“先形成后衰减”中的形成阶段与最终归零。",
+        "proof_type_en": "Theorem proving `T(0)=0`, `T(t)>0` for `t>0`, `T(t)→0`, and the positive initial derivative `T'(0)=k_PT N0 > 0`, capturing the formation stage and final return to zero in “formation followed by decay”.",
+        "explicit_assumptions_zh": [
+          "`p : ESIPT.Params`（三个速率正）。",
+          "`hN0 : 0 < N0`。",
+          "`hne : Γ p ≠ p.k_T`。"
+        ],
+        "explicit_assumptions_en": [
+          "`p : ESIPT.Params` (all three rates positive).",
+          "`hN0 : 0 < N0`.",
+          "`hne : Γ p ≠ p.k_T`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A6",
+          "A7"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "ESIPT.tautomerPop_eventually_deriv_neg",
+        "signature": "(p : Params) (N0 : ℝ) (hN0 : 0 < N0) (hne : Γ p ≠ p.k_T) : ∀ᶠ t in atTop, p.k_PT * normalPop p N0 t - p.k_T * tautomerPop p N0 t < 0",
+        "proof_type_zh": "定理：把导数写成 `(N0 k_PT/(Γ-k_T)) exp(-k_T t) (Γ exp(-(Γ-k_T)t)-k_T)`，分 `Γ<k_T` 与 `k_T<Γ` 两种情形证明括号项最终有与 `Γ-k_T` 相同的符号，从而导数最终为负。",
+        "proof_type_en": "Theorem factoring the derivative as `(N0 k_PT/(Γ-k_T)) exp(-k_T t) (Γ exp(-(Γ-k_T)t)-k_T)` and, splitting into `Γ<k_T` and `k_T<Γ`, proving that the bracket eventually has the same sign as `Γ-k_T`, hence the derivative is eventually negative.",
+        "explicit_assumptions_zh": [
+          "`p : ESIPT.Params`（三个速率正）。",
+          "`hN0 : 0 < N0`。",
+          "`hne : Γ p ≠ p.k_T`。"
+        ],
+        "explicit_assumptions_en": [
+          "`p : ESIPT.Params` (all three rates positive).",
+          "`hN0 : 0 < N0`.",
+          "`hne : Γ p ≠ p.k_T`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A6",
+          "A7"
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_zh": "正常形激发态损失速率满足 `0 < k_N`。",
+        "statement_en": "The normal-state excited-state loss rate satisfies `0 < k_N`."
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_zh": "不可逆质子转移速率满足 `0 < k_PT`。",
+        "statement_en": "The irreversible proton-transfer rate satisfies `0 < k_PT`."
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_zh": "互变异构形损失速率满足 `0 < k_T`。",
+        "statement_en": "The tautomer loss rate satisfies `0 < k_T`."
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_zh": "初始正常形布居满足 `0 < N0`，且初始互变异构形布居为 `T(0)=0`。",
+        "statement_en": "The initial normal population satisfies `0 < N0`, and the initial tautomer population is `T(0)=0`."
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_zh": "互变异构形辐射速率 `k_r`（卡片记作 `k_{T,r}`）满足 `0 ≤ k_r ≤ k_T`。",
+        "statement_en": "The tautomer radiative rate `k_r` (the card's `k_{T,r}`) satisfies `0 ≤ k_r ≤ k_T`."
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_zh": "总正常形损失速率 `Γ = k_N + k_PT` 与互变异构形损失速率不同，即 `Γ ≠ k_T`。",
+        "statement_en": "The total normal-state loss rate `Γ = k_N + k_PT` differs from the tautomer loss rate, i.e. `Γ ≠ k_T`."
+      },
+      {
+        "id": "A7",
+        "source": "gap",
+        "statement_zh": "时间变量 `t` 为实数；动力学陈述在 `t ≥ 0` 上解释，积分通量陈述在 `(0, ∞)` 上取积分。",
+        "statement_en": "The time variable `t` is real; the dynamical statements are interpreted for `t ≥ 0`, and the integrated-flux statements integrate over `(0, ∞)`."
+      },
+      {
+        "id": "A8",
+        "source": "gap",
+        "statement_zh": "布居 `N`、`T`、`N0` 取无量纲实数量（相对粒子数/概率标度），一阶速率常数取 `s⁻¹`；不使用热力学标准态或参考态。",
+        "statement_en": "Populations `N`, `T`, and `N0` are dimensionless real amounts (relative particle-number/probability scale), and first-order rate constants are in `s⁻¹`; no thermodynamic standard state or reference state is used."
+      },
+      {
+        "id": "A9",
+        "source": "card",
+        "statement_zh": "同位素比较中两个同位素体共享 `k_N` 与 `k_T`，且质子转移速率满足 `k_PT,D < k_PT,H`。",
+        "statement_en": "In the isotope comparison, the two isotopologues share `k_N` and `k_T`, and their proton-transfer rates satisfy `k_PT,D < k_PT,H`."
+      }
+    ],
+    "units_conventions_zh": "布居 `N`、`T`、`N0` 以无量纲实数量计（相对粒子数或概率标度）；一阶速率 `k_N`、`k_PT`、`k_T`、`k_r` 以 s⁻¹ 计；时间 `t` 以 s 计。积分通量 `∫ k_PT N dt` 的量纲为布居，`∫ k_r T dt` 的量纲为相对光子数。`Y_T` 无量纲。没有热力学标准态或参考态要求。",
+    "units_conventions_en": "Populations `N`, `T`, `N0` are dimensionless real amounts (relative particle-number or probability scale); first-order rates `k_N`, `k_PT`, `k_T`, `k_r` are in s⁻¹; time `t` is in s. The flux integral `∫ k_PT N dt` has population units, and `∫ k_r T dt` has relative photon-count units. `Y_T` is dimensionless. No thermodynamic standard state or reference state is required.",
+    "model_parameters": [
+      {
+        "name": "k_N",
+        "type": "ℝ",
+        "constraint_zh": "`0 < k_N`；由 `ESIPT.Params.hN` 携带。",
+        "constraint_en": "`0 < k_N`; carried by `ESIPT.Params.hN`.",
+        "units_zh": "s⁻¹。",
+        "units_en": "s⁻¹."
+      },
+      {
+        "name": "k_PT",
+        "type": "ℝ",
+        "constraint_zh": "`0 < k_PT`；由 `ESIPT.Params.hPT` 携带。",
+        "constraint_en": "`0 < k_PT`; carried by `ESIPT.Params.hPT`.",
+        "units_zh": "s⁻¹。",
+        "units_en": "s⁻¹."
+      },
+      {
+        "name": "k_T",
+        "type": "ℝ",
+        "constraint_zh": "`0 < k_T`；由 `ESIPT.Params.hT` 携带。",
+        "constraint_en": "`0 < k_T`; carried by `ESIPT.Params.hT`.",
+        "units_zh": "s⁻¹。",
+        "units_en": "s⁻¹."
+      },
+      {
+        "name": "Γ",
+        "type": "ℝ",
+        "constraint_zh": "`Γ = k_N + k_PT`；在所有 `ESIPT.Params` 上自动有 `Γ > 0`。",
+        "constraint_en": "`Γ = k_N + k_PT`; automatically `Γ > 0` for every `ESIPT.Params`.",
+        "units_zh": "s⁻¹。",
+        "units_en": "s⁻¹."
+      },
+      {
+        "name": "N0",
+        "type": "ℝ",
+        "constraint_zh": "`0 < N0`；在主要积分和形状定理中作为显式假设。",
+        "constraint_en": "`0 < N0`; an explicit hypothesis in the main integral and shape theorems.",
+        "units_zh": "无量纲布居（相对量）。",
+        "units_en": "Dimensionless population (relative amount)."
+      },
+      {
+        "name": "k_r",
+        "type": "ℝ",
+        "constraint_zh": "卡片中的 `k_{T,r}`；要求 `0 ≤ k_r ≤ k_T`。",
+        "constraint_en": "The card's `k_{T,r}`; requires `0 ≤ k_r ≤ k_T`.",
+        "units_zh": "s⁻¹。",
+        "units_en": "s⁻¹."
+      },
+      {
+        "name": "t",
+        "type": "ℝ",
+        "constraint_zh": "实数时间参数；动力学在 `t ≥ 0` 上陈述，积分通量在 `(0,∞)` 上积分。",
+        "constraint_en": "Real time parameter; dynamics are stated for `t ≥ 0` and flux integrals are over `(0, ∞)`.",
+        "units_zh": "s。",
+        "units_en": "s."
+      },
+      {
+        "name": "p_D, p_H",
+        "type": "ESIPT.Params",
+        "constraint_zh": "两个同位素体的速率记录；共享 `k_N` 与 `k_T`，且 `k_PT,D < k_PT,H`。",
+        "constraint_en": "Rate records of the two isotopologues; they share `k_N` and `k_T`, with `k_PT,D < k_PT,H`.",
+        "units_zh": "各速率以 s⁻¹ 计。",
+        "units_en": "Each rate is in s⁻¹."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_zh": "仅使用 Lean 标准三公理 `propext`、`Classical.choice`、`Quot.sound`；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理和关键结果运行 `#print axioms` 审计。",
+    "policy_en": "Only the three standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` are used; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem and key results."
+  },
+  "self_check": {
+    "commands": [
+      "./build.sh Definitions.lean Statements.lean Proofs/Witness.lean Proofs.lean Theory.lean",
+      "./check.sh Check.lean"
+    ],
+    "status": "passed",
+    "passed": true,
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "summary_zh": "在固定工具链 `lean-4.36.0-mathlib-v4.36.0` 与 kernel `kernel-1.0.0` 下，所有 Lean 文件逐文件编译通过；未发现 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`，也没有 `import Mathlib` 全量导入。主定理及关键定理的 `#print axioms` 审计仅显示 `propext`、`Classical.choice`、`Quot.sound`。",
+    "summary_en": "Under the fixed toolchain `lean-4.36.0-mathlib-v4.36.0` and kernel `kernel-1.0.0`, all Lean files compile file by file; no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe` was found, and there is no full `import Mathlib`. The `#print axioms` audit of the main theorem and key theorems shows only `propext`, `Classical.choice`, and `Quot.sound`."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2"
+  }
+}

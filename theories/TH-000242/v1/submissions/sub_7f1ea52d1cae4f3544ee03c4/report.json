@@ -1,0 +1,171 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片没有规定布居 `N`、`T`、`N0` 的物理单位，也没有规定速率常数的单位。形式化把 `N`、`T`、`N0` 视为无量纲实数量（例如相对粒子数或概率标度），把 `k_N`、`k_PT`、`k_T` 视为一阶速率常数（单位 s⁻¹）；`ESIPT.networkConvention` 记录该约定。所有定理的代数/微积分结论在一致单位缩放下不变，绝对光子计数按 `N0` 的相对标度解释。",
+      "description_en": "The card does not specify the physical units of the populations `N`, `T`, `N0` or of the rate constants. The formalization treats `N`, `T`, `N0` as dimensionless real amounts (for example a relative particle-number or probability scale) and `k_N`, `k_PT`, `k_T` as first-order rate constants in s⁻¹; `ESIPT.networkConvention` records this convention. The algebraic/calculus conclusions are invariant under a consistent unit scaling, while absolute photon counts are interpreted relative to `N0`.",
+      "affected_results": [
+        "ESIPT.integrated_branch_yield",
+        "ESIPT.photonCount_integral",
+        "ESIPT.integrated_yield_and_photon_count"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片直接给出积分分支产率 `Y_T` 和总发射光子数 `N_{γ,T}` 的闭式，但没有逐字写出“积分”对应的积分定义。形式化把 `Y_T` 解释为归一化转移通量 `(∫ k_PT N(t) dt)/N0`，把 `N_{γ,T}` 解释为时间积分辐射通量 `∫ k_r T(t) dt`；`ESIPT.integrated_branch_yield` 与 `ESIPT.photonCount_integral` 证明这些积分恰好等于卡片给出的闭式。",
+      "description_en": "The card directly states the closed forms of the integrated branch yield `Y_T` and the total emitted-photon count `N_{γ,T}` without spelling out the integral definitions of “integrated”. The formalization interprets `Y_T` as the normalized transfer flux `(∫ k_PT N(t) dt)/N0` and `N_{γ,T}` as the time-integrated radiative flux `∫ k_r T(t) dt`; `ESIPT.integrated_branch_yield` and `ESIPT.photonCount_integral` prove that these integrals equal the card's closed forms.",
+      "affected_results": [
+        "ESIPT.integrated_branch_yield",
+        "ESIPT.photonCount_integral",
+        "ESIPT.integrated_yield_and_photon_count"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "“先形成后衰减”是定性表述。形式化将其展开为：`T(0)=0`；对所有 `t>0` 有 `T(t)>0`；初始导数 `T'(0)=k_PT N0>0`；`t→∞` 时 `T(t)→0`；并且对充分大的 `t` 有 `T'(t)<0`。形式化不声称唯一峰值时刻，也不声称 `T` 在全部 `t>0` 上先单调上升再单调下降。",
+      "description_en": "“Formation followed by decay” is a qualitative phrase. The formalization expands it as: `T(0)=0`; `T(t)>0` for every `t>0`; the initial derivative is `T'(0)=k_PT N0>0`; `T(t)→0` as `t→∞`; and `T'(t)<0` for all sufficiently large `t`. The formalization does not claim a unique peak time, nor that `T` is globally increasing and then globally decreasing on all `t>0`.",
+      "affected_results": [
+        "ESIPT.tautomerPop_formation_then_decay",
+        "ESIPT.tautomerPop_eventually_deriv_neg"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确排除可逆质子转移、基态平衡、多个互变异构体以及聚集导致的 `k_N`、`k_T` 变化。形式化仅对固定正常形和互变异构形、不可逆转移、常数 `k_N`/`k_PT`/`k_T` 的二态网络陈述定理；这些范围外过程没有被形式化，相关结论以该二态不可逆模型为条件。",
+      "description_en": "The card explicitly excludes reverse proton transfer, ground-state equilibria, multiple tautomers, and aggregation-induced changes to `k_N` and `k_T`. The formalization states its theorems only for the two-state network with fixed normal and tautomer states, irreversible transfer, and constant `k_N`/`k_PT`/`k_T`; these out-of-scope processes are not formalized, and the results are conditional on this irreversible two-state model.",
+      "affected_results": [
+        "ESIPT.population_ode",
+        "ESIPT.tautomerPop_formation_then_decay",
+        "ESIPT.tautomerPop_eventually_deriv_neg",
+        "ESIPT.isotope_branchYield",
+        "ESIPT.integrated_yield_and_photon_count"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ESIPT.integrated_yield_and_photon_count",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`p : ESIPT.Params`，其中 `k_N > 0`、`k_PT > 0`、`k_T > 0`。",
+      "`hN0 : 0 < N0`。",
+      "`0 ≤ k_r ≤ p.k_T`；`k_r` 是卡片中的 `k_{T,r}`。",
+      "`hne : Γ p ≠ p.k_T`，其中 `Γ p = p.k_N + p.k_PT`。",
+      "积分为 `(0, ∞)` 上的时间积分；`t` 以 s 计，布居按无量纲相对量解释。"
+    ],
+    "assumptions_en": [
+      "`p : ESIPT.Params`, where `k_N > 0`, `k_PT > 0`, and `k_T > 0`.",
+      "`hN0 : 0 < N0`.",
+      "`0 ≤ k_r ≤ p.k_T`; `k_r` is the card's `k_{T,r}`.",
+      "`hne : Γ p ≠ p.k_T`, where `Γ p = p.k_N + p.k_PT`.",
+      "Integrals are time integrals over `(0, ∞)`; `t` is in seconds and populations are dimensionless relative amounts."
+    ],
+    "summary_zh": "主定理 `ESIPT.integrated_yield_and_photon_count` 在卡片假设下同时证明：(1) 归一化积分转移通量 `(∫ k_PT N(t) dt)/N0` 等于分支产率 `Y_T = k_PT/(k_N+k_PT)`；(2) 积分辐射通量 `∫ k_r T(t) dt` 等于 `N_{γ,T} = (k_r/k_T) N0 Y_T`。这两条把卡片中的积分产率与光子计数闭式连接到显式二态布居解，并保留 `k_r` 的物理界 `0 ≤ k_r ≤ k_T`。",
+    "summary_en": "Under the card's hypotheses, the main theorem `ESIPT.integrated_yield_and_photon_count` proves simultaneously that: (1) the normalized integrated transfer flux `(∫ k_PT N(t) dt)/N0` equals the branch yield `Y_T = k_PT/(k_N+k_PT)`; and (2) the integrated radiative flux `∫ k_r T(t) dt` equals `N_{γ,T} = (k_r/k_T) N0 Y_T`. These two identities connect the card's integrated yield and photon-count closed forms to the explicit two-state population solution, while retaining the physical bounds `0 ≤ k_r ≤ k_T`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "令 `N` 和 `T` 分别为正常形和互变异构形的激发态布居，正常形损失为 `k_N>0`，不可逆质子转移为 `k_PT>0`，互变异构形损失为 `k_T>0`。定义 `N' = -(k_N+k_PT)N`、`T' = k_PT N - k_T T`，初值为 `N(0)=N0>0` 且 `T(0)=0`。",
+      "card_statement_en": "Let `N` and `T` be the normal and tautomer excited-state populations, with normal-state loss `k_N>0`, irreversible proton transfer `k_PT>0`, and tautomer loss `k_T>0`. Define `N' = -(k_N+k_PT)N`, `T' = k_PT N - k_T T`, with initial values `N(0)=N0>0` and `T(0)=0`.",
+      "lean_declaration": "ESIPT.population_ode",
+      "mapping_zh": "`ESIPT.Params` 的字段 `hN`、`hPT`、`hT` 编码三个正性条件；`ESIPT.normalPop` 与 `ESIPT.tautomerPop` 给出卡片中的显式轨迹；`ESIPT.population_ode` 证明两个 ODE 恒等式以及 `N(0)=N0`、`T(0)=0`。",
+      "mapping_en": "The fields `hN`, `hPT`, and `hT` of `ESIPT.Params` encode the three positivity conditions; `ESIPT.normalPop` and `ESIPT.tautomerPop` give the card's explicit trajectories; `ESIPT.population_ode` proves both ODE identities together with `N(0)=N0` and `T(0)=0`."
+    },
+    {
+      "card_statement_zh": "积分互变异构形分支产率为 `Y_T = k_PT/(k_N+k_PT)`。",
+      "card_statement_en": "The integrated tautomer branch yield is `Y_T = k_PT/(k_N+k_PT)`.",
+      "lean_declaration": "ESIPT.integrated_branch_yield",
+      "mapping_zh": "`ESIPT.branchYield` 定义为 `k_PT / Γ`，`Γ = k_N + k_PT`；`ESIPT.integrated_branch_yield` 进一步证明 `(∫ k_PT N(t) dt)/N0 = branchYield p`（在 `N0>0` 下），从而把“积分产率”与转移通量联系起来。",
+      "mapping_en": "`ESIPT.branchYield` is defined as `k_PT / Γ`, where `Γ = k_N + k_PT`; `ESIPT.integrated_branch_yield` further proves `(∫ k_PT N(t) dt)/N0 = branchYield p` (for `N0>0`), linking the “integrated yield” to the transfer flux."
+    },
+    {
+      "card_statement_zh": "若互变异构形的辐射速率为 `k_{T,r}` 且 `0 ≤ k_{T,r} ≤ k_T`，其总发射光子数为 `N_{γ,T} = (k_{T,r}/k_T) N0 Y_T`。",
+      "card_statement_en": "If the tautomer radiative rate is `k_{T,r}` with `0 ≤ k_{T,r} ≤ k_T`, its total emitted-photon count is `N_{γ,T} = (k_{T,r}/k_T) N0 Y_T`.",
+      "lean_declaration": "ESIPT.photonCount_integral",
+      "mapping_zh": "`ESIPT.photonCount` 定义为 `(k_r / k_T) * N0 * branchYield p`；`ESIPT.photonCount_integral` 证明时间积分辐射通量 `∫ k_r T(t) dt` 等于该闭式，假设 `0 ≤ k_r ≤ k_T` 与 `Γ ≠ k_T`；主定理 `ESIPT.integrated_yield_and_photon_count` 把两条积分结论合并。",
+      "mapping_en": "`ESIPT.photonCount` is defined as `(k_r / k_T) * N0 * branchYield p`; `ESIPT.photonCount_integral` proves that the time-integrated radiative flux `∫ k_r T(t) dt` equals this closed form under `0 ≤ k_r ≤ k_T` and `Γ ≠ k_T`; the main theorem `ESIPT.integrated_yield_and_photon_count` packages the two integral conclusions."
+    },
+    {
+      "card_statement_zh": "对共享 `k_N`、`k_T` 的两个同位素体，`k_PT,H > k_PT,D` 蕴含 `Y_T,H > Y_T,D`。",
+      "card_statement_en": "For two isotopologues sharing `k_N` and `k_T`, `k_PT,H > k_PT,D` implies `Y_T,H > Y_T,D`.",
+      "lean_declaration": "ESIPT.isotope_branchYield",
+      "mapping_zh": "`ESIPT.isotope_branchYield` 接受两个 `ESIPT.Params` 记录，假设 `p_D.k_N = p_H.k_N`、`p_D.k_T = p_H.k_T` 与 `p_D.k_PT < p_H.k_PT`，并证明 `branchYield p_D < branchYield p_H`。",
+      "mapping_en": "`ESIPT.isotope_branchYield` takes two `ESIPT.Params` records, assumes `p_D.k_N = p_H.k_N`, `p_D.k_T = p_H.k_T`, and `p_D.k_PT < p_H.k_PT`, and proves `branchYield p_D < branchYield p_H`."
+    },
+    {
+      "card_statement_zh": "记 `Γ = k_N + k_PT`，当 `Γ ≠ k_T` 时，`T(t) = N0 k_PT (e^{-k_T t} - e^{-Γ t})/(Γ - k_T)`，表现出先形成后衰减。",
+      "card_statement_en": "Writing `Γ = k_N + k_PT`, when `Γ ≠ k_T`, `T(t) = N0 k_PT (e^{-k_T t} - e^{-Γ t})/(Γ-k_T)`, which exhibits formation followed by decay.",
+      "lean_declaration": "ESIPT.tautomerPop_formation_then_decay",
+      "mapping_zh": "`ESIPT.tautomerPop` 按卡片的闭式直接定义；`ESIPT.tautomerPop_formation_then_decay` 证明 `T(0)=0`、`T(t)>0`（`t>0`）、`T'(0)=k_PT N0>0` 以及 `T(t)→0`；`ESIPT.tautomerPop_eventually_deriv_neg` 进一步证明 `T'(t)<0` 对充分大的 `t` 成立，因此“先形成后衰减”在非负初值、正中间布居、正初始斜率和最终负斜率的意义下成立。",
+      "mapping_en": "`ESIPT.tautomerPop` is defined directly by the card's closed form; `ESIPT.tautomerPop_formation_then_decay` proves `T(0)=0`, `T(t)>0` for `t>0`, `T'(0)=k_PT N0>0`, and `T(t)→0`; `ESIPT.tautomerPop_eventually_deriv_neg` further proves `T'(t)<0` for all sufficiently large `t`, so “formation followed by decay” holds in the sense of zero initial value, positive intermediate population, positive initial slope, and ultimately negative slope."
+    },
+    {
+      "card_statement_zh": "可逆质子转移、基态平衡、多个互变异构体以及聚集对 `k_N`、`k_T` 的改变需要额外前提。",
+      "card_statement_en": "Reverse proton transfer, ground-state equilibria, multiple tautomers, and aggregation-induced changes to `k_N`, `k_T` require additional premises.",
+      "lean_declaration": "ESIPT.Params",
+      "mapping_zh": "该句是范围限定而非被证明的公式。`ESIPT.Params` 固定三个常数速率，`ESIPT.population_ode` 的方程中不含反向转移或基态平衡项；本工件没有形式化上述范围外过程，相关细节记录在 `limitations_zh`/`limitations_en` 与 `premise_gaps` 的适用域条目中。",
+      "mapping_en": "This sentence is a scope restriction rather than a proved formula. `ESIPT.Params` fixes the three constant rates, and the equations in `ESIPT.population_ode` contain no reverse-transfer or ground-state equilibrium terms; the formalization does not formalize the excluded processes, and the details are recorded in `limitations_zh`/`limitations_en` and the applicability entry of `premise_gaps`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ESIPT.witness_params_rate_pos",
+      "kind": "hypothesis_consistency",
+      "detail_zh": "具体参数记录 `witnessParams` 取 `k_N=k_PT=k_T=1`，其三个正性字段由 `norm_num` 验证，说明 `ESIPT.Params` 的假设非空且可实现。",
+      "detail_en": "The concrete parameter record `witnessParams` takes `k_N=k_PT=k_T=1`, and its three positivity fields are verified by `norm_num`, showing that the `ESIPT.Params` hypotheses are nonempty and realizable."
+    },
+    {
+      "check": "ESIPT.witness_main_instance",
+      "kind": "numeric_main_instance",
+      "detail_zh": "把主定理 `ESIPT.integrated_yield_and_photon_count` 实例化到 `witnessParams`、`N0=1`、`k_r=1/2`；`N0>0`、`0≤k_r≤k_T` 与 `Γ=2≠1=k_T` 均成立，且结论两侧分别化为 `1/2` 与 `1/4`，因此结论非平凡且不是 `0=0`。",
+      "detail_en": "Instantiating the main theorem `ESIPT.integrated_yield_and_photon_count` at `witnessParams`, `N0=1`, and `k_r=1/2` satisfies `N0>0`, `0≤k_r≤k_T`, and `Γ=2≠1=k_T`; the two sides of the conclusion evaluate to `1/2` and `1/4`, so the conclusion is nontrivial rather than `0=0`."
+    },
+    {
+      "check": "ESIPT.witness_branchYield",
+      "kind": "numeric_yield",
+      "detail_zh": "在 `witnessParams` 上 `ESIPT.branchYield witnessParams = 1/2`，给出 `0<Y_T<1` 的具体非端点值。",
+      "detail_en": "For `witnessParams`, `ESIPT.branchYield witnessParams = 1/2`, giving a concrete non-endpoint value of `0<Y_T<1`."
+    },
+    {
+      "check": "ESIPT.witness_photonCount",
+      "kind": "nonzero_photon_count",
+      "detail_zh": "在 `witnessParams` 上取 `N0=1`、`k_r=1/2`，`ESIPT.photonCount witnessParams 1 (1/2) = 1/4`，说明光子计数闭式产生非零数值。",
+      "detail_en": "For `witnessParams` with `N0=1` and `k_r=1/2`, `ESIPT.photonCount witnessParams 1 (1/2) = 1/4`, showing that the photon-count closed form is nonzero."
+    },
+    {
+      "check": "ESIPT.witness_isotope_numeric",
+      "kind": "strict_isotope_comparison",
+      "detail_zh": "取共享 `k_N=k_T=1` 的两个同位素体 `witnessParams`（`k_PT=1`）与 `witnessParamsH`（`k_PT=2`）；定理实例给出 `Y_D=1/2 < 2/3=Y_H`，严格不等式非空。",
+      "detail_en": "The two isotopologues `witnessParams` (`k_PT=1`) and `witnessParamsH` (`k_PT=2`) share `k_N=k_T=1`; the theorem instance yields `Y_D=1/2 < 2/3=Y_H`, so the strict inequality is nonvacuous."
+    },
+    {
+      "check": "ESIPT.witness_population_ode_instance",
+      "kind": "ode_instance",
+      "detail_zh": "把 `ESIPT.population_ode` 实例化到 `witnessParams` 与 `N0=1`，得到两条导数恒等式和初值；另外 `ESIPT.witness_tautomerPop_one` 给出 `T(1)=e^{-1}-e^{-2}`，`ESIPT.witness_tautomerPop_pos` 证明该值严格为正。",
+      "detail_en": "Instantiating `ESIPT.population_ode` at `witnessParams` and `N0=1` gives both derivative identities and the initial conditions; moreover `ESIPT.witness_tautomerPop_one` gives `T(1)=e^{-1}-e^{-2}` and `ESIPT.witness_tautomerPop_pos` proves this value strictly positive."
+    },
+    {
+      "check": "ESIPT.witness_formation_then_decay_instance",
+      "kind": "shape_instance",
+      "detail_zh": "把 `ESIPT.tautomerPop_formation_then_decay` 实例化到 `witnessParams`、`N0=1`，得到 `T(0)=0`、正时间严格正、`T→0`、`T'(0)=1>0`；结合 `witness_tautomerPop_pos`，说明形成阶段真实存在。",
+      "detail_en": "Instantiating `ESIPT.tautomerPop_formation_then_decay` at `witnessParams`, `N0=1` gives `T(0)=0`, strict positivity at positive times, `T→0`, and `T'(0)=1>0`; together with `witness_tautomerPop_pos`, this shows the formation stage is genuinely present."
+    },
+    {
+      "check": "ESIPT.witness_eventually_deriv_neg",
+      "kind": "eventual_decay_instance",
+      "detail_zh": "把 `ESIPT.tautomerPop_eventually_deriv_neg` 实例化到 `witnessParams`、`N0=1`，得到导数 `k_PT N - k_T T` 最终严格为负，说明衰减阶段不是空陈述。",
+      "detail_en": "Instantiating `ESIPT.tautomerPop_eventually_deriv_neg` at `witnessParams`, `N0=1` yields that the derivative `k_PT N - k_T T` is eventually strictly negative, showing the decay stage is not a vacuous claim."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "1. 卡片中的 `k_{T,r}` 在 Lean 中记作 `k_r`；`ESIPT.photonCount` 与主定理使用该参数名。2. `N`、`T`、`N0` 取无量纲实数量，`Y_T` 单独作为无量纲分支产率，避免把“布居”误当作归一化概率。3. `tautomerPop` 按卡片闭式直接定义；当 `Γ=k_T` 时 Lean 的全除零约定使该定义退化，但所有使用 `tautomerPop` 的定理都显式假设 `Γ≠k_T`，因此不声称退化情形的物理解。4. “先形成后衰减”展开为初始值、正性、初始导数、极限与最终负导数五个性质；不引入唯一峰值时刻。",
+  "definition_decisions_en": "1. The card's `k_{T,r}` is named `k_r` in Lean; `ESIPT.photonCount` and the main theorem use this parameter name. 2. `N`, `T`, and `N0` are dimensionless real amounts, and `Y_T` is a separate dimensionless branch yield, avoiding the identification of a “population” with a normalized probability. 3. `tautomerPop` is defined directly by the card's closed form; when `Γ=k_T`, Lean's totalized division makes this definition degenerate, but every theorem using `tautomerPop` explicitly assumes `Γ≠k_T`, so no physical interpretation of the degenerate case is claimed. 4. “Formation followed by decay” is expanded into initial value, positivity, initial derivative, limit, and eventual negative derivative; no unique peak time is introduced.",
+  "units_conventions_zh": "与 manifest 的 `interface.units_conventions_zh` 一致：布居无量纲（相对量），一阶速率以 s⁻¹ 计，时间以 s 计，`Y_T` 无量纲；没有热力学标准态/参考态要求。",
+  "units_conventions_en": "Matches `interface.units_conventions_en` in the manifest: populations are dimensionless (relative amounts), first-order rates are in s⁻¹, time is in s, and `Y_T` is dimensionless; no thermodynamic standard state or reference state is required.",
+  "limitations_zh": "1. 不包含可逆质子转移、基态平衡、多个互变异构体或聚集环境对 `k_N`、`k_T` 的依赖；这些需要额外前提。2. 不建立 `k_r`、`k_N`、`k_T` 的温度、环境或微观起源模型，它们作为给定正常数。3. 没有证明唯一峰值时刻，也没有证明 `T` 在全部 `t>0` 上先增后减；只证明了初始正斜率与最终负斜率。4. 光子计数按连续布居的辐射通量积分解释，不包含单光子统计或量子轨迹涨落。",
+  "limitations_en": "1. The formalization does not include reverse proton transfer, ground-state equilibria, multiple tautomers, or aggregation-induced dependence of `k_N` and `k_T`; these require additional premises. 2. It does not model the temperature, environment, or microscopic origin of `k_r`, `k_N`, and `k_T`; they are given positive constants. 3. It does not prove a unique peak time or that `T` is globally increasing and then decreasing on all `t>0`; it proves only the positive initial slope and the eventually negative slope. 4. The photon count is interpreted as the time integral of the continuous-population radiative flux; single-photon statistics and quantum-trajectory fluctuations are not included."
+}
