@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `8600ba626de2ec19eb00f7bb812f76f71398d7ce`
-- Generated from commit date: `2026-12-16T16:01:24+08:00`
-- Theories: 269
-- Accepted submissions: 223
+- Source commit: `f2c29cf16c30da73fbfe8680af829b5c9bbb8810`
+- Generated from commit date: `2026-12-16T18:37:32+08:00`
+- Theories: 270
+- Accepted submissions: 224
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1990,6 +1990,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3ce66fec5c8e7d5e157f6fa0` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000242 · 激发态分子内质子转移布居与同位素依赖产率
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_7f1ea52d1cae4f3544ee03c4` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
