@@ -1,0 +1,152 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片没有规定扭转坐标、速率、势垒、温度和产率的单位或参考态，也没有说明 `R` 是摩尔气体常数还是单分子气体常数。形式化统一取 SI 相容约定：速率用 s⁻¹，势垒用 J/mol，温度用 K，`R` 复用 kernel `PhysicalConstants.R` 并解释为摩尔气体常数（J mol⁻¹ K⁻¹）；`Q` 与扭转坐标不带单位，`Y_LE` 无量纲；不使用热力学标准态。",
+      "description_en": "The card does not specify units or reference states for the torsional coordinate, rates, barriers, temperature, or yields, nor whether `R` is the molar gas constant or the single-molecule gas constant. The formalization uses a coherent SI-compatible convention: rates in s⁻¹, barriers in J/mol, temperature in K, and `R` is the kernel `PhysicalConstants.R` interpreted as the molar gas constant (J mol⁻¹ K⁻¹); `Q` and the torsional coordinate carry no units, and `Y_LE` is dimensionless. No thermodynamic standard state is used.",
+      "affected_results": [
+        "TICT.kFromBarrier_pos",
+        "TICT.kCT_lt_of_barrier_gt",
+        "TICT.emissionYield_strictAnti",
+        "TICT.emissionYield_agg_gt_sol",
+        "TICT.main_predictions"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片把 `Q`、`q` 与“扭转路径”留给 agent-specified model，没有指定 `Q` 的拓扑、路径是否连续，或能量景观。本工件把 `Q` 形式化为任意类型，把扭转路径形式化为显式 `step : Q → Q → Prop` 的有限反射传递闭包，并要求路径的起点和全部顶点都属于相应可达域。路径终点属于该域由 `TICT.pathWithin_end_mem` 对闭包归纳证明，而不是直接写进 `PathWithin` 的定义。",
+      "description_en": "The card leaves `Q`, `q`, and “torsional path” to the agent-specified model and does not specify a topology for `Q`, path continuity, or an energy landscape. This artifact formalizes `Q` as an arbitrary type and a torsional path as a finite reflexive-transitive closure of an explicit `step : Q → Q → Prop`, requiring the starting point and all vertices of the path to lie in the relevant accessible domain. Endpoint membership is proved by induction on the closure as `TICT.pathWithin_end_mem`, rather than being built directly into the definition of `PathWithin`.",
+      "affected_results": [
+        "TICT.no_path_to_CT",
+        "TICT.pathWithin_end_mem",
+        "TICT.reachesCT_mono_of_accessible",
+        "TICT.main_predictions"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片指出若 `CT*` 自身发光或反向转移重要，发光变化的方向不再固定；卡片没有给出该扩展网络的速率方程或总发光产率定义。本工件不形式化该扩展网络，也不对扩展情形作符号断言；主结果 `TICT.main_predictions` 与 `TICT.emissionYield_agg_gt_sol` 仅在不可逆 CT 形成且 `CT*` 不发光的条件产率公式下成立。",
+      "description_en": "The card states that if `CT*` is itself emissive or reverse transfer is important, the sign of the emission change is no longer fixed; the card does not give rate equations or a total emission-yield definition for that extended network. This artifact does not formalize the extended network and makes no sign assertion for it; the main results `TICT.main_predictions` and `TICT.emissionYield_agg_gt_sol` hold only under the card's conditional yield formula for irreversible CT formation and a dark `CT*`.",
+      "affected_results": [
+        "TICT.emissionYield_strictAnti",
+        "TICT.emissionYield_agg_gt_sol",
+        "TICT.main_predictions"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片明确不声称普适极性响应，也不声称每种聚集体都抑制 TICT。本工件因此只证明条件性命题，需要 `D_agg ∩ Θ = ∅` 或 `G(D_sol) < G(D_agg)` 等显式假设；没有把结论提升为对任意聚集体、任意溶剂极性或任意温度的无条件陈述。",
+      "description_en": "The card explicitly does not assert a universal polarity response and does not assert that every aggregate suppresses TICT. This artifact therefore proves only conditional statements requiring explicit hypotheses such as `D_agg ∩ Θ = ∅` or `G(D_sol) < G(D_agg)`; it does not promote the conclusions to unconditional statements about arbitrary aggregates, solvent polarities, or temperatures.",
+      "affected_results": [
+        "TICT.main_predictions",
+        "TICT.emissionYield_agg_gt_sol",
+        "TICT.no_path_to_CT"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "TICT.main_predictions",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`Dom : TICT.AccessibleDomains Q`，即 `D_agg ⊆ D_sol ⊆ Q`。",
+      "`D_agg ∩ Θ = ∅`。",
+      "`C : ChemLean.Kernel.PhysicalConstants`，其中 `C.R > 0`；共享参数满足 `0 < A`、`0 < T`。",
+      "`0 < k_r`、`0 ≤ k_nr`。",
+      "`G : Set Q → ℝ` 且 `G(D_sol) < G(D_agg)`。",
+      "CT 形成不可逆、`CT*` 不发光，`Y_LE = k_r/(k_r+k_nr+k_CT)`。",
+      "`Q` 是带显式 `step` 关系的抽象扭转构型空间；域内路径是有限 `step` 链；单位采用 SI 相容约定。"
+    ],
+    "assumptions_en": [
+      "`Dom : TICT.AccessibleDomains Q`, i.e. `D_agg ⊆ D_sol ⊆ Q`.",
+      "`D_agg ∩ Θ = ∅`.",
+      "`C : ChemLean.Kernel.PhysicalConstants` with `C.R > 0`; the shared parameters satisfy `0 < A` and `0 < T`.",
+      "`0 < k_r` and `0 ≤ k_nr`.",
+      "`G : Set Q → ℝ` with `G(D_sol) < G(D_agg)`.",
+      "CT formation is irreversible and `CT*` is dark; `Y_LE = k_r/(k_r+k_nr+k_CT)`.",
+      "`Q` is an abstract torsional configuration space with an explicit `step` relation; domain paths are finite `step` chains; the unit convention is SI-compatible."
+    ],
+    "summary_zh": "主定理 `TICT.main_predictions` 在卡片条件下同时证明：`D_agg` 内无扭转路径到达 `Θ`；聚集域势垒更高时 `k_CT(D_agg) < k_CT(D_sol)`；在共享正 Arrhenius 参数、不可逆 CT 形成且暗 `CT*` 的条件下，该速率降低严格提高 `Y_LE`。可达域包含 `D_agg ⊆ D_sol` 由 `TICT.AccessibleDomains` 承载，其可达性单调性由辅助定理 `TICT.reachesCT_mono_of_accessible` 给出。这些结论都是条件性的，不包含普适极性响应或普适聚集抑制的主张。",
+    "summary_en": "Under the card's hypotheses, the main theorem `TICT.main_predictions` proves simultaneously that no torsional path inside `D_agg` reaches `Θ`; a higher aggregation barrier gives `k_CT(D_agg) < k_CT(D_sol)`; and, with shared positive Arrhenius parameters, irreversible CT formation, and a dark `CT*`, this rate reduction strictly increases `Y_LE`. The domain inclusion `D_agg ⊆ D_sol` is carried by `TICT.AccessibleDomains`, and its reachability monotonicity is given by the auxiliary theorem `TICT.reachesCT_mono_of_accessible`. These conclusions are conditional and include no claim of a universal polarity response or universal aggregation-induced suppression."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对可达域 `D_agg ⊆ D_sol ⊆ Q`，若 `D_agg ∩ Θ = ∅`，则 `D_agg` 内的扭转路径不能到达 CT 形成区域。",
+      "card_statement_en": "For accessible domains `D_agg ⊆ D_sol ⊆ Q`, if `D_agg ∩ Θ = ∅`, then no torsional path within `D_agg` reaches the CT-forming region.",
+      "lean_declaration": "TICT.no_path_to_CT",
+      "mapping_zh": "`TICT.PathWithin` 把 `D` 内路径定义为从 `D` 中一点出发的 `step` 反射传递闭包链；`TICT.pathWithin_end_mem` 归纳证明路径终点在 `D` 中；`TICT.no_path_to_CT` 由此从 `D ∩ Θ = ∅` 推出 `TICT.NoCTPath step Θ D`。`TICT.main_predictions` 的第一项是它在聚合域上的特例。",
+      "mapping_en": "`TICT.PathWithin` defines a path inside `D` as a `step` reflexive-transitive chain starting from a point in `D`; `TICT.pathWithin_end_mem` proves by induction that the endpoint lies in `D`; `TICT.no_path_to_CT` then derives `TICT.NoCTPath step Θ D` from `D ∩ Θ = ∅`. The first clause of `TICT.main_predictions` is its specialization to the aggregation domain."
+    },
+    {
+      "card_statement_zh": "可达域假设为 `D_agg ⊆ D_sol`。",
+      "card_statement_en": "The accessible domains are assumed to satisfy `D_agg ⊆ D_sol`.",
+      "lean_declaration": "TICT.reachesCT_mono_of_accessible",
+      "mapping_zh": "`TICT.AccessibleDomains` 将 `D_agg ⊆ D_sol` 作为结构字段 `subset`；`TICT.reachesCT_mono_of_accessible` 证明 `D_agg` 内的任何 CT 可达性也在 `D_sol` 成立。`TICT.main_predictions` 以 `Dom : TICT.AccessibleDomains Q` 作为可达域设定，并把这一单调性保留为辅助关系相关结果，而不是主结论的额外合取项。",
+      "mapping_en": "`TICT.AccessibleDomains` carries `D_agg ⊆ D_sol` as the structure field `subset`; `TICT.reachesCT_mono_of_accessible` proves that any CT reachability inside `D_agg` also holds inside `D_sol`. `TICT.main_predictions` takes `Dom : TICT.AccessibleDomains Q` as the accessible-domain setting and keeps this monotonicity as an auxiliary relation-relevant result rather than an extra conjunct of the main conclusion."
+    },
+    {
+      "card_statement_zh": "在有限势垒模型 `k_CT(D)=A exp(-G‡(D)/(R T_temp))` 中，当共享的 `A,R,T_temp` 均为正且 `G‡(D_agg) > G‡(D_sol)` 时，有 `k_CT,agg < k_CT,sol`。",
+      "card_statement_en": "In the finite-barrier model `k_CT(D)=A exp(-G‡(D)/(R T_temp))`, with shared positive `A`, `R`, and `T_temp`, `G‡(D_agg) > G‡(D_sol)` implies `k_CT,agg < k_CT,sol`.",
+      "lean_declaration": "TICT.kCT_lt_of_barrier_gt",
+      "mapping_zh": "`TICT.kFromBarrier` 直接复用 kernel `ArrheniusInterface.rateConstant`，把 `Ea` 设为 `G(D)`；`TICT.kFromBarrier_lt_of_barrier_gt` 证明 `G₁<G₂` 蕴含 `k(G₂)<k(G₁)`；`TICT.kCT_lt_of_barrier_gt` 把它改写为域依赖的 `k_CT` 比较，`TICT.main_predictions` 的第二项取 `D₁=D_sol`、`D₂=D_agg`。",
+      "mapping_en": "`TICT.kFromBarrier` directly reuses the kernel `ArrheniusInterface.rateConstant`, setting `Ea` to `G(D)`; `TICT.kFromBarrier_lt_of_barrier_gt` proves that `G₁<G₂` implies `k(G₂)<k(G₁)`; `TICT.kCT_lt_of_barrier_gt` rewrites this as the domain-dependent `k_CT` comparison, and the second clause of `TICT.main_predictions` uses `D₁=D_sol` and `D₂=D_agg`."
+    },
+    {
+      "card_statement_zh": "若 `LE*` 具有辐射速率 `k_r>0`、其他损失速率 `k_nr≥0` 和不可逆 CT 形成，其发光产率为 `Y_LE=k_r/(k_r+k_nr+k_CT)`，因此上述 `k_CT` 降低使 `Y_LE` 增大。",
+      "card_statement_en": "If `LE*` has radiative rate `k_r>0`, other loss rate `k_nr≥0`, and irreversible CT formation, its emission yield is `Y_LE=k_r/(k_r+k_nr+k_CT)`, so the stated decrease in `k_CT` increases `Y_LE`.",
+      "lean_declaration": "TICT.emissionYield_agg_gt_sol",
+      "mapping_zh": "`TICT.emissionYield` 按卡片公式定义；`TICT.emissionYield_strictAnti` 证明它在正的 `k_CT` 上严格递减；`TICT.emissionYield_agg_gt_sol` 把 `TICT.kCT_lt_of_barrier_gt` 与严格单调性合并，得到 `Y_LE(D_sol) < Y_LE(D_agg)`。`TICT.main_predictions` 的第三项是同一结论。",
+      "mapping_en": "`TICT.emissionYield` is defined by the card's formula; `TICT.emissionYield_strictAnti` proves that it is strictly decreasing in positive `k_CT`; `TICT.emissionYield_agg_gt_sol` combines `TICT.kCT_lt_of_barrier_gt` with this strict monotonicity to obtain `Y_LE(D_sol) < Y_LE(D_agg)`. The third clause of `TICT.main_predictions` is the same conclusion."
+    },
+    {
+      "card_statement_zh": "若 `CT*` 本身发光或反向转移重要，变化方向不再固定。这个为形式化而明确构造的网络不断言普适极性响应，也不断言每种聚集体都会抑制 TICT。",
+      "card_statement_en": "If `CT*` is itself emissive or reverse transfer is important, the sign is not fixed. This agent-specified network does not assert a universal polarity response or that every aggregate suppresses TICT.",
+      "lean_declaration": "TICT.main_predictions",
+      "mapping_zh": "该句是适用域与否定性范围限定，而非本工件中证明的定量公式。`TICT.main_predictions` 的每个结论都带有显式条件（`D_agg ∩ Θ = ∅`、`D_sol` 与 `D_agg` 的势垒排序、不可逆且暗的 CT）；本工件没有形式化发光 `CT*` 或反向转移的扩展网络，也没有断言普适极性响应或普适聚集抑制。相关边界记录在 `premise_gaps` 的 applicability 条目与 `limitations_zh`/`limitations_en`。",
+      "mapping_en": "This sentence is an applicability and negative scope restriction, not a quantitative formula proved in this artifact. Every conclusion of `TICT.main_predictions` carries explicit conditions (`D_agg ∩ Θ = ∅`, the barrier ordering between `D_sol` and `D_agg`, and an irreversible dark CT); this artifact neither formalizes an extended network with emissive `CT*` or reverse transfer nor asserts a universal polarity response or universal aggregation-induced suppression. The relevant boundaries are recorded in the applicability entries of `premise_gaps` and in `limitations_zh`/`limitations_en`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "TICT.witness_main_instance",
+      "kind": "main_instance",
+      "detail_zh": "把主定理 `TICT.main_predictions` 实例化到二点扭转网络 `Q=Fin 2`、`Θ={1}`、`D_agg={0}`、`D_sol={0,1}`，以及 `A=R=T=1`、`k_r=1`、`k_nr=0`、`G(D_sol)=0<1=G(D_agg)`。所有假设同时成立，结论的三项合取被证明，说明假设非空且主定理不是空真。",
+      "detail_en": "The main theorem `TICT.main_predictions` is instantiated at the two-point torsional network `Q=Fin 2` with `Θ={1}`, `D_agg={0}`, `D_sol={0,1}`, and `A=R=T=1`, `k_r=1`, `k_nr=0`, `G(D_sol)=0<1=G(D_agg)`. All hypotheses hold simultaneously and the three-clause conclusion is proved, showing that the hypotheses are satisfiable and the main theorem is not vacuously true."
+    },
+    {
+      "check": "TICT.witness_no_path_agg",
+      "kind": "path_exclusion_witness",
+      "detail_zh": "见证网络中 `witnessDagg={0}` 与 `witnessTheta={1}` 的交为空，`TICT.no_path_to_CT` 的实例证明 `0` 不能在 `D_agg` 内到达 `{1}`。",
+      "detail_en": "In the witness network `witnessDagg={0}` and `witnessTheta={1}` are disjoint, and the instance of `TICT.no_path_to_CT` proves that `0` cannot reach `{1}` inside `D_agg`."
+    },
+    {
+      "check": "TICT.witness_path_sol",
+      "kind": "reachability_witness",
+      "detail_zh": "在同一步进关系下，`0 → 1` 是 `D_sol={0,1}` 内的一条路径，因此 `TICT.ReachesCT witnessStep witnessTheta witnessDsol 0` 成立；这说明可达性谓词并非处处为假，而 `D_agg` 的限制确实起作用。",
+      "detail_en": "Under the same step relation, `0 → 1` is a path inside `D_sol={0,1}`, so `TICT.ReachesCT witnessStep witnessTheta witnessDsol 0` holds; this shows that the reachability predicate is not identically false and that the `D_agg` restriction genuinely matters."
+    },
+    {
+      "check": "TICT.witness_rate_gap",
+      "kind": "rate_strict_inequality",
+      "detail_zh": "见证常数下 `k(G=1)=exp(-1)`（`TICT.witness_k_agg`）而 `k(G=0)=1`（`TICT.witness_k_sol`），`TICT.witness_rate_gap` 证明 `k_CT(D_agg)<k_CT(D_sol)`；即 `exp(-1)<1`，严格不等式非空。",
+      "detail_en": "With the witness constants, `k(G=1)=exp(-1)` (`TICT.witness_k_agg`) while `k(G=0)=1` (`TICT.witness_k_sol`), and `TICT.witness_rate_gap` proves `k_CT(D_agg)<k_CT(D_sol)`, i.e. `exp(-1)<1`; the strict inequality is nonvacuous."
+    },
+    {
+      "check": "TICT.witness_yield_gap",
+      "kind": "yield_strict_inequality",
+      "detail_zh": "在 `k_r=1`、`k_nr=0` 下，`TICT.emissionYield 1 0 1 = 1/2 < 2/3 = TICT.emissionYield 1 0 (1/2)`；`norm_num` 验证该严格不等式，说明产率比较不是定义展开的平凡等式。",
+      "detail_en": "With `k_r=1` and `k_nr=0`, `TICT.emissionYield 1 0 1 = 1/2 < 2/3 = TICT.emissionYield 1 0 (1/2)`; `norm_num` verifies this strict inequality, showing that the yield comparison is not a trivial definitional equality."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "1. 理论卡用 `LE*`、`CT*` 与 `Q`、`Θ`、`D_agg`、`D_sol` 描述网络；Lean 命名空间为 `TICT`，不定义额外的态标签或 RIM 对象，因此不对 TICT/RIM 的互斥标签作任何断言。2. 把 `Q` 取为任意类型并引入显式 `step` 关系，把“扭转路径”实现为反射传递闭包；终点属于域由 `pathWithin_end_mem` 证明。3. `k_CT` 直接由 kernel `ArrheniusInterface` 的 `rateConstant` 构造；`G‡` 在 Lean 中记作 `G`，`T_temp` 记作 `T`，共享的 `R` 取 kernel `PhysicalConstants.R`。复用完整的 `PhysicalConstants` 记录意味着该记录的其他字段也作为 kernel 接口的一部分存在，但它们不进入本工件的速率或产率公式。4. `Y_LE` 采用卡片给定公式；所有产率结论显式假设不可逆 CT 形成与暗 `CT*`。5. 见证网络中的 `witnessConstants` 取全部常量 1，只是可满足性见证，不代表物理 CODATA 数值。",
+  "definition_decisions_en": "1. The card describes the network with `LE*`, `CT*`, `Q`, `Θ`, `D_agg`, and `D_sol`; the Lean namespace is `TICT`, with no additional state labels or RIM objects, so no exclusivity claim about TICT/RIM labels is made. 2. `Q` is an arbitrary type with an explicit `step` relation, and a “torsional path” is implemented as the reflexive-transitive closure; endpoint membership is proved as `pathWithin_end_mem`. 3. `k_CT` is constructed directly from the kernel `ArrheniusInterface`'s `rateConstant`; `G‡` is named `G` in Lean, `T_temp` is named `T`, and the shared `R` is the kernel `PhysicalConstants.R`. Reusing the full `PhysicalConstants` record means that its other fields are also present as part of the kernel interface, but they do not enter the rate or yield formulas of this artifact. 4. `Y_LE` follows the card's formula; every yield result explicitly assumes irreversible CT formation and a dark `CT*`. 5. The `witnessConstants` record in the witness network sets all constants to 1 and is only a satisfiability witness, not a claim about physical CODATA values.",
+  "units_conventions_zh": "速率（`A`、`k_r`、`k_nr`、`k_CT`）用 s⁻¹，势垒 `G` 用 J/mol，温度 `T` 用 K，`R` 用 J mol⁻¹ K⁻¹；扭转构型空间 `Q`、`step`、`Θ`、`D_agg`、`D_sol` 不带单位；发光产率 `Y_LE` 无量纲。不使用热力学标准态或参考态；`R` 复用 kernel `PhysicalConstants.R` 并解释为摩尔气体常数。",
+  "units_conventions_en": "Rates (`A`, `k_r`, `k_nr`, `k_CT`) are in s⁻¹, barriers `G` in J/mol, temperature `T` in K, and `R` in J mol⁻¹ K⁻¹; the torsional configuration space `Q`, `step`, `Θ`, `D_agg`, and `D_sol` carry no units; the emission yield `Y_LE` is dimensionless. No thermodynamic standard state or reference state is used; `R` reuses the kernel `PhysicalConstants.R` and is interpreted as the molar gas constant.",
+  "limitations_zh": "1. 仅形式化卡片给出的条件性结论；不声称普适极性响应，也不声称每种聚集体都抑制 TICT。2. 未形式化 `CT*` 自身发光或反向转移重要的扩展网络，因此不对该情形中的发光变化符号作断言。3. 不建立 TICT 与 RIM 的标签关系、互斥性或统一分类；模型只有 `LE*` 与 `CT*` 两个态。4. `G : Set Q → ℝ` 是任意势垒函数，未引入过渡态理论、配分函数或微观结构—势垒关系。5. `Q` 没有拓扑、度量或连续性结构；路径是离散的有限 `step` 链，因此结论不覆盖连续扭转坐标上的拓扑路径定理。6. `R` 的解释依赖 kernel `PhysicalConstants` 的抽象正实数字段；不使用具体 CODATA 数值或热力学标准态。",
+  "limitations_en": "1. Only the conditional conclusions stated in the card are formalized; no universal polarity response and no claim that every aggregate suppresses TICT is made. 2. The extended network with an emissive `CT*` or important reverse transfer is not formalized, so no sign claim is made for the emission change in that regime. 3. No relationship, exclusivity, or unified classification between TICT and RIM labels is modeled; the model has only the two states `LE*` and `CT*`. 4. `G : Set Q → ℝ` is an arbitrary barrier function; transition-state theory, partition functions, and microscopic structure–barrier relations are not introduced. 5. `Q` has no topology, metric, or continuity structure; paths are discrete finite `step` chains, so the results do not cover topological path theorems on continuous torsional coordinates. 6. The interpretation of `R` relies on the kernel `PhysicalConstants` abstract positive-real field; no specific CODATA values or thermodynamic standard state are used."
+}

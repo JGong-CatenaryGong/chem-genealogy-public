@@ -1,0 +1,648 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` are used; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem and key results.",
+    "policy_zh": "仅使用 Lean 标准三公理 `propext`、`Classical.choice`、`Quot.sound`；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理和关键结果运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "TICT.AccessibleDomains.inclusion",
+      "TICT.pathWithin_end_mem",
+      "TICT.pathWithin_mono",
+      "TICT.reachesCT_mono",
+      "TICT.no_reachesCT_of_disjoint",
+      "TICT.reachesCT_mono_of_accessible",
+      "TICT.kFromBarrier_pos",
+      "TICT.kCT_pos",
+      "TICT.kFromBarrier_lt_of_barrier_gt",
+      "TICT.emissionYield_pos",
+      "TICT.emissionYield_lt_one",
+      "TICT.witness_disjoint",
+      "TICT.witness_no_path_agg",
+      "TICT.witness_path_sol",
+      "TICT.witness_no_reach_agg",
+      "TICT.witness_barrier_gap_domains",
+      "TICT.witness_k_agg",
+      "TICT.witness_k_sol",
+      "TICT.witness_barrier_gap",
+      "TICT.witness_rate_gap",
+      "TICT.witness_yield_gap",
+      "TICT.witness_main_instance",
+      "TICT.witnessA_pos",
+      "TICT.witnessT_pos"
+    ],
+    "definitions": [
+      "TICT.AccessibleDomains",
+      "TICT.PathWithin",
+      "TICT.ReachesCT",
+      "TICT.NoCTPath",
+      "TICT.barrierInterface",
+      "TICT.kFromBarrier",
+      "TICT.kCT",
+      "TICT.emissionYield",
+      "TICT.networkConvention",
+      "TICT.witnessStep",
+      "TICT.witnessTheta",
+      "TICT.witnessDagg",
+      "TICT.witnessDsol",
+      "TICT.witnessDomains",
+      "TICT.witnessConstants",
+      "TICT.witnessA",
+      "TICT.witnessT",
+      "TICT.witnessBarrier"
+    ],
+    "main_theorems": [
+      "TICT.main_predictions",
+      "TICT.emissionYield_agg_gt_sol",
+      "TICT.no_path_to_CT",
+      "TICT.kCT_lt_of_barrier_gt",
+      "TICT.emissionYield_strictAnti"
+    ],
+    "nontriviality_checks": [
+      "TICT.witness_disjoint",
+      "TICT.witness_no_path_agg",
+      "TICT.witness_path_sol",
+      "TICT.witness_no_reach_agg",
+      "TICT.witness_barrier_gap_domains",
+      "TICT.witness_k_agg",
+      "TICT.witness_k_sol",
+      "TICT.witness_barrier_gap",
+      "TICT.witness_rate_gap",
+      "TICT.witness_yield_gap",
+      "TICT.witness_main_instance",
+      "TICT.witnessA_pos",
+      "TICT.witnessT_pos"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "gap",
+        "statement_en": "The torsional configuration space `Q` is formalized as a type, an elementary torsional move relation `step : Q → Q → Prop` links configurations, and a torsional path inside `D` is a finite `step` chain in the reflexive-transitive closure whose starting point and all vertices lie in `D`. The card does not specify a topology for `Q`, path continuity, or an energy landscape; this is an explicit modeling choice of this artifact.",
+        "statement_zh": "扭转构型空间 `Q` 被形式化为一个类型，扭转步进关系 `step : Q → Q → Prop` 将相邻扭转构型相连；`D` 内的扭转路径是反射传递闭包中的有限 `step` 链，路径的起点和全部顶点均属于 `D`。卡片没有规定 `Q` 的拓扑、路径连续性或能量景观；这是本工件的显式模型选择。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "`D_agg` and `D_sol` are subsets of `Q` satisfying `D_agg ⊆ D_sol`; `Θ ⊆ Q` is the CT-forming region.",
+        "statement_zh": "`D_agg` 与 `D_sol` 是 `Q` 的子集且满足 `D_agg ⊆ D_sol`；`Θ ⊆ Q` 是 CT 形成区域。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The path-exclusion result assumes `D_agg ∩ Θ = ∅`.",
+        "statement_zh": "路径排除结论的假设为 `D_agg ∩ Θ = ∅`。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "The CT rate has the finite-barrier form `k_CT(D) = A exp(-G(D)/(R T_temp))` with shared strictly positive `A`, `R`, and `T_temp`. In Lean, `R` is the positive field `C.R` of a kernel `PhysicalConstants` record `C`, and the other physical-constant fields of that record do not enter the rate comparison; `G : Set Q → ℝ` is the barrier-height function, and `T` is the card's `T_temp`.",
+        "statement_zh": "CT 速率取有限势垒形式 `k_CT(D) = A exp(-G(D)/(R T_temp))`，其中 `A`、`R`、`T_temp` 共享且严格为正；在 Lean 中 `R` 取 kernel `PhysicalConstants` 记录 `C` 的正字段 `C.R`，该记录的其他物理常量字段不进入速率比较；`G : Set Q → ℝ` 是势垒高度函数，`T` 是卡片中的 `T_temp`。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The barrier ordering assumed for the emission-enhancement prediction is `G(D_sol) < G(D_agg)`, i.e. `G‡(D_agg) > G‡(D_sol)`.",
+        "statement_zh": "发光增强预测的势垒排序假设为 `G(D_sol) < G(D_agg)`，即 `G‡(D_agg) > G‡(D_sol)`。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "The LE* radiative rate satisfies `k_r > 0`.",
+        "statement_zh": "`LE*` 的辐射速率为 `k_r > 0`。"
+      },
+      {
+        "id": "A7",
+        "source": "card",
+        "statement_en": "The LE* other-loss rate satisfies `k_nr ≥ 0`.",
+        "statement_zh": "`LE*` 的其他损失速率为 `k_nr ≥ 0`。"
+      },
+      {
+        "id": "A8",
+        "source": "card",
+        "statement_en": "CT formation is irreversible and CT* is itself dark (no reverse transfer and no CT emission); in this regime the LE* emission yield is `Y_LE = k_r/(k_r + k_nr + k_CT)`.",
+        "statement_zh": "CT 形成是不可逆的且 `CT*` 本身不发光（不考虑反向转移或 CT 发光）；在此区间内 `LE*` 的发光产率为 `Y_LE = k_r/(k_r + k_nr + k_CT)`。"
+      },
+      {
+        "id": "A9",
+        "source": "gap",
+        "statement_en": "Units and reference convention: rates are in s⁻¹, barriers in J/mol, temperature in K, `R` is interpreted as the molar gas constant (J mol⁻¹ K⁻¹), and yields are dimensionless; the torsional coordinate and torsional configuration carry no units; no thermodynamic standard state is used.",
+        "statement_zh": "单位与参考约定：速率用 s⁻¹，势垒用 J/mol，温度用 K，`R` 解释为摩尔气体常数（J mol⁻¹ K⁻¹），产率无量纲；扭转坐标与扭转构型不带单位；不使用热力学标准态。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "TICT.AccessibleDomains",
+        "role_en": "Record of two accessible torsional domains: the aggregation domain `D_agg`, the solution domain `D_sol`, and the explicit inclusion `D_agg ⊆ D_sol`; the inclusion field is exported by the unpacking theorem `TICT.AccessibleDomains.inclusion`.",
+        "role_zh": "两个可达扭转域的记录：聚集域 `D_agg`、溶液域 `D_sol` 以及显式包含 `D_agg ⊆ D_sol`；包含字段由解包定理 `TICT.AccessibleDomains.inclusion` 导出。",
+        "signature": "(Q : Type*) → Type _ -- fields D_agg D_sol : Set Q; subset : D_agg ⊆ D_sol",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "TICT.PathWithin",
+        "role_en": "A torsional path inside `D`: the starting point lies in `D` and there is a reflexive-transitive chain of `step` moves with every vertex in `D`. Endpoint membership in `D` is not part of the definition; it is proved by induction as `TICT.pathWithin_end_mem`.",
+        "role_zh": "`D` 内的扭转路径：起点属于 `D`，并存在由 `step` 步进组成的反射传递闭包链，链的每个顶点都在 `D` 中。终点属于 `D` 不是定义的一部分，而由 `TICT.pathWithin_end_mem` 归纳证明。",
+        "signature": "{Q : Type*} → (step : Q → Q → Prop) → (D : Set Q) → Q → Q → Prop",
+        "units_en": "Torsional configurations are unitless.",
+        "units_zh": "扭转构型无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "TICT.ReachesCT",
+        "role_en": "There exists a torsional path inside `D` from configuration `q` to some `θ ∈ Θ`.",
+        "role_zh": "从构型 `q` 出发，存在 `D` 内到达某个 `θ ∈ Θ` 的扭转路径。",
+        "signature": "{Q : Type*} → (step : Q → Q → Prop) → (Θ : Set Q) → (D : Set Q) → Q → Prop",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "TICT.NoCTPath",
+        "role_en": "No torsional path inside `D` reaches the CT-forming region `Θ`.",
+        "role_zh": "`D` 内没有任何扭转路径到达 CT 形成区域 `Θ`。",
+        "signature": "{Q : Type*} → (step : Q → Q → Prop) → (Θ : Set Q) → (D : Set Q) → Prop",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "TICT.barrierInterface",
+        "role_en": "Constructs the shared kernel `ArrheniusInterface` for a given barrier height `G`; the constants `C` (including positive `R`) and pre-exponential factor `A` are shared across domains, and only the `Ea` field is set to `G`.",
+        "role_zh": "为给定势垒高度 `G` 构造共享 kernel `ArrheniusInterface`；常量 `C`（含正 `R`）和前置因子 `A` 在域之间共享，只有 `Ea` 字段设为 `G`。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → (A : ℝ) → (0 < A) → (G : ℝ) → ChemLean.Kernel.ArrheniusInterface",
+        "units_en": "`Ea` is interpreted as a molar barrier in J/mol; the interface itself does not encode units.",
+        "units_zh": "`Ea` 解释为摩尔势垒，J/mol；接口本身不编码单位。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A9"
+        ],
+        "name": "TICT.kFromBarrier",
+        "role_en": "The finite-barrier rate `k(G) = A exp(-G/(R T))` obtained from the kernel `ArrheniusInterface.rateConstant`.",
+        "role_zh": "由 kernel `ArrheniusInterface.rateConstant` 给出的有限势垒速率 `k(G) = A exp(-G/(R T))`。",
+        "signature": "(C : ChemLean.Kernel.PhysicalConstants) → (A : ℝ) → (0 < A) → (T G : ℝ) → ℝ",
+        "units_en": "s⁻¹ (`A` has the same units as the rate).",
+        "units_zh": "s⁻¹（`A` 与速率同单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A9"
+        ],
+        "name": "TICT.kCT",
+        "role_en": "The domain-dependent CT formation rate `k_CT(D) = kFromBarrier ... (G D)`.",
+        "role_zh": "域依赖的 CT 形成速率 `k_CT(D) = kFromBarrier ... (G D)`。",
+        "signature": "{Q : Type*} → (C : ChemLean.Kernel.PhysicalConstants) → (A : ℝ) → (0 < A) → (T : ℝ) → (G : Set Q → ℝ) → (D : Set Q) → ℝ",
+        "units_en": "s⁻¹.",
+        "units_zh": "s⁻¹。"
+      },
+      {
+        "assumption_ids": [
+          "A8"
+        ],
+        "name": "TICT.emissionYield",
+        "role_en": "The LE* emission yield `Y_LE = k_r / (k_r + k_nr + k_CT)`.",
+        "role_zh": "`LE*` 发光产率 `Y_LE = k_r / (k_r + k_nr + k_CT)`。",
+        "signature": "(k_r k_nr k_CT : ℝ) → ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A9"
+        ],
+        "name": "TICT.networkConvention",
+        "role_en": "Records the unit/reference convention for rates, barriers, temperature, torsional configurations, and yields; reuses the kernel `QuantityConvention`.",
+        "role_zh": "记录速率、势垒、温度、扭转构型与产率的单位/参考约定；复用 kernel `QuantityConvention`。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Rates in s⁻¹, barriers in J/mol, temperature in K, torsional configurations unitless, yields dimensionless.",
+        "units_zh": "速率 s⁻¹，势垒 J/mol，温度 K，扭转构型无单位，产率无量纲。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessStep",
+        "role_en": "Torsional move relation in the two-point witness network: the only step is `0 → 1`.",
+        "role_zh": "二点见证网络中的扭转步进关系：唯一步进为 `0 → 1`。",
+        "signature": "(a b : Fin 2) → Prop",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessTheta",
+        "role_en": "The CT-forming region `{1}` of the witness network.",
+        "role_zh": "见证网络的 CT 形成区域 `{1}`。",
+        "signature": "Set (Fin 2)",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessDagg",
+        "role_en": "The aggregation domain `{0}` of the witness network.",
+        "role_zh": "见证网络的聚集域 `{0}`。",
+        "signature": "Set (Fin 2)",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessDsol",
+        "role_en": "The solution domain `{0,1}` of the witness network.",
+        "role_zh": "见证网络的溶液域 `{0,1}`。",
+        "signature": "Set (Fin 2)",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessDomains",
+        "role_en": "The valid accessible-domain record `{0} ⊆ {0,1}` of the witness network.",
+        "role_zh": "见证网络的合法可达域记录 `{0} ⊆ {0,1}`。",
+        "signature": "TICT.AccessibleDomains (Fin 2)",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessConstants",
+        "role_en": "Numerical satisfiability witness: all kernel physical-constant fields are set to `1`; this is a satisfiability witness, not a claim about CODATA values.",
+        "role_zh": "数值满足性见证：所有 kernel 物理常量字段取 `1`；这是可满足性见证，不是 CODATA 数值声明。",
+        "signature": "ChemLean.Kernel.PhysicalConstants",
+        "units_en": "The witness values carry no physical-unit claim.",
+        "units_zh": "见证数值无物理单位声明。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessA",
+        "role_en": "Witness shared pre-exponential factor `A = 1`.",
+        "role_zh": "见证共享前置因子 `A = 1`。",
+        "signature": "ℝ",
+        "units_en": "s⁻¹, like the rate (numerical witness).",
+        "units_zh": "与速率同为 s⁻¹（数值见证）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessT",
+        "role_en": "Witness shared temperature `T = 1`.",
+        "role_zh": "见证共享温度 `T = 1`。",
+        "signature": "ℝ",
+        "units_en": "K (numerical witness).",
+        "units_zh": "K（数值见证）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "TICT.witnessBarrier",
+        "role_en": "Witness barrier function: `0` when `1 ∈ D` and `1` otherwise; it gives `G(D_sol)=0 < 1=G(D_agg)`.",
+        "role_zh": "见证势垒函数：`1 ∈ D` 时取 `0`，否则取 `1`；它给出 `G(D_sol)=0 < 1=G(D_agg)`。",
+        "signature": "(D : Set (Fin 2)) → ℝ",
+        "units_en": "J/mol (numerical witness).",
+        "units_zh": "J/mol（数值见证）。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9"
+        ],
+        "explicit_assumptions_en": [
+          "`Dom : TICT.AccessibleDomains Q`, hence `Dom.D_agg ⊆ Dom.D_sol ⊆ Q`.",
+          "`D_agg ∩ Θ = ∅`.",
+          "`C : ChemLean.Kernel.PhysicalConstants` with `C.R > 0`; `0 < A` and `0 < T`.",
+          "`0 < k_r` and `0 ≤ k_nr`.",
+          "`G : Set Q → ℝ` with `G(D_sol) < G(D_agg)`.",
+          "CT formation is irreversible and CT* is dark; the yield is given by the formula of `TICT.emissionYield`.",
+          "The unit convention is `A9`; the torsional-path model is `A1`."
+        ],
+        "explicit_assumptions_zh": [
+          "`Dom : TICT.AccessibleDomains Q`，因此 `Dom.D_agg ⊆ Dom.D_sol ⊆ Q`。",
+          "`D_agg ∩ Θ = ∅`。",
+          "`C : ChemLean.Kernel.PhysicalConstants`，其中 `C.R > 0`；`0 < A`、`0 < T`。",
+          "`0 < k_r`、`0 ≤ k_nr`。",
+          "`G : Set Q → ℝ` 且 `G(D_sol) < G(D_agg)`。",
+          "CT 形成不可逆、CT* 不发光；产率由 `TICT.emissionYield` 的公式给出。",
+          "单位约定见 `A9`；扭转路径模型见 `A1`。"
+        ],
+        "name": "TICT.main_predictions",
+        "proof_type_en": "Theorem: under the accessible-domain setting, path exclusion, shared positive Arrhenius parameters, dark and irreversibly formed CT, and a strictly higher aggregation barrier, it proves (i) no path inside `D_agg` reaches `Θ`, (ii) `k_CT(D_agg) < k_CT(D_sol)`, and (iii) `Y_LE(D_agg) > Y_LE(D_sol)`. These three clauses give the conditional predictions of the card's constrained two-state network; the domain inclusion `D_agg ⊆ D_sol` and its reachability monotonicity are carried by `TICT.AccessibleDomains` and the auxiliary theorem `TICT.reachesCT_mono_of_accessible`.",
+        "proof_type_zh": "定理：在可达域设定、路径排除、共享正 Arrhenius 参数、暗且不可逆形成的 CT 以及聚集势垒严格更高的假设下，证明 (i) `D_agg` 内无路径到达 `Θ`，(ii) `k_CT(D_agg) < k_CT(D_sol)`，(iii) `Y_LE(D_agg) > Y_LE(D_sol)`。这三项构成理论卡的约束二态网络条件性预测；可达域包含 `D_agg ⊆ D_sol` 及其可达性单调性由 `TICT.AccessibleDomains` 与辅助定理 `TICT.reachesCT_mono_of_accessible` 承载。",
+        "relation_relevant": true,
+        "signature": "{Q : Type*} (Dom : TICT.AccessibleDomains Q) (step : Q → Q → Prop) (Θ : Set Q) (hdisj : Dom.D_agg ∩ Θ = ∅) (C : ChemLean.Kernel.PhysicalConstants) {A k_r k_nr T : ℝ} (hA : 0 < A) (hT : 0 < T) (hkr : 0 < k_r) (hnr : 0 ≤ k_nr) (G : Set Q → ℝ) (hG : G Dom.D_sol < G Dom.D_agg) : TICT.NoCTPath step Θ Dom.D_agg ∧ TICT.kCT C A hA T G Dom.D_agg < TICT.kCT C A hA T G Dom.D_sol ∧ TICT.emissionYield k_r k_nr (TICT.kCT C A hA T G Dom.D_sol) < TICT.emissionYield k_r k_nr (TICT.kCT C A hA T G Dom.D_agg)"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9"
+        ],
+        "explicit_assumptions_en": [
+          "`0 < A`, `0 < T`, `0 < k_r`, `0 ≤ k_nr`; `C.R > 0`.",
+          "`G(D_sol) < G(D_agg)`.",
+          "CT formation is irreversible and CT* is dark; `Y_LE` follows the card's formula."
+        ],
+        "explicit_assumptions_zh": [
+          "`0 < A`、`0 < T`、`0 < k_r`、`0 ≤ k_nr`；`C.R > 0`。",
+          "`G(D_sol) < G(D_agg)`。",
+          "CT 形成不可逆、CT* 不发光；`Y_LE` 采用卡片公式。"
+        ],
+        "name": "TICT.emissionYield_agg_gt_sol",
+        "proof_type_en": "Theorem: combining the finite-barrier rate comparison with the strict monotonicity of the yield in `k_CT`, it derives `Y_LE(D_agg) > Y_LE(D_sol)` from `G(D_sol) < G(D_agg)`.",
+        "proof_type_zh": "定理：合并有限势垒速率比较与产率对 `k_CT` 的严格单调性，从 `G(D_sol) < G(D_agg)` 推出 `Y_LE(D_agg) > Y_LE(D_sol)`。",
+        "relation_relevant": true,
+        "signature": "{Q : Type*} (C : ChemLean.Kernel.PhysicalConstants) {A k_r k_nr T : ℝ} (hA : 0 < A) (hT : 0 < T) (hkr : 0 < k_r) (hnr : 0 ≤ k_nr) (G : Set Q → ℝ) (D_agg D_sol : Set Q) (hG : G D_sol < G D_agg) : TICT.emissionYield k_r k_nr (TICT.kCT C A hA T G D_sol) < TICT.emissionYield k_r k_nr (TICT.kCT C A hA T G D_agg)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "`D ∩ Θ = ∅`.",
+          "Paths inside `D` are interpreted by the finite-step model of `A1`, with starting point and all vertices in `D`."
+        ],
+        "explicit_assumptions_zh": [
+          "`D ∩ Θ = ∅`。",
+          "`D` 内的路径按 `A1` 的有限步进模型解释，起点和全部顶点在 `D` 中。"
+        ],
+        "name": "TICT.no_path_to_CT",
+        "proof_type_en": "Theorem: `D ∩ Θ = ∅` excludes every torsional path inside `D` from reaching `Θ`; the proof first uses induction on the reflexive-transitive closure to show that the endpoint belongs to `D`, then contradicts `θ ∈ Θ`.",
+        "proof_type_zh": "定理：由 `D ∩ Θ = ∅` 排除 `D` 内一切到达 `Θ` 的扭转路径；证明先用对反射传递闭包的归纳证明路径终点属于 `D`，再与 `θ ∈ Θ` 矛盾。",
+        "relation_relevant": true,
+        "signature": "{Q : Type*} {step : Q → Q → Prop} {Θ D : Set Q} (hdisj : D ∩ Θ = ∅) : TICT.NoCTPath step Θ D"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A9"
+        ],
+        "explicit_assumptions_en": [
+          "`0 < A`, `0 < T`, and `C.R > 0`.",
+          "`G(D₁) < G(D₂)`.",
+          "The rate is given by `TICT.kFromBarrier`/`TICT.kCT`, reusing the kernel `ArrheniusInterface`."
+        ],
+        "explicit_assumptions_zh": [
+          "`0 < A`、`0 < T`，`C.R > 0`。",
+          "`G(D₁) < G(D₂)`。",
+          "速率由 `TICT.kFromBarrier`/`TICT.kCT` 给出，复用 kernel `ArrheniusInterface`。"
+        ],
+        "name": "TICT.kCT_lt_of_barrier_gt",
+        "proof_type_en": "Theorem: in the finite-barrier form `k=A exp(-G/(RT))`, with shared `A>0`, `R>0`, and `T>0`, `G(D₁) < G(D₂)` implies `k_CT(D₂) < k_CT(D₁)`; the proof uses `Real.exp_lt_exp` and multiplication by a positive factor.",
+        "proof_type_zh": "定理：有限势垒形式 `k=A exp(-G/(RT))` 中，在共享 `A>0`、`R>0`、`T>0` 下，`G(D₁) < G(D₂)` 蕴含 `k_CT(D₂) < k_CT(D₁)`；证明利用 `Real.exp_lt_exp` 与正因子乘法。",
+        "relation_relevant": true,
+        "signature": "{Q : Type*} (C : ChemLean.Kernel.PhysicalConstants) {A T : ℝ} (hA : 0 < A) (hT : 0 < T) (G : Set Q → ℝ) {D₁ D₂ : Set Q} (hG : G D₁ < G D₂) : TICT.kCT C A hA T G D₂ < TICT.kCT C A hA T G D₁"
+      },
+      {
+        "assumption_ids": [
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "explicit_assumptions_en": [
+          "`0 < k_r`, `0 ≤ k_nr`, and `0 < k₁ < k₂`.",
+          "The yield follows the card's formula `Y_LE = k_r/(k_r+k_nr+k_CT)`."
+        ],
+        "explicit_assumptions_zh": [
+          "`0 < k_r`、`0 ≤ k_nr`、`0 < k₁ < k₂`。",
+          "产率采用卡片公式 `Y_LE = k_r/(k_r+k_nr+k_CT)`。"
+        ],
+        "name": "TICT.emissionYield_strictAnti",
+        "proof_type_en": "Theorem: for fixed `k_r>0` and `k_nr≥0`, the function `k_CT ↦ k_r/(k_r+k_nr+k_CT)` is strictly decreasing on positive `k_CT`; the proof multiplies the strict inequality between reciprocal denominators by positive `k_r`.",
+        "proof_type_zh": "定理：对固定 `k_r>0`、`k_nr≥0`，函数 `k_CT ↦ k_r/(k_r+k_nr+k_CT)` 在正 `k_CT` 上严格递减；证明把分母倒数的严格不等式乘以正 `k_r`。",
+        "relation_relevant": true,
+        "signature": "{k_r k_nr k₁ k₂ : ℝ} (hkr : 0 < k_r) (hnr : 0 ≤ k_nr) (hk₁ : 0 < k₁) (h : k₁ < k₂) : TICT.emissionYield k_r k_nr k₂ < TICT.emissionYield k_r k_nr k₁"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "An arbitrary type, with no topology, metric, or finiteness required; it serves as the torsional configuration space.",
+        "constraint_zh": "任意类型，不要求拓扑、度量或有限性；作为扭转构型空间。",
+        "name": "Q",
+        "type": "Type*",
+        "units_en": "Torsional configurations carry no units.",
+        "units_zh": "扭转构型无单位。"
+      },
+      {
+        "constraint_en": "Explicit torsional move relation; `PathWithin` uses only its reflexive-transitive closure.",
+        "constraint_zh": "显式扭转步进关系；`PathWithin` 只使用其反射传递闭包。",
+        "name": "step",
+        "type": "Q → Q → Prop",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "constraint_en": "The CT-forming region; the path-exclusion result further assumes `D_agg ∩ Θ = ∅`.",
+        "constraint_zh": "CT 形成区域；路径排除结果进一步假设 `D_agg ∩ Θ = ∅`。",
+        "name": "Θ",
+        "type": "Set Q",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "constraint_en": "The aggregation accessible domain; it satisfies `D_agg ⊆ D_sol`.",
+        "constraint_zh": "聚集可达域；满足 `D_agg ⊆ D_sol`。",
+        "name": "D_agg",
+        "type": "Set Q",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "constraint_en": "The solution accessible domain; it satisfies `D_agg ⊆ D_sol ⊆ Q`.",
+        "constraint_zh": "溶液可达域；满足 `D_agg ⊆ D_sol ⊆ Q`。",
+        "name": "D_sol",
+        "type": "Set Q",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "constraint_en": "`0 < A`; shared pre-exponential factor.",
+        "constraint_zh": "`0 < A`；共享前置因子。",
+        "name": "A",
+        "type": "ℝ",
+        "units_en": "s⁻¹.",
+        "units_zh": "s⁻¹。"
+      },
+      {
+        "constraint_en": "`0 < R` and `R = NA * kB`, provided by the kernel `ChemLean.Kernel.PhysicalConstants`; interpreted as the molar gas constant.",
+        "constraint_zh": "`0 < R` 且 `R = NA * kB`，由 kernel `ChemLean.Kernel.PhysicalConstants` 提供；解释为摩尔气体常数。",
+        "name": "R",
+        "type": "ℝ（`C.R`）",
+        "units_en": "J mol⁻¹ K⁻¹.",
+        "units_zh": "J mol⁻¹ K⁻¹。"
+      },
+      {
+        "constraint_en": "`0 < T`; shared temperature.",
+        "constraint_zh": "`0 < T`；共享温度。",
+        "name": "T_temp",
+        "type": "ℝ（Lean 参数名 `T`）",
+        "units_en": "K.",
+        "units_zh": "K。"
+      },
+      {
+        "constraint_en": "`G D` is the barrier height `G‡(D)`; the emission-enhancement result additionally assumes `G(D_sol) < G(D_agg)`.",
+        "constraint_zh": "`G D` 是 `G‡(D)` 的势垒高度；发光增强结论额外假设 `G(D_sol) < G(D_agg)`。",
+        "name": "G",
+        "type": "Set Q → ℝ",
+        "units_en": "J/mol.",
+        "units_zh": "J/mol。"
+      },
+      {
+        "constraint_en": "`0 < k_r`; the LE* radiative rate.",
+        "constraint_zh": "`0 < k_r`；`LE*` 辐射速率。",
+        "name": "k_r",
+        "type": "ℝ",
+        "units_en": "s⁻¹.",
+        "units_zh": "s⁻¹。"
+      },
+      {
+        "constraint_en": "`0 ≤ k_nr`; the LE* other-loss rate.",
+        "constraint_zh": "`0 ≤ k_nr`；`LE*` 其他损失速率。",
+        "name": "k_nr",
+        "type": "ℝ",
+        "units_en": "s⁻¹.",
+        "units_zh": "s⁻¹。"
+      },
+      {
+        "constraint_en": "Given by `TICT.kCT`: `k_CT(D) = kFromBarrier C A hA T (G D)`; it is strictly positive for `A>0` and `C.R>0`.",
+        "constraint_zh": "由 `TICT.kCT` 给出：`k_CT(D) = kFromBarrier C A hA T (G D)`；在 `A>0` 与 `C.R>0` 下严格为正。",
+        "name": "k_CT",
+        "type": "ℝ（派生）",
+        "units_en": "s⁻¹.",
+        "units_zh": "s⁻¹。"
+      },
+      {
+        "constraint_en": "Given by `TICT.emissionYield`: `Y_LE = k_r/(k_r+k_nr+k_CT)`; under the main theorem's hypotheses, `0 < Y_LE < 1`.",
+        "constraint_zh": "由 `TICT.emissionYield` 给出：`Y_LE = k_r/(k_r+k_nr+k_CT)`；在主定理假设下 `0 < Y_LE < 1`。",
+        "name": "Y_LE",
+        "type": "ℝ（派生）",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      }
+    ],
+    "units_conventions_en": "Rates (`A`, `k_r`, `k_nr`, `k_CT`) are in s⁻¹, barriers `G` in J/mol, temperature `T` in K, and `R` in J mol⁻¹ K⁻¹; the torsional configuration space `Q`, `step`, `Θ`, `D_agg`, and `D_sol` carry no units; the emission yield `Y_LE` is dimensionless. No thermodynamic standard state or reference state is used; `R` reuses the kernel `PhysicalConstants.R` and is interpreted as the molar gas constant.",
+    "units_conventions_zh": "速率（`A`、`k_r`、`k_nr`、`k_CT`）用 s⁻¹，势垒 `G` 用 J/mol，温度 `T` 用 K，`R` 用 J mol⁻¹ K⁻¹；扭转构型空间 `Q`、`step`、`Θ`、`D_agg`、`D_sol` 不带单位；发光产率 `Y_LE` 无量纲。不使用热力学标准态或参考态；`R` 复用 kernel `PhysicalConstants.R` 并解释为摩尔气体常数。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Kinetics",
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "TICT.main_predictions",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "TICT.AccessibleDomains",
+    "TICT.PathWithin",
+    "TICT.ReachesCT",
+    "TICT.NoCTPath",
+    "TICT.barrierInterface",
+    "TICT.kFromBarrier",
+    "TICT.kCT",
+    "TICT.emissionYield",
+    "TICT.networkConvention",
+    "TICT.witnessStep",
+    "TICT.witnessTheta",
+    "TICT.witnessDagg",
+    "TICT.witnessDsol",
+    "TICT.witnessDomains",
+    "TICT.witnessConstants",
+    "TICT.witnessA",
+    "TICT.witnessT",
+    "TICT.witnessBarrier"
+  ],
+  "relation_relevant_results": [
+    "TICT.main_predictions",
+    "TICT.emissionYield_agg_gt_sol",
+    "TICT.no_path_to_CT",
+    "TICT.kCT_lt_of_barrier_gt",
+    "TICT.emissionYield_strictAnti",
+    "TICT.kFromBarrier_lt_of_barrier_gt",
+    "TICT.reachesCT_mono_of_accessible"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh Definitions.lean Statements.lean Proofs/Witness.lean Proofs.lean Theory.lean",
+      "./check.sh Check.lean",
+      "./check.sh CheckNames.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Under the fixed toolchain `lean-4.36.0-mathlib-v4.36.0` and kernel `kernel-1.0.0`, Definitions, Statements, Proofs/Witness, Proofs, and Theory compile file by file; no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe` was found, and there is no full `import Mathlib`. The `#print axioms` audit of the main theorem and key theorems shows only `propext`, `Classical.choice`, and `Quot.sound`; some purely path-theoretic lemmas depend on no axioms.",
+    "summary_zh": "在固定工具链 `lean-4.36.0-mathlib-v4.36.0` 与 kernel `kernel-1.0.0` 下，Definitions、Statements、Proofs/Witness、Proofs、Theory 逐文件编译通过；未发现 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`，也没有 `import Mathlib` 全量导入。主定理及关键定理的 `#print axioms` 审计仅显示 `propext`、`Classical.choice`、`Quot.sound`；部分纯路径引理不依赖任何公理。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "72f336f7782b1e38cf1f7817882dd0eabf05dd66d2d22447d9f9e60e83ad43ed",
+  "theory_no": "TH-000237",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
