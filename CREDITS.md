@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `abf90d5b6960cbaaaa8a41ae6f41e37fedeb8690`
-- Generated from commit date: `2026-12-16T18:38:35+08:00`
-- Theories: 272
-- Accepted submissions: 226
+- Source commit: `244e86821a1a251b32d55dd58eee30b1800be85d`
+- Generated from commit date: `2026-12-16T18:39:11+08:00`
+- Theories: 273
+- Accepted submissions: 227
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1990,6 +1990,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3ce66fec5c8e7d5e157f6fa0` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000239 · 动态激基缔合物形成与延迟长波发射
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_53357072f0d9edecb62e0651` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.1` | mismatch |
 
 ### TH-000240 · 二位点Frenkel激子的亮态与暗态选择
 
