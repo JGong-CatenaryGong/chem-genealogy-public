@@ -1,0 +1,184 @@
+{
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "卡片只把 $Q$ 称为“核坐标空间”，未指定拓扑、维数或流形结构，而“连续”与“紧致”需要拓扑结构。本工件把 $Q$ 实现为任意拓扑空间并显式加入类型类 `[TopologicalSpace Q]`，按此拓扑解释连续性与紧致性；不额外假设 $Q$ 有限维、度量空间或欧氏空间。",
+      "description_en": "The card calls $Q$ a nuclear-coordinate space but specifies neither a topology, a dimension, nor a manifold structure, while continuity and compactness require topological structure. This artifact realizes $Q$ as an arbitrary topological space and adds the explicit typeclass `[TopologicalSpace Q]`, interpreting continuity and compactness in this topology; no finite dimensionality, metric-space, or Euclidean structure is additionally assumed.",
+      "affected_results": [
+        "CISEAM.seam_eq_zeroSet",
+        "CISEAM.seam_disjoint_iff_gap_pos",
+        "CISEAM.exists_pos_gap_of_seam_disjoint",
+        "CISEAM.no_path_reaches_seam",
+        "CISEAM.exists_zero_gap_of_inter_nonempty",
+        "CISEAM.seam_accessibility_dichotomy"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片未规定 `a`、`b`、`d`、`ΔE` 的能量单位与核坐标单位，也未指定参考态。本工件在 Lean 中将这些量取为实数，并要求它们共享同一能量约定；符号、单位与参考约定通过复用 `ChemLean.Kernel.Units.QuantityConvention` 的 `CISEAM.nuclearCoordinateConvention` 与 `CISEAM.adiabaticGapConvention` 记录，不固定数值、不做单位换算。",
+      "description_en": "The card specifies neither the energy units of `a`, `b`, `d`, `ΔE` nor the nuclear-coordinate unit, and gives no reference state. This artifact represents these quantities as real numbers in Lean and requires them to share one energy convention; symbol, unit, and reference conventions are recorded by `CISEAM.nuclearCoordinateConvention` and `CISEAM.adiabaticGapConvention`, which reuse `ChemLean.Kernel.Units.QuantityConvention`, with no numerical values fixed and no unit conversions performed.",
+      "affected_results": [
+        "CISEAM.seam_eq_zeroSet",
+        "CISEAM.seam_disjoint_iff_gap_pos",
+        "CISEAM.exists_pos_gap_of_seam_disjoint",
+        "CISEAM.no_path_reaches_seam",
+        "CISEAM.exists_zero_gap_of_inter_nonempty",
+        "CISEAM.seam_accessibility_dichotomy"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片中的 “zero-gap point is accessible” 是静态陈述。本工件把它实现为存在 $q \\in D$ 使 $\\Delta E(q)=0$；“no continuous path within $D$ reaches $C$” 则实现为：任意连续映射 $\\gamma:[0,1]\\to Q$ 若在 $[0,1]$ 上取值于 $D$，则其像不与 $C$ 相交（`CISEAM.ConfinedPath`）。不引入轨迹可达性、非绝热跃迁或对 $D$ 的路径连通性要求。",
+      "description_en": "The card's “zero-gap point is accessible” is a static statement. This artifact realizes it as the existence of $q \\in D$ with $\\Delta E(q)=0$; “no continuous path within $D$ reaches $C$” is realized as: any continuous map $\\gamma:[0,1]\\to Q$ that takes values in $D$ on $[0,1]$ has image disjoint from $C$ (`CISEAM.ConfinedPath`). No trajectory accessibility, nonadiabatic transition, or path-connectedness requirement on $D$ is introduced.",
+      "affected_results": [
+        "CISEAM.no_path_reaches_seam",
+        "CISEAM.exists_zero_gap_of_inter_nonempty",
+        "CISEAM.seam_accessibility_dichotomy"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "CISEAM.exists_pos_gap_of_seam_disjoint",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`Q : Type*` 配备拓扑 `[TopologicalSpace Q]`；`a b d : Q → ℝ` 连续，`D : Set Q` 紧致。",
+      "`hdisj : D ∩ CISEAM.seam a b d = ∅`，即紧致约束域完全避开 CI 缝。",
+      "CI 缝按卡片定义为 `C = {q | a q = d q ∧ b q = 0}`，绝热能隙按卡片定义为 `ΔE(q) = √((a q - d q)² + 4 (b q)²)`。",
+      "结论只声称存在严格正下界 `ε` 使 `ΔE(q) ≥ ε` 对所有 `q ∈ D` 成立；不推导非绝热耦合、轨迹通量、非辐射速率或聚集对 `D` 的影响。"
+    ],
+    "assumptions_en": [
+      "`Q : Type*` carries the topology `[TopologicalSpace Q]`; `a b d : Q → ℝ` are continuous and `D : Set Q` is compact.",
+      "`hdisj : D ∩ CISEAM.seam a b d = ∅`, i.e. the compact confined domain completely avoids the CI seam.",
+      "The CI seam is defined as in the card by `C = {q | a q = d q ∧ b q = 0}`, and the adiabatic gap as in the card by `ΔE(q) = √((a q - d q)² + 4 (b q)²)`.",
+      "The conclusion asserts only the existence of a strictly positive lower bound `ε` with `ΔE(q) ≥ ε` for all `q ∈ D`; it derives no nonadiabatic couplings, trajectory flux, nonradiative rates, or effects of aggregation on `D`."
+    ],
+    "summary_zh": "主定理 `CISEAM.exists_pos_gap_of_seam_disjoint` 证明：在拓扑核坐标空间上，若连续系数 $a,b,d$ 定义的二态绝热能隙 $\\Delta E$ 在紧致约束域 $D$ 上处处非零（等价于 $D\\cap C=\\varnothing$），则由连续性与紧致性存在 $\\varepsilon>0$ 使 $\\Delta E(q)\\ge\\varepsilon$ 对所有 $q\\in D$ 成立。配合 `seam_eq_zeroSet`、`seam_disjoint_iff_gap_pos`、`no_path_reaches_seam`、`exists_zero_gap_of_inter_nonempty` 与 `seam_accessibility_dichotomy`，工件完整覆盖卡片的两个分支及其路径排除后果。",
+    "summary_en": "The main theorem `CISEAM.exists_pos_gap_of_seam_disjoint` proves that, on a topological nuclear-coordinate space, if the two-level adiabatic gap $\\Delta E$ defined by continuous coefficients $a,b,d$ is nowhere zero on the compact confined domain $D$ (equivalently $D \\cap C = \\varnothing$), then continuity and compactness yield $\\varepsilon > 0$ with $\\Delta E(q) \\ge \\varepsilon$ for all $q \\in D$. Together with `seam_eq_zeroSet`, `seam_disjoint_iff_gap_pos`, `no_path_reaches_seam`, `exists_zero_gap_of_inter_nonempty`, and `seam_accessibility_dichotomy`, the artifact covers both branches of the card and the path-exclusion consequence."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "令 $Q$ 为核坐标空间且 $D\\subseteq Q$ 为紧集。对连续函数 $a,b,d:Q\\to\\mathbb R$，定义实对称 Hamilton 量 $H(q)=\\begin{pmatrix}a(q)&b(q)\\\\b(q)&d(q)\\end{pmatrix}$ 和绝热能隙 $\\Delta E(q)=\\sqrt{(a(q)-d(q))^2+4b(q)^2}$。",
+      "card_statement_en": "Let $Q$ be a nuclear-coordinate space and let $D\\subseteq Q$ be compact. For continuous functions $a,b,d:Q\\to\\mathbb R$, define the real symmetric Hamiltonian $H(q)=\\begin{pmatrix}a(q)&b(q)\\\\b(q)&d(q)\\end{pmatrix}$ and the adiabatic gap $\\Delta E(q)=\\sqrt{(a(q)-d(q))^2+4b(q)^2}$.",
+      "lean_declaration": "`CISEAM.hamiltonian`, `CISEAM.gap`, `CISEAM.seam`, `CISEAM.nuclearCoordinateConvention`, `CISEAM.adiabaticGapConvention`",
+      "mapping_zh": "`CISEAM.hamiltonian a b d q` 定义为 `!![a q, b q; b q, d q]`，`CISEAM.gap a b d q` 定义为 `Real.sqrt ((a q - d q)^2 + 4 * (b q)^2)`，`CISEAM.seam a b d` 定义为 `{q | a q = d q ∧ b q = 0}`。`Q` 以 `[TopologicalSpace Q]` 承载连续性/紧致性；由于卡片未指定坐标单位与维数，`Q` 保持为抽象拓扑空间（见 `premise_gaps` 第 1 项）。`H` 仅按卡片定义记录，不引入额外谱分解。",
+      "mapping_en": "`CISEAM.hamiltonian a b d q` is defined as `!![a q, b q; b q, d q]`, `CISEAM.gap a b d q` as `Real.sqrt ((a q - d q)^2 + 4 * (b q)^2)`, and `CISEAM.seam a b d` as `{q | a q = d q ∧ b q = 0}`. `Q` carries continuity and compactness via `[TopologicalSpace Q]`; since the card specifies neither a coordinate unit nor a dimension, `Q` remains an abstract topological space (see `premise_gaps` item 1). `H` is recorded only as defined by the card, with no extra spectral decomposition."
+    },
+    {
+      "card_statement_zh": "二态 CI 缝为 $C=\\{q\\in Q\\mid a(q)=d(q)\\ \\mathrm{and}\\ b(q)=0\\}$，恰对应 $\\Delta E(q)=0$。",
+      "card_statement_en": "The two-level CI seam is $C=\\{q\\in Q\\mid a(q)=d(q)\\ \\mathrm{and}\\ b(q)=0\\}$, exactly where $\\Delta E(q)=0$.",
+      "lean_declaration": "`CISEAM.seam_eq_zeroSet`",
+      "mapping_zh": "`seam_eq_zeroSet` 证明 `seam a b d = {q | gap a b d q = 0}`，即 `q ∈ C ↔ ΔE(q) = 0`。反向使用 `Real.sqrt_eq_zero'` 与平方和非负性；这实现了卡片中“恰对应”的等价关系。",
+      "mapping_en": "`seam_eq_zeroSet` proves `seam a b d = {q | gap a b d q = 0}`, i.e. `q ∈ C ↔ ΔE(q) = 0`. The reverse direction uses `Real.sqrt_eq_zero'` and nonnegativity of a sum of squares, realizing the card's “exactly where” equivalence."
+    },
+    {
+      "card_statement_zh": "若 $D\\cap C=\\varnothing$，连续性和紧致性蕴含存在 $\\varepsilon>0$，使所有 $q\\in D$ 满足 $\\Delta E(q)\\geq\\varepsilon$，且 $D$ 内的连续路径不能到达 $C$。",
+      "card_statement_en": "If $D\\cap C=\\varnothing$, continuity and compactness imply that there exists $\\varepsilon>0$ such that $\\Delta E(q)\\geq\\varepsilon$ for every $q\\in D$, and no continuous path within $D$ reaches $C$.",
+      "lean_declaration": "`CISEAM.seam_disjoint_iff_gap_pos`, `CISEAM.gap_pos_of_seam_disjoint`, `CISEAM.exists_pos_gap_of_seam_disjoint`, `CISEAM.no_path_reaches_seam`",
+      "mapping_zh": "`seam_disjoint_iff_gap_pos` 给出 $D\\cap C=\\varnothing$ 与逐点 $\\Delta E>0$ 的等价；`exists_pos_gap_of_seam_disjoint` 在 `IsCompact D` 与连续性假设下应用极值定理得到统一 $\\varepsilon$；`no_path_reaches_seam` 则说明任意 `ConfinedPath D` 的参数区间像不命中 $C$。",
+      "mapping_en": "`seam_disjoint_iff_gap_pos` gives the equivalence between `D ∩ C = ∅` and pointwise `ΔE > 0`; `exists_pos_gap_of_seam_disjoint` applies the extreme value theorem under `IsCompact D` and continuity to obtain the uniform `ε`; `no_path_reaches_seam` states that the parameter-interval image of any `ConfinedPath D` avoids `C`."
+    },
+    {
+      "card_statement_zh": "若 $D\\cap C\\neq\\varnothing$，零能隙点可达。",
+      "card_statement_en": "If $D\\cap C\\neq\\varnothing$, a zero-gap point is accessible.",
+      "lean_declaration": "`CISEAM.exists_zero_gap_of_inter_nonempty`, `CISEAM.seam_accessibility_dichotomy`",
+      "mapping_zh": "`exists_zero_gap_of_inter_nonempty` 从 `(D ∩ C).Nonempty` 得到存在 $q\\in D$ 且 $\\Delta E(q)=0$；`seam_accessibility_dichotomy` 把两个分支合并为对任意紧致 $D$ 的二分。这里的可达性是卡片静态意义下的域内存在性，不引入轨迹或动力学。",
+      "mapping_en": "`exists_zero_gap_of_inter_nonempty` derives the existence of `q ∈ D` with `ΔE(q) = 0` from `(D ∩ C).Nonempty`; `seam_accessibility_dichotomy` combines the two branches into a dichotomy for every compact `D`. Accessibility here is the card's static in-domain existence statement and introduces no trajectory or dynamics."
+    },
+    {
+      "card_statement_zh": "该静态定理不推导非绝热耦合、轨迹通量、非辐射速率或聚集对 $D$ 的影响。",
+      "card_statement_en": "This static theorem does not derive nonadiabatic couplings, trajectory flux, nonradiative rates or the effect of aggregation on $D$.",
+      "lean_declaration": "`CISEAM.hamiltonian`, `CISEAM.gap`, `CISEAM.seam`, `CISEAM.ConfinedPath`",
+      "mapping_zh": "工件中没有非绝热耦合、轨迹通量、非辐射速率或聚集改变 $D$ 的定义与定理；上述四个定义只覆盖卡片中的静态二态数据。所有定理的结论都只涉及 $D$、$C$ 与 $\\Delta E$ 的集合论/拓扑性质，没有引入这类物理桥前提。",
+      "mapping_en": "The artifact contains no definitions or theorems for nonadiabatic couplings, trajectory flux, nonradiative rates, or aggregation-induced changes to `D`; the four definitions above cover only the card's static two-level data. All theorem conclusions concern only the set-theoretic/topological properties of `D`, `C`, and `ΔE`, with no such physical bridge assumptions."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "CISEAM.witnessCross_seam_eq_zeroSet_instance",
+      "kind": "concrete_witness",
+      "detail_zh": "交叉见证取 $a(q)=q$、$b(q)=q$、$d(q)=0$：`witnessCross_gap` 算出 $\\Delta E(q)=\\sqrt{5q^2}$，`witnessCross_zeroSet_eq_singleton` 直接证明其零点集为 $\\{0\\}$，`witnessCross_seam_eq_singleton` 独立算出缝为 $\\{0\\}$；`witnessCross_seam_eq_zeroSet_instance` 核对两侧同为 $\\{0\\}$。这验证了缝刻画在一个非空缝模型上的实例，而不是定义展开。",
+      "detail_en": "For the crossing witness with $a(q)=q$, $b(q)=q$, and $d(q)=0$, `witnessCross_gap` computes `ΔE(q) = √(5q²)`, `witnessCross_zeroSet_eq_singleton` directly proves that its zero set is `{0}`, and `witnessCross_seam_eq_singleton` independently computes the seam as `{0}`; `witnessCross_seam_eq_zeroSet_instance` checks that both sides are `{0}`. This verifies an instance of the seam characterization on a model with a nonempty seam, rather than a definitional expansion."
+    },
+    {
+      "check": "CISEAM.witness_disjoint_iff_gap_pos_instance",
+      "kind": "concrete_witness",
+      "detail_zh": "在正能隙见证上，`witness_disjoint_iff_gap_pos_instance` 直接核对：左侧 $D\\cap C=\\varnothing$ 由 `witness_seam_eq_empty` 得到，右侧 $\\forall q\\in D,\\ \\Delta E(q)>0$ 由 `witness_gap_pos` 得到。因而 `seam_disjoint_iff_gap_pos` 的两侧在该模型上分别成立并相互对应。",
+      "detail_en": "On the positive-gap witness, `witness_disjoint_iff_gap_pos_instance` directly checks the two sides: the left side `D ∩ C = ∅` follows from `witness_seam_eq_empty`, and the right side `∀ q ∈ D, ΔE(q) > 0` follows from `witness_gap_pos`. Thus both sides of `seam_disjoint_iff_gap_pos` hold and correspond on this model."
+    },
+    {
+      "check": "CISEAM.witness_main_theorem_instance",
+      "kind": "main_theorem_instance",
+      "detail_zh": "取 $Q=\\mathbb R$、$D=[0,1]$、$a=1$、$b=1$、$d=0$。`witness_seam_eq_empty` 证明缝为空，`witnessDomain_isCompact` 证明 $D$ 紧致，`witness_main_theorem_instance` 把这些数据代入主定理得到存在 $\\varepsilon>0$ 的统一正下界。因此主定理的假设在具体模型上相容且非空，不是空真命题。",
+      "detail_en": "Take $Q=\\mathbb R$, $D=[0,1]$, $a=1$, $b=1$, and $d=0$. `witness_seam_eq_empty` proves the seam is empty, `witnessDomain_isCompact` proves `D` is compact, and `witness_main_theorem_instance` instantiates the main theorem to get a uniform strictly positive lower bound `ε > 0`. Thus the hypotheses of the main theorem are consistent and nonvacuous on a concrete model, not vacuously true."
+    },
+    {
+      "check": "CISEAM.witness_dichotomy_instance",
+      "kind": "main_theorem_instance",
+      "detail_zh": "`witness_dichotomy_instance` 把 `witnessDomain` 代入 `seam_accessibility_dichotomy`，得到“统一正下界或域内零能隙点”的析取；结合 `witness_main_theorem_instance` 可知该见证落在正下界分支。",
+      "detail_en": "`witness_dichotomy_instance` instantiates `seam_accessibility_dichotomy` at `witnessDomain`, obtaining the disjunction “uniform positive lower bound or in-domain zero-gap point”; together with `witness_main_theorem_instance`, this witness falls in the positive-lower-bound branch."
+    },
+    {
+      "check": "CISEAM.witness_gap_ge_one",
+      "kind": "concrete_witness",
+      "detail_zh": "同一见证中 `witness_gap` 证明 $\\Delta E(q)=\\sqrt5$，`witness_gap_ge_one` 用 `Real.le_sqrt` 证明 $1\\le\\Delta E(q)$。这是具体的数值下界验证，依赖平方根序性质而非单纯定义展开；`witness_explicit_epsilon` 进一步给出显式 $\\varepsilon=1$。",
+      "detail_en": "In the same witness, `witness_gap` proves `ΔE(q) = √5` and `witness_gap_ge_one` uses `Real.le_sqrt` to prove `1 ≤ ΔE(q)`. This is a concrete numerical lower-bound check depending on the order properties of the square root rather than a definitional expansion; `witness_explicit_epsilon` further supplies the explicit `ε = 1`."
+    },
+    {
+      "check": "CISEAM.witness_no_path_instance",
+      "kind": "concrete_witness",
+      "detail_zh": "`witness_no_path_instance` 把任意 `ConfinedPath witnessDomain` 代入路径排除定理，得到其参数区间像不与空缝相交；它验证路径排除结论在该见证上的实例，而不是仅复述定义。",
+      "detail_en": "`witness_no_path_instance` instantiates the path-exclusion theorem with an arbitrary `ConfinedPath witnessDomain` and concludes that its parameter-interval image is disjoint from the empty seam; it checks an instance of path exclusion on this witness rather than merely restating definitions."
+    },
+    {
+      "check": "CISEAM.witness_zero_gap_accessible",
+      "kind": "main_theorem_instance",
+      "detail_zh": "取 $Q=\\mathbb R$、$a(q)=q$、$b(q)=q$、$d(q)=0$、$D=\\{0\\}$。`witnessCross_seam_eq_singleton` 证明缝为 $\\{0\\}$，`witnessCross_inter_nonempty` 证明 $D$ 与缝相交，`witness_zero_gap_accessible` 用可达性定理得到域内零能隙点。该模型同时展示两个分支都可能出现。",
+      "detail_en": "Take $Q=\\mathbb R$, $a(q)=q$, $b(q)=q$, $d(q)=0$, and $D=\\{0\\}$. `witnessCross_seam_eq_singleton` proves the seam is `{0}`, `witnessCross_inter_nonempty` proves `D` meets the seam, and `witness_zero_gap_accessible` applies the accessibility theorem to obtain a zero-gap point in the domain. This model also shows both branches can occur."
+    },
+    {
+      "check": "CISEAM.witnessCross_dichotomy_instance",
+      "kind": "main_theorem_instance",
+      "detail_zh": "`witnessCross_dichotomy_instance` 把交叉见证的紧致域 $\\{0\\}$ 代入二分定理；结合 `witness_zero_gap_accessible` 可知该见证落在零能隙可达分支。",
+      "detail_en": "`witnessCross_dichotomy_instance` instantiates the dichotomy theorem at the crossing witness's compact domain `{0}`; together with `witness_zero_gap_accessible`, this witness falls in the accessible zero-gap branch."
+    },
+    {
+      "check": "CISEAM.witnessCross_no_pos_gap_on_Icc",
+      "kind": "sharpness_check",
+      "detail_zh": "对同一交叉见证，在紧致区间 $[-1,1]$ 上 `witnessCross_no_pos_gap_on_Icc` 证明不存在正的统一下界 $\\varepsilon$，因为 $\\Delta E(0)=0$ 而 $0\\in[-1,1]$。这说明 `D ∩ C = ∅` 的假设对正能隙结论是本质的，且该否定性检查并非定义展开。",
+      "detail_en": "For the same crossing witness, `witnessCross_no_pos_gap_on_Icc` proves that no uniform positive lower bound `ε` exists on the compact interval `[-1,1]`, because `ΔE(0) = 0` while `0 ∈ [-1,1]`. This shows that the hypothesis `D ∩ C = ∅` is essential for the positive-gap conclusion, and this negative check is not a definitional expansion."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": [
+    "把“核坐标空间”实现为带 `[TopologicalSpace Q]` 的任意拓扑空间，以便忠实表达连续性和紧致性；不加入有限维、度量或流形结构。",
+    "按卡片直接定义 `ΔE(q) = √((a q - d q)² + 4 (b q)²)`，同时保留实对称 `H(q)` 的定义；不另行推导 $H$ 的特征值或特征向量分解，因为卡片的后续断言只使用 `ΔE` 的显式公式。",
+    "把 CI 缝实现为 `seam`，并把“恰对应 $\\Delta E=0$”实现为零点集等价 `seam_eq_zeroSet`。",
+    "把“可达”按卡片静态含义实现为域内存在零能隙点；把“连续路径不能到达”实现为 `ConfinedPath` 在 `[0,1]` 上的像与 `C` 不交。",
+    "把符号、单位与参考约定放入复用 kernel `QuantityConvention` 的两个约定记录；所有物理量为实数，不做单位换算。"
+  ],
+  "definition_decisions_en": [
+    "The “nuclear-coordinate space” is realized as an arbitrary topological space with `[TopologicalSpace Q]` so that continuity and compactness are expressed faithfully; no finite-dimensional, metric, or manifold structure is added.",
+    "`ΔE(q) = √((a q - d q)² + 4 (b q)²)` is defined directly as in the card, while the real symmetric `H(q)` is also recorded; no eigenvalue or eigenvector decomposition of `H` is separately derived, because the card's subsequent assertions use only the explicit formula for `ΔE`.",
+    "The CI seam is realized as `seam`, and the statement that it is “exactly where `ΔE = 0`” is realized as the zero-set equality `seam_eq_zeroSet`.",
+    "“Accessible” is realized in the card's static sense as the existence of a zero-gap point in the domain; “no continuous path reaches `C`” is realized as the image of `ConfinedPath` on `[0,1]` being disjoint from `C`.",
+    "Symbol, unit, and reference conventions are placed in two convention records reusing the kernel `QuantityConvention`; all physical quantities are real numbers and no unit conversions are performed."
+  ],
+  "units_conventions_zh": "核坐标 `Q` 的单位在卡片中未指定，本工件以抽象拓扑空间表示，不固定坐标单位或维数。`a`、`b`、`d` 与绝热能隙 `ΔE` 共享同一能量单位（相干 SI 下为 J），`H(q)` 的矩阵元素也取该能量单位；`b` 是能量单位的耦合矩阵元。符号、单位与参考约定由 `CISEAM.nuclearCoordinateConvention` 与 `CISEAM.adiabaticGapConvention` 复用 kernel 的 `ChemLean.Kernel.Units.QuantityConvention` 记录。Lean 中所有量为实数（或实矩阵），不做单位换算，不固定数值，也不设定热力学标准态或参考温度/压力。",
+  "units_conventions_en": "The card does not specify a unit for the nuclear coordinate `Q`; this artifact represents it as an abstract topological space and fixes neither a coordinate unit nor a dimension. `a`, `b`, `d`, and the adiabatic gap `ΔE` share one energy unit (J in coherent SI), and the matrix entries of `H(q)` carry that same energy unit; `b` is a coupling matrix element with energy units. Symbol, unit, and reference conventions are recorded by `CISEAM.nuclearCoordinateConvention` and `CISEAM.adiabaticGapConvention`, which reuse the kernel `ChemLean.Kernel.Units.QuantityConvention`. In Lean all quantities are real numbers (or real matrices); no unit conversion is performed, no numerical values are fixed, and no thermodynamic standard state or reference temperature/pressure is set.",
+  "limitations_zh": [
+    "只形式化静态二态模型；不推导非绝热耦合、轨迹通量、非辐射速率，也不声称聚集如何改变 $D$。",
+    "不证明实对称二态矩阵 $H(q)$ 的特征值差等于 $\\Delta E(q)$；$\\Delta E$ 按卡片给定的显式公式处理。",
+    "路径排除结论不需要也不假设 $D$ 路径连通；它只利用 $D\\cap C=\\varnothing$ 的集合论事实。",
+    "单位与参考态未固定；不处理具体数值、量纲换算或热力学标准态。"
+  ],
+  "limitations_en": [
+    "Only the static two-level model is formalized; no nonadiabatic couplings, trajectory flux, or nonradiative rates are derived, and no claim is made about how aggregation changes `D`.",
+    "It is not proved that the eigenvalue difference of the real symmetric two-level matrix `H(q)` equals `ΔE(q)`; `ΔE` is treated via the explicit formula supplied by the card.",
+    "The path-exclusion result neither requires nor assumes that `D` is path connected; it uses only the set-theoretic fact `D ∩ C = ∅`.",
+    "Units and reference states are not fixed; no concrete numerical values, dimensional conversions, or thermodynamic standard states are treated."
+  ]
+}
