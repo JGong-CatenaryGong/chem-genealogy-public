@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `510330e66069464f5297c114fb2ec04e00be48d0`
-- Generated from commit date: `2026-12-16T18:54:06+08:00`
-- Theories: 280
-- Accepted submissions: 234
+- Source commit: `a23ae0d568cd16210341f0e6b0cc49f26bf5557d`
+- Generated from commit date: `2026-12-16T18:54:32+08:00`
+- Theories: 281
+- Accepted submissions: 235
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -2026,6 +2026,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_509bc9ecff0f51c5e3b42017` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.1` | mismatch |
+
+### TH-000235 · 紧致约束域中的锥形交叉缝可达性
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_2f3728b295605a08e7cd4979` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000236 · 非CI振动弛豫与Franck–Condon加权非辐射速率
 
