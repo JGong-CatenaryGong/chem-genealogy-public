@@ -1,0 +1,174 @@
+{
+  "discipline_version": "v2",
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "实系数约定：SVD/Schmidt 分解在实数域 ℝ 上用实内积空间谱定理形式化（`DMET.exists_schmidt_decomposition` 针对实矩阵 `Matrix ι κ ℝ`）；量子化学中常见的复系数波函数 Ψ_{ij} ∈ ℂ 未直接形式化，需把复矩阵拆为实部/虚部并分别应用实 SVD 才能覆盖。",
+      "description_en": "Real-coefficient convention: the SVD/Schmidt decomposition is formalized over ℝ via the real inner-product-space spectral theorem (`DMET.exists_schmidt_decomposition` for real matrices `Matrix ι κ ℝ`); complex wavefunction coefficients Ψ_{ij} ∈ ℂ common in quantum chemistry are not directly formalized and would require splitting into real and imaginary parts and applying the real SVD separately.",
+      "affected_results": [
+        "DMET.exists_schmidt_decomposition",
+        "DMET.schmidt_bath_bound",
+        "DMET.main_theorem"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "category": "convention",
+      "description_zh": "零填充约定：当环境基维数 N_B < N_A 时，Schmidt 展开按理论卡以零系数补足到 `Fin (2^n)` 索引；`SchmidtDecomposition.b_orthonormal_on_support` 只要求在 λ_α ≠ 0 的支撑上浴态正交归一，零系数项不要求正交归一。",
+      "description_en": "Zero-padding convention: when the environment basis dimension N_B < N_A, the Schmidt expansion is padded to `Fin (2^n)` indices with zero coefficients as in the theory card; `SchmidtDecomposition.b_orthonormal_on_support` requires bath orthonormality only on the support λ_α ≠ 0, so zero-coefficient padded terms are not required to be orthonormal.",
+      "affected_results": [
+        "DMET.SchmidtDecomposition",
+        "DMET.schmidt_bath_bound"
+      ],
+      "resolution": "resolved",
+      "source": "agent"
+    },
+    {
+      "category": "definition",
+      "description_zh": "浴轨道生成 Schmidt 浴态的层级：形式化把“r 个浴轨道生成相应 Schmidt 浴态”落实为轨道层面的 `DMET.BathOrbitals`：r = rank(D_AA)、轨道线性无关且张成 D_AA 的列空间；由这些轨道取外幂生成多体行列式/组态空间以及它们与 Schmidt 浴态的逐项对应未在卡片中给出构造细节，故未形式化。",
+      "description_en": "Level of 'bath orbitals generate the corresponding Schmidt bath states': the formalization captures orbital-level generation by `DMET.BathOrbitals` (r = rank(D_AA), orbitals linearly independent and spanning the column space of D_AA); exterior-power construction of many-body determinants from these orbitals and their term-by-term identification with Schmidt bath states are not specified in the card and are not formalized.",
+      "affected_results": [
+        "DMET.slater_bath_orbital_rank",
+        "DMET.BathOrbitals"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "近似低级别波函数给出近似浴、且精确浴通常不能在高级别解已知前构造：卡片最后一句是关于计算流程与误差传递的定性陈述，没有指定波函数近似度量、误差界或算法复杂度模型，因此未作为 Lean 定理形式化，只在 limitations 中保留。",
+      "description_en": "Approximate low-level wavefunctions yield approximate baths, and the exact bath generally cannot be constructed before the high-level solution is known: the final sentence of the card is a qualitative statement about computational workflow and error propagation with no specified wavefunction approximation metric, error bound, or algorithmic complexity model, so it is not formalized as a Lean theorem and is retained only in limitations.",
+      "affected_results": [
+        "DMET.main_theorem"
+      ],
+      "resolution": "open",
+      "source": "agent"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "D_AA 的矩阵类型：理论卡只说 D_AA 是单粒子约化密度矩阵的片段块，未规定厄米性、幂等性、正半定性或轨道占据数范围；形式化对任意域 𝕜 上的任意有限矩阵 `D : Matrix (Fin n) (Fin n) 𝕜` 证明 r = rank(D_AA) ≤ n 与浴轨道存在性，因此结论不依赖额外 1-RDM 特殊性质。",
+      "description_en": "Matrix type of D_AA: the card only says D_AA is the fragment block of the one-particle reduced density matrix without requiring Hermiticity, idempotency, positive semidefiniteness, or occupation-number ranges; the formalization proves r = rank(D_AA) ≤ n and existence of bath orbitals for an arbitrary finite matrix `D : Matrix (Fin n) (Fin n) 𝕜` over any field 𝕜, so the results need no extra 1-RDM special properties.",
+      "affected_results": [
+        "DMET.slater_bath_orbital_rank",
+        "DMET.orbital_rank_le_spin_orbitals",
+        "DMET.orbital_rank_strictly_below_detBound"
+      ],
+      "resolution": "resolved",
+      "source": "agent"
+    }
+  ],
+  "main_result": {
+    "declaration": "DMET.main_theorem",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`n : ℕ` 为片段自旋轨道数，`DetBasis n = Fin n → Bool` 的基态数由 `DMET.determinant_bound_cardinality` 给出为 $2^n$。",
+      "`B` 为有限环境多体基指标类型，`Ψ : Wavefunction n B = Matrix (DetBasis n) B ℝ` 为片段-环境波函数系数矩阵（实系数约定）。",
+      "`𝕜` 为域，`D : OneParticleRDMBlock n 𝕜 = Matrix (Fin n) (Fin n) 𝕜` 为单粒子约化密度矩阵的片段块 `D_AA`。",
+      "Schmidt 分解的零填充约定：展开索引为 `Fin (2^n)`；`SchmidtDecomposition.b_orthonormal_on_support` 只在 `λ_α ≠ 0` 支撑上要求浴态正交归一。",
+      "浴轨道存在性与秩界仅使用有限维线性代数（列空间基与 `Matrix.rank_le_card_height`），无需 1-RDM 的额外特殊性质。"
+    ],
+    "assumptions_en": [
+      "`n : ℕ` is the number of fragment spin orbitals; the fragment determinant basis `DetBasis n = Fin n → Bool` has cardinality $2^n$ by `DMET.determinant_bound_cardinality`.",
+      "`B` is a finite environment many-body basis index type; `Ψ : Wavefunction n B = Matrix (DetBasis n) B ℝ` is the fragment–environment wavefunction coefficient matrix (real-coefficient convention).",
+      "`𝕜` is a field and `D : OneParticleRDMBlock n 𝕜 = Matrix (Fin n) (Fin n) 𝕜` is the fragment block `D_AA` of the one-particle reduced density matrix.",
+      "Zero-padding convention for the Schmidt expansion: the expansion is indexed by `Fin (2^n)`; `SchmidtDecomposition.b_orthonormal_on_support` requires bath orthonormality only on the support `λ_α ≠ 0`.",
+      "Existence and rank bounds for bath orbitals use only finite-dimensional linear algebra (column-space basis and `Matrix.rank_le_card_height`) and need no extra special properties of the 1-RDM."
+    ],
+    "summary_zh": "该形式化严格区分并证明了 DMET 的两个计数：（1）Schmidt/SVD 上限：片段含 n 个自旋轨道时片段多体基维数 N_A = 2^n，任意片段-环境波函数矩阵 Ψ 都有以 N_A=2^n 项索引的 Schmidt 展开（零填充约定），故至多需要 N_A 个片段-浴乘积项/多体浴行列式；同时矩阵秩给出乘积展开项数下界 Ψ.rank ≤ r。（2）Slater 行列式浴构造中浴轨道数 r = rank(D_AA)，且 r ≤ n；存在 r 个线性无关浴轨道张成 D_AA 的列空间。（3）两个计数作用不同且恒不相等：rank(D_AA) < 2^n；具体见证矩阵秩至多 1 < 2 说明并非每个浴都必须达到上限。（4）低级别近似波函数给出近似浴的定性陈述因缺少近似度量未形式化，记录在 premise_gaps 与 limitations。",
+    "summary_en": "This formalization strictly distinguishes and proves two DMET counts: (1) Schmidt/SVD upper bound: with n fragment spin orbitals the fragment many-body basis has dimension N_A = 2^n, and any fragment–environment wavefunction matrix Ψ admits a Schmidt expansion indexed by N_A = 2^n terms (zero-padding convention), so at most N_A fragment–bath product terms / many-body bath determinants are needed; moreover the matrix rank gives the lower bound Ψ.rank ≤ r on the number r of product terms. (2) In the Slater-determinant bath construction the number of bath orbitals is r = rank(D_AA) with r ≤ n, and there exist r linearly independent bath orbitals spanning the column space of D_AA. (3) The two counts serve different purposes and are never equal: rank(D_AA) < 2^n; a concrete witness matrix of rank at most 1 < 2 shows not every bath must saturate the bound. (4) The qualitative statement that approximate low-level wavefunctions yield approximate baths is not formalized because no approximation metric is specified; it is recorded in premise_gaps and limitations.",
+    "summary": "该形式化严格区分并证明了 DMET 的两个计数：（1）Schmidt/SVD 上限：片段含 n 个自旋轨道时片段多体基维数 N_A = 2^n，任意片段-环境波函数矩阵 Ψ 都有以 N_A=2^n 项索引的 Schmidt 展开（零填充约定），故至多需要 N_A 个片段-浴乘积项/多体浴行列式；同时矩阵秩给出乘积展开项数下界 Ψ.rank ≤ r。（2）Slater 行列式浴构造中浴轨道数 r = rank(D_AA)，且 r ≤ n；存在 r 个线性无关浴轨道张成 D_AA 的列空间。（3）两个计数作用不同且恒不相等：rank(D_AA) < 2^n；具体见证矩阵秩至多 1 < 2 说明并非每个浴都必须达到上限。（4）低级别近似波函数给出近似浴的定性陈述因缺少近似度量未形式化，记录在 premise_gaps 与 limitations。 This formalization strictly distinguishes and proves two DMET counts: (1) Schmidt/SVD upper bound: with n fragment spin orbitals the fragment many-body basis has dimension N_A = 2^n, and any fragment–environment wavefunction matrix Ψ admits a Schmidt expansion indexed by N_A = 2^n terms (zero-padding convention), so at most N_A fragment–bath product terms / many-body bath determinants are needed; moreover the matrix rank gives the lower bound Ψ.rank ≤ r on the number r of product terms. (2) In the Slater-determinant bath construction the number of bath orbitals is r = rank(D_AA) with r ≤ n, and there exist r linearly independent bath orbitals spanning the column space of D_AA. (3) The two counts serve different purposes and are never equal: rank(D_AA) < 2^n; a concrete witness matrix of rank at most 1 < 2 shows not every bath must saturate the bound. (4) The qualitative statement that approximate low-level wavefunctions yield approximate baths is not formalized because no approximation metric is specified; it is recorded in premise_gaps and limitations."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "设片段 A 含 n 个自旋轨道，其完整多体基含 N_A = 2^n 个行列式，环境为 B。",
+      "card_statement_en": "Let fragment A contain n spin orbitals, so its full many-body basis has N_A = 2^n determinants, and let B be the environment.",
+      "lean_declaration": "DMET.DetBasis, DMET.manyBodyDim, DMET.determinant_bound_cardinality",
+      "mapping_zh": "`DMET.DetBasis n = Fin n → Bool` 以占据位串表示 n 个自旋轨道的行列式基；`DMET.manyBodyDim n = 2^n`；定理 `DMET.determinant_bound_cardinality` 证明 `Fintype.card (DetBasis n) = 2^n`。",
+      "mapping_en": "`DMET.DetBasis n = Fin n → Bool` represents fragment determinants as occupation bit strings; `DMET.manyBodyDim n = 2^n`; theorem `DMET.determinant_bound_cardinality` proves `Fintype.card (DetBasis n) = 2^n`."
+    },
+    {
+      "card_statement_zh": "对正交归一片段与环境基下的波函数 Ψ_{ij}，奇异值分解给出 Ψ = ∑_{α=1}^{N_A} λ_α |Ã_α⟩|B̃_α⟩，并在 N_B < N_A 时零填充。",
+      "card_statement_en": "For a wavefunction Ψ_{ij} expressed in orthonormal fragment and environment bases, SVD gives Ψ = ∑_{α=1}^{N_A} λ_α |Ã_α⟩|B̃_α⟩, with zero-padding if N_B < N_A.",
+      "lean_declaration": "DMET.SchmidtDecomposition, DMET.exists_schmidt_decomposition, DMET.exists_schmidtDecomposition, DMET.schmidt_bath_bound",
+      "mapping_zh": "结构 `SchmidtDecomposition Ψ` 打包 `lam : Fin (2^n) → ℝ`、`a : Fin (2^n) → DetBasis n → ℝ`、`b : Fin (2^n) → B → ℝ`、λ≥0、片段基正交归一、支撑上的浴态正交归一以及逐元素展开等式；`DMET.exists_schmidt_decomposition` 由实内积空间谱定理对 `S = T T†` 的本征基证明存在性，`DMET.schmidt_bath_bound` 给出对外公开的主结论；N_B < N_A 的零填充即索引 `Fin (2^n)` 上 λ=0 的补零项。",
+      "mapping_en": "The structure `SchmidtDecomposition Ψ` bundles `lam : Fin (2^n) → ℝ`, `a : Fin (2^n) → DetBasis n → ℝ`, `b : Fin (2^n) → B → ℝ`, λ≥0, fragment orthonormality, bath orthonormality on the support, and the entrywise expansion equality; `DMET.exists_schmidt_decomposition` proves existence via the real inner-product spectral theorem applied to the eigenbasis of `S = T T†`, and `DMET.schmidt_bath_bound` exposes the main result; zero-padding for N_B < N_A corresponds to zero λ coefficients on indices `Fin (2^n)`."
+    },
+    {
+      "card_statement_zh": "因此将 Ψ 表示为片段-浴乘积态之和至多需要 N_A = 2^n 个多体浴行列式；这是 Schmidt 秩上界，并不表示每个浴都必须具有该规模。",
+      "card_statement_en": "Hence at most N_A = 2^n many-body bath determinants are needed for an exact representation of Ψ as a sum of fragment–bath product states; this is a Schmidt-rank upper bound, not a statement that every bath must have that size.",
+      "lean_declaration": "DMET.schmidt_rank_upper_bound, DMET.product_expansion_rank_lower_bound, DMET.witness_bound_not_saturated",
+      "mapping_zh": "`DMET.schmidt_rank_upper_bound` 证明 Ψ.rank ≤ 2^n；`DMET.product_expansion_rank_lower_bound` 证明任意 r 项乘积展开必有 Ψ.rank ≤ r（故 r=Ψ.rank 是项数下界）；`DMET.witness_bound_not_saturated` 给出秩 < 2 的具体波函数，说明上限不必饱和、并非每个浴都达到 N_A。",
+      "mapping_en": "`DMET.schmidt_rank_upper_bound` proves Ψ.rank ≤ 2^n; `DMET.product_expansion_rank_lower_bound` proves any r-term product expansion implies Ψ.rank ≤ r (so r=Ψ.rank is a lower bound on term count); `DMET.witness_bound_not_saturated` exhibits a concrete wavefunction of rank < 2 showing the bound need not be saturated, i.e. not every bath has size N_A."
+    },
+    {
+      "card_statement_zh": "在 Slater 行列式浴构造中，浴轨道数为 r = rank(D_AA)，其中 D_AA 为构造所用单粒子约化密度矩阵的片段块，且 r ≤ n。",
+      "card_statement_en": "In the Slater-determinant bath construction, the number of bath orbitals is r = rank(D_AA), where D_AA is the fragment block of the one-particle reduced density matrix used in the construction and r ≤ n.",
+      "lean_declaration": "DMET.BathOrbitals, DMET.exists_bathOrbitals, DMET.slater_bath_orbital_rank, DMET.orbital_rank_le_spin_orbitals",
+      "mapping_zh": "结构 `BathOrbitals D` 含 `r`、`r_eq_rank : r = D.rank`、`orbital : Fin r → Fin n → 𝕜`、线性无关性与张成列空间等式；`DMET.exists_bathOrbitals` 用列空间有限基构造 r=rank(D_AA) 个浴轨道；`DMET.slater_bath_orbital_rank` 与 `DMET.orbital_rank_le_spin_orbitals` 给出主结论 r=rank(D_AA)≤n。",
+      "mapping_en": "The structure `BathOrbitals D` contains `r`, `r_eq_rank : r = D.rank`, `orbital : Fin r → Fin n → 𝕜`, linear independence and the column-space span equality; `DMET.exists_bathOrbitals` constructs r=rank(D_AA) bath orbitals from a finite basis of the column space; `DMET.slater_bath_orbital_rank` and `DMET.orbital_rank_le_spin_orbitals` state the main conclusion r=rank(D_AA)≤n."
+    },
+    {
+      "card_statement_zh": "这 r 个浴轨道生成相应的 Schmidt 浴态。",
+      "card_statement_en": "Those r bath orbitals generate the corresponding Schmidt bath states.",
+      "lean_declaration": "DMET.BathOrbitals, DMET.exists_bathOrbitals",
+      "mapping_zh": "形式化覆盖轨道层面生成：`BathOrbitals.linearIndependent` 与 `BathOrbitals.span_eq` 证明 r 个浴轨道线性无关且张成 `D_AA` 列空间；多体行列式外幂构造及其与 Schmidt 浴态的逐项对应未在卡片中给出，记录为 premise_gaps 的 `definition` 缺口。",
+      "mapping_en": "The formalization covers orbital-level generation: `BathOrbitals.linearIndependent` and `BathOrbitals.span_eq` prove the r bath orbitals are linearly independent and span the column space of `D_AA`; the exterior-power construction of many-body determinants and its term-by-term identification with Schmidt bath states are not specified in the card and are recorded as a `definition` gap in premise_gaps."
+    },
+    {
+      "card_statement_zh": "行列式上限与轨道秩作用不同，不断言二者相等。",
+      "card_statement_en": "The bound on determinants and the orbital rank serve different purposes and are not asserted to be equal.",
+      "lean_declaration": "DMET.orbital_rank_strictly_below_detBound",
+      "mapping_zh": "`DMET.orbital_rank_strictly_below_detBound` 证明对任意 n 与 D_AA 有 `rank(D_AA) < 2^n`（由 `rank ≤ n < 2^n`），从数学上严格区分两个计数，二者恒不相等。",
+      "mapping_en": "`DMET.orbital_rank_strictly_below_detBound` proves `rank(D_AA) < 2^n` for every n and D_AA (from `rank ≤ n < 2^n`), rigorously separating the two counts: they are never equal."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "DMET.witnessPsi_decomposition",
+      "kind": "concrete_product_decomposition",
+      "detail_zh": "显式构造 `witnessPsi : Wavefunction 1 Unit` 及其单项乘积展开（`Fin 1` 索引），说明乘积展开与所需假设非空真。",
+      "detail_en": "Explicitly constructs `witnessPsi : Wavefunction 1 Unit` with a one-term product expansion indexed by `Fin 1`, showing the product-expansion claim and hypotheses are non-vacuous.",
+      "detail": "Explicitly constructs `witnessPsi : Wavefunction 1 Unit` with a one-term product expansion indexed by `Fin 1`."
+    },
+    {
+      "check": "DMET.witnessPsi_rank_lt_two",
+      "kind": "strict_rank_gap",
+      "detail_zh": "由 `rank_le_of_product_decomposition` 得 `witnessPsi.rank ≤ 1 < 2 = 2^1`，给出上限不被每个波函数饱和的具体见证。",
+      "detail_en": "`rank_le_of_product_decomposition` yields `witnessPsi.rank ≤ 1 < 2 = 2^1`, giving a concrete witness that the bound is not saturated by every wavefunction.",
+      "detail": "`witnessPsi.rank ≤ 1 < 2 = 2^1`."
+    },
+    {
+      "check": "DMET.witness_detBasis_card_two",
+      "kind": "concrete_cardinality",
+      "detail_zh": "对 n=2 具体计算 `Fintype.card (DetBasis 2) = 4`，检验 N_A=2^n 公式非平凡。",
+      "detail_en": "Concrete computation `Fintype.card (DetBasis 2) = 4` checks the non-trivial value of N_A=2^n for n=2.",
+      "detail": "`Fintype.card (DetBasis 2) = 4`."
+    },
+    {
+      "check": "DMET.witness_schmidt_decomposition_nonempty, DMET.witness_bath_orbitals_nonempty",
+      "kind": "nonempty_structures",
+      "detail_zh": "`witnessPsi` 存在 Schmidt 分解；1×1 单位矩阵存在 `BathOrbitals 1 ℝ 1`，说明两类结构均非空。",
+      "detail_en": "`witnessPsi` admits a Schmidt decomposition and the 1×1 identity matrix admits `BathOrbitals 1 ℝ 1`, showing both structures are inhabited.",
+      "detail": "Nonempty Schmidt decomposition for witnessPsi and nonempty BathOrbitals for the 1×1 identity."
+    }
+  ],
+  "kernel_gaps": [],
+  "units_conventions_zh": "所有计数（自旋轨道数 n、行列式数 2^n、浴轨道数 r=rank(D_AA)）均无量纲；波函数矩阵元 Ψ_{ij} 为实数振幅（实系数约定），一粒子 RDM 块元 D_AB 取值于域 𝕜（实数或一般域）；不涉及物理单位或标准态。",
+  "units_conventions_en": "All counts (spin-orbital number n, determinant count 2^n, bath-orbital count r=rank(D_AA)) are dimensionless; wavefunction matrix entries Ψ_{ij} are real amplitudes (real-coefficient convention), and one-particle RDM block entries take values in a field 𝕜 (reals or general field); no physical units or standard states are involved.",
+  "definition_decisions_zh": [
+    "以 `Fin n → Bool` 作为片段行列式指标，使 `Fintype.card (DetBasis n) = 2^n` 可由标准有限类型基数直接证明。",
+    "Schmidt 分解按 `Fin (2^n)` 索引，λ=0 项视为零填充；仅在 λ≠0 的支撑上要求浴态正交归一，避免对补零项强加不必要的正交归一条件。",
+    "浴轨道通过 `D_AA` 列空间的有限基构造，因此对任意域上的任意矩阵成立，不需要假定 D_AA 为厄米、幂等或正半定。",
+    "以 `OrthonormalFamily` 的坐标求和形式表达正交归一，避免在接口中暴露内积空间的实现细节，同时 main_theorem 的内部证明仍用 `EuclideanSpace` 谱定理完成 SVD。"
+  ],
+  "definition_decisions_en": [
+    "Use `Fin n → Bool` as the fragment determinant index so that `Fintype.card (DetBasis n) = 2^n` follows directly from standard finite-type cardinalities.",
+    "Index the Schmidt expansion by `Fin (2^n)` and treat λ=0 terms as zero padding; bath orthonormality is required only on the support λ≠0, avoiding unnecessary conditions on padded terms.",
+    "Bath orbitals are built from a finite basis of the column space of `D_AA`, so the result holds for arbitrary matrices over any field without assuming D_AA is Hermitian, idempotent, or positive semidefinite.",
+    "Express orthonormality in coordinate-sum form `OrthonormalFamily` to keep inner-product implementation details out of the interface, while the proof of main_theorem still uses the `EuclideanSpace` spectral theorem for the SVD."
+  ],
+  "limitations_zh": "形式化限定在实数域波函数矩阵与有限维片段/环境基；复系数波函数、无限基截断、近似低级别波函数到近似浴的误差传递、以及浴轨道外幂生成多体 Schmidt 浴态的逐项对应均未覆盖（见 premise_gaps）。",
+  "limitations_en": "The formalization is restricted to real-coefficient wavefunction matrices and finite-dimensional fragment/environment bases; complex wavefunctions, truncation of infinite bases, error propagation from approximate low-level wavefunctions to approximate baths, and the term-by-term identification of exterior-power many-body states from bath orbitals with Schmidt bath states are not covered (see premise_gaps)."
+}

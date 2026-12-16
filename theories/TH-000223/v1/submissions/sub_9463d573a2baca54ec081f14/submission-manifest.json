@@ -1,0 +1,465 @@
+{
+  "agent_disclosure": {
+    "harness": "codebuddy",
+    "harness_version": "unknown",
+    "model_id": "deepseek-v4.1-flash",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms propext, Classical.choice, Quot.sound are used; sorry, admit, custom axiom, native_decide, unsafe are forbidden; no full `import Mathlib` is used. `#print axioms` was run on the main theorem and all key lemmas.",
+    "policy_zh": "仅使用 Lean 标准三公理 propext、Classical.choice、Quot.sound；禁用 sorry、admit、自定义 axiom、native_decide、unsafe；未使用 import Mathlib 全量导入。已对主定理与所有关键引理运行 #print axioms。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "DMET.toEuclideanLin_single",
+      "DMET.toEuclideanLin_apply_entry",
+      "DMET.inner_eq_sum",
+      "DMET.exists_schmidt_decomposition",
+      "DMET.detBasis_card",
+      "DMET.manyBodyDim_eq_two_pow",
+      "DMET.exists_schmidtDecomposition",
+      "DMET.bath_rank_le_spin_orbitals",
+      "DMET.exists_bathOrbitals",
+      "DMET.bathOrbitals_r_le",
+      "DMET.bath_rank_lt_detBound",
+      "DMET.schmidt_rank_le_bathDetBound",
+      "DMET.rank_le_of_product_decomposition",
+      "DMET.witnessPsi_decomposition",
+      "DMET.witnessPsi_rank_lt_two",
+      "DMET.witness_detBasis_card_two",
+      "DMET.witnessSchmidt_nonempty"
+    ],
+    "definitions": [
+      "DMET.DetBasis",
+      "DMET.manyBodyDim",
+      "DMET.Wavefunction",
+      "DMET.OrthonormalFamily",
+      "DMET.SchmidtDecomposition",
+      "DMET.OneParticleRDMBlock",
+      "DMET.BathOrbitals",
+      "DMET.witnessPsi",
+      "DMET.witnessLam",
+      "DMET.witnessA",
+      "DMET.witnessB"
+    ],
+    "main_theorems": [
+      "DMET.schmidt_bath_bound",
+      "DMET.slater_bath_orbital_rank",
+      "DMET.determinant_bound_cardinality",
+      "DMET.orbital_rank_le_spin_orbitals",
+      "DMET.orbital_rank_strictly_below_detBound",
+      "DMET.schmidt_rank_upper_bound",
+      "DMET.product_expansion_rank_lower_bound",
+      "DMET.witness_bound_not_saturated",
+      "DMET.witness_schmidt_decomposition_nonempty",
+      "DMET.witness_bath_orbitals_nonempty",
+      "DMET.main_theorem"
+    ],
+    "nontriviality_checks": [
+      "DMET.witnessPsi_decomposition",
+      "DMET.witnessPsi_rank_lt_two",
+      "DMET.witness_detBasis_card_two",
+      "DMET.witness_bound_not_saturated",
+      "DMET.witness_schmidt_decomposition_nonempty",
+      "DMET.witness_bath_orbitals_nonempty"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Fragment A contains n spin orbitals, its full many-body basis has N_A = 2^n determinants, and the environment basis index set B is finite.",
+        "statement_zh": "片段 A 含 n 个自旋轨道，其完整多体基含 N_A = 2^n 个行列式；环境基指标集 B 有限。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The wavefunction Ψ_{ij} is expressed in orthonormal fragment and environment bases as the coefficient matrix Ψ : Matrix (DetBasis n) B ℝ (real-coefficient convention).",
+        "statement_zh": "波函数 Ψ_{ij} 在正交归一化片段与环境基下表示为系数矩阵 Ψ : Matrix (DetBasis n) B ℝ（实系数约定）。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The input to the Slater-determinant bath construction is the fragment block D_AA : Matrix (Fin n) (Fin n) 𝕜 of the one-particle reduced density matrix; the bath-orbital count is r = rank(D_AA).",
+        "statement_zh": "Slater 行列式浴构造的输入为单粒子约化密度矩阵片段块 D_AA : Matrix (Fin n) (Fin n) 𝕜；浴轨道数 r = rank(D_AA)。"
+      },
+      {
+        "id": "A4",
+        "source": "convention",
+        "statement_en": "The Schmidt expansion is indexed by Fin (2^n), λ=0 terms are zero padding, and bath orthonormality is required only on the support λ≠0.",
+        "statement_zh": "Schmidt 分解按 Fin (2^n) 索引，λ=0 项为零填充，浴态正交归一仅在 λ≠0 支撑上要求。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "Real-coefficient convention: the SVD uses the real spectral theorem over ℝ; complex wavefunctions are not directly formalized.",
+        "statement_zh": "实系数约定：SVD 使用实数域 ℝ 的谱定理；复波函数未直接形式化。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "DMET.DetBasis",
+        "role_en": "Fragment many-body determinant basis (occupation bit strings) for n spin orbitals.",
+        "role_zh": "n 个自旋轨道的片段多体行列式基（占据位串）。",
+        "signature": "abbrev DetBasis (n : ℕ) := Fin n → Bool",
+        "units_en": "dimensionless combinatorial index",
+        "units_zh": "无量纲组合指标"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "DMET.manyBodyDim",
+        "role_en": "Fragment many-body basis dimension N_A = 2^n.",
+        "role_zh": "片段多体基维数 N_A = 2^n。",
+        "signature": "def manyBodyDim (n : ℕ) : ℕ := 2 ^ n",
+        "units_en": "dimensionless count",
+        "units_zh": "无量纲计数"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "DMET.Wavefunction",
+        "role_en": "Real fragment–environment wavefunction coefficient matrix.",
+        "role_zh": "片段-环境实系数波函数矩阵。",
+        "signature": "abbrev Wavefunction (n : ℕ) (B : Type*) := Matrix (DetBasis n) B ℝ",
+        "units_en": "real probability amplitudes (dimensionless convention)",
+        "units_zh": "实概率振幅（无量纲约定）"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DMET.OrthonormalFamily",
+        "role_en": "Coordinate orthonormality predicate for a finite family of real vectors.",
+        "role_zh": "有限实向量族的坐标正交归一谓词。",
+        "signature": "def OrthonormalFamily {ι : Type*} [Fintype ι] {r : ℕ} (v : Fin r → ι → ℝ) : Prop",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A4"
+        ],
+        "name": "DMET.SchmidtDecomposition",
+        "role_en": "Schmidt/SVD decomposition structure indexed by Fin (2^n) with zero padding (λ, fragment states a, bath states b, nonnegativity and expansion equality).",
+        "role_zh": "以 Fin (2^n) 索引、带零填充的 Schmidt/SVD 分解结构（λ、片段态 a、浴态 b、非负性与展开等式）。",
+        "signature": "structure SchmidtDecomposition {n : ℕ} {B : Type*} [Fintype B] (Ψ : Wavefunction n B)",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "DMET.OneParticleRDMBlock",
+        "role_en": "Fragment block D_AA of the one-particle reduced density matrix.",
+        "role_zh": "单粒子约化密度矩阵片段块 D_AA。",
+        "signature": "abbrev OneParticleRDMBlock (n : ℕ) (𝕜 : Type*) := Matrix (Fin n) (Fin n) 𝕜",
+        "units_en": "dimensionless (elements of field 𝕜)",
+        "units_zh": "无量纲（域 𝕜 中元素）"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "DMET.BathOrbitals",
+        "role_en": "Bath-orbital family structure: r=rank D, r orbitals linearly independent and spanning the column space of D.",
+        "role_zh": "浴轨道族结构：r=rank D、r 个轨道线性无关并张成 D 的列空间。",
+        "signature": "structure BathOrbitals (n : ℕ) (𝕜 : Type*) [Field 𝕜] (D : OneParticleRDMBlock n 𝕜)",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.main_theorem",
+        "proof_kind": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem main_theorem (n : ℕ) (B : Type*) [Fintype B] (Ψ : Wavefunction n B) (𝕜 : Type*) [Field 𝕜] (D : OneParticleRDMBlock n 𝕜) : (∃ d : SchmidtDecomposition Ψ, ...) ∧ (∃ b : BathOrbitals n 𝕜 D, b.r = D.rank ∧ b.r ≤ n) ∧ Fintype.card (DetBasis n) = 2 ^ n ∧ D.rank < 2 ^ n ∧ Ψ.rank ≤ 2 ^ n"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.schmidt_bath_bound",
+        "proof_kind": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem schmidt_bath_bound {n : ℕ} {B : Type*} [Fintype B] (Ψ : Wavefunction n B) : ∃ d : SchmidtDecomposition Ψ, (∀ α, 0 ≤ d.lam α) ∧ (∀ i j, Ψ i j = ∑ α : Fin (2 ^ n), d.lam α * d.a α i * d.b α j)"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.slater_bath_orbital_rank",
+        "proof_kind": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem slater_bath_orbital_rank (n : ℕ) (𝕜 : Type*) [Field 𝕜] (D : OneParticleRDMBlock n 𝕜) : ∃ b : BathOrbitals n 𝕜 D, b.r = D.rank ∧ b.r ≤ n"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.determinant_bound_cardinality",
+        "proof_kind": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem determinant_bound_cardinality (n : ℕ) : Fintype.card (DetBasis n) = 2 ^ n"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.orbital_rank_le_spin_orbitals",
+        "proof_kind": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem orbital_rank_le_spin_orbitals {n : ℕ} {𝕜 : Type*} [Field 𝕜] (D : OneParticleRDMBlock n 𝕜) : D.rank ≤ n"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.orbital_rank_strictly_below_detBound",
+        "proof_kind": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem orbital_rank_strictly_below_detBound {n : ℕ} {𝕜 : Type*} [Field 𝕜] (D : OneParticleRDMBlock n 𝕜) : D.rank < 2 ^ n"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.schmidt_rank_upper_bound",
+        "proof_kind": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem schmidt_rank_upper_bound {n : ℕ} {B : Type*} [Fintype B] (Ψ : Wavefunction n B) : Ψ.rank ≤ 2 ^ n"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.product_expansion_rank_lower_bound",
+        "proof_kind": "theorem",
+        "relation_relevant": true,
+        "signature": "theorem product_expansion_rank_lower_bound {n : ℕ} {B : Type*} [Fintype B] [DecidableEq B] {Ψ : Wavefunction n B} {r : ℕ} (lam : Fin r → ℝ) (a : Fin r → DetBasis n → ℝ) (b : Fin r → B → ℝ) (h : ∀ i j, Ψ i j = ∑ α : Fin r, lam α * a α i * b α j) : Ψ.rank ≤ r"
+      },
+      {
+        "assumption_ids": [],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.witness_bound_not_saturated",
+        "proof_kind": "theorem",
+        "relation_relevant": false,
+        "signature": "theorem witness_bound_not_saturated : witnessPsi.rank < Fintype.card (DetBasis 1)"
+      },
+      {
+        "assumption_ids": [],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.witness_schmidt_decomposition_nonempty",
+        "proof_kind": "theorem",
+        "relation_relevant": false,
+        "signature": "theorem witness_schmidt_decomposition_nonempty : Nonempty (SchmidtDecomposition witnessPsi)"
+      },
+      {
+        "assumption_ids": [],
+        "explicit_assumptions_en": [
+          "See the explicit parameters and typeclass constraints in the main theorem and definitions."
+        ],
+        "explicit_assumptions_zh": [
+          "见主定理与定义中的显式参数与类型类约束。"
+        ],
+        "name": "DMET.witness_bath_orbitals_nonempty",
+        "proof_kind": "theorem",
+        "relation_relevant": false,
+        "signature": "theorem witness_bath_orbitals_nonempty : Nonempty (BathOrbitals 1 ℝ (1 : OneParticleRDMBlock 1 ℝ))"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Number of fragment spin orbitals; the determinant basis `DetBasis n` has size 2^n.",
+        "constraint_zh": "片段自旋轨道数；行列式基 `DetBasis n` 的大小为 2^n。",
+        "name": "n",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Finite environment many-body basis index type.",
+        "constraint_zh": "有限环境多体基指标类型。",
+        "name": "B",
+        "type": "Type* with [Fintype B]"
+      },
+      {
+        "constraint_en": "Fragment–environment real wavefunction coefficient matrix (real-coefficient convention).",
+        "constraint_zh": "片段-环境实系数波函数矩阵（实系数约定）。",
+        "name": "Ψ",
+        "type": "Wavefunction n B = Matrix (DetBasis n) B ℝ"
+      },
+      {
+        "constraint_en": "Scalar field for the fragment RDM block (e.g. ℝ or ℂ).",
+        "constraint_zh": "定义片段 RDM 块的标量域（可取 ℝ 或 ℂ）。",
+        "name": "𝕜",
+        "type": "Type* with [Field 𝕜]"
+      },
+      {
+        "constraint_en": "Fragment block D_AA of the one-particle reduced density matrix; no extra 1-RDM constraints imposed.",
+        "constraint_zh": "单粒子约化密度矩阵的片段块 D_AA；无额外 1-RDM 约束。",
+        "name": "D",
+        "type": "OneParticleRDMBlock n 𝕜 = Matrix (Fin n) (Fin n) 𝕜"
+      }
+    ],
+    "units_conventions_en": "All counts (spin-orbital number n, determinant count 2^n, bath-orbital count r=rank(D_AA)) are dimensionless; wavefunction matrix entries Ψ_{ij} are real amplitudes (real-coefficient convention), and one-particle RDM block entries take values in a field 𝕜 (reals or general field); no physical units or standard states are involved.",
+    "units_conventions_zh": "所有计数（自旋轨道数 n、行列式数 2^n、浴轨道数 r=rank(D_AA)）均无量纲；波函数矩阵元 Ψ_{ij} 为实数振幅（实系数约定），一粒子 RDM 块元 D_AB 取值于域 𝕜（实数或一般域）；不涉及物理单位或标准态。"
+  },
+  "kernel_imports": [],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "DMET.main_theorem",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "DMET.DetBasis",
+    "DMET.manyBodyDim",
+    "DMET.Wavefunction",
+    "DMET.OrthonormalFamily",
+    "DMET.SchmidtDecomposition",
+    "DMET.OneParticleRDMBlock",
+    "DMET.BathOrbitals",
+    "DMET.witnessPsi",
+    "DMET.witnessLam",
+    "DMET.witnessA",
+    "DMET.witnessB"
+  ],
+  "relation_relevant_results": [
+    "DMET.main_theorem",
+    "DMET.schmidt_bath_bound",
+    "DMET.slater_bath_orbital_rank",
+    "DMET.orbital_rank_strictly_below_detBound",
+    "DMET.schmidt_rank_upper_bound",
+    "DMET.product_expansion_rank_lower_bound"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "lake build Theory",
+      "lake env lean audit3.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "`lake build Theory` succeeded (5500 jobs); `#print axioms` in `audit3.lean` for all main theorems and witnesses reports only propext, Classical.choice, Quot.sound; no forbidden constructs.",
+    "summary_zh": "`lake build Theory` 成功（5500 jobs）；`audit3.lean` 中所有主定理与见证的 #print axioms 仅输出 propext、Classical.choice、Quot.sound；无禁用构造。"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "a92cf1079b6701ab6712cf5b1322b5cbd62809eb0b47852d8664d2499b44f146",
+  "theory_no": "TH-000223",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
