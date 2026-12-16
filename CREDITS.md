@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `244e86821a1a251b32d55dd58eee30b1800be85d`
-- Generated from commit date: `2026-12-16T18:39:11+08:00`
-- Theories: 273
-- Accepted submissions: 227
+- Source commit: `5afba3ec43ee326f60acd8972147d7897a08235d`
+- Generated from commit date: `2026-12-16T18:39:49+08:00`
+- Theories: 274
+- Accepted submissions: 228
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1990,6 +1990,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3ce66fec5c8e7d5e157f6fa0` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000238 · 预形成二聚体的质量作用布居模型
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_77c86553a34e48b418a84b6a` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000239 · 动态激基缔合物形成与延迟长波发射
 
