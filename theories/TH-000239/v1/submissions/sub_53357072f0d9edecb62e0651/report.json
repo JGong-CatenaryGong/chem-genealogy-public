@@ -1,0 +1,189 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片只写 $N_D(t)$ 及其导数，未明确时间域与解的延拓范围。本工件把时间变量形式化为 $t\\in\\mathbb{R}$，将 ODE 与初值陈述在全体实数上，并把物理时间域约定为 $t\\ge0$；由于显式公式的极大值时间满足 $t_{\\max}>0$，唯一最大值落在物理时间内。",
+      "description_en": "The card writes $N_D(t)$ and its derivative without fixing the time domain or extension range. This artifact formalizes the time variable as $t\\in\\mathbb{R}$, states the ODEs and initial data on all reals, and takes the physical time domain to be $t\\ge0$; since the explicit peak time satisfies $t_{\\max}>0$, the unique maximum lies in the physical domain.",
+      "affected_results": [
+        "EXCIMERKIN.monomer_solution_formula",
+        "EXCIMERKIN.excimer_solution_nondegenerate",
+        "EXCIMERKIN.excimer_solution_degenerate",
+        "EXCIMERKIN.excimer_unique_maximum"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片以 $k_f[M]$ 表示形成速率，其中基态单体浓度 $[M]$ 恒定。本工件将其作为单一时间无关有效伪一级速率参数 `kfM`（量纲 s⁻¹）处理，不单独引入 $k_f$ 与 $[M]$ 两个变量；卡片要求的 $k_f[M]\\ge0$ 保留为参数约束，主定理的非简并分支和正性/斜率定理显式要求 `0 < kfM`。",
+      "description_en": "The card denotes the formation rate by $k_f[M]$ with constant ground-state monomer concentration $[M]$. This artifact treats it as one time-independent effective pseudo-first-order rate parameter `kfM` (dimension s⁻¹) rather than introducing separate variables $k_f$ and $[M]$; the card condition $k_f[M]\\ge0$ is kept as a parameter constraint, while the nondegenerate branch of the primary theorem and the positivity/slope theorems explicitly require `0 < kfM`.",
+      "affected_results": [
+        "EXCIMERKIN.gamma",
+        "EXCIMERKIN.IsExcimerSolution",
+        "EXCIMERKIN.excimer_solution_nondegenerate",
+        "EXCIMERKIN.excimer_solution_nondegenerate",
+        "EXCIMERKIN.dynamic_excimer_kinetics"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片用点记号写 $\\dot N_M,\\dot N_D$，但未显式规定解的正则性。为证明 ODE 解的唯一性，本工件把解的可微性明确写入谓词 `IsExcimerSolution`（每一点满足 `HasDerivAt` 意义下的微分方程）；这是推导唯一性所需的显式假设，未隐藏于结构体中。",
+      "description_en": "The card uses dot notation for $\\dot N_M,\\dot N_D$ without explicitly specifying regularity of the solutions. To prove uniqueness of the ODE solution, this artifact makes differentiability explicit in the predicate `IsExcimerSolution` (the differential equations hold at every point in the `HasDerivAt` sense); this is an explicit hypothesis required for uniqueness and is not hidden in a structure.",
+      "affected_results": [
+        "EXCIMERKIN.IsExcimerSolution",
+        "EXCIMERKIN.monomer_solution_formula",
+        "EXCIMERKIN.excimer_solution_nondegenerate",
+        "EXCIMERKIN.excimer_solution_degenerate",
+        "EXCIMERKIN.dynamic_excimer_kinetics"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "本形式化严格限定在卡片声明的不可逆约化两态模型；可逆解离（$D\\to M+\\text{ground}$）、扩散瞬态、光谱重叠以及激发前已存在物种的瞬时二聚体发光不在模型内，因此不声称覆盖这些情形。",
+      "description_en": "This formalization is strictly restricted to the card's irreversible reduced two-state model; reverse dissociation ($D\\to M+\\text{ground}$), diffusion transients, spectral overlap, and prompt dimer emission from species already present before excitation are outside the model and are not claimed to be covered.",
+      "affected_results": [
+        "EXCIMERKIN.IsExcimerSolution",
+        "EXCIMERKIN.ExcimerNondegStatement",
+        "EXCIMERKIN.ExcimerDegStatement",
+        "EXCIMERKIN.excimerConvention",
+        "EXCIMERKIN.dynamic_excimer_kinetics"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "EXCIMERKIN.dynamic_excimer_kinetics",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`N0 kM kfM kD : ℝ`，并显式假设 `0 < N0`、`0 < kM`、`0 < kfM`、`0 < kD`。",
+      "定义 `Gamma = gamma kM kfM = kM + kfM`；非简并分支条件为 `Gamma ≠ kD`，简并分支条件为 `Gamma = kD`。",
+      "模型方程由 `IsExcimerSolution N0 kM kfM kD NM ND` 编码：`NM` 与 `ND` 在 `ℝ` 上处处满足 `HasDerivAt` 意义下的 `N_M' = -(k_M+k_f[M])N_M` 与 `N_D' = k_f[M]N_M - k_D N_D`，且 `NM 0 = N0`、`ND 0 = 0`。",
+      "`kfM` 表示恒定基态单体浓度下的有效形成速率 $k_f[M]$；物理时间域为 $t\\ge0$，公式与唯一最大值均在 $\\mathbb{R}$ 上证明，且 $t_{\\max}>0$。",
+      "约化模型排除可逆解离、扩散瞬态、光谱重叠和瞬时二聚体发光。"
+    ],
+    "assumptions_en": [
+      "`N0 kM kfM kD : ℝ`, with explicit hypotheses `0 < N0`, `0 < kM`, `0 < kfM`, `0 < kD`.",
+      "Define `Gamma = gamma kM kfM = kM + kfM`; the nondegenerate branch assumes `Gamma ≠ kD`, and the degenerate branch assumes `Gamma = kD`.",
+      "The model equations are encoded by `IsExcimerSolution N0 kM kfM kD NM ND`: `NM` and `ND` satisfy `N_M' = -(k_M+k_f[M])N_M` and `N_D' = k_f[M]N_M - k_D N_D` in the `HasDerivAt` sense at every real time, with `NM 0 = N0` and `ND 0 = 0`.",
+      "`kfM` denotes the effective formation rate $k_f[M]$ at constant ground-state monomer concentration; the physical time domain is $t\\ge0$, formulas and the unique maximum are proved on $\\mathbb{R}$, and $t_{\\max}>0$.",
+      "The reduced model excludes reverse dissociation, diffusion transients, spectral overlap, and prompt dimer emission."
+    ],
+    "summary_zh": "主定理 `EXCIMERKIN.dynamic_excimer_kinetics` 在正参数 $N_0,k_M,k_f[M],k_D>0$ 下证明：若 $\\Gamma=k_M+k_f[M]\\neq k_D$，则任意满足不可逆两态 ODE 与初值 $N_M(0)=N_0$、$N_D(0)=0$ 的可微解唯一为 $N_M(t)=N_0e^{-\\Gamma t}$、$N_D(t)=N_0k_f[M](e^{-k_Dt}-e^{-\\Gamma t})/(\\Gamma-k_D)$；该显式解满足方程与初值，$N_D(0)=0$ 且 $N_D'(0)=N_0k_f[M]>0$，并在 $t_{\\max}=\\ln(\\Gamma/k_D)/(\\Gamma-k_D)>0$ 处取得唯一最大值，该处导数为零。若 $\\Gamma=k_D$，则任意解唯一为 $N_M(t)=N_0e^{-\\Gamma t}$、$N_D(t)=N_0k_f[M]te^{-\\Gamma t}$，同样有 $N_D(0)=0$ 与 $N_D'(0)=N_0k_f[M]$。因此长波激基缔合物通道具有延迟形成阶段，而非激发瞬间已有的初始布居。",
+    "summary_en": "Under the positive parameters $N_0,k_M,k_f[M],k_D>0$, the primary theorem `EXCIMERKIN.dynamic_excimer_kinetics` proves: if $\\Gamma=k_M+k_f[M]\\neq k_D$, then every differentiable solution of the irreversible two-state ODEs with initial data $N_M(0)=N_0$, $N_D(0)=0$ is uniquely $N_M(t)=N_0e^{-\\Gamma t}$ and $N_D(t)=N_0k_f[M](e^{-k_Dt}-e^{-\\Gamma t})/(\\Gamma-k_D)$; this explicit solution satisfies the equations and initial data, has $N_D(0)=0$ and $N_D'(0)=N_0k_f[M]>0$, and attains its unique maximum at $t_{\\max}=\\ln(\\Gamma/k_D)/(\\Gamma-k_D)>0$ where its derivative vanishes. If $\\Gamma=k_D$, every solution is uniquely $N_M(t)=N_0e^{-\\Gamma t}$ and $N_D(t)=N_0k_f[M]te^{-\\Gamma t}$, again with $N_D(0)=0$ and $N_D'(0)=N_0k_f[M]$. Thus the long-wavelength excimer channel has a delayed formation phase rather than a prompt initial population present at excitation."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对不可逆形成模型，令 $N_M$ 和 $N_D$ 分别为激发单体和激基缔合物布居，基态单体浓度 $[M]$ 恒定，形成速率为 $k_f[M]\\ge0$，单体损失为 $k_M>0$，激基缔合物损失为 $k_D>0$。定义 $\\dot N_M=-(k_M+k_f[M])N_M$、$\\dot N_D=k_f[M]N_M-k_DN_D$，初值为 $N_M(0)=N_0>0$ 且 $N_D(0)=0$，令 $\\Gamma=k_M+k_f[M]$。",
+      "card_statement_en": "For an irreversible formation model, let $N_M$ and $N_D$ be excited monomer and excimer populations, with constant ground-state monomer concentration $[M]$, formation rate $k_f[M]\\ge0$, monomer loss $k_M>0$ and excimer loss $k_D>0$. Define $\\dot N_M=-(k_M+k_f[M])N_M$, $\\dot N_D=k_f[M]N_M-k_DN_D$, $N_M(0)=N_0>0$ and $N_D(0)=0$. Set $\\Gamma=k_M+k_f[M]$.",
+      "lean_declaration": "`EXCIMERKIN.gamma`, `EXCIMERKIN.IsExcimerSolution`, `EXCIMERKIN.monomerPopulation`, `EXCIMERKIN.excimerPopulationNondeg`, `EXCIMERKIN.excimerPopulationDeg`",
+      "mapping_zh": "`gamma kM kfM = kM + kfM` 实现 $\\Gamma$；`IsExcimerSolution N0 kM kfM kD NM ND` 用 `HasDerivAt` 编码两条 ODE 与两个初值；`monomerPopulation`、`excimerPopulationNondeg`、`excimerPopulationDeg` 分别给出显式解函数。恒定 $[M]$ 下把 $k_f[M]$ 作为单一有效速率 `kfM` 处理。",
+      "mapping_en": "`gamma kM kfM = kM + kfM` implements $\\Gamma$; `IsExcimerSolution N0 kM kfM kD NM ND` encodes both ODEs and both initial values with `HasDerivAt`; `monomerPopulation`, `excimerPopulationNondeg`, and `excimerPopulationDeg` give the explicit solution functions. Constant $[M]$ is handled by treating $k_f[M]$ as the single effective rate `kfM`."
+    },
+    {
+      "card_statement_zh": "若 $\\Gamma\\neq k_D$ 且 $k_f[M]>0$，则 $N_D(t)=N_0k_f[M](e^{-k_Dt}-e^{-\\Gamma t})/(\\Gamma-k_D)$，满足 $N_D(0)=0$。",
+      "card_statement_en": "If $\\Gamma\\neq k_D$ and $k_f[M]>0$, then $N_D(t)=N_0k_f[M](e^{-k_Dt}-e^{-\\Gamma t})/(\\Gamma-k_D)$, with $N_D(0)=0$.",
+      "lean_declaration": "`EXCIMERKIN.monomer_solution_formula`, `EXCIMERKIN.excimer_solution_nondegenerate`, `EXCIMERKIN.excimer_nondegenerate_solution_exists`, `EXCIMERKIN.excimer_delayed_onset_nondegenerate`",
+      "mapping_zh": "`excimer_solution_nondegenerate` 证明在 `gamma kM kfM ≠ kD` 下任意满足 `IsExcimerSolution` 的 `NM`,`ND` 唯一等于 `monomerPopulation` 与 `excimerPopulationNondeg`；`excimer_nondegenerate_solution_exists` 验证显式公式满足 ODE 与初值；`excimer_delayed_onset_nondegenerate` 给出 `excimerPopulationNondeg ... 0 = 0` 及初值处导数 `N0 * kfM`。",
+      "mapping_en": "`excimer_solution_nondegenerate` proves that under `gamma kM kfM ≠ kD`, any `NM`,`ND` satisfying `IsExcimerSolution` are uniquely `monomerPopulation` and `excimerPopulationNondeg`; `excimer_nondegenerate_solution_exists` verifies that the explicit formulas satisfy the ODEs and initial data; `excimer_delayed_onset_nondegenerate` gives `excimerPopulationNondeg ... 0 = 0` and initial derivative `N0 * kfM`."
+    },
+    {
+      "card_statement_zh": "该非简并解在 $t_{\\max}=\\ln(\\Gamma/k_D)/(\\Gamma-k_D)>0$ 处取得唯一最大值。",
+      "card_statement_en": "This nondegenerate solution has a unique maximum at $t_{\\max}=\\ln(\\Gamma/k_D)/(\\Gamma-k_D)>0$.",
+      "lean_declaration": "`EXCIMERKIN.excimerPeakTime`, `EXCIMERKIN.excimer_peak_time_pos`, `EXCIMERKIN.excimer_unique_maximum`",
+      "mapping_zh": "`excimerPeakTime kM kfM kD` 定义为 $\\ln(\\Gamma/k_D)/(\\Gamma-k_D)$；`excimer_peak_time_pos` 在正速率与 $\\Gamma\\neq k_D$ 下证明其严格为正；`excimer_unique_maximum` 证明 `HasUniqueMaximum (excimerPopulationNondeg ...) (excimerPeakTime ...)` 且该处 `HasDerivAt ... 0`，证明通过导数符号与严格单调性定理完成。",
+      "mapping_en": "`excimerPeakTime kM kfM kD` is defined as $\\ln(\\Gamma/k_D)/(\\Gamma-k_D)$; `excimer_peak_time_pos` proves it is strictly positive under positive rates and $\\Gamma\\neq k_D$; `excimer_unique_maximum` proves `HasUniqueMaximum (excimerPopulationNondeg ...) (excimerPeakTime ...)` and `HasDerivAt ... 0` there, via the derivative sign and strict monotonicity theorems."
+    },
+    {
+      "card_statement_zh": "在简并情形 $\\Gamma=k_D$ 下，$N_D(t)=N_0k_f[M]te^{-\\Gamma t}$。",
+      "card_statement_en": "At degeneracy $\\Gamma=k_D$, $N_D(t)=N_0k_f[M]te^{-\\Gamma t}$.",
+      "lean_declaration": "`EXCIMERKIN.excimer_solution_degenerate`, `EXCIMERKIN.excimer_degenerate_solution_exists`, `EXCIMERKIN.excimer_delayed_onset_degenerate`",
+      "mapping_zh": "`excimer_solution_degenerate` 证明在 `gamma kM kfM = kD` 下任意满足 `IsExcimerSolution` 的 `ND` 唯一等于 `excimerPopulationDeg N0 kfM (gamma kM kfM)`；`excimer_degenerate_solution_exists` 验证该显式解满足 ODE 与初值；`excimer_delayed_onset_degenerate` 给出 $N_D(0)=0$ 与初始导数 `N0 * kfM`。",
+      "mapping_en": "`excimer_solution_degenerate` proves that under `gamma kM kfM = kD`, any `ND` satisfying `IsExcimerSolution` is uniquely `excimerPopulationDeg N0 kfM (gamma kM kfM)`; `excimer_degenerate_solution_exists` verifies the explicit solution satisfies the ODEs and initial data; `excimer_delayed_onset_degenerate` gives $N_D(0)=0$ and initial derivative `N0 * kfM`."
+    },
+    {
+      "card_statement_zh": "因此长波激基缔合物通道具有形成阶段，而非瞬时初始布居。",
+      "card_statement_en": "The long-wavelength excimer channel therefore has a formation phase rather than prompt initial population.",
+      "lean_declaration": "`EXCIMERKIN.excimer_initial_slope_positive_nondegenerate`, `EXCIMERKIN.excimer_population_positive_nondegenerate`, `EXCIMERKIN.excimer_population_positive_degenerate`, `EXCIMERKIN.excimer_delayed_onset_nondegenerate`, `EXCIMERKIN.excimer_delayed_onset_degenerate`",
+      "mapping_zh": "`excimer_delayed_onset_*` 证明 $N_D(0)=0$ 且 $N_D'(0)=N_0k_f[M]$；`excimer_initial_slope_positive_nondegenerate` 在 $N_0>0,k_f[M]>0$ 下得 $N_D'(0)>0$；`excimer_population_positive_*` 证明 $t>0$ 时 $N_D(t)>0$。这些结果给出从零初始布居严格上升的“形成阶段”判据。",
+      "mapping_en": "`excimer_delayed_onset_*` proves $N_D(0)=0$ and $N_D'(0)=N_0k_f[M]$; `excimer_initial_slope_positive_nondegenerate` yields $N_D'(0)>0$ under $N_0>0,k_f[M]>0$; `excimer_population_positive_*` proves $N_D(t)>0$ for $t>0$. These results establish the strict rise from zero initial population that characterizes the formation phase."
+    },
+    {
+      "card_statement_zh": "可逆解离、扩散瞬态、光谱重叠和瞬时二聚体发光不在此约化模型内。",
+      "card_statement_en": "Reverse dissociation, diffusion transients, spectral overlap and prompt dimer emission are outside this reduced model.",
+      "lean_declaration": "`EXCIMERKIN.excimerConvention`, `EXCIMERKIN.ExcimerNondegStatement`, `EXCIMERKIN.ExcimerDegStatement`, `EXCIMERKIN.dynamic_excimer_kinetics`",
+      "mapping_zh": "模型只含参数 `N0 kM kfM kD` 与两条不可逆 ODE；未定义可逆解离速率、扩散项、光谱重叠或瞬时二聚体通道。`excimerConvention` 与主定理文档记录该适用域边界，`premise_gaps` 与 `limitations` 同步说明。",
+      "mapping_en": "The model contains only parameters `N0 kM kfM kD` and two irreversible ODEs; no reverse dissociation rates, diffusion terms, spectral overlap, or prompt dimer channels are defined. `excimerConvention` and the primary theorem documentation record this applicability boundary, also stated in `premise_gaps` and `limitations`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "EXCIMERKIN.witness_nondegenerate_parameters",
+      "kind": "concrete_parameter_check",
+      "detail_zh": "具体参数 $N_0=k_M=k_f[M]=k_D=1$ 满足主定理全部正性假设且 $\\Gamma=2\\neq1=k_D$，证明非简并分支非空。",
+      "detail_en": "The concrete parameters $N_0=k_M=k_f[M]=k_D=1$ satisfy all positivity hypotheses of the primary theorem with $\\Gamma=2\\neq1=k_D$, showing the nondegenerate branch is nonempty."
+    },
+    {
+      "check": "EXCIMERKIN.witness_degenerate_parameters",
+      "kind": "concrete_parameter_check",
+      "detail_zh": "具体参数 $N_0=k_M=k_f[M]=1,k_D=2$ 满足全部正性假设且 $\\Gamma=2=k_D$，证明简并分支非空。",
+      "detail_en": "The concrete parameters $N_0=k_M=k_f[M]=1,k_D=2$ satisfy all positivity hypotheses with $\\Gamma=2=k_D$, showing the degenerate branch is nonempty."
+    },
+    {
+      "check": "EXCIMERKIN.witness_nondegenerate_statement_holds",
+      "kind": "nonemptiness",
+      "detail_zh": "由主定理特化证明打包谓词 `ExcimerNondegStatement 1 1 1 1` 成立，验证完整非简并陈述可由具体参数实例化。",
+      "detail_en": "Specialization of the primary theorem proves the bundled predicate `ExcimerNondegStatement 1 1 1 1`, showing the full nondegenerate statement is instantiated by concrete parameters."
+    },
+    {
+      "check": "EXCIMERKIN.witness_degenerate_statement_holds",
+      "kind": "nonemptiness",
+      "detail_zh": "由主定理特化证明打包谓词 `ExcimerDegStatement 1 1 1 2` 成立，验证完整简并陈述可由具体参数实例化。",
+      "detail_en": "Specialization of the primary theorem proves the bundled predicate `ExcimerDegStatement 1 1 1 2`, showing the full degenerate statement is instantiated by concrete parameters."
+    },
+    {
+      "check": "EXCIMERKIN.witness_peak_time",
+      "kind": "concrete_value",
+      "detail_zh": "在 $N_0=k_M=k_f[M]=k_D=1$ 时算出 $t_{\\max}=\\ln 2$ 且严格为正，验证极大值时间公式非平凡。",
+      "detail_en": "For $N_0=k_M=k_f[M]=k_D=1$ it computes $t_{\\max}=\\ln 2$ and proves it strictly positive, verifying the peak-time formula nontrivially."
+    },
+    {
+      "check": "EXCIMERKIN.witness_peak_value",
+      "kind": "concrete_value",
+      "detail_zh": "在峰值时刻 $t=\\ln 2$ 处算出非简并激基缔合物布居 $N_D(\\ln 2)=1/4$，该值需要指数与对数恒等式，并非定义展开。",
+      "detail_en": "At the peak time $t=\\ln 2$ it computes the nondegenerate excimer population $N_D(\\ln 2)=1/4$; this evaluation requires exponential and logarithm identities and is not a definitional unfolding."
+    },
+    {
+      "check": "EXCIMERKIN.witness_peak_value_ne_zero",
+      "kind": "nontrivial_inequality",
+      "detail_zh": "证明峰值 $1/4\\neq0$，排除布居恒为零的平凡情形。",
+      "detail_en": "Proves the peak value $1/4\\neq0$, ruling out a trivially zero population."
+    },
+    {
+      "check": "EXCIMERKIN.witness_strict_rise",
+      "kind": "nontrivial_inequality",
+      "detail_zh": "证明 $N_D(0)=0<N_D(\\ln 2)=1/4$，量化从零初始布居到峰值的严格上升。",
+      "detail_en": "Proves $N_D(0)=0<N_D(\\ln 2)=1/4$, quantifying the strict rise from zero initial population to the peak."
+    },
+    {
+      "check": "EXCIMERKIN.witness_delayed_slope",
+      "kind": "concrete_witness",
+      "detail_zh": "在见证参数下证明非简并与简并显式解的初始导数均为 $N_D'(0)=1=N_0k_f[M]>0$，验证延迟形成斜率。",
+      "detail_en": "For the witness parameters proves both nondegenerate and degenerate explicit solutions have initial derivative $N_D'(0)=1=N_0k_f[M]>0$, verifying the delayed-formation slope."
+    },
+    {
+      "check": "EXCIMERKIN.witness_degenerate_value",
+      "kind": "concrete_value",
+      "detail_zh": "在简并见证参数下计算 $t=1$ 处 $N_D(1)=e^{-2}$，验证简并公式的数值非平凡。",
+      "detail_en": "For the degenerate witness parameters it computes $N_D(1)=e^{-2}$ at $t=1$, verifying that the degenerate formula is numerically nontrivial."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "时间变量取 `ℝ`（物理域 $t\\ge0$）；`kfM` 直接表示恒定 $[M]$ 下的有效形成速率 $k_f[M]$；`IsExcimerSolution` 显式编码 ODE 与初值并要求 `HasDerivAt` 可微性；`ExcimerNondegStatement`/`ExcimerDegStatement` 打包主陈述以便关系分析；`ConcentrationTrajectory` 复用 kernel 轨迹接口包装显式布居函数。",
+  "definition_decisions_en": "The time variable is `ℝ` (physical domain $t\\ge0$); `kfM` directly denotes the effective formation rate $k_f[M]$ at constant $[M]$; `IsExcimerSolution` explicitly encodes the ODEs and initial data and requires `HasDerivAt` differentiability; `ExcimerNondegStatement`/`ExcimerDegStatement` bundle the main statements for relation analysis; `ConcentrationTrajectory` is reused from the kernel to package the explicit population functions.",
+  "units_conventions_zh": "采用同一时间单位 s 与同一布居单位（例如 mol/L 或数密度）；`kM`, `kfM`, `kD`, `Γ` 同取 s⁻¹，`N0` 与 `NM`, `ND` 同取布居单位，`t` 与 `tmax` 取 s；无热力学参考态。",
+  "units_conventions_en": "One common time unit s and one common population unit (e.g. mol/L or number density) are used; `kM`, `kfM`, `kD`, and `Γ` are in s⁻¹, `N0` and `NM`, `ND` share one population unit, and `t` and `tmax` are in s; there is no thermodynamic reference state.",
+  "limitations_zh": "本工件只覆盖不可逆两态动态激基缔合物布居动力学及其导数/极大值结构；不处理可逆解离、扩散控制瞬态、激发前后的光谱重叠、瞬时二聚体发光、辐射/非辐射通道分解、温度依赖、溶剂效应或具体发光光谱线型。",
+  "limitations_en": "This artifact covers only irreversible two-state dynamic-excimer population kinetics and its derivative/maximum structure; it does not treat reverse dissociation, diffusion-controlled transients, spectral overlap before or after excitation, prompt dimer emission, radiative/nonradiative channel decomposition, temperature dependence, solvent effects, or explicit emission spectral lineshapes."
+}
