@@ -1,0 +1,151 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "Stokes 阻力律 $F_d=6\\pi\\eta a v$（无滑移球形边界、连续介质低 Reynolds 数蠕动流）在工件中作为模型定义 `stokesCoefficient`/`dragForce` 编码，没有从 Navier–Stokes 方程与边界条件推导。所有依赖它的结论都只在该模型关系下条件成立。",
+      "description_en": "The Stokes drag law $F_d=6\\pi\\eta a v$ (no-slip spherical boundary, continuum low-Reynolds-number creeping flow) is encoded as the model definitions `stokesCoefficient`/`dragForce` and not derived from the Navier–Stokes equations with boundary conditions. All results depending on it hold conditionally within this model relation.",
+      "affected_results": [
+        "ChemLean.STOKESE.stokesCoefficient",
+        "ChemLean.STOKESE.dragForce",
+        "ChemLean.STOKESE.mobility_eq_speed_div_drag",
+        "ChemLean.STOKESE.stokes_mobility_relation"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "经典 Einstein 迁移率关系 $D=k_BT\\mu_{mob}$ 在工件中作为 `diffusivity` 的定义编码，没有从 Langevin/Fokker–Planck 方程或涨落耗散定理推导。因此 $D=k_BT/(6\\pi\\eta a)$ 是条件于该模型关系的代数结论。",
+      "description_en": "The classical Einstein mobility relation $D=k_BT\\mu_{mob}$ is encoded as the definition of `diffusivity` and not derived from Langevin/Fokker–Planck equations or the fluctuation–dissipation theorem. Thus $D=k_BT/(6\\pi\\eta a)$ is an algebraic consequence conditional on this model relation.",
+      "affected_results": [
+        "ChemLean.STOKESE.diffusivity",
+        "ChemLean.STOKESE.diffusivity_eq_einsteinDiffusivity",
+        "ChemLean.STOKESE.stokes_einstein_relation"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "自由三维长时扩散的均方位移律 $\\langle|\\mathbf X_t-\\mathbf X_0|^2\\rangle=6Dt$ 作为 `meanSquaredDisplacement` 的定义编码（与自由 Fick 扩散 $2dDt$ 在 $d=3$ 一致，参见 TH-000191）；没有构造布朗运动路径测度、Langevin 过程或证明过阻尼长时极限。",
+      "description_en": "The free three-dimensional long-time diffusive mean-squared displacement law $\\langle|\\mathbf X_t-\\mathbf X_0|^2\\rangle=6Dt$ is encoded as the definition of `meanSquaredDisplacement` (consistent with free Fickian diffusion $2dDt$ at $d=3$, cf. TH-000191); no Brownian path-space measure or Langevin process is constructed, and the overdamped long-time limit is not derived.",
+      "affected_results": [
+        "ChemLean.STOKESE.meanSquaredDisplacement",
+        "ChemLean.STOKESE.msd_eq_einsteinMsd",
+        "ChemLean.STOKESE.stokes_einstein_relation"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "全部结论只对稀薄悬浮液、孤立刚性球粒、牛顿流体、连续介质低 Reynolds 数无滑移 Stokes 流、过阻尼长时扩散区陈述；卡片列出的滑移边界、受限空间、非牛顿响应、粒子相互作用、转动扩散与瞬态流体惯性不在形式化范围内，也未构造 Reynolds 数或 Knudsen 数的无量纲判据。",
+      "description_en": "All conclusions are stated only for a dilute suspension of an isolated rigid sphere in a Newtonian fluid under continuum low-Reynolds-number no-slip Stokes flow in the overdamped long-time diffusive regime; the slip boundary conditions, confinement, non-Newtonian response, particle interactions, rotational diffusion, and transient fluid inertia listed in the card are outside the formalization, and no dimensionless criterion in terms of Reynolds or Knudsen numbers is constructed.",
+      "affected_results": [
+        "ChemLean.STOKESE.stokes_mobility_relation",
+        "ChemLean.STOKESE.stokes_einstein_diffusivity_iff",
+        "ChemLean.STOKESE.stokes_einstein_relation",
+        "ChemLean.STOKESE.stokes_einstein_scaling_laws",
+        "ChemLean.STOKESE.main"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "所有物理量在 Lean 中都是实数标量，取 coherent SI 数值（$a$ 为 m，$\\eta$ 为 Pa s，$T$ 为 K，$D$ 为 m² s⁻¹）；量纲一致性由 kernel `Dimension` 恒等式与三个 `SIUnit`（换算因子 1）辅助记录，但不做依类型量纲检查，也未进行单位换算。",
+      "description_en": "All physical quantities are real scalars in Lean with coherent-SI values ($a$ in m, $\\eta$ in Pa s, $T$ in K, $D$ in m² s⁻¹); dimensional consistency is recorded separately by kernel `Dimension` identities and three `SIUnit` values (conversion factor 1), but no dependently typed dimension check is performed and no unit conversion is carried out.",
+      "affected_results": [
+        "ChemLean.STOKESE.stokes_einstein_relation",
+        "ChemLean.STOKESE.viscosityDimension_eq",
+        "ChemLean.STOKESE.diffusivityDimension_eq"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ChemLean.STOKESE.stokes_einstein_relation",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "模型记录 `M : System` 包含共享 kernel 的 `PhysicalConstants`（其中 `kB > 0`，来自 `PhysicalConstants.kB_pos`）以及满足 `ha : 0 < a`、`heta : 0 < η`、`hT : 0 < T` 的水动力半径、动力黏度和绝对温度。",
+      "时间 `t > 0` 以显式假设 `ht` 传入；速度 `v > 0` 只用于 `stokes_mobility_relation` 与 `main` 中的迁移率部分。",
+      "模型把卡片给出的无滑移 Stokes 阻力 `F_d = 6π η a v`、Einstein 迁移率关系 `D = k_B T μ_mob` 和自由三维长时扩散均方位移 `⟨|X_t − X_0|²⟩ = 6 D t` 作为定义/模型关系（前件），未从 Navier–Stokes 或 Langevin 方程推导（见 `premise_gaps`）。",
+      "仅在稀薄悬浮液、连续介质低 Reynolds 数无滑移 Stokes 流、过阻尼长时扩散区成立；滑移、受限、非牛顿、粒子相互作用、转动扩散与瞬态惯性被排除。"
+    ],
+    "assumptions_en": [
+      "The model record `M : System` bundles the shared kernel `PhysicalConstants` (with `kB > 0` from `PhysicalConstants.kB_pos`) and a hydrodynamic radius, dynamic viscosity, and absolute temperature satisfying `ha : 0 < a`, `heta : 0 < η`, `hT : 0 < T`.",
+      "The time `t > 0` enters as the explicit hypothesis `ht`; the speed `v > 0` is used only in the mobility part of `stokes_mobility_relation` and `main`.",
+      "The model encodes the card's no-slip Stokes drag `F_d = 6π η a v`, the Einstein mobility relation `D = k_B T μ_mob`, and the free three-dimensional long-time diffusive mean-squared displacement `⟨|X_t − X_0|²⟩ = 6 D t` as definitions/model relations (premises), not derived from Navier–Stokes or Langevin equations (see `premise_gaps`).",
+      "It holds only for dilute suspensions, continuum low-Reynolds-number no-slip Stokes flow, and the overdamped long-time diffusive regime; slip, confinement, non-Newtonian response, particle interactions, rotational diffusion, and transient inertia are excluded."
+    ],
+    "summary_zh": "在无滑移球形蠕流模型下，工件证明迁移率 $\\mu_{mob}=v/F_d=(6\\pi\\eta a)^{-1}$，Einstein 扩散率 $D=k_BT\\mu_{mob}=k_BT/(6\\pi\\eta a)$（等价于 $D\\cdot 6\\pi\\eta a=k_BT$），三维长时均方位移 $\\langle|\\mathbf X_t-\\mathbf X_0|^2\\rangle=6Dt=k_BTt/(\\pi\\eta a)$，以及 $D$ 与 $T$ 成正比、与 $\\eta a$ 成反比的比值/乘积刻画，并给出维度与见证数值检查。",
+    "summary_en": "For the no-slip spherical creeping-flow model, the artifact proves the mobility $\\mu_{mob}=v/F_d=(6\\pi\\eta a)^{-1}$, the Einstein diffusivity $D=k_BT\\mu_{mob}=k_BT/(6\\pi\\eta a)$ (equivalently $D\\cdot 6\\pi\\eta a=k_BT$), the three-dimensional long-time mean-squared displacement $\\langle|\\mathbf X_t-\\mathbf X_0|^2\\rangle=6Dt=k_BTt/(\\pi\\eta a)$, and ratio/product characterizations of $D$ being directly proportional to $T$ and inversely proportional to $\\eta a$, together with dimensional and concrete witness checks."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "无滑移蠕动流给出速率 $v$ 下的阻力大小 $F_d=6\\pi\\eta a v$。因此平动迁移率为 $\\mu_{mob}=v/F_d=(6\\pi\\eta a)^{-1}$（单位 $\\mathrm{s\\,kg^{-1}}$）。",
+      "card_statement_en": "Creeping no-slip flow gives drag magnitude $F_d=6\\pi\\eta a v$ at speed $v$. Thus the translational mobility is $\\mu_{mob}=v/F_d=(6\\pi\\eta a)^{-1}$ (in $\\mathrm{s\\,kg^{-1}}$).",
+      "lean_declaration": "ChemLean.STOKESE.stokes_mobility_relation",
+      "mapping_zh": "`stokesCoefficient a η` 定义 $6\\pi\\eta a$，`dragForce a η v` 定义其乘以 $v$，`mobility a η` 定义其逆元；`stokes_mobility_relation`（底层 `mobility_eq_speed_div_drag`）证明 $v/F_d=\\mu_{mob}$ 及等价刻画 $\\mu\\cdot 6\\pi\\eta a=1$，不是定义展开。",
+      "mapping_en": "`stokesCoefficient a η` defines $6\\pi\\eta a$, `dragForce a η v` multiplies it by $v$, and `mobility a η` takes its inverse; `stokes_mobility_relation` (via `mobility_eq_speed_div_drag`) proves $v/F_d=\\mu_{mob}$ and the equivalent characterization $\\mu\\cdot 6\\pi\\eta a=1$, not by definitional unfolding."
+    },
+    {
+      "card_statement_zh": "在绝对温度 $T>0$ 下，经典 Einstein 关系给出 $D=k_BT\\mu_{mob}=k_BT/(6\\pi\\eta a)$（单位 $\\mathrm{m^2\\,s^{-1}}$），其中 $k_B$ 为 Boltzmann 常量。",
+      "card_statement_en": "At absolute temperature $T>0$, the classical Einstein relation gives $D=k_BT\\mu_{mob}=k_BT/(6\\pi\\eta a)$ (in $\\mathrm{m^2\\,s^{-1}}$), where $k_B$ is Boltzmann's constant.",
+      "lean_declaration": "ChemLean.STOKESE.diffusivity_eq_einsteinDiffusivity",
+      "mapping_zh": "`diffusivity kB T a η` 按 $k_BT\\mu_{mob}$ 定义，`einsteinDiffusivity kB T a η` 为闭式 $k_BT/(6\\pi\\eta a)$；`diffusivity_eq_einsteinDiffusivity` 与 `stokes_einstein_relation` 证明两者相等，`diffusivity_mul_stokesCoefficient` 给出等价乘积形式 $D\\cdot 6\\pi\\eta a=k_BT$。",
+      "mapping_en": "`diffusivity kB T a η` is defined as $k_BT\\mu_{mob}$, `einsteinDiffusivity kB T a η` as the closed form $k_BT/(6\\pi\\eta a)$; `diffusivity_eq_einsteinDiffusivity` and `stokes_einstein_relation` prove they agree, and `diffusivity_mul_stokesCoefficient` gives the equivalent product form $D\\cdot 6\\pi\\eta a=k_BT$."
+    },
+    {
+      "card_statement_zh": "在过阻尼长时区，自由三维扩散因此满足 $\\langle|\\mathbf X_t-\\mathbf X_0|^2\\rangle=6Dt=k_BTt/(\\pi\\eta a)$。",
+      "card_statement_en": "In the overdamped long-time regime, free three-dimensional diffusion consequently has $\\langle|\\mathbf X_t-\\mathbf X_0|^2\\rangle=6Dt=k_BTt/(\\pi\\eta a)$.",
+      "lean_declaration": "ChemLean.STOKESE.msd_eq_einsteinMsd",
+      "mapping_zh": "`meanSquaredDisplacement D t` 定义 $6Dt$，`einsteinMsd kB T a η t` 定义闭式 $k_BTt/(\\pi\\eta a)$；`msd_eq_einsteinMsd` 对 $t>0$ 证明把 $D=k_BT\\mu_{mob}$ 代入后的等式 $6Dt=k_BTt/(\\pi\\eta a)$。",
+      "mapping_en": "`meanSquaredDisplacement D t` defines $6Dt$ and `einsteinMsd kB T a η t` defines the closed form $k_BTt/(\\pi\\eta a)$; `msd_eq_einsteinMsd` proves, for $t>0$, the substituted identity $6Dt=k_BTt/(\\pi\\eta a)$ with $D=k_BT\\mu_{mob}$."
+    },
+    {
+      "card_statement_zh": "当这些参数恒定时，$D$ 与 $T$ 成正比并与 $\\eta a$ 成反比。",
+      "card_statement_en": "Hence $D$ is directly proportional to $T$ and inversely proportional to $\\eta a$ when these parameters are constant.",
+      "lean_declaration": "ChemLean.STOKESE.stokes_einstein_scaling_laws",
+      "mapping_zh": "`DirectlyProportionalInTemperature` 定义 $D(T')=cT'$（$c=k_B/(6\\pi\\eta a)$），`InverselyProportionalInEtaA` 定义 $D\\cdot(\\eta'a')=k_BT/(6\\pi)$；`stokes_einstein_scaling_laws` 证明二者及等价比值律 $D(T_1)/D(T_2)=T_1/T_2$ 与 $D(\\eta_1,a_1)/D(\\eta_2,a_2)=(\\eta_2a_2)/(\\eta_1a_1)$。",
+      "mapping_en": "`DirectlyProportionalInTemperature` defines $D(T')=cT'$ ($c=k_B/(6\\pi\\eta a)$) and `InverselyProportionalInEtaA` defines $D\\cdot(\\eta'a')=k_BT/(6\\pi)$; `stokes_einstein_scaling_laws` proves both plus the equivalent ratio laws $D(T_1)/D(T_2)=T_1/T_2$ and $D(\\eta_1,a_1)/D(\\eta_2,a_2)=(\\eta_2a_2)/(\\eta_1a_1)$."
+    },
+    {
+      "card_statement_zh": "单位：$\\eta$ 以 $\\mathrm{Pa\\,s}$ 计，$\\mu_{mob}$ 以 $\\mathrm{s\\,kg^{-1}}$ 计，$D$ 以 $\\mathrm{m^2\\,s^{-1}}$ 计；适用条件为稀薄悬浮液、连续介质低 Reynolds 数 Stokes 流、球形无滑移边界与扩散而非弹道时区。",
+      "card_statement_en": "Units: $\\eta$ in $\\mathrm{Pa\\,s}$, $\\mu_{mob}$ in $\\mathrm{s\\,kg^{-1}}$, $D$ in $\\mathrm{m^2\\,s^{-1}}$; assumptions are dilute suspension, continuum low-Reynolds-number Stokes flow, no-slip spherical boundary, and diffusive rather than ballistic time regime.",
+      "lean_declaration": "ChemLean.STOKESE.System",
+      "mapping_zh": "`System` 的字段把 $a>0$、$\\eta>0$、$T>0$ 与共享的 `kB>0` 显式带入（并由 `System.ha`、`System.heta`、`System.hT`、`System.kB_pos` 投影）；量纲由 `viscosityDimension`、`mobilityDimension`、`diffusivityDimension` 及 `pascalSecond`、`secondPerKilogram`、`squareMeterPerSecond` 三个 kernel `SIUnit`（换算因子 1）记录，`Proofs/Dimensions.lean` 的 `decide` 引理验证量纲链。适用域排除项见 `premise_gaps` 与接口假设 A8。",
+      "mapping_en": "The fields of `System` carry $a>0$, $\\eta>0$, $T>0$, and the shared `kB>0` explicitly (exported by `System.ha`, `System.heta`, `System.hT`, `System.kB_pos`); dimensions are recorded by `viscosityDimension`, `mobilityDimension`, `diffusivityDimension` and the kernel `SIUnit` values `pascalSecond`, `secondPerKilogram`, `squareMeterPerSecond` (conversion factor 1), and the `decide` lemmas in `Proofs/Dimensions.lean` check the dimension chain. Domain exclusions are recorded in `premise_gaps` and assumption A8."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.STOKESE.unitSystem_exists",
+      "kind": "witness",
+      "detail_zh": "构造 `unitSystem`（$a=\\eta=T=k_B=1$，全部正性字段由 `norm_num` 证明），并给出 $\\exists M:System,\\ M.a=1\\land M.\\eta=1\\land M.T=1\\land M.k_B=1$：模型类非空。",
+      "detail_en": "Constructs `unitSystem` ($a=\\eta=T=k_B=1$ with all positivity fields proved by `norm_num`) and gives $\\exists M:System,\\ M.a=1\\land M.\\eta=1\\land M.T=1\\land M.k_B=1$: the model class is nonempty."
+    },
+    {
+      "check": "ChemLean.STOKESE.unitSystem_diffusivity",
+      "kind": "witness",
+      "detail_zh": "在 `unitSystem` 上计算 $D=k_BT/(6\\pi\\eta a)=1/(6\\pi)$，验证 Einstein 扩散率公式可计算且非零。",
+      "detail_en": "Evaluates $D=k_BT/(6\\pi\\eta a)=1/(6\\pi)$ on `unitSystem`, showing the Einstein diffusivity formula is computable and nonzero."
+    },
+    {
+      "check": "ChemLean.STOKESE.unitSystem_msd",
+      "kind": "witness",
+      "detail_zh": "在 `unitSystem`、$t=1$ 上实例化 `msd_eq_einsteinMsd` 得 $\\langle|X_1-X_0|^2\\rangle=1/\\pi$，说明均方位移关系不是空语句。",
+      "detail_en": "Instantiates `msd_eq_einsteinMsd` on `unitSystem` at $t=1$ to get $\\langle|X_1-X_0|^2\\rangle=1/\\pi$, showing the MSD relation is not vacuous."
+    },
+    {
+      "check": "ChemLean.STOKESE.sampleSystem_diffusivity",
+      "kind": "witness",
+      "detail_zh": "在非平凡参数 $a=2$、$\\eta=3$、$T=5$、$k_B=1$ 上计算 $D=5/(36\\pi)$，验证闭式对一般正参数成立且数值可检验。",
+      "detail_en": "On nontrivial parameters $a=2$, $\\eta=3$, $T=5$, $k_B=1$ computes $D=5/(36\\pi)$, verifying the closed form on general positive parameters with an explicit numerical check."
+    },
+    {
+      "check": "ChemLean.STOKESE.sampleSystem_msd",
+      "kind": "witness",
+      "detail_zh": "同一 `sampleSystem`、$t=7$ 时由主关系得 $\\langle|X_7-X_0|^2\\rangle=35/(6\\pi)$：主定理的代入链在具体数值上可计算，且不依赖 `rfl`。",
+      "detail_en": "For the same `sampleSystem` at $t=7$ the main relation gives $\\langle|X_7-X_0|^2\\rangle=35/(6\\pi)$: the substitution chain is concretely computable and not proved by `rfl`."
+    }
+  ],
+  "kernel_gaps": []
+}
