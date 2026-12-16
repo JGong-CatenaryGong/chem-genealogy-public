@@ -1,0 +1,482 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000241",
+  "theory_version": 1,
+  "statement_hash": "024bf8b2e0d3e841532b79d6555a76703e478cecddffa36a60701d06a8ac6ae1",
+  "module": "Theory",
+  "primary_declaration": "HTVIB.meanRate_ne_of_variance_ne",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "provisional_definitions": [
+    "HTVIB.nuclearCoordinateConvention",
+    "HTVIB.radiativeRateConvention",
+    "HTVIB.Model",
+    "HTVIB.Model.truncatedDipole",
+    "HTVIB.Model.radiativeRate",
+    "HTVIB.Model.IsCondonDark",
+    "HTVIB.Environment",
+    "HTVIB.Environment.mean",
+    "HTVIB.Environment.variance",
+    "HTVIB.witnessModel",
+    "HTVIB.diracEnv",
+    "HTVIB.twoPointMeasure",
+    "HTVIB.twoPointEnv"
+  ],
+  "declarations": {
+    "definitions": [
+      "HTVIB.nuclearCoordinateConvention",
+      "HTVIB.radiativeRateConvention",
+      "HTVIB.Model",
+      "HTVIB.Model.truncatedDipole",
+      "HTVIB.Model.radiativeRate",
+      "HTVIB.Model.IsCondonDark",
+      "HTVIB.Environment",
+      "HTVIB.Environment.mean",
+      "HTVIB.Environment.variance",
+      "HTVIB.witnessModel",
+      "HTVIB.diracEnv",
+      "HTVIB.twoPointMeasure",
+      "HTVIB.twoPointEnv"
+    ],
+    "main_theorems": [
+      "HTVIB.rate_of_condonDark",
+      "HTVIB.rate_pos_of_condonDark",
+      "HTVIB.meanRate_eq_variance",
+      "HTVIB.meanRate_ne_of_variance_ne"
+    ],
+    "auxiliary_theorems": [
+      "HTVIB.dipole_of_condonDark",
+      "HTVIB.variance_eq_secondMoment",
+      "HTVIB.meanRate_eq_sigmaSq",
+      "HTVIB.meanRate_ne_of_sigmaSq_ne",
+      "HTVIB.witnessModel_condonDark",
+      "HTVIB.witnessModel_b_ne_zero",
+      "HTVIB.witness_rate_values",
+      "HTVIB.witness_pointwise_activation",
+      "HTVIB.diracEnv_mean",
+      "HTVIB.diracEnv_variance",
+      "HTVIB.integrable_twoPoint",
+      "HTVIB.integral_twoPoint",
+      "HTVIB.twoPointEnv_mean",
+      "HTVIB.twoPointEnv_variance",
+      "HTVIB.witness_meanRate_dirac",
+      "HTVIB.witness_meanRate_twoPoint",
+      "HTVIB.witness_variance_distinction",
+      "HTVIB.witness_main_theorem_instance",
+      "HTVIB.witness_bundle"
+    ],
+    "nontriviality_checks": [
+      "HTVIB.witness_rate_values",
+      "HTVIB.witness_pointwise_activation",
+      "HTVIB.witness_meanRate_dirac",
+      "HTVIB.witness_meanRate_twoPoint",
+      "HTVIB.witness_variance_distinction",
+      "HTVIB.witness_main_theorem_instance",
+      "HTVIB.witness_bundle"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "HTVIB.rate_of_condonDark",
+    "HTVIB.rate_pos_of_condonDark",
+    "HTVIB.meanRate_eq_variance",
+    "HTVIB.meanRate_ne_of_variance_ne",
+    "HTVIB.meanRate_eq_sigmaSq",
+    "HTVIB.meanRate_ne_of_sigmaSq_ne",
+    "HTVIB.variance_eq_secondMoment"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "HTVIB.nuclearCoordinateConvention",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "role_zh": "记录活性核坐标 `Q` 的符号、单位与参考约定的 kernel 约定记录；复用 `ChemLean.Kernel.Units.QuantityConvention`。",
+        "role_en": "Kernel convention record for the symbol, unit, and reference convention of the active nuclear coordinate `Q`; reuses `ChemLean.Kernel.Units.QuantityConvention`.",
+        "assumption_ids": [],
+        "units_zh": "相干 SI 长度单位；不固定具体坐标数值。",
+        "units_en": "Coherent-SI length unit; no numerical coordinate value is fixed."
+      },
+      {
+        "name": "HTVIB.radiativeRateConvention",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "role_zh": "记录一阶辐射速率 `k_r` 的符号、单位与参考约定；复用 kernel 的 `QuantityConvention`。",
+        "role_en": "Kernel convention record for the symbol, unit, and reference convention of the first-order radiative rate `k_r`; reuses the kernel `QuantityConvention`.",
+        "assumption_ids": [],
+        "units_zh": "s⁻¹（速率）。",
+        "units_en": "s⁻¹ (rate)."
+      },
+      {
+        "name": "HTVIB.Model",
+        "signature": "{E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] : Type u",
+        "role_zh": "固定电子态的一阶跃迁偶极模型，字段为比例常数 `C`、正性证明 `C_pos`、Condon 偶极 `mu0` 与一阶 Herzberg–Teller 矢量 `b`。",
+        "role_en": "First-order transition-dipole model for fixed electronic states, with fields for the proportionality constant `C`, its positivity proof `C_pos`, the Condon dipole `mu0`, and the first-order Herzberg–Teller vector `b`.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "`C` 与偶极矢量取相干 SI 解释；Lean 中为实数与 `E` 中的矢量，不固定数值。",
+        "units_en": "`C` and the dipole vectors are interpreted in coherent SI; in Lean they are a real number and vectors in `E`, with no numerical values fixed."
+      },
+      {
+        "name": "HTVIB.Model.truncatedDipole",
+        "signature": "{E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (M : Model E) (Q : ℝ) : E",
+        "role_zh": "一阶（Condon 加线性 Herzberg–Teller）截断跃迁偶极 `μ(Q) = μ₀ + Q • b`；不包含 `O(Q²)` 余项。",
+        "role_en": "First-order (Condon plus linear Herzberg–Teller) truncated transition dipole `μ(Q) = μ₀ + Q • b`; the `O(Q²)` remainder is not represented.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "`E` 值跃迁偶极；物理上取电荷·长度单位，`Q` 一阶项相应缩放。",
+        "units_en": "`E`-valued transition dipole; physically charge-times-length units, scaled consistently with the first-order `Q` term."
+      },
+      {
+        "name": "HTVIB.Model.radiativeRate",
+        "signature": "{E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (M : Model E) (Q : ℝ) : ℝ",
+        "role_zh": "一阶辐射速率 `k_r(Q) = C ‖μ(Q)‖²`；Condon 暗态时化为卡片公式 `C ‖b‖² Q²`。",
+        "role_en": "First-order radiative rate `k_r(Q) = C ‖μ(Q)‖²`; in the Condon-dark case it becomes the card formula `C ‖b‖² Q²`.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "s⁻¹（速率）。",
+        "units_en": "s⁻¹ (rate)."
+      },
+      {
+        "name": "HTVIB.Model.IsCondonDark",
+        "signature": "{E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (M : Model E) : Prop",
+        "role_zh": "Condon 暗态谓词，定义为 `M.mu0 = 0`。",
+        "role_en": "Condon-dark predicate, defined as `M.mu0 = 0`.",
+        "assumption_ids": [
+          "A4"
+        ],
+        "units_zh": "无量纲谓词。",
+        "units_en": "Dimensionless predicate."
+      },
+      {
+        "name": "HTVIB.Environment",
+        "signature": "Type",
+        "role_zh": "核坐标环境记录：`ℝ` 上的概率测度 `μ`，以及 `Q` 与 `Q²` 的可积性字段；用于承载卡片中的分布与方差语境。",
+        "role_en": "Nuclear-coordinate environment record: a probability measure `μ` on `ℝ` together with integrability fields for `Q` and `Q²`; it carries the card's distribution and variance setting.",
+        "assumption_ids": [
+          "A3"
+        ],
+        "units_zh": "`Q` 以相干 SI 长度单位计；测度本身无量纲。",
+        "units_en": "`Q` is measured in coherent-SI length units; the measure itself is dimensionless."
+      },
+      {
+        "name": "HTVIB.Environment.mean",
+        "signature": "(Γ : Environment) : ℝ",
+        "role_zh": "核坐标均值 `⟨Q⟩ = ∫ q dμ`，定义为对 `Γ.μ` 的 Bochner 积分。",
+        "role_en": "Nuclear-coordinate mean `⟨Q⟩ = ∫ q dμ`, defined as the Bochner integral against `Γ.μ`.",
+        "assumption_ids": [
+          "A3"
+        ],
+        "units_zh": "长度单位（与 `Q` 相同）。",
+        "units_en": "Length units (same as `Q`)."
+      },
+      {
+        "name": "HTVIB.Environment.variance",
+        "signature": "(Γ : Environment) : ℝ",
+        "role_zh": "核坐标方差 `σ² = ∫ (q - ⟨Q⟩)² dμ`；零均值时等于二阶矩 `∫ q² dμ`。",
+        "role_en": "Nuclear-coordinate variance `σ² = ∫ (q - ⟨Q⟩)² dμ`; with zero mean it equals the second moment `∫ q² dμ`.",
+        "assumption_ids": [
+          "A3"
+        ],
+        "units_zh": "长度平方单位。",
+        "units_en": "Length-squared units."
+      },
+      {
+        "name": "HTVIB.witnessModel",
+        "signature": "Model ℝ",
+        "role_zh": "具体非空性见证模型：取 $E=\\mathbb{R}$、$C=1$、$\\mu_0=0$、$b=1$。",
+        "role_en": "Concrete non-vacuity witness model: $E=\\mathbb{R}$, $C=1$, $\\mu_0=0$, and $b=1$.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "units_zh": "`E = ℝ` 为实内积空间；数值仅用于见证，不固定理论参数。",
+        "units_en": "`E = ℝ` is the real inner product space; the numerical values only form a witness and do not fix the theory parameters."
+      },
+      {
+        "name": "HTVIB.diracEnv",
+        "signature": "(x : ℝ) : Environment",
+        "role_zh": "以 `x` 为中心的 Dirac 概率测度环境，均值 `x`、方差 `0`。",
+        "role_en": "Dirac probability-measure environment centred at `x`, with mean `x` and variance `0`.",
+        "assumption_ids": [
+          "A3"
+        ],
+        "units_zh": "`x` 与 `Q` 同以相干 SI 长度单位解释。",
+        "units_en": "`x` and `Q` are interpreted in coherent-SI length units."
+      },
+      {
+        "name": "HTVIB.twoPointMeasure",
+        "signature": "Measure ℝ",
+        "role_zh": "`{-1, 1}` 上的对称两点概率测度，每点权重 $1/2$，均值 $0$、方差 $1$。",
+        "role_en": "Symmetric two-point probability measure on `{-1, 1}` with weight $1/2$ at each point, mean $0$, and variance $1$.",
+        "assumption_ids": [
+          "A3"
+        ],
+        "units_zh": "测度本身无量纲；支撑点以长度单位解释。",
+        "units_en": "The measure itself is dimensionless; its support points are interpreted in length units."
+      },
+      {
+        "name": "HTVIB.twoPointEnv",
+        "signature": "Environment",
+        "role_zh": "由 `twoPointMeasure` 构成的环境，用于验证非零方差下的系综公式。",
+        "role_en": "The environment built from `twoPointMeasure`, used to verify the ensemble formula at nonzero variance.",
+        "assumption_ids": [
+          "A3"
+        ],
+        "units_zh": "与 `Environment` 相同，`Q` 以相干 SI 长度单位计。",
+        "units_en": "As in `Environment`, `Q` is measured in coherent-SI length units."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "HTVIB.rate_of_condonDark",
+        "signature": "{E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (M : Model E) (h : M.mu0 = 0) (Q : ℝ) : M.radiativeRate Q = M.C * ‖M.b‖ ^ 2 * Q ^ 2",
+        "proof_type_zh": "将 Condon 暗态下的截断偶极化为 `Q • b`，展开范数平方，并化简 `Q²`。",
+        "proof_type_en": "Reduce the truncated dipole under `μ₀ = 0` to `Q • b`, expand the squared norm, and simplify `Q²`.",
+        "explicit_assumptions_zh": [
+          "`M : Model E` 固定电子态参数 `(C, μ₀, b)`，且 `C > 0`。",
+          "`h : M.mu0 = 0`：Condon 暗态条件。",
+          "`Q : ℝ`：单个活性核坐标。",
+          "一阶截断模型，不含 `O(Q²)` 余项。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : Model E` fixes the electronic-state parameters `(C, μ₀, b)` with `C > 0`.",
+          "`h : M.mu0 = 0`: the Condon-dark condition.",
+          "`Q : ℝ`: the single active nuclear coordinate.",
+          "First-order truncated model without the `O(Q²)` remainder."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "HTVIB.rate_pos_of_condonDark",
+        "signature": "{E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (M : Model E) (h : M.mu0 = 0) (hb : M.b ≠ 0) {Q : ℝ} (hQ : Q ≠ 0) : 0 < M.radiativeRate Q",
+        "proof_type_zh": "代入 Condon 暗态速率公式，并利用 `C > 0`、`‖b‖² > 0`、`Q² > 0` 的乘积正性。",
+        "proof_type_en": "Substitute the Condon-dark rate formula and use the positivity of the product of `C > 0`, `‖b‖² > 0`, and `Q² > 0`.",
+        "explicit_assumptions_zh": [
+          "`M : Model E`，`C > 0`。",
+          "`h : M.mu0 = 0`。",
+          "`hb : M.b ≠ 0`。",
+          "`hQ : Q ≠ 0`。",
+          "一阶截断模型。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : Model E` with `C > 0`.",
+          "`h : M.mu0 = 0`.",
+          "`hb : M.b ≠ 0`.",
+          "`hQ : Q ≠ 0`.",
+          "First-order truncated model."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "HTVIB.meanRate_eq_variance",
+        "signature": "{E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (M : Model E) (h : M.mu0 = 0) (Γ : Environment) (hmean : Γ.mean = 0) : ∫ q, M.radiativeRate q ∂Γ.μ = M.C * ‖M.b‖ ^ 2 * Γ.variance",
+        "proof_type_zh": "把速率换成 `C ‖b‖² Q²`，从 Bochner 积分中提出常数，再利用零均值使方差等于二阶矩。",
+        "proof_type_en": "Replace the rate by `C ‖b‖² Q²`, pull the constant out of the Bochner integral, and use zero mean to identify variance with the second moment.",
+        "explicit_assumptions_zh": [
+          "`M : Model E`，`C > 0`。",
+          "`h : M.mu0 = 0`。",
+          "`Γ : Environment` 为概率测度，`Q` 与 `Q²` 可积。",
+          "`hmean : Γ.mean = 0`。",
+          "一阶截断模型，不含高阶项。"
+        ],
+        "explicit_assumptions_en": [
+          "`M : Model E` with `C > 0`.",
+          "`h : M.mu0 = 0`.",
+          "`Γ : Environment` is a probability measure with integrable `Q` and `Q²`.",
+          "`hmean : Γ.mean = 0`.",
+          "First-order truncated model without higher-order terms."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A6"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "HTVIB.meanRate_ne_of_variance_ne",
+        "signature": "{E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (M : Model E) (h : M.mu0 = 0) (hb : M.b ≠ 0) (Γ₁ Γ₂ : Environment) (hmean₁ : Γ₁.mean = 0) (hmean₂ : Γ₂.mean = 0) (hvar : Γ₁.variance ≠ Γ₂.variance) : ∫ q, M.radiativeRate q ∂Γ₁.μ ≠ ∫ q, M.radiativeRate q ∂Γ₂.μ",
+        "proof_type_zh": "对两个环境分别使用系综公式；由于 `C ‖b‖² ≠ 0`，若平均速率相等则方差相等，与 `hvar` 矛盾。",
+        "proof_type_en": "Apply the ensemble formula to both environments; since `C ‖b‖² ≠ 0`, equal mean rates would imply equal variances, contradicting `hvar`.",
+        "explicit_assumptions_zh": [
+          "两个环境共用同一个 `M : Model E`，`C > 0`。",
+          "`h : M.mu0 = 0`。",
+          "`hb : M.b ≠ 0`。",
+          "`hmean₁ : Γ₁.mean = 0`、`hmean₂ : Γ₂.mean = 0`。",
+          "`hvar : Γ₁.variance ≠ Γ₂.variance`。",
+          "一阶截断模型，不含新化学物种。"
+        ],
+        "explicit_assumptions_en": [
+          "Both environments share the same `M : Model E` with `C > 0`.",
+          "`h : M.mu0 = 0`.",
+          "`hb : M.b ≠ 0`.",
+          "`hmean₁ : Γ₁.mean = 0` and `hmean₂ : Γ₂.mean = 0`.",
+          "`hvar : Γ₁.variance ≠ Γ₂.variance`.",
+          "First-order truncated model with no new chemical species."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A6"
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_zh": "电子态和比例常数 `C > 0` 固定；本工件用 `Model E` 的字段 `(C, mu0, b)` 表示这些固定数据，并在两个环境的比较中复用同一个 `Model` 实例。",
+        "statement_en": "The electronic states and the proportionality constant `C > 0` are fixed; this artifact represents that fixed data by the fields `(C, mu0, b)` of `Model E`, and reuses one and the same `Model` instance when comparing environments."
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_zh": "跃迁偶极只保留对单个活性坐标 `Q` 的一阶项：`μ(Q) = μ₀ + Q • b`；`O(Q²)` 余项、超出单一有效矢量 `b` 的态混合及非辐射速率不在模型内。",
+        "statement_en": "The transition dipole retains only the first-order term in the single active coordinate `Q`, `μ(Q) = μ₀ + Q • b`; the `O(Q²)` remainder, state mixing beyond the single effective vector `b`, and nonradiative rates are outside the model."
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_zh": "环境实现为 `ℝ` 上的概率测度 `μ`，且 `Q` 与 `Q²` 可积；均值 `Γ.mean` 与方差 `Γ.variance` 由 Bochner 积分定义。卡片只说“具有方差的分布”，这一步是标准测度论实现。",
+        "statement_en": "The environment is realized as a probability measure `μ` on `ℝ` with integrable `Q` and `Q²`; the mean `Γ.mean` and variance `Γ.variance` are defined by Bochner integrals. The card only says “a distribution with variance”; this step is the standard measure-theoretic realization."
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_zh": "Condon 暗态条件 `μ₀ = 0`；四条主定理都在此条件下陈述（`rate_of_condonDark`、`rate_pos_of_condonDark`、`meanRate_eq_variance`、`meanRate_ne_of_variance_ne`）。",
+        "statement_en": "The Condon-dark condition `μ₀ = 0`; all four main theorems are stated under this condition (`rate_of_condonDark`, `rate_pos_of_condonDark`, `meanRate_eq_variance`, `meanRate_ne_of_variance_ne`)."
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_zh": "点态严格正性需要 `b ≠ 0` 且 `Q ≠ 0`（定理 `rate_pos_of_condonDark` 的显式假设）。",
+        "statement_en": "Pointwise strict positivity requires `b ≠ 0` and `Q ≠ 0` (explicit hypotheses of `rate_pos_of_condonDark`)."
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_zh": "系综结果需要零均值 `Γ.mean = 0`；两个环境的比较还需要 `b ≠ 0` 与不同方差 `Γ₁.variance ≠ Γ₂.variance`。",
+        "statement_en": "The ensemble results require zero mean `Γ.mean = 0`; comparing two environments additionally requires `b ≠ 0` and different variances `Γ₁.variance ≠ Γ₂.variance`."
+      }
+    ],
+    "units_conventions_zh": "采用相干 SI 标度：核坐标 `Q` 以长度单位计，跃迁偶极矢量以电荷·长度单位计，`b` 为一阶偶极对长度的导数，`k_r` 以 s⁻¹ 计，`C` 是使 `C ‖μ‖²` 具有 s⁻¹ 单位的抽象正常数。`HTVIB.nuclearCoordinateConvention` 与 `HTVIB.radiativeRateConvention` 复用 `ChemLean.Kernel.Units.QuantityConvention` 记录符号、单位与参考约定。Lean 中各物理量取实数值或 `E` 中的矢量；不固定数值，不做单位换算，不设定热力学标准态或参考温度/压力。",
+    "units_conventions_en": "Coherent SI scaling is used: the nuclear coordinate `Q` is measured in length units, the transition-dipole vector in charge-times-length units, `b` is the first-order dipole derivative with respect to length, `k_r` is in s⁻¹, and `C` is an abstract positive constant making `C ‖μ‖²` have units of s⁻¹. `HTVIB.nuclearCoordinateConvention` and `HTVIB.radiativeRateConvention` reuse `ChemLean.Kernel.Units.QuantityConvention` to record symbol, unit, and reference conventions. In Lean the physical quantities are real numbers or vectors in `E`; no numerical values are fixed, no unit conversion is performed, and no thermodynamic standard state or reference temperature/pressure is set.",
+    "model_parameters": [
+      {
+        "name": "E",
+        "type": "Type u with [NormedAddCommGroup E] [InnerProductSpace ℝ E]",
+        "constraint_zh": "任一实内积空间，物理上为跃迁偶极矢量的载体；结论只使用范数与实数标量乘法，不假设有限维、完备性、特定维数或坐标基。",
+        "constraint_en": "Any real inner product space, physically the carrier of the transition-dipole vector; the results use only the norm and real scalar multiplication and assume neither finite dimensionality, completeness, a specific dimension, nor a coordinate basis."
+      },
+      {
+        "name": "C",
+        "type": "ℝ",
+        "constraint_zh": "`0 < C`，由 `Model.C_pos` 显式携带；不固定数值，也不将其等同于 `ε₀`、`ħ` 或 `c` 的组合。",
+        "constraint_en": "`0 < C`, explicitly carried by `Model.C_pos`; no numerical value is fixed and it is not identified with a combination of `ε₀`, `ħ`, or `c`."
+      },
+      {
+        "name": "mu0",
+        "type": "E",
+        "constraint_zh": "零位移 Condon 偶极；主结果要求 `M.mu0 = 0`（`Model.IsCondonDark`）。",
+        "constraint_en": "The zero-displacement Condon dipole; the main results require `M.mu0 = 0` (`Model.IsCondonDark`)."
+      },
+      {
+        "name": "b",
+        "type": "E",
+        "constraint_zh": "一阶 Herzberg–Teller 偶极导数；点态正性与不同方差区分结果要求 `M.b ≠ 0`。",
+        "constraint_en": "The first-order Herzberg–Teller dipole derivative; the pointwise positivity and variance-distinction results require `M.b ≠ 0`."
+      },
+      {
+        "name": "Q",
+        "type": "ℝ",
+        "constraint_zh": "单个活性核坐标；点态正性要求 `Q ≠ 0`，系综结果中由 `Environment.μ` 给出分布。",
+        "constraint_en": "The single active nuclear coordinate; pointwise positivity requires `Q ≠ 0`, and in the ensemble results its distribution is given by `Environment.μ`."
+      },
+      {
+        "name": "Γ",
+        "type": "Environment",
+        "constraint_zh": "`ℝ` 上的概率测度 `μ`，且 `Q` 与 `Q²` 可积；`Γ.mean` 与 `Γ.variance` 为相应 Bochner 积分。",
+        "constraint_en": "A probability measure `μ` on `ℝ` with integrable `Q` and `Q²`; `Γ.mean` and `Γ.variance` are the corresponding Bochner integrals."
+      },
+      {
+        "name": "σ",
+        "type": "ℝ",
+        "constraint_zh": "卡片方差记号 `σ²`；`meanRate_eq_sigmaSq` 假设 `Γ.variance = σ²`，`meanRate_ne_of_sigmaSq_ne` 假设两个环境的方差分别为 `σ₁²`、`σ₂²` 且不等。",
+        "constraint_en": "The card's variance notation `σ²`; `meanRate_eq_sigmaSq` assumes `Γ.variance = σ²`, and `meanRate_ne_of_sigmaSq_ne` assumes the two variances are `σ₁²` and `σ₂²` with `σ₁² ≠ σ₂²`."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对四条主定理、辅助恒等式、具体见证与全部核心定义运行 `#print axioms` 审计。",
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the four main theorems, auxiliary identities, concrete witnesses, and all core definitions."
+  },
+  "self_check": {
+    "commands": [
+      "./build.sh"
+    ],
+    "status": "passed",
+    "passed": true,
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Witness、Proofs、Theory），无 `sorry`/`admit`/自定义公理、`native_decide` 或 `unsafe`；`#print axioms` 显示四条主定理、辅助恒等式与全部具体见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Witness, Proofs, Theory) with no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe`; `#print axioms` shows that the four main theorems, auxiliary identities, and all concrete witnesses depend only on `propext`, `Classical.choice`, and `Quot.sound`."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0"
+}
