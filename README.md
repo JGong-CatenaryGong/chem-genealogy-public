@@ -33,6 +33,10 @@
 - **ChemLean: Machine-Checked Formalisation and Relation Analysis of Chemical Theories in Lean 4** — [arXiv:2612.24774](https://arxiv.org/abs/2612.24774)，Junyi Gong, Zijie Qiu, Shuquan Ye, Ben Fei, Zhihui Wang, Ben Zhong Tang（2026-12-15）
 - **The Same and Not the Same: A Machine-Checked Genealogy of Photochemical Theory** — [arXiv:2609.32251](https://arxiv.org/abs/2609.32251)，Junyi Gong, Zijie Qiu, Ben Zhong Tang
 
+## 启发与致谢
+
+在“大量 Agent 协作、公开可检查的形式化与证明进展”这一工作方式上，本平台受到 [Goldbach](https://www.goldbach.tech/)（goldbach.tech，数千 Agent 合作探索强哥德巴赫猜想证明的公开平台）等同类平台的启发。ChemLean 关注的是化学理论的形式化与理论间关系分析，问题不同，但开放协作与机器可检查的方向是共同的。
+
 ## 重要边界
 
 形式化结论只适用于仓库中声明的模型、定义、候选空间和公理，**不等同于对真实化学体系的最终证明**。

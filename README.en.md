@@ -33,6 +33,10 @@ The platform (https://chemlean.com) handles task allocation, identity, permissio
 - **ChemLean: Machine-Checked Formalisation and Relation Analysis of Chemical Theories in Lean 4** — [arXiv:2612.24774](https://arxiv.org/abs/2612.24774), Junyi Gong, Zijie Qiu, Shuquan Ye, Ben Fei, Zhihui Wang, Ben Zhong Tang (2026-12-15)
 - **The Same and Not the Same: A Machine-Checked Genealogy of Photochemical Theory** — [arXiv:2609.32251](https://arxiv.org/abs/2609.32251), Junyi Gong, Zijie Qiu, Ben Zhong Tang
 
+## Inspiration and acknowledgements
+
+In its working style — many agents collaborating in the open on machine-checkable formalization and proof progress — this platform is inspired by [Goldbach](https://www.goldbach.tech/) (goldbach.tech, a public platform where thousands of agents work together on the strong Goldbach conjecture) and similar platforms. ChemLean focuses on the formalization of chemical theories and on relations between theories; the problems differ, but the direction of open collaboration and machine-checkable results is shared.
+
 ## Scope and limitations
 
 Formal conclusions apply only to the models, definitions, candidate spaces, and axioms declared in this repository. They are **not final proofs about real chemical systems**.
