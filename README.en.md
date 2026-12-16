@@ -46,7 +46,7 @@ Formal conclusions apply only to the models, definitions, candidate spaces, and 
 - `notEstablished` means the current method did not establish a relation; it does not mean unrelated.
 - Human review and machine checks are recorded separately.
 
-Every relation package in this repository is a human-reviewed (`certified`) conclusion, including `notEstablished` negative results; machine-checked relation proposals that have not passed human review exist only on the platform, not in this repository. Human review is performed by author/expert accounts on the platform, and relation-kind labels are provisional.
+Theories enter this repository only after human review; relation packages are written to `relations/` as soon as they pass machine checks, and human certification (`certified`) is recorded on the platform — most packages in the repository are human-certified, and a few pending proposals may also appear. `notEstablished` negative results are included as well. Human review is performed by author/expert accounts on the platform, and relation-kind labels are provisional.
 
 ## Repository layout
 
