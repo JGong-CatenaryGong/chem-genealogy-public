@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `350f89b4915cb275d38636b8beddc5e6d00c9ef0`
-- Generated from commit date: `2026-12-16T18:38:06+08:00`
-- Theories: 271
-- Accepted submissions: 225
+- Source commit: `abf90d5b6960cbaaaa8a41ae6f41e37fedeb8690`
+- Generated from commit date: `2026-12-16T18:38:35+08:00`
+- Theories: 272
+- Accepted submissions: 226
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1990,6 +1990,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3ce66fec5c8e7d5e157f6fa0` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000240 · 二位点Frenkel激子的亮态与暗态选择
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_d9eb3bd365363935ca307d12` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
 
 ### TH-000241 · Herzberg–Teller非Condon暗态辐射激活
 
