@@ -1,0 +1,588 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on all main theorems, auxiliary identities, and concrete witnesses.",
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对全部主定理、辅助恒等式与具体见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "DIMEREQ.discriminantSqrt_pos",
+      "DIMEREQ.one_lt_discriminantSqrt",
+      "DIMEREQ.monomerConc_pos",
+      "DIMEREQ.monomerConc_quadratic",
+      "DIMEREQ.dimerConc_pos",
+      "DIMEREQ.dimerConc_eq_half",
+      "DIMEREQ.equilibrium_equation_C",
+      "DIMEREQ.equilibrium_equation_K",
+      "DIMEREQ.monomerFraction_strictAntiOn",
+      "DIMEREQ.dimerFraction_strictMonoOn",
+      "DIMEREQ.monomerUnits_amountAt_conserved",
+      "DIMEREQ.witness_monomerConc_one",
+      "DIMEREQ.witness_dimerConc_one",
+      "DIMEREQ.witness_monomerConc_three",
+      "DIMEREQ.witness_dimerConc_three",
+      "DIMEREQ.witness_values",
+      "DIMEREQ.witness_equilibrium",
+      "DIMEREQ.witness_main_theorem_instance",
+      "DIMEREQ.witness_equilibrium_three"
+    ],
+    "definitions": [
+      "DIMEREQ.monomerConcentrationConvention",
+      "DIMEREQ.dimerConcentrationConvention",
+      "DIMEREQ.associationConstantConvention",
+      "DIMEREQ.totalConcentrationConvention",
+      "DIMEREQ.monomerFractionConvention",
+      "DIMEREQ.dimerFractionConvention",
+      "DIMEREQ.Species",
+      "DIMEREQ.associationStoichiometry",
+      "DIMEREQ.monomerUnitCount",
+      "DIMEREQ.discriminantSqrt",
+      "DIMEREQ.monomerConc",
+      "DIMEREQ.dimerConc",
+      "DIMEREQ.monomerFraction",
+      "DIMEREQ.dimerFraction",
+      "DIMEREQ.IsPositiveEquilibrium"
+    ],
+    "main_theorems": [
+      "DIMEREQ.equilibrium_characterization",
+      "DIMEREQ.positive_equilibrium_exists",
+      "DIMEREQ.unique_positive_equilibrium",
+      "DIMEREQ.dimerConc_formula",
+      "DIMEREQ.monomerFraction_eq",
+      "DIMEREQ.dimerFraction_eq",
+      "DIMEREQ.monomerFraction_lt_of_lt",
+      "DIMEREQ.dimerFraction_lt_of_lt"
+    ],
+    "nontriviality_checks": [
+      "DIMEREQ.witness_values",
+      "DIMEREQ.witness_equilibrium",
+      "DIMEREQ.witness_equilibrium_three",
+      "DIMEREQ.witness_main_theorem_instance"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The model is ground-state association `2M ⇌ D` with association constant `K = [D]/[M]^2 > 0`; the positivity of `K` is the explicit hypothesis `hK : 0 < K` in the main theorems.",
+        "statement_zh": "模型为基态缔合 `2M ⇌ D`，缔合常数 `K = [D]/[M]^2 > 0`；`K` 的正性在主定理中作为显式假设 `hK : 0 < K`。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The total monomer-unit concentration is `C = [M] + 2[D] > 0`; `m = [M]` and `d = [D]` are concentrations and the positive-solution domain is `m > 0`, `d > 0`.",
+        "statement_zh": "总单体单元浓度 `C = [M] + 2[D] > 0`；`m = [M]` 与 `d = [D]` 是浓度，正解域为 `m > 0`、`d > 0`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "This artifact treats ground-state association only; it introduces no excited state, emission, excimer, diffusion, or time variable.",
+        "statement_zh": "本工件只处理基态缔合；不引入激发态、发光、激基缔合物、扩散或时间变量。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "The card does not specify a system of units. The formalization interprets `m`, `d`, and `C` as real numbers in one coherent concentration unit, `K` as a real number in reciprocal-concentration units, and the fractions as dimensionless; symbols and units are recorded in `QuantityConvention`, and no unit conversion or dimensional analysis is performed.",
+        "statement_zh": "卡片未指定单位制。形式化把 `m`、`d`、`C` 解释为同一相干浓度单位的实数，把 `K` 解释为倒数浓度单位的实数，分数无量纲；符号与单位记录在 `QuantityConvention` 中，不做单位换算或量纲分析。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "The card says “unique positive solution” without writing the positive domain into the equations; the formalization uses `IsPositiveEquilibrium` to require `m > 0` and `d > 0` explicitly and proves existence and uniqueness on this positive-concentration domain.",
+        "statement_zh": "卡片说“唯一正解”，但未把正解域写成方程的一部分；形式化用 `IsPositiveEquilibrium` 显式要求 `m > 0` 与 `d > 0`，并在这个正浓度域上证明存在性与唯一性。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "The card writes the dimer fraction as `2d/C`; the formalization follows the card and defines `dimerFraction K C = 2 * d / C`, not `d/C`.",
+        "statement_zh": "卡片把“dimer fraction”写成 `2d/C`；形式化按卡片采用 `dimerFraction K C = 2 * d / C`，而不是 `d/C`。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "DIMEREQ.monomerConcentrationConvention",
+        "role_en": "Kernel convention record for the symbol, unit, and reference convention of the monomer concentration `m = [M]`; reuses `ChemLean.Kernel.Units.QuantityConvention`.",
+        "role_zh": "记录单体浓度 `m = [M]` 的符号、单位与参考约定的 kernel 约定记录；复用 `ChemLean.Kernel.Units.QuantityConvention`。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "mol/L (coherent concentration unit).",
+        "units_zh": "mol/L（相干浓度单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "DIMEREQ.dimerConcentrationConvention",
+        "role_en": "Kernel convention record for the symbol, unit, and reference convention of the dimer concentration `d = [D]`; reuses `ChemLean.Kernel.Units.QuantityConvention`.",
+        "role_zh": "记录二聚体浓度 `d = [D]` 的符号、单位与参考约定的 kernel 约定记录；复用 `ChemLean.Kernel.Units.QuantityConvention`。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "mol/L (coherent concentration unit).",
+        "units_zh": "mol/L（相干浓度单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "DIMEREQ.associationConstantConvention",
+        "role_en": "Kernel convention record for the symbol, unit, and reference convention of the association constant `K = [D]/[M]^2`; its dimension is inverse concentration.",
+        "role_zh": "记录缔合常数 `K = [D]/[M]^2` 的符号、单位与参考约定；量纲为浓度倒数。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "L/mol (reciprocal-concentration unit).",
+        "units_zh": "L/mol（倒数浓度单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "DIMEREQ.totalConcentrationConvention",
+        "role_en": "Kernel convention record for the symbol, unit, and reference convention of the total monomer-unit concentration `C = [M] + 2[D]`.",
+        "role_zh": "记录总单体单元浓度 `C = [M] + 2[D]` 的符号、单位与参考约定。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "mol/L (coherent concentration unit).",
+        "units_zh": "mol/L（相干浓度单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "DIMEREQ.monomerFractionConvention",
+        "role_en": "Kernel convention record for the symbol, unit, and reference convention of the monomer fraction `m/C`.",
+        "role_zh": "记录单体分数 `m/C` 的符号、单位与参考约定。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "1 (dimensionless).",
+        "units_zh": "1（无量纲）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "DIMEREQ.dimerFractionConvention",
+        "role_en": "Kernel convention record for the symbol, unit, and reference convention of the dimer-unit fraction `2d/C`.",
+        "role_zh": "记录二聚体单元分数 `2d/C` 的符号、单位与参考约定。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "1 (dimensionless).",
+        "units_zh": "1（无量纲）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "DIMEREQ.Species",
+        "role_en": "Species type of the ground-state mass-action model, containing only `monomer` (`M`) and `dimer` (`D`); no excited-state or excimer species.",
+        "role_zh": "基态质量作用模型的物种类型，只含 `monomer`（`M`）与 `dimer`（`D`）；不含激发态或激基缔合物物种。",
+        "signature": "Type",
+        "units_en": "Dimensionless species labels.",
+        "units_zh": "无量纲物种标签。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "DIMEREQ.associationStoichiometry",
+        "role_en": "Stoichiometry for `2M ⇌ D`: coefficient `-2` for `M` and `+1` for `D`; reuses the kernel `ReactionStoichiometry`.",
+        "role_zh": "表示 `2M ⇌ D` 的化学计量：`M` 系数 `-2`，`D` 系数 `+1`；复用 kernel 的 `ReactionStoichiometry`。",
+        "signature": "ChemLean.Kernel.ReactionStoichiometry DIMEREQ.Species",
+        "units_en": "Dimensionless stoichiometric coefficients.",
+        "units_zh": "无量纲化学计量系数。"
+      },
+      {
+        "assumption_ids": [
+          "A2"
+        ],
+        "name": "DIMEREQ.monomerUnitCount",
+        "role_en": "Monomer-unit count per species: 1 for `M` and 2 for `D`, aligning with the stoichiometric weight in `C = [M] + 2[D]`.",
+        "role_zh": "每个物种的单体单元数：`M` 为 1，`D` 为 2，用于与 `C = [M] + 2[D]` 的计量权重对齐。",
+        "signature": "DIMEREQ.Species → ℝ",
+        "units_en": "Dimensionless (monomer units per molecule).",
+        "units_zh": "无量纲（每个分子的单体单元数）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "DIMEREQ.discriminantSqrt",
+        "role_en": "Square-root discriminant `s = √(1 + 8KC)` of the mass-action quadratic.",
+        "role_zh": "质量作用二次方程的判别式平方根 `s = √(1 + 8KC)`。",
+        "signature": "(K C : ℝ) : ℝ",
+        "units_en": "Dimensionless (`KC` is dimensionless).",
+        "units_zh": "无量纲（`KC` 无量纲）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "DIMEREQ.monomerConc",
+        "role_en": "Equilibrium monomer concentration `m = (√(1 + 8KC) - 1)/(4K)`, the card's positive-root formula.",
+        "role_zh": "平衡单体浓度 `m = (√(1 + 8KC) - 1)/(4K)`，即卡片给出的正根公式。",
+        "signature": "(K C : ℝ) : ℝ",
+        "units_en": "mol/L (coherent concentration unit).",
+        "units_zh": "mol/L（相干浓度单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "DIMEREQ.dimerConc",
+        "role_en": "Equilibrium dimer concentration `d = K m^2`; `dimerConc_formula` and `dimerConc_eq_half` prove it equals `(C - m)/2`.",
+        "role_zh": "平衡二聚体浓度 `d = K m^2`；`dimerConc_formula` 与 `dimerConc_eq_half` 证明它等于 `(C - m)/2`。",
+        "signature": "(K C : ℝ) : ℝ",
+        "units_en": "mol/L (coherent concentration unit).",
+        "units_zh": "mol/L（相干浓度单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A4",
+          "A6"
+        ],
+        "name": "DIMEREQ.monomerFraction",
+        "role_en": "Monomer fraction `m/C`; for `K > 0` and `C > 0`, `monomerFraction_eq` proves it equals `2/(1 + √(1 + 8KC))`.",
+        "role_zh": "单体分数 `m/C`；在 `K > 0`、`C > 0` 时由 `monomerFraction_eq` 证明等于 `2/(1 + √(1 + 8KC))`。",
+        "signature": "(K C : ℝ) : ℝ",
+        "units_en": "1 (dimensionless).",
+        "units_zh": "1（无量纲）。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A4",
+          "A6"
+        ],
+        "name": "DIMEREQ.dimerFraction",
+        "role_en": "Dimer-unit fraction `2d/C`; `dimerFraction_eq` proves `2d/C = 1 - m/C`.",
+        "role_zh": "二聚体单元分数 `2d/C`；`dimerFraction_eq` 证明 `2d/C = 1 - m/C`。",
+        "signature": "(K C : ℝ) : ℝ",
+        "units_en": "1 (dimensionless).",
+        "units_zh": "1（无量纲）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "name": "DIMEREQ.IsPositiveEquilibrium",
+        "role_en": "Positive mass-action equilibrium predicate: `m > 0`, `d > 0`, `K = d/m^2`, and `C = m + 2d`; used to state existence and uniqueness of the positive solution.",
+        "role_zh": "正质量作用平衡谓词：`m > 0`、`d > 0`、`K = d/m^2`、`C = m + 2d`；用于陈述正解的存在性与唯一性。",
+        "signature": "(K C m d : ℝ) : Prop",
+        "units_en": "`m` and `d` are in concentration units, `K` in reciprocal-concentration units, and the predicate is dimensionless.",
+        "units_zh": "`m`、`d` 以浓度单位计，`K` 以倒数浓度单位计，谓词无量纲。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hK : 0 < K`: the association constant is positive.",
+          "`hC : 0 < C`: the total monomer-unit concentration is positive.",
+          "`IsPositiveEquilibrium K C m d`: `m > 0`, `d > 0`, `K = d/m^2`, and `C = m + 2d`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`：缔合常数为正。",
+          "`hC : 0 < C`：总单体单元浓度为正。",
+          "`IsPositiveEquilibrium K C m d`：`m > 0`、`d > 0`、`K = d/m^2`、`C = m + 2d`。"
+        ],
+        "name": "DIMEREQ.equilibrium_characterization",
+        "proof_type_en": "Combines verification that the explicit pair satisfies the equilibrium predicate (`positive_equilibrium_exists`), uniqueness of the positive solution (`unique_positive_equilibrium`), and the identity `d = (C - m)/2` (`dimerConc_eq_half`).",
+        "proof_type_zh": "由显式解验证正平衡（`positive_equilibrium_exists`）、正解唯一性（`unique_positive_equilibrium`）与 `d = (C - m)/2`（`dimerConc_eq_half`）三部分组合。",
+        "relation_relevant": true,
+        "signature": "{K C : ℝ} (hK : 0 < K) (hC : 0 < C) : IsPositiveEquilibrium K C (monomerConc K C) (dimerConc K C) ∧ (∀ (m d : ℝ), IsPositiveEquilibrium K C m d → m = monomerConc K C ∧ d = dimerConc K C) ∧ dimerConc K C = (C - monomerConc K C) / 2"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hK : 0 < K`: the association constant is positive.",
+          "`hC : 0 < C`: the total monomer-unit concentration is positive."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`：缔合常数为正。",
+          "`hC : 0 < C`：总单体单元浓度为正。"
+        ],
+        "name": "DIMEREQ.positive_equilibrium_exists",
+        "proof_type_en": "Uses `monomerConc_pos`, `dimerConc_pos`, `equilibrium_equation_K`, and `equilibrium_equation_C` to verify the four conjuncts of the predicate.",
+        "proof_type_zh": "分别用 `monomerConc_pos`、`dimerConc_pos`、`equilibrium_equation_K` 与 `equilibrium_equation_C` 验证谓词的四个合取项。",
+        "relation_relevant": true,
+        "signature": "{K C : ℝ} (hK : 0 < K) (hC : 0 < C) : IsPositiveEquilibrium K C (monomerConc K C) (dimerConc K C)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` and `hC : 0 < C`.",
+          "`h : IsPositiveEquilibrium K C m d`, i.e. `m > 0`, `d > 0`, `K = d/m^2`, and `C = m + 2d`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`、`hC : 0 < C`。",
+          "`h : IsPositiveEquilibrium K C m d`，即 `m > 0`、`d > 0`、`K = d/m^2`、`C = m + 2d`。"
+        ],
+        "name": "DIMEREQ.unique_positive_equilibrium",
+        "proof_type_en": "Derive `d = K m^2` from `K = d/m^2` and substitute into `C = m + 2d` to obtain the quadratic `2Km^2 + m - C = 0`; subtracting the quadratic satisfied by the explicit root gives `(m - m₀)(2K(m + m₀) + 1) = 0`. The second factor is strictly positive, so `m = m₀`, and then `d = K m^2` gives `d = d₀`.",
+        "proof_type_zh": "从 `K = d/m^2` 推出 `d = K m^2`，代入 `C = m + 2d` 得二次方程 `2Km^2 + m - C = 0`；与显式根满足的同一二次方程相减得到 `(m - m₀)(2K(m + m₀) + 1) = 0`，第二因子严格为正，故 `m = m₀`，再由 `d = K m^2` 得 `d = d₀`。",
+        "relation_relevant": true,
+        "signature": "{K C m d : ℝ} (hK : 0 < K) (hC : 0 < C) (h : IsPositiveEquilibrium K C m d) : m = monomerConc K C ∧ d = dimerConc K C"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` and `hC : 0 < C`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`、`hC : 0 < C`。"
+        ],
+        "name": "DIMEREQ.dimerConc_formula",
+        "proof_type_en": "The first conjunct is the definition of `dimerConc`; the second follows from `dimerConc_eq_half`.",
+        "proof_type_zh": "第一个合取项是 `dimerConc` 的定义；第二个由 `dimerConc_eq_half` 得到。",
+        "relation_relevant": true,
+        "signature": "{K C : ℝ} (hK : 0 < K) (hC : 0 < C) : dimerConc K C = K * (monomerConc K C) ^ 2 ∧ dimerConc K C = (C - monomerConc K C) / 2"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` and `hC : 0 < C`.",
+          "The fraction `m/C` has no zero denominator under `C > 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`、`hC : 0 < C`。",
+          "在 `C > 0` 下分数 `m/C` 无零分母。"
+        ],
+        "name": "DIMEREQ.monomerFraction_eq",
+        "proof_type_en": "Unfold the fraction and `monomerConc`, let $s=\\sqrt{1+8KC}$, clear denominators, and use $s^2 = 1 + 8KC$, i.e. $(s-1)(s+1) = 8KC$, to obtain $m/C = 2/(1+s)$.",
+        "proof_type_zh": "展开分数与 `monomerConc`，令 $s=\\sqrt{1+8KC}$；清分母后用 $s^2 = 1 + 8KC$，即 $(s-1)(s+1) = 8KC$，得到 $m/C = 2/(1+s)$。",
+        "relation_relevant": true,
+        "signature": "{K C : ℝ} (hK : 0 < K) (hC : 0 < C) : monomerFraction K C = 2 / (1 + discriminantSqrt K C)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`hK : 0 < K` and `hC : 0 < C`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`、`hC : 0 < C`。"
+        ],
+        "name": "DIMEREQ.dimerFraction_eq",
+        "proof_type_en": "Use `dimerConc_eq_half` to write $2d$ as $C-m$, then clear denominators and simplify.",
+        "proof_type_zh": "用 `dimerConc_eq_half` 把 $2d$ 写成 $C-m$，再清分母并化简。",
+        "relation_relevant": true,
+        "signature": "{K C : ℝ} (hK : 0 < K) (hC : 0 < C) : dimerFraction K C = 1 - monomerFraction K C"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hK : 0 < K`.",
+          "`hC₁ : 0 < C₁` and `hC₁C₂ : C₁ < C₂` (hence `0 < C₂`)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`。",
+          "`hC₁ : 0 < C₁` 与 `hC₁C₂ : C₁ < C₂`（从而 `0 < C₂`）。"
+        ],
+        "name": "DIMEREQ.monomerFraction_lt_of_lt",
+        "proof_type_en": "Rewrite both sides using the closed form $2/(1+\\sqrt{1+8KC})$; from $K>0$ and $C_1<C_2$ obtain $\\sqrt{1+8KC_1} < \\sqrt{1+8KC_2}$, then compare reciprocals with positive denominators.",
+        "proof_type_zh": "把两边换成闭式 $2/(1+\\sqrt{1+8KC})$；由 $K>0$ 与 $C_1<C_2$ 得 $\\sqrt{1+8KC_1} < \\sqrt{1+8KC_2}$，再比较正分母的倒数。",
+        "relation_relevant": true,
+        "signature": "{K C₁ C₂ : ℝ} (hK : 0 < K) (hC₁ : 0 < C₁) (hC₁C₂ : C₁ < C₂) : monomerFraction K C₂ < monomerFraction K C₁"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hK : 0 < K`.",
+          "`hC₁ : 0 < C₁` and `hC₁C₂ : C₁ < C₂`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hK : 0 < K`。",
+          "`hC₁ : 0 < C₁` 与 `hC₁C₂ : C₁ < C₂`。"
+        ],
+        "name": "DIMEREQ.dimerFraction_lt_of_lt",
+        "proof_type_en": "Use `dimerFraction_eq` to rewrite both sides as $1 - m/C$, then invoke `monomerFraction_lt_of_lt`.",
+        "proof_type_zh": "用 `dimerFraction_eq` 把两边写成 $1 - m/C$，再调用 `monomerFraction_lt_of_lt`。",
+        "relation_relevant": true,
+        "signature": "{K C₁ C₂ : ℝ} (hK : 0 < K) (hC₁ : 0 < C₁) (hC₁C₂ : C₁ < C₂) : dimerFraction K C₁ < dimerFraction K C₂"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "`0 < K`; an explicit hypothesis `hK` in `equilibrium_characterization`, `positive_equilibrium_exists`, `unique_positive_equilibrium`, and the other main theorems.",
+        "constraint_zh": "`0 < K`；在 `equilibrium_characterization`、`positive_equilibrium_exists`、`unique_positive_equilibrium` 等主定理中作为显式假设 `hK`。",
+        "name": "K",
+        "type": "ℝ",
+        "units_en": "L/mol (reciprocal-concentration unit).",
+        "units_zh": "L/mol（倒数浓度单位）。"
+      },
+      {
+        "constraint_en": "`0 < C`; the monotonicity theorems use two positive values `0 < C₁ < C₂` to represent an increase in total concentration.",
+        "constraint_zh": "`0 < C`；在单调性定理中用两个正值 `0 < C₁ < C₂` 表示增大总浓度。",
+        "name": "C",
+        "type": "ℝ",
+        "units_en": "mol/L (coherent concentration unit).",
+        "units_zh": "mol/L（相干浓度单位）。"
+      },
+      {
+        "constraint_en": "Positive-solution domain `0 < m`; required explicitly in `IsPositiveEquilibrium`.",
+        "constraint_zh": "正解域 `0 < m`；在 `IsPositiveEquilibrium` 中显式要求。",
+        "name": "m",
+        "type": "ℝ",
+        "units_en": "mol/L (coherent concentration unit).",
+        "units_zh": "mol/L（相干浓度单位）。"
+      },
+      {
+        "constraint_en": "Positive-solution domain `0 < d`; required explicitly in `IsPositiveEquilibrium`.",
+        "constraint_zh": "正解域 `0 < d`；在 `IsPositiveEquilibrium` 中显式要求。",
+        "name": "d",
+        "type": "ℝ",
+        "units_en": "mol/L (coherent concentration unit).",
+        "units_zh": "mol/L（相干浓度单位）。"
+      }
+    ],
+    "units_conventions_en": "Coherent concentration units are used: `m`, `d`, and `C` are measured in mol/L, `K = [D]/[M]^2` in L/mol, and the fractions `m/C` and `2d/C` are dimensionless. Symbols and units are recorded by `monomerConcentrationConvention`, `dimerConcentrationConvention`, `associationConstantConvention`, `totalConcentrationConvention`, `monomerFractionConvention`, and `dimerFractionConvention`, reusing the kernel `QuantityConvention`. In Lean the quantities are real numbers; no unit conversion or dimensional analysis is performed and no thermodynamic standard state is set.",
+    "units_conventions_zh": "采用相干浓度单位：`m`、`d`、`C` 以 mol/L 计，`K = [D]/[M]^2` 以 L/mol 计，分数 `m/C` 与 `2d/C` 无量纲。符号与单位由 `monomerConcentrationConvention`、`dimerConcentrationConvention`、`associationConstantConvention`、`totalConcentrationConvention`、`monomerFractionConvention` 与 `dimerFractionConvention` 记录，复用 kernel 的 `QuantityConvention`。Lean 中各量取实数；不做单位换算或量纲分析，不设定热力学标准态。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units",
+    "ChemLean.Kernel.Stoichiometry"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "DIMEREQ.equilibrium_characterization",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "DIMEREQ.monomerConcentrationConvention",
+    "DIMEREQ.dimerConcentrationConvention",
+    "DIMEREQ.associationConstantConvention",
+    "DIMEREQ.totalConcentrationConvention",
+    "DIMEREQ.monomerFractionConvention",
+    "DIMEREQ.dimerFractionConvention",
+    "DIMEREQ.Species",
+    "DIMEREQ.associationStoichiometry",
+    "DIMEREQ.monomerUnitCount",
+    "DIMEREQ.discriminantSqrt",
+    "DIMEREQ.monomerConc",
+    "DIMEREQ.dimerConc",
+    "DIMEREQ.monomerFraction",
+    "DIMEREQ.dimerFraction",
+    "DIMEREQ.IsPositiveEquilibrium"
+  ],
+  "relation_relevant_results": [
+    "DIMEREQ.equilibrium_characterization",
+    "DIMEREQ.positive_equilibrium_exists",
+    "DIMEREQ.unique_positive_equilibrium",
+    "DIMEREQ.dimerConc_formula",
+    "DIMEREQ.equilibrium_equation_K",
+    "DIMEREQ.equilibrium_equation_C",
+    "DIMEREQ.monomerFraction_eq",
+    "DIMEREQ.dimerFraction_eq",
+    "DIMEREQ.monomerFraction_lt_of_lt",
+    "DIMEREQ.dimerFraction_lt_of_lt",
+    "DIMEREQ.monomerFraction_strictAntiOn",
+    "DIMEREQ.dimerFraction_strictMonoOn",
+    "DIMEREQ.monomerUnits_amountAt_conserved"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Witness, Proofs, Theory) with no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe`; `#print axioms` shows that all main theorems, auxiliary identities, and concrete witnesses depend only on `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Witness、Proofs、Theory），无 `sorry`/`admit`/自定义公理、`native_decide` 或 `unsafe`；`#print axioms` 显示全部主定理、辅助恒等式与具体见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "c64c9223623886a109e3b5566fed0996b6fa6a0c64974698ed70a048e33e1da2",
+  "theory_no": "TH-000238",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

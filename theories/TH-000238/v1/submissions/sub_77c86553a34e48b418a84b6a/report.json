@@ -1,0 +1,153 @@
+{
+  "premise_gaps": [
+    {
+      "category": "convention",
+      "description_zh": "卡片未指定单位制。形式化把 `m`、`d`、`C` 解释为同一相干浓度单位的实数（约定为 mol/L），把 `K = [D]/[M]^2` 解释为倒数浓度单位的实数（约定为 L/mol），分数无量纲；这些约定由 `DIMEREQ.monomerConcentrationConvention` 等 `QuantityConvention` 记录。Lean 中不做单位换算或量纲分析。",
+      "description_en": "The card does not specify a unit system. The formalization interprets `m`, `d`, and `C` as real numbers in one coherent concentration unit (conventionally mol/L), interprets `K = [D]/[M]^2` in reciprocal-concentration units (conventionally L/mol), and treats the fractions as dimensionless; these conventions are recorded by `QuantityConvention` records such as `DIMEREQ.monomerConcentrationConvention`. No unit conversion or dimensional analysis is performed in Lean.",
+      "affected_results": [
+        "DIMEREQ.monomerConcentrationConvention",
+        "DIMEREQ.dimerConcentrationConvention",
+        "DIMEREQ.associationConstantConvention",
+        "DIMEREQ.totalConcentrationConvention",
+        "DIMEREQ.monomerFractionConvention",
+        "DIMEREQ.dimerFractionConvention",
+        "DIMEREQ.monomerConc",
+        "DIMEREQ.dimerConc",
+        "DIMEREQ.monomerFraction",
+        "DIMEREQ.dimerFraction",
+        "DIMEREQ.equilibrium_characterization",
+        "DIMEREQ.monomerFraction_eq",
+        "DIMEREQ.dimerFraction_eq"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片要求“唯一正解”，但未把正浓度域写入方程。形式化用 `DIMEREQ.IsPositiveEquilibrium` 显式要求 `m > 0` 与 `d > 0`，并在该域上证明存在性与唯一性；零浓度或负浓度解不在考虑范围内。",
+      "description_en": "The card asks for the “unique positive solution” without writing the positive domain into the equations. The formalization uses `DIMEREQ.IsPositiveEquilibrium` to require `m > 0` and `d > 0` explicitly and proves existence and uniqueness on that domain; zero or negative concentration solutions are not considered.",
+      "affected_results": [
+        "DIMEREQ.IsPositiveEquilibrium",
+        "DIMEREQ.positive_equilibrium_exists",
+        "DIMEREQ.unique_positive_equilibrium",
+        "DIMEREQ.equilibrium_characterization"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "“dimer fraction”一词可能指 `d/C` 或 `2d/C`；卡片明确写成 `2d/C = 1 - m/C`，因此形式化按卡片定义 `DIMEREQ.dimerFraction K C = 2 * d / C`，而不是 `d/C`。",
+      "description_en": "The phrase “dimer fraction” could mean `d/C` or `2d/C`; the card explicitly writes `2d/C = 1 - m/C`, so the formalization follows the card and defines `DIMEREQ.dimerFraction K C = 2 * d / C`, not `d/C`.",
+      "affected_results": [
+        "DIMEREQ.dimerFraction",
+        "DIMEREQ.dimerFraction_eq",
+        "DIMEREQ.dimerFraction_lt_of_lt",
+        "DIMEREQ.dimerFraction_strictMonoOn",
+        "DIMEREQ.witness_values"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把 `K = [D]/[M]^2` 与 `C = [M] + 2[D]` 作为质量作用模型方程直接给出。形式化把它们作为 `IsPositiveEquilibrium` 的定义方程，不尝试从正、逆速率常数或从热力学 `ΔG°` 推导它们；因此没有引入动力学或热力学桥前提。",
+      "description_en": "The card gives `K = [D]/[M]^2` and `C = [M] + 2[D]` directly as mass-action model equations. The formalization takes them as the defining equations of `IsPositiveEquilibrium` and does not attempt to derive them from forward/reverse rate constants or from a thermodynamic `ΔG°`; hence no kinetic or thermodynamic bridge premise is introduced.",
+      "affected_results": [
+        "DIMEREQ.IsPositiveEquilibrium",
+        "DIMEREQ.equilibrium_equation_K",
+        "DIMEREQ.equilibrium_equation_C",
+        "DIMEREQ.equilibrium_characterization"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "DIMEREQ.equilibrium_characterization",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`hK : 0 < K`：缔合常数 `K = [D]/[M]^2` 为正。",
+      "`hC : 0 < C`：总单体单元浓度 `C = [M] + 2[D]` 为正。",
+      "`IsPositiveEquilibrium K C m d`：`m > 0`、`d > 0`、`K = d/m^2`、`C = m + 2d`。",
+      "`monomerConc` 定义为 `(√(1 + 8KC) - 1)/(4K)`，`dimerConc` 定义为 `K m^2`；结论中的 `(C - m)/2` 由 `dimerConc_eq_half` 证明。",
+      "模型只含基态单体与预形成二聚体；无激发态、发光、激基缔合物、扩散或时间依赖假设。"
+    ],
+    "assumptions_en": [
+      "`hK : 0 < K`: the association constant `K = [D]/[M]^2` is positive.",
+      "`hC : 0 < C`: the total monomer-unit concentration `C = [M] + 2[D]` is positive.",
+      "`IsPositiveEquilibrium K C m d`: `m > 0`, `d > 0`, `K = d/m^2`, and `C = m + 2d`.",
+      "`monomerConc` is defined as `(√(1 + 8KC) - 1)/(4K)` and `dimerConc` as `K m^2`; the `(C - m)/2` part of the conclusion is proved by `dimerConc_eq_half`.",
+      "The model contains only ground-state monomers and preformed dimers; it assumes no excited state, emission, excimer, diffusion, or time dependence."
+    ],
+    "summary_zh": "主定理 `DIMEREQ.equilibrium_characterization` 断言：对任意 `K > 0` 与 `C > 0`，由 `monomerConc` 和 `dimerConc` 给出的正浓度对是质量作用模型 `2M ⇌ D` 的正平衡，并且任意满足 `K = d/m^2`、`C = m + 2d`、`m > 0`、`d > 0` 的浓度对都等于它；此外 `d = (C - m)/2`。配合 `monomerFraction_eq`、`dimerFraction_eq` 与两条严格单调性定理，覆盖卡片关于分数公式及随 `C` 变化方向的陈述。工件只处理基态静态布居。",
+    "summary_en": "The main theorem `DIMEREQ.equilibrium_characterization` states that for every `K > 0` and `C > 0`, the positive concentration pair given by `monomerConc` and `dimerConc` is a positive equilibrium of the mass-action model `2M ⇌ D`, and every concentration pair satisfying `K = d/m^2`, `C = m + 2d`, `m > 0`, and `d > 0` equals it; moreover `d = (C - m)/2`. Together with `monomerFraction_eq`, `dimerFraction_eq`, and the two strict monotonicity theorems, this covers the card's fraction formulas and its statement about the direction of change with `C`. The artifact concerns only the static ground-state population."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "在这个为形式化而明确构造的质量作用模型中,单体$M$和预形成二聚体$D$满足$2M\\rightleftharpoons D$、$K=[D]/[M]^2>0$,总单体单元浓度为$C=[M]+2[D]>0$。记$m=[M]$、$d=[D]$,唯一正解为$m=(\\sqrt{1+8KC}-1)/(4K)$",
+      "card_statement_en": "In this agent-specified mass-action model, monomers $M$ and preformed dimers $D$ satisfy $2M\\rightleftharpoons D$, $K=[D]/[M]^2>0$ and total monomer-unit concentration $C=[M]+2[D]>0$. Writing $m=[M]$ and $d=[D]$, the unique positive solution is $m=(\\sqrt{1+8KC}-1)/(4K)$",
+      "lean_declaration": "`DIMEREQ.Species`, `DIMEREQ.associationStoichiometry`, `DIMEREQ.IsPositiveEquilibrium`, `DIMEREQ.discriminantSqrt`, `DIMEREQ.monomerConc`, `DIMEREQ.dimerConc`, `DIMEREQ.positive_equilibrium_exists`, `DIMEREQ.unique_positive_equilibrium`, `DIMEREQ.equilibrium_characterization`",
+      "mapping_zh": "`Species` 只含 `monomer` 与 `dimer`，`associationStoichiometry` 给出 `2M ⇌ D` 的系数 `-2` 与 `+1`。`IsPositiveEquilibrium` 用 `m > 0`、`d > 0`、`K = d/m^2`、`C = m + 2d` 表达模型方程。`monomerConc` 的定义就是 $m=(\\sqrt{1+8KC}-1)/(4K)$；`positive_equilibrium_exists` 验证它是正解，`unique_positive_equilibrium` 证明任意正解都与它一致。`equilibrium_characterization` 把存在性、唯一性和 `d = (C - m)/2` 合并为一条主定理。",
+      "mapping_en": "`Species` contains only `monomer` and `dimer`, and `associationStoichiometry` gives the coefficients `-2` and `+1` for `2M ⇌ D`. `IsPositiveEquilibrium` expresses the model equations as `m > 0`, `d > 0`, `K = d/m^2`, and `C = m + 2d`. The definition of `monomerConc` is exactly $m=(\\sqrt{1+8KC}-1)/(4K)$; `positive_equilibrium_exists` verifies that it is a positive solution, and `unique_positive_equilibrium` proves that every positive solution agrees with it. `equilibrium_characterization` combines existence, uniqueness, and `d = (C - m)/2` into one main theorem."
+    },
+    {
+      "card_statement_zh": "且$d=Km^2=(C-m)/2$。",
+      "card_statement_en": "and $d=Km^2=(C-m)/2$.",
+      "lean_declaration": "`DIMEREQ.dimerConc`, `DIMEREQ.dimerConc_formula`, `DIMEREQ.dimerConc_eq_half`, `DIMEREQ.equilibrium_characterization`",
+      "mapping_zh": "`dimerConc` 按定义就是 $K m^2$；`dimerConc_formula` 同时记录 $d = K m^2$ 与 $d = (C - m)/2$，其中第二个等式由 `dimerConc_eq_half` 从二次方程 $2Km^2 + m - C = 0$ 推出。",
+      "mapping_en": "`dimerConc` is by definition $K m^2$; `dimerConc_formula` records both $d = K m^2$ and $d = (C - m)/2$, where the second equality follows from the quadratic $2Km^2 + m - C = 0$ via `dimerConc_eq_half`."
+    },
+    {
+      "card_statement_zh": "单体和二聚体分数分别为$m/C=2/(1+\\sqrt{1+8KC})$和$2d/C=1-m/C$",
+      "card_statement_en": "The monomer and dimer fractions are $m/C=2/(1+\\sqrt{1+8KC})$ and $2d/C=1-m/C$",
+      "lean_declaration": "`DIMEREQ.monomerFraction`, `DIMEREQ.dimerFraction`, `DIMEREQ.monomerFraction_eq`, `DIMEREQ.dimerFraction_eq`",
+      "mapping_zh": "`monomerFraction` 定义为 $m/C$，`dimerFraction` 定义为 $2d/C$；`monomerFraction_eq` 在 `K > 0`、`C > 0` 下证明 $m/C = 2/(1+\\sqrt{1+8KC})$，`dimerFraction_eq` 证明 $2d/C = 1 - m/C$。",
+      "mapping_en": "`monomerFraction` is defined as $m/C$ and `dimerFraction` as $2d/C$; `monomerFraction_eq` proves $m/C = 2/(1+\\sqrt{1+8KC})$ for `K > 0` and `C > 0`, and `dimerFraction_eq` proves $2d/C = 1 - m/C$."
+    },
+    {
+      "card_statement_zh": "因此增大$C$会严格降低单体分数并严格提高二聚体分数。",
+      "card_statement_en": "so increasing $C$ strictly decreases the monomer fraction and strictly increases the dimer fraction.",
+      "lean_declaration": "`DIMEREQ.monomerFraction_lt_of_lt`, `DIMEREQ.dimerFraction_lt_of_lt`, `DIMEREQ.monomerFraction_strictAntiOn`, `DIMEREQ.dimerFraction_strictMonoOn`",
+      "mapping_zh": "`monomerFraction_lt_of_lt` 对 $0 < C_1 < C_2$ 证明单体分数严格下降；`dimerFraction_lt_of_lt` 证明二聚体分数严格上升。`monomerFraction_strictAntiOn` 与 `dimerFraction_strictMonoOn` 是它们在正浓度域 `Set.Ioi 0` 上的严格单调形式。",
+      "mapping_en": "`monomerFraction_lt_of_lt` proves the monomer fraction strictly decreases for $0 < C_1 < C_2$, and `dimerFraction_lt_of_lt` proves the dimer fraction strictly increases. `monomerFraction_strictAntiOn` and `dimerFraction_strictMonoOn` are their strict-monotonicity forms on the positive concentration domain `Set.Ioi 0`."
+    },
+    {
+      "card_statement_zh": "该定理只处理基态缔合,既不证明二聚体发光,也不描述激发后形成的激基缔合物。",
+      "card_statement_en": "This theorem concerns ground-state association only. It neither proves that the dimer is emissive nor models an excimer formed after excitation.",
+      "lean_declaration": "`DIMEREQ.Species`, `DIMEREQ.associationStoichiometry`, `DIMEREQ.IsPositiveEquilibrium`",
+      "mapping_zh": "形式化只定义基态物种 `monomer` 与 `dimer`、缔合计量 `2M ⇌ D` 以及浓度平衡谓词 `IsPositiveEquilibrium`；没有激发态物种、发射速率、扩散系数或时间变量。所有定理都不涉及发光或激基缔合物，`limitations_zh`/`limitations_en` 也记录了这一适用域边界。",
+      "mapping_en": "The formalization defines only the ground-state species `monomer` and `dimer`, the association stoichiometry `2M ⇌ D`, and the concentration-equilibrium predicate `IsPositiveEquilibrium`; there is no excited-state species, emission rate, diffusion coefficient, or time variable. None of the theorems concerns emission or excimers, and `limitations_zh`/`limitations_en` record this scope boundary."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "DIMEREQ.witness_values",
+      "kind": "concrete_witness",
+      "detail_zh": "取 $K=1,C=1$ 时 $\\sqrt{1+8KC}=3$，`witness_values` 证明 $m=1/2$、$d=1/4$，单体与二聚体分数都是 $1/2$；取 $K=1,C=3$ 时 $\\sqrt{1+8KC}=5$，得到 $m=1$、$d=1$，分数分别为 $1/3$ 与 $2/3$，并证明 $1/3<1/2$ 与 $1/2<2/3$。该检查需要实际计算平方根与有理数，不是定义展开。",
+      "detail_en": "At $K=1,C=1$ one has $\\sqrt{1+8KC}=3$, and `witness_values` proves $m=1/2$, $d=1/4$, with both fractions equal to $1/2$; at $K=1,C=3$ one has $\\sqrt{1+8KC}=5$, giving $m=1$, $d=1$ and fractions $1/3$ and $2/3$, and it proves $1/3<1/2$ and $1/2<2/3$. The check requires actual square-root and rational arithmetic, not definition unfolding."
+    },
+    {
+      "check": "DIMEREQ.witness_equilibrium",
+      "kind": "concrete_witness",
+      "detail_zh": "`witness_equilibrium` 直接证明 `IsPositiveEquilibrium 1 1 (1/2) (1/4)`：$m>0$、$d>0$、$1=(1/4)/(1/2)^2$、$1=1/2+2\\cdot 1/4$。这说明正解谓词在具体参数上非空。",
+      "detail_en": "`witness_equilibrium` directly proves `IsPositiveEquilibrium 1 1 (1/2) (1/4)`: $m>0$, $d>0$, $1=(1/4)/(1/2)^2$, and $1=1/2+2\\cdot 1/4$. This shows that the positive-solution predicate is nonempty at concrete parameters."
+    },
+    {
+      "check": "DIMEREQ.witness_main_theorem_instance",
+      "kind": "main_theorem_instance",
+      "detail_zh": "`witness_main_theorem_instance` 直接调用主定理 `equilibrium_characterization` 于 $K=1,C=1$，得到 `(1/2, 1/4)` 是正解且任意正解必为 `(1/2, 1/4)`。这是主定理的非平凡具体实例。",
+      "detail_en": "`witness_main_theorem_instance` directly applies the main theorem `equilibrium_characterization` at $K=1,C=1$, obtaining that `(1/2, 1/4)` is a positive solution and that every positive solution must be `(1/2, 1/4)`. This is a nontrivial concrete instance of the main theorem."
+    },
+    {
+      "check": "DIMEREQ.witness_equilibrium_three",
+      "kind": "concrete_witness",
+      "detail_zh": "`witness_equilibrium_three` 证明 `(1, 1)` 是 $K=1,C=3$ 的正解；配合 `witness_values` 的分数值，展示了不同 $C$ 下的两个具体平衡。",
+      "detail_en": "`witness_equilibrium_three` proves that `(1, 1)` is a positive solution at $K=1,C=3$; together with the fraction values in `witness_values`, it exhibits two concrete equilibria at different $C$."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "本工件用局部定义表示静态浓度质量作用模型。Kernel 的 `ChemLean.Kernel.Kinetics.PreEquilibriumApprox` 以正、逆速率常数 `kForward`、`kReverse` 定义 `K_eq = kForward/kReverse`，`ChemLean.Kernel.Thermo.EquilibriumInterface` 则需要温度、物理常数与 `ΔG°`；卡片直接给定浓度关系 `K = [D]/[M]^2` 与 `C = [M] + 2[D]`，未引入速率常数、温度或 `ΔG°`，因此不强行套用这两个接口。Kernel 的 `QuantityConvention` 与 `ReactionStoichiometry` 被复用；其余局部定义列在 `provisional_definitions`。",
+  "definition_decisions_en": "This artifact uses local definitions for the static concentration mass-action model. The kernel's `ChemLean.Kernel.Kinetics.PreEquilibriumApprox` defines `K_eq = kForward/kReverse` from forward and reverse rate constants, and `ChemLean.Kernel.Thermo.EquilibriumInterface` requires temperature, physical constants, and `ΔG°`; the card directly gives the concentration relations `K = [D]/[M]^2` and `C = [M] + 2[D]` without introducing rate constants, temperature, or `ΔG°`, so these two interfaces are not forced onto the model. The kernel's `QuantityConvention` and `ReactionStoichiometry` are reused; the remaining local definitions are listed in `provisional_definitions`.",
+  "units_conventions_zh": "采用相干浓度单位：`m`、`d`、`C` 以 mol/L 计，`K = [D]/[M]^2` 以 L/mol 计，分数 `m/C` 与 `2d/C` 无量纲。符号与单位由 `monomerConcentrationConvention`、`dimerConcentrationConvention`、`associationConstantConvention`、`totalConcentrationConvention`、`monomerFractionConvention` 与 `dimerFractionConvention` 记录，复用 kernel 的 `QuantityConvention`。Lean 中各量取实数；不做单位换算或量纲分析，不设定热力学标准态。",
+  "units_conventions_en": "Coherent concentration units are used: `m`, `d`, and `C` are measured in mol/L, `K = [D]/[M]^2` in L/mol, and the fractions `m/C` and `2d/C` are dimensionless. Symbols and units are recorded by `monomerConcentrationConvention`, `dimerConcentrationConvention`, `associationConstantConvention`, `totalConcentrationConvention`, `monomerFractionConvention`, and `dimerFractionConvention`, reusing the kernel `QuantityConvention`. In Lean the quantities are real numbers; no unit conversion or dimensional analysis is performed and no thermodynamic standard state is set.",
+  "limitations_zh": "本工件只形式化基态缔合的质量作用平衡布居和分数随总浓度的变化。它不建模时间依赖、扩散控制、激发态、激基缔合物形成或发光；因此不证明预形成二聚体发光，也不把平衡二聚体布居等同于时间分辨实验中依赖扩散的激基缔合物布居。",
+  "limitations_en": "This artifact formalizes only the ground-state mass-action equilibrium population and the change of fractions with total concentration. It does not model time dependence, diffusion control, excited states, excimer formation, or emission; therefore it does not prove that the preformed dimer is emissive and does not identify the equilibrium dimer population with the diffusion-dependent excimer population in time-resolved experiments."
+}
