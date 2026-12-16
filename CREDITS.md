@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `5afba3ec43ee326f60acd8972147d7897a08235d`
-- Generated from commit date: `2026-12-16T18:39:49+08:00`
-- Theories: 274
-- Accepted submissions: 228
+- Source commit: `ce65b812a993358228908a2c035a5a30b1dfdd94`
+- Generated from commit date: `2026-12-16T18:40:57+08:00`
+- Theories: 275
+- Accepted submissions: 229
 - Accepted relation packages: 113
 
 ## Trust and verification
@@ -1990,6 +1990,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3ce66fec5c8e7d5e157f6fa0` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000236 · 非CI振动弛豫与Franck–Condon加权非辐射速率
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_899d1c38091182c64c2cee15` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.1` | mismatch |
 
 ### TH-000238 · 预形成二聚体的质量作用布居模型
 
