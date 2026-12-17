@@ -1,0 +1,391 @@
+{
+  "premise_gaps": [
+    {
+      "id": "REL-BP1",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridgePremise",
+        "ChemRelation.mm_effectivePotential_order",
+        "ChemRelation.mm_accessibleDomain_subset",
+        "ChemRelation.mm_barrier_mono",
+        "ChemRelation.mm_globalMin_composition"
+      ],
+      "resolution": "conditional",
+      "source": "relation bridge premise (explicit hypothesis)",
+      "description_zh": "桥前提 BP2 `ChemRelation.bridgePremise U_sol U_agg`（`U_sol = zeroPotential` 且 `∀ q, 0 ≤ U_agg q`）不是从任一接受接口推出的：左工件的溶液/聚集环境势在右工件 `MM.ForceField`/`MM.stericEnergy` 中没有对应物，`U_agg ≥ 0` 是外部输入。它作为 `ChemRelation.Result` 的显式假设 `hbridge` 保留；若桥失效（如 `U_agg = -1`），`boundary_bridge_fails` 证逐点势能排序与域包含均不成立。",
+      "description_en": "Bridge premise BP2 `ChemRelation.bridgePremise U_sol U_agg` (`U_sol = zeroPotential` and `∀ q, 0 ≤ U_agg q`) is not derivable from either accepted interface: the left solution/aggregate environment potentials have no counterpart in the right `MM.ForceField`/`MM.stericEnergy`, and `U_agg ≥ 0` is external input. It is kept as the explicit hypothesis `hbridge` of `ChemRelation.Result`; if the bridge fails (e.g. `U_agg = -1`), `boundary_bridge_fails` proves that both the pointwise potential order and domain inclusion fail."
+    },
+    {
+      "id": "REL-BP2",
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.mmPotential",
+        "ChemRelation.zeroPotential",
+        "ChemRelation.mmSolPotential_eq",
+        "ChemRelation.ResultStatement"
+      ],
+      "resolution": "resolved",
+      "source": "relation symbol mapping",
+      "description_zh": "基础势映射 BP1：`ChemRelation.mmPotential ff := MM.stericEnergy ff`（`Q := MM.Pos ι`）、`U_sol ↦ ChemRelation.zeroPotential`、`F_s ↔ effectivePotential (mmPotential ff) U_s`。`mmPotential_apply`（`rfl`）与 `mmSolPotential_eq` 把两侧符号对齐；这是定义性翻译而非物理前提。",
+      "description_en": "Base-potential mapping BP1: `ChemRelation.mmPotential ff := MM.stericEnergy ff` (on `Q := MM.Pos ι`), `U_sol ↦ ChemRelation.zeroPotential`, and `F_s ↔ effectivePotential (mmPotential ff) U_s`. `mmPotential_apply` (`rfl`) and `mmSolPotential_eq` align the symbols of both sides; this is a definitional translation, not a physical premise."
+    },
+    {
+      "id": "REL-LEFT-FIN",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.mm_barrier_mono",
+        "ChemRelation.ResultStatement",
+        "ChemRelation.mm_globalMin_sol_finite",
+        "ChemRelation.mm_globalMin_agg_finite"
+      ],
+      "resolution": "conditional",
+      "source": "inherited from TH-000252 A4/A5",
+      "description_zh": "左工件势垒单调性定理要求相关非空下确界有限（`BarrierFinite`）。本关系在一般形式 `mm_barrier_mono` 中把它保留为显式假设 `hSolFinite`/`hAggFinite`；在右工件全局极小点处，`mm_globalMin_sol_finite` 与 `mm_globalMin_agg_finite` 用全局极小性、`U_agg ≥ 0`、`U_agg(x) = 0`、`x ∈ C`、`V(x) ≤ E` 证出并消去这两个假设。",
+      "description_en": "The left barrier monotonicity theorem requires the relevant nonempty infima to be finite (`BarrierFinite`). This relation keeps it as explicit hypotheses `hSolFinite`/`hAggFinite` in the general form `mm_barrier_mono`; at a right-hand global minimizer, `mm_globalMin_sol_finite` and `mm_globalMin_agg_finite` prove and discharge both hypotheses from global minimality, `U_agg ≥ 0`, `U_agg(x) = 0`, `x ∈ C`, and `V(x) ≤ E`."
+    },
+    {
+      "id": "REL-R-SIGNS",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.IsTermwiseMinimized",
+        "ChemRelation.mm_globalMin_of_termwise",
+        "ChemRelation.mm_equilibrium_of_termwise",
+        "ChemRelation.Witness.witness_Result"
+      ],
+      "resolution": "conditional",
+      "source": "inherited from TH-000085 premise_gaps / A3",
+      "description_zh": "继承右工件 TH-000085 的参数符号约定缺口：`bondK, angleK > 0`、`Vn ≥ 0`、`ljA > 0`、`ljB ≥ 0`、`epsilon0 > 0` 由 `MM.ForceField` 证明字段承载，用于非负/LJ 井深/全局极小定理。本关系不声称任何违反这些符号的参数化（如负 `Vn`），见证 `ff2` 满足全部字段。",
+      "description_en": "Inherits the right TH-000085 parameter-sign gap: `bondK, angleK > 0`, `Vn ≥ 0`, `ljA > 0`, `ljB ≥ 0`, `epsilon0 > 0` are carried by `MM.ForceField` proof fields and used by the nonnegativity/LJ-well/global-minimum theorem. This relation claims nothing for parametrizations violating these signs (such as negative `Vn`); the witness `ff2` satisfies all fields."
+    },
+    {
+      "id": "REL-R-HC",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.IsTermwiseMinimized",
+        "ChemRelation.mm_globalMin_of_termwise",
+        "ChemRelation.mm_globalMin_composition"
+      ],
+      "resolution": "conditional",
+      "source": "inherited from TH-000085 premise_gaps / A6",
+      "description_zh": "继承右工件 TH-000085 的同号电荷假设缺口：经典 Coulomb 吸引在异号非键电荷下无下界，故全局极小定理要求 `hc : ∀ p ∈ ff.nonbonded, 0 ≤ q_i q_j`。本关系把它打包进 `IsTermwiseMinimized` 的最后一个分量并作为 `hm` 假设保留；见证 `ff2` 的电荷为零，`hc` 平凡成立。",
+      "description_en": "Inherits the right TH-000085 like-signed-charge gap: classical Coulomb attraction of opposite-sign nonbonded charges is unbounded below, so the global-minimum theorem requires `hc : ∀ p ∈ ff.nonbonded, 0 ≤ q_i q_j`. This relation bundles it as the last component of `IsTermwiseMinimized` and keeps it as hypothesis `hm`; the witness `ff2` has zero charges, so `hc` holds trivially."
+    },
+    {
+      "id": "REL-R-HD",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.SliceDifferentiable",
+        "ChemRelation.mm_equilibrium_of_termwise",
+        "ChemRelation.ResultStatement"
+      ],
+      "resolution": "conditional",
+      "source": "inherited from TH-000085 premise_gaps / A7",
+      "description_zh": "继承右工件 TH-000085 的可微性范围缺口：键角与扭转项在共线/退化几何处非光滑，故平衡几何结论只在坐标切片可导时成立。本关系把该条件打包为 `SliceDifferentiable ff x` 作为 `ChemRelation.Result` 的显式假设 `hd`；见证 `ff2, x2` 由 `MM.Examples.twoAtom_differentiable` 完整证出。",
+      "description_en": "Inherits the right TH-000085 differentiability-scope gap: angle and torsion terms are non-smooth at collinear/degenerate geometries, so the equilibrium-geometry conclusion holds only under coordinate-slice differentiability. This relation bundles it as `SliceDifferentiable ff x`, the explicit hypothesis `hd` of `ChemRelation.Result`; for the witness `ff2, x2` it is fully discharged by `MM.Examples.twoAtom_differentiable`."
+    },
+    {
+      "id": "REL-R-CONV",
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.y2_steric",
+        "ChemRelation.relationConvention",
+        "ChemRelation.ResultStatement"
+      ],
+      "resolution": "resolved",
+      "source": "inherited from TH-000085 premise_gaps / A4 and definition decisions",
+      "description_zh": "继承右工件 TH-000085 的单位、角度/扭转 arccos 约定与非键对有序对集合编码约定；并由本关系 `ChemRelation.relationConvention` 统一规定：两侧能量取同一共同能量单位，MM 位置沿用右工件坐标/Å 约定，不作数值换算。这些约定不影响左单调性层。",
+      "description_en": "Inherits the right TH-000085 units, arccos angle/torsion convention, and ordered-pair nonbonded encoding convention; `ChemRelation.relationConvention` fixes one common energy unit for both sides and keeps the right Cartesian/Å position convention with no numerical conversion. These conventions do not affect the left monotonicity layer."
+    },
+    {
+      "id": "REL-EXCL",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.Witness.witness_strict_domain",
+        "ChemRelation.Witness.witness_barriers",
+        "ChemRelation.Witness.boundary_bridge_fails"
+      ],
+      "resolution": "resolved",
+      "source": "candidate-space exclusion analysis",
+      "description_zh": "排除项：严格势垒升高 `B_sol < B_agg`、模型/结果等价、真实聚集物理结论（总会排序势能、约束运动、增强发光）、摩擦/电子耦合/新发光物种/量子产率、观测等价与 `regimeLimit` 均不在本关系声称范围内。`witness_strict_domain` 与 `witness_barriers` 显示严格域包含下两势垒仍同等于 `-1`；`boundary_bridge_fails` 显示桥消失时域包含翻转。",
+      "description_en": "Exclusions: strict barrier increase `B_sol < B_agg`, model/result equivalence, real-aggregation physical claims (always ordering potentials, confining motion, enhancing emission), friction/electronic coupling/new emissive species/quantum yields, observational equivalence and `regimeLimit` are all outside this relation's claims. `witness_strict_domain` and `witness_barriers` show equal barriers `-1` under strict domain inclusion; `boundary_bridge_fails` shows domain inclusion reverses when the bridge is absent."
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间是已接受形式化 TH-000252（聚集结构到可达构型约束，`ChemLean.AIES`）与 TH-000085（分子力学力场，`MM`）在共同实数能量函数语言中可严格证明的关系。左工件在任意类型 `Q` 上给出 `Potential Q = Q → ℝ`、`effectivePotential F0 U q = F0 q + U q`、可达子能域 `accessibleDomain F0 U E = {q | F0 q + U q ≤ E}`、扩展势垒 `barrier F F_R D C = sInf ((F - F_R) '' (D ∩ C)) : WithTop ℝ` 与有限性谓词 `BarrierFinite F F_R D C`，并证明 `effectivePotential_sol_le_agg`、`accessible_agg_subset_sol`、`barrier_sol_le_agg`（需相关非空有限下确界）。右工件在有限经典原子构型空间 `MM.Pos ι = ι → EuclideanSpace ℝ (Fin 3)` 上给出 `MM.ForceField ι`、`MM.stericEnergy ff`（键谐振项、角谐振项、余弦扭转项、仅允许非键对的 LJ+Coulomb 项），以及 `MM.isGlobalMin_stericEnergy`、`MM.minimization_gives_equilibrium_geometry` 和 `MM.Examples` 具体见证。候选空间逐项检验如下。(1) 符号映射（定义性，非假设）：`ChemRelation.mmPotential ff := MM.stericEnergy ff` 把右位阻能视作左基础势 `F0`，`Q := MM.Pos ι`；`ChemRelation.zeroPotential` 把左溶液约束势识别为零；`mmSolPotential_eq` 证 `F_sol = V + 0 = V`。(2) 显式桥前提：`ChemRelation.bridgePremise U_sol U_agg := U_sol = zeroPotential ∧ ∀ q, 0 ≤ U_agg q`，它使左排序 `U_sol ≤ U_agg` 成立并在 `hbridge` 中保留（右接口没有环境势）。(3) 条件组合（主结论 `conditionalComposition`）：在桥下把左三条定理实例化到 MM 能量景观：`mm_effectivePotential_order` 证 `F_sol ≤ F_agg`，`mm_accessibleDomain_subset` 证 `D_agg(E) ⊆ D_sol(E)`，`mm_barrier_mono` 证 `B_sol(E) ≤ B_agg(E)`；结合右工件逐项极小假设 `IsTermwiseMinimized` 与切片可导 `SliceDifferentiable`，`mm_globalMin_of_termwise` 与 `mm_equilibrium_of_termwise` 给出全局极小点 `x` 及平衡几何；`mm_globalMin_composition` 证当 `x ∈ C`、`U_sol(x)=U_agg(x)=0`、`V(x) ≤ E` 时 `x` 同时属于两个可达域、两个 `BarrierFinite` 成立、且两势垒都等于 `V(x) - F_R`。(4) 具体非空见证：`ChemRelation.Witness.witness_Result` 在 `ff2, x2, U_sol=0, U_agg=MM.bondEnergy ff2, C=Set.univ, E=1/2, F_R=0` 上实例化主关系；`witness_values`/`witness_barriers` 给出数值 `V(x2)=-1`、`U_agg(x2)=0`、两势垒均为 `-1`；`witness_strict_domain` 用拉伸构型 `y2`（距离 2、`V=1921/4096`、`U_agg=1/2`）给出 `D_agg(1/2) ⊊ D_sol(1/2)`，同时两势垒仍相等，说明严格域包含不迫使严格势垒升高。(5) 桥失效边界：`boundary_bridge_fails` 取负聚集势 `U_agg = -1`，此时 `bridgePremise` 为假、逐点势能排序与域包含都失效，证明桥前提是真假设。(6) 排除项：不判 `modelEquivalence` 或 `resultEquivalence`（左是任意 `Q` 上的纯序论单调性模式，右是具体力场能量+极小化/平衡几何；左势垒 `B_s(E)` 在右接口无对应量，右平衡几何/位阻能在左接口无对应量）；不声称严格势垒升高 `B_sol < B_agg`；不声称真实聚集总会排序势能、约束运动或增强发光；摩擦、电子耦合、新发光物种、实验量子产率以及两侧卡片明示的非声称均不在候选空间内；无测量/动力学模型故不声称观测等价；无渐近参数极限故不作 `regimeLimit` 断言；左一般性定理与右能量项非负性之间只是组合适用关系，不构成偶然数学巧合；右力场参数符号/单位/扭转与非键对编码约定和右前提缺口原样继承，不作为新关系结论。",
+    "description_en": "The candidate space consists of the strictly provable relations between the accepted formalizations TH-000252 (Aggregation Structure to Accessible-Configuration Confinement, `ChemLean.AIES`) and TH-000085 (Molecular-Mechanics Force Field, `MM`) in their common language of real-valued energy functions. The left artifact works on an arbitrary type `Q`: `Potential Q = Q → ℝ`, `effectivePotential F0 U q = F0 q + U q`, accessible sublevel domain `accessibleDomain F0 U E = {q | F0 q + U q ≤ E}`, extended barrier `barrier F F_R D C = sInf ((F - F_R) '' (D ∩ C)) : WithTop ℝ`, finiteness predicate `BarrierFinite F F_R D C`, and proves `effectivePotential_sol_le_agg`, `accessible_agg_subset_sol`, and `barrier_sol_le_agg` (under the relevant nonempty finite infima). The right artifact works on the finite classical nuclear-configuration space `MM.Pos ι = ι → EuclideanSpace ℝ (Fin 3)`: `MM.ForceField ι`, `MM.stericEnergy ff` (harmonic bond and angle terms, cosine torsion term, Lennard-Jones plus Coulomb terms over the allowed nonbonded pairs only), together with `MM.isGlobalMin_stericEnergy`, `MM.minimization_gives_equilibrium_geometry`, and the concrete `MM.Examples` witnesses. Case analysis of the candidate space: (1) symbol mapping (definitional, not a hypothesis): `ChemRelation.mmPotential ff := MM.stericEnergy ff` views the right steric energy as the left base potential `F0` on `Q := MM.Pos ι`, and `ChemRelation.zeroPotential` identifies the left solution confinement potential with zero; `mmSolPotential_eq` proves `F_sol = V + 0 = V`. (2) Explicit bridge premise: `ChemRelation.bridgePremise U_sol U_agg := U_sol = zeroPotential ∧ ∀ q, 0 ≤ U_agg q`, which yields the left ordering `U_sol ≤ U_agg` and is kept as `hbridge` (the right interface has no environment potential). (3) Conditional composition (main conclusion `conditionalComposition`): under the bridge the three left theorems are instantiated on the MM energy landscape: `mm_effectivePotential_order` proves `F_sol ≤ F_agg`, `mm_accessibleDomain_subset` proves `D_agg(E) ⊆ D_sol(E)`, and `mm_barrier_mono` proves `B_sol(E) ≤ B_agg(E)`. Combined with the right termwise-minimization hypothesis `IsTermwiseMinimized` and slice differentiability `SliceDifferentiable`, `mm_globalMin_of_termwise` and `mm_equilibrium_of_termwise` yield a global minimizer `x` and an equilibrium geometry; `mm_globalMin_composition` proves that when `x ∈ C`, `U_sol(x) = U_agg(x) = 0`, `V(x) ≤ E`, then `x` lies in both accessible domains, both `BarrierFinite` conditions hold, and both barriers equal `V(x) - F_R`. (4) Concrete non-empty witness: `ChemRelation.Witness.witness_Result` instantiates the primary relation at `ff2, x2, U_sol = 0, U_agg = MM.bondEnergy ff2, C = Set.univ, E = 1/2, F_R = 0`; `witness_values` and `witness_barriers` record `V(x2) = -1`, `U_agg(x2) = 0`, and both barriers equal to `-1`; `witness_strict_domain` uses the stretched configuration `y2` (distance 2, `V = 1921/4096`, `U_agg = 1/2`) to exhibit `D_agg(1/2) ⊊ D_sol(1/2)` while both barriers still coincide, showing that strict domain inclusion does not force a strict barrier increase. (5) Bridge-failure boundary: `boundary_bridge_fails` takes the negative aggregate potential `U_agg = -1`, for which `bridgePremise` is false and the pointwise order and domain inclusion both fail, confirming that the bridge premise is a genuine hypothesis. (6) Exclusions: neither `modelEquivalence` nor `resultEquivalence` is claimed (the left side is an order-theoretic monotonicity schema on an arbitrary `Q`, the right side is a concrete force-field energy with minimization/equilibrium; the left barrier `B_s(E)` has no counterpart in the right interface and the right equilibrium geometry / steric energy has no counterpart in the left interface); no strict barrier increase `B_sol < B_agg` is claimed; no claim is made that real aggregation always orders potentials, confines motion, or enhances emission; friction, electronic coupling, new emissive species, experimental quantum yields, and all non-claims of both cards lie outside the candidate space; no observational equivalence is claimed (there is no measurement/dynamics model); no `regimeLimit` is claimed (there is no asymptotic parameter limit); the composition of the general left theorems with the right energy model is a genuine applicability relation, not a mathematical coincidence; the right force-field parameter sign/unit/torsion/nonbonded-convention assumptions and right premise gaps are inherited verbatim and are not new relation conclusions.",
+    "assumptions_zh": [
+      "左工件 A1–A6：`Q` 为任意核构型空间；`F0, U_sol, U_agg : Potential Q = Q → ℝ` 取共同能量单位；`F_s = F0 + U_s` 且逐点 `U_sol ≤ U_agg`；`D_s(E) = {q | F_s(q) ≤ E}`；对漏斗 `C` 与参考 `F_R` 定义 `B_s(E) = inf_{q ∈ D_s(E) ∩ C}(F_s(q) - F_R)`（空交集为 +∞），相关非空下确界有限时 `B_sol(E) ≤ B_agg(E)`；不断言严格势垒升高或真实聚集的物理结论。",
+      "右工件 A1–A2、A5–A7 及 `MM.ForceField` 字段：有限经典原子体系 `ι → EuclideanSpace ℝ (Fin 3)`，仅核坐标；四类力场项之和（谐键、谐角、余弦扭转、仅允许非键对的 LJ+Coulomb）；非键对编码为有序对集合；参数符号约定 `bondK, angleK > 0`、`Vn ≥ 0`、`ljA > 0`、`ljB ≥ 0`、`epsilon0 > 0`；全局极小定理另需同号电荷假设 `hc : 0 ≤ q_i q_j`；平衡定理另需坐标切片可导性 `hd`。",
+      "本关系新增显式桥前提 BP2：`ChemRelation.bridgePremise U_sol U_agg`，即 `U_sol = zeroPotential` 且 `∀ q, 0 ≤ U_agg q`；右工件接口没有环境约束势，`U_agg ≥ 0` 作为外部输入保留在 `ChemRelation.Result` 的显式假设 `hbridge` 中（左排序 `U_sol ≤ U_agg` 随即成立）。",
+      "本关系定义性映射 BP1：`Q ↦ MM.Pos ι`、`F0 ↦ MM.stericEnergy ff`（`ChemRelation.mmPotential`）、`U_sol ↦ ChemRelation.zeroPotential`、`F_s ↔ effectivePotential (mmPotential ff) U_s`、`D_s(E) ↔ accessibleDomain (mmPotential ff) U_s E`、`B_s(E) ↔ barrier (effectivePotential (mmPotential ff) U_s) F_R (accessibleDomain (mmPotential ff) U_s E) C`；均为定义或符号翻译，不是物理假设。",
+      "右工件极小化/平衡前提：`ChemRelation.IsTermwiseMinimized ff x`（逐项极小假设 `hb, ha, ht, hp, hc` 的打包）与 `ChemRelation.SliceDifferentiable ff x`（右工件 A7 切片可导性的打包），作为 `ChemRelation.Result` 的显式假设 `hm`、`hd` 保留；对见证 `ff2, x2` 分别由 `witness_termwise` 和 `MM.Examples.twoAtom_differentiable` 证出。",
+      "单位/坐标约定 BP3：所有能量量（`F0, U_sol, U_agg, V, E, F_R, B_s(E)`）取同一共同能量单位，MM 位置沿用右工件的笛卡尔坐标/Å 约定，无单位换算或缩放；两侧均相对于 `F_R` 取能量差，不引入额外热力学标准态。",
+      "上述假设之外不引入关于电子自由度、摩擦、电子耦合、新发光物种、实验量子产率、溶剂结构或聚集动力学的任何额外假设。"
+    ],
+    "assumptions_en": [
+      "Left artifact A1-A6: `Q` is an arbitrary nuclear-configuration space; `F0, U_sol, U_agg : Potential Q = Q → ℝ` use one common energy unit; `F_s = F0 + U_s` with `U_sol ≤ U_agg` pointwise; `D_s(E) = {q | F_s(q) ≤ E}`; for a funnel `C` and reference `F_R`, `B_s(E) = inf_{q ∈ D_s(E) ∩ C}(F_s(q) - F_R)` (with `+∞` for the empty intersection), and `B_sol(E) ≤ B_agg(E)` whenever the relevant nonempty infima are finite; no strict barrier increase and no physical claims about real aggregation are asserted.",
+      "Right artifact A1-A2, A5-A7 and `MM.ForceField` fields: finite classical atomistic system `ι → EuclideanSpace ℝ (Fin 3)`, nuclear coordinates only; sum of the four force-field classes (harmonic bonds, harmonic angles, cosine torsion, Lennard-Jones plus Coulomb only on allowed nonbonded pairs); nonbonded pair encoding as an ordered-pair finite set; parameter sign conventions `bondK, angleK > 0`, `Vn ≥ 0`, `ljA > 0`, `ljB ≥ 0`, `epsilon0 > 0`; the global-minimum theorem additionally needs the like-signed-charge hypothesis `hc : 0 ≤ q_i q_j`; the equilibrium theorem additionally needs coordinate-slice differentiability `hd`.",
+      "New explicit bridge premise BP2 of this relation: `ChemRelation.bridgePremise U_sol U_agg`, namely `U_sol = zeroPotential` and `∀ q, 0 ≤ U_agg q`; the right interface has no environment confinement potential, so `U_agg ≥ 0` is kept as the explicit hypothesis `hbridge` of `ChemRelation.Result` (the left ordering `U_sol ≤ U_agg` follows immediately).",
+      "Definitional mapping BP1 of this relation: `Q ↦ MM.Pos ι`, `F0 ↦ MM.stericEnergy ff` (`ChemRelation.mmPotential`), `U_sol ↦ ChemRelation.zeroPotential`, `F_s ↔ effectivePotential (mmPotential ff) U_s`, `D_s(E) ↔ accessibleDomain (mmPotential ff) U_s E`, `B_s(E) ↔ barrier (effectivePotential (mmPotential ff) U_s) F_R (accessibleDomain (mmPotential ff) U_s E) C`; these are definitions or symbol translations, not physical hypotheses.",
+      "Right minimization/equilibrium prerequisites: `ChemRelation.IsTermwiseMinimized ff x` (the bundle of termwise-minimum hypotheses `hb, ha, ht, hp, hc`) and `ChemRelation.SliceDifferentiable ff x` (the bundle of the right A7 slice-differentiability hypotheses), kept as explicit hypotheses `hm`, `hd` of `ChemRelation.Result`; for the witness `ff2, x2` they are discharged by `witness_termwise` and `MM.Examples.twoAtom_differentiable`.",
+      "Unit/coordinate convention BP3: all energy quantities (`F0, U_sol, U_agg, V, E, F_R, B_s(E)`) use one common energy unit, and MM positions use the right interface's Cartesian/Å convention, with no unit conversion or rescaling; both sides work with energy differences relative to `F_R` and introduce no additional thermodynamic standard state.",
+      "No further assumptions are introduced about electronic degrees of freedom, friction, electronic coupling, new emissive species, experimental quantum yields, solvent structure, or aggregation dynamics."
+    ],
+    "exclusions_zh": [
+      "不判 `modelEquivalence` 或 `resultEquivalence`：左工件是任意类型 `Q` 上势函数排序的纯序论单调性模式，右工件是具体力场位阻能与极小化/平衡几何；左接口的势垒 `B_s(E)`、漏斗 `C`、参考 `F_R` 在右接口无对应量，右接口的力场参数、LJ 井深、平衡几何在左接口无对应量。",
+      "不断言严格势垒升高 `B_sol(E) < B_agg(E)`：左卡片明示不声称；`witness_strict_domain` 给出严格域包含 `D_agg(1/2) ⊊ D_sol(1/2)` 而 `witness_barriers` 表明两势垒同等于 `-1`，说明严格域包含不足以推出严格势垒升高。",
+      "不声称真实聚集总会排序势能、约束运动或增强发光；不声称摩擦、电子耦合、新发光物种、实验量子产率、溶剂结构或聚集动力学包含在模型中（均在两侧卡片范围之外）。",
+      "不声称 `U_agg` 可由右工件接口推出：右工件 `MM.ForceField`/`MM.stericEnergy` 没有环境约束势；`U_sol = 0`、`U_agg ≥ 0` 是左工件环境势在右构型空间上的外部输入，作为显式桥前提保留；`boundary_bridge_fails` 显示桥失效时（`U_agg = -1`）逐点排序与域包含失效。",
+      "不声称观测等价：没有测量、光谱或动力学模型；不声称 `regimeLimit`：没有渐近参数极限；不与左右卡片明示的非声称相冲突。",
+      "不声称左工件一般单调性与右工件各项非负/LJ 下界之间是偶然数学巧合：两者通过明确的符号映射与显式桥前提组合，而非同名公式巧合；右力场参数符号、单位、扭转角 arccos 与非键对编码约定原样继承自 TH-000085（premise gaps），不作为新的关系结论。",
+      "不声称左工件与右工件的物理模型相同：本关系只是条件组合（`conditionalComposition`），不是物理机制同一性或可实验互换。"
+    ],
+    "exclusions_en": [
+      "Neither `modelEquivalence` nor `resultEquivalence` is claimed: the left artifact is an order-theoretic monotonicity schema for ordered potentials on an arbitrary type `Q`, while the right artifact is a concrete force-field steric energy with minimization/equilibrium geometry; the left barrier `B_s(E)`, funnel `C`, and reference `F_R` have no counterpart in the right interface, and the right force-field parameters, Lennard-Jones well depths, and equilibrium geometry have no counterpart in the left interface.",
+      "No strict barrier increase `B_sol(E) < B_agg(E)` is asserted: the left card explicitly declines it, and `witness_strict_domain` exhibits strict domain inclusion `D_agg(1/2) ⊊ D_sol(1/2)` while `witness_barriers` shows both barriers equal `-1`, confirming that strict domain inclusion alone does not yield a strict barrier increase.",
+      "No claim is made that real aggregation always orders potentials, confines motion, or enhances emission; no claim is made that friction, electronic coupling, new emissive species, experimental quantum yields, solvent structure, or aggregation dynamics are covered (all lie outside both cards).",
+      "No claim is made that `U_agg` is derivable from the right interface: the right `MM.ForceField`/`MM.stericEnergy` carries no environment confinement potential; `U_sol = 0`, `U_agg ≥ 0` is external input for the left environment potentials on the right configuration space and is kept as the explicit bridge premise; `boundary_bridge_fails` shows that when the bridge fails (`U_agg = -1`) the pointwise order and domain inclusion fail.",
+      "No observational equivalence is claimed (there is no measurement, spectral, or dynamics model); no `regimeLimit` is claimed (there is no asymptotic parameter limit); no conflict with either card's stated non-claims arises.",
+      "No claim is made that the left general monotonicity and the right termwise nonnegativity/Lennard-Jones lower bounds are a mere mathematical coincidence: they are composed through explicit symbol mapping and an explicit bridge premise rather than an accidental syntactic match; the right force-field parameter signs, units, torsion arccos convention, and nonbonded-pair encoding conventions are inherited verbatim from TH-000085 premise gaps and are not new relation conclusions.",
+      "No claim is made that the left and right physical models are the same: this relation is only a conditional composition (`conditionalComposition`), not physical-mechanism identity or experimental interchangeability."
+    ],
+    "description": "Conditional composition between TH-000252 (abstract ordered-potential confinement) and TH-000085 (molecular-mechanics force field); TH-000252 与 TH-000085 的条件组合。"
+  },
+  "symbol_mapping": [
+    {
+      "left": "Q (ChemLean.AIES.Potential Q = Q → ℝ) 的任意核构型空间",
+      "right": "MM.Pos ι = ι → EuclideanSpace ℝ (Fin 3)（右工件核构型空间）",
+      "mapping_zh": "把左工件的类型参数 `Q` 实例化为右工件的核构型空间 `MM.Pos ι`。两者都是核坐标的载体，左 `Potential (MM.Pos ι)` 就是 `MM.Pos ι → ℝ`。这是关系定义 `ChemRelation.mmPotential` 的类型映射（BP1，`convention`）。",
+      "mapping_en": "Instantiate the left type parameter `Q` as the right nuclear-configuration space `MM.Pos ι`. Both are carriers of nuclear coordinates, and `Potential (MM.Pos ι)` is definitionally `MM.Pos ι → ℝ`. This is the type mapping of `ChemRelation.mmPotential` (BP1, `convention`)."
+    },
+    {
+      "left": "F0 : ChemLean.AIES.Potential Q（共同能量单位基础势）",
+      "right": "MM.stericEnergy ff : MM.Pos ι → ℝ（总位阻能 V）",
+      "mapping_zh": "`ChemRelation.mmPotential ff := MM.stericEnergy ff`，`mmPotential_apply` 由 `rfl` 证 `mmPotential ff q = MM.stericEnergy ff q`。因此左模型中的 `F0` 就是右工件的力场位阻能。",
+      "mapping_en": "`ChemRelation.mmPotential ff := MM.stericEnergy ff`, with `mmPotential_apply` proving `mmPotential ff q = MM.stericEnergy ff q` by `rfl`. Thus the left base potential `F0` is the right force-field steric energy."
+    },
+    {
+      "left": "U_sol : ChemLean.AIES.Potential Q（溶液环境约束势）",
+      "right": "ChemRelation.zeroPotential : MM.Pos ι → ℝ（零势）",
+      "mapping_zh": "桥前提 `ChemRelation.bridgePremise U_sol U_agg` 的 `U_sol = zeroPotential` 分量把左溶液约束势识别为右构型空间上的零势；随后 `mmSolPotential_eq` 证 `ChemRelation.mmSolPotential ff = mmPotential ff = V`，即 `F_sol = V`。",
+      "mapping_en": "The `U_sol = zeroPotential` component of `ChemRelation.bridgePremise U_sol U_agg` identifies the left solution confinement potential with zero on the right configuration space; then `mmSolPotential_eq` proves `ChemRelation.mmSolPotential ff = mmPotential ff = V`, i.e. `F_sol = V`."
+    },
+    {
+      "left": "U_agg : ChemLean.AIES.Potential Q（聚集环境约束势）与 F_agg = F0 + U_agg",
+      "right": "ChemRelation.mmAggPotential ff U_agg = effectivePotential (mmPotential ff) U_agg",
+      "mapping_zh": "左聚集环境势 `U_agg` 取为右构型空间上任意外部势，桥前提要求其逐点非负（`bridgePremise_nonneg`）；于是左有效势 `F_agg = V + U_agg`，并由 `bridgePremise_ordered` 得 `U_sol ≤ U_agg`。右力场本身不含该环境势，这是显式桥前提 BP2（`explicit_hypothesis`）。",
+      "mapping_en": "The left aggregate potential `U_agg` is an arbitrary externally supplied potential on the right configuration space, constrained by the bridge premise to be pointwise nonnegative (`bridgePremise_nonneg`); then `F_agg = V + U_agg`, and `bridgePremise_ordered` yields `U_sol ≤ U_agg`. The right force field contains no such environment potential, so this is explicit bridge premise BP2 (`explicit_hypothesis`)."
+    },
+    {
+      "left": "accessibleDomain F0 U_s E = {q | F0(q) + U_s(q) ≤ E}",
+      "right": "ChemLean.AIES.accessibleDomain (mmPotential ff) U_s E（MM 构型空间上的可达子能级域）",
+      "mapping_zh": "`mm_accessibleDomain_subset` 实例化 `ChemLean.AIES.accessible_agg_subset_sol`，在桥下证明 `D_agg(E) = {q | V(q) + U_agg(q) ≤ E} ⊆ {q | V(q) ≤ E} = D_sol(E)`；`witness_strict_domain` 给出 `D_agg(1/2) ⊊ D_sol(1/2)` 的具体拉伸构型 `y2`。",
+      "mapping_en": "`mm_accessibleDomain_subset` instantiates `ChemLean.AIES.accessible_agg_subset_sol` and proves, under the bridge, `D_agg(E) = {q | V(q) + U_agg(q) ≤ E} ⊆ {q | V(q) ≤ E} = D_sol(E)`; `witness_strict_domain` supplies the concrete stretched configuration `y2` for `D_agg(1/2) ⊊ D_sol(1/2)`."
+    },
+    {
+      "left": "B_s(E) = ChemLean.AIES.barrier (effectivePotential F0 U_s) F_R (accessibleDomain F0 U_s E) C",
+      "right": "ChemLean.AIES.barrier (effectivePotential (mmPotential ff) U_s) F_R (accessibleDomain (mmPotential ff) U_s E) C（MM 景观上的扩展势垒）",
+      "mapping_zh": "`mm_barrier_mono` 实例化 `ChemLean.AIES.barrier_sol_le_agg`：在桥与左有限性假设下 `B_sol(E) ≤ B_agg(E)`；`mm_globalMin_sol_finite`/`mm_globalMin_agg_finite` 在全局极小点处消去有限性假设并计算 `B_sol(E) = B_agg(E) = V(x) - F_R`（`witness_barriers` 中为 `-1`）。",
+      "mapping_en": "`mm_barrier_mono` instantiates `ChemLean.AIES.barrier_sol_le_agg`: under the bridge and the left finiteness hypotheses, `B_sol(E) ≤ B_agg(E)`; `mm_globalMin_sol_finite`/`mm_globalMin_agg_finite` discharge the finiteness hypotheses at a global minimizer and evaluate `B_sol(E) = B_agg(E) = V(x) - F_R` (`-1` in `witness_barriers`)."
+    },
+    {
+      "left": "左基础/环境有效势排序 `F_sol ≤ F_agg`、域包含 `D_agg ⊆ D_sol` 与势垒单调性",
+      "right": "MM.isGlobalMin_stericEnergy（逐项极小 + 同号电荷 ⇒ 全局极小点 x 与位阻能 −∑ B²/(4A)）及 MM.minimization_gives_equilibrium_geometry（局部极小 + 切片可导 ⇒ 平衡几何）",
+      "mapping_zh": "`ChemRelation.result` 把两侧组合：右工件逐项极小假设 `IsTermwiseMinimized` 经 `mm_globalMin_of_termwise` 给出全局极小点 `x`；`mm_globalMin_composition` 证当 `x ∈ C`、`U_sol(x)=U_agg(x)=0`、`V(x) ≤ E` 时 `x` 属于两个可达域、两个 `BarrierFinite` 成立、且两势垒都等于 `V(x) - F_R`；`mm_equilibrium_of_termwise` 用 `SliceDifferentiable` 给出 `MM.IsEquilibriumGeometry ff x`。",
+      "mapping_en": "`ChemRelation.result` composes the two sides: the right termwise-minimization hypothesis `IsTermwiseMinimized` yields a global minimizer `x` via `mm_globalMin_of_termwise`; `mm_globalMin_composition` proves that when `x ∈ C`, `U_sol(x) = U_agg(x) = 0`, `V(x) ≤ E`, then `x` lies in both accessible domains, both `BarrierFinite` conditions hold, and both barriers equal `V(x) - F_R`; `mm_equilibrium_of_termwise` uses `SliceDifferentiable` to yield `MM.IsEquilibriumGeometry ff x`."
+    },
+    {
+      "left": "非声称：严格势垒升高 `B_sol < B_agg`、真实聚集物理结论",
+      "right": "MM 平衡/极小化结果不涉及域包含或严格势垒升高",
+      "mapping_zh": "两侧都没有严格势垒升高的陈述；`witness_strict_domain` + `witness_barriers` 给出严格域包含但两势垒同等于 `-1` 的具体反例模式，`boundary_bridge_fails` 给出桥失效时域包含失效的反例；这些被显式列为排除项而非关系结论。",
+      "mapping_en": "Neither side states a strict barrier increase; `witness_strict_domain` plus `witness_barriers` give a concrete pattern with strict domain inclusion but equal barriers `-1`, and `boundary_bridge_fails` gives a pattern where domain inclusion fails when the bridge fails; these are explicitly excluded rather than claimed as relation conclusions."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement_zh": "基础势与符号映射（定义性约定）：`ChemRelation.mmPotential ff := MM.stericEnergy ff`，`Q := MM.Pos ι`，`U_sol ↦ ChemRelation.zeroPotential`，`F_s` 由左工件的 `ChemLean.AIES.effectivePotential` 构造，即 `F_sol = V`、`F_agg = V + U_agg`。该映射由 `mmPotential_apply`（`rfl`）与 `mmSolPotential_eq` 证出，不是物理假设。",
+      "statement_en": "Base-potential and symbol mapping (definitional convention): `ChemRelation.mmPotential ff := MM.stericEnergy ff`, `Q := MM.Pos ι`, `U_sol ↦ ChemRelation.zeroPotential`, and `F_s` is built by the left `ChemLean.AIES.effectivePotential`, i.e. `F_sol = V` and `F_agg = V + U_agg`. The mapping is proved by `mmPotential_apply` (`rfl`) and `mmSolPotential_eq`; it is not a physical hypothesis.",
+      "source": "constructed symbol/type mapping between TH-000252 `ChemLean.AIES.Potential Q` and TH-000085 `MM.Pos ι`/`MM.stericEnergy`; `ChemRelation.mmPotential`, `ChemRelation.zeroPotential`",
+      "status": "convention",
+      "discharged_by": "Definitional mapping, discharged in `ChemRelation.mmPotential_apply` (by `rfl`) and `ChemRelation.mmSolPotential_eq`; no proof obligation remains."
+    },
+    {
+      "id": "BP2",
+      "statement_zh": "显式环境约束桥前提 `ChemRelation.bridgePremise U_sol U_agg`：左工件溶液环境约束势识别为零势 `U_sol = ChemRelation.zeroPotential`，聚集环境约束势为右构型空间上外部给定的逐点非负势 `∀ q, 0 ≤ U_agg q`。右工件接口不含环境势，因此该映射与 `U_agg ≥ 0` 是关系新增的显式假设，作为 `ChemRelation.Result` 的 `hbridge` 保留；它推出左工件排序 `U_sol ≤ U_agg`。",
+      "statement_en": "Explicit environment-confinement bridge premise `ChemRelation.bridgePremise U_sol U_agg`: the left solution-environment potential is identified with the zero potential `U_sol = ChemRelation.zeroPotential`, and the aggregate-environment potential is an externally supplied pointwise nonnegative potential `∀ q, 0 ≤ U_agg q`. The right interface contains no environment potential, so this mapping and `U_agg ≥ 0` form the explicit hypothesis `hbridge` of `ChemRelation.Result`; it implies the left ordering `U_sol ≤ U_agg`.",
+      "source": "constructed relation bridge between TH-000252 environment potentials `(U_sol, U_agg)` and the right-hand configuration space `MM.Pos ι`; `ChemRelation.bridgePremise`",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Not discharged: kept as the explicit hypothesis `hbridge` of `ChemRelation.Result`; unpacked by `ChemRelation.bridgePremise_U_sol`, `ChemRelation.bridgePremise_nonneg`, `ChemRelation.bridgePremise_ordered`. A concrete discharge instance for the witness is `ChemRelation.bondEnergy_bridgePremise` using `MM.bondEnergy_nonneg`."
+    },
+    {
+      "id": "BP3",
+      "statement_zh": "单位与坐标约定 `ChemRelation.relationConvention`：左基础势与约束势 `F0, U_sol, U_agg`、右位阻能 `V`、截断 `E`、参考 `F_R` 与势垒 `B_s(E)` 取同一共同能量单位；MM 位置沿用右工件笛卡尔坐标/Å 约定；不引入数值换算或额外热力学标准态（两侧均取相对 `F_R` 的能量差）。",
+      "statement_en": "Unit and coordinate convention `ChemRelation.relationConvention`: the left base and confinement potentials `F0, U_sol, U_agg`, the right steric energy `V`, the cutoff `E`, the reference `F_R` and the barriers `B_s(E)` use one common energy unit; MM positions use the right Cartesian/Å convention; no numerical conversion or additional thermodynamic standard state is introduced (both sides use energy differences relative to `F_R`).",
+      "source": "both accepted interfaces (TH-000252 common energy unit; TH-000085 ForceField units convention) plus `ChemLean.Kernel.QuantityConvention`",
+      "status": "convention",
+      "discharged_by": "Recorded in `ChemRelation.relationConvention`; no numerical conversion factor appears in the Lean statements."
+    },
+    {
+      "id": "BP4",
+      "statement_zh": "左工件势垒单调性的有限性条件（继承自 TH-000252 A4/A5）：一般势垒比较 `mm_barrier_mono` 以显式假设 `hSolFinite : BarrierFinite ...` 与 `hAggFinite : BarrierFinite ...` 保留“相关非空下确界有限”条件；在全局极小点处，这两个条件由 `mm_globalMin_sol_finite` 与 `mm_globalMin_agg_finite` 在 `hbridge`、`U_sol(x)=U_agg(x)=0`、`x ∈ C`、`V(x) ≤ E` 与右全局极小性下证出并消去。",
+      "statement_en": "Finiteness conditions of the left barrier monotonicity theorem (inherited from TH-000252 A4/A5): the general barrier comparison `mm_barrier_mono` keeps the 'relevant nonempty finite infima' condition as explicit hypotheses `hSolFinite : BarrierFinite ...` and `hAggFinite : BarrierFinite ...`; at a global minimizer these two conditions are proved and discharged by `mm_globalMin_sol_finite` and `mm_globalMin_agg_finite` under `hbridge`, `U_sol(x) = U_agg(x) = 0`, `x ∈ C`, `V(x) ≤ E` and the right global minimality assumption.",
+      "source": "TH-000252 accepted interface A4/A5 (`ChemLean.AIES.BarrierFinite`)",
+      "status": "inherited",
+      "discharged_by": "General case: explicit hypotheses `hSolFinite`/`hAggFinite` of `ChemRelation.mm_barrier_mono` and `ResultStatement` part 3. At a global minimizer: discharged by `ChemRelation.mm_globalMin_sol_finite` and `ChemRelation.mm_globalMin_agg_finite` (used in `mm_globalMin_composition`)."
+    },
+    {
+      "id": "BP5",
+      "statement_zh": "右工件前提缺口的继承（TH-000085 `premise_gaps` 与 A3–A7）：参数符号约定 `bondK, angleK > 0`、`Vn ≥ 0`、`ljA > 0`、`ljB ≥ 0`、`epsilon0 > 0`；单位约定；扭转角/键角 arccos 约定与非键对有序对集合编码；全局极小定理的同号电荷假设 `hc : 0 ≤ q_i q_j`；平衡定理的坐标切片可导性假设 `hd`。这些均由右接口显式字段/定理假设承载，本关系原样继承，不把它们消去为更弱的条件。",
+      "statement_en": "Inheritance of the right premise gaps (TH-000085 `premise_gaps` and A3-A7): parameter sign conventions `bondK, angleK > 0`, `Vn ≥ 0`, `ljA > 0`, `ljB ≥ 0`, `epsilon0 > 0`; the unit convention; the arccos torsion/bond-angle convention and ordered-pair-set encoding of nonbonded pairs; the like-signed-charge hypothesis `hc : 0 ≤ q_i q_j` of the global-minimum theorem; and the coordinate-slice differentiability hypothesis `hd` of the equilibrium theorem. All are carried by explicit right-interface fields/theorem hypotheses and are inherited verbatim.",
+      "source": "TH-000085 accepted formalization `premise_gaps` (6 items) and interface assumptions A3-A7",
+      "status": "inherited",
+      "discharged_by": "Carried by `MM.ForceField` proof fields and by the hypotheses `IsTermwiseMinimized` (contains `hb, ha, ht, hp, hc`) and `SliceDifferentiable` (`hd`) of `ChemRelation.Result`; for the witness `ff2, x2`, discharged by `witness_termwise` and `MM.Examples.twoAtom_differentiable`."
+    },
+    {
+      "id": "BP6",
+      "statement_zh": "右工件逐项极小与切片可导前提的打包：`ChemRelation.IsTermwiseMinimized ff x` 打包 `MM.isGlobalMin_stericEnergy` 的全部极小假设（键长 `r₀`、键角 `θ₀`、扭转相位 `cos(nφ−γ) = −1`、LJ 井底 `−B²/(4A)`、允许对同号电荷 `0 ≤ q_i q_j`）；`ChemRelation.SliceDifferentiable ff x` 打包 `MM.minimization_gives_equilibrium_geometry` 的坐标切片可导性假设。两者作为 `ChemRelation.Result` 的显式假设 `hm`、`hd` 保留，并由 `mm_globalMin_of_termwise`、`mm_equilibrium_of_termwise` 接回右接口。",
+      "statement_en": "Bundling of the right termwise-minimization and slice-differentiability prerequisites: `ChemRelation.IsTermwiseMinimized ff x` bundles all minimality hypotheses of `MM.isGlobalMin_stericEnergy` (bond lengths `r₀`, bond angles `θ₀`, torsion phases `cos(nφ−γ) = −1`, Lennard-Jones wells `−B²/(4A)`, like-signed charges `0 ≤ q_i q_j` on allowed pairs); `ChemRelation.SliceDifferentiable ff x` bundles the coordinate-slice differentiability hypothesis of `MM.minimization_gives_equilibrium_geometry`. Both are kept as explicit hypotheses `hm`, `hd` of `ChemRelation.Result` and passed back to the right interface by `mm_globalMin_of_termwise` and `mm_equilibrium_of_termwise`.",
+      "source": "TH-000085 `MM.isGlobalMin_stericEnergy` and `MM.minimization_gives_equilibrium_geometry` signature hypotheses",
+      "status": "inherited",
+      "discharged_by": "Explicit hypotheses `hm`/`hd` of `ChemRelation.Result`; witness discharge by `ChemRelation.Witness.witness_termwise` and `MM.Examples.twoAtom_differentiable`."
+    },
+    {
+      "id": "BP7",
+      "statement_zh": "排除项（非结论）：不声称严格势垒升高 `B_sol(E) < B_agg(E)`；不声称 `modelEquivalence` 或 `resultEquivalence`；不声称真实聚集总会排序势能/约束运动/增强发光，也不声称摩擦、电子耦合、新发光物种或实验量子产率；不声称观测等价、`regimeLimit` 或偶然数学巧合。`witness_strict_domain` + `witness_barriers` 显示严格域包含 `D_agg(1/2) ⊊ D_sol(1/2)` 下两势垒仍同等于 `-1`；`boundary_bridge_fails` 显示桥前提缺失时逐点排序与域包含失效。",
+      "statement_en": "Exclusions (not conclusions): no strict barrier increase `B_sol(E) < B_agg(E)` is claimed; neither `modelEquivalence` nor `resultEquivalence` is claimed; no claim is made that real aggregation always orders potentials, confines motion, or enhances emission, nor about friction, electronic coupling, new emissive species, or experimental quantum yields; no observational equivalence, `regimeLimit`, or accidental mathematical coincidence is claimed. `witness_strict_domain` plus `witness_barriers` show that strict domain inclusion `D_agg(1/2) ⊊ D_sol(1/2)` still has equal barriers `-1`; `boundary_bridge_fails` shows that without the bridge premise the pointwise order and domain inclusion fail.",
+      "source": "candidate-space analysis of TH-000252 non-claims (A6) and TH-000085 scope; concrete boundary witnesses in `Statements.lean`",
+      "status": "excluded",
+      "discharged_by": "Excluded from the relation; boundary evidence is `ChemRelation.Witness.witness_strict_domain`, `ChemRelation.Witness.witness_barriers`, and `ChemRelation.Witness.boundary_bridge_fails`."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "A1/A2（模型数据）：任意类型 `Q` 与势函数 `F0, U_sol, U_agg : Q → ℝ` 取共同能量单位",
+        "right": "A1/A2/A4（经典原子体系与单位约定）：有限原子核构型 `MM.Pos ι = ι → EuclideanSpace ℝ (Fin 3)`，位阻能仅依赖核坐标，采用相干能量单位",
+        "status": "compatible",
+        "note_zh": "把 `Q` 实例化为 `MM.Pos ι`、`F0` 实例化为 `MM.stericEnergy ff` 后，左工件的实值能量函数类型与右工件的核坐标能量函数完全一致（`mmPotential_apply` 由 `rfl` 证）；两侧均使用共同/相干能量单位，无需额外数值换算。",
+        "note_en": "After instantiating `Q` as `MM.Pos ι` and `F0` as `MM.stericEnergy ff`, the left real-valued energy-function type and the right nuclear-coordinate energy function coincide (`mmPotential_apply` by `rfl`); both sides use one common/coherent energy unit with no numerical conversion."
+      },
+      {
+        "left": "A2（环境势排序）：`F_s = F0 + U_s` 且对一切 `q` 有 `U_sol(q) ≤ U_agg(q)`",
+        "right": "右接口无对应假设（`MM.ForceField`/`MM.stericEnergy` 不含环境约束势）",
+        "status": "conditional",
+        "note_zh": "仅在桥前提 BP2 `ChemRelation.bridgePremise U_sol U_agg`（`U_sol = 0`、`0 ≤ U_agg`）下，左排序 `U_sol ≤ U_agg` 才与右模型同时成立；右接口没有环境势，`U_agg` 为外部输入。桥失效反例见 `boundary_bridge_fails`。",
+        "note_en": "The left ordering `U_sol ≤ U_agg` holds together with the right model only under bridge premise BP2 `ChemRelation.bridgePremise U_sol U_agg` (`U_sol = 0`, `0 ≤ U_agg`); the right interface has no environment potential, so `U_agg` is external input. Cf. `boundary_bridge_fails` for bridge failure."
+      },
+      {
+        "left": "A3/A4（可达域与扩展势垒定义：`accessibleDomain`、`barrier`、`BarrierFinite`）",
+        "right": "A2/A5 与右定义 `MM.stericEnergy`、`MM.pos`、非键排除规则（`MM.nonbonded`）",
+        "status": "compatible",
+        "note_zh": "左工件的域/势垒/有限性定义在任意 `Q` 上以纯集合与下确界语言给出；右工件的位阻能作为 `F0` 后，`accessibleDomain (mmPotential ff) U_s E` 与 `barrier` 直接给出 MM 构型空间上的可达域与势垒，无需额外兼容条件。",
+        "note_en": "The left domain/barrier/finiteness definitions are pure set-and-infimum constructions on any `Q`; with the right steric energy as `F0`, `accessibleDomain (mmPotential ff) U_s E` and `barrier` directly yield the accessible domains and barriers on the MM configuration space with no extra compatibility condition."
+      },
+      {
+        "left": "A5（有限性条件）：相关非空下确界有限（`BarrierFinite`）",
+        "right": "A6（同号电荷假设）与 A3（参数符号：`bondK, angleK, ljA, epsilon0 > 0`, `Vn, ljB ≥ 0`）：`MM.isGlobalMin_stericEnergy` 给出全局下界 `V ≥ V(x)`",
+        "status": "conditional",
+        "note_zh": "一般势垒单调性 `mm_barrier_mono` 保留 `BarrierFinite` 为显式假设（继承自左 A5）；当右工件逐项极小假设成立、`x` 为全局极小点、`U_agg ≥ 0`、`U_sol(x)=U_agg(x)=0`、`x ∈ C`、`V(x) ≤ E` 时，`mm_globalMin_sol_finite` 与 `mm_globalMin_agg_finite` 证出两个 `BarrierFinite`，把左有限性条件在该实例上消去。",
+        "note_en": "The general barrier monotonicity `mm_barrier_mono` keeps `BarrierFinite` as an explicit hypothesis (inherited from left A5); when the right termwise-minimization hypotheses hold, `x` is a global minimizer, `U_agg ≥ 0`, `U_sol(x) = U_agg(x) = 0`, `x ∈ C`, and `V(x) ≤ E`, `mm_globalMin_sol_finite` and `mm_globalMin_agg_finite` prove both `BarrierFinite` conditions, discharging the left finiteness requirement on that instance."
+      },
+      {
+        "left": "左工件无参数符号约定（`F0, U_sol, U_agg : Q → ℝ` 任意实值势）",
+        "right": "A3（参数符号约定，`premise_gaps`）：`bondK, angleK > 0`、`Vn ≥ 0`、`ljA > 0`、`ljB ≥ 0`、`epsilon0 > 0`",
+        "status": "no_counterpart",
+        "note_zh": "左工件对势函数没有任何符号/单调性限制（除排序 `U_sol ≤ U_agg`），故右工件 A3 在左工件没有对应物；A3 原样继承自右接口，并由 `MM.ForceField` 字段与 `MM.bondEnergy_nonneg` 等定理承载；对见证桥 BP2 的 `U_agg = MM.bondEnergy ff2` 由 `bondEnergy_bridgePremise` 用 `MM.bondEnergy_nonneg` 证出非负。",
+        "note_en": "The left artifact imposes no sign/monotonicity restriction on potentials (beyond `U_sol ≤ U_agg`), so right A3 has no left counterpart; A3 is inherited verbatim from the right interface and carried by `MM.ForceField` fields and `MM.bondEnergy_nonneg`; for the witness bridge with `U_agg = MM.bondEnergy ff2`, nonnegativity is proved by `bondEnergy_bridgePremise` using `MM.bondEnergy_nonneg`."
+      },
+      {
+        "left": "左工件无单位/坐标约定（`Q` 为任意类型，势为裸实数函数）",
+        "right": "A4（单位约定，`premise_gaps`）：Å、弧度、相干能量单位、不换算；Lean 裸实数",
+        "status": "no_counterpart",
+        "note_zh": "左工件不固定任何单位或坐标结构，对右工件 A4 没有约束也没有对应物；单位/坐标约定由 `ChemRelation.relationConvention`（BP3）统一记录，两侧都用裸实数且不换算，因此可以同时成立。",
+        "note_en": "The left artifact fixes no units or coordinate structure and has no counterpart to right A4; the unit/coordinate convention is recorded uniformly in `ChemRelation.relationConvention` (BP3), and both sides use bare real numbers with no conversion, so they are compatible."
+      },
+      {
+        "left": "左工件无任何可微性/光滑性假设（`Q` 仅任意类型）",
+        "right": "A7（可微性范围，`premise_gaps`）：平衡定理要求每个坐标切片在 `x` 处可导；`MM.Examples.twoAtom_differentiable` 证明双原子 witness 满足",
+        "status": "no_counterpart",
+        "note_zh": "左工件的域包含与势垒单调性完全不需要拓扑或可微结构（左 A1 明确任意类型），故右 A7 在左工件无对应物；右 A7 仅在关系第 5 部分 `MM.IsEquilibriumGeometry ff x` 中作为显式假设 `hd : SliceDifferentiable ff x` 使用，不影响左单调性。",
+        "note_en": "The left domain inclusion and barrier monotonicity need no topology or differentiable structure (left A1 is an arbitrary type), so right A7 has no left counterpart; right A7 is used only as the explicit hypothesis `hd : SliceDifferentiable ff x` for the equilibrium conclusion `MM.IsEquilibriumGeometry ff x` in part 5, and does not affect left monotonicity."
+      },
+      {
+        "left": "A6（非声称）：不断言严格势垒升高、真实聚集排序势能/约束运动/增强发光；摩擦、电子耦合、新发光物种、量子产率不在范围内",
+        "right": "右工件主句与证明仅在经验力场势能与极小化/平衡几何内，无环境/光谱/动力学断言",
+        "status": "independent",
+        "note_zh": "左 A6 的排除性陈述与右工件结果管不同对象，二者互不蕴含也互不矛盾；本关系严格在这两条边界内（不声称严格不等式、不声称物理机制同一），`witness_barriers` 与 `boundary_bridge_fails` 给出一致性见证。",
+        "note_en": "The left A6 exclusions and the right results concern different objects and neither implies nor contradicts the other; this relation stays strictly inside both boundaries (no strict inequality, no physical-mechanism identity), with consistency evidence in `witness_barriers` and `boundary_bridge_fails`."
+      },
+      {
+        "left": "A4/A5（势垒定义与有限性条件）",
+        "right": "A6（同号电荷假设 `hc`）用于 `MM.isGlobalMin_stericEnergy` 的全局下界",
+        "status": "conditional",
+        "note_zh": "左右同时成立的条件是 `IsTermwiseMinimized` 的逐项极小块蕴含 `hc : ∀ p ∈ ff.nonbonded, 0 ≤ q_i q_j`（作为 `hm` 的第 5 个分量传给 `MM.isGlobalMin_stericEnergy`）；右 A6 只在证明全局极小/全局下界时需要，对左单调性不要求任何电荷条件。",
+        "note_en": "The two sides hold together when the termwise-minimum bundle `IsTermwiseMinimized` includes `hc : ∀ p ∈ ff.nonbonded, 0 ≤ q_i q_j` (passed as the fifth component of `hm` to `MM.isGlobalMin_stericEnergy`); right A6 is needed only for the global-minimum/lower-bound step and imposes no charge condition on left monotonicity."
+      },
+      {
+        "left": "（左工件无对应量）",
+        "right": "MM.ForceField 的扭转角约定（arccos，`[0, π]`，无手性符号）、非键对编码（有序对集合、`i<j` 映射为集合成员关系）",
+        "status": "no_counterpart",
+        "note_zh": "左工件没有角度或力场参数概念，故右工件的扭转角约定与非键对编码在左工件无对应物；它们由右接口原样继承并仅通过 `MM.stericEnergy ff` 影响右工件位阻能数值；对见证 `ff2` 的键/非键项由 `MM.Examples.twoAtom_*` 数值确定。",
+        "note_en": "The left artifact has no notion of angles or force-field parameters, so the right torsion-angle convention and nonbonded-pair encoding have no left counterpart; they are inherited verbatim from the right interface and enter only through `MM.stericEnergy ff`; for the witness `ff2` the bond/nonbonded values are fixed by `MM.Examples.twoAtom_*`."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_zh": [
+      "`ff : MM.ForceField ι`、`x : MM.Pos ι`：右工件有限经典力场与核构型；`ι` 任意有限原子类型带 `DecidableEq ι`（平衡几何部分需要）。",
+      "`hm : ChemRelation.IsTermwiseMinimized ff x`：右工件 `MM.isGlobalMin_stericEnergy` 的逐项极小假设打包（`hb, ha, ht, hp, hc`，含同号电荷 `0 ≤ q_i q_j`）。",
+      "`hd : ChemRelation.SliceDifferentiable ff x`：右工件 `MM.minimization_gives_equilibrium_geometry` 的坐标切片可导性假设（右 A7）。",
+      "`U_sol U_agg : ChemLean.AIES.Potential (MM.Pos ι)` 与显式桥前提 `hbridge : ChemRelation.bridgePremise U_sol U_agg`（`U_sol = zeroPotential` 且 `∀ q, 0 ≤ U_agg q`），BP2。",
+      "符号/类型映射 BP1：`ChemRelation.mmPotential ff := MM.stericEnergy ff`（`Q := MM.Pos ι`），`mmPotential_apply` 由 `rfl` 证；`mmSolPotential_eq` 证 `F_sol = V`。",
+      "`C : Set (MM.Pos ι)`、`E F_R : ℝ`：漏斗、能量截断与反应物参考；一般势垒单调性另需显式 `BarrierFinite` 假设（继承自左 A5，BP4）。",
+      "单位约定 BP3：所有能量取同一共同能量单位，MM 坐标沿用右工件笛卡尔/Å 约定，无换算；两侧均取相对 `F_R` 的能量差。",
+      "继承的右工件前提缺口 BP5/BP6：参数符号、单位、扭转角/非键对约定、同号电荷 `hc` 与切片可导 `hd` 原样保留。"
+    ],
+    "assumptions_en": [
+      "`ff : MM.ForceField ι`, `x : MM.Pos ι`: right finite classical force field and nuclear configuration; `ι` is an arbitrary finite atom type with `DecidableEq ι` (needed for the equilibrium-geometry part).",
+      "`hm : ChemRelation.IsTermwiseMinimized ff x`: bundle of all termwise-minimization hypotheses of `MM.isGlobalMin_stericEnergy` (`hb, ha, ht, hp, hc`, including like-signed charges `0 ≤ q_i q_j`).",
+      "`hd : ChemRelation.SliceDifferentiable ff x`: coordinate-slice differentiability hypothesis of `MM.minimization_gives_equilibrium_geometry` (right A7).",
+      "`U_sol U_agg : ChemLean.AIES.Potential (MM.Pos ι)` and explicit bridge premise `hbridge : ChemRelation.bridgePremise U_sol U_agg` (`U_sol = zeroPotential` and `∀ q, 0 ≤ U_agg q`), BP2.",
+      "Symbol/type mapping BP1: `ChemRelation.mmPotential ff := MM.stericEnergy ff` (on `Q := MM.Pos ι`), with `mmPotential_apply` proved by `rfl` and `mmSolPotential_eq` proving `F_sol = V`.",
+      "`C : Set (MM.Pos ι)`, `E F_R : ℝ`: funnel, energy cutoff and reactant reference; the general barrier monotonicity additionally carries explicit `BarrierFinite` hypotheses (inherited from left A5, BP4).",
+      "Unit convention BP3: all energies use one common energy unit, MM coordinates keep the right Cartesian/Å convention, no conversion; both sides use energy differences relative to `F_R`.",
+      "Inherited right premise gaps BP5/BP6: parameter signs, units, torsion-angle/nonbonded conventions, like-signed charges `hc`, and slice differentiability `hd` are retained verbatim."
+    ],
+    "assumptions_used": [
+      "ff : MM.ForceField ι; x : MM.Pos ι; hm : IsTermwiseMinimized ff x; hd : SliceDifferentiable ff x; U_sol U_agg : ChemLean.AIES.Potential (MM.Pos ι); hbridge : bridgePremise U_sol U_agg; C : Set (MM.Pos ι); E F_R : ℝ",
+      "Left interface `Proofs.LeftInterface`: ChemLean.AIES.Potential, ChemLean.AIES.effectivePotential, ChemLean.AIES.sublevel, ChemLean.AIES.accessibleDomain, ChemLean.AIES.barrier, ChemLean.AIES.BarrierFinite, ChemLean.AIES.effectivePotential_sol_le_agg, ChemLean.AIES.accessible_agg_subset_sol, ChemLean.AIES.barrier_sol_le_agg",
+      "Right interface `Proofs.RightInterface`: MM.ForceField, MM.Pos, MM.stericEnergy, MM.IsEquilibriumGeometry, MM.updateCoord, MM.isGlobalMin_stericEnergy, MM.minimization_gives_equilibrium_geometry, MM.bondEnergy, MM.bondEnergy_nonneg, MM.bondAngle, MM.torsionAngle, MM.nonbondedPairEnergy, MM.Examples.ff2, MM.Examples.x2, MM.Examples.x2_dist, MM.Examples.twoAtom_pairEnergy, MM.Examples.twoAtom_stericEnergy, MM.Examples.twoAtom_differentiable, MM.Examples.twoAtom_isGlobalMin, MM.vec3, MM.dist_vec_eq_sqrt",
+      "Bridge discharge: ChemRelation.bridgePremise_U_sol, ChemRelation.bridgePremise_nonneg, ChemRelation.bridgePremise_ordered, ChemRelation.mmPotential_apply, ChemRelation.mmSolPotential_eq, ChemRelation.bondEnergy_bridgePremise",
+      "Main lemmas: ChemRelation.mm_effectivePotential_order, ChemRelation.mm_accessibleDomain_subset, ChemRelation.mm_barrier_mono, ChemRelation.mm_globalMin_mem_domains, ChemRelation.mm_globalMin_sol_finite, ChemRelation.mm_globalMin_agg_finite, ChemRelation.mm_globalMin_barrier_sol_eq, ChemRelation.mm_globalMin_barrier_agg_eq, ChemRelation.mm_globalMin_composition, ChemRelation.mm_globalMin_of_termwise, ChemRelation.mm_equilibrium_of_termwise",
+      "Explicit bridge BP2 (hbridge); convention BP1/BP3; inherited BP4/BP5/BP6; excluded BP7"
+    ],
+    "witness": {
+      "declaration": "ChemRelation.Witness.witness_Result",
+      "additional_declarations": [
+        "ChemRelation.Witness.witness_termwise",
+        "ChemRelation.Witness.witness_bridge",
+        "ChemRelation.Witness.witness_bondEnergy_x2",
+        "ChemRelation.Witness.witness_values",
+        "ChemRelation.Witness.witness_barriers",
+        "ChemRelation.Witness.witness_strict_domain",
+        "ChemRelation.Witness.boundary_bridge_fails"
+      ],
+      "values_zh": "具体见证取右工件 `ff2 = MM.Examples.ff2`（双原子：一根键 `(0,1)` 的 `k_r = r₀ = 1`，一个允许非键对 `(0,1)` 的 `A = 1, B = 2`，电荷为零，`ε₀ = 1`，键角/扭转集合为空）与几何 `x2 = MM.Examples.x2`（两原子距离 `1`）；左参数取 `U_sol = ChemRelation.zeroPotential`、`U_agg = MM.bondEnergy ff2`（桥由 `witness_bridge` 用 `MM.bondEnergy_nonneg` 证出），`C = Set.univ`、`E = 1/2`、`F_R = 0`。`witness_termwise` 证逐项极小假设，`MM.Examples.twoAtom_differentiable` 证切片可导，故 `witness_Result` 证 `ResultStatement ff2 zeroPotential (bondEnergy ff2) x2 Set.univ (1/2) 0`。数值检查 `witness_values`：`V(x2) = -1`、`U_agg(x2) = 0`、`F_sol(x2) = -1`，`x2` 属于 `D_sol(1/2)` 与 `D_agg(1/2)`；`witness_barriers`：`B_sol(1/2) = B_agg(1/2) = ((-1 : ℝ) : WithTop ℝ)`。拉伸几何 `y2`（距离 `2`）满足 `V(y2) = 1921/4096`、`U_agg(y2) = 1/2`，故 `y2 ∈ D_sol(1/2)` 而 `y2 ∉ D_agg(1/2)`（`witness_strict_domain`：严格域包含但两势垒仍相等）。桥失效边界：取常负势 `witnessUNeg = fun _ => -1`，`bridgePremise zeroPotential witnessUNeg` 为假、`x2` 处`F_sol(x2) = -1 > -2 = F_agg(x2)`、`x2 ∈ D_agg(-3/2)` 而 `x2 ∉ D_sol(-3/2)`（`boundary_bridge_fails`）。",
+      "values_en": "The concrete witness takes the right artifact's `ff2 = MM.Examples.ff2` (two atoms: one bond `(0,1)` with `k_r = r₀ = 1`, one allowed nonbonded pair `(0,1)` with `A = 1, B = 2`, zero charges, `ε₀ = 1`, empty angle/torsion sets) and geometry `x2 = MM.Examples.x2` (atoms at distance `1`); left parameters `U_sol = ChemRelation.zeroPotential`, `U_agg = MM.bondEnergy ff2` (bridge proved by `witness_bridge` via `MM.bondEnergy_nonneg`), `C = Set.univ`, `E = 1/2`, `F_R = 0`. `witness_termwise` proves the termwise-minimization hypotheses and `MM.Examples.twoAtom_differentiable` proves slice differentiability, so `witness_Result` proves `ResultStatement ff2 zeroPotential (bondEnergy ff2) x2 Set.univ (1/2) 0`. Numerical checks `witness_values`: `V(x2) = -1`, `U_agg(x2) = 0`, `F_sol(x2) = -1`, and `x2` lies in `D_sol(1/2)` and `D_agg(1/2)`; `witness_barriers`: `B_sol(1/2) = B_agg(1/2) = ((-1 : ℝ) : WithTop ℝ)`. The stretched geometry `y2` (distance `2`) satisfies `V(y2) = 1921/4096`, `U_agg(y2) = 1/2`, so `y2 ∈ D_sol(1/2)` and `y2 ∉ D_agg(1/2)` (`witness_strict_domain`: strict domain inclusion while both barriers coincide). Bridge-failure boundary: with the constant negative potential `witnessUNeg = fun _ => -1`, `bridgePremise zeroPotential witnessUNeg` is false, at `x2` the order reverses (`F_sol(x2) = -1 > -2 = F_agg(x2)`), and `x2 ∈ D_agg(-3/2)` while `x2 ∉ D_sol(-3/2)` (`boundary_bridge_fails`)."
+    },
+    "summary_zh": "在显式桥前提 BP2 `ChemRelation.bridgePremise U_sol U_agg`（`U_sol = zeroPotential`，`0 ≤ U_agg`）与符号映射 BP1（`ChemRelation.mmPotential ff := MM.stericEnergy ff`，`Q := MM.Pos ι`）下，证明 TH-000252（聚集结构到可达构型约束）与 TH-000085（分子力学力场）之间的条件组合（`conditionalComposition`）。具体内容：`ChemRelation.mm_effectivePotential_order` 把左工件 `effectivePotential_sol_le_agg` 实例化到 MM 能量景观，得 `F_sol = V ≤ V + U_agg = F_agg`；`ChemRelation.mm_accessibleDomain_subset` 把 `accessible_agg_subset_sol` 实例化，得 `D_agg(E) = {q | V(q) + U_agg(q) ≤ E} ⊆ {q | V(q) ≤ E} = D_sol(E)`；`ChemRelation.mm_barrier_mono` 把 `barrier_sol_le_agg` 实例化，得 `B_sol(E) ≤ B_agg(E)`（带左工件有限性假设）；`ChemRelation.mm_globalMin_of_termwise` 与 `ChemRelation.mm_equilibrium_of_termwise` 把右工件 `MM.isGlobalMin_stericEnergy`/`MM.minimization_gives_equilibrium_geometry` 翻译到关系词汇；`ChemRelation.mm_globalMin_composition` 证当 `x` 是右工件逐项极小构型（全局极小点）、`x ∈ C`、`U_sol(x) = U_agg(x) = 0`、`V(x) ≤ E` 时，`x` 同时属于两个可达域，两个 `BarrierFinite` 条件成立，且两个势垒都等于极小位阻能平移 `V(x) - F_R`；`ChemRelation.Result` 另在第 5 部分给出右工件平衡几何 `MM.IsEquilibriumGeometry ff x`（在显式 `hd : SliceDifferentiable ff x` 下）。非空具体见证 `ChemRelation.Witness.witness_Result` 在 `ff2, x2, U_sol = 0, U_agg = MM.bondEnergy ff2, C = Set.univ, E = 1/2, F_R = 0` 上成立，数值检查 `witness_values`/`witness_barriers` 给出 `V(x2) = -1`、`U_agg(x2) = 0`、两势垒均为 `-1`；`witness_strict_domain` 用拉伸构型 `y2` 给出 `D_agg(1/2) ⊊ D_sol(1/2)` 而两势垒仍相等，表明严格势垒升高不能由本组合推出；`boundary_bridge_fails` 取 `U_agg = -1` 显示桥失效时逐点排序与域包含均失效。本关系不是 `modelEquivalence`/`resultEquivalence`：左工件的势垒/漏斗/参考在右接口无对应量，右工件的力场参数/平衡几何在左接口无对应量；不声称严格势垒升高、真实聚集物理结论、观测等价或 `regimeLimit`。",
+    "summary_en": "Under explicit bridge premise BP2 `ChemRelation.bridgePremise U_sol U_agg` (`U_sol = zeroPotential`, `0 ≤ U_agg`) and symbol mapping BP1 (`ChemRelation.mmPotential ff := MM.stericEnergy ff`, `Q := MM.Pos ι`), a conditional composition (`conditionalComposition`) between TH-000252 (Aggregation Structure to Accessible-Configuration Confinement) and TH-000085 (Molecular-Mechanics Force Field) is proved. `ChemRelation.mm_effectivePotential_order` instantiates the left `effectivePotential_sol_le_agg` on the MM landscape and yields `F_sol = V ≤ V + U_agg = F_agg`; `ChemRelation.mm_accessibleDomain_subset` instantiates `accessible_agg_subset_sol` and yields `D_agg(E) = {q | V(q) + U_agg(q) ≤ E} ⊆ {q | V(q) ≤ E} = D_sol(E)`; `ChemRelation.mm_barrier_mono` instantiates `barrier_sol_le_agg` and yields `B_sol(E) ≤ B_agg(E)` (with the left finiteness hypotheses); `ChemRelation.mm_globalMin_of_termwise` and `ChemRelation.mm_equilibrium_of_termwise` translate the right `MM.isGlobalMin_stericEnergy` / `MM.minimization_gives_equilibrium_geometry` into the relation vocabulary; `ChemRelation.mm_globalMin_composition` proves that when `x` is a right termwise-minimal (hence global-minimal) configuration, `x ∈ C`, `U_sol(x) = U_agg(x) = 0`, `V(x) ≤ E`, then `x` belongs to both accessible domains, both `BarrierFinite` conditions hold, and both barriers equal the shifted minimized steric energy `V(x) - F_R`; part 5 of `ChemRelation.Result` adds the right equilibrium geometry `MM.IsEquilibriumGeometry ff x` (under explicit `hd : SliceDifferentiable ff x`). The non-empty concrete witness `ChemRelation.Witness.witness_Result` holds at `ff2, x2, U_sol = 0, U_agg = MM.bondEnergy ff2, C = Set.univ, E = 1/2, F_R = 0`; the numerical checks `witness_values`/`witness_barriers` give `V(x2) = -1`, `U_agg(x2) = 0`, and both barriers equal to `-1`; `witness_strict_domain` uses the stretched configuration `y2` to exhibit `D_agg(1/2) ⊊ D_sol(1/2)` while both barriers still coincide, showing that a strict barrier increase is not derivable from this composition; `boundary_bridge_fails` with `U_agg = -1` shows that the pointwise order and domain inclusion fail when the bridge fails. This relation is neither `modelEquivalence` nor `resultEquivalence`: the left barrier/funnel/reference have no counterpart in the right interface, and the right force-field parameters/equilibrium geometry have no counterpart in the left interface; no strict barrier increase, real-aggregation physical claims, observational equivalence, or `regimeLimit` are claimed."
+  },
+  "limitations_zh": "该关系是条件组合（`conditionalComposition`），不是模型内等价或结果等价。左工件是任意核构型空间上的纯序论单调性模式，右工件是具体经验力场位阻能与极小化/平衡几何；组合依赖显式桥前提 `bridgePremise U_sol U_agg`（`U_sol = 0`、`U_agg ≥ 0`）把 MM 位阻能取作左基础势并把环境约束势外部注入。组合不声称严格势垒升高（`witness_strict_domain` 显示严格域包含下两势垒仍可相等），不声称真实聚集总会排序势能/约束运动/增强发光，也不涵盖摩擦、电子耦合、新发光物种或实验量子产率。右工件的参数符号、单位、扭转角/非键对编码、同号电荷 `hc` 与切片可导 `hd` 均原样继承自 TH-000085，若这些右前提失效，右工件结果本身可能不成立，但左工件的纯序论单调性仍成立。",
+  "limitations_en": "The relation is a conditional composition (`conditionalComposition`), not model equivalence or result equivalence. The left artifact is a purely order-theoretic monotonicity schema on an arbitrary nuclear-configuration space, while the right artifact is a concrete empirical force-field steric energy with minimization/equilibrium geometry; the composition relies on the explicit bridge premise `bridgePremise U_sol U_agg` (`U_sol = 0`, `U_agg ≥ 0`) that takes the MM steric energy as the left base potential and supplies the environment confinement potential externally. It does not claim a strict barrier increase (`witness_strict_domain` shows that strict domain inclusion can still have equal barriers), does not claim that real aggregation always orders potentials, confines motion, or enhances emission, and does not cover friction, electronic coupling, new emissive species, or experimental quantum yields. The right parameter signs, units, torsion-angle/nonbonded conventions, like-signed charges `hc`, and slice differentiability `hd` are inherited verbatim from TH-000085; if those right premises fail, the right-hand results themselves may fail, while the left purely order-theoretic monotonicity still holds.",
+  "review_notes_zh": "候选空间逐项区分了定义性符号映射（BP1，`convention`）、显式环境桥前提（BP2，`explicit_hypothesis`）、可证的条件组合（主结论 `conditionalComposition`：左单调性定理实例化 + 右全局极小/平衡定理）、具体非空见证与数值检验（`witness_Result`/`witness_values`/`witness_barriers`）、严格域包含但等势垒的边界模式（`witness_strict_domain` + `witness_barriers`）以及桥失效边界（`boundary_bridge_fails`）。模型等价/结果等价被排除（两侧接口没有共享的对应量，左势垒/漏斗/参考在右接口无对应，右力场参数/平衡几何在左接口无对应）；观测等价与 `regimeLimit` 无模型支持；物理机制同一性不在声称范围。所有声明在本地编译通过；公理审计仅依赖 `propext`、`Classical.choice`、`Quot.sound`，无 `sorry`、`admit`、自定义公理、`native_decide` 或 `unsafe`。",
+  "review_notes_en": "The candidate space explicitly distinguishes the definitional symbol mapping (BP1, `convention`), the explicit environment bridge premise (BP2, `explicit_hypothesis`), the proved conditional composition (main `conditionalComposition`: instantiated left monotonicity theorems plus right global-minimization/equilibrium theorems), the concrete non-empty witness and numerical checks (`witness_Result`/`witness_values`/`witness_barriers`), the strict-domain-inclusion/equal-barrier boundary pattern (`witness_strict_domain` + `witness_barriers`), and the bridge-failure boundary (`boundary_bridge_fails`). Model equivalence/result equivalence is excluded (the two interfaces have no shared corresponding objects: the left barrier/funnel/reference has no right counterpart and the right force-field parameters/equilibrium geometry have no left counterpart); observational equivalence and `regimeLimit` have no model support; physical-mechanism identity is outside the claim. All declarations compile locally; the axiom audit reports only `propext`, `Classical.choice`, `Quot.sound`, with no `sorry`, `admit`, custom axiom, `native_decide` or `unsafe`."
+}
