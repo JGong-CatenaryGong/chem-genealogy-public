@@ -1,0 +1,558 @@
+{
+  "discipline_version": "v2",
+  "discipline_hash": "b90ee105418b944d0df7e6a070a1a92e5efdf68a09c5dfe0af81ad6b0fa95834",
+  "task_id": "job_59894de354f25b0fffa759ad",
+  "left_theory_no": "TH-000053",
+  "right_theory_no": "TH-000216",
+  "premise_gaps": [
+    {
+      "id": "PG-L-VARIP",
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact",
+        "HFSCF.HFRayleigh.hf_upper_bound_chain",
+        "HFSCF.HFRayleigh.correlationEnergy_nonpos",
+        "HFSCF.HFRayleigh.hf_exact_of_determinant_ground",
+        "HFSCF.exampleModel_hf_scf_main"
+      ],
+      "description_zh": "变分原理本身未被理论卡给出：卡片只陈述「HF 能量是精确非相对论能量的上界」这一结论，没有陈述「精确基态能量是每个容许试探态能量期望值的下界」。本工件把该原理作为结构字段 `HFRayleigh.exact_le` 显式保留，上界定理 `HFSCF.HFRayleigh.hf_energy_ge_exact` 以它为前提；未引入任何无来源的物理桥前提来替代它。",
+      "description_en": "The variational principle itself is not given by the theory card: the card states only the conclusion that the HF energy is an upper bound to the exact nonrelativistic energy, not that the exact ground-state energy lower-bounds the energy expectation value of every admissible trial state. This artifact keeps that principle as the explicit structure field `HFRayleigh.exact_le`, on which the bound theorem `HFSCF.HFRayleigh.hf_energy_ge_exact` depends; no unsourced physical bridge premise is introduced in its place.",
+      "resolution": "conditional",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b), premise_gap 1"
+    },
+    {
+      "id": "PG-L-DET-ADMISSIBLE",
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact",
+        "HFSCF.HFRayleigh.hf_upper_bound_chain",
+        "HFSCF.HFRayleigh.hf_exact_of_determinant_ground"
+      ],
+      "description_zh": "「单一 Slater 行列式波函数是容许试探态」未被理论卡显式声明。要把变分原理应用到 HF 行列式上，必须知道该行列式属于变分域（满足归一化、边界条件与 Pauli 反对称性）。本工件把它作为结构字段 `HFRayleigh.det_admissible` 显式保留；行列式的反对称结构本身没有形式化，只用谓词 `HFRayleigh.IsDeterminant` 标记其成员资格。",
+      "description_en": "The card does not explicitly state that a single Slater-determinant wavefunction is an admissible trial state. Applying the variational principle to the HF determinant requires that the determinant lies in the variational domain (normalization, boundary conditions and Pauli antisymmetry). This artifact keeps this as the explicit structure field `HFRayleigh.det_admissible`; the antisymmetric structure of the determinant is not formalized and its membership is only marked by the predicate `HFRayleigh.IsDeterminant`.",
+      "resolution": "conditional",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b), premise_gap 2"
+    },
+    {
+      "id": "PG-L-FOCK-BRIDGE",
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.HFModel.fock_equations_of_bridge",
+        "HFSCF.exampleModel_hf_scf_main"
+      ],
+      "description_zh": "桥前提「HF 行列式的变分最优性蕴含 Fock 方程」：理论卡陈述了这一结论（「变分优化……所得占据自旋轨道满足 Fock 方程」），但没有给出证明，而它需要 Lagrange 乘子法与 Grassmann 流形上的变分计算。本工件不推导它，而是以显式结构 `HFSCF.VariationalFockBridge` 保留，其字段 `optimal_implies_fock` 就是该蕴含；主定理 `HFSCF.hf_scf_main` 把它作为显式假设 `B`。在 `Proofs.Checks` 的具体模型中该桥前提由两侧独立证明给出实例 `HFSCF.exampleBridge`。",
+      "description_en": "Bridge premise \"variational optimality of the HF determinant implies the Fock equations\": the card states this conclusion (\"variationally optimizes ... the resulting occupied spin-orbitals satisfy the Fock equations\") but does not prove it, and a proof would require Lagrange multipliers and variational calculus on a Grassmannian. This artifact does not derive it and keeps it as the explicit structure `HFSCF.VariationalFockBridge`, whose field `optimal_implies_fock` is exactly that implication; the main theorem `HFSCF.hf_scf_main` takes it as the explicit hypothesis `B`. In the concrete model of `Proofs.Checks` the bridge premise is instantiated by `HFSCF.exampleBridge`, where both sides are proved independently.",
+      "resolution": "conditional",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b), premise_gap 3"
+    },
+    {
+      "id": "PG-L-NONZERO-ORB",
+      "category": "definition",
+      "affected_results": [
+        "HFSCF.HFModel.IsFockSolution",
+        "HFSCF.HFModel.SCFStep",
+        "HFSCF.HFModel.IsSelfConsistent",
+        "HFSCF.hf_scf_main",
+        "HFSCF.HFModel.selfConsistent_of_stationary"
+      ],
+      "description_zh": "卡片未显式声明自旋轨道的归一化。若不要求 $\\chi_i\\neq0$，零向量会平凡满足 $\\hat{f}\\chi_i=\\varepsilon_i\\chi_i$（对任意 $\\varepsilon_i$），使 Fock 方程与自洽条件退化为恒真命题。因此 `HFSCF.HFModel.IsFockSolution` 与 `HFSCF.HFModel.SCFStep` 显式要求 $i\\in occ$ 时 $\\chi_i\\neq0$；归一化本身没有形式化，只保留其推论「非零」。",
+      "description_en": "The card does not explicitly state normalization of the spin-orbitals. Without requiring $\\chi_i\\neq0$, the zero vector trivially satisfies $\\hat{f}\\chi_i=\\varepsilon_i\\chi_i$ for any $\\varepsilon_i$, which would degenerate the Fock equations and the self-consistency condition into tautologies. `HFSCF.HFModel.IsFockSolution` and `HFSCF.HFModel.SCFStep` therefore explicitly require $\\chi_i\\neq0$ for $i\\in occ$; normalization itself is not formalized and only its consequence \"nonzero\" is kept.",
+      "resolution": "resolved",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b), premise_gap 4"
+    },
+    {
+      "id": "PG-L-MODEL-SPACE",
+      "category": "model_assumption",
+      "affected_results": [
+        "HFSCF.HFModel.fock_apply",
+        "HFSCF.HFModel.fockOn_sub",
+        "HFSCF.HFModel.fockOn_congr",
+        "HFSCF.HFModel.fockOn_union_inter",
+        "HFSCF.HFModel.fock_add_not_eigen_of_ne",
+        "HFSCF.hf_scf_main"
+      ],
+      "description_zh": "自旋轨道空间与算符的建模选择：卡片写的是量子力学算符 $\\hat{f}$、$\\hat{h}$、$\\hat{J}_j$、$\\hat{K}_j$ 与自旋轨道 $\\chi_i$，但没有指定具体的 Hilbert 空间或函数空间。本工件取一般实向量空间 `χ`（`AddCommGroup` + `Module ℝ`），算符取实线性自同态 `χ →ₗ[ℝ] χ`，因而复值波函数、内积结构与自旋变量都没有形式化。本工件的所有算符代数结论都条件于这一建模选择；本征值 $\\varepsilon_i$ 取实数。",
+      "description_en": "Modeling choice for the spin-orbital space and the operators: the card writes quantum-mechanical operators $\\hat{f}$, $\\hat{h}$, $\\hat{J}_j$, $\\hat{K}_j$ and spin-orbitals $\\chi_i$ but does not specify a concrete Hilbert space or function space. This artifact takes a general real vector space `χ` (`AddCommGroup` + `Module ℝ`) and real linear endomorphisms `χ →ₗ[ℝ] χ`, so complex-valued wavefunctions, the inner-product structure and spin variables are not formalized. All operator-algebra results are conditional on this modeling choice; the eigenvalues $\\varepsilon_i$ are real.",
+      "resolution": "conditional",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b), premise_gap 5"
+    },
+    {
+      "id": "PG-L-SUM-CONVENTION",
+      "category": "convention",
+      "affected_results": [
+        "HFSCF.HFModel.fock_apply",
+        "HFSCF.HFModel.fock",
+        "HFSCF.HFModel.fockOn",
+        "HFSCF.hf_scf_main"
+      ],
+      "description_zh": "求和范围约定：理论卡的陈述句写「由全部占据自旋轨道构成的库仑算符与交换算符」，而卡片描述写「每个自旋轨道在其余所有轨道的库仑与交换场中运动」。两者在是否包含 $j=i$ 上有差别。本工件按陈述句取 $\\sum_{j\\in occ}(\\hat{J}_j-\\hat{K}_j)$（包含 $j=i$ 自身），不对 $j=i$ 项作抵消、剔除或任何额外处理；`HFSCF.HFModel.fockOn_sub` 与 `HFSCF.HFModel.fockOn_congr` 说明算符只依赖占据集上的轨道值。",
+      "description_en": "Summation-range convention: the card statement says \"Coulomb operators and exchange operators built from all occupied spin-orbitals\", while the card description says \"each spin-orbital moves in the Coulomb and exchange field of all the others\". The two differ on whether $j=i$ is included. This artifact follows the statement and takes $\\sum_{j\\in occ}(\\hat{J}_j-\\hat{K}_j)$ (including $j=i$ itself), with no cancellation, removal or other treatment of the $j=i$ term; `HFSCF.HFModel.fockOn_sub` and `HFSCF.HFModel.fockOn_congr` show that the operator depends only on the orbital values on the occupied set.",
+      "resolution": "resolved",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b), premise_gap 6"
+    },
+    {
+      "id": "PG-L-SCF-CONVERGENCE",
+      "category": "applicability",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.scf_iteration_to_self_consistency",
+        "HFSCF.HFModel.selfConsistent_of_stationary",
+        "HFSCF.HFModel.selfConsistent_of_stationary_all"
+      ],
+      "description_zh": "SCF 收敛性未被形式化。卡片只说「方程须迭代求解至自洽」，本工件把一次宏迭代形式化为 `HFSCF.HFModel.SCFStep`（由当前轨道构造 Fock 算符，再取其本征轨道），并证明「迭代到达不动点即为自洽解」（`HFSCF.HFModel.selfConsistent_of_stationary`）。本工件不声称 SCF 迭代必然收敛、不动点必然存在，也不声称自洽解唯一；这些都不在卡片声明的范围内。",
+      "description_en": "SCF convergence is not formalized. The card only says that the equations are solved iteratively to self-consistency; this artifact formalizes one macro-iteration as `HFSCF.HFModel.SCFStep` (build the Fock operator from the current orbitals, then take its eigen-orbitals) and proves that reaching a fixed point yields a self-consistent solution (`HFSCF.HFModel.selfConsistent_of_stationary`). It does not claim that the SCF iteration converges, that a fixed point exists, or that the self-consistent solution is unique; none of these is within the card's declared scope.",
+      "resolution": "open",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b), premise_gap 7"
+    },
+    {
+      "id": "PG-L-SCOPE",
+      "category": "applicability",
+      "affected_results": [
+        "HFSCF.hf_scf_main",
+        "HFSCF.hf_energy_bounds",
+        "HFSCF.HFRayleigh.hf_energy_ge_exact"
+      ],
+      "description_zh": "适用域边界：卡片声明的模型类是「自洽场平均场模型」，并明确只讨论精确非相对论能量。本工件不覆盖相对论效应（自旋轨道耦合、相对论质量修正）、Born–Oppenheimer 近似之外的核运动、有限基组截断误差、溶剂或环境效应，也不覆盖多参考态或超出单一 Slater 行列式类的波函数。相关能只按定义 $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$ 引入，没有形式化任何具体的相关能近似方法。",
+      "description_en": "Applicability boundary: the card declares the model class to be a self-consistent-field mean-field model and discusses only the exact nonrelativistic energy. This artifact does not cover relativistic effects (spin-orbit coupling, relativistic mass corrections), nuclear motion beyond the Born–Oppenheimer approximation, finite-basis-set truncation error, solvent or environment effects, nor multireference or beyond-single-Slater-determinant wavefunctions. The correlation energy is introduced only by the definition $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$; no specific correlation-energy approximation method is formalized.",
+      "resolution": "open",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b), premise_gap 8"
+    },
+    {
+      "id": "PG-R-FINITE-BASIS",
+      "category": "model_assumption",
+      "affected_results": [
+        "SCI.rejected_residual_abs_sum_le",
+        "SCI.ePT2_split",
+        "SCI.variational_selected_subspace_ge_ground",
+        "SCI.variational_ground_is_eigenvalue",
+        "SCI.ePT2_not_a_bound",
+        "SCI.ePT2_omits_external_coupling"
+      ],
+      "description_zh": "卡片使用行列式空间的记号，但未显式声明参考行列式空间与外部行列式空间是有限的，也未显式声明全 CI 基是有限维的。本工件用 `Fintype Ref`、`Fintype Ext` 与有限维 Rayleigh 商理论显式承载这一前提；有限性排除连续谱与无限行列式空间的技术问题，但不改变卡片所描述的有限 CI 展开。",
+      "description_en": "The card uses determinant-space notation but does not explicitly state that the reference and external determinant spaces are finite, nor that the full-CI basis is finite-dimensional. The artifact makes this premise explicit with `Fintype Ref`, `Fintype Ext`, and finite-dimensional Rayleigh-quotient theory; finiteness excludes continuous-spectrum and infinite-determinant-space technicalities without changing the finite CI expansion described by the card.",
+      "resolution": "resolved",
+      "source": "right artifact (sub_490ef38f11de5ae1d4f076c0), premise_gap 1"
+    },
+    {
+      "id": "PG-R-DIAG-REF",
+      "category": "model_assumption",
+      "affected_results": [
+        "SCI.rejected_residual_abs_sum_le",
+        "SCI.ePT2_split",
+        "SCI.variational_selected_subspace_ge_ground",
+        "SCI.ePT2_not_a_bound"
+      ],
+      "description_zh": "卡片要求参考空间 Hamiltonian 已对角化。本工件把参考–参考块直接取为对角矩阵，以 `refEnergy` 作为本征能量 $E_P$，参考–参考非对角元取零；这使二阶公式中的 $E_P$ 就是参考本征能量，而不是某个未对角化的矩阵元。",
+      "description_en": "The card requires the reference-space Hamiltonian to be diagonalized. The artifact takes the reference–reference block to be diagonal, with `refEnergy` as the eigenenergy $E_P$ and zero reference–reference off-diagonal elements; this makes $E_P$ in the second-order formula the reference eigenenergy rather than an undiagonalized matrix element.",
+      "resolution": "resolved",
+      "source": "right artifact (sub_490ef38f11de5ae1d4f076c0), premise_gap 2"
+    },
+    {
+      "id": "PG-R-STRICT-THRESHOLD",
+      "category": "convention",
+      "affected_results": [
+        "SCI.rejected_residual_abs_sum_le",
+        "SCI.ePT2_split",
+        "SCI.variational_selected_subspace_ge_ground"
+      ],
+      "description_zh": "卡片说选择准则接受 $|\\Delta E_I^{(2)}|$ “超过阈值”的行列式。本工件采用严格不等式 `accepts M θ I ↔ θ < |deltaE2 M I|`；若采用非严格约定 $\\theta\\le|\\Delta E|$，接受集与尾项界只需相应调整，主定理的证明结构不变。",
+      "description_en": "The card says the selection rule accepts determinants whose $|\\Delta E_I^{(2)}|$ is “above the threshold”. The artifact uses the strict inequality `accepts M θ I ↔ θ < |deltaE2 M I|`; under the non-strict convention $\\theta\\le|\\Delta E|$, the accepted set and the tail bound are adjusted accordingly, and the proof structure of the main theorem is unchanged.",
+      "resolution": "resolved",
+      "source": "right artifact (sub_490ef38f11de5ae1d4f076c0), premise_gap 3"
+    },
+    {
+      "id": "PG-R-HERMITICITY",
+      "category": "convention",
+      "affected_results": [
+        "SCI.ePT2_omits_external_coupling",
+        "SCI.modelA_ground",
+        "SCI.modelB_ground",
+        "SCI.modelSingle_ground"
+      ],
+      "description_zh": "卡片把 $\\hat H$ 写作 Hamiltonian；本工件显式加入 Hermite 性，在实行列式基下即外部–外部耦合块对称（`externalCoupling_symm`）。这是量子力学 Hamiltonian 的标准约定，但卡片未逐字写出；显式字段确保它不会作为隐藏前提进入定理。",
+      "description_en": "The card writes $\\hat H$ as the Hamiltonian; the artifact explicitly adds Hermiticity, which in the real determinant basis is symmetry of the external–external coupling block (`externalCoupling_symm`). This is the standard quantum-mechanical convention for a Hamiltonian, but the card does not spell it out verbatim; the explicit field ensures it does not enter the theorems as a hidden premise.",
+      "resolution": "resolved",
+      "source": "right artifact (sub_490ef38f11de5ae1d4f076c0), premise_gap 4"
+    },
+    {
+      "id": "PG-R-PT2-SIGN",
+      "category": "definition",
+      "affected_results": [
+        "SCI.ePT2_split",
+        "SCI.ePT2_not_a_bound"
+      ],
+      "description_zh": "卡片没有规定 $E_{\\mathrm{PT2}}$ 的符号约定，也没有明确总估计是否包含变分参考能量 $E_0$。本工件把 `ePT2` 定义为连通外部行列式的二阶贡献之和，把 `ePT2Total E0` 定义为 $E_0+E_{\\mathrm{PT2}}$，两者分开，避免把“外部二阶估计”与“总能量估计”混为一谈。",
+      "description_en": "The card does not fix the sign convention of $E_{\\mathrm{PT2}}$ nor whether the total estimate includes the variational reference energy $E_0$. The artifact defines `ePT2` as the sum of second-order contributions of connected external determinants and `ePT2Total E0` as $E_0+E_{\\mathrm{PT2}}$, keeping the two notions separate so that “external second-order estimate” and “total energy estimate” are not conflated.",
+      "resolution": "resolved",
+      "source": "right artifact (sub_490ef38f11de5ae1d4f076c0), premise_gap 5"
+    },
+    {
+      "id": "PG-R-SMALL-COUNTEREXAMPLES",
+      "category": "applicability",
+      "affected_results": [
+        "SCI.ePT2_not_a_bound",
+        "SCI.ePT2_omits_external_coupling"
+      ],
+      "description_zh": "具体反例只使用 2×2 与 3×3 实对称矩阵（`modelSingle`、`modelA`、`modelB`）。它们见证“二阶估计不是严格误差界”与“二阶估计省略外部–外部耦合”，但不构成对所有 CI Hamiltonian 的分类，也不声称这些参数覆盖实际分子的典型数量级。",
+      "description_en": "The concrete counterexamples use only $2\\times2$ and $3\\times3$ real symmetric matrices (`modelSingle`, `modelA`, `modelB`). They witness “the second-order estimate is not a strict error bound” and “the second-order estimate omits external–external coupling”, but they do not classify all CI Hamiltonians and do not claim that these parameters cover the typical magnitudes of real molecules.",
+      "resolution": "conditional",
+      "source": "right artifact (sub_490ef38f11de5ae1d4f076c0), premise_gap 6"
+    },
+    {
+      "id": "PG-X-INNER-PRODUCT-LIFT",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.rayleighHFRayleigh",
+        "ChemRelation.iInf_rayleigh_span_singleton",
+        "ChemRelation.hf_bound_chain",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "本关系分析新引入的建模约定：左接口的变分数据 `HFSCF.HFRayleigh` 只有抽象的 `energy : State → ℝ`，没有内积结构；要与右接口的 Rayleigh 商 `T.rayleighQuotient` 对齐，必须把左理论的状态空间取为实有限维 Euclid 系数空间 `EuclideanSpace ℝ (Ref ⊕ Ext)` 并把能量取为 `T.rayleighQuotient`（桥 BR-INNERPRODUCT-LIFT）。这是对左工件建模选择（一般实向量空间、无内积、无有限维要求）的加细，不是物理前提；脱离此约定，左理论变分上界与右理论 Rayleigh 变分定理仅是两个形式相似的不等式。",
+      "description_en": "Modelling convention introduced by this relation analysis: the left variational record `HFSCF.HFRayleigh` only has an abstract `energy : State → ℝ` and no inner-product structure; to align it with the right Rayleigh quotient `T.rayleighQuotient` one takes the left state space to be the finite-dimensional real Euclidean coefficient space `EuclideanSpace ℝ (Ref ⊕ Ext)` and the energy to be `T.rayleighQuotient` (bridge BR-INNERPRODUCT-LIFT). This refines the left modelling choice (a general real vector space, no inner product, no finite dimensionality) and is not a physical premise; without this convention the left variational bound and the right Rayleigh theorem are only formally similar inequalities.",
+      "resolution": "conditional",
+      "source": "relation analysis (this submission); refines left artifact premise_gap 5 (PG-L-MODEL-SPACE)"
+    },
+    {
+      "id": "PG-X-DETERMINANT-CLASS",
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.rayleighHFRayleigh",
+        "ChemRelation.hf_bound_via_sci_span",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "左接口的 `HFRayleigh.IsDeterminant` 是任意谓词，只要求 `hf_optimal : ∀ s, IsDeterminant s → energy hf ≤ energy s`。在 Rayleigh 实现中取最小行列式类 `IsDeterminant s ↔ s = hf`，使 `hf_optimal` 平凡成立；本包不形式化“所有单 Slater 行列式构成的流形”，结论仅针对这一最小实例。若取更大的行列式类，`hf_optimal` 不是自动的，需要额外的变分极小性假设。",
+      "description_en": "The left predicate `HFRayleigh.IsDeterminant` is arbitrary, subject only to `hf_optimal : ∀ s, IsDeterminant s → energy hf ≤ energy s`. The Rayleigh realization takes the minimal determinant class `IsDeterminant s ↔ s = hf`, which makes `hf_optimal` trivial; the package does not formalize the manifold of all single Slater determinants and its conclusions only concern this minimal instance. For a larger determinant class, `hf_optimal` is not automatic and would require an extra variational minimality assumption.",
+      "resolution": "resolved",
+      "source": "relation analysis (this submission); derived from left interface `HFSCF.HFRayleigh.IsDeterminant` / `hf_optimal`"
+    },
+    {
+      "id": "PG-X-CORR-PT2-IDENTIFICATION",
+      "category": "definition",
+      "affected_results": [
+        "ChemRelation.modelSingleDatum_corr",
+        "ChemRelation.modelSingleDatum_corr_ne_ePT2",
+        "ChemRelation.corr_nonpos_ePT2_pos",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "候选识别桥 BR-CORR-PT2-IDENTIFICATION：把左理论的相关能 `correlationEnergy = Eexact − EHF` 与右理论的二阶估计 `ePT2` 等同（或用 `ePT2` 作为其估计）。检验结果：该识别被反驳而排除（excluded）——`correlationEnergy ≤ 0` 恒成立，而 `SCI.modelSingle` 中 `ePT2 = 4/3 > 0`、`correlationEnergy = −4`，且 `SCI.ePT2_not_a_bound` 给出 `E_gs = −4 < ePT2 = 4/3`。",
+      "description_en": "Candidate identification bridge BR-CORR-PT2-IDENTIFICATION: identify the left correlation energy `correlationEnergy = Eexact − EHF` with the right second-order estimate `ePT2` (or use `ePT2` as an estimate of it). Test result: the identification is refuted and excluded — `correlationEnergy ≤ 0` always holds, while in `SCI.modelSingle` `ePT2 = 4/3 > 0` and `correlationEnergy = −4`, and `SCI.ePT2_not_a_bound` gives `E_gs = −4 < ePT2 = 4/3`.",
+      "resolution": "resolved",
+      "source": "relation analysis (this submission); candidate identification refuted by `SCI.modelSingle` and `HFSCF.HFRayleigh.correlationEnergy_nonpos`"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间 CS 是如下 Rayleigh 变分桥数据类：数据为三元组 D = (E, T, hf)，其中 E 是实内积空间，T : E →L[ℝ] E 是连续线性算子，hf ∈ E 且 hf ≠ 0。要求：(i) 在坐标模型情形 T = `ciOperator M` 是某个 `SCI.FullCIModel M`（Ref、Ext 有限；参考块对角；外部–外部耦合块对称）在系数空间 `EuclideanSpace ℝ (Ref ⊕ Ext)` 上的坐标算子；(ii) 左理论 HF 的变分数据被识别为 `HFSCF.HFRayleigh E` 的实例 `rayleighHFRayleigh D`：`energy x = T.rayleighQuotient x`，`admissible x ↔ x ≠ 0`，`Eexact = ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`，`IsDeterminant x ↔ x = hf`；(iii) 由此 `EHF = T.rayleighQuotient hf`，`correlationEnergy = Eexact − EHF`。我们只在这个候选空间内询问：左理论的 HF 变分上界 `HFSCF.HFRayleigh.hf_energy_ge_exact` 与右理论的子空间变分界 `SCI.variational_selected_subspace_ge_ground`、单调性 `SCI.variational_enlargement_le` 之间是否存在严格可证的关系，以及候选识别 `correlationEnergy = ePT2` 是否成立。抽象 Rayleigh 桥（BR-RAYLEIGH-REALIZATION、BR-HF-RAYLEIGH-SPAN）对任意实内积空间 E 成立；具体见证取 M = `SCI.modelSingle`（Ref = Ext = Unit）、E = `EuclideanSpace ℝ (Unit ⊕ Unit)`、hf = e⁻¹(`vecSingleRef`)（即 `modelSingleDatum`）。",
+    "description_en": "The candidate space CS is the following class of Rayleigh variational bridge data: a triple D = (E, T, hf) where E is a real inner product space, T : E →L[ℝ] E is a continuous linear operator, and hf ∈ E with hf ≠ 0. We require: (i) in the coordinate model T = `ciOperator M` is the coordinate operator, on the coefficient space `EuclideanSpace ℝ (Ref ⊕ Ext)`, of some `SCI.FullCIModel M` (Ref, Ext finite; reference block diagonal; external–external coupling block symmetric); (ii) the left HF variational datum is identified with the `HFSCF.HFRayleigh E` instance `rayleighHFRayleigh D`: `energy x = T.rayleighQuotient x`, `admissible x ↔ x ≠ 0`, `Eexact = ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`, `IsDeterminant x ↔ x = hf`; (iii) hence `EHF = T.rayleighQuotient hf` and `correlationEnergy = Eexact − EHF`. Within this candidate space we ask whether the left HF variational bound `HFSCF.HFRayleigh.hf_energy_ge_exact` and the right subspace bound `SCI.variational_selected_subspace_ge_ground` / monotonicity `SCI.variational_enlargement_le` stand in a strictly provable relation, and whether the candidate identification `correlationEnergy = ePT2` holds. The abstract Rayleigh bridge (BR-RAYLEIGH-REALIZATION, BR-HF-RAYLEIGH-SPAN) holds for any real inner product space E; the concrete witness takes M = `SCI.modelSingle` (Ref = Ext = Unit), E = `EuclideanSpace ℝ (Unit ⊕ Unit)`, hf = e⁻¹(`vecSingleRef`) (i.e. `modelSingleDatum`).",
+    "assumptions_zh": [
+      "E 为实内积空间；具体见证中 E = `EuclideanSpace ℝ (Ref ⊕ Ext)`，其中 Ref、Ext 为有限类型（`Fintype`，继承右工件 PG-R-FINITE-BASIS）。",
+      "T 是 `ciOperator M`：`SCI.FullCIModel M` 的坐标算子（参考块对角、参考–外部块 `coupling`、外部块 `diag` 加 `externalCoupling`，并继承 `externalCoupling_symm`）。",
+      "hf ∈ E 且 hf ≠ 0（HF 行列式是非零向量）。",
+      "左理论的能量泛函 `energy` 等于 Rayleigh 商 `T.rayleighQuotient`，容许态为全体非零向量 `x ≠ 0`。",
+      "左理论的 `Eexact` 等于全空间 Rayleigh 下确界 `⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`（由 `ciInf_le` 与 `rayleigh_bddBelow` 良定义）。",
+      "`IsDeterminant` 取最小行列式类 `{hf}`，故 `hf_optimal` 平凡成立；`rayleigh_bddBelow` 保证下确界有下界——`T.rayleighQuotient_le_norm` 给出 `-‖T‖` 是下界。"
+    ],
+    "assumptions_en": [
+      "E is a real inner product space; in the concrete witness E = `EuclideanSpace ℝ (Ref ⊕ Ext)` with Ref, Ext finite types (`Fintype`, inherited from right gap PG-R-FINITE-BASIS).",
+      "T is `ciOperator M`, the coordinate operator of an `SCI.FullCIModel M` (diagonal reference block, reference–external block `coupling`, external block `diag` plus `externalCoupling`, inheriting `externalCoupling_symm`).",
+      "hf ∈ E and hf ≠ 0 (the HF determinant is a nonzero vector).",
+      "The left energy functional `energy` is the Rayleigh quotient `T.rayleighQuotient`, and admissible states are all nonzero vectors `x ≠ 0`.",
+      "The left `Eexact` is the full-space Rayleigh infimum `⨅ x : {x // x ≠ 0}, T.rayleighQuotient x` (well-defined via `ciInf_le` and `rayleigh_bddBelow`).",
+      "`IsDeterminant` is the minimal determinant class `{hf}`, so `hf_optimal` holds trivially; `rayleigh_bddBelow` provides a lower bound (`-‖T‖` is a lower bound by `T.rayleighQuotient_le_norm`)."
+    ],
+    "exclusions_zh": [
+      "不包含 Fock 算符 `h`、库仑/交换算符 `J`、`K`、SCF 迭代与 `HFSCF.VariationalFockBridge`：这些左理论对象不在共享模型中，`ChemRelation.Result` 的主结论不依赖它们。",
+      "不形式化多电子反对称波函数、二次量子化、自旋轨道与 Slater 行列式的显式构造，也不从矩阵元构造 `FullCIModel` 的 Hamiltonian（`ciOperator` 直接由 `FullCIModel` 的耦合数据定义）。",
+      "不声称任意 `HFSCF.HFRayleigh` 实例都来自 Rayleigh 数据；只构造了从 Rayleigh 数据到 `HFSCF.HFRayleigh` 的单向实现 `rayleighHFRayleigh`。",
+      "不声称 `correlationEnergy` 与 `ePT2` 是同一量：该候选识别已被 `SCI.modelSingle` 反驳（−4 ≠ 4/3）。",
+      "不声称两理论等价、互相蕴含或方法可互换：右理论的选择阈值 θ、连通外部行列式与尾项界 `SCI.rejected_residual_abs_sum_le` 在左理论中无对应物；左理论的 Fock 方程与 SCF 在右理论中亦无对应物。",
+      "不涉及 Born–Oppenheimer 近似、相对论修正、有限基组误差或真实分子的具体数值；不证明一般 `FullCIModel` 的 `selectedSubspace θ` 非平凡（非平凡性作为 `hf_bound_chain` 的 `[Nontrivial S]` 实例参数给出）。"
+    ],
+    "exclusions_en": [
+      "Does not include the Fock operator `h`, the Coulomb/exchange operators `J`, `K`, the SCF iteration or `HFSCF.VariationalFockBridge`: these left-theory objects are outside the shared model and the main conclusion of `ChemRelation.Result` does not depend on them.",
+      "Does not formalize many-electron antisymmetric wavefunctions, second quantization, spin-orbitals or explicit Slater determinants, nor does it construct the `FullCIModel` Hamiltonian from matrix elements (`ciOperator` is defined directly from the `FullCIModel` coupling data).",
+      "Does not claim that every `HFSCF.HFRayleigh` instance arises from Rayleigh data; it only constructs the one-way realization `rayleighHFRayleigh` from Rayleigh data to `HFSCF.HFRayleigh`.",
+      "Does not claim that `correlationEnergy` and `ePT2` are the same quantity: that candidate identification is refuted by `SCI.modelSingle` (−4 ≠ 4/3).",
+      "Does not claim that the two theories are equivalent, mutually imply each other, or that the methods are interchangeable: the right selection threshold θ, connected external determinants and tail bound `SCI.rejected_residual_abs_sum_le` have no left counterpart, and the left Fock equations / SCF have no right counterpart.",
+      "Does not cover the Born–Oppenheimer approximation, relativistic corrections, finite-basis truncation errors or concrete molecular numbers; does not prove that `selectedSubspace θ` is nontrivial for a general `FullCIModel` (nontriviality is an instance parameter `[Nontrivial S]` of `hf_bound_chain`)."
+    ],
+    "description": "The candidate space CS is the following class of Rayleigh variational bridge data: a triple D = (E, T, hf) where E is a real inner product space, T : E →L[ℝ] E is a continuous linear operator, and hf ∈ E with hf ≠ 0. We require: (i) in the coordinate model T = `ciOperator M` is the coordinate operator, on the coefficient space `EuclideanSpace ℝ (Ref ⊕ Ext)`, of some `SCI.FullCIModel M` (Ref, Ext finite; reference block diagonal; external–external coupling block symmetric); (ii) the left HF variational datum is identified with the `HFSCF.HFRayleigh E` instance `rayleighHFRayleigh D`: `energy x = T.rayleighQuotient x`, `admissible x ↔ x ≠ 0`, `Eexact = ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`, `IsDeterminant x ↔ x = hf`; (iii) hence `EHF = T.rayleighQuotient hf` and `correlationEnergy = Eexact − EHF`. Within this candidate space we ask whether the left HF variational bound `HFSCF.HFRayleigh.hf_energy_ge_exact` and the right subspace bound `SCI.variational_selected_subspace_ge_ground` / monotonicity `SCI.variational_enlargement_le` stand in a strictly provable relation, and whether the candidate identification `correlationEnergy = ePT2` holds. The abstract Rayleigh bridge (BR-RAYLEIGH-REALIZATION, BR-HF-RAYLEIGH-SPAN) holds for any real inner product space E; the concrete witness takes M = `SCI.modelSingle` (Ref = Ext = Unit), E = `EuclideanSpace ℝ (Unit ⊕ Unit)`, hf = e⁻¹(`vecSingleRef`) (i.e. `modelSingleDatum`)."
+  },
+  "symbol_mapping": [
+    {
+      "left": "`HFSCF.HFRayleigh.energy : State → ℝ`（试探态能量泛函）",
+      "right": "`ContinuousLinearMap.rayleighQuotient T : E → ℝ`（`T : E →L[ℝ] E`）",
+      "mapping_zh": "在桥 BR-RAYLEIGH-REALIZATION 下取 `energy x := T.rayleighQuotient x`（实内积空间中的 Rayleigh 商 `re⟪x, Tx⟫ / ‖x‖²`）；由此 `(rayleighHFRayleigh D).EHF = T.rayleighQuotient hf`（`rayleighHFRayleigh_EHF` 为 rfl 等式）。",
+      "mapping_en": "Under bridge BR-RAYLEIGH-REALIZATION take `energy x := T.rayleighQuotient x` (the Rayleigh quotient `re⟪x, Tx⟫ / ‖x‖²` in a real inner product space); then `(rayleighHFRayleigh D).EHF = T.rayleighQuotient hf` (`rayleighHFRayleigh_EHF`, an rfl equality)."
+    },
+    {
+      "left": "`HFSCF.HFRayleigh.Eexact` 与 `HFSCF.HFRayleigh.exact_le : ∀ s, admissible s → Eexact ≤ energy s`",
+      "right": "`⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`（`SCI.variational_selected_subspace_ge_ground` 左侧的全空间 Rayleigh 下确界）",
+      "mapping_zh": "令 `Eexact := ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`。此时 `exact_le` 不再是额外假设，而是 `ciInf_le (rayleigh_bddBelow T)` 的直接推论（见 `rayleighHFRayleigh` 的 `exact_le` 字段）：左工件的变分原理前提在 Rayleigh 桥上被右工件的下确界定理消去。",
+      "mapping_en": "Set `Eexact := ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`. Then `exact_le` is no longer an extra assumption but a direct consequence of `ciInf_le (rayleigh_bddBelow T)` (the `exact_le` field of `rayleighHFRayleigh`): on the Rayleigh bridge the left variational-principle premise is discharged by the right infimum theorem."
+    },
+    {
+      "left": "`HFSCF.HFRayleigh.IsDeterminant` / `HFSCF.HFRayleigh.hf`（单一 Slater 行列式类与 HF 行列式）",
+      "right": "一维子空间 `Submodule.span ℝ ({hf} : Set E)`（CI 系数空间中由 hf 张成的 1 维参考子空间）",
+      "mapping_zh": "Rayleigh 实现取 `IsDeterminant x ↔ x = hf`，行列式类为单点 `{hf}`；在 CI 系数空间中 `span ℝ {hf}` 扮演最小参考子空间。`iInf_rayleigh_span_singleton` 证明 `⨅_{x ∈ span ℝ {hf}, x≠0} R_T(x) = R_T(hf) = EHF`（用 `T.rayleigh_smul` 与 `le_ciInf`）。",
+      "mapping_en": "The Rayleigh realization takes `IsDeterminant x ↔ x = hf`, a singleton determinant class `{hf}`; in the CI coefficient space `span ℝ {hf}` plays the role of the minimal reference subspace. `iInf_rayleigh_span_singleton` proves `⨅_{x ∈ span ℝ {hf}, x≠0} R_T(x) = R_T(hf) = EHF` (via `T.rayleigh_smul` and `le_ciInf`)."
+    },
+    {
+      "left": "`HFSCF.HFRayleigh.hf_energy_ge_exact : V.Eexact ≤ V.EHF`",
+      "right": "`SCI.variational_selected_subspace_ge_ground T (span ℝ {hf}) : ⨅_{x≠0} R_T ≤ ⨅_{x∈span ℝ {hf}, x≠0} R_T`",
+      "mapping_zh": "对 Rayleigh 实例 `V = rayleighHFRayleigh D`，左定理 `V.Eexact ≤ V.EHF` 即为右定理在 `S = span ℝ {hf}` 的实例：两者由 `iInf_rayleigh_span_singleton` 的等式 `E_span = EHF` 对齐（`hf_bound_via_sci_span`）。这是本关系的主组合步。",
+      "mapping_en": "For the Rayleigh instance `V = rayleighHFRayleigh D`, the left theorem `V.Eexact ≤ V.EHF` is exactly the right theorem at `S = span ℝ {hf}`: both are aligned by the equality `E_span = EHF` of `iInf_rayleigh_span_singleton` (`hf_bound_via_sci_span`). This is the main composition step of the relation."
+    },
+    {
+      "left": "`HFSCF.HFRayleigh.hf_upper_bound_chain : IsDeterminant s → Eexact ≤ EHF ∧ EHF ≤ energy s`",
+      "right": "`SCI.variational_selected_subspace_ge_ground` 与 `SCI.variational_enlargement_le` 的链 `⨅_{x≠0} R_T ≤ ⨅_{x∈S,x≠0} R_T ≤ ⨅_{x∈span ℝ {hf},x≠0} R_T`（`S` 非平凡且 `span ℝ {hf} ≤ S`）",
+      "mapping_zh": "对任意满足 `span ℝ {hf} ≤ S` 的非平凡子空间 S，`hf_bound_chain` 证明 `Eexact ≤ E_S ≤ R_T(hf) = EHF`；下界来自 `SCI.variational_selected_subspace_ge_ground`，上界来自 `SCI.variational_enlargement_le`（应用于 `span ℝ {hf} ≤ S`）与 `iInf_rayleigh_span_singleton`。左定理中的 `energy s` 对应 `S` 上的变分能量 `E_S`（在 `S = span ℝ {hf}` 时退化为 `E_HF`）。",
+      "mapping_en": "For any nontrivial subspace S with `span ℝ {hf} ≤ S`, `hf_bound_chain` proves `Eexact ≤ E_S ≤ R_T(hf) = EHF`; the lower bound comes from `SCI.variational_selected_subspace_ge_ground`, the upper bound from `SCI.variational_enlargement_le` applied to `span ℝ {hf} ≤ S` together with `iInf_rayleigh_span_singleton`. The left quantity `energy s` corresponds to the variational energy `E_S` on `S` (degenerating to `E_HF` at `S = span ℝ {hf}`)."
+    },
+    {
+      "left": "`HFSCF.HFRayleigh.correlationEnergy := Eexact − EHF`（`HFSCF.HFRayleigh.correlationEnergy_nonpos : correlationEnergy ≤ 0`）",
+      "right": "`SCI.FullCIModel.ePT2 : ℝ`（连通外部行列式的二阶 Epstein–Nesbet 贡献之和）",
+      "mapping_zh": "候选对应**未建立并被反驳**（not established / excluded）：左侧 `correlationEnergy` 是精确定义的差且恒 ≤ 0；右侧 `ePT2` 是扰动和，可取正值（`SCI.modelSingle`：`ePT2 = 4/3 > 0`），并且 `SCI.ePT2_not_a_bound` 给出 `E_gs = −4 < ePT2 = 4/3`。见证点上 `correlationEnergy = −4 ≠ 4/3 = ePT2`（`modelSingleDatum_corr_ne_ePT2`），故不能把二者等同。",
+      "mapping_en": "Candidate correspondence **not established and refuted** (excluded): the left `correlationEnergy` is an exact difference and is always ≤ 0; the right `ePT2` is a perturbative sum which can be positive (`SCI.modelSingle`: `ePT2 = 4/3 > 0`), and `SCI.ePT2_not_a_bound` gives `E_gs = −4 < ePT2 = 4/3`. At the witness point `correlationEnergy = −4 ≠ 4/3 = ePT2` (`modelSingleDatum_corr_ne_ePT2`), so the two cannot be identified."
+    },
+    {
+      "left": "`HFSCF.HFModel.fock` / `IsFockSolution` / `SCFStep` / `HFSCF.VariationalFockBridge`（Fock 算符、Fock 方程与 SCF 迭代）",
+      "right": "（右接口无对应物：没有单粒子算符、轨道、变分一阶条件或不动点迭代）",
+      "mapping_zh": "无对应物（no counterpart）。这些左理论对象不在共享模型内；`ChemRelation.Result` 只使用左接口的变分半部 `HFSCF.HFRayleigh`，不使用 Fock 方程/SCT 收敛性，也不使用 `VariationalFockBridge`。",
+      "mapping_en": "No counterpart. These left-theory objects lie outside the shared model; `ChemRelation.Result` uses only the variational half `HFSCF.HFRayleigh` of the left interface, not the Fock equations / SCF convergence and not `VariationalFockBridge`."
+    },
+    {
+      "left": "`HFSCF.HFModel.detEnergy : (ι → χ) → ℝ`（行列式能量泛函）",
+      "right": "`SCI.FullCIModel.quadForm M` 与 `SCI.FullCIModel.dot`（坐标空间 `Ref ⊕ Ext → ℝ` 上的二次型与平方范数）",
+      "mapping_zh": "在坐标模型中，行列式能量被对应为 Rayleigh 商 `quadForm (e v) / dot (e v)`：`ciOperator` 满足 `⟪v, ciOperator M v⟫ = quadForm (e v)`、`‖v‖² = dot (e v)`、`(ciOperator M).rayleighQuotient v = quadForm (e v) / dot (e v)`（`inner_ciOperator`、`norm_sq_ciOperator`、`rayleigh_ciOperator`）。注意这是对一个具体坐标算子的对应（conditional），不是对任意抽象 `detEnergy` 的等式。",
+      "mapping_en": "In the coordinate model the determinant energy is matched to the Rayleigh quotient `quadForm (e v) / dot (e v)`: `ciOperator` satisfies `⟪v, ciOperator M v⟫ = quadForm (e v)`, `‖v‖² = dot (e v)`, `(ciOperator M).rayleighQuotient v = quadForm (e v) / dot (e v)` (`inner_ciOperator`, `norm_sq_ciOperator`, `rayleigh_ciOperator`). This is a correspondence for a concrete coordinate operator (conditional), not an identity for an arbitrary abstract `detEnergy`."
+    },
+    {
+      "left": "`HFSCF.HFRayleigh.IsDeterminant` / `admissible`（行列式类 / 容许试探态）",
+      "right": "`SCI.FullCIModel.referenceSubspace`、`SCI.FullCIModel.selectedSubspace θ` 与 `SCI.referenceSubspace_le_selectedSubspace`",
+      "mapping_zh": "右理论的参考子空间（外部分量为零）与选定的子空间 `selectedSubspace θ` 构成增大的试探空间链：`referenceSubspace ≤ selectedSubspace θ`（`referenceSubspace_le_selectedSubspace`，对任意 θ）。`variational_enlargement_le` 保证子空间增大时变分能量只能下降但仍 ≥ `Eexact`。这为左理论“行列式类是容许试探态”的谓词提供了 CI 空间中的具体子空间对应（通过 `hf_bound_chain` 的 `S` 抽象实现）。",
+      "mapping_en": "The right reference subspace (zero external components) and the selected subspace `selectedSubspace θ` form an increasing chain of trial spaces: `referenceSubspace ≤ selectedSubspace θ` (`referenceSubspace_le_selectedSubspace`, for every θ). `variational_enlargement_le` ensures that enlarging the subspace can only lower the variational energy while staying ≥ `Eexact`. This provides a concrete CI-space subspace counterpart for the left predicate “determinant class is admissible trial states” (captured abstractly by `S` in `hf_bound_chain`)."
+    },
+    {
+      "left": "`HFSCF.HFRayleigh.correlationEnergy_nonpos` / `hf_energy_ge_exact`（变分上界与相关能符号）",
+      "right": "`SCI.ePT2_not_a_bound`、`SCI.modelSingle_ground`、`SCI.modelSingle_ePT2`（二阶估计不是界、具体反例）",
+      "mapping_zh": "二者构成**可区分性**见证：左侧 `Eexact ≤ EHF` 且 `correlationEnergy = Eexact − EHF ≤ 0`；右侧 `ePT2 = 4/3 > 0` 且 `E_gs = −4 < ePT2`。同一个量不可能同时取到这些值，故把 `ePT2` 当作 HF 相关能（或其界）的候选映射被反驳（`corr_nonpos_ePT2_pos`、`modelSingleDatum_corr_ne_ePT2`）。",
+      "mapping_en": "Together these form a **distinguishability** witness: on the left `Eexact ≤ EHF` and `correlationEnergy = Eexact − EHF ≤ 0`; on the right `ePT2 = 4/3 > 0` and `E_gs = −4 < ePT2`. These values cannot hold for the same quantity, so the candidate mapping treating `ePT2` as the HF correlation energy (or its bound) is refuted (`corr_nonpos_ePT2_pos`, `modelSingleDatum_corr_ne_ePT2`)."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BR-RAYLEIGH-REALIZATION",
+      "statement_zh": "对任意实内积空间 E、连续线性算子 T : E →L[ℝ] E 与非零向量 hf，记录 `rayleighHFRayleigh D : HFSCF.HFRayleigh E`（`energy x := T.rayleighQuotient x`、`admissible x := x ≠ 0`、`Eexact := ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`、`IsDeterminant x := x = hf`）是左理论变分接口的实例，且 `(rayleighHFRayleigh D).EHF = T.rayleighQuotient hf`、`(rayleighHFRayleigh D).Eexact = ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`。",
+      "statement_en": "For any real inner product space E, continuous linear operator T : E →L[ℝ] E and nonzero vector hf, the record `rayleighHFRayleigh D : HFSCF.HFRayleigh E` (`energy x := T.rayleighQuotient x`, `admissible x := x ≠ 0`, `Eexact := ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`, `IsDeterminant x := x = hf`) is an instance of the left variational interface, with `(rayleighHFRayleigh D).EHF = T.rayleighQuotient hf` and `(rayleighHFRayleigh D).Eexact = ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`.",
+      "source": "agent（由左接口 `HFSCF.HFRayleigh` 的字段直接构造；Rayleigh 实现约定，非物理前提）",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.rayleighHFRayleigh`, `ChemRelation.rayleighHFRayleigh_EHF`, `ChemRelation.rayleighHFRayleigh_Eexact`"
+    },
+    {
+      "id": "BR-HF-RAYLEIGH-SPAN",
+      "statement_zh": "对任意 Rayleigh 数据 D，一维子空间上的 Rayleigh 下确界等于 `R_T(hf) = E_HF`：`⨅ x : {x ∈ span ℝ {hf} // x ≠ 0}, T.rayleighQuotient x = T.rayleighQuotient hf`。因此 `SCI.variational_selected_subspace_ge_ground T (span ℝ {hf})` 在等式重写后恰为左定理 `HFSCF.HFRayleigh.hf_energy_ge_exact`；并且对任意满足 `span ℝ {hf} ≤ S` 的非平凡子空间 S，与 `SCI.variational_enlargement_le` 合成链 `E_exact ≤ E_S ≤ E_HF`。",
+      "statement_en": "For any Rayleigh datum D the Rayleigh infimum over the one-dimensional subspace equals `R_T(hf) = E_HF`: `⨅ x : {x ∈ span ℝ {hf} // x ≠ 0}, T.rayleighQuotient x = T.rayleighQuotient hf`. Hence `SCI.variational_selected_subspace_ge_ground T (span ℝ {hf})`, after rewriting by this equality, is exactly the left theorem `HFSCF.HFRayleigh.hf_energy_ge_exact`; and for any nontrivial subspace S with `span ℝ {hf} ≤ S`, composing with `SCI.variational_enlargement_le` gives the chain `E_exact ≤ E_S ≤ E_HF`.",
+      "source": "agent（把两侧变分定理在 `S = span ℝ {hf}` 处对齐；条件组合的核心桥）",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.iInf_rayleigh_span_singleton`, `ChemRelation.hf_bound_via_sci_span`, `ChemRelation.hf_bound_chain`"
+    },
+    {
+      "id": "BR-CI-COORDINATES",
+      "statement_zh": "对任意 `M : SCI.FullCIModel Ref Ext`，坐标算子 `ciOperator M : EuclideanSpace ℝ (Ref ⊕ Ext) →L[ℝ] EuclideanSpace ℝ (Ref ⊕ Ext)` 满足 `inner ℝ v (ciOperator M v) = M.quadForm (e v)`、`‖v‖² = M.dot (e v)` 与 `(ciOperator M).rayleighQuotient v = M.quadForm (e v) / M.dot (e v)`，其中 `e = EuclideanSpace.equiv (Ref ⊕ Ext) ℝ`。",
+      "statement_en": "For every `M : SCI.FullCIModel Ref Ext`, the coordinate operator `ciOperator M : EuclideanSpace ℝ (Ref ⊕ Ext) →L[ℝ] EuclideanSpace ℝ (Ref ⊕ Ext)` satisfies `inner ℝ v (ciOperator M v) = M.quadForm (e v)`, `‖v‖² = M.dot (e v)` and `(ciOperator M).rayleighQuotient v = M.quadForm (e v) / M.dot (e v)`, where `e = EuclideanSpace.equiv (Ref ⊕ Ext) ℝ`.",
+      "source": "agent（右接口 `SCI.FullCIModel.quadForm`/`dot` 与 Euler–Lagrange 型线性算子的显式构造）",
+      "status": "discharged",
+      "discharged_by": "`ChemRelation.inner_ciOperator`, `ChemRelation.norm_sq_ciOperator`, `ChemRelation.rayleigh_ciOperator`"
+    },
+    {
+      "id": "BR-CORR-PT2-IDENTIFICATION",
+      "statement_zh": "候选识别：左理论的相关能 `correlationEnergy = Eexact − EHF` 可与右理论的二阶估计 `SCI.FullCIModel.ePT2` 相等同（或由 ePT2 给出其估计）。检验结果：不成立——左侧对任意 `HFSCF.HFRayleigh` 恒有 `correlationEnergy ≤ 0`（`HFSCF.HFRayleigh.correlationEnergy_nonpos`），而 `SCI.modelSingle` 中 `ePT2 = 4/3 > 0`、`correlationEnergy = −4`、二者不等；`SCI.ePT2_not_a_bound` 还给出 `E_gs = −4 < ePT2 = 4/3` 的反例。",
+      "statement_en": "Candidate identification: the left correlation energy `correlationEnergy = Eexact − EHF` equals the right second-order estimate `SCI.FullCIModel.ePT2` (or `ePT2` estimates it). Test result: false — on the left `correlationEnergy ≤ 0` holds for every `HFSCF.HFRayleigh` (`HFSCF.HFRayleigh.correlationEnergy_nonpos`), while in `SCI.modelSingle` `ePT2 = 4/3 > 0` and `correlationEnergy = −4` (they differ); moreover `SCI.ePT2_not_a_bound` gives the counterexample `E_gs = −4 < ePT2 = 4/3`.",
+      "source": "agent（候选符号对应；检验后被反驳，未用作假设）",
+      "status": "excluded",
+      "discharged_by": "`ChemRelation.result_witness`, `ChemRelation.modelSingleDatum_corr`, `ChemRelation.modelSingleDatum_corr_ne_ePT2`, `ChemRelation.corr_nonpos_ePT2_pos`"
+    },
+    {
+      "id": "BR-INNERPRODUCT-LIFT",
+      "statement_zh": "共享模型中把左理论的状态空间 χ 取为实有限维 Euclid 系数空间 `EuclideanSpace ℝ (Ref ⊕ Ext)`（其内积给出平方范数 `‖v‖² = dot (e v)`），并把能量泛函取为 `T.rayleighQuotient`。这是对左理论建模选择（一般实向量空间 χ、算符为实线性自同态、无内积/有限维要求）的加细，而不是新物理前提；它是 `rayleighHFRayleigh` 与 `rayleigh_ciOperator` 得以适用的约定。",
+      "statement_en": "In the shared model the left state space χ is taken to be the finite-dimensional real Euclidean coefficient space `EuclideanSpace ℝ (Ref ⊕ Ext)` (its inner product yields `‖v‖² = dot (e v)`), and the energy functional is taken to be `T.rayleighQuotient`. This refines the left modelling choice (a general real vector space χ, operators real linear endomorphisms, no inner product or finite dimensionality) and is not a new physical premise; it is the convention under which `rayleighHFRayleigh` and `rayleigh_ciOperator` apply.",
+      "source": "agent（建模约定；对应左 premise gap `PG-L-MODEL-SPACE` 与新增 `PG-X-INNER-PRODUCT-LIFT`）",
+      "status": "convention",
+      "discharged_by": "`ChemRelation.rayleighHFRayleigh`, `ChemRelation.norm_sq_ciOperator`, `ChemRelation.rayleigh_ciOperator`"
+    },
+    {
+      "id": "BR-INHERIT-GAPS",
+      "statement_zh": "本关系不消去、也不额外依赖两端工件的其余开放前提：左理论的 SCF 收敛性（`PG-L-SCF-CONVERGENCE`）、适用域边界（`PG-L-SCOPE`）、`VariationalFockBridge`（`PG-L-FOCK-BRIDGE`）以及 `det_admissible` 等的原始前提按左工件原样保留，但不进入 `ChemRelation.Result` 的变分组合；右理论有限基（`PG-R-FINITE-BASIS`）、参考块对角化（`PG-R-DIAG-REF`）、严格阈值（`PG-R-STRICT-THRESHOLD`）、Hermite 性（`PG-R-HERMITICITY`）、`ePT2` 符号约定（`PG-R-PT2-SIGN`）与小矩阵反例（`PG-R-SMALL-COUNTEREXAMPLES`）按其工件原样继承。",
+      "statement_en": "This relation neither discharges nor additionally relies on the remaining open premises of the two artifacts: the left SCF convergence (`PG-L-SCF-CONVERGENCE`), applicability boundary (`PG-L-SCOPE`), `VariationalFockBridge` (`PG-L-FOCK-BRIDGE`) and the original premises of `det_admissible` etc. are kept as in the left artifact but do not enter the variational composition of `ChemRelation.Result`; the right finite basis (`PG-R-FINITE-BASIS`), diagonalized reference block (`PG-R-DIAG-REF`), strict threshold (`PG-R-STRICT-THRESHOLD`), Hermiticity (`PG-R-HERMITICITY`), `ePT2` sign convention (`PG-R-PT2-SIGN`) and small-matrix counterexamples (`PG-R-SMALL-COUNTEREXAMPLES`) are inherited as in the right artifact.",
+      "source": "left artifact (sub_6f891ed09b8aae5e30594e3b) premise_gaps 1–8; right artifact (sub_490ef38f11de5ae1d4f076c0) premise_gaps 1–6（inherited）",
+      "status": "inherited",
+      "discharged_by": "—（继承自两端工件 premise_gaps；见本报告 premise_gaps 列表）"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "左侧 `PG-L-VARIP`（左 gap 1）：`HFSCF.HFRayleigh.exact_le`，变分原理作为显式结构字段（`Eexact ≤ energy s` 对所有 `admissible s`）",
+        "right": "右侧 `SCI.variational_selected_subspace_ge_ground` / `variational_enlargement_le`：Rayleigh 商在子空间上的下确界不等式（由下确界的基本性质证明，无额外物理前提）",
+        "status": "conditional",
+        "note_zh": "只在桥 BR-RAYLEIGH-REALIZATION（`Eexact := ⨅_{x≠0} R_T`、`energy := R_T`）下，左侧假设的变分原理才被右侧的下确界定理消去：`exact_le` 由 `ciInf_le (rayleigh_bddBelow T)` 给出，`hf_bound_chain` 把 `variational_selected_subspace_ge_ground` 与 `variational_enlargement_le` 合成 `E_exact ≤ E_S ≤ E_HF`。不在该桥上时二者只是方向相同的两条独立假设，不能相互推出。",
+        "note_en": "Only under bridge BR-RAYLEIGH-REALIZATION (`Eexact := ⨅_{x≠0} R_T`, `energy := R_T`) is the left variational-principle assumption discharged by the right infimum theorem: `exact_le` follows from `ciInf_le (rayleigh_bddBelow T)`, and `hf_bound_chain` composes `variational_selected_subspace_ge_ground` with `variational_enlargement_le` into `E_exact ≤ E_S ≤ E_HF`. Away from this bridge they are merely two independent assumptions pointing in the same direction, with no implication between them."
+      },
+      {
+        "left": "左侧 `PG-L-DET-ADMISSIBLE`（左 gap 2）：`HFSCF.HFRayleigh.det_admissible`，HF 单行列式是容许试探态",
+        "right": "右侧 `PG-R-FINITE-BASIS`（右 gap 1）：`Fintype Ref`、`Fintype Ext`，参考/外部行列式空间有限",
+        "status": "conditional",
+        "note_zh": "在共享模型中行列式由非零向量 `hf` 表示（`hf ≠ 0`），`det_admissible` 自动成立（`rayleighHFRayleigh` 的 `det_admissible := hf_ne_zero`）；有限性给出有限维 Euclid 空间 `EuclideanSpace ℝ (Ref ⊕ Ext)`。二者只在 BR-RAYLEIGH-REALIZATION + BR-INNERPRODUCT-LIFT 下相容；脱离桥时各自是不同对象上的假设。",
+        "note_en": "In the shared model the determinant is represented by a nonzero vector `hf` (`hf ≠ 0`) so `det_admissible` holds automatically (`det_admissible := hf_ne_zero` in `rayleighHFRayleigh`); finiteness yields the finite-dimensional Euclidean space `EuclideanSpace ℝ (Ref ⊕ Ext)`. The two are compatible only under BR-RAYLEIGH-REALIZATION + BR-INNERPRODUCT-LIFT; without the bridge they are assumptions about different objects."
+      },
+      {
+        "left": "左侧 `PG-L-FOCK-BRIDGE`（左 gap 3）：`HFSCF.VariationalFockBridge`，变分最优性 ⇒ Fock 方程",
+        "right": "右侧无 Fock 算符、轨道变分或一阶最优性条件对象",
+        "status": "no_counterpart",
+        "note_zh": "右接口只有 Rayleigh 商与子空间下确界，没有单粒子算符、轨道或变分导数；该桥前提不在共享模型中，`ChemRelation.Result` 不使用它。",
+        "note_en": "The right interface has only Rayleigh quotients and subspace infima, with no one-particle operator, orbital or variational derivative; this bridge premise is outside the shared model and `ChemRelation.Result` does not use it."
+      },
+      {
+        "left": "左侧 `PG-L-NONZERO-ORB`（左 gap 4）：占据自旋轨道非零（`χ_i ≠ 0`，Fock 方程与自洽不退化为恒真）",
+        "right": "右侧 `SCI.EpsteinNesbetModel.denom_ne`（结构字段）：`refEnergy P − diag I ≠ 0`，二阶分母非零",
+        "status": "independent",
+        "note_zh": "两者都是非零性条件，但对象不同（左为占据自旋轨道向量，右为参考–外部能级差）；互不蕴含也不矛盾。",
+        "note_en": "Both are non-vanishing conditions, but about different objects (occupied spin-orbitals on the left, reference–external energy denominators on the right); neither implies nor contradicts the other."
+      },
+      {
+        "left": "左侧 `PG-L-MODEL-SPACE`（左 gap 5）：自旋轨道空间取一般实向量空间 χ（`AddCommGroup` + `Module ℝ`），算符为实线性自同态，无内积与有限维要求",
+        "right": "右侧 `PG-R-FINITE-BASIS` + `variational_*` 的设定：有限维实内积空间上的 Rayleigh 商",
+        "status": "conditional",
+        "note_zh": "只有加上桥约定 BR-INNERPRODUCT-LIFT（取 χ := `EuclideanSpace ℝ (Ref ⊕ Ext)`，能量 := `T.rayleighQuotient`）后，二者才在同一个模型中共存；左工件本身不要求内积与有限维，右工件不涉及一般向量空间。",
+        "note_en": "Only with convention BR-INNERPRODUCT-LIFT (taking χ := `EuclideanSpace ℝ (Ref ⊕ Ext)` and energy := `T.rayleighQuotient`) can the two coexist in one model; the left artifact assumes neither inner product nor finite dimensionality, and the right artifact does not deal with general vector spaces."
+      },
+      {
+        "left": "左侧 `PG-L-SUM-CONVENTION`（左 gap 6）：Fock 求和包含 `j = i` 自身",
+        "right": "右侧无对应求和范围约定（仅有限和的集合记号）",
+        "status": "no_counterpart",
+        "note_zh": "右接口没有 Fock 型双重求和，因此不存在与左求和约定对应的约定。",
+        "note_en": "The right interface has no Fock-type double summation, so there is no counterpart to the left summation convention."
+      },
+      {
+        "left": "左侧 `PG-L-SCF-CONVERGENCE`（左 gap 7）：只证明不动点 ⇒ 自洽，不声称 SCF 收敛或不动点存在",
+        "right": "右侧 `PG-R-STRICT-THRESHOLD`（右 gap 3）：严格阈值接受约定 `accepts M θ I ↔ θ < |deltaE2 M I|` 与 `selectedSubspace θ` 定义",
+        "status": "independent",
+        "note_zh": "左为迭代/不动点存在性问题，右为固定阈值的选择约定；对象不同，互不蕴含、互不矛盾。",
+        "note_en": "The left is a question of iteration / existence of fixed points, the right a convention for fixed-threshold selection; different objects, neither implies nor contradicts the other."
+      },
+      {
+        "left": "左侧 `PG-L-SCOPE`（左 gap 8）：适用边界——单一 Slater 行列式、非相对论、未形式化任何相关能近似方法",
+        "right": "右侧 `PG-R-SMALL-COUNTEREXAMPLES`（右 gap 6）与 `PG-R-DIAG-REF`（右 gap 2）：反例仅 2×2/3×3 矩阵；参考块已对角化",
+        "status": "independent",
+        "note_zh": "两侧适用域边界性质不同（左侧是多体 ansatz 的物理范围，右侧是有限模型与对角化约定），互不矛盾也不互相蕴含。",
+        "note_en": "The applicability boundaries have different natures (left: physical scope of the many-body ansatz; right: finite models and a diagonalization convention); they neither contradict nor imply each other."
+      },
+      {
+        "left": "左侧 `HFSCF.HFRayleigh.hf_energy_ge_exact` 与 `correlationEnergy_nonpos`：`E_exact ≤ E_HF`，`correlationEnergy = E_exact − E_HF ≤ 0` 为精确定义的差",
+        "right": "右侧 `PG-R-PT2-SIGN`（右 gap 5）：`ePT2` 与 `ePT2Total E0 = E0 + ePT2` 分开定义；`ePT2` 是二阶扰动和，`ePT2_not_a_bound` 说明其不是界",
+        "status": "independent",
+        "note_zh": "左侧上界是关于 `E_HF` 的严格变分不等式；右侧 `ePT2` 是二阶扰动和，可取正值（`modelSingle` 中为 4/3）。两者是不同量，不矛盾也不互相推出；将二者等同的候选桥 BR-CORR-PT2-IDENTIFICATION 已判为 `excluded`。",
+        "note_en": "The left bound is a strict variational inequality about `E_HF`; the right `ePT2` is a second-order perturbative sum that can be positive (4/3 in `modelSingle`). They are different quantities: no contradiction and no implication; the candidate bridge BR-CORR-PT2-IDENTIFICATION identifying them is `excluded`."
+      },
+      {
+        "left": "左侧 `HFSCF.HFModel.h/J/K` 等算符的建模允许任意实线性自同态（无对称性/Hermite 性要求）",
+        "right": "右侧 `PG-R-HERMITICITY`（右 gap 4）：`externalCoupling_symm`，外部–外部耦合块对称（Hermite 性）",
+        "status": "compatible",
+        "note_zh": "左工件对算符没有任何限制，任意对称实线性算子都是左建模的特例；二者可同时成立，不需要附加条件。",
+        "note_en": "The left artifact imposes no restriction on operators, so any symmetric real linear operator is a special case of the left modelling; the two can hold simultaneously with no extra condition."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "BR-RAYLEIGH-REALIZATION",
+      "BR-HF-RAYLEIGH-SPAN",
+      "BR-CI-COORDINATES",
+      "BR-CORR-PT2-IDENTIFICATION",
+      "BR-INNERPRODUCT-LIFT",
+      "BR-INHERIT-GAPS"
+    ],
+    "witness": [
+      "ChemRelation.rayleighHFRayleigh",
+      "ChemRelation.rayleighHFRayleigh_EHF",
+      "ChemRelation.rayleighHFRayleigh_Eexact",
+      "ChemRelation.iInf_rayleigh_span_singleton",
+      "ChemRelation.hf_bound_chain",
+      "ChemRelation.hf_bound_via_sci_span",
+      "ChemRelation.inner_ciOperator",
+      "ChemRelation.norm_sq_ciOperator",
+      "ChemRelation.rayleigh_ciOperator",
+      "ChemRelation.modelSingleDatum",
+      "ChemRelation.modelSingleDatum_EHF",
+      "ChemRelation.modelSingleDatum_Eexact",
+      "ChemRelation.modelSingleDatum_corr",
+      "ChemRelation.modelSingleDatum_strict",
+      "ChemRelation.modelSingleDatum_corr_ne_ePT2",
+      "ChemRelation.corr_nonpos_ePT2_pos",
+      "ChemRelation.nonempty_witness",
+      "ChemRelation.result_rayleigh",
+      "ChemRelation.result_span_bound",
+      "ChemRelation.result_chain",
+      "ChemRelation.result_ci_operator",
+      "ChemRelation.result_witness",
+      "ChemRelation.result_corr_distinguish",
+      "ChemRelation.Result",
+      "HFSCF.HFRayleigh.hf_energy_ge_exact",
+      "SCI.variational_selected_subspace_ge_ground",
+      "SCI.variational_enlargement_le",
+      "SCI.modelSingle_ground",
+      "SCI.modelSingle_ePT2"
+    ],
+    "summary_zh": "在候选空间 CS（Rayleigh 变分桥数据 `D = (E, T, hf)`）内，两条理论存在**条件组合（conditionalComposition）**关系：左理论（HFSCF）的 Hartree–Fock 变分上界是右理论（SCI）的子空间 Rayleigh–Ritz 变分定理在由 HF 行列式张成的一维子空间上的实例，并可与 SCI 的单调性合成变分链 `E_exact ≤ E_S ≤ E_HF`；同时，把 HF 相关能与 SCI 二阶估计 `ePT2` 等同的候选符号对应被反驳（excluded）。\n\n（1）**Rayleigh 实现**（桥 BR-RAYLEIGH-REALIZATION）：对任意实内积空间 E、连续线性 T 与 `hf ≠ 0`，`ChemRelation.rayleighHFRayleigh D : HFSCF.HFRayleigh E` 取 `energy x = T.rayleighQuotient x`、`admissible x ↔ x ≠ 0`、`Eexact = ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`、`IsDeterminant x ↔ x = hf`，并满足 `EHF = T.rayleighQuotient hf` 与 `Eexact = ⨅ T.rayleighQuotient`（`rayleighHFRayleigh_EHF`、`rayleighHFRayleigh_Eexact`）。左接口的变分原理字段 `exact_le` 由下确界的基本性质 `ciInf_le (rayleigh_bddBelow T)` 实现，`det_admissible` 由 `hf ≠ 0` 给出，`hf_optimal` 对单点行列式类平凡成立。\n\n（2）**一维子空间恒等式与组合链**（桥 BR-HF-RAYLEIGH-SPAN）：`iInf_rayleigh_span_singleton` 证明 `⨅ x : {x ∈ span ℝ {hf} // x ≠ 0}, T.rayleighQuotient x = T.rayleighQuotient hf = E_HF`（用 `T.rayleigh_smul` 与 `le_ciInf`）。因此 `SCI.variational_selected_subspace_ge_ground T (span ℝ {hf})` 给出的不等式恰为左定理 `HFSCF.HFRayleigh.hf_energy_ge_exact`（`hf_bound_via_sci_span`）。更一般地，对任意非平凡子空间 S 满足 `span ℝ {hf} ≤ S`，`SCI.variational_selected_subspace_ge_ground`（下界 `E_exact ≤ E_S`）与 `SCI.variational_enlargement_le`（单调性 `E_S ≤ E_span = E_HF`）合成 `hf_bound_chain`：`⨅ x : {x // x ≠ 0}, R_T x ≤ ⨅ x : {x ∈ S // x ≠ 0}, R_T x ≤ R_T(hf)`。\n\n（3）**全 CI 坐标模型**（桥 BR-CI-COORDINATES）：对任意 `M : SCI.FullCIModel Ref Ext`，坐标算子 `ciOperator M` 是 `EuclideanSpace ℝ (Ref ⊕ Ext)` 上的连续线性算子，满足 `⟪v, ciOperator M v⟫ = M.quadForm (e v)`、`‖v‖² = M.dot (e v)`、`(ciOperator M).rayleighQuotient v = M.quadForm (e v) / M.dot (e v)`（`inner_ciOperator`、`norm_sq_ciOperator`、`rayleigh_ciOperator`），把右接口的二次型模型与左接口的 Rayleigh 数据严格对接。\n\n（4）**具体见证（非空）**：取 `M = SCI.modelSingle`（Ref = Ext = Unit，$E_P = 0$，$H_{II} = -3$，耦合 $= 2$）与 `hf = e⁻¹(vecSingleRef)`，即 `modelSingleDatum`。`modelSingleDatum_Eexact` 由 `SCI.modelSingle_ground` 得 `E_exact = -4`；`modelSingleDatum_EHF` 得 `E_HF = 0`；`modelSingleDatum_corr` 得 `correlationEnergy = -4 < 0`；`modelSingleDatum_strict` 得 `E_exact < E_HF` 严格；`nonempty_witness` 汇总这些数值并给出 `correlationEnergy ≠ ePT2`。\n\n（5）**候选识别被反驳**（桥 BR-CORR-PT2-IDENTIFICATION，status `excluded`）：左侧对任意 `HFRayleigh` 有 `correlationEnergy ≤ 0`（`HFSCF.HFRayleigh.correlationEnergy_nonpos`）；右侧 `SCI.modelSingle_ePT2` 给出 `ePT2 = 4/3 > 0`，且 `SCI.ePT2_not_a_bound` 给出 `E_gs = -4 < ePT2 = 4/3`。在见证点上 `correlationEnergy = -4 ≠ 4/3 = ePT2`（`modelSingleDatum_corr_ne_ePT2`、`corr_nonpos_ePT2_pos`），故不能把 HF 相关能与 SCI 二阶估计等同，也不能用 `ePT2` 作为 HF 相关能的界。\n\n（6）**局限**：右理论的选择阈值 `θ`、连通外部行列式筛选与尾项界 `SCI.rejected_residual_abs_sum_le`，以及左理论的 Fock 方程、SCF 迭代与 `VariationalFockBridge` 都不在共享模型内、互无对应物（见 `assumption_compatibility` 的 `no_counterpart` 行）。本包不声称两理论等价、互相蕴含或方法可互换。`ChemRelation.Result` 的证明只依赖 `propext`、`Classical.choice`、`Quot.sound`（见 `Proofs.lean` 的 `#print axioms`）。",
+    "summary_en": "Within the candidate space CS (Rayleigh variational bridge data `D = (E, T, hf)`), the two theories stand in a **conditional composition (conditionalComposition)** relation: the Hartree–Fock variational upper bound of the left theory (HFSCF) is the instance of the right theory's (SCI) subspace Rayleigh–Ritz variational theorem on the one-dimensional subspace spanned by the HF determinant, and it composes with SCI monotonicity into the chain `E_exact ≤ E_S ≤ E_HF`. Meanwhile, the candidate identification of the HF correlation energy with the SCI second-order estimate `ePT2` is refuted (excluded).\n\n(1) **Rayleigh realization** (bridge BR-RAYLEIGH-REALIZATION): for any real inner product space E, continuous linear T and `hf ≠ 0`, `ChemRelation.rayleighHFRayleigh D : HFSCF.HFRayleigh E` takes `energy x = T.rayleighQuotient x`, `admissible x ↔ x ≠ 0`, `Eexact = ⨅ x : {x // x ≠ 0}, T.rayleighQuotient x`, `IsDeterminant x ↔ x = hf`, and satisfies `EHF = T.rayleighQuotient hf` and `Eexact = ⨅ T.rayleighQuotient` (`rayleighHFRayleigh_EHF`, `rayleighHFRayleigh_Eexact`). The left variational-principle field `exact_le` is discharged by the infimum property `ciInf_le (rayleigh_bddBelow T)`, `det_admissible` follows from `hf ≠ 0`, and `hf_optimal` holds trivially for the singleton determinant class.\n\n(2) **One-dimensional span identity and composition chain** (bridge BR-HF-RAYLEIGH-SPAN): `iInf_rayleigh_span_singleton` proves `⨅ x : {x ∈ span ℝ {hf} // x ≠ 0}, T.rayleighQuotient x = T.rayleighQuotient hf = E_HF` (via `T.rayleigh_smul` and `le_ciInf`). Hence the inequality given by `SCI.variational_selected_subspace_ge_ground T (span ℝ {hf})` is exactly the left theorem `HFSCF.HFRayleigh.hf_energy_ge_exact` (`hf_bound_via_sci_span`). More generally, for any nontrivial subspace S with `span ℝ {hf} ≤ S`, `SCI.variational_selected_subspace_ge_ground` (lower bound `E_exact ≤ E_S`) and `SCI.variational_enlargement_le` (monotonicity `E_S ≤ E_span = E_HF`) compose into `hf_bound_chain`: `⨅ x : {x // x ≠ 0}, R_T x ≤ ⨅ x : {x ∈ S // x ≠ 0}, R_T x ≤ R_T(hf)`.\n\n(3) **Full-CI coordinate model** (bridge BR-CI-COORDINATES): for any `M : SCI.FullCIModel Ref Ext`, the coordinate operator `ciOperator M` is a continuous linear operator on `EuclideanSpace ℝ (Ref ⊕ Ext)` satisfying `⟪v, ciOperator M v⟫ = M.quadForm (e v)`, `‖v‖² = M.dot (e v)`, `(ciOperator M).rayleighQuotient v = M.quadForm (e v) / M.dot (e v)` (`inner_ciOperator`, `norm_sq_ciOperator`, `rayleigh_ciOperator`), strictly matching the right quadratic-form model with the left Rayleigh data.\n\n(4) **Concrete witness (nonempty)**: take `M = SCI.modelSingle` (Ref = Ext = Unit, $E_P = 0$, $H_{II} = -3$, coupling $= 2$) and `hf = e⁻¹(vecSingleRef)`, i.e. `modelSingleDatum`. `modelSingleDatum_Eexact` gives `E_exact = -4` from `SCI.modelSingle_ground`; `modelSingleDatum_EHF` gives `E_HF = 0`; `modelSingleDatum_corr` gives `correlationEnergy = -4 < 0`; `modelSingleDatum_strict` gives the strict inequality `E_exact < E_HF`; `nonempty_witness` collects these values and also records `correlationEnergy ≠ ePT2`.\n\n(5) **Candidate identification refuted** (bridge BR-CORR-PT2-IDENTIFICATION, status `excluded`): on the left `correlationEnergy ≤ 0` for every `HFRayleigh` (`HFSCF.HFRayleigh.correlationEnergy_nonpos`); on the right `SCI.modelSingle_ePT2` gives `ePT2 = 4/3 > 0` and `SCI.ePT2_not_a_bound` gives `E_gs = -4 < ePT2 = 4/3`. At the witness point `correlationEnergy = -4 ≠ 4/3 = ePT2` (`modelSingleDatum_corr_ne_ePT2`, `corr_nonpos_ePT2_pos`), so the HF correlation energy cannot be identified with the SCI second-order estimate, nor can `ePT2` serve as a bound for the HF correlation energy.\n\n(6) **Limitations**: the right selection threshold `θ`, connected external determinant filtering and tail bound `SCI.rejected_residual_abs_sum_le`, as well as the left Fock equations, SCF iteration and `VariationalFockBridge`, all lie outside the shared model and have no counterpart on the other side (see the `no_counterpart` rows of `assumption_compatibility`). The package does not claim the theories are equivalent, mutually imply each other, or that the methods are interchangeable. The proof of `ChemRelation.Result` depends only on `propext`, `Classical.choice`, `Quot.sound` (see `#print axioms` in `Proofs.lean`)."
+  },
+  "limitations": {
+    "zh": "本结论只针对候选空间 CS 内由 Rayleigh 数据实现的 `HFSCF.HFRayleigh` 实例；不声称所有 HF 变分数据都可由实内积空间上的 Rayleigh 商表示。\n不形式化 Fock 算符、SCF 迭代与 VariationalFockBridge；本包只使用左接口的变分半部（`HFRayleigh`）。\n左接口的 `IsDeterminant` 取最小单点类 `{hf}`，不覆盖全体单 Slater 行列式流形；若取更大的行列式类，`hf_optimal` 需另加假设。\n右理论的一般 `FullCIModel` 的 `selectedSubspace θ` 非平凡性未证明（`hf_bound_chain` 以 `[Nontrivial S]` 实例参数给出）；选择阈值 θ 的具体选择与连通性判据不在组合结论内。\n未涉及物理层面的 Born–Oppenheimer、相对论修正、基组截断或分子数值；`modelSingle` 中的数值只是模型常数。\nBR-CORR-PT2-IDENTIFICATION 被反驳只说明 `correlationEnergy` 与 `ePT2` 不能等同；不声称不存在其它（未探索的）关联 HF 与 SCI 修正量的方式。",
+    "en": "The conclusion concerns only the `HFSCF.HFRayleigh` instances realized from Rayleigh data inside candidate space CS; it does not claim that every HF variational datum is representable by a Rayleigh quotient on a real inner product space.\nThe Fock operator, SCF iteration and `VariationalFockBridge` are not formalized here; the package uses only the variational half (`HFRayleigh`) of the left interface.\nThe left predicate `IsDeterminant` is taken to be the minimal singleton class `{hf}`, not the manifold of all single Slater determinants; for a larger determinant class `hf_optimal` would need an additional assumption.\nNontriviality of `selectedSubspace θ` for a general `FullCIModel` is not proved (`hf_bound_chain` takes `[Nontrivial S]` as an instance parameter); the concrete choice of the threshold θ and the connectivity criterion lie outside the composition result.\nNo physical Born–Oppenheimer approximation, relativistic correction, basis-set truncation or molecular numbers are involved; the numbers in `modelSingle` are model constants only.\nThe refutation of BR-CORR-PT2-IDENTIFICATION only says that `correlationEnergy` and `ePT2` cannot be identified; it does not claim that no other (unexplored) relation between HF and SCI correction quantities exists."
+  },
+  "review_notes": {
+    "zh": "评审要点：`ChemRelation.Result` 是 `Claim` 结构的证明，包含 6 个字段：Rayleigh 实现的 HF 上界、span 恒等式、组合链、坐标算子表示、modelSingle 见证、以及 `correlationEnergy ≤ 0` 与 `ePT2 > 0` 的可区分性。\n组合的核心是 `iInf_rayleigh_span_singleton` 与 `hf_bound_chain`：前者用 `Submodule.mem_span_singleton`、`T.rayleigh_smul` 与 `ciInf_le/le_ciInf`；后者直接调用 `SCI.variational_selected_subspace_ge_ground` 与 `SCI.variational_enlargement_le`。\n坐标算子 `ciOperator` 由 `ciLin` 经 `LinearMap.toContinuousLinearMap` 与 `EuclideanSpace.equiv` 共轭得到；`inner_ciOperator` 的求和展开用 `Fintype.sum_sum_type`、`Finset.sum_comm` 与 `ring`。\n`modelSingleDatum_Eexact` 的 `= -4` 由 `SCI.modelSingle_ground`（`IsGroundEnergy quadForm dot (-4)`）加 `le_ciInf/ciInf_le` 夹逼得到，未重新计算 2×2 对角化；`modelSingleDatum_EHF` 由 `quadForm_modelSingle_vecSingleRef = 0`、`dot_modelSingle_vecSingleRef = 1` 直接得出。\n未使用 `sorry`、自定义公理或 `native_decide`；`#print axioms` 显示仅依赖 `propext`、`Classical.choice`、`Quot.sound`。\n`relation_kind = conditionalComposition` 而非 `resultEquivalence`：两侧不是在声明同一量；`ePT2` 与 `correlationEnergy` 的候选等同已被明确反驳。",
+    "en": "Review point: `ChemRelation.Result` is a proof of the `Claim` structure with 6 fields: the Rayleigh-realization HF bound, the span identity, the composition chain, the coordinate operator representation, the modelSingle witness, and the distinguishability of `correlationEnergy ≤ 0` from `ePT2 > 0`.\nThe core of the composition is `iInf_rayleigh_span_singleton` and `hf_bound_chain`: the former uses `Submodule.mem_span_singleton`, `T.rayleigh_smul` and `ciInf_le/le_ciInf`; the latter directly invokes `SCI.variational_selected_subspace_ge_ground` and `SCI.variational_enlargement_le`.\nThe coordinate operator `ciOperator` is obtained from `ciLin` via `LinearMap.toContinuousLinearMap` conjugated by `EuclideanSpace.equiv`; the sum expansion in `inner_ciOperator` uses `Fintype.sum_sum_type`, `Finset.sum_comm` and `ring`.\n`modelSingleDatum_Eexact` (`= -4`) is squeezed via `SCI.modelSingle_ground` (`IsGroundEnergy quadForm dot (-4)`) with `le_ciInf/ciInf_le`, without recomputing a 2×2 diagonalization; `modelSingleDatum_EHF` follows directly from `quadForm_modelSingle_vecSingleRef = 0` and `dot_modelSingle_vecSingleRef = 1`.\nNo `sorry`, custom axioms or `native_decide` are used; `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`.\n`relation_kind = conditionalComposition` rather than `resultEquivalence`: the two sides do not speak about the same quantity; the candidate identification of `ePT2` with `correlationEnergy` is explicitly refuted."
+  },
+  "limitations_zh": [
+    "本结论只针对候选空间 CS 内由 Rayleigh 数据实现的 `HFSCF.HFRayleigh` 实例；不声称所有 HF 变分数据都可由实内积空间上的 Rayleigh 商表示。",
+    "不形式化 Fock 算符、SCF 迭代与 VariationalFockBridge；本包只使用左接口的变分半部（`HFRayleigh`）。",
+    "左接口的 `IsDeterminant` 取最小单点类 `{hf}`，不覆盖全体单 Slater 行列式流形；若取更大的行列式类，`hf_optimal` 需另加假设。",
+    "右理论的一般 `FullCIModel` 的 `selectedSubspace θ` 非平凡性未证明（`hf_bound_chain` 以 `[Nontrivial S]` 实例参数给出）；选择阈值 θ 的具体选择与连通性判据不在组合结论内。",
+    "未涉及物理层面的 Born–Oppenheimer、相对论修正、基组截断或分子数值；`modelSingle` 中的数值只是模型常数。",
+    "BR-CORR-PT2-IDENTIFICATION 被反驳只说明 `correlationEnergy` 与 `ePT2` 不能等同；不声称不存在其它（未探索的）关联 HF 与 SCI 修正量的方式。"
+  ],
+  "limitations_en": [
+    "The conclusion concerns only the `HFSCF.HFRayleigh` instances realized from Rayleigh data inside candidate space CS; it does not claim that every HF variational datum is representable by a Rayleigh quotient on a real inner product space.",
+    "The Fock operator, SCF iteration and `VariationalFockBridge` are not formalized here; the package uses only the variational half (`HFRayleigh`) of the left interface.",
+    "The left predicate `IsDeterminant` is taken to be the minimal singleton class `{hf}`, not the manifold of all single Slater determinants; for a larger determinant class `hf_optimal` would need an additional assumption.",
+    "Nontriviality of `selectedSubspace θ` for a general `FullCIModel` is not proved (`hf_bound_chain` takes `[Nontrivial S]` as an instance parameter); the concrete choice of the threshold θ and the connectivity criterion lie outside the composition result.",
+    "No physical Born–Oppenheimer approximation, relativistic correction, basis-set truncation or molecular numbers are involved; the numbers in `modelSingle` are model constants only.",
+    "The refutation of BR-CORR-PT2-IDENTIFICATION only says that `correlationEnergy` and `ePT2` cannot be identified; it does not claim that no other (unexplored) relation between HF and SCI correction quantities exists."
+  ],
+  "review_notes_zh": [
+    "评审要点：`ChemRelation.Result` 是 `Claim` 结构的证明，包含 6 个字段：Rayleigh 实现的 HF 上界、span 恒等式、组合链、坐标算子表示、modelSingle 见证、以及 `correlationEnergy ≤ 0` 与 `ePT2 > 0` 的可区分性。",
+    "组合的核心是 `iInf_rayleigh_span_singleton` 与 `hf_bound_chain`：前者用 `Submodule.mem_span_singleton`、`T.rayleigh_smul` 与 `ciInf_le/le_ciInf`；后者直接调用 `SCI.variational_selected_subspace_ge_ground` 与 `SCI.variational_enlargement_le`。",
+    "坐标算子 `ciOperator` 由 `ciLin` 经 `LinearMap.toContinuousLinearMap` 与 `EuclideanSpace.equiv` 共轭得到；`inner_ciOperator` 的求和展开用 `Fintype.sum_sum_type`、`Finset.sum_comm` 与 `ring`。",
+    "`modelSingleDatum_Eexact` 的 `= -4` 由 `SCI.modelSingle_ground`（`IsGroundEnergy quadForm dot (-4)`）加 `le_ciInf/ciInf_le` 夹逼得到，未重新计算 2×2 对角化；`modelSingleDatum_EHF` 由 `quadForm_modelSingle_vecSingleRef = 0`、`dot_modelSingle_vecSingleRef = 1` 直接得出。",
+    "未使用 `sorry`、自定义公理或 `native_decide`；`#print axioms` 显示仅依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+    "`relation_kind = conditionalComposition` 而非 `resultEquivalence`：两侧不是在声明同一量；`ePT2` 与 `correlationEnergy` 的候选等同已被明确反驳。"
+  ],
+  "review_notes_en": [
+    "Review point: `ChemRelation.Result` is a proof of the `Claim` structure with 6 fields: the Rayleigh-realization HF bound, the span identity, the composition chain, the coordinate operator representation, the modelSingle witness, and the distinguishability of `correlationEnergy ≤ 0` from `ePT2 > 0`.",
+    "The core of the composition is `iInf_rayleigh_span_singleton` and `hf_bound_chain`: the former uses `Submodule.mem_span_singleton`, `T.rayleigh_smul` and `ciInf_le/le_ciInf`; the latter directly invokes `SCI.variational_selected_subspace_ge_ground` and `SCI.variational_enlargement_le`.",
+    "The coordinate operator `ciOperator` is obtained from `ciLin` via `LinearMap.toContinuousLinearMap` conjugated by `EuclideanSpace.equiv`; the sum expansion in `inner_ciOperator` uses `Fintype.sum_sum_type`, `Finset.sum_comm` and `ring`.",
+    "`modelSingleDatum_Eexact` (`= -4`) is squeezed via `SCI.modelSingle_ground` (`IsGroundEnergy quadForm dot (-4)`) with `le_ciInf/ciInf_le`, without recomputing a 2×2 diagonalization; `modelSingleDatum_EHF` follows directly from `quadForm_modelSingle_vecSingleRef = 0` and `dot_modelSingle_vecSingleRef = 1`.",
+    "No `sorry`, custom axioms or `native_decide` are used; `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`.",
+    "`relation_kind = conditionalComposition` rather than `resultEquivalence`: the two sides do not speak about the same quantity; the candidate identification of `ePT2` with `correlationEnergy` is explicitly refuted."
+  ]
+}
