@@ -1,0 +1,204 @@
+{
+  "discipline_version": "v2",
+  "formalization_kind": "substantive",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "实系数约定：Fock 空间 `FOCK.Fock K = Occ K → ℝ` 取实数值函数，产生/湮灭算符为实线性映射，正则反对易关系在 ℝ 上证明；量子化学中常见的复系数波函数与复内积结构未直接形式化。",
+      "description_en": "Real-coefficient convention: the Fock space `FOCK.Fock K = Occ K → ℝ` consists of real-valued functions, the creation/annihilation operators are real linear maps, and the canonical anticommutation relations are proved over ℝ; complex wavefunctions and complex inner-product structure common in quantum chemistry are not directly formalized.",
+      "affected_results": [
+        "FOCK.car_ann_ann",
+        "FOCK.car_cre_cre",
+        "FOCK.car_ann_cre",
+        "FOCK.main_theorem"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "category": "convention",
+      "description_zh": "固定次序约定的具体形式：卡片只说“在固定次序约定下交换两个不同被占模式的产生算符会引入负号”，未指定该约定的显式公式。形式化取 Jordan–Wigner 约定 `FOCK.jwSign n i = (-1)^{#{j < i | n j = true}}`，即模式 i 的符号只由编号更小的被占模式数决定；其它满足 CAR 的符号约定与之相差一个规范变换。",
+      "description_en": "Explicit form of the fixed-ordering convention: the card only says that exchanging two distinct occupied-mode creation operators introduces a minus sign 'under the fixed ordering convention' without specifying it. The formalization adopts the Jordan–Wigner convention `FOCK.jwSign n i = (-1)^{#{j < i | n j = true}}`, i.e. the sign of mode i depends only on the number of occupied modes with smaller index; other sign conventions satisfying CAR differ from it by a gauge transformation.",
+      "affected_results": [
+        "FOCK.jwSign",
+        "FOCK.car_ann_ann",
+        "FOCK.car_cre_cre",
+        "FOCK.car_ann_cre",
+        "FOCK.witness_cre_order_plus",
+        "FOCK.witness_cre_order_minus"
+      ],
+      "resolution": "resolved",
+      "source": "agent"
+    },
+    {
+      "category": "definition",
+      "description_zh": "归一化与正交归一的表达层级：卡片要求“归一化真空态”，形式化用坐标型 ℓ² 形式 `∑_n ⟨0|n⟩² = 1`（`FOCK.vacuum_normalized`）表达归一化，并在 `FOCK.fockBasis_span` 中用基态张成整个空间；抽象内积空间结构（`InnerProductSpace`）与基态正交归一性的抽象陈述未引入。",
+      "description_en": "Level of expression for normalization and orthonormality: the card requires a 'normalized vacuum'; the formalization expresses normalization in coordinate ℓ² form `∑_n ⟨0|n⟩² = 1` (`FOCK.vacuum_normalized`) and shows the basis states span the whole space (`FOCK.fockBasis_span`); an abstract inner-product-space structure and an abstract orthonormality statement for the basis are not introduced.",
+      "affected_results": [
+        "FOCK.vacuum_normalized",
+        "FOCK.fockBasis_span",
+        "FOCK.fock_dim"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "“该代数生成反对称 Fock 基”的一般表述：形式化证明了基态张成 Fock 空间（`FOCK.fockBasis_span`）以及产生/湮灭算符在基态之间只差一个符号地置换（`FOCK.cre_maps_basis`、`FOCK.ann_maps_basis`），并对二模情形给出显式构造见证（`FOCK.witness_cre_order_plus`、`FOCK.witness_cre_order_minus`）；但“按固定次序把占据模式的产生算符依次作用在真空上恰好得到任意给定基态”的一般定理未形式化。",
+      "description_en": "General statement that 'the algebra generates the antisymmetric Fock basis': the formalization proves that the basis states span the Fock space (`FOCK.fockBasis_span`) and that creation/annihilation operators permute basis states up to a sign (`FOCK.cre_maps_basis`, `FOCK.ann_maps_basis`), with explicit two-mode construction witnesses (`FOCK.witness_cre_order_plus`, `FOCK.witness_cre_order_minus`); however the general theorem that applying the creation operators of the occupied modes to the vacuum in the fixed order yields any prescribed basis state is not formalized.",
+      "affected_results": [
+        "FOCK.fockBasis_span",
+        "FOCK.cre_maps_basis",
+        "FOCK.ann_maps_basis",
+        "FOCK.main_theorem"
+      ],
+      "resolution": "open",
+      "source": "agent"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "有限模式数与算符定义域：形式化固定有限模式数 K，Fock 空间是有限维实向量空间（`FOCK.fock_dim`）；无限模式 Fock 空间、无界算符的定义域与完备性问题不在包内。",
+      "description_en": "Finite mode number and operator domains: the formalization fixes a finite mode number K and the Fock space is a finite-dimensional real vector space (`FOCK.fock_dim`); infinite-mode Fock spaces, domains of unbounded operators, and completeness issues are outside the package.",
+      "affected_results": [
+        "FOCK.fock_dim",
+        "FOCK.occ_card",
+        "FOCK.main_theorem"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    }
+  ],
+  "main_result": {
+    "declaration": "FOCK.main_theorem",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`K : ℕ` 为有序费米子单粒子模式数；占据模式由 `FOCK.Occ K = Fin K → Bool` 表示（`n i = true` 表示模式 i 被占据）。",
+      "`i j : Fin K` 为任意两个模式指标（可以相等也可以不等）。",
+      "`n : Occ K` 为任意占据模式，用作占据数算符与总粒子数算符的本征态。",
+      "固定次序符号约定取 Jordan–Wigner 形式 `FOCK.jwSign n i = (-1)^{#{j < i | n j = true}}`。",
+      "Fock 空间 `FOCK.Fock K` 取实数值函数（实系数约定），算符为实线性映射。"
+    ],
+    "assumptions_en": [
+      "`K : ℕ` is the number of ordered fermionic single-particle modes; occupation patterns are `FOCK.Occ K = Fin K → Bool` (`n i = true` means mode i is occupied).",
+      "`i j : Fin K` are arbitrary mode indices (they may coincide or not).",
+      "`n : Occ K` is an arbitrary occupation pattern used as the eigenstate of the occupation and total particle-number operators.",
+      "The fixed-ordering sign convention is the Jordan–Wigner form `FOCK.jwSign n i = (-1)^{#{j < i | n j = true}}`.",
+      "The Fock space `FOCK.Fock K` consists of real-valued functions (real-coefficient convention) and the operators are real linear maps."
+    ],
+    "summary_zh": "该形式化在有限 K 个有序费米子模式上严格证明了理论卡的全部代数结论。Fock 空间 `FOCK.Fock K` 由占据态 `|n_1,…,n_K⟩`（`n_i ∈ {0,1}`）张成（`FOCK.fockBasis_span`），产生/湮灭算符 `FOCK.cre`/`FOCK.ann` 在固定次序（Jordan–Wigner）符号约定下满足正则反对易关系 `{a_i,a_j} = 0`、`{a_i†,a_j†} = 0`、`{a_i,a_j†} = δ_ij I`（`FOCK.car_ann_ann`、`FOCK.car_cre_cre`、`FOCK.car_ann_cre`），证明方式是先在每个占据基态上做显式计算，再用 `FOCK.fock_ext` 由基态线性延拓到整个空间。由此得到 `a_i² = (a_i†)² = 0`（`FOCK.ann_sq`、`FOCK.cre_sq`）与 `a_i|0⟩ = 0`（`FOCK.ann_vacuum`），真空态归一化由 `FOCK.vacuum_normalized` 给出。模式占据数算符 `n̂_i = a_i† a_i` 在基态上的本征值为 `n_i`（`FOCK.numOp_basis`），总粒子数算符 `N̂ = ∑_i n̂_i` 的本征值为 `∑_i n_i`（`FOCK.totalNum_basis`）。对已占据模式再施加产生算符使态湮灭（`FOCK.cre_occupied_vanish`），交换两个不同产生算符的次序引入负号（`FOCK.cre_exchange_sign`，并有二模显式见证 `FOCK.witness_cre_order_plus` 给出正号、`FOCK.witness_cre_order_minus` 给出负号）。最后 `dim ℱ = 2^K`（`FOCK.fock_dim`、`FOCK.occ_card`）。卡片明确排除的玻色对易关系、正规编序、Wick 定理与 Hamilton 量能谱均未形式化。",
+    "summary_en": "This formalization strictly proves all algebraic conclusions of the theory card for a finite number K of ordered fermionic modes. The Fock space `FOCK.Fock K` is spanned by the occupation states `|n_1,…,n_K⟩` with `n_i ∈ {0,1}` (`FOCK.fockBasis_span`), and the creation/annihilation operators `FOCK.cre`/`FOCK.ann` satisfy the canonical anticommutation relations `{a_i,a_j} = 0`, `{a_i†,a_j†} = 0`, `{a_i,a_j†} = δ_ij I` (`FOCK.car_ann_ann`, `FOCK.car_cre_cre`, `FOCK.car_ann_cre`) under the fixed-ordering (Jordan–Wigner) sign convention; the proofs proceed by explicit computation on every occupation basis state and then extend linearly to the whole space via `FOCK.fock_ext`. Hence `a_i² = (a_i†)² = 0` (`FOCK.ann_sq`, `FOCK.cre_sq`) and `a_i|0⟩ = 0` (`FOCK.ann_vacuum`), with vacuum normalization given by `FOCK.vacuum_normalized`. The mode occupation operator `n̂_i = a_i† a_i` has eigenvalue `n_i` on basis states (`FOCK.numOp_basis`) and the total number operator `N̂ = ∑_i n̂_i` has eigenvalue `∑_i n_i` (`FOCK.totalNum_basis`). Applying a creation operator to an already occupied mode annihilates the state (`FOCK.cre_occupied_vanish`), and exchanging the order of two distinct creation operators introduces a minus sign (`FOCK.cre_exchange_sign`, with the explicit two-mode witnesses `FOCK.witness_cre_order_plus` giving the plus sign and `FOCK.witness_cre_order_minus` giving the minus sign). Finally `dim ℱ = 2^K` (`FOCK.fock_dim`, `FOCK.occ_card`). Bosonic commutation relations, normal ordering, Wick's theorem, and Hamiltonian energy spectra, which the card explicitly excludes, are not formalized.",
+    "summary": "该形式化在有限 K 个有序费米子模式上严格证明了理论卡的全部代数结论。Fock 空间 `FOCK.Fock K` 由占据态 `|n_1,…,n_K⟩`（`n_i ∈ {0,1}`）张成（`FOCK.fockBasis_span`），产生/湮灭算符 `FOCK.cre`/`FOCK.ann` 在固定次序（Jordan–Wigner）符号约定下满足正则反对易关系 `{a_i,a_j} = 0`、`{a_i†,a_j†} = 0`、`{a_i,a_j†} = δ_ij I`（`FOCK.car_ann_ann`、`FOCK.car_cre_cre`、`FOCK.car_ann_cre`），证明方式是先在每个占据基态上做显式计算，再用 `FOCK.fock_ext` 由基态线性延拓到整个空间。由此得到 `a_i² = (a_i†)² = 0`（`FOCK.ann_sq`、`FOCK.cre_sq`）与 `a_i|0⟩ = 0`（`FOCK.ann_vacuum`），真空态归一化由 `FOCK.vacuum_normalized` 给出。模式占据数算符 `n̂_i = a_i† a_i` 在基态上的本征值为 `n_i`（`FOCK.numOp_basis`），总粒子数算符 `N̂ = ∑_i n̂_i` 的本征值为 `∑_i n_i`（`FOCK.totalNum_basis`）。对已占据模式再施加产生算符使态湮灭（`FOCK.cre_occupied_vanish`），交换两个不同产生算符的次序引入负号（`FOCK.cre_exchange_sign`，并有二模显式见证 `FOCK.witness_cre_order_plus` 给出正号、`FOCK.witness_cre_order_minus` 给出负号）。最后 `dim ℱ = 2^K`（`FOCK.fock_dim`、`FOCK.occ_card`）。卡片明确排除的玻色对易关系、正规编序、Wick 定理与 Hamilton 量能谱均未形式化。 This formalization strictly proves all algebraic conclusions of the theory card for a finite number K of ordered fermionic modes. The Fock space `FOCK.Fock K` is spanned by the occupation states `|n_1,…,n_K⟩` with `n_i ∈ {0,1}` (`FOCK.fockBasis_span`), and the creation/annihilation operators `FOCK.cre`/`FOCK.ann` satisfy the canonical anticommutation relations `{a_i,a_j} = 0`, `{a_i†,a_j†} = 0`, `{a_i,a_j†} = δ_ij I` (`FOCK.car_ann_ann`, `FOCK.car_cre_cre`, `FOCK.car_ann_cre`) under the fixed-ordering (Jordan–Wigner) sign convention; the proofs proceed by explicit computation on every occupation basis state and then extend linearly to the whole space via `FOCK.fock_ext`. Hence `a_i² = (a_i†)² = 0` (`FOCK.ann_sq`, `FOCK.cre_sq`) and `a_i|0⟩ = 0` (`FOCK.ann_vacuum`), with vacuum normalization given by `FOCK.vacuum_normalized`. The mode occupation operator `n̂_i = a_i† a_i` has eigenvalue `n_i` on basis states (`FOCK.numOp_basis`) and the total number operator `N̂ = ∑_i n̂_i` has eigenvalue `∑_i n_i` (`FOCK.totalNum_basis`). Applying a creation operator to an already occupied mode annihilates the state (`FOCK.cre_occupied_vanish`), and exchanging the order of two distinct creation operators introduces a minus sign (`FOCK.cre_exchange_sign`, with the explicit two-mode witnesses `FOCK.witness_cre_order_plus` giving the plus sign and `FOCK.witness_cre_order_minus` giving the minus sign). Finally `dim ℱ = 2^K` (`FOCK.fock_dim`, `FOCK.occ_card`). Bosonic commutation relations, normal ordering, Wick's theorem, and Hamiltonian energy spectra, which the card explicitly excludes, are not formalized."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对 K 个有序的费米子单粒子模式，令 ℱ 为由 |n_1,…,n_K⟩ 张成的 Fock 空间，其中 n_i∈{0,1}，并令 |0⟩ 为归一化真空态。",
+      "card_statement_en": "For K ordered fermionic single-particle modes, let ℱ be the Fock space spanned by |n_1,…,n_K⟩ with n_i∈{0,1}, and let |0⟩ be the normalized vacuum.",
+      "lean_declaration": "FOCK.Occ, FOCK.Fock, FOCK.fockBasis, FOCK.vacuum, FOCK.vacuumVec, FOCK.fockBasis_span, FOCK.vacuum_normalized",
+      "mapping_zh": "`FOCK.Occ K = Fin K → Bool` 表示占据模式（`n i = true` 即 n_i = 1），`FOCK.Fock K = Occ K → ℝ` 为 Fock 空间，`FOCK.fockBasis n` 为占据基态；`FOCK.vacuum K` 为全零占据模式，`FOCK.vacuumVec K` 为真空态，`FOCK.vacuum_normalized` 给出归一化，`FOCK.fockBasis_span` 证明基态张成整个空间。",
+      "mapping_en": "`FOCK.Occ K = Fin K → Bool` represents occupation patterns (`n i = true` means n_i = 1), `FOCK.Fock K = Occ K → ℝ` is the Fock space, and `FOCK.fockBasis n` is the occupation basis state; `FOCK.vacuum K` is the all-zero pattern, `FOCK.vacuumVec K` the vacuum state, `FOCK.vacuum_normalized` gives normalization, and `FOCK.fockBasis_span` proves the basis states span the whole space."
+    },
+    {
+      "card_statement_zh": "算符 a_i 和 a_i† 满足正则反对易关系 {a_i,a_j}={a_i†,a_j†}=0 及 {a_i,a_j†}=δ_ij I，其中 {A,B}=AB+BA，i,j=1,…,K。",
+      "card_statement_en": "The operators a_i and a_i† obey canonical anticommutation relations {a_i,a_j}={a_i†,a_j†}=0 and {a_i,a_j†}=δ_ij I, where {A,B}=AB+BA and i,j=1,…,K.",
+      "lean_declaration": "FOCK.anticomm, FOCK.ann, FOCK.cre, FOCK.jwSign, FOCK.car_ann_ann, FOCK.car_cre_cre, FOCK.car_ann_cre, FOCK.ann_anticomm, FOCK.cre_anticomm, FOCK.ann_cre_anticomm",
+      "mapping_zh": "`FOCK.anticomm A B = A.comp B + B.comp A` 即 {A,B}=AB+BA；`FOCK.ann`/`FOCK.cre` 为带 Jordan–Wigner 符号 `FOCK.jwSign` 的线性算符。三条 CAR 分别由 `FOCK.car_ann_ann`、`FOCK.car_cre_cre`、`FOCK.car_ann_cre` 证明，其矩阵形式版本为 `FOCK.ann_anticomm`、`FOCK.cre_anticomm`、`FOCK.ann_cre_anticomm`。",
+      "mapping_en": "`FOCK.anticomm A B = A.comp B + B.comp A` is {A,B}=AB+BA; `FOCK.ann`/`FOCK.cre` are the linear operators carrying the Jordan–Wigner sign `FOCK.jwSign`. The three CAR are proved by `FOCK.car_ann_ann`, `FOCK.car_cre_cre`, `FOCK.car_ann_cre`, with the compositionally stated versions `FOCK.ann_anticomm`, `FOCK.cre_anticomm`, `FOCK.ann_cre_anticomm`."
+    },
+    {
+      "card_statement_zh": "因此 a_i²=(a_i†)²=0 且 a_i|0⟩=0。",
+      "card_statement_en": "Hence a_i²=(a_i†)²=0 and a_i|0⟩=0.",
+      "lean_declaration": "FOCK.ann_sq, FOCK.cre_sq, FOCK.ann_vacuum",
+      "mapping_zh": "`FOCK.ann_sq` 与 `FOCK.cre_sq` 由 i=j 情形的反对易关系推出（2·A=0 且 ℝ 上 2≠0）；`FOCK.ann_vacuum` 直接由湮灭算符在真空占据模式上的定义给出 0。",
+      "mapping_en": "`FOCK.ann_sq` and `FOCK.cre_sq` follow from the i=j case of the anticommutation relations (2·A=0 with 2≠0 over ℝ); `FOCK.ann_vacuum` gives 0 directly from the definition of the annihilation operator on the vacuum occupation pattern."
+    },
+    {
+      "card_statement_zh": "模式占据数算符 n̂_i=a_i†a_i 在各基态上的本征值为 n_i，总粒子数算符 N̂=∑_i n̂_i 的本征值为 ∑_i n_i。",
+      "card_statement_en": "The mode occupation operator n̂_i=a_i†a_i has eigenvalue n_i on each basis state, and N̂=∑_i n̂_i has eigenvalue ∑_i n_i.",
+      "lean_declaration": "FOCK.numOp, FOCK.totalNum, FOCK.numOp_basis, FOCK.totalNum_basis",
+      "mapping_zh": "`FOCK.numOp i = (cre i).comp (ann i)`，`FOCK.numOp_basis` 证明 `numOp i (fockBasis n) = (if n i then 1 else 0) • fockBasis n`；`FOCK.totalNum = ∑ i, numOp i`，`FOCK.totalNum_basis` 证明其本征值为 `∑ i, if n i then 1 else 0`。",
+      "mapping_en": "`FOCK.numOp i = (cre i).comp (ann i)` and `FOCK.numOp_basis` proves `numOp i (fockBasis n) = (if n i then 1 else 0) • fockBasis n`; `FOCK.totalNum = ∑ i, numOp i` and `FOCK.totalNum_basis` proves its eigenvalue is `∑ i, if n i then 1 else 0`."
+    },
+    {
+      "card_statement_zh": "对已被占据的模式再施加产生算符会使态湮灭，而在固定次序约定下交换两个不同被占模式的产生算符会引入负号。",
+      "card_statement_en": "Applying a creation operator to an already occupied mode annihilates the state, while exchanging the order of two distinct occupied-mode creation operators introduces a minus sign under the fixed ordering convention.",
+      "lean_declaration": "FOCK.cre_occupied_vanish, FOCK.ann_unoccupied_vanish, FOCK.cre_exchange_sign, FOCK.ann_exchange_sign, FOCK.witness_cre_order_plus, FOCK.witness_cre_order_minus",
+      "mapping_zh": "`FOCK.cre_occupied_vanish` 证明 n i = true 时 `cre i (fockBasis n) = 0`（对应不相容性），`FOCK.ann_unoccupied_vanish` 为对偶陈述；`FOCK.cre_exchange_sign` 与 `FOCK.ann_exchange_sign` 由反对易关系给出交换次序的负号；二模见证 `FOCK.witness_cre_order_plus`（先产生模式 1 再产生模式 0 得正号）与 `FOCK.witness_cre_order_minus`（先产生模式 0 再产生模式 1 得负号）显式展示该负号。",
+      "mapping_en": "`FOCK.cre_occupied_vanish` proves `cre i (fockBasis n) = 0` when n i = true (exclusion), with `FOCK.ann_unoccupied_vanish` as the dual statement; `FOCK.cre_exchange_sign` and `FOCK.ann_exchange_sign` give the exchange minus sign from the anticommutation relations; the two-mode witnesses `FOCK.witness_cre_order_plus` (creating mode 1 then mode 0 gives a plus sign) and `FOCK.witness_cre_order_minus` (creating mode 0 then mode 1 gives a minus sign) exhibit the sign explicitly."
+    },
+    {
+      "card_statement_zh": "因此该代数生成反对称 Fock 基，并有 dim ℱ = 2^K。",
+      "card_statement_en": "Thus the algebra generates the antisymmetric Fock basis and dim ℱ = 2^K.",
+      "lean_declaration": "FOCK.fockBasis_span, FOCK.cre_maps_basis, FOCK.ann_maps_basis, FOCK.occ_card, FOCK.fock_dim",
+      "mapping_zh": "`FOCK.fockBasis_span` 证明占据基态张成整个 Fock 空间，`FOCK.cre_maps_basis`/`FOCK.ann_maps_basis` 证明产生/湮灭算符在基态之间只差一个符号地置换；`FOCK.occ_card` 给出 `Fintype.card (Occ K) = 2^K`，`FOCK.fock_dim` 给出 `Module.finrank ℝ (Fock K) = 2^K`。",
+      "mapping_en": "`FOCK.fockBasis_span` proves the occupation basis states span the whole Fock space and `FOCK.cre_maps_basis`/`FOCK.ann_maps_basis` show creation/annihilation operators permute basis states up to a sign; `FOCK.occ_card` gives `Fintype.card (Occ K) = 2^K` and `FOCK.fock_dim` gives `Module.finrank ℝ (Fock K) = 2^K`."
+    },
+    {
+      "card_statement_zh": "这些结论采用有限有序模式基，不涵盖玻色对易关系、正规编序、Wick 定理或 Hamilton 量的能谱。",
+      "card_statement_en": "These statements use a finite ordered-mode basis and do not cover bosonic commutation relations, normal ordering, Wick's theorem, or a Hamiltonian's energy spectrum.",
+      "lean_declaration": "FOCK.Occ, FOCK.Fock, FOCK.fock_dim",
+      "mapping_zh": "形式化严格限定在有限 K 个有序模式与有限维实 Fock 空间；玻色对易关系、正规编序、Wick 定理与 Hamilton 量能谱均未形式化（属于卡片显式排除范围）。",
+      "mapping_en": "The formalization is strictly restricted to finitely many ordered modes and a finite-dimensional real Fock space; bosonic commutation relations, normal ordering, Wick's theorem, and Hamiltonian energy spectra are not formalized (they are explicitly excluded by the card)."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "FOCK.witness_ann_cre_same",
+      "kind": "concrete_anticommutator",
+      "detail_zh": "对任意二模基态 n 显式验证同模反对易子 `{a_0, a_0†}` 作用为恒等：`ann 0 (cre 0 (fockBasis n)) + cre 0 (ann 0 (fockBasis n)) = fockBasis n`。",
+      "detail_en": "Explicitly verifies on every two-mode basis state n that the same-mode anticommutator `{a_0, a_0†}` acts as the identity: `ann 0 (cre 0 (fockBasis n)) + cre 0 (ann 0 (fockBasis n)) = fockBasis n`.",
+      "detail": "`ann 0 (cre 0 (fockBasis n)) + cre 0 (ann 0 (fockBasis n)) = fockBasis n` for every `n : Occ 2`."
+    },
+    {
+      "check": "FOCK.witness_ann_cre_distinct",
+      "kind": "concrete_anticommutator",
+      "detail_zh": "对任意二模基态 n 显式验证异模反对易子消失：`ann 0 (cre 1 (fockBasis n)) + cre 1 (ann 0 (fockBasis n)) = 0`。",
+      "detail_en": "Explicitly verifies on every two-mode basis state n that the distinct-mode anticommutator vanishes: `ann 0 (cre 1 (fockBasis n)) + cre 1 (ann 0 (fockBasis n)) = 0`.",
+      "detail": "`ann 0 (cre 1 (fockBasis n)) + cre 1 (ann 0 (fockBasis n)) = 0` for every `n : Occ 2`."
+    },
+    {
+      "check": "FOCK.witness_cre_order_plus",
+      "kind": "concrete_sign_witness",
+      "detail_zh": "二模显式构造：`cre 0 (cre 1 (vacuumVec 2)) = fockBasis occFull2`（按递增次序先产生模式 1 再产生模式 0 得正号）。",
+      "detail_en": "Explicit two-mode construction: `cre 0 (cre 1 (vacuumVec 2)) = fockBasis occFull2` (creating mode 1 then mode 0 gives a plus sign).",
+      "detail": "`cre 0 (cre 1 (vacuumVec 2)) = fockBasis occFull2`."
+    },
+    {
+      "check": "FOCK.witness_cre_order_minus",
+      "kind": "concrete_sign_witness",
+      "detail_zh": "二模显式构造：`cre 1 (cre 0 (vacuumVec 2)) = - fockBasis occFull2`，展示交换两个不同产生算符次序引入的负号。",
+      "detail_en": "Explicit two-mode construction: `cre 1 (cre 0 (vacuumVec 2)) = - fockBasis occFull2`, exhibiting the minus sign from exchanging two distinct creation operators.",
+      "detail": "`cre 1 (cre 0 (vacuumVec 2)) = - fockBasis occFull2`."
+    },
+    {
+      "check": "FOCK.witness_exclusion",
+      "kind": "concrete_exclusion",
+      "detail_zh": "不相容性的具体见证：模式 0 已被占据时 `cre 0 (fockBasis occOne0) = 0`。",
+      "detail_en": "Concrete exclusion witness: when mode 0 is already occupied, `cre 0 (fockBasis occOne0) = 0`.",
+      "detail": "`cre 0 (fockBasis occOne0) = 0`."
+    },
+    {
+      "check": "FOCK.witness_vacuum_annihilated",
+      "kind": "concrete_vacuum",
+      "detail_zh": "对二模情形任意模式 i 验证 `ann i (vacuumVec 2) = 0`。",
+      "detail_en": "Verifies `ann i (vacuumVec 2) = 0` for every mode i in the two-mode case.",
+      "detail": "`ann i (vacuumVec 2) = 0` for every `i : Fin 2`."
+    }
+  ],
+  "kernel_gaps": [],
+  "units_conventions_zh": "所有量均无量纲：模式数 K、占据数 n_i ∈ {0,1}、行列式/基态数 2^K、粒子数本征值 ∑_i n_i 都是计数；Fock 空间元素为实概率振幅（实系数约定），算符为实线性映射。不涉及物理单位或标准态；包内以共享内核 `ChemLean.Kernel.QuantityConvention` 记录无量纲占据数约定（`FOCK.occupationConvention`）。",
+  "units_conventions_en": "All quantities are dimensionless: the mode number K, occupation numbers n_i ∈ {0,1}, the basis-state count 2^K, and the particle-number eigenvalues ∑_i n_i are counts; Fock-space elements are real probability amplitudes (real-coefficient convention) and the operators are real linear maps. No physical units or standard states are involved; the package records the dimensionless occupation-number convention through the shared-kernel `ChemLean.Kernel.QuantityConvention` (`FOCK.occupationConvention`).",
+  "definition_decisions_zh": [
+    "以 `Fin K → Bool` 作为占据模式指标，使 `Fintype.card (Occ K) = 2^K` 与 `Module.finrank ℝ (Fock K) = 2^K` 可由标准有限类型基数与 `Module.finrank_pi_fintype` 直接证明。",
+    "Fock 空间取 `Occ K → ℝ`（Pi 型实向量空间），基态取 `Pi.single n 1`；算符按基态作用 `annBasis`/`creBasis` 定义并线性延拓为 `FOCK.ann`/`FOCK.cre`。",
+    "固定次序符号取 Jordan–Wigner 形式 `jwSign n i = ∏_{j<i} (if n j then -1 else 1)`，使符号恒等式可由 `Finset.mul_prod_erase` 与 `Finset.prod_congr` 直接证明。",
+    "反对易关系先在每个占据基态上做显式计算（`ann_annBasis_of`/`ann_annBasis_zero` 等两步作用引理与三条符号恒等式），再用 `FOCK.fock_ext`（基态上的相等推出线性映射相等）延拓到整个空间。"
+  ],
+  "definition_decisions_en": [
+    "Use `Fin K → Bool` as the occupation-pattern index so that `Fintype.card (Occ K) = 2^K` and `Module.finrank ℝ (Fock K) = 2^K` follow directly from standard finite-type cardinalities and `Module.finrank_pi_fintype`.",
+    "Take the Fock space to be `Occ K → ℝ` (a Pi-type real vector space) with basis states `Pi.single n 1`; operators are defined by their action `annBasis`/`creBasis` on basis states and extended linearly to `FOCK.ann`/`FOCK.cre`.",
+    "Take the fixed-ordering sign in Jordan–Wigner form `jwSign n i = ∏_{j<i} (if n j then -1 else 1)`, so that the sign identities follow directly from `Finset.mul_prod_erase` and `Finset.prod_congr`.",
+    "Prove the anticommutation relations by explicit computation on each occupation basis state (two-step action lemmas such as `ann_annBasis_of`/`ann_annBasis_zero` together with three sign identities), then extend to the whole space with `FOCK.fock_ext` (equality on basis states implies equality of linear maps)."
+  ],
+  "limitations_zh": "形式化限定在有限 K 个有序模式、实系数波函数与坐标型 ℓ² 归一化；复系数 Fock 空间、抽象内积空间结构、无限模式 Fock 空间与无界算符定义域、按固定次序把占据模式产生算符依次作用在真空上得到任意给定基态的一般定理均未覆盖（见 premise_gaps）。卡片显式排除的玻色对易关系、正规编序、Wick 定理与 Hamilton 量能谱不在本包范围内。",
+  "limitations_en": "The formalization is restricted to finitely many ordered modes, real-coefficient wavefunctions, and coordinate ℓ² normalization; complex Fock spaces, abstract inner-product-space structure, infinite-mode Fock spaces with unbounded-operator domains, and the general theorem that applying the creation operators of the occupied modes to the vacuum in the fixed order yields any prescribed basis state are not covered (see premise_gaps). Bosonic commutation relations, normal ordering, Wick's theorem, and Hamiltonian energy spectra explicitly excluded by the card are outside this package."
+}
