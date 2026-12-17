@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `af0e00bbe070876ce8fb2a883ac4b00196e59cc7`
-- Generated from commit date: `2026-12-18T02:33:31+08:00`
-- Theories: 282
-- Accepted submissions: 236
+- Source commit: `914df8ebafe09ff79df4460e709bfbe9c63c2e4a`
+- Generated from commit date: `2026-12-18T02:39:07+08:00`
+- Theories: 283
+- Accepted submissions: 237
 - Accepted relation packages: 133
 
 ## Trust and verification
@@ -1864,6 +1864,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_44b67330b812566f3c49aa67` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode unknown` | mismatch |
+
+### TH-000207 · 对势第二Virial系数与硬球排除体积
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1eda509d2700e6d68e8ce595` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000211 · Landé自旋-轨道能级间隔规则
 
