@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `9c6fd6e07799c078602d9b5d5cfc1e8a38e25b4c`
-- Generated from commit date: `2026-12-18T02:46:20+08:00`
-- Theories: 290
-- Accepted submissions: 244
+- Source commit: `70b716d474fdd002281e4eecf06fddbdd6867bee`
+- Generated from commit date: `2026-12-18T03:37:04+08:00`
+- Theories: 291
+- Accepted submissions: 245
 - Accepted relation packages: 134
 
 ## Trust and verification
@@ -2179,6 +2179,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_7f1ea52d1cae4f3544ee03c4` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000252 · 聚集结构到可达构型约束
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_f4c76169f414a86b87a249f0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
