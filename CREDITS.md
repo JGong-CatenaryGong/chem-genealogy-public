@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `70b716d474fdd002281e4eecf06fddbdd6867bee`
-- Generated from commit date: `2026-12-18T03:37:04+08:00`
-- Theories: 291
-- Accepted submissions: 245
+- Source commit: `c355ff6891821b1f721cac7bcc17eeb432f686be`
+- Generated from commit date: `2026-12-18T03:37:14+08:00`
+- Theories: 292
+- Accepted submissions: 246
 - Accepted relation packages: 134
 
 ## Trust and verification
@@ -2188,6 +2188,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_f4c76169f414a86b87a249f0` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+
+### TH-000253 · 非绝热穿越与漏斗动力学
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_df6311ed12c403a25d18f1e2` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
