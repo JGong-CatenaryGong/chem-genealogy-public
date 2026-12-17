@@ -1,0 +1,122 @@
+{
+  "abbreviation": "TI-FE",
+  "credit": {
+    "affiliation": null,
+    "mode": "named",
+    "name": "Zikuan Wang"
+  },
+  "description": "Thermodynamic integration expresses the free-energy difference between two end states as an integral over a coupling parameter of the ensemble average of the energy derivative with respect to that parameter, and converts the free-energy difference into equilibrium averages along the coupling path. When entropy is neglected, it reduces to the statement that the integral of the energy derivative from the initial state to the final state equals the final-state energy minus the initial-state energy.",
+  "description_zh": "热力学积分把两个端态之间的自由能差写成耦合参数上的积分,被积函数是该参数下能量对参数导数的系综平均,并把自由能差转化为沿耦合路径的平衡平均。当不考虑熵时,它退化为能量导数从初态到末态的积分等于末态能量减初态能量这一关系。",
+  "domains": [
+    "1606",
+    "2610"
+  ],
+  "name": "Thermodynamic Integration for Free Energy Differences",
+  "name_zh": "自由能差的热力学积分公式",
+  "origin_type": "literature_reported",
+  "references": [
+    {
+      "citation": "F. Jensen, Introduction to Computational Chemistry, 3rd ed., Wiley (2017), Section 15.4.3 'Thermodynamic Integration Methods', p. 500, Eqs. (15.58)-(15.62), and Section 14.6, Eq. (14.67) for the M-configuration average (read directly from the PDF supplied by the submitter) (https://www.wiley.com/en-us/introduction-to-computational-chemistry-3rd-edition-p-9781118825990)",
+      "type": "textbook"
+    }
+  ],
+  "reported_status": "reported",
+  "schema_version": "theory-card-v1",
+  "scope": {
+    "assumptions": [],
+    "model_class": "canonical-ensemble thermodynamic integration along a linear coupling parameter",
+    "non_claims": [
+      "No additional claims beyond the submitted statement."
+    ],
+    "non_models": [],
+    "objects": [],
+    "premise_gaps": [
+      {
+        "affected_results": [
+          "TIFE.Result",
+          "TIFE.ti_formula",
+          "TIFE.freeEnergy_hasDerivAt"
+        ],
+        "category": "model_assumption",
+        "description_en": "The card's canonical partition function is an integral over continuous nuclear coordinates; the artifact realizes it as a Boltzmann sum over a finite configuration type `ι` (`Fintype ι`), reusing the kernel's `ChemLean.Kernel.DiscreteEnsemble` (degeneracy 1), and does not handle a continuous configuration space, momentum integrals, or the justification of differentiating under an integral.",
+        "description_zh": "卡片的正则配分函数是对核坐标连续积分的泛函；本工件把它实现为有限构型类型 `ι`（`Fintype ι`）上的 Boltzmann 求和，复用 kernel 的 `ChemLean.Kernel.DiscreteEnsemble`（简并度取 1），没有处理连续构型空间、动量积分或积分号下求导的合法性。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_34f8d21e26050c6b13e036a7"
+      },
+      {
+        "affected_results": [
+          "TIFE.freeEnergy_hasDerivAt",
+          "TIFE.ti_formula"
+        ],
+        "category": "model_assumption",
+        "description_en": "At each coupling `λ` a canonical equilibrium ensemble is assumed, with weights `e^{−β E(λ,q)}` at fixed `β = 1/(k_B T)` (fixed `T` and volume); non-equilibrium switching, hysteresis and finite-time slow-growth errors are outside the formalization (and excluded by the card).",
+        "description_zh": "在每个耦合 `λ` 下取正则平衡系综，即权重为 `e^{−β E(λ,q)}` 且 `β = 1/(k_B T)` 固定（对应固定 `T` 与体积）；非平衡切换、滞后、有限时间慢增长误差均不在形式化范围内（卡片同样排除）。",
+        "resolution": "conditional",
+        "source": "agent",
+        "submission_id": "sub_34f8d21e26050c6b13e036a7"
+      },
+      {
+        "affected_results": [
+          "TIFE.path_derivative",
+          "TIFE.ftc"
+        ],
+        "category": "applicability",
+        "description_en": "The path energy is the linear interpolation `E(λ)=λE_A+(1−λ)E_B`, differentiable in `λ` everywhere with constant derivative `E_A−E_B`; energy paths that are not differentiable are outside the conclusions.",
+        "description_zh": "路径能量取线性插值 `E(λ)=λE_A+(1−λ)E_B`，对 `λ` 处处可微，导数为常数 `E_A−E_B`；不可微的能量路径不在结论内。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_34f8d21e26050c6b13e036a7"
+      },
+      {
+        "affected_results": [
+          "TIFE.sample_identity"
+        ],
+        "category": "definition",
+        "description_en": "The finite-`M` sample average `⟨X⟩_M=(1/M)∑_{i<M}X(q_i)` is defined for a fixed sample `q : Fin M → ι`; `sample_identity` holds exactly for every fixed sample (a deterministic identity), but the statistical convergence statement 'the sample average tends to the ensemble average as `M→∞`' is not formalized.",
+        "description_zh": "有限 `M` 样本平均 `⟨X⟩_M=(1/M)∑_{i<M}X(q_i)` 对固定样本 `q : Fin M → ι` 定义；`sample_identity` 对任意固定样本精确成立（是确定性恒等式），但“`M→∞` 时样本平均趋于系综平均”的统计收敛断言未形式化。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_34f8d21e26050c6b13e036a7"
+      },
+      {
+        "affected_results": [
+          "TIFE.freeEnergy_hasDerivAt"
+        ],
+        "category": "convention",
+        "description_en": "Energies in joules and temperature in kelvin; `β = 1/(k_B T)` (units J⁻¹) is used directly as a positive real, with `k_B` and `T` not modelled separately; the free energy is defined as `A(λ) = −(1/β) ln Q(λ)`, i.e. the card's `−k_B T ln Q`; dimensions are recorded only through `ChemLean.Kernel.QuantityConvention`.",
+        "description_zh": "能量以焦耳、温度以开尔文计，`β = 1/(k_B T)`（单位 J⁻¹）作为正实数直接使用，`k_B` 与 `T` 未分别建模；自由能定义为 `A(λ) = −(1/β) ln Q(λ)`，即卡片中的 `−k_B T ln Q`；量纲仅经 `ChemLean.Kernel.QuantityConvention` 记录。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_34f8d21e26050c6b13e036a7"
+      },
+      {
+        "affected_results": [
+          "TIFE.endpoint",
+          "TIFE.ftc"
+        ],
+        "category": "reference",
+        "description_en": "The path orientation follows the card: `E(0)=E_B`, `E(1)=E_A`, so `A(1)−A(0)` is the free-energy difference B→A, and `∫₀¹∂E/∂λ dλ = E(1)−E(0) = E_A−E_B`.",
+        "description_zh": "路径方向按卡片：`E(0)=E_B`、`E(1)=E_A`，故 `A(1)−A(0)` 是 B→A 的自由能差，且 `∫₀¹∂E/∂λ dλ = E(1)−E(0) = E_A−E_B`。",
+        "resolution": "resolved",
+        "source": "agent",
+        "submission_id": "sub_34f8d21e26050c6b13e036a7"
+      }
+    ],
+    "premises": []
+  },
+  "statement_en": "Let $A$ and $B$ be two end states of a molecular system with potential energy functions $E_A(q)$ and $E_B(q)$ of the nuclear configuration $q$. Let $\\lambda\\in[0,1]$ be a coupling parameter and define the energy function along the path by $E(\\lambda)=\\lambda E_A+(1-\\lambda)E_B$ (Eq. (15.59) of the source), so that $E(0)=E_B$ and $E(1)=E_A$. At fixed absolute temperature $T$ and volume, let $Q(\\lambda)$ be the canonical partition function and let $A(\\lambda)=-k_BT\\ln Q(\\lambda)$ be the Helmholtz free energy (Eq. (15.60)), where $k_B$ is the Boltzmann constant. All energies and $k_BT$ are expressed in the same energy unit and $T$ is in kelvin. For a property $X$ evaluated on $M$ configurations $q_1,\\dots,q_M$ sampled from the equilibrium ensemble at coupling $\\lambda$, write $\\langle X\\rangle_M=\\frac1M\\sum_{i=1}^M X(q_i)$ (Eq. (14.67)), where the subscript $M$ labels the number of configurations averaged over. Then $\\frac{\\partial A}{\\partial\\lambda}=-k_BT\\frac{1}{Q}\\frac{\\partial Q}{\\partial\\lambda}=\\frac{\\partial E}{\\partial\\lambda}$ (Eq. (15.61)). Replacing the right-hand side by an ensemble average and integrating over $\\lambda$ gives the thermodynamic integration formula $A(1)-A(0)=\\int_0^1\\left\\langle\\frac{\\partial E(\\lambda)}{\\partial\\lambda}\\right\\rangle_M d\\lambda$ (Eq. (15.62)). The left-hand side is the free-energy difference between the end states, and the right-hand side is the corresponding equilibrium average of the energy derivative along the coupling path. Special case without entropy (recorded explicitly here and not a separately numbered equation of the source): if entropy is neglected, so that the free-energy difference is replaced by the difference of the energy function along the path, then $\\int_0^1\\frac{\\partial E(\\lambda)}{\\partial\\lambda}d\\lambda=E(1)-E(0)$, which states that the integral of $\\partial E(\\lambda)/\\partial\\lambda$ from the initial state to the final state equals the final-state energy minus the initial-state energy. This is the fundamental theorem of calculus along the differentiable path $E(\\lambda)$, and for the linear interpolation above the integral equals $E_A-E_B$. Conditions and scope: the derivation assumes a canonical equilibrium ensemble at each $\\lambda$, existence of the derivative $\\partial E(\\lambda)/\\partial\\lambda$, validity of differentiating the partition function under the integral or sum, and the limit $M\\to\\infty$ for equality with the ensemble average (finite $M$ gives a statistical estimate). The statement does not cover non-equilibrium switching, hysteresis or finite-time slow-growth errors, does not take the free-energy perturbation formula (Eq. (15.58)) as its content, and does not treat energy functions that are not differentiable in $\\lambda$.",
+  "statement_zh": "设$A$、$B$为分子体系的两个端态,其势能函数分别为$E_A(q)$、$E_B(q)$,其中$q$为核坐标。令$\\lambda\\in[0,1]$为耦合参数,沿路径定义能量函数$E(\\lambda)=\\lambda E_A+(1-\\lambda)E_B$(来源中的式(15.59)),于是$E(0)=E_B$、$E(1)=E_A$。在给定绝对温度$T$和体积下,令$Q(\\lambda)$为正则配分函数,$A(\\lambda)=-k_BT\\ln Q(\\lambda)$为Helmholtz自由能(式(15.60)),其中$k_B$为Boltzmann常数。所有能量及$k_BT$取同一能量单位,$T$以kelvin计。对在耦合$\\lambda$的平衡系综中抽取的$M$个构型$q_1,\\dots,q_M$,记性质$X$的平均为$\\langle X\\rangle_M=\\frac1M\\sum_{i=1}^M X(q_i)$(式(14.67)),下标$M$表示所平均的构型数目。则$\\frac{\\partial A}{\\partial\\lambda}=-k_BT\\frac{1}{Q}\\frac{\\partial Q}{\\partial\\lambda}=\\frac{\\partial E}{\\partial\\lambda}$(式(15.61)),把右端换成系综平均并对$\\lambda$积分,得热力学积分公式$A(1)-A(0)=\\int_0^1\\langle\\frac{\\partial E(\\lambda)}{\\partial\\lambda}\\rangle_M d\\lambda$(式(15.62))。左端是两端态之间的自由能差,右端是沿耦合路径能量导数的相应平衡平均。特例(不考虑熵,本陈述明确记录,不是来源中单独编号的公式):若忽略熵,即把自由能差换成沿路径的能量函数之差,则$\\int_0^1\\frac{\\partial E(\\lambda)}{\\partial\\lambda}d\\lambda=E(1)-E(0)$,也就是$\\partial E(\\lambda)/\\partial\\lambda$从初态到末态的积分等于末态能量减去初态能量,这是沿可微路径$E(\\lambda)$的微积分基本定理。对上述线性插值,该积分等于$E_A-E_B$。成立条件与范围:推导假设每个$\\lambda$下为正则平衡系综、导数$\\partial E(\\lambda)/\\partial\\lambda$存在、可对配分函数在积分或求和号下求导,且与系综平均相等需取$M\\to\\infty$极限(有限$M$给出统计估计)。本陈述不覆盖非平衡切换、滞后或有限时间慢增长误差,不把自由能微扰公式(式(15.58))本身作为内容,也不处理能量函数对$\\lambda$不可微的情形。",
+  "theory_no": "TH-000230",
+  "topics": {
+    "primary": "t15",
+    "secondary": [
+      "t17",
+      "t14"
+    ],
+    "status": "assigned",
+    "taxonomy_version": "topic-v1"
+  },
+  "version": 1,
+  "visibility": "public"
+}
