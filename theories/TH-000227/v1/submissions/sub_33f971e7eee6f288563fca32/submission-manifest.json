@@ -1,0 +1,491 @@
+{
+  "agent_disclosure": {
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "model_id": "unknown",
+    "model_provider": "unknown"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compliance_en": "The local `#print axioms` audit covers the primary theorem, `main`, the exchange decomposition, and witness theorems and reports only `propext`, `Classical.choice`, and `Quot.sound`; sources contain no `sorry`, `admit`, custom `axiom`, `native_decide`, or `unsafe`, and do not use a full `import Mathlib`.",
+    "compliance_zh": "本地 `#print axioms` 审计覆盖主定理、`main`、交换分解与见证定理，仅出现 `propext`、`Classical.choice`、`Quot.sound`；源文件无 `sorry`、`admit`、自定义 `axiom`、`native_decide` 或 `unsafe`，未使用 `import Mathlib` 全量导入。",
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "ChemLean.ACHYB.adiabaticConnectionPath_unpack",
+      "ChemLean.ACHYB.W_sub_W_zero",
+      "ChemLean.ACHYB.integral_correlationIntegrand_eq_sub",
+      "ChemLean.ACHYB.correlationEnergy_eq_integral_correlationIntegrand",
+      "ChemLean.ACHYB.correlationEnergy_integral_of_components",
+      "ChemLean.ACHYB.linearWitness_xcEnergy",
+      "ChemLean.ACHYB.linearWitness_exactExchange",
+      "ChemLean.ACHYB.linearWitness_correlationEnergy",
+      "ChemLean.ACHYB.linearWitness_exactExchange_ne_zero",
+      "ChemLean.ACHYB.linearWitness_xcEnergy_ne_correlationEnergy",
+      "ChemLean.ACHYB.linearWitness_values"
+    ],
+    "definitions": [
+      "ChemLean.ACHYB.AdiabaticConnectionPath",
+      "ChemLean.ACHYB.energyAt",
+      "ChemLean.ACHYB.couplingEE",
+      "ChemLean.ACHYB.W",
+      "ChemLean.ACHYB.xcEnergy",
+      "ChemLean.ACHYB.exactExchange",
+      "ChemLean.ACHYB.correlationEnergy",
+      "ChemLean.ACHYB.correlationIntegrand",
+      "ChemLean.ACHYB.ksState",
+      "ChemLean.ACHYB.fullyInteractingState",
+      "ChemLean.ACHYB.linearWitness"
+    ],
+    "main_theorems": [
+      "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+      "ChemLean.ACHYB.correlationEnergy_eq_integral_W_sub_exactExchange",
+      "ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange",
+      "ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero",
+      "ChemLean.ACHYB.xcEnergy_ne_correlationEnergy_of_exactExchange_ne_zero",
+      "ChemLean.ACHYB.main"
+    ],
+    "nontriviality_checks": [
+      "ChemLean.ACHYB.linearWitness_values",
+      "ChemLean.ACHYB.linearWitness_xcEnergy_ne_correlationEnergy"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Core.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "For every $\\lambda\\in[0,1]$, `P.groundState lam` is an admissible density-fixed ground state: `P.densityOf (P.groundState lam) = P.referenceDensity`, and `P.groundState lam` minimizes `energyAt P lam`. Lean carries v-representability and path ground-state existence as explicit fields of `AdiabaticConnectionPath` rather than proving them for arbitrary density $\\rho$.",
+        "statement_zh": "对每个 $\\lambda\\in[0,1]$，`P.groundState lam` 是可容许的密度固定基态：`P.densityOf (P.groundState lam) = P.referenceDensity`，且 `P.groundState lam` 极小化 `energyAt P lam`。Lean 将 v-representability 与路径基态存在性作为 `AdiabaticConnectionPath` 的显式字段，不证明任意密度 $\\rho$ 的存在性。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The adiabatic-connection integrand $W_\\lambda$ is interval-integrable on $[0,1]$; Lean carries this explicitly as `P.integrability_W : IntervalIntegrable (fun lam => W P lam) volume 0 1`.",
+        "statement_zh": "绝热连接被积函数 $W_\\lambda$ 在 $[0,1]$ 上区间可积；Lean 以字段 `P.integrability_W : IntervalIntegrable (fun lam => W P lam) volume 0 1` 显式承载。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "The model abstracts the many-body Hilbert space, fermionic antisymmetry, and operator expectations into fields `State`, `Density`, `densityOf`, `admissible`, `kineticExpectation`, `eeInteractionExpectation`, and `externalPotential`; the main identity depends only on this scalar-expectation interface and does not construct a concrete Hamiltonian.",
+        "statement_zh": "模型把多体 Hilbert 空间、费米反对称性与算符期望抽象为 `State`、`Density`、`densityOf`、`admissible`、`kineticExpectation`、`eeInteractionExpectation` 与 `externalPotential` 等字段；主恒等式只依赖这些标量期望接口，不构造具体哈密顿量。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "The coupling $\\lambda$ is a dimensionless real parameter, and the energies $W_\\lambda$, $E_{xc}$, $E_x$, $E_c$, and $U[\\rho]$ are real scalars in coherent SI or Hartree conventions; $U[\\rho]$ is constant along the density-fixed path.",
+        "statement_zh": "耦合 $\\lambda$ 是无量纲实参数，能量量 $W_\\lambda$、$E_{xc}$、$E_x$、$E_c$ 与 $U[\\rho]$ 采用 coherent SI 或 Hartree 实标量约定；$U[\\rho]$ 在整条密度固定路径上保持常数。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "reference_state_en": "$\\lambda=0$ is the noninteracting Kohn–Sham endpoint and $\\lambda=1$ the fully interacting endpoint; the density is fixed at `referenceDensity`.",
+        "reference_state_zh": "$\\lambda=0$ 为非相互作用 Kohn–Sham 端点，$\\lambda=1$ 为全相互作用端点；密度固定在 `referenceDensity`。",
+        "role_en": "Explicit model interface for a density-fixed adiabatic-connection path: admissible ground states for every $\\lambda\\in[0,1]$, a common density, ground-state minimality, the Hartree energy, and integrability of $W_\\lambda$.",
+        "role_zh": "密度固定绝热连接路径的显式模型接口：对所有 $\\lambda\\in[0,1]$ 给出容许基态、共同密度、基态极小性、Hartree 能和 $W_\\lambda$ 可积性。",
+        "signature": "structure AdiabaticConnectionPath where State Density : Type; densityOf : State → Density; admissible : State → Prop; kineticExpectation eeInteractionExpectation : State → ℝ; externalPotential : ℝ → State → ℝ; referenceDensity : Density; groundState : ℝ → State; groundState_admissible density_fixed groundState_minimizes : ...; hartreeEnergy : ℝ; integrability_W : IntervalIntegrable (fun lam => eeInteractionExpectation (groundState lam) - hartreeEnergy) volume 0 1; convention : QuantityConvention",
+        "units_en": "$\\lambda$ is dimensionless; energy expectations, `hartreeEnergy`, and $W_\\lambda$ are real scalars in coherent SI or Hartree units.",
+        "units_zh": "$\\lambda$ 无量纲；能量期望、`hartreeEnergy` 与 $W_\\lambda$ 采用 coherent SI 或 Hartree 实标量单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "ChemLean.ACHYB.energyAt",
+        "reference_state_en": "A state $\\psi$ is compared in ground-state minimality only when `P.admissible ψ` holds.",
+        "reference_state_zh": "状态 $\\psi$ 需满足 `P.admissible ψ` 时才作为基态极小性的比较对象。",
+        "role_en": "Model energy expectation at coupling $\\lambda$: $\\langle T\\rangle+\\lambda\\langle V_{ee}\\rangle+\\langle V_{\\mathrm{ext}}^\\lambda\\rangle$.",
+        "role_zh": "耦合强度 $\\lambda$ 下的模型能量期望 $\\langle T\\rangle+\\lambda\\langle V_{ee}\\rangle+\\langle V_{\\mathrm{ext}}^\\lambda\\rangle$。",
+        "signature": "def energyAt (P : AdiabaticConnectionPath) (lam : ℝ) (ψ : P.State) : ℝ := P.kineticExpectation ψ + lam * P.eeInteractionExpectation ψ + P.externalPotential lam ψ",
+        "units_en": "Real energy scalar in coherent SI or Hartree units; $\\lambda$ is dimensionless.",
+        "units_zh": "能量实标量，采用 coherent SI 或 Hartree 单位；$\\lambda$ 无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "ChemLean.ACHYB.couplingEE",
+        "reference_state_en": "Evaluated on the path state `P.groundState lam`, a density-fixed ground state for $0\\le\\lambda\\le1$.",
+        "reference_state_zh": "沿路径 `P.groundState lam` 取值，$0\\le\\lambda\\le1$ 时对应密度固定的基态。",
+        "role_en": "Electron–electron repulsion expectation $\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle$.",
+        "role_zh": "电子–电子排斥期望 $\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle$。",
+        "signature": "def couplingEE (P : AdiabaticConnectionPath) (lam : ℝ) : ℝ := P.eeInteractionExpectation (P.groundState lam)",
+        "units_en": "Real energy scalar in coherent SI or Hartree units.",
+        "units_zh": "能量实标量，采用 coherent SI 或 Hartree 单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.W",
+        "reference_state_en": "`P.hartreeEnergy` is the classical Hartree repulsion $U[\\rho]$, fixed along the entire path.",
+        "reference_state_zh": "`P.hartreeEnergy` 是沿整条路径固定的经典 Hartree 排斥能 $U[\\rho]$。",
+        "role_en": "Adiabatic-connection integrand $W_\\lambda=\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-U[\\rho]$.",
+        "role_zh": "绝热连接被积函数 $W_\\lambda=\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-U[\\rho]$。",
+        "signature": "def W (P : AdiabaticConnectionPath) (lam : ℝ) : ℝ := couplingEE P lam - P.hartreeEnergy",
+        "units_en": "Real energy scalar in coherent SI or Hartree units.",
+        "units_zh": "能量实标量，采用 coherent SI 或 Hartree 单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.xcEnergy",
+        "reference_state_en": "Integrated from $\\lambda=0$ to $\\lambda=1$; integrability of the integrand is supplied by `P.integrability_W`.",
+        "reference_state_zh": "从 $\\lambda=0$ 积分到 $\\lambda=1$；被积函数可积性由 `P.integrability_W` 保证。",
+        "role_en": "Exact exchange–correlation energy $E_{xc}=\\int_0^1 W_\\lambda\\,d\\lambda$.",
+        "role_zh": "精确交换相关能 $E_{xc}=\\int_0^1 W_\\lambda\\,d\\lambda$。",
+        "signature": "def xcEnergy (P : AdiabaticConnectionPath) : ℝ := ∫ lam in (0 : ℝ)..1, W P lam",
+        "units_en": "Real energy scalar in coherent SI or Hartree units; integrating over dimensionless $\\lambda$ leaves an energy.",
+        "units_zh": "能量实标量，采用 coherent SI 或 Hartree 单位；对无量纲 $\\lambda$ 积分后仍为能量。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.exactExchange",
+        "reference_state_en": "Zero-coupling endpoint $\\lambda=0$, corresponding to `ksState P`.",
+        "reference_state_zh": "零耦合端点 $\\lambda=0$，对应 `ksState P`。",
+        "role_en": "Exact exchange energy $E_x=W_0$, the zero-coupling Kohn–Sham excess of electron–electron repulsion over the Hartree energy.",
+        "role_zh": "精确交换能 $E_x=W_0$，即零耦合 Kohn–Sham 端点的电子–电子排斥超出 Hartree 能的部分。",
+        "signature": "def exactExchange (P : AdiabaticConnectionPath) : ℝ := W P 0",
+        "units_en": "Real energy scalar in coherent SI or Hartree units.",
+        "units_zh": "能量实标量，采用 coherent SI 或 Hartree 单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.correlationEnergy",
+        "reference_state_en": "Reference is the exact-exchange endpoint at $\\lambda=0$; $E_c$ is not identified with $E_{xc}$.",
+        "reference_state_zh": "参考态为 $\\lambda=0$ 的精确交换端点；不将 $E_c$ 与 $E_{xc}$ 混同。",
+        "role_en": "Correlation energy $E_c=E_{xc}-E_x$, obtained by subtracting the zero-coupling exact exchange from the full exchange–correlation integral.",
+        "role_zh": "关联能 $E_c=E_{xc}-E_x$，即从完整交换相关积分中减去零耦合精确交换项。",
+        "signature": "def correlationEnergy (P : AdiabaticConnectionPath) : ℝ := xcEnergy P - exactExchange P",
+        "units_en": "Real energy scalar in coherent SI or Hartree units.",
+        "units_zh": "能量实标量，采用 coherent SI 或 Hartree 单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "ChemLean.ACHYB.correlationIntegrand",
+        "reference_state_en": "Subtracts the zero-coupling endpoint $\\lambda=0$ of the same path; the Hartree energy cancels in this difference.",
+        "reference_state_zh": "减去同一路径的零耦合端点 $\\lambda=0$；Hartree 能在此差中相消。",
+        "role_en": "Correlation-only integrand $\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-\\langle\\Psi_0|\\hat V_{ee}|\\Psi_0\\rangle$.",
+        "role_zh": "仅含关联部分的被积函数 $\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-\\langle\\Psi_0|\\hat V_{ee}|\\Psi_0\\rangle$。",
+        "signature": "def correlationIntegrand (P : AdiabaticConnectionPath) (lam : ℝ) : ℝ := couplingEE P lam - couplingEE P 0",
+        "units_en": "Real energy scalar in coherent SI or Hartree units.",
+        "units_zh": "能量实标量，采用 coherent SI 或 Hartree 单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.ACHYB.ksState",
+        "reference_state_en": "Coupling $\\lambda=0$.",
+        "reference_state_zh": "耦合 $\\lambda=0$。",
+        "role_en": "Noninteracting Kohn–Sham endpoint state $\\Psi_0$.",
+        "role_zh": "非相互作用 Kohn–Sham 端点态 $\\Psi_0$。",
+        "signature": "def ksState (P : AdiabaticConnectionPath) : P.State := P.groundState 0",
+        "units_en": "State object has no energy unit; evaluating expectations yields energy scalars.",
+        "units_zh": "状态对象无能量单位；其评估给出能量标量。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "ChemLean.ACHYB.fullyInteractingState",
+        "reference_state_en": "Coupling $\\lambda=1$.",
+        "reference_state_zh": "耦合 $\\lambda=1$。",
+        "role_en": "Fully interacting endpoint state $\\Psi_1$.",
+        "role_zh": "全相互作用端点态 $\\Psi_1$。",
+        "signature": "def fullyInteractingState (P : AdiabaticConnectionPath) : P.State := P.groundState 1",
+        "units_en": "State object has no energy unit; evaluating expectations yields energy scalars.",
+        "units_zh": "状态对象无能量单位；其评估给出能量标量。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.linearWitness",
+        "reference_state_en": "State space is $\\mathbb{R}$ and density space is `Unit`; the external potential cancels state-dependent terms so every $\\Psi_\\lambda$ is an admissible ground state.",
+        "reference_state_zh": "状态空间取 $\\mathbb{R}$，密度空间取 `Unit`；外部势抵消状态依赖项，使每个 $\\Psi_\\lambda$ 都是容许基态。",
+        "role_en": "Concrete linear witness path: $\\langle V_{ee}\\rangle_\\lambda=3+2\\lambda$, $U[\\rho]=1$, and $\\Psi_\\lambda=\\lambda$, used for nontriviality checks.",
+        "role_zh": "具体线性见证路径：$\\langle V_{ee}\\rangle_\\lambda=3+2\\lambda$、$U[\\rho]=1$、$\\Psi_\\lambda=\\lambda$，用于非平凡性检查。",
+        "signature": "def linearWitness : AdiabaticConnectionPath",
+        "units_en": "In the witness, $\\lambda$ and state coordinates are formal dimensionless parameters, while $\\langle V_{ee}\\rangle_\\lambda$ and $U[\\rho]$ are real energy scalars.",
+        "units_zh": "见证中 $\\lambda$ 与状态坐标为无量纲形式参数，$\\langle V_{ee}\\rangle_\\lambda$ 与 $U[\\rho]$ 为能量实标量。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+        "proof_type_en": "Substantive proof: unfolds `correlationEnergy`, `xcEnergy`, and `exactExchange`, uses `W_sub_W_zero` to cancel the Hartree energy pointwise, and applies interval-integral linearity `intervalIntegral.integral_sub` to `W` and the constant endpoint; not definitional unfolding.",
+        "proof_type_zh": "实质证明：展开 `correlationEnergy`、`xcEnergy`、`exactExchange`，用 `W_sub_W_zero` 逐点消去 Hartree 能，再对 `W` 与常数端点应用区间积分线性 `intervalIntegral.integral_sub`；不是定义展开。",
+        "relation_relevant": true,
+        "signature": "theorem correlationEnergy_eq_integral_ee_sub_zeroCoupling (P : AdiabaticConnectionPath) : correlationEnergy P = ∫ lam in (0 : ℝ)..1, (couplingEE P lam - couplingEE P 0)",
+        "summary_en": "For every density-fixed adiabatic-connection path, the correlation energy equals the integral over $\\lambda\\in[0,1]$ of the electron–electron repulsion difference.",
+        "summary_zh": "对任意密度固定绝热连接路径，关联能等于电子–电子排斥期望差沿 $\\lambda\\in[0,1]$ 的积分。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.correlationEnergy_eq_integral_W_sub_exactExchange",
+        "proof_type_en": "Substantive proof: first rewrite using `correlationEnergy_eq_integral_correlationIntegrand`, then use `W_sub_W_zero` for interval-integral congruence.",
+        "proof_type_zh": "实质证明：先由 `correlationEnergy_eq_integral_correlationIntegrand` 改写为 `correlationIntegrand` 积分，再用 `W_sub_W_zero` 作区间积分同余。",
+        "relation_relevant": true,
+        "signature": "theorem correlationEnergy_eq_integral_W_sub_exactExchange (P : AdiabaticConnectionPath) : correlationEnergy P = ∫ lam in (0 : ℝ)..1, (W P lam - W P 0)",
+        "summary_en": "Correlation energy also equals $\\int_0^1 (W_\\lambda-W_0)\\,d\\lambda$.",
+        "summary_zh": "关联能也等于 $\\int_0^1 (W_\\lambda-W_0)\\,d\\lambda$。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange",
+        "proof_type_en": "Algebraic proof: unfold `correlationEnergy` and use `ring` to obtain $E_{xc}=E_c+E_x$.",
+        "proof_type_zh": "代数证明：展开 `correlationEnergy` 后用 `ring` 得 $E_{xc}=E_c+E_x$。",
+        "relation_relevant": true,
+        "signature": "theorem xcEnergy_eq_correlationEnergy_add_exactExchange (P : AdiabaticConnectionPath) : xcEnergy P = correlationEnergy P + exactExchange P",
+        "summary_en": "The full exchange–correlation integral equals correlation energy plus zero-coupling exact exchange.",
+        "summary_zh": "完整交换相关积分等于关联能加零耦合精确交换能。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero",
+        "proof_type_en": "Substantive proof: first prove $E_{xc}-E_c=E_x$, then use `sub_eq_zero` to characterize equality iff $E_x=0$.",
+        "proof_type_zh": "实质证明：先证 $E_{xc}-E_c=E_x$，再用 `sub_eq_zero` 得到两者相等当且仅当 $E_x=0$。",
+        "relation_relevant": true,
+        "signature": "theorem xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero (P : AdiabaticConnectionPath) : xcEnergy P = correlationEnergy P ↔ exactExchange P = 0",
+        "summary_en": "The full exchange–correlation integral equals the correlation integral exactly when the exact exchange $E_x=W_0$ vanishes, guarding against conflating the two.",
+        "summary_zh": "完整交换相关积分与关联积分相等当且仅当精确交换能 $E_x=W_0$ 为零；防止将两者混同。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.xcEnergy_ne_correlationEnergy_of_exactExchange_ne_zero",
+        "proof_type_en": "Directly follows from the reverse direction of `xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero`.",
+        "proof_type_zh": "由 `xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero` 的逆否方向直接得到。",
+        "relation_relevant": true,
+        "signature": "theorem xcEnergy_ne_correlationEnergy_of_exactExchange_ne_zero (P : AdiabaticConnectionPath) (hx : exactExchange P ≠ 0) : xcEnergy P ≠ correlationEnergy P",
+        "summary_en": "Whenever $E_x\\ne0$, the full exchange–correlation integral differs from the correlation energy.",
+        "summary_zh": "只要 $E_x\\ne0$，完整交换相关积分就不同于关联能。"
+      },
+      {
+        "explicit_assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "ChemLean.ACHYB.main",
+        "proof_type_en": "Conjunction assembly combining the primary integral identity, the equivalent $W$-difference form, and the $E_{xc}=E_c+E_x$ decomposition.",
+        "proof_type_zh": "合取装配：组合主积分恒等式、等价 $W$ 差形式与 $E_{xc}=E_c+E_x$ 分解。",
+        "relation_relevant": true,
+        "signature": "theorem main (P : AdiabaticConnectionPath) : correlationEnergy P = ∫ lam in (0 : ℝ)..1, (couplingEE P lam - couplingEE P 0) ∧ correlationEnergy P = ∫ lam in (0 : ℝ)..1, (W P lam - W P 0) ∧ xcEnergy P = correlationEnergy P + exactExchange P",
+        "summary_en": "Bundles the three equivalent or companion statements of the adiabatic-connection correlation-energy formula.",
+        "summary_zh": "汇总绝热连接关联能公式的三种等价/配套陈述。"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Must supply all fields of the density-fixed path: admissible ground states for every $\\lambda\\in[0,1]$, a common density, ground-state minimality, a fixed Hartree energy, and `integrability_W`.",
+        "constraint_zh": "必须提供密度固定路径的全部字段：对所有 $\\lambda\\in[0,1]$ 的容许基态、共同密度、基态极小性、固定 Hartree 能以及 `integrability_W`。",
+        "name": "P",
+        "type": "AdiabaticConnectionPath"
+      },
+      {
+        "constraint_en": "Coupling-strength parameter; path conditions and integration range are $0\\le\\lambda\\le1$.",
+        "constraint_zh": "耦合强度参数；路径条件与积分范围为 $0\\le\\lambda\\le1$。",
+        "name": "lam",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Fixed classical Hartree repulsion energy $U[\\rho]$, independent of $\\lambda$; its value is supplied by the path instance.",
+        "constraint_zh": "固定的经典 Hartree 排斥能 $U[\\rho]$，不随 $\\lambda$ 变化；其具体数值由路径实例给出。",
+        "name": "P.hartreeEnergy",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Electron–electron repulsion expectation interface; on path states it yields $\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle$, with `integrability_W` constraining the resulting $W$ to be integrable.",
+        "constraint_zh": "电子–电子排斥期望接口；在路径态上给出 $\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle$，且由 `integrability_W` 约束其组合 $W$ 可积。",
+        "name": "P.eeInteractionExpectation",
+        "type": "P.State → ℝ"
+      }
+    ],
+    "units_conventions_en": "The coupling parameter $\\lambda$ is dimensionless and the integration interval is $[0,1]$; $W_\\lambda$, $E_{xc}$, $E_x$, $E_c$, $U[\\rho]$, and electron–electron repulsion expectations use coherent SI or Hartree real-scalar energy conventions. The reference path runs from the noninteracting Kohn–Sham ground state at $\\lambda=0$ to the fully interacting ground state at $\\lambda=1$, keeping the same electron density $\\rho$ along the path; the Hartree energy $U[\\rho]$ is fixed along the path.",
+    "units_conventions_zh": "耦合参数 $\\lambda$ 无量纲，积分区间为 $[0,1]$；$W_\\lambda$、$E_{xc}$、$E_x$、$E_c$、$U[\\rho]$ 和电子–电子排斥期望采用 coherent SI 或 Hartree 实标量能量约定。参考路径从 $\\lambda=0$ 的非相互作用 Kohn–Sham 基态到 $\\lambda=1$ 的全相互作用基态，所有路径态保持同一电子密度 $\\rho$；Hartree 能 $U[\\rho]$ 沿路径固定。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "namespace": "ChemLean.ACHYB",
+  "primary_declaration": "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+  "protocol_version": "1",
+  "provisional_definitions": [
+    {
+      "name": "ChemLean.ACHYB.AdiabaticConnectionPath",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `AdiabaticConnectionPath`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `AdiabaticConnectionPath`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.energyAt",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `energyAt`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `energyAt`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.couplingEE",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `couplingEE`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `couplingEE`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.W",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `W`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `W`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.xcEnergy",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `xcEnergy`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `xcEnergy`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.exactExchange",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `exactExchange`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `exactExchange`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.correlationEnergy",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `correlationEnergy`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `correlationEnergy`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.correlationIntegrand",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `correlationIntegrand`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `correlationIntegrand`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.ksState",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `ksState`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `ksState`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.fullyInteractingState",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `fullyInteractingState`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `fullyInteractingState`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    },
+    {
+      "name": "ChemLean.ACHYB.linearWitness",
+      "reason_en": "The kernel does not provide the adiabatic-connection-specific definition `linearWitness`; this local definition carries the Theory Card path, expectation, or integral interface.",
+      "reason_zh": "kernel 未提供绝热连接专用定义 `linearWitness`；该本地定义承载理论卡的路径、期望值或积分接口。"
+    }
+  ],
+  "relation_relevant_results": [
+    "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+    "ChemLean.ACHYB.correlationEnergy_eq_integral_W_sub_exactExchange",
+    "ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange",
+    "ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero",
+    "ChemLean.ACHYB.main"
+  ],
+  "self_check": {
+    "command": "bash build.sh Definitions && bash build.sh Proofs.Core && bash build.sh Proofs.Witness && bash build.sh Proofs && bash build.sh Statements && bash build.sh Theory",
+    "commands": [
+      "bash build.sh Definitions",
+      "bash build.sh Proofs.Core",
+      "bash build.sh Proofs.Witness",
+      "bash build.sh Proofs",
+      "bash build.sh Statements",
+      "bash build.sh Theory"
+    ],
+    "log_en": "Every module compiles successfully to `.olean` files; `#print axioms` in `Theory.lean` reports only `propext`, `Classical.choice`, and `Quot.sound` for the primary theorem, `main`, exchange decomposition, equivalence characterization, and witness theorem.",
+    "log_zh": "各模块均成功编译生成 `.olean`；`Theory.lean` 的 `#print axioms` 对主定理、`main`、交换分解、等价刻画与见证定理均只输出 `propext`、`Classical.choice`、`Quot.sound`。",
+    "status": "passed"
+  },
+  "solver": {
+    "affiliation": null,
+    "display_name": "lovelytoady",
+    "github_login": "lovelytoady",
+    "github_url": "https://github.com/lovelytoady",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "toady",
+    "visibility": "public"
+  },
+  "statement_hash": "7b6e6214e3683b9b8ed6d08be08e1c2021f7faadeb394b0481320e9316f4f690",
+  "theory_no": "TH-000227",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

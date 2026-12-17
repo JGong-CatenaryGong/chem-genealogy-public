@@ -1,0 +1,157 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡要求每个 $\\lambda\\in[0,1]$ 满足 v-representability 且密度固定路径上存在基态；工件将这些条件编码为 `AdiabaticConnectionPath` 的 `externalPotential`、`groundState`、`groundState_admissible`、`density_fixed` 与 `groundState_minimizes` 字段，不证明任意密度 $\\rho$ 的 v-representability 或基态存在性。",
+      "description_en": "The Theory Card requires v-representability for every $\\lambda\\in[0,1]$ and ground states along the density-fixed path; the artifact encodes these conditions as the `externalPotential`, `groundState`, `groundState_admissible`, `density_fixed`, and `groundState_minimizes` fields of `AdiabaticConnectionPath`, without proving v-representability or ground-state existence for an arbitrary density $\\rho$.",
+      "affected_results": [
+        "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "ChemLean.ACHYB.adiabaticConnectionPath_unpack",
+        "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+        "ChemLean.ACHYB.main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "$W_\\lambda$ 在 $[0,1]$ 上的可积性作为显式字段 `integrability_W` 假设，而不是从哈密顿量正则性或波函数正则性推出；主积分恒等式仅在满足该字段的路径上成立。",
+      "description_en": "Integrability of $W_\\lambda$ on $[0,1]$ is assumed as the explicit field `integrability_W` rather than derived from Hamiltonian or wavefunction regularity; the main integral identity holds only for paths satisfying this field.",
+      "affected_results": [
+        "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "ChemLean.ACHYB.xcEnergy",
+        "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+        "ChemLean.ACHYB.integral_correlationIntegrand_eq_sub"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "多体 Hilbert 空间、费米子反对称性和 $\\hat T,\\hat V_{ee},\\hat V_{\\mathrm{ext}}^\\lambda$ 算符期望被抽象为状态集、密度映射和实值期望函数；这是承载理论卡公式的最小接口，不构造具体量子多体系统。",
+      "description_en": "The many-body Hilbert space, fermionic antisymmetry, and operator expectations of $\\hat T,\\hat V_{ee},\\hat V_{\\mathrm{ext}}^\\lambda$ are abstracted into a state type, density map, and real-valued expectation functions; this is the minimal interface carrying the Theory Card formula, not a construction of a concrete quantum many-body system.",
+      "affected_results": [
+        "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "ChemLean.ACHYB.energyAt",
+        "ChemLean.ACHYB.couplingEE",
+        "ChemLean.ACHYB.main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "所有能量以实数标量表示（coherent SI 或 Hartree），$\\lambda$ 无量纲；主公式不使用依赖类型量纲，单位约定由 `QuantityConvention` 仅作记录。",
+      "description_en": "All energies are represented as real scalars (coherent SI or Hartree) and $\\lambda$ is dimensionless; the main formula does not use dependently typed dimensions, and the unit convention is recorded only through `QuantityConvention`.",
+      "affected_results": [
+        "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "ChemLean.ACHYB.W",
+        "ChemLean.ACHYB.xcEnergy"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "工件仅形式化理论卡陈述的精确路径积分与端点减法恒等式，不提供显式关联泛函，也不证明任意杂化插值或近似泛函满足精确路径/端点条件；这些内容按理论卡属于范围外。",
+      "description_en": "The artifact formalizes only the exact path-integral and endpoint-subtraction identities stated in the Theory Card; it does not provide an explicit correlation functional or justify arbitrary hybrid interpolations or the exact path/endpoint conditions for approximate functionals, which the card explicitly places outside scope.",
+      "affected_results": [
+        "ChemLean.ACHYB.correlationEnergy",
+        "ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange",
+        "ChemLean.ACHYB.main"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+    "kind": "substantive",
+    "assumptions_zh": [
+      "`P : AdiabaticConnectionPath` 给出 $\\lambda\\in[0,1]$ 上的密度固定容许基态路径，并满足 `P.integrability_W`（`A1`、`A2`）。",
+      "多体算符期望通过抽象接口 `kineticExpectation`、`eeInteractionExpectation`、`externalPotential` 与 `admissible` 表示（`A3`）。",
+      "$\\lambda$ 无量纲，能量量使用 coherent SI 或 Hartree 实标量约定，$U[\\rho]$ 沿路径固定（`A4`）。"
+    ],
+    "assumptions_en": [
+      "`P : AdiabaticConnectionPath` supplies a density-fixed admissible ground-state path for $\\lambda\\in[0,1]$ and satisfies `P.integrability_W` (`A1`, `A2`).",
+      "Many-body operator expectations are represented through the abstract interface `kineticExpectation`, `eeInteractionExpectation`, `externalPotential`, and `admissible` (`A3`).",
+      "$\\lambda$ is dimensionless, energies use coherent SI or Hartree real-scalar conventions, and $U[\\rho]$ is fixed along the path (`A4`)."
+    ],
+    "summary_zh": "对任意满足显式路径与可积性字段的 `AdiabaticConnectionPath`，`correlationEnergy P` 等于 $\\int_0^1(\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-\\langle\\Psi_0|\\hat V_{ee}|\\Psi_0\\rangle)\\,d\\lambda$；证明通过区间积分线性消去固定 Hartree 能，而非定义展开。",
+    "summary_en": "For every `AdiabaticConnectionPath` satisfying the explicit path and integrability fields, `correlationEnergy P` equals $\\int_0^1(\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-\\langle\\Psi_0|\\hat V_{ee}|\\Psi_0\\rangle)\\,d\\lambda$; the proof removes the fixed Hartree energy using interval-integral linearity rather than definitional unfolding."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对 $0\\le\\lambda\\le1$，$\\Psi_\\lambda$ 是 $\\hat H^\\lambda=\\hat T+\\lambda\\hat V_{ee}+\\hat V_{\\mathrm{ext}}^\\lambda$ 的基态，且每个 $\\Psi_\\lambda$ 产生相同密度 $\\rho$。",
+      "card_statement_en": "For $0\\le\\lambda\\le1$, $\\Psi_\\lambda$ is a ground state of $\\hat H^\\lambda=\\hat T+\\lambda\\hat V_{ee}+\\hat V_{\\mathrm{ext}}^\\lambda$, and every $\\Psi_\\lambda$ yields the same density $\\rho$.",
+      "lean_declaration": "ChemLean.ACHYB.AdiabaticConnectionPath",
+      "mapping_zh": "结构字段 `groundState : ℝ → State`、`externalPotential : ℝ → State → ℝ`、`groundState_minimizes`、`density_fixed` 与 `groundState_admissible` 显式编码该密度固定基态路径。",
+      "mapping_en": "The structure fields `groundState : ℝ → State`, `externalPotential : ℝ → State → ℝ`, `groundState_minimizes`, `density_fixed`, and `groundState_admissible` explicitly encode this density-fixed ground-state path."
+    },
+    {
+      "card_statement_zh": "定义 $W_\\lambda=\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-U[\\rho]$。",
+      "card_statement_en": "Define $W_\\lambda=\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-U[\\rho]$.",
+      "lean_declaration": "ChemLean.ACHYB.W",
+      "mapping_zh": "`couplingEE P lam` 表示 $\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle$，`W P lam = couplingEE P lam - P.hartreeEnergy`，其中 `P.hartreeEnergy` 是固定的 $U[\\rho]$。",
+      "mapping_en": "`couplingEE P lam` represents $\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle$, and `W P lam = couplingEE P lam - P.hartreeEnergy`, where `P.hartreeEnergy` is the fixed $U[\\rho]$."
+    },
+    {
+      "card_statement_zh": "精确交换相关能为 $E_{xc}=\\int_0^1 W_\\lambda\\,d\\lambda$，精确交换能为 $E_x=W_0$。",
+      "card_statement_en": "The exact exchange–correlation energy is $E_{xc}=\\int_0^1 W_\\lambda\\,d\\lambda$, and the exact exchange energy is $E_x=W_0$.",
+      "lean_declaration": "ChemLean.ACHYB.xcEnergy",
+      "mapping_zh": "`xcEnergy P = ∫ lam in (0:ℝ)..1, W P lam`，`exactExchange P = W P 0`；`correlationEnergy P = xcEnergy P - exactExchange P` 编码 $E_c=E_{xc}-E_x$。",
+      "mapping_en": "`xcEnergy P = ∫ lam in (0:ℝ)..1, W P lam` and `exactExchange P = W P 0`; `correlationEnergy P = xcEnergy P - exactExchange P` encodes $E_c=E_{xc}-E_x$."
+    },
+    {
+      "card_statement_zh": "因此 $E_c=E_{xc}-E_x=\\int_0^1[\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-\\langle\\Psi_0|\\hat V_{ee}|\\Psi_0\\rangle]d\\lambda$。",
+      "card_statement_en": "Therefore $E_c=E_{xc}-E_x=\\int_0^1[\\langle\\Psi_\\lambda|\\hat V_{ee}|\\Psi_\\lambda\\rangle-\\langle\\Psi_0|\\hat V_{ee}|\\Psi_0\\rangle]d\\lambda$.",
+      "lean_declaration": "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+      "mapping_zh": "主定理 `correlationEnergy_eq_integral_ee_sub_zeroCoupling` 精确给出该等式；`correlationEnergy_eq_integral_W_sub_exactExchange` 给出等价的 $\\int_0^1(W_\\lambda-W_0)d\\lambda$ 形式。",
+      "mapping_en": "The primary theorem `correlationEnergy_eq_integral_ee_sub_zeroCoupling` states exactly this equality; `correlationEnergy_eq_integral_W_sub_exactExchange` gives the equivalent $\\int_0^1(W_\\lambda-W_0)d\\lambda$ form."
+    },
+    {
+      "card_statement_zh": "$\\Psi_0$ 是非相互作用 Kohn–Sham 基态，$\\Psi_1$ 是全相互作用基态。",
+      "card_statement_en": "$\\Psi_0$ is the noninteracting Kohn–Sham ground state and $\\Psi_1$ is the fully interacting ground state.",
+      "lean_declaration": "ChemLean.ACHYB.ksState",
+      "mapping_zh": "`ksState P = P.groundState 0` 与 `fullyInteractingState P = P.groundState 1` 分别标识两个端点；端点本身由 `P.groundState` 在 $\\lambda=0,1$ 处给出。",
+      "mapping_en": "`ksState P = P.groundState 0` and `fullyInteractingState P = P.groundState 1` name the two endpoints; both are given by `P.groundState` at $\\lambda=0,1$."
+    },
+    {
+      "card_statement_zh": "这些恒等式要求每个 $\\lambda$ 下 $v$-representability、密度固定路径上的基态存在与 $W_\\lambda$ 可积；它们不给出显式关联泛函，也不证明任意杂化插值合理，近似泛函不必满足精确路径或端点条件。",
+      "card_statement_en": "These identities require $v$-representability for every $\\lambda$, ground states along the density-fixed path, and integrability of $W_\\lambda$; they do not supply an explicit correlation functional or justify arbitrary hybrid interpolation, and approximate functionals need not satisfy the exact path or endpoint conditions.",
+      "lean_declaration": "ChemLean.ACHYB.adiabaticConnectionPath_unpack",
+      "mapping_zh": "`adiabaticConnectionPath_unpack` 解包路径的可容许性、密度固定、基态极小性与可积性字段；`report.premise_gaps` 记录 v-representability/存在性/算符抽象的条件性，显式关联泛函与杂化插值不在本工件结论中。",
+      "mapping_en": "`adiabaticConnectionPath_unpack` unpacks admissibility, density-fixing, ground-state minimality, and integrability fields; `report.premise_gaps` records the conditional v-representability/existence/operator-abstraction assumptions, while explicit correlation functionals and hybrid interpolations are outside the artifact claims."
+    },
+    {
+      "card_statement_zh": "关联部分通过减去零耦合精确交换项 $E_x=W_0$ 分离，不能与完整交换相关积分 $E_{xc}$ 混为一谈。",
+      "card_statement_en": "The correlation part is isolated by subtracting the zero-coupling exact exchange $E_x=W_0$, and must not be conflated with the full exchange–correlation integral $E_{xc}$.",
+      "lean_declaration": "ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero",
+      "mapping_zh": "`xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero` 证明 $E_{xc}=E_c\\iff E_x=0$，`xcEnergy_ne_correlationEnergy_of_exactExchange_ne_zero` 给出 $E_x\\ne0$ 时二者不同的结论。",
+      "mapping_en": "`xcEnergy_eq_correlationEnergy_iff_exactExchange_eq_zero` proves $E_{xc}=E_c\\iff E_x=0$, and `xcEnergy_ne_correlationEnergy_of_exactExchange_ne_zero` concludes that they differ when $E_x\\ne0$."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ChemLean.ACHYB.linearWitness_values",
+      "kind": "concrete_witness",
+      "detail_zh": "构造 `linearWitness : AdiabaticConnectionPath`，其 $W_\\lambda=2+2\\lambda$、$E_{xc}=3$、$E_x=2$、$E_c=1$；所有字段被显式证明，包括基态极小性与 $W_\\lambda$ 区间可积性，故主恒等式在非空、非退化实例上成立。",
+      "detail_en": "Constructs `linearWitness : AdiabaticConnectionPath` with $W_\\lambda=2+2\\lambda$, $E_{xc}=3$, $E_x=2$, and $E_c=1$; every field, including ground-state minimality and interval integrability of $W_\\lambda$, is proved explicitly, so the main identity holds on a nonempty, nondegenerate instance."
+    },
+    {
+      "check": "ChemLean.ACHYB.linearWitness_xcEnergy_ne_correlationEnergy",
+      "kind": "separation_witness",
+      "detail_zh": "同一见证中 $E_{xc}=3\\ne1=E_c$ 且 $E_x=2\\ne0$，直接验证完整交换相关积分不同于关联积分，对应 $W_0\\ne0$ 的分离方向。",
+      "detail_en": "In the same witness $E_{xc}=3\\ne1=E_c$ with $E_x=2\\ne0$, directly verifying that the full exchange–correlation integral differs from the correlation integral in the $W_0\\ne0$ separation branch."
+    },
+    {
+      "check": "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+      "kind": "non_definitional_proof",
+      "detail_zh": "主定理证明实际调用 `W_sub_W_zero` 与 `intervalIntegral.integral_sub`，把 $\\int W$ 减去常数 $W_0$ 化为电子排斥期望差的积分；不是 `rfl` 或纯定义展开。",
+      "detail_en": "The primary proof actually invokes `W_sub_W_zero` and `intervalIntegral.integral_sub`, converting $\\int W$ minus the constant $W_0$ into the integral of the electron-repulsion difference; it is not `rfl` or pure definitional unfolding."
+    },
+    {
+      "check": "ChemLean.ACHYB.main",
+      "kind": "assembled_instance",
+      "detail_zh": "`main` 合并主积分公式、$W$ 差形式及 $E_{xc}=E_c+E_x$ 分解；在 `linearWitness` 上三者分别给出一致的数值 $1$、$1$ 与 $3=1+2$，非空真。",
+      "detail_en": "`main` bundles the primary integral formula, the $W$-difference form, and the $E_{xc}=E_c+E_x$ decomposition; on `linearWitness` they evaluate consistently to $1$, $1$, and $3=1+2$, so the conjunction is non-vacuous."
+    }
+  ],
+  "kernel_gaps": []
+}
