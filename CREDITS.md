@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `47237d791e7c41ace6e41f72c6b5fea2ff5453bb`
-- Generated from commit date: `2026-12-18T04:14:28+08:00`
+- Source commit: `7dd63ad57991ab63301e2ecf959028889cd65345`
+- Generated from commit date: `2026-12-18T04:15:20+08:00`
 - Theories: 294
 - Accepted submissions: 248
-- Accepted relation packages: 142
+- Accepted relation packages: 143
 
 ## Trust and verification
 
@@ -2758,6 +2758,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_b5f8a619ce2dbcaf12b55dd9` | `TH-000231` ↔ `TH-000232` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_45f43750a03dc6b14b5e4cc3` | `TH-000232` ↔ `TH-000035` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_58c67906cebd56a6853eb0fc` | `TH-000233` ↔ `TH-000097` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+| `sub_66e4ab318e04771ac77b7ed7` | `TH-000233` ↔ `TH-000239` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_b0972613410f562b9c1e20c5` | `TH-000234` ↔ `TH-000010` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_cd3c3f28feed3277eddd7074` | `TH-000234` ↔ `TH-000098` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_13a70bc524ee190889350bba` | `TH-000234` ↔ `TH-000235` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
