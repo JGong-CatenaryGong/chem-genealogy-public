@@ -1,0 +1,887 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom axioms, `native_decide`, and `unsafe` are forbidden. `#print axioms` was run on the main summary, geometric mean, Poisson thinning, exponential integral, hazard ordering, and all concrete witnesses.",
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义公理、`native_decide` 与 `unsafe`。已用 `#print axioms` 审计主摘要、几何均值、Poisson 稀释、指数积分、风险率序以及全部具体见证。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "AIEDYN.pdia_pos",
+      "AIEDYN.pdia_lt_one",
+      "AIEDYN.passageProb_lt_one",
+      "AIEDYN.survivalAfter_pos",
+      "AIEDYN.survivalAfter_lt_one",
+      "AIEDYN.cumulativePassage_pos",
+      "AIEDYN.cumulativePassage_lt_one",
+      "AIEDYN.cumulativePassage_nonneg",
+      "AIEDYN.firstPassageMass_pos",
+      "AIEDYN.meanAttempts_pos",
+      "AIEDYN.meanFirstPassageTime_eq_inv",
+      "AIEDYN.meanFirstPassageTime_pos",
+      "AIEDYN.survivalTime_zero",
+      "AIEDYN.survivalTime_pos",
+      "AIEDYN.survivalTime_lt_one",
+      "AIEDYN.log_two_pos",
+      "AIEDYN.pdia_log_two",
+      "AIEDYN.passageProb_log_two",
+      "AIEDYN.meanAttempts_log_two",
+      "AIEDYN.funnelHazard_one_log_two",
+      "AIEDYN.funnelHazard_two_log_two",
+      "AIEDYN.meanFirstPassageTime_two_log_two",
+      "AIEDYN.witness_hazard_order",
+      "AIEDYN.survivalAfter_log_two_three",
+      "AIEDYN.cumulativePassage_log_two_three",
+      "AIEDYN.witness_gammaOf_value",
+      "AIEDYN.witness_gammaOf_pos",
+      "AIEDYN.witness_poissonNoPassage_zero",
+      "AIEDYN.witness_survivalTime_integral"
+    ],
+    "definitions": [
+      "AIEDYN.dimensionlessUnit",
+      "AIEDYN.inverseSecondUnit",
+      "AIEDYN.attemptRateConvention",
+      "AIEDYN.exponentConvention",
+      "AIEDYN.passageProbConvention",
+      "AIEDYN.survivalAfterConvention",
+      "AIEDYN.hazardConvention",
+      "AIEDYN.survivalTimeConvention",
+      "AIEDYN.meanTimeConvention",
+      "AIEDYN.gammaOf",
+      "AIEDYN.pdia",
+      "AIEDYN.passageProb",
+      "AIEDYN.survivalAfter",
+      "AIEDYN.cumulativePassage",
+      "AIEDYN.firstPassageMass",
+      "AIEDYN.meanAttempts",
+      "AIEDYN.funnelHazard",
+      "AIEDYN.survivalTime",
+      "AIEDYN.meanFirstPassageTime",
+      "AIEDYN.poissonAttemptWeight",
+      "AIEDYN.poissonNoPassage"
+    ],
+    "main_theorems": [
+      "AIEDYN.gammaOf_pos",
+      "AIEDYN.passageProb_pos",
+      "AIEDYN.survivalAfter_eq_exp",
+      "AIEDYN.cumulativePassage_eq_exp",
+      "AIEDYN.firstPassageMass_hasSum_one",
+      "AIEDYN.meanAttempts_eq_inv",
+      "AIEDYN.funnelHazard_eq_exp",
+      "AIEDYN.funnelHazard_pos",
+      "AIEDYN.funnelHazard_strictMono_nu",
+      "AIEDYN.hazard_agg_lt_sol",
+      "AIEDYN.survivalTime_hasDerivAt",
+      "AIEDYN.survivalTime_integral_eq_meanFirstPassageTime",
+      "AIEDYN.poissonNoPassage_eq_survivalTime",
+      "AIEDYN.funnel_model_summary"
+    ],
+    "nontriviality_checks": [
+      "AIEDYN.witness_gammaOf_value",
+      "AIEDYN.witness_gammaOf_pos",
+      "AIEDYN.pdia_log_two",
+      "AIEDYN.meanAttempts_log_two",
+      "AIEDYN.witness_hazard_order",
+      "AIEDYN.survivalAfter_log_two_three",
+      "AIEDYN.cumulativePassage_log_two_three",
+      "AIEDYN.witness_poissonNoPassage_zero",
+      "AIEDYN.witness_survivalTime_integral",
+      "AIEDYN.meanAttempts_eq_inv",
+      "AIEDYN.survivalTime_integral_eq_meanFirstPassageTime",
+      "AIEDYN.poissonNoPassage_eq_survivalTime",
+      "AIEDYN.funnel_model_summary"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "Attempt times form a homogeneous Poisson process of rate `ν : ℝ` with `0 < ν`, in inverse-time units. The number of attempts `K_t` during time `t` has the Poisson law of mean `ν*t`, used by `poissonAttemptWeight` and `poissonNoPassage`.",
+        "statement_zh": "尝试时刻构成速率 `ν : ℝ` 满足 `0 < ν` 的齐次 Poisson 过程；`ν` 采用倒数时间单位。时间 `t` 内尝试次数 `K_t` 服从均值 `ν*t` 的 Poisson 律，用于 `poissonAttemptWeight` 与 `poissonNoPassage`。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "Outcomes of attempts are independent and identically distributed, and independent of the attempt times; each attempt succeeds with the selected funnel-passage probability `p`, so the no-passage probability after `n` attempts is `P_dia^n` and the probability that the first success occurs exactly on attempt `n+1` is `P_dia^n * p`.",
+        "statement_zh": "各次尝试的结果独立同分布，且独立于尝试时刻；每次尝试以选定漏斗通过概率 `p` 成功，因此前 `n` 次未通过的概率为 `P_dia^n`，首次成功恰好发生在第 `n+1` 次的概率为 `P_dia^n * p`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "In the linear two-state Landau–Zener setting, `alpha : ℝ` represents the sweep rate `α = d(E₁ - E₂)/dt` of the diabatic energy difference at the crossing, with `|alpha| > 0`. This artifact treats `alpha` as an explicit real parameter and does not separately represent `E₁` and `E₂`.",
+        "statement_zh": "在线性二态 Landau–Zener 设定中，`alpha : ℝ` 表示交叉处透热能量差的扫描速率 `α = d(E₁ - E₂)/dt`，且 `|alpha| > 0`。本工件把 `alpha` 作为显式实数参数，不单独表示 `E₁` 与 `E₂`。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "The electronic coupling satisfies `V ≠ 0`, and the reduced Planck constant satisfies `ħ > 0` (Lean parameter `hbar`).",
+        "statement_zh": "电子耦合满足 `V ≠ 0`，约化 Planck 常数满足 `ħ > 0`（Lean 参数 `hbar`）。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "`γ` is defined by the linear two-state Landau–Zener formula `γ = 2π V²/(ħ|α|)`; under A3–A4, `γ > 0`.",
+        "statement_zh": "`γ` 由线性二态 Landau–Zener 公式 `γ = 2π V²/(ħ|α|)` 定义；在 A3–A4 下 `γ > 0`。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "The reference-diabatic probability per attempt is `P_dia = exp(-γ)`; the selected funnel-passage probability is `p = 1 - P_dia = 1 - exp(-γ)`, and `0 < p < 1` for `γ > 0`.",
+        "statement_zh": "每次尝试处于参考透热通道的概率为 `P_dia = exp(-γ)`；选定漏斗通过概率为 `p = 1 - P_dia = 1 - exp(-γ)`，且在 `γ > 0` 时 `0 < p < 1`。"
+      },
+      {
+        "id": "A7",
+        "source": "card",
+        "statement_en": "The model is a population-level memoryless independent-attempt model: it excludes coherent multiple crossings, memory, non-Poisson or regularly spaced attempt times, outcome correlations, and dephasing; the artifact does not assume that aggregation necessarily reduces `ν` or controls `γ`.",
+        "statement_zh": "模型是布居层面的无记忆独立尝试模型：排除相干多次穿越、记忆、非 Poisson 或等间隔尝试时刻、结果相关性、退相干；本工件不假设聚集必然降低 `ν` 或控制 `γ`。"
+      },
+      {
+        "id": "A8",
+        "source": "card",
+        "statement_en": "The mean number of attempts counts the successful attempt: `N = n+1` has probability `P_dia^n p`, hence `E[N] = 1/p`; the mean first-passage time is defined as `τ_f = 1/k_f` and proved equal to `∫₀^∞ S(t) dt`.",
+        "statement_zh": "平均尝试次数按包含成功尝试的几何计数约定：`N = n+1` 的概率为 `P_dia^n p`，故 `E[N] = 1/p`；平均首次通过时间按 `τ_f = 1/k_f` 定义并证明等于 `∫₀^∞ S(t) dt`。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "AIEDYN.dimensionlessUnit",
+        "role_en": "Reuses the kernel dimensionless unit record for probabilities, survival functions, and the Landau–Zener exponent $\\gamma$.",
+        "role_zh": "复用 kernel 的无量纲单位记录，用于概率、生存函数与 Landau–Zener 指数 $\\gamma$。",
+        "signature": "ChemLean.Kernel.SIUnit ChemLean.Kernel.Dimension.dimensionless := ⟨\"1\", 1, by norm_num⟩",
+        "units_en": "1 (`toSI = 1`).",
+        "units_zh": "1（`toSI = 1`）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "AIEDYN.inverseSecondUnit",
+        "role_en": "Reuses the kernel hertz record for $\\mathrm{s}^{-1}$, used for the attempt rate $\\nu$ and the effective hazard $k_f$.",
+        "role_zh": "复用 kernel 的 hertz 单位记录表示 $\\mathrm{s}^{-1}$，用于尝试速率 $\\nu$ 与有效风险率 $k_f$。",
+        "signature": "ChemLean.Kernel.SIUnit ChemLean.Kernel.Dimension.frequency := ChemLean.Kernel.SIUnit.hertz",
+        "units_en": "$\\mathrm{s}^{-1}$ (`toSI = 1`).",
+        "units_zh": "$\\mathrm{s}^{-1}$（`toSI = 1`）。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "AIEDYN.attemptRateConvention",
+        "role_en": "Records the symbol, unit, and reference condition of the attempt rate $\\nu$.",
+        "role_zh": "记录尝试速率 $\\nu$ 的符号、单位与参考条件。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `ν`; unit $\\mathrm{s}^{-1}$; reference is the homogeneous Poisson attempt process of rate $\\nu>0$ on the time axis.",
+        "units_zh": "符号 `ν`；单位 $\\mathrm{s}^{-1}$；参考为时间轴上速率 $\\nu>0$ 的齐次 Poisson 尝试过程。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "name": "AIEDYN.exponentConvention",
+        "role_en": "Records the symbol, dimensionless unit, and reference formula of the Landau–Zener exponent $\\gamma$.",
+        "role_zh": "记录 Landau–Zener 指数 $\\gamma$ 的符号、无量纲单位与参考公式。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `γ`; dimensionless; reference is the linear two-state Landau–Zener formula $\\gamma=2\\pi V^2/(\\hbar|\\alpha|)$.",
+        "units_zh": "符号 `γ`；无量纲；参考为线性二态 Landau–Zener 公式 $\\gamma=2\\pi V^2/(\\hbar|\\alpha|)$。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "name": "AIEDYN.passageProbConvention",
+        "role_en": "Records the symbol, unit, and reference condition of the per-attempt selected funnel-passage probability $p$.",
+        "role_zh": "记录每次尝试的选定漏斗通过概率 $p$ 的符号、单位与参考条件。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `p`; dimensionless; reference is the probability of the selected passage outcome in each iid attempt.",
+        "units_zh": "符号 `p`；无量纲；参考为独立同分布的每次尝试中选定通过结果的概率。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "name": "AIEDYN.survivalAfterConvention",
+        "role_en": "Records the symbol, unit, and initial-value reference of the discrete survival probability $S_n$.",
+        "role_zh": "记录离散生存概率 $S_n$ 的符号、单位与初值参考。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `S_n`; dimensionless; reference is the no-passage probability after $n$ independent attempts, with $S_0=1$.",
+        "units_zh": "符号 `S_n`；无量纲；参考为 $n$ 次独立尝试后未通过的概率，初始 $S_0=1$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "AIEDYN.hazardConvention",
+        "role_en": "Records the symbol, unit, and reference formula of the effective funnel hazard $k_f$.",
+        "role_zh": "记录有效漏斗风险率 $k_f$ 的符号、单位与参考公式。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `k_f`; unit $\\mathrm{s}^{-1}$; reference is the effective first-passage hazard from Poisson thinning, $k_f=\\nu p$.",
+        "units_zh": "符号 `k_f`；单位 $\\mathrm{s}^{-1}$；参考为 Poisson 稀释得到的有效首次通过风险率 $k_f=\\nu p$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6"
+        ],
+        "name": "AIEDYN.survivalTimeConvention",
+        "role_en": "Records the symbol, unit, and initial-value reference of the continuous-time survival function $S(t)$.",
+        "role_zh": "记录连续时间生存函数 $S(t)$ 的符号、单位与初值参考。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `S(t)`; dimensionless; reference is the population-level no-passage probability, with time in $\\mathrm{s}$ and $S(0)=1$.",
+        "units_zh": "符号 `S(t)`；无量纲；参考为布居层面的未通过概率，时间以 $\\mathrm{s}$ 计且 $S(0)=1$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "AIEDYN.meanTimeConvention",
+        "role_en": "Records the symbol, unit, and reference of the mean first-passage time $\\tau_f$.",
+        "role_zh": "记录平均首次通过时间 $\\tau_f$ 的符号、单位与参考。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `τ_f`; unit $\\mathrm{s}$; reference is the mean first-passage time of the effective exponential survival law.",
+        "units_zh": "符号 `τ_f`；单位 $\\mathrm{s}$；参考为有效指数生存律的平均首次通过时间。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "name": "AIEDYN.gammaOf",
+        "role_en": "Defines the linear two-state Landau–Zener exponent $\\gamma=2\\pi V^2/(\\hbar|\\alpha|)$, where $\\alpha=d(E_1-E_2)/dt$ is the sweep rate of the diabatic energy difference at the crossing.",
+        "role_zh": "定义线性二态 Landau–Zener 指数 $\\gamma=2\\pi V^2/(\\hbar|\\alpha|)$，其中 $\\alpha=d(E_1-E_2)/dt$ 是交叉处透热能量差的扫描速率。",
+        "signature": "(V hbar alpha : ℝ) : ℝ := 2 * Real.pi * V ^ 2 / (hbar * |alpha|)",
+        "units_en": "$\\gamma$ is dimensionless; $V$ has energy units and $\\hbar|\\alpha|$ has energy units, so the ratio is dimensionless.",
+        "units_zh": "$\\gamma$ 无量纲；$V$ 为能量单位而 $\\hbar|\\alpha|$ 为能量单位，因此比值无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "AIEDYN.pdia",
+        "role_en": "Defines the reference-diabatic probability per attempt $P_{\\mathrm{dia}}=e^{-\\gamma}$.",
+        "role_zh": "定义每次尝试处于参考透热通道的概率 $P_{dia}=e^{-\\gamma}$。",
+        "signature": "(gamma : ℝ) : ℝ := Real.exp (-gamma)",
+        "units_en": "Dimensionless; reference is the reference-diabatic outcome of a single attempt.",
+        "units_zh": "无量纲；参考为单次尝试的参考透热结果。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "AIEDYN.passageProb",
+        "role_en": "Defines the selected funnel-passage probability $p=1-e^{-\\gamma}$.",
+        "role_zh": "定义选定的漏斗通过概率 $p=1-e^{-\\gamma}$。",
+        "signature": "(gamma : ℝ) : ℝ := 1 - pdia gamma",
+        "units_en": "Dimensionless; reference is the selected passage outcome per attempt.",
+        "units_zh": "无量纲；参考为每次尝试的选定通过结果。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "name": "AIEDYN.survivalAfter",
+        "role_en": "Defines the no-passage survival probability after $n$ independent attempts, $S_n=P_{\\mathrm{dia}}^n$.",
+        "role_zh": "定义经过 $n$ 次独立尝试后的未通过生存概率 $S_n=P_{dia}^n$。",
+        "signature": "(gamma : ℝ) (n : ℕ) : ℝ := (pdia gamma) ^ n",
+        "units_en": "Dimensionless; reference is the discrete attempt count of $n$ independent attempts.",
+        "units_zh": "无量纲；参考为 $n$ 次独立尝试的离散尝试计数。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "name": "AIEDYN.cumulativePassage",
+        "role_en": "Defines the cumulative passage probability after $n$ attempts, $1-S_n$.",
+        "role_zh": "定义经过 $n$ 次尝试后的累计通过概率 $1-S_n$。",
+        "signature": "(gamma : ℝ) (n : ℕ) : ℝ := 1 - survivalAfter gamma n",
+        "units_en": "Dimensionless; reference is the union of passage events over $n$ independent attempts.",
+        "units_zh": "无量纲；参考为 $n$ 次独立尝试的通过事件并集。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6",
+          "A8"
+        ],
+        "name": "AIEDYN.firstPassageMass",
+        "role_en": "Defines the probability mass that the first selected passage occurs exactly on attempt $n+1$, $P_{\\mathrm{dia}}^n p$ ($n$ failures followed by success).",
+        "role_zh": "定义首次选定通过恰发生在第 $n+1$ 次尝试的概率质量 $P_{dia}^n p$（前 $n$ 次失败、第 $n+1$ 次成功）。",
+        "signature": "(gamma : ℝ) (n : ℕ) : ℝ := survivalAfter gamma n * passageProb gamma",
+        "units_en": "Dimensionless; reference is the geometric attempt count that includes the successful attempt.",
+        "units_zh": "无量纲；参考为计数成功尝试的几何尝试数。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6",
+          "A8"
+        ],
+        "name": "AIEDYN.meanAttempts",
+        "role_en": "Defines the mean number of attempts to first passage, $\\sum_{n\\ge0}(n+1)P_{\\mathrm{dia}}^n p$; the sum is evaluated as $1/p$ by geometric-series theory.",
+        "role_zh": "定义首次通过的平均尝试次数 $\\sum_{n\\ge0}(n+1)P_{dia}^n p$；该和由几何级数理论计算为 $1/p$。",
+        "signature": "(gamma : ℝ) : ℝ := ∑' n : ℕ, ((n : ℝ) + 1) * firstPassageMass gamma n",
+        "units_en": "Dimensionless count; reference is the geometric attempt count including the successful attempt.",
+        "units_zh": "无量纲计数；参考为包含成功尝试的几何尝试数。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "AIEDYN.funnelHazard",
+        "role_en": "Defines the effective funnel hazard $k_f=\\nu p$.",
+        "role_zh": "定义有效漏斗风险率 $k_f=\\nu p$。",
+        "signature": "(nu gamma : ℝ) : ℝ := nu * passageProb gamma",
+        "units_en": "$\\mathrm{s}^{-1}$; reference is the effective first-passage hazard after Poisson thinning.",
+        "units_zh": "$\\mathrm{s}^{-1}$；参考为 Poisson 稀释后的有效首次通过风险率。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6"
+        ],
+        "name": "AIEDYN.survivalTime",
+        "role_en": "Defines the continuous-time survival function $S(t)=e^{-k_f t}$.",
+        "role_zh": "定义连续时间生存函数 $S(t)=e^{-k_f t}$。",
+        "signature": "(nu gamma t : ℝ) : ℝ := Real.exp (-(funnelHazard nu gamma) * t)",
+        "units_en": "Dimensionless; time $t$ is in $\\mathrm{s}$, with reference $S(0)=1$.",
+        "units_zh": "无量纲；时间 $t$ 以 $\\mathrm{s}$ 计，参考为 $S(0)=1$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "name": "AIEDYN.meanFirstPassageTime",
+        "role_en": "Defines the mean first-passage time $\\tau_f=1/k_f$.",
+        "role_zh": "定义平均首次通过时间 $\\tau_f=1/k_f$。",
+        "signature": "(nu gamma : ℝ) : ℝ := (funnelHazard nu gamma)⁻¹",
+        "units_en": "$\\mathrm{s}$; reference is the mean first-passage time of the effective exponential survival law.",
+        "units_zh": "$\\mathrm{s}$；参考为有效指数生存律的平均首次通过时间。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "AIEDYN.poissonAttemptWeight",
+        "role_en": "Defines the Poisson probability mass for $n$ attempts during time $t$, $e^{-\\nu t}(\\nu t)^n/n!$.",
+        "role_zh": "定义时间 $t$ 内尝试次数的 Poisson 概率质量 $e^{-\\nu t}(\\nu t)^n/n!$。",
+        "signature": "(nu t : ℝ) (n : ℕ) : ℝ := Real.exp (-(nu * t)) * (nu * t) ^ n / (n.factorial : ℝ)",
+        "units_en": "Dimensionless; time $t$ is in $\\mathrm{s}$ and rate $\\nu$ is in $\\mathrm{s}^{-1}$.",
+        "units_zh": "无量纲；时间 $t$ 以 $\\mathrm{s}$ 计，速率 $\\nu$ 以 $\\mathrm{s}^{-1}$ 计。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6"
+        ],
+        "name": "AIEDYN.poissonNoPassage",
+        "role_en": "Defines the no-passage probability from Poisson thinning: the Poisson average of $S_n$ over the number of attempts by time $t$.",
+        "role_zh": "定义 Poisson 稀释求和的未通过概率：按时间 $t$ 内尝试次数的 Poisson 律对 $S_n$ 平均。",
+        "signature": "(nu gamma t : ℝ) : ℝ := ∑' n : ℕ, poissonAttemptWeight nu t n * survivalAfter gamma n",
+        "units_en": "Dimensionless; time $t$ is in $\\mathrm{s}$ and rate $\\nu$ is in $\\mathrm{s}^{-1}$.",
+        "units_zh": "无量纲；时间 $t$ 以 $\\mathrm{s}$ 计，速率 $\\nu$ 以 $\\mathrm{s}^{-1}$ 计。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`hV : V ≠ 0` (A4).",
+          "`hhbar : 0 < hbar` (A4).",
+          "`halpha : |alpha| > 0` (A3)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hV : V ≠ 0`（A4）。",
+          "`hhbar : 0 < hbar`（A4）。",
+          "`halpha : |alpha| > 0`（A3）。"
+        ],
+        "name": "AIEDYN.gammaOf_pos",
+        "proof_type_en": "Theorem: writes $\\gamma=2\\pi V^2/(\\hbar|\\alpha|)$ as a quotient of positive factors; $V\\neq0$ gives $V^2>0$, $\\hbar>0$ and $|\\alpha|>0$ give a positive denominator, $2\\pi>0$, and positivity of division closes $\\gamma>0$.",
+        "proof_type_zh": "定理：把 $\\gamma=2\\pi V^2/(\\hbar|\\alpha|)$ 写成正因子之商；由 $V\\neq0$ 得 $V^2>0$，$\\hbar>0$ 与 $|\\alpha|>0$ 得分母为正，$2\\pi>0$，再用正数除法封闭性得到 $\\gamma>0$。",
+        "relation_relevant": true,
+        "signature": "∀ {V hbar alpha : ℝ}, V ≠ 0 → 0 < hbar → |alpha| > 0 → 0 < gammaOf V hbar alpha"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`hgamma : 0 < gamma` (A5–A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hgamma : 0 < gamma`（A5–A6）。"
+        ],
+        "name": "AIEDYN.passageProb_pos",
+        "proof_type_en": "Theorem: `passageProb gamma = 1 - exp(-gamma)`; $\\gamma>0$ gives $-\\gamma<0$, hence $e^{-\\gamma}<1$ and therefore $1-e^{-\\gamma}>0$.",
+        "proof_type_zh": "定理：`passageProb gamma = 1 - exp(-gamma)`；由 $\\gamma>0$ 得 $-\\gamma<0$，故 $e^{-\\gamma}<1$，从而 $1-e^{-\\gamma}>0$。",
+        "relation_relevant": true,
+        "signature": "∀ {gamma : ℝ}, 0 < gamma → 0 < passageProb gamma"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "No extra Lean hypothesis; `n : ℕ` is the attempt count (A2)."
+        ],
+        "explicit_assumptions_zh": [
+          "无额外 Lean 假设；`n : ℕ` 为尝试次数（A2）。"
+        ],
+        "name": "AIEDYN.survivalAfter_eq_exp",
+        "proof_type_en": "Theorem: rewrites $S_n=(e^{-\\gamma})^n$ with `Real.exp_nat_mul` as $e^{n(-\\gamma)}=e^{-n\\gamma}$ and finishes the exponent arithmetic by ring.",
+        "proof_type_zh": "定理：把 $S_n=(e^{-\\gamma})^n$ 用 `Real.exp_nat_mul` 改写为 $e^{n(-\\gamma)}=e^{-n\\gamma}$，再用环等式整理指数。",
+        "relation_relevant": true,
+        "signature": "∀ (gamma : ℝ) (n : ℕ), survivalAfter gamma n = Real.exp (-(n * gamma))"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "No extra Lean hypothesis; `n : ℕ` is the attempt count (A2)."
+        ],
+        "explicit_assumptions_zh": [
+          "无额外 Lean 假设；`n : ℕ` 为尝试次数（A2）。"
+        ],
+        "name": "AIEDYN.cumulativePassage_eq_exp",
+        "proof_type_en": "Theorem: combines the definition of `cumulativePassage` with `survivalAfter_eq_exp` to obtain the cumulative passage probability $1-e^{-n\\gamma}$.",
+        "proof_type_zh": "定理：由 `cumulativePassage` 定义与 `survivalAfter_eq_exp` 直接得到累计通过概率 $1-e^{-n\\gamma}$。",
+        "relation_relevant": true,
+        "signature": "∀ (gamma : ℝ) (n : ℕ), cumulativePassage gamma n = 1 - Real.exp (-(n * gamma))"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6",
+          "A8"
+        ],
+        "explicit_assumptions_en": [
+          "`hgamma : 0 < gamma` (A5–A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hgamma : 0 < gamma`（A5–A6）。"
+        ],
+        "name": "AIEDYN.firstPassageMass_hasSum_one",
+        "proof_type_en": "Theorem: $P_{\\mathrm{dia}}^n p$ are geometric masses with ratio $P_{\\mathrm{dia}}\\in[0,1)$; `hasSum_geometric_of_lt_one` together with $p=1-P_{\\mathrm{dia}}$ gives total mass $1$.",
+        "proof_type_zh": "定理：$P_{dia}^n p$ 是公比 $P_{dia}\\in[0,1)$ 的几何质量；用 `hasSum_geometric_of_lt_one` 与 $p=1-P_{dia}$ 得到总和为 $1$。",
+        "relation_relevant": true,
+        "signature": "∀ {gamma : ℝ}, 0 < gamma → HasSum (firstPassageMass gamma) 1"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A6",
+          "A8"
+        ],
+        "explicit_assumptions_en": [
+          "`hgamma : 0 < gamma` (A5–A6); geometric counting convention with N including the successful attempt (A8)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hgamma : 0 < gamma`（A5–A6）；几何计数约定 N 包含成功尝试（A8）。"
+        ],
+        "name": "AIEDYN.meanAttempts_eq_inv",
+        "proof_type_en": "Theorem: writes the geometric mean $\\sum_{n\\ge0}(n+1)q^np$ as $p\\sum_{n\\ge0}(n+1)q^n$; uses `tsum_geometric_of_lt_one` and the Cauchy-product identity `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm` to prove $\\sum(n+1)q^n=(1-q)^{-2}$, hence the mean is $1/p$.",
+        "proof_type_zh": "定理：把几何平均 $\\sum_{n\\ge0}(n+1)q^np$ 写成 $p\\sum_{n\\ge0}(n+1)q^n$；用 `tsum_geometric_of_lt_one` 与 Cauchy 乘积恒等式 `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm` 证明 $\\sum(n+1)q^n=(1-q)^{-2}$，从而平均为 $1/p$。",
+        "relation_relevant": true,
+        "signature": "∀ {gamma : ℝ}, 0 < gamma → meanAttempts gamma = (passageProb gamma)⁻¹"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "No extra Lean hypothesis."
+        ],
+        "explicit_assumptions_zh": [
+          "无额外 Lean 假设。"
+        ],
+        "name": "AIEDYN.funnelHazard_eq_exp",
+        "proof_type_en": "Theorem: unfolds the definitions of `funnelHazard`, `passageProb`, and `pdia` to obtain $k_f=\\nu(1-e^{-\\gamma})$.",
+        "proof_type_zh": "定理：由 `funnelHazard`、`passageProb`、`pdia` 的定义展开得到 $k_f=\\nu(1-e^{-\\gamma})$。",
+        "relation_relevant": true,
+        "signature": "∀ (nu gamma : ℝ), funnelHazard nu gamma = nu * (1 - Real.exp (-gamma))"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`hnu : 0 < nu` (A1).",
+          "`hgamma : 0 < gamma` (A5–A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hnu : 0 < nu`（A1）。",
+          "`hgamma : 0 < gamma`（A5–A6）。"
+        ],
+        "name": "AIEDYN.funnelHazard_pos",
+        "proof_type_en": "Theorem: $k_f=\\nu p$; the product of $\\nu>0$ and $p>0$ is positive.",
+        "proof_type_zh": "定理：$k_f=\\nu p$；$\\nu>0$ 与 $p>0$ 的乘积为正。",
+        "relation_relevant": true,
+        "signature": "∀ {nu gamma : ℝ}, 0 < nu → 0 < gamma → 0 < funnelHazard nu gamma"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`hgamma : 0 < gamma` (A5–A6).",
+          "`hlt : nu1 < nu2`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hgamma : 0 < gamma`（A5–A6）。",
+          "`hlt : nu1 < nu2`。"
+        ],
+        "name": "AIEDYN.funnelHazard_strictMono_nu",
+        "proof_type_en": "Theorem: for fixed $\\gamma$, $k_f=\\nu p$; positivity of $p$ and $\\nu_1<\\nu_2$ give strict order preservation.",
+        "proof_type_zh": "定理：固定 $\\gamma$ 时 $k_f=\\nu p$，由 $p>0$ 与 $\\nu_1<\\nu_2$ 得严格序保持。",
+        "relation_relevant": true,
+        "signature": "∀ {gamma nu1 nu2 : ℝ}, 0 < gamma → nu1 < nu2 → funnelHazard nu1 gamma < funnelHazard nu2 gamma"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`hgamma : 0 < gamma` (A5–A6).",
+          "`hnuAgg : 0 < nuAgg` (A1).",
+          "`hlt : nuAgg < nuSol`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hgamma : 0 < gamma`（A5–A6）。",
+          "`hnuAgg : 0 < nuAgg`（A1）。",
+          "`hlt : nuAgg < nuSol`。"
+        ],
+        "name": "AIEDYN.hazard_agg_lt_sol",
+        "proof_type_en": "Theorem: with common $\\gamma$ and $0<\\nu_{agg}<\\nu_{sol}$, `funnelHazard_strictMono_nu` gives $k_{f,agg}<k_{f,sol}$; no assumption is made that aggregation necessarily changes $\\nu$ or $\\gamma$.",
+        "proof_type_zh": "定理：共享 $\\gamma$ 且 $0<\\nu_{agg}<\\nu_{sol}$ 时，由 `funnelHazard_strictMono_nu` 得到 $k_{f,agg}<k_{f,sol}$；不假设聚集必然改变 $\\nu$ 或 $\\gamma$。",
+        "relation_relevant": true,
+        "signature": "∀ {gamma nuAgg nuSol : ℝ}, 0 < gamma → 0 < nuAgg → nuAgg < nuSol → funnelHazard nuAgg gamma < funnelHazard nuSol gamma"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "No extra Lean hypothesis."
+        ],
+        "explicit_assumptions_zh": [
+          "无额外 Lean 假设。"
+        ],
+        "name": "AIEDYN.survivalTime_hasDerivAt",
+        "proof_type_en": "Theorem: applies `HasDerivAt.exp` to $S(t)=e^{-k_f t}$ to obtain $S'(t)=-k_f S(t)$.",
+        "proof_type_zh": "定理：用 `HasDerivAt.exp` 对 $S(t)=e^{-k_f t}$ 求导，得到 $S'(t)=-k_f S(t)$。",
+        "relation_relevant": true,
+        "signature": "∀ (nu gamma t : ℝ), HasDerivAt (survivalTime nu gamma) (-(funnelHazard nu gamma) * survivalTime nu gamma t) t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`hnu : 0 < nu` (A1).",
+          "`hgamma : 0 < gamma` (A5–A6)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hnu : 0 < nu`（A1）。",
+          "`hgamma : 0 < gamma`（A5–A6）。"
+        ],
+        "name": "AIEDYN.survivalTime_integral_eq_meanFirstPassageTime",
+        "proof_type_en": "Theorem: uses `integral_exp_mul_Ioi` to evaluate $\\int_0^\\infty e^{-k_f t}dt=1/k_f$, identifying the mean first-passage time with the time integral of the survival function.",
+        "proof_type_zh": "定理：用 `integral_exp_mul_Ioi` 计算 $\\int_0^\\infty e^{-k_f t}dt=1/k_f$，把平均首次通过时间识别为生存函数的时间积分。",
+        "relation_relevant": true,
+        "signature": "∀ {nu gamma : ℝ}, 0 < nu → 0 < gamma → ∫ t in Set.Ioi 0, survivalTime nu gamma t = meanFirstPassageTime nu gamma"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`hgamma : 0 < gamma` (A5–A6); $\\mu=\\nu t$ comes from the Poisson attempt count (A1) and independent outcomes (A2)."
+        ],
+        "explicit_assumptions_zh": [
+          "`hgamma : 0 < gamma`（A5–A6）；$\\mu=\\nu t$ 由 Poisson 尝试计数（A1）与独立结果（A2）给出。"
+        ],
+        "name": "AIEDYN.poissonNoPassage_eq_survivalTime",
+        "proof_type_en": "Theorem: sums the product of the Poisson mass $e^{-\\mu}\\mu^n/n!$ with $S_n=q^n$; the exponential series `NormedSpace.expSeries_div_hasSum_exp` gives $e^{-\\mu}e^{\\mu q}=e^{-\\mu(1-q)}$, and $1-q=p$ with $k_f=\\nu p$ gives $e^{-k_f t}$.",
+        "proof_type_zh": "定理：把 Poisson 质量 $e^{-\\mu}\\mu^n/n!$ 与 $S_n=q^n$ 的乘积求和；用 `NormedSpace.expSeries_div_hasSum_exp` 的指数级数得到 $e^{-\\mu}e^{\\mu q}=e^{-\\mu(1-q)}$，再用 $1-q=p$ 与 $k_f=\\nu p$ 得到 $e^{-k_f t}$。",
+        "relation_relevant": true,
+        "signature": "∀ {nu gamma t : ℝ}, 0 < gamma → poissonNoPassage nu gamma t = survivalTime nu gamma t"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "explicit_assumptions_en": [
+          "`hV : V ≠ 0` (A4).",
+          "`hhbar : 0 < hbar` (A4).",
+          "`halpha : |alpha| > 0` (A3).",
+          "`hnu : 0 < nu` (A1).",
+          "A5–A8: the conventions for `γ`, `P_dia`, `p`, the geometric count, and Poisson thinning are implemented by the definitions and the auxiliary theorems above."
+        ],
+        "explicit_assumptions_zh": [
+          "`hV : V ≠ 0`（A4）。",
+          "`hhbar : 0 < hbar`（A4）。",
+          "`halpha : |alpha| > 0`（A3）。",
+          "`hnu : 0 < nu`（A1）。",
+          "A5–A8：`γ`、`P_dia`、`p`、几何计数与 Poisson 稀释的约定由定义与上述辅助定理实现。"
+        ],
+        "name": "AIEDYN.funnel_model_summary",
+        "proof_type_en": "Theorem: the main summary combines `gammaOf_pos`, `passageProb_pos`, `passageProb_lt_one`, `survivalAfter_eq_exp`, `cumulativePassage_eq_exp`, `meanAttempts_eq_inv`, `funnelHazard_eq_exp`, `funnelHazard_pos`, `survivalTime_pos`, `meanFirstPassageTime_eq_inv`, and `hazard_agg_lt_sol` into one conjunction; the mean, exponential formulas, and strict order use the nontrivial results proved earlier.",
+        "proof_type_zh": "定理：主摘要把 `gammaOf_pos`、`passageProb_pos`、`passageProb_lt_one`、`survivalAfter_eq_exp`、`cumulativePassage_eq_exp`、`meanAttempts_eq_inv`、`funnelHazard_eq_exp`、`funnelHazard_pos`、`survivalTime_pos`、`meanFirstPassageTime_eq_inv` 与 `hazard_agg_lt_sol` 组合成一个合取命题；其中均值、指数公式与严格序都使用前面已证明的非平凡结果。",
+        "relation_relevant": true,
+        "signature": "∀ {V hbar alpha nu : ℝ}, V ≠ 0 → 0 < hbar → |alpha| > 0 → 0 < nu → (0 < gammaOf V hbar alpha ∧ 0 < passageProb (gammaOf V hbar alpha) ∧ passageProb (gammaOf V hbar alpha) < 1 ∧ (∀ n, survivalAfter (gammaOf V hbar alpha) n = Real.exp (-(n * gammaOf V hbar alpha))) ∧ (∀ n, cumulativePassage (gammaOf V hbar alpha) n = 1 - Real.exp (-(n * gammaOf V hbar alpha))) ∧ meanAttempts (gammaOf V hbar alpha) = (passageProb (gammaOf V hbar alpha))⁻¹ ∧ funnelHazard nu (gammaOf V hbar alpha) = nu * (1 - Real.exp (-(gammaOf V hbar alpha))) ∧ 0 < funnelHazard nu (gammaOf V hbar alpha) ∧ (∀ t, 0 ≤ t → 0 < survivalTime nu (gammaOf V hbar alpha) t) ∧ meanFirstPassageTime nu (gammaOf V hbar alpha) = (nu * (1 - Real.exp (-(gammaOf V hbar alpha))))⁻¹ ∧ ∀ {nuAgg nuSol : ℝ}, 0 < nuAgg → nuAgg < nuSol → funnelHazard nuAgg (gammaOf V hbar alpha) < funnelHazard nuSol (gammaOf V hbar alpha))"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "`V ≠ 0` (A4); linear two-state electronic coupling.",
+        "constraint_zh": "`V ≠ 0`（A4）；线性二态电子耦合。",
+        "name": "V",
+        "type": "ℝ",
+        "units_en": "energy (cancels with ħ|α|)",
+        "units_zh": "能量（与 ħ|α| 相消）"
+      },
+      {
+        "constraint_en": "`0 < hbar` (A4); reduced Planck constant.",
+        "constraint_zh": "`0 < hbar`（A4）；约化 Planck 常数。",
+        "name": "hbar",
+        "type": "ℝ",
+        "units_en": "energy × time",
+        "units_zh": "能量 × 时间"
+      },
+      {
+        "constraint_en": "`|alpha| > 0` (A3); sweep rate of the diabatic energy difference at the crossing.",
+        "constraint_zh": "`|alpha| > 0`（A3）；交叉处透热能量差扫描速率。",
+        "name": "alpha",
+        "type": "ℝ",
+        "units_en": "energy / time",
+        "units_zh": "能量 / 时间"
+      },
+      {
+        "constraint_en": "`0 < nu` (A1); homogeneous Poisson attempt rate.",
+        "constraint_zh": "`0 < nu`（A1）；齐次 Poisson 尝试速率。",
+        "name": "nu",
+        "type": "ℝ",
+        "units_en": "s⁻¹",
+        "units_zh": "s⁻¹"
+      },
+      {
+        "constraint_en": "Defined by `gammaOf V hbar alpha` (A5); positive under A3–A4.",
+        "constraint_zh": "由 `gammaOf V hbar alpha` 定义（A5）；在 A3–A4 下为正。",
+        "name": "gamma",
+        "type": "ℝ",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "constraint_en": "Defined by `pdia gamma = exp(-gamma)` (A6); lies in `(0,1)` for `gamma > 0`.",
+        "constraint_zh": "由 `pdia gamma = exp(-gamma)` 定义（A6）；在 `gamma > 0` 时位于 `(0,1)`。",
+        "name": "P_dia",
+        "type": "ℝ",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "constraint_en": "Defined by `passageProb gamma = 1 - pdia gamma` (A6); lies in `(0,1)` for `gamma > 0`.",
+        "constraint_zh": "由 `passageProb gamma = 1 - pdia gamma` 定义（A6）；在 `gamma > 0` 时位于 `(0,1)`。",
+        "name": "p",
+        "type": "ℝ",
+        "units_en": "dimensionless",
+        "units_zh": "无量纲"
+      },
+      {
+        "constraint_en": "Discrete attempt count; `S_n = P_dia^n` (A2).",
+        "constraint_zh": "离散尝试次数；`S_n = P_dia^n`（A2）。",
+        "name": "n",
+        "type": "ℕ",
+        "units_en": "dimensionless attempt count",
+        "units_zh": "无量纲尝试计数"
+      },
+      {
+        "constraint_en": "Physical time is `t ≥ 0`; `S(t) = exp(-k_f t)` and `S(0) = 1` (A1–A2).",
+        "constraint_zh": "物理时间取 `t ≥ 0`；`S(t) = exp(-k_f t)` 且 `S(0) = 1`（A1–A2）。",
+        "name": "t",
+        "type": "ℝ",
+        "units_en": "s",
+        "units_zh": "s"
+      },
+      {
+        "constraint_en": "Defined by `funnelHazard nu gamma = nu * p` (A1, A6); positive under A1 and `gamma > 0`.",
+        "constraint_zh": "由 `funnelHazard nu gamma = nu * p` 定义（A1, A6）；在 A1 与 `gamma > 0` 下为正。",
+        "name": "k_f",
+        "type": "ℝ",
+        "units_en": "s⁻¹",
+        "units_zh": "s⁻¹"
+      },
+      {
+        "constraint_en": "Defined by `meanFirstPassageTime nu gamma = (k_f)⁻¹` (A8); positive under A1 and `gamma > 0`.",
+        "constraint_zh": "由 `meanFirstPassageTime nu gamma = (k_f)⁻¹` 定义（A8）；在 A1 与 `gamma > 0` 下为正。",
+        "name": "τ_f",
+        "type": "ℝ",
+        "units_en": "s",
+        "units_zh": "s"
+      },
+      {
+        "constraint_en": "Attempt count to first passage, `P(N = n+1) = P_dia^n p`, `E[N] = 1/p` (A8).",
+        "constraint_zh": "首次通过尝试数，`P(N = n+1) = P_dia^n p`，`E[N] = 1/p`（A8）。",
+        "name": "N",
+        "type": "ℕ",
+        "units_en": "dimensionless attempt count",
+        "units_zh": "无量纲尝试计数"
+      }
+    ],
+    "units_conventions_en": "Coherent SI time units are used: attempt rate `ν` and effective hazard `k_f` are in s⁻¹, while time `t` and mean first-passage time `τ_f` are in s; `γ`, `P_dia`, `p`, `S_n`, `S(t)`, and `N` are dimensionless. The unit convention in `γ = 2πV²/(ħ|α|)` gives `V` and `ħ|α|` the same energy units, so `γ` is a pure number. No thermodynamic standard-state reference is used; the reference conditions are `S(0) = 1` at `t = 0`, `S_0 = 1` at `n = 0`, and the population-level probability reference of independent attempts with outcomes independent of attempt times. Unit records reuse the kernel `ChemLean.Kernel.SIUnit.hertz` (s⁻¹) and the local dimensionless unit `AIEDYN.dimensionlessUnit`; symbols, units, and reference conditions are recorded by the `AIEDYN.*Convention` definitions using `ChemLean.Kernel.QuantityConvention`.",
+    "units_conventions_zh": "采用相干 SI 时间单位：尝试速率 `ν` 与有效风险率 `k_f` 以 s⁻¹ 计，时间 `t` 与平均首次通过时间 `τ_f` 以 s 计；`γ`、`P_dia`、`p`、`S_n`、`S(t)`、`N` 均无量纲。`γ = 2πV²/(ħ|α|)` 的单位约定使 `V` 与 `ħ|α|` 同取能量单位，因此 `γ` 为纯数。无热力学标准态参考；参考条件为 `t = 0` 时 `S(0) = 1`、`n = 0` 时 `S_0 = 1`，以及“每次尝试独立、结果与尝试时刻独立”的布居层面概率参考。单位记录复用 kernel 的 `ChemLean.Kernel.SIUnit.hertz`（s⁻¹）与自定义的无量纲单位 `AIEDYN.dimensionlessUnit`；符号、单位与参考条件通过 `ChemLean.Kernel.QuantityConvention` 的 `AIEDYN.*Convention` 定义记录。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "AIEDYN.funnel_model_summary",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "AIEDYN.dimensionlessUnit",
+    "AIEDYN.inverseSecondUnit",
+    "AIEDYN.attemptRateConvention",
+    "AIEDYN.exponentConvention",
+    "AIEDYN.passageProbConvention",
+    "AIEDYN.survivalAfterConvention",
+    "AIEDYN.hazardConvention",
+    "AIEDYN.survivalTimeConvention",
+    "AIEDYN.meanTimeConvention",
+    "AIEDYN.gammaOf",
+    "AIEDYN.pdia",
+    "AIEDYN.passageProb",
+    "AIEDYN.survivalAfter",
+    "AIEDYN.cumulativePassage",
+    "AIEDYN.firstPassageMass",
+    "AIEDYN.meanAttempts",
+    "AIEDYN.funnelHazard",
+    "AIEDYN.survivalTime",
+    "AIEDYN.meanFirstPassageTime",
+    "AIEDYN.poissonAttemptWeight",
+    "AIEDYN.poissonNoPassage"
+  ],
+  "relation_relevant_results": [
+    "AIEDYN.funnel_model_summary",
+    "AIEDYN.gammaOf_pos",
+    "AIEDYN.passageProb_pos",
+    "AIEDYN.survivalAfter_eq_exp",
+    "AIEDYN.cumulativePassage_eq_exp",
+    "AIEDYN.meanAttempts_eq_inv",
+    "AIEDYN.funnelHazard_eq_exp",
+    "AIEDYN.funnelHazard_strictMono_nu",
+    "AIEDYN.hazard_agg_lt_sol",
+    "AIEDYN.survivalTime_integral_eq_meanFirstPassageTime",
+    "AIEDYN.poissonNoPassage_eq_survivalTime"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh",
+      "lean CheckAxioms.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Witness, Proofs, Theory) with no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe`; `#print axioms` shows that the main summary, geometric mean, Poisson thinning, exponential integral, hazard ordering, and all concrete witnesses depend only on `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Witness、Proofs、Theory），无 `sorry`、`admit`、自定义公理、`native_decide` 或 `unsafe`；`#print axioms` 显示主摘要、几何均值、Poisson 稀释、指数积分、风险率序及全部具体见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "2606319bb22794a7f895694e0a76d0916dbf1c4800246441150a35ebb96f9c80",
+  "theory_no": "TH-000253",
+  "theory_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}

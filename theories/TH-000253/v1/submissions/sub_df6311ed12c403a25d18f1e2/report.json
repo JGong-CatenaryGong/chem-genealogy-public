@@ -1,0 +1,171 @@
+{
+ "premise_gaps": [],
+ "formalization_kind": "substantive",
+ "main_result": {
+  "declaration": "AIEDYN.funnel_model_summary",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`hV : V ≠ 0`（A4）：电子耦合非零。",
+   "`hhbar : 0 < hbar`（A4）：约化 Planck 常数为正。",
+   "`halpha : |alpha| > 0`（A3）：交叉处透射能量差扫描速率非零。",
+   "`hnu : 0 < nu`（A1）：齐次 Poisson 尝试速率为正。",
+   "A5–A6：`γ = 2πV²/(ħ|α|)`、`P_dia = exp(-γ)` 与 `p = 1 - P_dia` 由 `gammaOf`、`pdia`、`passageProb` 的定义实现，不另加 Lean 假设。",
+   "A2、A7–A8：独立同分布结果、结果与尝试时刻独立、无记忆/无相干多次穿越等模型边界，以及包含成功尝试的几何计数约定，均由生存概率 `P_dia^n`、几何质量 `P_dia^n p` 与 Poisson 稀释求和实现。"
+  ],
+  "assumptions_en": [
+   "`hV : V ≠ 0` (A4): the electronic coupling is nonzero.",
+   "`hhbar : 0 < hbar` (A4): the reduced Planck constant is positive.",
+   "`halpha : |alpha| > 0` (A3): the sweep rate of the diabatic energy difference at the crossing is nonzero.",
+   "`hnu : 0 < nu` (A1): the homogeneous Poisson attempt rate is positive.",
+   "A5–A6: `γ = 2πV²/(ħ|α|)`, `P_dia = exp(-γ)`, and `p = 1 - P_dia` are implemented by the definitions of `gammaOf`, `pdia`, and `passageProb`, not by extra Lean hypotheses.",
+   "A2 and A7–A8: the model boundaries of iid outcomes, outcomes independent of attempt times, absence of memory/coherent multiple crossings, and the geometric counting convention that includes the successful attempt are implemented by the survival probabilities `P_dia^n`, the geometric masses `P_dia^n p`, and the Poisson-thinning sum."
+  ],
+  "summary_zh": "在 `V ≠ 0`、`ħ > 0`、`|alpha| > 0` 与 `ν > 0` 下，主定理 `AIEDYN.funnel_model_summary` 证明 Landau–Zener 指数 `γ = 2πV²/(ħ|α|)` 为正，选定通过概率 `p = 1 - exp(-γ)` 位于 `(0,1)`，`n` 次独立尝试后的生存概率为 `exp(-nγ)` 且累计通过概率为 `1 - exp(-nγ)`，几何平均尝试次数为 `1/p`，有效漏斗风险率为 `k_f = ν(1 - exp(-γ)) > 0`，连续时间生存函数在 `t ≥ 0` 上为正，平均首次通过时间为 `1/k_f`，并且在共享 `γ` 且 `0 < ν_agg < ν_sol` 时 `k_{f,agg} < k_{f,sol}`。辅助定理 `AIEDYN.poissonNoPassage_eq_survivalTime` 证明 Poisson 稀释恒等式 `∑_n P(Poisson(νt)=n) S_n = e^{-k_f t}`，`AIEDYN.survivalTime_integral_eq_meanFirstPassageTime` 证明 `τ_f = ∫_0^∞ S(t) dt`，`AIEDYN.meanAttempts_eq_inv` 通过几何级数与 Cauchy 乘积证明平均尝试次数为 `1/p`。这些结果保持在布居层面，不声称描述相干动力学。",
+  "summary_en": "Under `V ≠ 0`, `ħ > 0`, `|alpha| > 0`, and `ν > 0`, the main theorem `AIEDYN.funnel_model_summary` proves that the Landau–Zener exponent `γ = 2πV²/(ħ|α|)` is positive, the selected passage probability `p = 1 - exp(-γ)` lies in `(0,1)`, the no-passage probability after `n` independent attempts is `exp(-nγ)` with cumulative passage `1 - exp(-nγ)`, the geometric mean number of attempts is `1/p`, the effective funnel hazard is `k_f = ν(1 - exp(-γ)) > 0`, the continuous-time survival function is positive for `t ≥ 0`, the mean first-passage time is `1/k_f`, and common `γ` with `0 < ν_agg < ν_sol` implies `k_{f,agg} < k_{f,sol}`. The auxiliary theorem `AIEDYN.poissonNoPassage_eq_survivalTime` proves the Poisson-thinning identity `∑_n P(Poisson(νt)=n) S_n = e^{-k_f t}`, `AIEDYN.survivalTime_integral_eq_meanFirstPassageTime` proves `τ_f = ∫_0^∞ S(t) dt`, and `AIEDYN.meanAttempts_eq_inv` proves the mean number of attempts `1/p` by geometric series and a Cauchy product. These results stay at the population level and do not claim to describe coherent dynamics."
+ },
+ "statement_mapping": [
+  {
+   "card_statement_zh": "在这个为形式化而明确构造的 Markov 模型中，尝试时刻构成速率 `ν > 0` 的齐次 Poisson 过程（倒数时间单位），各次结果独立同分布且独立于尝试时刻。",
+   "card_statement_en": "In this explicitly specified Markov model, attempt times form a homogeneous Poisson process of rate `ν > 0` in inverse-time units, with iid outcomes independent of the attempt times.",
+   "lean_declaration": "`AIEDYN.attemptRateConvention`, `AIEDYN.poissonAttemptWeight`, `AIEDYN.poissonNoPassage`, `AIEDYN.firstPassageMass`, `AIEDYN.poissonNoPassage_eq_survivalTime`",
+   "mapping_zh": "`poissonAttemptWeight` 实现时间 `t` 内尝试次数的 Poisson 概率质量，`poissonNoPassage` 以乘积 `P(K_t=n)S_n` 实现独立结果与独立尝试时刻的稀释求和，`firstPassageMass` 实现几何等待质量 `P_dia^n p`。`poissonNoPassage_eq_survivalTime` 把该求和化为 `e^{-k_f t}`。本工件在布居层面使用这些分布律，不构造完整的滤过概率空间；这一表示边界记录在 `limitations`。",
+   "mapping_en": "`poissonAttemptWeight` implements the Poisson probability mass of the number of attempts during time `t`; `poissonNoPassage` implements the thinning sum of the product `P(K_t=n)S_n` for independent outcomes and independent attempt times; `firstPassageMass` implements the geometric waiting mass `P_dia^n p`. `poissonNoPassage_eq_survivalTime` reduces this sum to `e^{-k_f t}`. The artifact uses these distributional laws at the population level and does not construct a full filtered probability space; this representation boundary is recorded in `limitations`."
+  },
+  {
+   "card_statement_zh": "在线性二态 Landau–Zener 设定中，令 `α = d(E₁-E₂)/dt` 为交叉处透热能量差的扫描速率且 `|α| > 0`；对非零电子耦合 `V ≠ 0` 和约化 Planck 常数 `ħ > 0`，定义 `γ = 2πV²/(ħ|α|) > 0`。",
+   "card_statement_en": "In the linear two-state Landau–Zener setting, let `α = d(E₁-E₂)/dt` be the sweep rate of the diabatic energy difference at the crossing with `|α| > 0`; for nonzero electronic coupling `V ≠ 0` and reduced Planck constant `ħ > 0`, define `γ = 2πV²/(ħ|α|) > 0`.",
+   "lean_declaration": "`AIEDYN.gammaOf`, `AIEDYN.gammaOf_pos`, `AIEDYN.funnel_model_summary`",
+   "mapping_zh": "`gammaOf` 按公式定义 `γ`；`gammaOf_pos` 在 `V ≠ 0`、`0 < hbar`、`|alpha| > 0` 下证明 `γ > 0`。扫描速率 `alpha` 作为显式参数使用，`E₁` 与 `E₂` 不单独表示；这一点记录在 `limitations`。",
+   "mapping_en": "`gammaOf` defines `γ` by the formula; `gammaOf_pos` proves `γ > 0` under `V ≠ 0`, `0 < hbar`, and `|alpha| > 0`. The sweep rate `alpha` is used as an explicit parameter while `E₁` and `E₂` are not separately represented; this is recorded in `limitations`."
+  },
+  {
+   "card_statement_zh": "每次尝试处于参考非绝热通道的概率为 `P_dia = e^{-γ}`；选定漏斗通过概率为 `p = 1 - e^{-γ} > 0`。",
+   "card_statement_en": "The reference-diabatic probability per attempt is `P_dia = e^{-γ}`; the selected funnel-passage probability is `p = 1 - e^{-γ} > 0`.",
+   "lean_declaration": "`AIEDYN.pdia`, `AIEDYN.passageProb`, `AIEDYN.pdia_pos`, `AIEDYN.pdia_lt_one`, `AIEDYN.passageProb_pos`, `AIEDYN.passageProb_lt_one`",
+   "mapping_zh": "`pdia` 与 `passageProb` 直接实现两个定义；`pdia_pos`、`pdia_lt_one` 给出 `0 < P_dia < 1`，`passageProb_pos` 给出 `p > 0`（`γ > 0`），`passageProb_lt_one` 给出 `p < 1`。",
+   "mapping_en": "`pdia` and `passageProb` directly implement the two definitions; `pdia_pos` and `pdia_lt_one` give `0 < P_dia < 1`, `passageProb_pos` gives `p > 0` (for `γ > 0`), and `passageProb_lt_one` gives `p < 1`."
+  },
+  {
+   "card_statement_zh": "经过 `n` 次独立尝试后，未通过生存概率为 `S_n = P_dia^n = e^{-nγ}`，累计通过概率为 `1 - S_n`。",
+   "card_statement_en": "After `n` independent attempts, the no-passage survival probability is `S_n = P_dia^n = e^{-nγ}` and the cumulative passage probability is `1 - S_n`.",
+   "lean_declaration": "`AIEDYN.survivalAfter`, `AIEDYN.cumulativePassage`, `AIEDYN.survivalAfter_eq_exp`, `AIEDYN.cumulativePassage_eq_exp`, `AIEDYN.survivalAfter_lt_one`, `AIEDYN.cumulativePassage_pos`",
+   "mapping_zh": "`survivalAfter` 定义为 `P_dia^n`；`survivalAfter_eq_exp` 用指数幂律证明它等于 `e^{-nγ}`；`cumulativePassage` 定义为 `1 - S_n`，`cumulativePassage_eq_exp` 给出 `1 - e^{-nγ}`；`survivalAfter_lt_one` 与 `cumulativePassage_pos` 给出非平凡概率界（`n > 0`, `γ > 0`）。",
+   "mapping_en": "`survivalAfter` is defined as `P_dia^n`; `survivalAfter_eq_exp` uses the exponential power law to prove it equals `e^{-nγ}`; `cumulativePassage` is defined as `1 - S_n`, with `cumulativePassage_eq_exp` giving `1 - e^{-nγ}`; `survivalAfter_lt_one` and `cumulativePassage_pos` give nontrivial probability bounds for `n > 0`, `γ > 0`."
+  },
+  {
+   "card_statement_zh": "首次通过的平均尝试次数为 `1/p`。",
+   "card_statement_en": "The mean number of attempts to first passage is `1/p`.",
+   "lean_declaration": "`AIEDYN.firstPassageMass`, `AIEDYN.firstPassageMass_hasSum_one`, `AIEDYN.meanAttempts`, `AIEDYN.meanAttempts_eq_inv`",
+   "mapping_zh": "`firstPassageMass` 实现第 `n+1` 次首次通过的质量 `P_dia^n p`，`firstPassageMass_hasSum_one` 证明总质量为 1；`meanAttempts` 按包含成功尝试的几何计数定义，`meanAttempts_eq_inv` 用几何级数与 Cauchy 乘积证明均值为 `1/p`。",
+   "mapping_en": "`firstPassageMass` implements the first-passage mass `P_dia^n p` at attempt `n+1`, and `firstPassageMass_hasSum_one` proves total mass one; `meanAttempts` is defined by the geometric count that includes the successful attempt, and `meanAttempts_eq_inv` uses a geometric series and a Cauchy product to prove the mean is `1/p`."
+  },
+  {
+   "card_statement_zh": "由 Poisson 稀释得到有效漏斗风险率 `k_f = νp = ν(1 - e^{-γ})`、连续时间生存函数 `S(t) = e^{-k_f t}` 与平均首次通过时间 `τ_f = 1/k_f`。",
+   "card_statement_en": "Poisson thinning gives the effective funnel hazard `k_f = νp = ν(1 - e^{-γ})`, the continuous-time survival function `S(t) = e^{-k_f t}`, and the mean first-passage time `τ_f = 1/k_f`.",
+   "lean_declaration": "`AIEDYN.funnelHazard`, `AIEDYN.funnelHazard_eq_exp`, `AIEDYN.funnelHazard_pos`, `AIEDYN.survivalTime`, `AIEDYN.survivalTime_zero`, `AIEDYN.survivalTime_pos`, `AIEDYN.survivalTime_hasDerivAt`, `AIEDYN.meanFirstPassageTime`, `AIEDYN.meanFirstPassageTime_eq_inv`, `AIEDYN.poissonNoPassage_eq_survivalTime`, `AIEDYN.survivalTime_integral_eq_meanFirstPassageTime`",
+   "mapping_zh": "`funnelHazard` 定义为 `νp`，`funnelHazard_eq_exp` 给出 `ν(1 - e^{-γ})`，`funnelHazard_pos` 给出正性；`survivalTime` 定义为 `e^{-k_f t}`，`survivalTime_hasDerivAt` 给出 `S'(t) = -k_f S(t)`，`poissonNoPassage_eq_survivalTime` 证明稀释求和等于 `S(t)`；`meanFirstPassageTime` 定义为 `1/k_f`，`survivalTime_integral_eq_meanFirstPassageTime` 证明它也等于 `∫_0^∞ S(t) dt`。",
+   "mapping_en": "`funnelHazard` is defined as `νp`, `funnelHazard_eq_exp` gives `ν(1 - e^{-γ})`, and `funnelHazard_pos` gives positivity; `survivalTime` is defined as `e^{-k_f t}`, `survivalTime_hasDerivAt` gives `S'(t) = -k_f S(t)`, and `poissonNoPassage_eq_survivalTime` proves that the thinning sum equals `S(t)`; `meanFirstPassageTime` is defined as `1/k_f`, and `survivalTime_integral_eq_meanFirstPassageTime` proves it also equals `∫_0^∞ S(t) dt`."
+  },
+  {
+   "card_statement_zh": "若两个环境共享 `γ` 且 `0 < ν_agg < ν_sol`，则 `k_{f,agg} < k_{f,sol}`。",
+   "card_statement_en": "If two environments share `γ` and `0 < ν_agg < ν_sol`, then `k_{f,agg} < k_{f,sol}`.",
+   "lean_declaration": "`AIEDYN.funnelHazard_strictMono_nu`, `AIEDYN.hazard_agg_lt_sol`",
+   "mapping_zh": "`funnelHazard_strictMono_nu` 在固定 `γ > 0` 下证明 `k_f` 关于 `ν` 严格单调递增；`hazard_agg_lt_sol` 是卡片所用 `0 < ν_agg < ν_sol` 形式的直接实例。该陈述不假设聚集必然降低 `ν` 或控制 `γ`。",
+   "mapping_en": "`funnelHazard_strictMono_nu` proves that `k_f` is strictly increasing in `ν` at fixed `γ > 0`; `hazard_agg_lt_sol` is the direct instance in the card's form `0 < ν_agg < ν_sol`. This statement does not assume that aggregation necessarily reduces `ν` or controls `γ`."
+  },
+  {
+   "card_statement_zh": "本陈述排除相干多次穿越、记忆、非 Poisson 或等间隔尝试时刻、结果相关性、退相干，也不声称聚集必然降低 `ν` 或控制 `γ`；把选定通过结果归属为实际 AIE 机制需要独立的电子结构与动力学证据。",
+   "card_statement_en": "The statement excludes coherent multiple crossings, memory, non-Poisson or regularly spaced attempt times, outcome correlations, dephasing, and any claim that aggregation necessarily reduces `ν` or controls `γ`; assigning the selected passage outcome to an actual AIE mechanism requires independent electronic-structure and dynamical evidence.",
+   "lean_declaration": "`AIEDYN.funnel_model_summary`, `AIEDYN.poissonNoPassage_eq_survivalTime`, `AIEDYN.meanAttempts_eq_inv`",
+   "mapping_zh": "`funnel_model_summary` 与 `poissonNoPassage_eq_survivalTime` 只给出无记忆的布居层面生存式与 Poisson 稀释结果；`meanAttempts_eq_inv` 的几何模型同样不含记忆或相关性。相干多次穿越、退相干、非 Poisson 尝试时刻与 AIE 机制归属均不在本工件的形式化范围内，已按卡片列入 `limitations`。",
+   "mapping_en": "`funnel_model_summary` and `poissonNoPassage_eq_survivalTime` give only the memoryless population-level survival law and Poisson thinning; the geometric model in `meanAttempts_eq_inv` likewise contains no memory or correlations. Coherent multiple crossings, dephasing, non-Poisson attempt times, and the attribution of the passage outcome to an AIE mechanism are outside this artifact and are listed in `limitations` as required by the card."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "AIEDYN.witness_gammaOf_value",
+   "kind": "closed_form_instance",
+   "detail_zh": "取 `V = 1`、`ħ = 1`、`α = 1`，`norm_num` 证明 `gammaOf 1 1 1 = 2π`，给出 Landau–Zener 指数的非空精确值。",
+   "detail_en": "With `V = 1`, `ħ = 1`, and `α = 1`, `norm_num` proves `gammaOf 1 1 1 = 2π`, giving a nonempty exact value of the Landau–Zener exponent."
+  },
+  {
+   "check": "AIEDYN.witness_gammaOf_pos",
+   "kind": "positivity_instance",
+   "detail_zh": "同一参数下 `gammaOf 1 1 1 = 2π > 0`，表明 `gammaOf_pos` 的假设可满足且结论非空。",
+   "detail_en": "For the same parameters `gammaOf 1 1 1 = 2π > 0`, showing the hypotheses of `gammaOf_pos` are satisfiable and the conclusion is nonempty."
+  },
+  {
+   "check": "AIEDYN.pdia_log_two",
+   "kind": "numerical_evaluation",
+   "detail_zh": "取 `γ = log 2`，用 `Real.exp_neg` 与 `Real.exp_log` 得 `P_dia = 1/2`；这是精确值而不是定义展开的空命题。",
+   "detail_en": "For `γ = log 2`, `Real.exp_neg` and `Real.exp_log` give `P_dia = 1/2`; this is an exact value rather than an empty definitional unfolding."
+  },
+  {
+   "check": "AIEDYN.meanAttempts_log_two",
+   "kind": "numerical_evaluation",
+   "detail_zh": "当 `γ = log 2` 时 `p = 1/2`，`meanAttempts_eq_inv` 给出 `meanAttempts = 2`；这验证平均尝试次数确实为 `1/p`。",
+   "detail_en": "At `γ = log 2`, `p = 1/2`, and `meanAttempts_eq_inv` gives `meanAttempts = 2`; this verifies that the mean number of attempts is indeed `1/p`."
+  },
+  {
+   "check": "AIEDYN.witness_hazard_order",
+   "kind": "strict_inequality_instance",
+   "detail_zh": "在共同 `γ = log 2` 下，`ν_agg = 1 < 2 = ν_sol` 给出 `k_{f,agg} = 1/2 < 1 = k_{f,sol}`；这是卡片序关系的严格不等式实例。",
+   "detail_en": "At common `γ = log 2`, `ν_agg = 1 < 2 = ν_sol` gives `k_{f,agg} = 1/2 < 1 = k_{f,sol}`; this is a strict-inequality instance of the card's ordering."
+  },
+  {
+   "check": "AIEDYN.survivalAfter_log_two_three",
+   "kind": "numerical_evaluation",
+   "detail_zh": "当 `γ = log 2` 且 `n = 3` 时，`survivalAfter` 由 `(1/2)^3` 计算为 `1/8`。",
+   "detail_en": "For `γ = log 2` and `n = 3`, `survivalAfter` evaluates from `(1/2)^3` to `1/8`."
+  },
+  {
+   "check": "AIEDYN.cumulativePassage_log_two_three",
+   "kind": "numerical_evaluation",
+   "detail_zh": "同一实例给出累计通过概率 `1 - 1/8 = 7/8`，与卡片 `1 - S_n` 一致。",
+   "detail_en": "The same instance gives the cumulative passage probability `1 - 1/8 = 7/8`, agreeing with the card's `1 - S_n`."
+  },
+  {
+   "check": "AIEDYN.witness_poissonNoPassage_zero",
+   "kind": "boundary_instance",
+   "detail_zh": "在 `γ = log 2`、`ν = 2`、`t = 0` 时，Poisson 稀释求和等于 `S(0) = 1`；这把稀释恒等式连接到非空边界值。",
+   "detail_en": "For `γ = log 2`, `ν = 2`, and `t = 0`, the Poisson-thinning sum equals `S(0) = 1`; this connects the thinning identity to a nonempty boundary value."
+  },
+  {
+   "check": "AIEDYN.witness_survivalTime_integral",
+   "kind": "integral_instance",
+   "detail_zh": "当 `γ = log 2`、`ν = 2`（故 `k_f = 1`）时，`∫_0^∞ S(t) dt = 1`，且该值等于 `τ_f`；积分由 `integral_exp_mul_Ioi` 计算，不是定义展开。",
+   "detail_en": "For `γ = log 2` and `ν = 2` (hence `k_f = 1`), `∫_0^∞ S(t) dt = 1`, equal to `τ_f`; the integral is evaluated with `integral_exp_mul_Ioi`, not by definitional unfolding."
+  },
+  {
+   "check": "AIEDYN.meanAttempts_eq_inv",
+   "kind": "tsum_evaluation",
+   "detail_zh": "证明使用 `tsum_geometric_of_lt_one` 与 `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm` 计算加权几何级数，因而 `meanAttempts = 1/p` 是分析结论而非 `rfl`。",
+   "detail_en": "The proof computes the weighted geometric series with `tsum_geometric_of_lt_one` and `tsum_mul_tsum_eq_tsum_sum_range_of_summable_norm`, so `meanAttempts = 1/p` is an analytic result rather than `rfl`."
+  },
+  {
+   "check": "AIEDYN.survivalTime_integral_eq_meanFirstPassageTime",
+   "kind": "integral_evaluation",
+   "detail_zh": "证明用 `integral_exp_mul_Ioi` 计算非正常积分，得到 `τ_f = ∫_0^∞ e^{-k_f t} dt`，这是非平凡的分析等式。",
+   "detail_en": "The proof uses `integral_exp_mul_Ioi` to evaluate the improper integral and obtain `τ_f = ∫_0^∞ e^{-k_f t} dt`, a nontrivial analytic identity."
+  },
+  {
+   "check": "AIEDYN.poissonNoPassage_eq_survivalTime",
+   "kind": "series_evaluation",
+   "detail_zh": "证明用 `NormedSpace.expSeries_div_hasSum_exp` 的指数级数计算 Poisson 稀释求和，得到 `e^{-k_f t}`；这不是定义展开。",
+   "detail_en": "The proof computes the Poisson-thinning sum with the exponential series `NormedSpace.expSeries_div_hasSum_exp` to obtain `e^{-k_f t}`; this is not a definitional unfolding."
+  },
+  {
+   "check": "AIEDYN.funnel_model_summary",
+   "kind": "main_theorem_non_definitional",
+   "detail_zh": "主定理组合了 `γ`/`p` 正性、几何级数均值、指数生存公式、积分表示与风险率严格序；其组成部分均非 `rfl`，因此主结果不是纯定义展开。",
+   "detail_en": "The main theorem combines positivity of `γ`/`p`, the geometric-series mean, exponential survival formulas, the integral representation, and strict hazard ordering; its components are not `rfl`, so the main result is not a pure definitional unfolding."
+  }
+ ],
+ "kernel_gaps": [],
+ "definition_decisions_zh": "本工件逐条实现卡片给出的布居层面模型。`meanAttempts` 采用包含成功尝试的几何计数约定：`N = n+1` 的质量为 `P_dia^n p`，因此 `E[N] = 1/p`；若只数失败次数则会是 `q/p`，这里按卡片陈述取 `1/p`。`meanFirstPassageTime` 按卡片定义为 `(k_f)⁻¹`，并另证它等于 `∫_0^∞ S(t) dt`。`poissonNoPassage` 用 Poisson 概率质量对 `S_n` 求和来实现 Poisson 稀释，而不构造完整滤过概率空间。`alpha` 作为扫描速率参数使用，`E₁` 与 `E₂` 不单独形式化；`gammaOf` 直接使用卡片定义。单位与参考条件通过 kernel 的 `ChemLean.Kernel.SIUnit` 与 `ChemLean.Kernel.QuantityConvention` 记录。",
+ "definition_decisions_en": "The artifact implements the card's population-level model term by term. `meanAttempts` uses the geometric counting convention that includes the successful attempt: `N = n+1` has mass `P_dia^n p`, so `E[N] = 1/p`; counting only failures would give `q/p`, while the card's statement is taken as `1/p`. `meanFirstPassageTime` is defined as `(k_f)⁻¹` per the card, and separately proved equal to `∫_0^∞ S(t) dt`. `poissonNoPassage` implements Poisson thinning by summing `S_n` against the Poisson probability mass without constructing a full filtered probability space. `alpha` is used as the sweep-rate parameter and `E₁` and `E₂` are not separately formalized; `gammaOf` uses the card's definition directly. Units and reference conditions are recorded through the kernel `ChemLean.Kernel.SIUnit` and `ChemLean.Kernel.QuantityConvention`.",
+ "units_conventions_zh": "采用相干 SI 时间单位：尝试速率 `ν` 与有效风险率 `k_f` 以 s⁻¹ 计，时间 `t` 与平均首次通过时间 `τ_f` 以 s 计；`γ`、`P_dia`、`p`、`S_n`、`S(t)`、`N` 均无量纲。`γ = 2πV²/(ħ|α|)` 的单位约定使 `V` 与 `ħ|α|` 同取能量单位，因此 `γ` 为纯数。无热力学标准态参考；参考条件为 `t = 0` 时 `S(0) = 1`、`n = 0` 时 `S_0 = 1`，以及“每次尝试独立、结果与尝试时刻独立”的布居层面概率参考。单位记录复用 kernel 的 `ChemLean.Kernel.SIUnit.hertz`（s⁻¹）与自定义的无量纲单位 `AIEDYN.dimensionlessUnit`；符号、单位与参考条件通过 `ChemLean.Kernel.QuantityConvention` 的 `AIEDYN.*Convention` 定义记录。",
+ "units_conventions_en": "Coherent SI time units are used: attempt rate `ν` and effective hazard `k_f` are in s⁻¹, while time `t` and mean first-passage time `τ_f` are in s; `γ`, `P_dia`, `p`, `S_n`, `S(t)`, and `N` are dimensionless. The unit convention in `γ = 2πV²/(ħ|α|)` gives `V` and `ħ|α|` the same energy units, so `γ` is a pure number. No thermodynamic standard-state reference is used; the reference conditions are `S(0) = 1` at `t = 0`, `S_0 = 1` at `n = 0`, and the population-level probability reference of independent attempts with outcomes independent of attempt times. Unit records reuse the kernel `ChemLean.Kernel.SIUnit.hertz` (s⁻¹) and the local dimensionless unit `AIEDYN.dimensionlessUnit`; symbols, units, and reference conditions are recorded by the `AIEDYN.*Convention` definitions using `ChemLean.Kernel.QuantityConvention`.",
+ "limitations_zh": "本工件在布居层面形式化独立重复尝试的 Landau–Zener 漏斗模型，不构造完整的滤过概率空间、Poisson 点过程或结果随机变量；它使用卡片陈述所蕴含的 Poisson 计数律与独立 Bernoulli 结果的乘积概率。它不处理相干多次穿越、记忆、退相干、结果相关性、非 Poisson 或等间隔尝试时刻，也不从微观电子结构推导 `V`、`α` 或 `γ`；`alpha = d(E₁-E₂)/dt` 作为实数参数使用，`E₁` 与 `E₂` 不单独表示。它不假设聚集必然降低 `ν` 或控制 `γ`，只证明共享 `γ` 时 `k_f` 随 `ν` 严格增加。平均尝试次数与平均首次通过时间都是所指定几何/指数布居律的期望；时间陈述的物理解释限于 `t ≥ 0`。把选定通过结果归属为实际聚集诱导发光机制需要独立的电子结构与动力学证据，本工件不提供这种归属。",
+ "limitations_en": "The artifact formalizes the independent repeated-attempt Landau–Zener funnel model at the population level and does not construct a full filtered probability space, a Poisson point process, or random outcome variables; it uses the Poisson count law and product probabilities of independent Bernoulli outcomes implied by the card. It does not treat coherent multiple crossings, memory, dephasing, outcome correlations, non-Poisson or regularly spaced attempt times, nor derive `V`, `α`, or `γ` from microscopic electronic structure; `alpha = d(E₁-E₂)/dt` is used as a real parameter and `E₁` and `E₂` are not separately represented. It does not assume that aggregation necessarily reduces `ν` or controls `γ`; it proves only that `k_f` strictly increases with `ν` when `γ` is shared. The mean attempt count and mean first-passage time are expectations of the specified geometric/exponential population laws; the physical interpretation of time statements is restricted to `t ≥ 0`. Assigning the selected passage outcome to an actual aggregation-induced emission mechanism requires independent electronic-structure and dynamical evidence, which this artifact does not provide."
+}
