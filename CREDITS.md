@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `914df8ebafe09ff79df4460e709bfbe9c63c2e4a`
-- Generated from commit date: `2026-12-18T02:39:07+08:00`
-- Theories: 283
-- Accepted submissions: 237
+- Source commit: `43440b6476116d7bdf1fdad700696c860220b075`
+- Generated from commit date: `2026-12-18T02:39:29+08:00`
+- Theories: 284
+- Accepted submissions: 238
 - Accepted relation packages: 133
 
 ## Trust and verification
@@ -1873,6 +1873,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1eda509d2700e6d68e8ce595` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000209 · 费米子第二量子化与Fock代数
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_7491db2e9251ee29a595330f` | Nemo19951 · @nemo · GitHub @Nemo19951 | `deepseek-v4.1-flash` | `codebuddy unknown` | mismatch |
 
 ### TH-000211 · Landé自旋-轨道能级间隔规则
 
