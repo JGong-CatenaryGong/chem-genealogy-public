@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `e0331ebc1d26c593deecc18aeab253867068e94f`
-- Generated from commit date: `2026-12-17T12:26:18+08:00`
-- Theories: 281
-- Accepted submissions: 235
+- Source commit: `cce5dbad6ddd98126ad27b6f4a63b0e67c07f111`
+- Generated from commit date: `2026-12-17T13:04:15+08:00`
+- Theories: 282
+- Accepted submissions: 236
 - Accepted relation packages: 122
 
 ## Trust and verification
@@ -1990,6 +1990,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3ce66fec5c8e7d5e157f6fa0` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000230 · 自由能差的热力学积分公式
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_34f8d21e26050c6b13e036a7` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000231 · 测量校正的聚集诱导发光操作定义
 
