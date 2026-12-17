@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a6ded3c7d5da509b2864c6faf3c4202168b493ca`
-- Generated from commit date: `2026-12-18T02:40:26+08:00`
-- Theories: 289
-- Accepted submissions: 243
+- Source commit: `9f1cb8e847a6ede61574dc4dec786e522635ec15`
+- Generated from commit date: `2026-12-18T02:40:42+08:00`
+- Theories: 290
+- Accepted submissions: 244
 - Accepted relation packages: 133
 
 ## Trust and verification
@@ -2053,6 +2053,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3ce66fec5c8e7d5e157f6fa0` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
+### TH-000229 · 自然轨道与最优秩k截断
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0aed2e459cd8df3ca3ee9fcc` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000230 · 自由能差的热力学积分公式
 
