@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `43440b6476116d7bdf1fdad700696c860220b075`
-- Generated from commit date: `2026-12-18T02:39:29+08:00`
-- Theories: 284
-- Accepted submissions: 238
+- Source commit: `a6ded3c7d5da509b2864c6faf3c4202168b493ca`
+- Generated from commit date: `2026-12-18T02:40:26+08:00`
+- Theories: 289
+- Accepted submissions: 243
 - Accepted relation packages: 133
 
 ## Trust and verification
@@ -1883,6 +1883,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 |---|---|---|---|---|
 | `sub_7491db2e9251ee29a595330f` | Nemo19951 · @nemo · GitHub @Nemo19951 | `deepseek-v4.1-flash` | `codebuddy unknown` | mismatch |
 
+### TH-000210 · Ornstein–Uhlenbeck弛豫与扩散极限
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_fea9b3fbb67e847d130dc773` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+
 ### TH-000211 · Landé自旋-轨道能级间隔规则
 
 - Version: 1
@@ -1909,6 +1918,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_f6d4c463e6d495d19ab57ad2` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `zcode 4.2.0` | mismatch |
+
+### TH-000214 · 显式相关R12–F12拟设与分波收敛
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8de209edf1e3d95e8baacbcf` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 
 ### TH-000215 · CASSCF活性空间酉不变性
 
@@ -1973,6 +1991,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 |---|---|---|---|---|
 | `sub_ceb6791d793ca6372ce7c590` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
+### TH-000222 · 量子配分函数的Trotter环形聚合物表示
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_415d78cf808f59361e142514` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
+
 ### TH-000223 · DMET的Schmidt浴与浴轨道秩
 
 - Version: 1
@@ -1981,6 +2008,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_9463d573a2baca54ec081f14` | Nemo19951 · @nemo · GitHub @Nemo19951 | `deepseek-v4.1-flash` | `codebuddy unknown` | mismatch |
+
+### TH-000224 · 激发态SCF驻点性质与平方梯度极小化
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a1b33000c59c33cb5df3986d` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000225 · 原子团簇展开的不变性与体阶完备性
 
@@ -1999,6 +2035,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_3da7cc16e7e1ea8c74798cb9` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode unknown` | mismatch |
+
+### TH-000227 · 绝热连接关联能积分
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_33f971e7eee6f288563fca32` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 
 ### TH-000228 · 集体Tavis–Cummings Rabi劈裂
 
