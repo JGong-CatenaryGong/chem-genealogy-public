@@ -1,0 +1,198 @@
+{
+ "protocol_version": 1,
+ "discipline_version": "v2",
+ "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+ "theory_no": "TH-000230",
+ "theory_version": 1,
+ "statement_hash": "94ef88247aada8792c3f952be8ba695a8a6e401014bbf87dd5832e513210b2fd",
+ "premise_gaps": [
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "TIFE.Result",
+    "TIFE.ti_formula",
+    "TIFE.freeEnergy_hasDerivAt"
+   ],
+   "description_zh": "卡片的正则配分函数是对核坐标连续积分的泛函；本工件把它实现为有限构型类型 `ι`（`Fintype ι`）上的 Boltzmann 求和，复用 kernel 的 `ChemLean.Kernel.DiscreteEnsemble`（简并度取 1），没有处理连续构型空间、动量积分或积分号下求导的合法性。",
+   "description_en": "The card's canonical partition function is an integral over continuous nuclear coordinates; the artifact realizes it as a Boltzmann sum over a finite configuration type `ι` (`Fintype ι`), reusing the kernel's `ChemLean.Kernel.DiscreteEnsemble` (degeneracy 1), and does not handle a continuous configuration space, momentum integrals, or the justification of differentiating under an integral."
+  },
+  {
+   "category": "model_assumption",
+   "resolution": "conditional",
+   "source": "agent",
+   "affected_results": [
+    "TIFE.freeEnergy_hasDerivAt",
+    "TIFE.ti_formula"
+   ],
+   "description_zh": "在每个耦合 `λ` 下取正则平衡系综，即权重为 `e^{−β E(λ,q)}` 且 `β = 1/(k_B T)` 固定（对应固定 `T` 与体积）；非平衡切换、滞后、有限时间慢增长误差均不在形式化范围内（卡片同样排除）。",
+   "description_en": "At each coupling `λ` a canonical equilibrium ensemble is assumed, with weights `e^{−β E(λ,q)}` at fixed `β = 1/(k_B T)` (fixed `T` and volume); non-equilibrium switching, hysteresis and finite-time slow-growth errors are outside the formalization (and excluded by the card)."
+  },
+  {
+   "category": "applicability",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "TIFE.path_derivative",
+    "TIFE.ftc"
+   ],
+   "description_zh": "路径能量取线性插值 `E(λ)=λE_A+(1−λ)E_B`，对 `λ` 处处可微，导数为常数 `E_A−E_B`；不可微的能量路径不在结论内。",
+   "description_en": "The path energy is the linear interpolation `E(λ)=λE_A+(1−λ)E_B`, differentiable in `λ` everywhere with constant derivative `E_A−E_B`; energy paths that are not differentiable are outside the conclusions."
+  },
+  {
+   "category": "definition",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "TIFE.sample_identity"
+   ],
+   "description_zh": "有限 `M` 样本平均 `⟨X⟩_M=(1/M)∑_{i<M}X(q_i)` 对固定样本 `q : Fin M → ι` 定义；`sample_identity` 对任意固定样本精确成立（是确定性恒等式），但“`M→∞` 时样本平均趋于系综平均”的统计收敛断言未形式化。",
+   "description_en": "The finite-`M` sample average `⟨X⟩_M=(1/M)∑_{i<M}X(q_i)` is defined for a fixed sample `q : Fin M → ι`; `sample_identity` holds exactly for every fixed sample (a deterministic identity), but the statistical convergence statement 'the sample average tends to the ensemble average as `M→∞`' is not formalized."
+  },
+  {
+   "category": "convention",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "TIFE.freeEnergy_hasDerivAt"
+   ],
+   "description_zh": "能量以焦耳、温度以开尔文计，`β = 1/(k_B T)`（单位 J⁻¹）作为正实数直接使用，`k_B` 与 `T` 未分别建模；自由能定义为 `A(λ) = −(1/β) ln Q(λ)`，即卡片中的 `−k_B T ln Q`；量纲仅经 `ChemLean.Kernel.QuantityConvention` 记录。",
+   "description_en": "Energies in joules and temperature in kelvin; `β = 1/(k_B T)` (units J⁻¹) is used directly as a positive real, with `k_B` and `T` not modelled separately; the free energy is defined as `A(λ) = −(1/β) ln Q(λ)`, i.e. the card's `−k_B T ln Q`; dimensions are recorded only through `ChemLean.Kernel.QuantityConvention`."
+  },
+  {
+   "category": "reference",
+   "resolution": "resolved",
+   "source": "agent",
+   "affected_results": [
+    "TIFE.endpoint",
+    "TIFE.ftc"
+   ],
+   "description_zh": "路径方向按卡片：`E(0)=E_B`、`E(1)=E_A`，故 `A(1)−A(0)` 是 B→A 的自由能差，且 `∫₀¹∂E/∂λ dλ = E(1)−E(0) = E_A−E_B`。",
+   "description_en": "The path orientation follows the card: `E(0)=E_B`, `E(1)=E_A`, so `A(1)−A(0)` is the free-energy difference B→A, and `∫₀¹∂E/∂λ dλ = E(1)−E(0) = E_A−E_B`."
+  }
+ ],
+ "formalization_kind": "substantive",
+ "main_result": {
+  "declaration": "TIFE.Result",
+  "kind": "theorem",
+  "assumptions_zh": [
+   "`β > 0`（固定逆温度 `β = 1/(k_B T)`）、非空有限构型类型 `ι`（`Fintype ι`）",
+   "线性耦合路径 `E(λ)=λE_A+(1−λ)E_B`，每个 `λ` 下正则平衡系综",
+   "各权重 `e^{−βE(λ,q)}` 正，故 `Q(λ)>0`；自由能 `A(λ)=−(1/β)ln Q(λ)`"
+  ],
+  "assumptions_en": [
+   "`β > 0` (fixed inverse temperature `β = 1/(k_B T)`), nonempty finite configuration type `ι` (`Fintype ι`)",
+   "Linear coupling path `E(λ)=λE_A+(1−λ)E_B`, with a canonical equilibrium ensemble at each `λ`",
+   "Weights `e^{−βE(λ,q)}` positive, so `Q(λ)>0`; free energy `A(λ)=−(1/β)ln Q(λ)`"
+  ],
+  "summary_zh": "工件形式化热力学积分的全部核心断言：线性路径 `E(λ)=λE_A+(1−λ)E_B` 满足 `E(0)=E_B`、`E(1)=E_A` 且 `∂E/∂λ=E_A−E_B`；不考虑熵时 `∫₀¹∂E/∂λ dλ = E(1)−E(0) = E_A−E_B`。对有限构型上的正则系综族（复用 kernel `DiscreteEnsemble`），`Q(λ)=∑_q e^{−βE(λ,q)}>0`，`A(λ)=−(1/β)ln Q(λ)` 满足 `A'(λ)=⟨∂E/∂λ⟩_λ`（`avgdE` 与 kernel `ensembleAverage` 一致），由微积分基本定理得 `A(1)−A(0)=∫₀¹⟨∂E/∂λ⟩dλ`；对任意固定 `M` 个构型，`∫₀¹⟨∂E/∂λ⟩_M dλ = ⟨E_A−E_B⟩_M` 精确成立。见证 `E_A=3, E_B=−1` 给出 `E(1)=3, E(0)=−1, ∂E/∂λ=4, ∫₀¹4=4`。",
+  "summary_en": "The artifact formalizes the core assertions of thermodynamic integration: the linear path `E(λ)=λE_A+(1−λ)E_B` satisfies `E(0)=E_B`, `E(1)=E_A` and `∂E/∂λ=E_A−E_B`; without entropy `∫₀¹∂E/∂λ dλ = E(1)−E(0) = E_A−E_B`. For a finite-configuration canonical ensemble family (reusing the kernel `DiscreteEnsemble`), `Q(λ)=∑_q e^{−βE(λ,q)}>0` and `A(λ)=−(1/β)ln Q(λ)` satisfy `A'(λ)=⟨∂E/∂λ⟩_λ` (`avgdE` agrees with the kernel `ensembleAverage`), and the fundamental theorem of calculus gives `A(1)−A(0)=∫₀¹⟨∂E/∂λ⟩dλ`; for any fixed `M` configurations, `∫₀¹⟨∂E/∂λ⟩_M dλ = ⟨E_A−E_B⟩_M` holds exactly. The witness `E_A=3, E_B=−1` gives `E(1)=3`, `E(0)=−1`, `∂E/∂λ=4`, `∫₀¹4=4`."
+ },
+ "statement_mapping": [
+  {
+   "lean_declaration": "TIFE.endpoint",
+   "card_statement_zh": "沿路径 `E(λ)=λE_A+(1−λ)E_B`，于是 `E(0)=E_B`、`E(1)=E_A`。",
+   "card_statement_en": "Along the path `E(λ)=λE_A+(1−λ)E_B`, so `E(0)=E_B` and `E(1)=E_A`.",
+   "mapping_zh": "直接验证 `pathEnergy EA EB 0 = EB` 与 `pathEnergy EA EB 1 = EA`。",
+   "mapping_en": "Directly verifies `pathEnergy EA EB 0 = EB` and `pathEnergy EA EB 1 = EA`."
+  },
+  {
+   "lean_declaration": "TIFE.path_derivative",
+   "card_statement_zh": "`∂E(λ)/∂λ` 存在，对线性插值它等于 `E_A − E_B`。",
+   "card_statement_en": "`∂E(λ)/∂λ` exists and for the linear interpolation equals `E_A − E_B`.",
+   "mapping_zh": "对每个 `λ` 证明 `HasDerivAt (pathEnergy EA EB) (EA − EB) λ`。",
+   "mapping_en": "For every `λ` proves `HasDerivAt (pathEnergy EA EB) (EA − EB) λ`."
+  },
+  {
+   "lean_declaration": "TIFE.ftc",
+   "card_statement_zh": "不考虑熵时 `∫₀¹ ∂E(λ)/∂λ dλ = E(1) − E(0)`，对线性插值等于 `E_A − E_B`。",
+   "card_statement_en": "Without entropy, `∫₀¹ ∂E(λ)/∂λ dλ = E(1) − E(0)`, which for the linear interpolation equals `E_A − E_B`.",
+   "mapping_zh": "用 `intervalIntegral.integral_const` 计算常导数在 `[0,1]` 上的积分并整理右端。",
+   "mapping_en": "Uses `intervalIntegral.integral_const` to evaluate the integral of the constant derivative on `[0,1]` and rearranges the right-hand side."
+  },
+  {
+   "lean_declaration": "TIFE.avg_eq_ensembleAverage",
+   "card_statement_zh": "把 `∂A/∂λ` 的右端“换成系综平均”。",
+   "card_statement_en": "Replace the right-hand side of `∂A/∂λ` by an ensemble average.",
+   "mapping_zh": "证明 `P.avgdE λ = ∑_q e^{−βE(λ,q)}∂E/∂λ(q) / ∑_q e^{−βE(λ,q)}` 等于 kernel `DiscreteEnsemble.ensembleAverage`（`prob` 乘 `dE` 求和）。",
+   "mapping_en": "Proves `P.avgdE λ = ∑_q e^{−βE(λ,q)}∂E/∂λ(q) / ∑_q e^{−βE(λ,q)}` equals the kernel `DiscreteEnsemble.ensembleAverage` (sum of `prob` times `dE`)."
+  },
+  {
+   "lean_declaration": "TIFE.freeEnergy_hasDerivAt",
+   "card_statement_zh": "`∂A/∂λ = −k_BT (1/Q) ∂Q/∂λ = ⟨∂E(λ)/∂λ⟩`。",
+   "card_statement_en": "`∂A/∂λ = −k_BT (1/Q) ∂Q/∂λ = ⟨∂E(λ)/∂λ⟩`.",
+   "mapping_zh": "对 `Q(λ)=∑_q e^{−βE(λ,q)}` 逐项求导（`HasDerivAt.fun_sum` + 链式法则），再对 `A=−(1/β)ln Q` 用 `HasDerivAt.log`，化简得 `A'(λ)=avgdE λ`。",
+   "mapping_en": "Differentiates `Q(λ)=∑_q e^{−βE(λ,q)}` termwise (`HasDerivAt.fun_sum` plus the chain rule), then applies `HasDerivAt.log` to `A=−(1/β)ln Q` and simplifies to `A'(λ)=avgdE λ`."
+  },
+  {
+   "lean_declaration": "TIFE.ti_formula",
+   "card_statement_zh": "热力学积分公式 `A(1)−A(0)=∫₀¹⟨∂E(λ)/∂λ⟩dλ`。",
+   "card_statement_en": "The thermodynamic integration formula `A(1)−A(0)=∫₀¹⟨∂E(λ)/∂λ⟩dλ`.",
+   "mapping_zh": "对 `A(λ)` 用 `intervalIntegral.integral_eq_sub_of_hasDerivAt`（`A'(λ)=avgdE λ`，`avgdE` 连续由 `differentiable_avgdE` 得到）。",
+   "mapping_en": "Applies `intervalIntegral.integral_eq_sub_of_hasDerivAt` to `A(λ)` (`A'(λ)=avgdE λ`, with `avgdE` continuous from `differentiable_avgdE`)."
+  },
+  {
+   "lean_declaration": "TIFE.sample_identity",
+   "card_statement_zh": "有限 `M` 个构型上的样本平均 `⟨X⟩_M=(1/M)∑X(q_i)` 及其热力学积分。",
+   "card_statement_en": "The finite-`M` sample average `⟨X⟩_M=(1/M)∑X(q_i)` and its thermodynamic integration.",
+   "mapping_zh": "证明对任意固定样本，`∫₀¹⟨∂E/∂λ⟩_M dλ = ⟨E_A−E_B⟩_M`（被积函数与 `λ` 无关）；与系综平均的极限关系未形式化。",
+   "mapping_en": "Proves that for every fixed sample, `∫₀¹⟨∂E/∂λ⟩_M dλ = ⟨E_A−E_B⟩_M` (the integrand is independent of `λ`); the limit relation to the ensemble average is not formalized."
+  }
+ ],
+ "nontriviality": [
+  {
+   "check": "TIFE.freeEnergy_hasDerivAt",
+   "kind": "derivation",
+   "detail_zh": "需对 `Q(λ)=∑_q e^{−βE(λ,q)}` 逐项用 `HasDerivAt.fun_sum` 与指数链式法则求导（得到 `−β·derivativeSum`），再用 `HasDerivAt.log` 处理 `log Q`，最后用 `field_simp` 把 `−(1/β)·(−β·derivativeSum/Q)` 化为 `derivativeSum/boltzmannSum`；纯定义展开得不到。",
+   "detail_en": "It differentiates `Q(λ)=∑_q e^{−βE(λ,q)}` termwise with `HasDerivAt.fun_sum` and the exponential chain rule (giving `−β·derivativeSum`), applies `HasDerivAt.log` to `log Q`, and uses `field_simp` to reduce `−(1/β)·(−β·derivativeSum/Q)` to `derivativeSum/boltzmannSum`; pure unfolding does not give this."
+  },
+  {
+   "check": "TIFE.ti_formula",
+   "kind": "FTC",
+   "detail_zh": "需调用微积分基本定理 `intervalIntegral.integral_eq_sub_of_hasDerivAt`，并分别证明 `avgdE` 的导数存在（分子、分母分别可微，分母 `boltzmannSum > 0` 处处非零，商可微）与连续（由可微得到），才能得到积分可积性。",
+   "detail_en": "It invokes the fundamental theorem of calculus `intervalIntegral.integral_eq_sub_of_hasDerivAt`, and separately proves that `avgdE` is differentiable (numerator and denominator differentiable, denominator `boltzmannSum > 0` everywhere nonzero, quotient differentiable) and continuous (from differentiability), to obtain integrability."
+  },
+  {
+   "check": "TIFE.avg_eq_ensembleAverage",
+   "kind": "reuse",
+   "detail_zh": "需要把本工件的 `derivativeSum/boltzmannSum` 与 kernel 的 `DiscreteEnsemble.ensembleAverage`（`∑ prob q * dE q`，`prob = boltzmannWeight/partitionFunction`）对齐，涉及 `partitionFunction` 与 `boltzmannSum` 的求和恒等与 `Finset.sum_div`。",
+   "detail_en": "It aligns the artifact's `derivativeSum/boltzmannSum` with the kernel's `DiscreteEnsemble.ensembleAverage` (`∑ prob q * dE q`, `prob = boltzmannWeight/partitionFunction`), using the sum identity between `partitionFunction` and `boltzmannSum` and `Finset.sum_div`."
+  },
+  {
+   "check": "TIFE.ftc",
+   "kind": "computation",
+   "detail_zh": "`∫₀¹ (EA−EB) dλ = E(1)−E(0)` 由 `intervalIntegral.integral_const` 化为 `(1−0)·(EA−EB)` 与端点表达式比较；不是 `rfl`。",
+   "detail_en": "`∫₀¹ (EA−EB) dλ = E(1)−E(0)` is reduced by `intervalIntegral.integral_const` to `(1−0)·(EA−EB)` compared with the endpoint expression; it is not `rfl`."
+  },
+  {
+   "check": "TIFE.witness",
+   "kind": "concrete_instance",
+   "detail_zh": "见证 `E_A=3, E_B=−1`：`pathEnergy 3 (−1) 1 = 3`、`pathEnergy 3 (−1) 0 = −1`、`pathDerivative 3 (−1) = 4`、`∫₀¹ 4 = 4`、`(1/2)·4 = 2`。",
+   "detail_en": "Witness `E_A=3, E_B=−1`: `pathEnergy 3 (−1) 1 = 3`, `pathEnergy 3 (−1) 0 = −1`, `pathDerivative 3 (−1) = 4`, `∫₀¹ 4 = 4`, `(1/2)·4 = 2`."
+  }
+ ],
+ "kernel_gaps": [
+  {
+   "id": "K1",
+   "signature": "TIFE.CanonicalPath : Type → Type",
+   "status": "no_kernel_support",
+   "concept_zh": "kernel-1.0.0 的 `ChemLean.Kernel.StatMech` 只提供固定 `DiscreteEnsemble`（能量与 β 固定）的 `partitionFunction`/`prob`/`ensembleAverage`，没有以耦合参数 `λ` 为自变量的系综族、自由能函数或热力学积分公式；这些在本工件内构造。",
+   "concept_en": "`ChemLean.Kernel.StatMech` in kernel-1.0.0 provides only the fixed `DiscreteEnsemble` (fixed energies and β) with `partitionFunction`/`prob`/`ensembleAverage`; there is no coupling-parameter family of ensembles, free-energy function or thermodynamic integration formula, which are built here."
+  },
+  {
+   "id": "K2",
+   "signature": "TIFE.CanonicalPath.avgdE : ℝ → ℝ",
+   "status": "reused_from_kernel",
+   "concept_zh": "系综平均复用 kernel 的 `DiscreteEnsemble.ensembleAverage`（通过 `avg_eq_ensembleAverage` 证明两种写法一致），简并度取常数 1。",
+   "concept_en": "The ensemble average reuses the kernel's `DiscreteEnsemble.ensembleAverage` (agreement of the two presentations proved in `avg_eq_ensembleAverage`), with constant degeneracy 1."
+  },
+  {
+   "id": "K3",
+   "signature": "TIFE.energyDimension / TIFE.betaDimension",
+   "status": "convention_only",
+   "concept_zh": "能量 `M L² T⁻²` 与逆温度 `J⁻¹` 仅以 `ChemLean.Kernel.QuantityConvention` 记录（`E` 单位 J、`β` 单位 1/J），未把数值量挂到 `SIUnit` 做换算检查；连续构型积分（测度）未建模。",
+   "concept_en": "Energy `M L² T⁻²` and inverse temperature `J⁻¹` are recorded only through `ChemLean.Kernel.QuantityConvention` (`E` in J, `β` in 1/J), without attaching numerical quantities to `SIUnit` for conversion checks; the continuous configuration integral (measure) is not modelled."
+  }
+ ]
+}
