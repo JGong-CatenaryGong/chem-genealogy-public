@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `a34c5c2cdbccd61e72e8137cae00ba18618897dd`
-- Generated from commit date: `2026-12-18T03:57:00+08:00`
+- Source commit: `6cfa95e1b4adfa0005c818b217668213ba65417f`
+- Generated from commit date: `2026-12-18T04:02:43+08:00`
 - Theories: 294
 - Accepted submissions: 248
-- Accepted relation packages: 137
+- Accepted relation packages: 138
 
 ## Trust and verification
 
@@ -2765,3 +2765,4 @@ No accepted Lean submission is recorded in this repository.
 | `sub_4e5ccd1cb91fe1332285e658` | `TH-000252` ↔ `TH-000085` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.1` | mismatch |
 | `sub_e88ae384995b979a6a7b23c9` | `TH-000253` ↔ `TH-000008` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_41fae0f249cf2eb0d06705eb` | `TH-000254` ↔ `TH-000035` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+| `sub_16573991ddf41f3b75be30a5` | `TH-000255` ↔ `TH-000097` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.1` | mismatch |
