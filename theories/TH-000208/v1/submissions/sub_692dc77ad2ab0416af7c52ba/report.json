@@ -1,0 +1,207 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "model_assumption",
+      "description_zh": "卡片在公切线句中未单独写出 $x_\\alpha\\ne x_\\beta$，但割线斜率的分母必须非零。`CONVEXPHASE.common_tangent_slopes` 显式要求 `hne : xα ≠ xβ`；`CONVEXPHASE.convexphase_main` 则由卡片随后给出的 $x_\\alpha<x<x_\\beta$ 推出该条件。",
+      "description_en": "The card's common-tangent sentence does not separately state $x_\\alpha\\ne x_\\beta$, but the secant-slope denominator must be nonzero. `CONVEXPHASE.common_tangent_slopes` explicitly requires `hne : xα ≠ xβ`; `CONVEXPHASE.convexphase_main` derives it from the card's subsequent condition $x_\\alpha<x<x_\\beta$.",
+      "affected_results": [
+        "CONVEXPHASE.common_tangent_slopes",
+        "CONVEXPHASE.convexphase_main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "description_zh": "要从公切线推出平衡自由能的下凸包络恒等式，仅有接触点和相等导数还不够；还需要该直线在整个组成区间上位于所有候选相曲线下方。`CONVEXPHASE.CommonTangent.support` 显式保留这一全局支撑条件，斜率与化学势引理则不使用它。",
+      "description_en": "Contact points and equal derivatives alone do not imply the equilibrium lower-convex-envelope identity; the line must also lie below every candidate phase curve throughout the composition interval. `CONVEXPHASE.CommonTangent.support` retains this global-support condition explicitly, while the slope and chemical-potential lemmas do not use it.",
+      "affected_results": [
+        "CONVEXPHASE.equilibrium_eq_tangentLine_on",
+        "CONVEXPHASE.equilibrium_convexOn_coexistence",
+        "CONVEXPHASE.equilibrium_common_tangent",
+        "CONVEXPHASE.convexphase_main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "description_zh": "卡片要求界面能可忽略，而精确等式需要一个明确的零界面项模型。`CONVEXPHASE.BulkPhaseModel.interfacialEnergy_zero` 将界面能贡献设为零；本工件不给出非零小界面能时的误差界。",
+      "description_en": "The card assumes negligible interfacial energy, whereas exact equalities require an explicit zero-interfacial-term model. `CONVEXPHASE.BulkPhaseModel.interfacialEnergy_zero` sets this contribution to zero; no error bound for a small nonzero interfacial energy is proved.",
+      "affected_results": [
+        "CONVEXPHASE.TwoPhaseMixture.molarEnergy",
+        "CONVEXPHASE.equilibrium_eq_tangentLine_on",
+        "CONVEXPHASE.convexphase_main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G4",
+      "category": "definition",
+      "description_zh": "卡片只说相曲线在 $[0,1]$ 上可微。为使用标准 `deriv` 和化学势公式，`CONVEXPHASE.CommonTangent` 另在两个接触点显式要求 `HasDerivAt` 全导数。对于内部点这可由通常可微性获得；在 $x=0$ 或 $x=1$ 端点，它是比单边/区间内可微更强的约定条件。",
+      "description_en": "The card states only differentiability on $[0,1]$. To use standard `deriv` and the chemical-potential formulas, `CONVEXPHASE.CommonTangent` additionally requires full `HasDerivAt` derivatives at both contacts. At interior points this follows from ordinary differentiability; at $x=0$ or $x=1$ it is a stronger convention-dependent condition than one-sided or within-domain differentiability.",
+      "affected_results": [
+        "CONVEXPHASE.common_tangent_slopes",
+        "CONVEXPHASE.common_tangent_chemical_potentials",
+        "CONVEXPHASE.convexphase_main"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "CONVEXPHASE.convexphase_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`M : CONVEXPHASE.BulkPhaseModel ι` 固定 $T,p$，提供候选体相曲线、平衡摩尔自由能及 `IsLowerConvexEnvelope` 证据，并显式携带零界面能贡献。",
+      "每条相曲线在 `compositionDomain = Set.Icc 0 1` 上满足 `DifferentiableOn`；`T : CommonTangent M.phases α β xα xβ m b` 另提供两个接触点的 `HasDerivAt` 全导数、共同斜率、接触值和全局支撑。",
+      "主定理显式假设 `hxα : xα < x` 与 `hxβ : x < xβ`，从而得到切点非重合、$0<\\lambda<1$ 以及正的割线分母。",
+      "两相混合采用摩尔相分数 $1-\\lambda$ 与 $\\lambda$，总组成守恒；`betaFraction` 与 `alphaFraction` 不是体积分数。",
+      "所有额外条件均出现在主定理参数或其显式结构字段中，并在 `premise_gaps` 的 G1–G4 中说明；没有自定义公理或隐藏的物理桥前提。",
+      "结论不断言任意相曲线族都存在平衡包络，不给出切线区间外的显式混合能公式，也不确定旋节极限或成核速率。"
+    ],
+    "assumptions_en": [
+      "`M : CONVEXPHASE.BulkPhaseModel ι` fixes $T,p$, supplies candidate bulk-phase curves, equilibrium molar free energy and an `IsLowerConvexEnvelope` proof, and explicitly carries a zero interfacial-energy contribution.",
+      "Each phase curve is `DifferentiableOn` `compositionDomain = Set.Icc 0 1`; `T : CommonTangent M.phases α β xα xβ m b` additionally supplies full `HasDerivAt` derivatives at both contacts, a common slope, contact values, and global support.",
+      "The main theorem explicitly assumes `hxα : xα < x` and `hxβ : x < xβ`, yielding distinct contacts, $0<\\lambda<1$, and a positive secant denominator.",
+      "Two-phase mixing uses molar phase fractions $1-\\lambda$ and $\\lambda$ with conserved overall composition; `betaFraction` and `alphaFraction` are not volume fractions.",
+      "All additional conditions occur as theorem parameters or explicit structure fields and are documented as G1–G4 in `premise_gaps`; there are no custom axioms or hidden physical bridge premises.",
+      "The result does not assert existence of an equilibrium envelope for every phase-curve family, gives no explicit mixture-energy formula outside the tangent interval, and determines neither spinodal limits nor nucleation rates."
+    ],
+    "summary_zh": "在固定 $T,p$、总组成守恒和零界面能的二元体相模型中，证明全局支撑公切线满足 $g_\\alpha'(x_\\alpha)=g_\\beta'(x_\\beta)=[g_\\beta(x_\\beta)-g_\\alpha(x_\\alpha)]/(x_\\beta-x_\\alpha)$，并且两相的 $\\mu_A$、$\\mu_B$ 分别相等。对 $x_\\alpha<x<x_\\beta$，证明 $\\lambda=(x-x_\\alpha)/(x_\\beta-x_\\alpha)$、$1-\\lambda=(x_\\beta-x)/(x_\\beta-x_\\alpha)$、$0<\\lambda<1$ 及组成平衡。进一步用 Jensen 不等式、包络最大性和显式杠杆混合物的双边夹逼，证明平衡能等于公切线和该混合物的能量。",
+    "summary_en": "In a binary bulk-phase model at fixed $T,p$ with conserved overall composition and zero interfacial energy, proves that a global supporting common tangent satisfies $g_\\alpha'(x_\\alpha)=g_\\beta'(x_\\beta)=[g_\\beta(x_\\beta)-g_\\alpha(x_\\alpha)]/(x_\\beta-x_\\alpha)$ and that $\\mu_A$ and $\\mu_B$ are respectively equal in the two phases. For $x_\\alpha<x<x_\\beta$, proves $\\lambda=(x-x_\\alpha)/(x_\\beta-x_\\alpha)$, $1-\\lambda=(x_\\beta-x)/(x_\\beta-x_\\alpha)$, $0<\\lambda<1$, and composition balance. Furthermore, a two-sided argument using Jensen's inequality, envelope maximality, and the explicit lever-rule mixture proves that equilibrium energy equals both the common tangent and that mixture's energy."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "在固定温度 $T$ 和压力 $p$ 下，令 $g_\\alpha(x)$ 为候选体相的摩尔 Gibbs 自由能，$x\\in[0,1]$ 为组元 $B$ 的摩尔分数且相曲线可微。",
+      "card_statement_en": "At fixed temperature $T$ and pressure $p$, let $g_\\alpha(x)$ be the molar Gibbs energy of a candidate bulk phase, with $x\\in[0,1]$ the mole fraction of component $B$ and the phase curve differentiable.",
+      "lean_declaration": "`CONVEXPHASE.compositionDomain`, `CONVEXPHASE.PhaseCurve`, `CONVEXPHASE.BulkPhaseModel`, `CONVEXPHASE.convexPhaseConvention`",
+      "mapping_zh": "`compositionDomain` 定义为 `Set.Icc 0 1`；`PhaseCurve` 包含曲线及 `DifferentiableOn` 证据；`BulkPhaseModel` 记录固定 $T,p$；`convexPhaseConvention` 复用 kernel 的 `QuantityConvention` 记录单位与参考约定。",
+      "mapping_en": "`compositionDomain` is `Set.Icc 0 1`; `PhaseCurve` contains a curve and its `DifferentiableOn` proof; `BulkPhaseModel` records fixed $T,p$; `convexPhaseConvention` reuses the kernel `QuantityConvention` for units and reference conventions."
+    },
+    {
+      "card_statement_zh": "以摩尔分数 $1-\\lambda$ 和 $\\lambda$ 混合两相，则 $x=(1-\\lambda)x_\\alpha+\\lambda x_\\beta$ 且 $g=(1-\\lambda)g_\\alpha(x_\\alpha)+\\lambda g_\\beta(x_\\beta)$，其中 $\\lambda\\in[0,1]$。",
+      "card_statement_en": "Mixing two phases with mole fractions $1-\\lambda$ and $\\lambda$ gives $x=(1-\\lambda)x_\\alpha+\\lambda x_\\beta$ and $g=(1-\\lambda)g_\\alpha(x_\\alpha)+\\lambda g_\\beta(x_\\beta)$ for $\\lambda\\in[0,1]$.",
+      "lean_declaration": "`CONVEXPHASE.mixtureComposition`, `CONVEXPHASE.mixtureEnergy`, `CONVEXPHASE.TwoPhaseMixture`, `CONVEXPHASE.TwoPhaseMixture.FeasibleAt`",
+      "mapping_zh": "两个定义逐项使用卡片的加权和；`TwoPhaseMixture` 携带接触组成与相分数的 `[0,1]` 约束，`FeasibleAt` 将总组成守恒写成 `overallComposition = x`。",
+      "mapping_en": "The two definitions use exactly the card's weighted sums; `TwoPhaseMixture` carries `[0,1]` constraints for contact compositions and phase fraction, while `FeasibleAt` states overall-composition conservation as `overallComposition = x`."
+    },
+    {
+      "card_statement_zh": "给定总组成时，平衡自由能是所有此类相混合物的下凸包络。",
+      "card_statement_en": "At a given overall composition, the equilibrium free energy is the lower convex envelope of all such phase mixtures.",
+      "lean_declaration": "`CONVEXPHASE.IsLowerConvexEnvelope`, `CONVEXPHASE.envelope_le_twoPhaseMixture`, `CONVEXPHASE.envelope_le_feasible_mixture`, `CONVEXPHASE.equilibrium_eq_tangentLine_on`",
+      "mapping_zh": "`IsLowerConvexEnvelope` 以最大凸下界刻画包络；`envelope_le_twoPhaseMixture` 用 Jensen 不等式证明每个两相混合物都不低于包络，`envelope_le_feasible_mixture` 加入总组成守恒；在公切线区间，`equilibrium_eq_tangentLine_on` 证明杠杆混合物实际达到包络。",
+      "mapping_en": "`IsLowerConvexEnvelope` characterizes the envelope as the greatest convex lower bound; `envelope_le_twoPhaseMixture` uses Jensen's inequality to prove that every two-phase mixture lies above it, and `envelope_le_feasible_mixture` adds composition conservation. On a common-tangent interval, `equilibrium_eq_tangentLine_on` proves that the lever-rule mixture attains the envelope."
+    },
+    {
+      "card_statement_zh": "若公切线在 $x_\\alpha$ 和 $x_\\beta$ 处相切，则 $g_\\alpha'(x_\\alpha)=g_\\beta'(x_\\beta)=[g_\\beta(x_\\beta)-g_\\alpha(x_\\alpha)]/(x_\\beta-x_\\alpha)$。",
+      "card_statement_en": "If a common tangent touches at $x_\\alpha$ and $x_\\beta$, then $g_\\alpha'(x_\\alpha)=g_\\beta'(x_\\beta)=[g_\\beta(x_\\beta)-g_\\alpha(x_\\alpha)]/(x_\\beta-x_\\alpha)$.",
+      "lean_declaration": "`CONVEXPHASE.CommonTangent`, `CONVEXPHASE.common_tangent_slopes`",
+      "mapping_zh": "`CommonTangent` 给出相同斜率和两个接触值；`common_tangent_slopes` 先证两个 `deriv` 相等，再在 `xα ≠ xβ` 下证明它们等于割线斜率。",
+      "mapping_en": "`CommonTangent` supplies a common slope and both contact values; `common_tangent_slopes` proves equality of the two `deriv` values and, under `xα ≠ xβ`, their equality with the secant slope."
+    },
+    {
+      "card_statement_zh": "对单条相曲线，$\\mu_A=g-xg'$ 且 $\\mu_B=g+(1-x)g'$，所以相同切线斜率和截距意味着共存相化学势相等。",
+      "card_statement_en": "For one phase curve, $\\mu_A=g-xg'$ and $\\mu_B=g+(1-x)g'$, so equal tangent slopes and intercepts imply equal chemical potentials in the coexisting phases.",
+      "lean_declaration": "`CONVEXPHASE.chemicalPotentialA`, `CONVEXPHASE.chemicalPotentialB`, `CONVEXPHASE.common_tangent_chemical_potentials`",
+      "mapping_zh": "两个定义直接采用卡片公式；辅助定理证明 $\\mu_A=b$、$\\mu_B=m+b$，主化学势定理据此给出两相的两组等式。",
+      "mapping_en": "The two definitions use the card's formulas directly; auxiliary theorems prove $\\mu_A=b$ and $\\mu_B=m+b$, from which the main chemical-potential theorem gives both equalities between the phases."
+    },
+    {
+      "card_statement_zh": "对 $x_\\alpha<x<x_\\beta$，相 $\\beta$ 的分数为 $\\lambda=(x-x_\\alpha)/(x_\\beta-x_\\alpha)$，相 $\\alpha$ 的分数为 $1-\\lambda=(x_\\beta-x)/(x_\\beta-x_\\alpha)$。",
+      "card_statement_en": "For $x_\\alpha<x<x_\\beta$, the fraction of phase $\\beta$ is $\\lambda=(x-x_\\alpha)/(x_\\beta-x_\\alpha)$ and the fraction of phase $\\alpha$ is $1-\\lambda=(x_\\beta-x)/(x_\\beta-x_\\alpha)$.",
+      "lean_declaration": "`CONVEXPHASE.betaFraction`, `CONVEXPHASE.alphaFraction`, `CONVEXPHASE.lever_rule`, `CONVEXPHASE.lever_composition`, `CONVEXPHASE.lever_alphaFraction`",
+      "mapping_zh": "`betaFraction` 和 `alphaFraction` 是两个相分数；`lever_rule` 同时证明严格正性、小于一、互补分数公式与组成平衡，所有代数均由非零分母条件支撑。",
+      "mapping_en": "`betaFraction` and `alphaFraction` are the two phase fractions; `lever_rule` proves strict positivity, upper bound, the complementary-fraction formula, and composition balance, with every division justified by a nonzero denominator."
+    },
+    {
+      "card_statement_zh": "这些结论要求固定 $T,p$ 下的体相平衡、总组成守恒及可忽略界面能；不得在无密度时换成体积分数，也不确定旋节极限或成核速率。",
+      "card_statement_en": "These conclusions assume bulk equilibrium at fixed $T,p$, conserved overall composition, and negligible interfacial energy; they do not use volume fractions without densities and do not determine spinodal limits or nucleation rates.",
+      "lean_declaration": "`CONVEXPHASE.BulkPhaseModel`, `CONVEXPHASE.TwoPhaseMixture.FeasibleAt`, `CONVEXPHASE.convexphase_main`",
+      "mapping_zh": "`BulkPhaseModel` 显式记录固定 $T,p$、体相包络与零界面能，`FeasibleAt` 记录组成守恒；所有相分数均命名为摩尔分数。非断言保留在 `limitations`，没有转成额外定理。",
+      "mapping_en": "`BulkPhaseModel` explicitly records fixed $T,p$, the bulk envelope, and zero interfacial energy, while `FeasibleAt` records composition conservation; every phase fraction is specified as a mole fraction. The non-claims remain in `limitations` and are not promoted to extra theorems."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "CONVEXPHASE.witness_isLowerConvexEnvelope",
+      "kind": "concrete_envelope_model",
+      "detail_zh": "构造两条不同抛物线 $g_0(x)=x^2$、$g_1(x)=(x-1)^2$，证明零函数不仅低于二者，而且通过任意凸下界在端点 $0,1$ 的估计证明其最大性，因而是真正的下凸包络。",
+      "detail_en": "Constructs two distinct parabolas $g_0(x)=x^2$ and $g_1(x)=(x-1)^2$ and proves that zero is not merely below both but is maximal, by estimating any convex lower bound at endpoints $0,1$; hence it is genuinely the lower convex envelope."
+    },
+    {
+      "check": "CONVEXPHASE.witnessCommonTangent",
+      "kind": "concrete_supporting_tangent",
+      "detail_zh": "证明零直线在具体模型中于 $x=0$ 和 $x=1$ 接触两相，两个全导数均为零，并且全局低于两条抛物线；因此主定理的公切线假设可满足。",
+      "detail_en": "Proves that the zero line touches the two concrete phases at $x=0$ and $x=1$, both full derivatives are zero, and the line globally supports both parabolas; thus the main theorem's common-tangent hypotheses are satisfiable."
+    },
+    {
+      "check": "CONVEXPHASE.witness_mixture_strictly_below_pure_phases",
+      "kind": "strict_energy_lowering",
+      "detail_zh": "在 $x=1/4$ 处显式计算 $\\lambda=1/4$，端点混合能为零，而两个纯相能量分别为 $1/16$ 与 $9/16$，均严格大于零，排除了只有退化纯相情形的平凡见证。",
+      "detail_en": "At $x=1/4$, explicitly computes $\\lambda=1/4$ and zero endpoint-mixture energy, while the pure-phase energies are $1/16$ and $9/16$, both strictly positive; this rules out a trivial pure-phase-only witness."
+    },
+    {
+      "check": "CONVEXPHASE.witness_main_quarter",
+      "kind": "primary_theorem_instantiation",
+      "detail_zh": "将 `CONVEXPHASE.convexphase_main` 应用于完整 `witnessBulkModel` 和 `witnessCommonTangent`，得到 $\\lambda=1/4$、平衡能为零、两相 $\\mu_A$ 相等及 $\\lambda>0$，直接检查主定理非空且产生非平凡数值结论。",
+      "detail_en": "Applies `CONVEXPHASE.convexphase_main` to the complete `witnessBulkModel` and `witnessCommonTangent`, obtaining $\\lambda=1/4$, zero equilibrium energy, equal $\\mu_A$ in the phases, and $\\lambda>0$; this directly checks that the primary theorem is inhabited and yields nontrivial numerical conclusions."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "id": "D1",
+      "decision_zh": "用最大凸下界 `IsLowerConvexEnvelope` 表达下凸包络，而不是把 `sInf` 的存在性隐含进定义。通过 `envelope_le_twoPhaseMixture` 与 `equilibrium_eq_tangentLine_on` 连接混合能下界和公切线区间上的达到性。",
+      "decision_en": "Uses the greatest convex lower bound `IsLowerConvexEnvelope` rather than hiding existence of an `sInf` in the definition. `envelope_le_twoPhaseMixture` and `equilibrium_eq_tangentLine_on` connect this interface to mixture-energy bounds and attainment on common-tangent intervals.",
+      "affected_declarations": [
+        "CONVEXPHASE.IsLowerConvexEnvelope",
+        "CONVEXPHASE.envelope_le_twoPhaseMixture",
+        "CONVEXPHASE.equilibrium_eq_tangentLine_on"
+      ]
+    },
+    {
+      "id": "D2",
+      "decision_zh": "所有热力学函数使用带单位约定的实数值，而不是把 `deriv` 直接作用于 kernel 的 `Quantity`；这避免在导数中引入未定义的量纲除法。`convexPhaseConvention` 保留 $\\mathrm{J\\,mol^{-1}}$、K、Pa 与无量纲约定。",
+      "decision_en": "Thermodynamic functions use real numerical values with a unit convention rather than applying `deriv` directly to kernel `Quantity`; this avoids undefined dimensional division in derivatives. `convexPhaseConvention` retains $\\mathrm{J\\,mol^{-1}}$, K, Pa, and dimensionless conventions.",
+      "affected_declarations": [
+        "CONVEXPHASE.PhaseCurve",
+        "CONVEXPHASE.chemicalPotentialA",
+        "CONVEXPHASE.chemicalPotentialB",
+        "CONVEXPHASE.convexPhaseConvention"
+      ]
+    },
+    {
+      "id": "D3",
+      "decision_zh": "混合物结构直接对应卡片的两相混合公式；没有声称在切线区间之外，两相混合物穷尽了任意有限多相混合物的全部下确界性质。",
+      "decision_en": "The mixture structure directly matches the card's two-phase mixing formulas; it does not claim that, outside tangent intervals, two-phase mixtures exhaust every infimum property of arbitrary finite multiphase mixtures.",
+      "affected_declarations": [
+        "CONVEXPHASE.TwoPhaseMixture",
+        "CONVEXPHASE.envelope_le_twoPhaseMixture",
+        "CONVEXPHASE.equilibrium_eq_tangentLine_on"
+      ]
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "$x,x_\\alpha,x_\\beta,\\lambda$ 为无量纲摩尔分数；$g,E,\\mu_A,\\mu_B,m,b$ 以 $\\mathrm{J\\,mol^{-1}}$ 计；$T$ 以 K 计，$p$ 以 Pa 计。参考约定为固定 $T,p$ 的体相平衡、总摩尔组成守恒及零界面能贡献。无密度数据时不进行体积分数换算。",
+    "units_conventions_en": "$x,x_\\alpha,x_\\beta,\\lambda$ are dimensionless mole fractions; $g,E,\\mu_A,\\mu_B,m,b$ are in $\\mathrm{J\\,mol^{-1}}$; $T$ is in K and $p$ in Pa. The reference convention is bulk equilibrium at fixed $T,p$, conserved overall molar composition, and zero interfacial-energy contribution. No volume-fraction conversion is made without density data."
+  },
+  "limitations": [
+    {
+      "id": "L1",
+      "description_zh": "本工件把给定平衡能是下凸包络作为卡片模型接口，并不从任意候选相曲线单独推出该包络的存在性。",
+      "description_en": "The artifact treats the given equilibrium energy being a lower convex envelope as the card's model interface; it does not derive existence of such an envelope for every arbitrary family of candidate phase curves."
+    },
+    {
+      "id": "L2",
+      "description_zh": "平衡能由杠杆混合物达到的显式结论只在全局支撑公切线的闭接触区间内证明；不声称给出区间外的分段显式公式。",
+      "description_en": "Attainment of equilibrium energy by a lever-rule mixture is proved on the closed contact interval of a global supporting common tangent; no explicit piecewise formula outside that interval is claimed."
+    },
+    {
+      "id": "L3",
+      "description_zh": "所有相分数均为摩尔分数。工件不包含密度、体积换算、旋节极限、亚稳态判据、成核速率或界面能非零时的修正。",
+      "description_en": "All phase fractions are mole fractions. The artifact contains no densities, volume conversion, spinodal limits, metastability criteria, nucleation rates, or corrections for nonzero interfacial energy."
+    }
+  ]
+}
