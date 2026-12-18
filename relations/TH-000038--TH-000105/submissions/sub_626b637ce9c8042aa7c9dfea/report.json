@@ -1,0 +1,223 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "discipline_hash": "b90ee105418b944d0df7e6a070a1a92e5efdf68a09c5dfe0af81ad6b0fa95834",
+  "statement_hash": "1af680a4d727412ac673863b5f7a5f763a5a8716267fb66bc2adb8269ccfde77",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.sternVolmerAffine",
+        "ChemRelation.fanoPeakAffine"
+      ],
+      "description_zh": "本关系只识别两端中心公式的共享 `AffineResponse` 形式：Stern–Volmer 以实际浓度 `q` 为自变量，Fano 峰以 `x=q²` 为自变量；两个 `q` 的物理含义不同，不能由此推出两个物理模型或实验观测量等价。",
+      "description_en": "This relation identifies only the shared `AffineResponse` form of the two central formulas: Stern–Volmer uses actual concentration `q` as its input, while the Fano peak uses `x=q²`; the two `q` parameters have different physical meanings, so equivalence of the physical models or experimental observables does not follow."
+    },
+    {
+      "category": "applicability",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.fanoPeakAffine"
+      ],
+      "description_zh": "Fano 峰响应只在 `q≠0` 时使用；`q=0` 的反共振没有该有限峰表达式（线型只在 `ε→±∞` 趋于 `D²`）。Stern–Volmer 对任意实 `q` 的仿射响应不限制 `q≠0`；本关系仅在 Fano `q≠0` 的峰嵌入范围内比较。",
+      "description_en": "The Fano peak response is used only for `q≠0`; the `q=0` antiresonance has no such finite-peak expression (the profile tends to `D²` only as `ε→±∞`). The Stern–Volmer affine response for arbitrary real `q` imposes no `q≠0` restriction; the relation compares only within the Fano `q≠0` peak embedding."
+    },
+    {
+      "category": "definition",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.fanoPeakResponse"
+      ],
+      "description_zh": "`fanoPeakResponse` 是本工件新增的桥接定义，将 Fano 峰 `D²(1+q²)` 写成 kernel 的 `AffineResponse`，斜率与截距均为 `D²`；`fanoPeakAffine` 和 `fanoPeakUpper` 证明它与右端峰公式及全局上界一致。",
+      "description_en": "`fanoPeakResponse` is the bridge definition introduced here, writing the Fano peak `D²(1+q²)` as a kernel `AffineResponse` with slope and intercept both `D²`; `fanoPeakAffine` and `fanoPeakUpper` prove agreement with the right endpoint's peak formula and global upper bound."
+    },
+    {
+      "category": "applicability",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "description_zh": "继承前提兼容性：左端关于测量强度解释、纯动态/单一群体的缺口，以及右端关于 `D` 符号约定与连续谱归一单位的缺口，均不影响本关系对代数比值与线型峰值的仿射形式比较；本关系不使用静态猝灭、重叠共振、测量误差或多连续谱模型。",
+      "description_en": "Inherited-premise compatibility: the left gaps concerning measured-intensity interpretation and pure dynamic/single-population assumptions, and the right gaps concerning the sign convention of `D` and continuum normalization, do not affect the algebraic comparison of the ratio and peak affine form; the relation does not use static quenching, overlapping resonances, measurement error, or multiple-continuum models."
+    },
+    {
+      "category": "convention",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.fanoPeakResponse",
+        "ChemRelation.Result"
+      ],
+      "description_zh": "共享 kernel `AffineResponse` 仅记录斜率、截距和符号/单位/参考说明，不把左端摩尔浓度单位与右端无量纲线型参数换算；见证使用无量纲数值，不声称物理标定。",
+      "description_en": "The shared kernel `AffineResponse` records only slope, intercept, and symbol/unit/reference descriptions; it does not convert the left molar concentration units into the right dimensionless lineshape parameters. The witness uses dimensionless numbers and claims no physical calibration."
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "在共享 kernel 接口 `ChemLean.Kernel.AffineResponse` 内比较两端：左端 TH-000038 的 Stern–Volmer 模型比值 `I0/I = (k0+kq q)/k0 = 1 + K_SV q`（`k0≠0`，`K_SV=kq/k0`），视作关于猝灭剂浓度 `q` 的仿射响应，截距 `1`、斜率 `K_SV`；右端 TH-000105 的理想 Fano 线型 `F_q(ε)=D²(q+ε)²/(1+ε²)` 在 `q≠0` 的极大点 `ε=1/q` 处取 `D²(1+q²)`，视作关于平方不对称参数 `x=q²` 的仿射响应 `slope=intercept=D²`，且对 `D≥0` 它是全线型的全局上界。候选关系是这两个仿射响应族之间的形状巧合及参数/定义域可区分性。",
+    "description_en": "Compare the two endpoints inside the shared kernel interface `ChemLean.Kernel.AffineResponse`: the left TH-000038 Stern–Volmer model ratio `I0/I = (k0+kq q)/k0 = 1 + K_SV q` (`k0≠0`, `K_SV=kq/k0`) is an affine response in quencher concentration `q` with intercept `1` and slope `K_SV`; the right TH-000105 ideal Fano profile `F_q(ε)=D²(q+ε)²/(1+ε²)` at its maximum `ε=1/q` (`q≠0`) takes `D²(1+q²)`, an affine response in the squared asymmetry parameter `x=q²` with `slope=intercept=D²`, and for `D≥0` this value is a global upper bound for the full profile. The candidate relation is the response-shape coincidence between these two affine families and their parameter/domain distinguishability.",
+    "assumptions_zh": [
+      "左端：单一荧光团群体的纯动态猝灭模型；`k0≠0`，`kq,q` 为任意实数，`K_SV=kq/k0`；使用的是由衰变率比定义的模型量 `sternVolmerRatio`，不把测量强度解释作为定理。",
+      "右端：标准单离散态—单连续谱孤立 Fano 线型，`q` 为实不对称参数，`D` 为通路相关尺度，`ε` 为约化能量；极大点表示只对 `q≠0` 使用，平方变量 `x=q²` 非负；全局上界使用 `D≥0`。",
+      "桥：两端都把中心公式写成共享 kernel 的 `AffineResponse.response x = slope*x + intercept`；Stern–Volmer 的变量是 `q`，Fano 峰响应的变量是 `x=q²`。不把 `q` 与 `q²` 认作同一物理坐标，也不把 `K_SV` 与 `D²` 作一般参数识别。"
+    ],
+    "assumptions_en": [
+      "Left: purely dynamic quenching of a single fluorophore population with `k0≠0`, arbitrary real `kq,q`, and `K_SV=kq/k0`; the model quantity `sternVolmerRatio` is defined by the decay-rate ratio and a measured-intensity interpretation is not asserted as a theorem.",
+      "Right: standard isolated single-discrete-state/single-continuum Fano lineshape, with real asymmetry parameter `q`, pathway scale `D`, and reduced energy `ε`; the peak representation is used only for `q≠0`, with nonnegative squared variable `x=q²`, and the global upper bound uses `D≥0`.",
+      "Bridge: both central formulas are written in the shared kernel form `AffineResponse.response x = slope*x + intercept`; the Stern–Volmer variable is `q`, while the Fano peak variable is `x=q²`. No identification of `q` with `q²` as one physical coordinate and no general identification of `K_SV` with `D²` is made."
+    ],
+    "exclusions_zh": [
+      "不声称 Stern–Volmer 动态猝灭模型与 Fano 离散-连续谱干涉模型物理等价，也不声称一个实验体系同时具有两者的参数。",
+      "不把 Fano 的 `q` 与 Stern–Volmer 的浓度 `q` 认同为同一变量；仅共享仿射响应的代数形式，二者定义域分别是任意实数和 `q²≥0`（且 Fano 峰的 `q≠0`）。",
+      "不覆盖 Fano `q=0` 反共振的无有限极值情形、重叠共振、多连续谱、非平凡背景；也不覆盖静态猝灭或可及/不可及荧光团混合体系。",
+      "不做 `K_SV` 与 `D²` 的一一参数识别；只证明两族在 `K_SV=D²=1` 时有单个响应形状交集，并给出一般族不可整体同一的反例。",
+      "不进行实验测量误差、统计回归、绝对强度单位或浓度单位换算。"
+    ],
+    "exclusions_en": [
+      "No physical equivalence between the Stern–Volmer dynamic-quenching model and the Fano discrete-continuum interference model is claimed, nor that one experimental system realizes both parameter sets.",
+      "The Fano `q` is not identified with the Stern–Volmer concentration `q`; only the algebraic affine-response form is shared, with domains arbitrary real versus `q²≥0` (and `q≠0` for the Fano peak).",
+      "The Fano `q=0` antiresonance with no finite maximum, overlapping resonances, multiple continua, and nontrivial backgrounds are not covered; static quenching and mixtures of accessible/inaccessible fluorophores are not covered.",
+      "No one-to-one identification of `K_SV` with `D²` is made; the theorem only proves a single response-shape intersection at `K_SV=D²=1` and a counterexample to identifying the two full families.",
+      "Measurement error, statistical regression, absolute intensity units, and concentration-unit conversion are not modeled."
+    ],
+    "description": "在共享 kernel 接口 `ChemLean.Kernel.AffineResponse` 内比较两端：左端 TH-000038 的 Stern–Volmer 模型比值 `I0/I = (k0+kq q)/k0 = 1 + K_SV q`（`k0≠0`，`K_SV=kq/k0`），视作关于猝灭剂浓度 `q` 的仿射响应，截距 `1`、斜率 `K_SV`；右端 TH-000105 的理想 Fano 线型 `F_q(ε)=D²(q+ε)²/(1+ε²)` 在 `q≠0` 的极大点 `ε=1/q` 处取 `D²(1+q²)`，视作关于平方不对称参数 `x=q²` 的仿射响应 `slope=intercept=D²`，且对 `D≥0` 它是全线型的全局上界。候选关系是这两个仿射响应族之间的形状巧合及参数/定义域可区分性。",
+    "assumptions": [
+      "左端：单一荧光团群体的纯动态猝灭模型；`k0≠0`，`kq,q` 为任意实数，`K_SV=kq/k0`；使用的是由衰变率比定义的模型量 `sternVolmerRatio`，不把测量强度解释作为定理。",
+      "右端：标准单离散态—单连续谱孤立 Fano 线型，`q` 为实不对称参数，`D` 为通路相关尺度，`ε` 为约化能量；极大点表示只对 `q≠0` 使用，平方变量 `x=q²` 非负；全局上界使用 `D≥0`。",
+      "桥：两端都把中心公式写成共享 kernel 的 `AffineResponse.response x = slope*x + intercept`；Stern–Volmer 的变量是 `q`，Fano 峰响应的变量是 `x=q²`。不把 `q` 与 `q²` 认作同一物理坐标，也不把 `K_SV` 与 `D²` 作一般参数识别。"
+    ],
+    "exclusions": [
+      "不声称 Stern–Volmer 动态猝灭模型与 Fano 离散-连续谱干涉模型物理等价，也不声称一个实验体系同时具有两者的参数。",
+      "不把 Fano 的 `q` 与 Stern–Volmer 的浓度 `q` 认同为同一变量；仅共享仿射响应的代数形式，二者定义域分别是任意实数和 `q²≥0`（且 Fano 峰的 `q≠0`）。",
+      "不覆盖 Fano `q=0` 反共振的无有限极值情形、重叠共振、多连续谱、非平凡背景；也不覆盖静态猝灭或可及/不可及荧光团混合体系。",
+      "不做 `K_SV` 与 `D²` 的一一参数识别；只证明两族在 `K_SV=D²=1` 时有单个响应形状交集，并给出一般族不可整体同一的反例。",
+      "不进行实验测量误差、统计回归、绝对强度单位或浓度单位换算。"
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "SternVolmer.sternVolmerResponse k0 kq / sternVolmerRatio k0 kq q",
+      "right": "ChemRelation.fanoPeakResponse D / FANO.profile D q (1/q)",
+      "mapping_zh": "两者都是 kernel 的 `AffineResponse`：左端斜率为 `K_SV=kq/k0`、截距为 `1`、变量为 `q`；右端峰响应斜率为 `D²`、截距为 `D²`、变量为 `x=q²`。`sternVolmerAffine` 与 `fanoPeakAffine` 分别证明公式匹配，且 `fanoPeakUpper` 证明 Fano 峰响应是全线型的上界。",
+      "mapping_en": "Both are kernel `AffineResponse` objects: the left has slope `K_SV=kq/k0`, intercept `1`, and input `q`; the right peak response has slope `D²`, intercept `D²`, and input `x=q²`. `sternVolmerAffine` and `fanoPeakAffine` prove the formula matches, and `fanoPeakUpper` proves the Fano peak response bounds the full profile."
+    },
+    {
+      "left": "Stern–Volmer 参数 `k0≠0, kq`（斜率与截距可独立）",
+      "right": "Fano 参数 `D`（峰响应强制 slope=intercept=D²）",
+      "mapping_zh": "`coefficientShape` 证明 Fano 峰响应恒有 `slope=intercept`，而 Stern–Volmer 响应截距恒为 `1`；`noFullParameterIdentification` 用 `k0=1,kq=2`（斜率 2、截距 1）证明不存在把所有 Stern–Volmer 响应嵌入 Fano 峰响应的参数映射。",
+      "mapping_en": "`coefficientShape` proves the Fano peak response always has `slope=intercept`, while the Stern–Volmer response always has intercept `1`; `noFullParameterIdentification` uses `k0=1,kq=2` (slope 2, intercept 1) to prove that no parameter map embeds all Stern–Volmer responses into Fano peak responses."
+    },
+    {
+      "left": "SternVolmer 见证 `k0=kq=q=1`：比值 2；`k0=1,kq=2`：斜率≠截距",
+      "right": "Fano 见证 `D=q=ε=1`：线型 2；峰响应 `slope=intercept=1`",
+      "mapping_zh": "`witness` 在 `K_SV=D²=1, x=q²=1` 处给出共同响应 `x↦x+1` 和值 2；这证明仿射形状交集非空，但不构成参数或物理变量的同一。",
+      "mapping_en": "`witness` at `K_SV=D²=1, x=q²=1` gives the common response `x↦x+1` and value 2; this proves the response-shape intersection is nonempty but does not identify parameters or physical variables."
+    },
+    {
+      "left": "（无对应项）Stern–Volmer 的寿命比、静态猝灭、可及/不可及混合体系",
+      "right": "（无对应项）Fano 的 `q=0` 反共振、重叠共振、多连续谱、能量轴坐标 `Γ,E_r`",
+      "mapping_zh": "未建立对应且本关系未使用；这些对象属于各自模型的边界或扩展分支。",
+      "mapping_en": "No correspondence is established and none is used; these objects belong to boundary or extended branches of the respective models."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "source": "agent",
+      "statement_zh": "共享 `AffineResponse` 骨架：Stern–Volmer 使用左端已有的 `sternVolmerResponse k0 kq`（变量 `q`、斜率 `K_SV`、截距 `1`）；Fano 峰使用本工件定义的 `fanoPeakResponse D`（变量 `x=q²`、斜率与截距均为 `D²`）。",
+      "statement_en": "Shared `AffineResponse` skeleton: Stern–Volmer uses the left endpoint's `sternVolmerResponse k0 kq` (variable `q`, slope `K_SV`, intercept `1`); the Fano peak uses the artifact's `fanoPeakResponse D` (variable `x=q²`, slope and intercept both `D²`).",
+      "status": "convention",
+      "discharged_by": "Definitions: ChemRelation.fanoPeakResponse; ChemRelation.sternVolmerAffine, ChemRelation.fanoPeakAffine"
+    },
+    {
+      "id": "B2",
+      "source": "agent",
+      "statement_zh": "Fano 极大点与上界嵌入：对 `q≠0`，`FANO.profile D q (1/q) = D²(1+q²) = (fanoPeakResponse D).response (q²)`；对 `D≥0`，`FANO.profile D q ε ≤ (fanoPeakResponse D).response (q²)` 对所有 `ε` 成立。",
+      "statement_en": "Fano peak and upper-bound embedding: for `q≠0`, `FANO.profile D q (1/q) = D²(1+q²) = (fanoPeakResponse D).response (q²)`; for `D≥0`, `FANO.profile D q ε ≤ (fanoPeakResponse D).response (q²)` for all `ε`.",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.fanoPeakAffine, ChemRelation.fanoPeakUpper"
+    },
+    {
+      "id": "B3",
+      "source": "agent",
+      "statement_zh": "参数同一被排除：Fano 峰响应恒满足 `slope=intercept`，而 Stern–Volmer 响应恒满足 `intercept=1` 且斜率可不同于 1（如 `k0=1,kq=2` 时斜率 2）；所以两族不存在保持系数的一般参数映射，仅在 `K_SV=D²=1` 处响应形状重合。",
+      "statement_en": "Parameter identification is excluded: the Fano peak response always satisfies `slope=intercept`, while the Stern–Volmer response always has `intercept=1` and slope possibly different from 1 (e.g. slope 2 at `k0=1,kq=2`); hence no coefficient-preserving general parameter map exists between the two families, and the response shapes meet only at `K_SV=D²=1`.",
+      "status": "excluded",
+      "discharged_by": "ChemRelation.coefficientShape, ChemRelation.noFullParameterIdentification, ChemRelation.witness"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "Stern–Volmer：`k0≠0`，浓度 `q` 为任意实数",
+        "right": "Fano 峰：`q≠0`，平方变量 `x=q²≥0`（`D≥0` 用于全线上界）",
+        "status": "conditional",
+        "note_zh": "共享响应形式只在各自变量域上成立；Fano 峰的 `q=0` 不在峰嵌入内，且 `x=q²` 非负，而 Stern–Volmer 的 `q` 可任意。",
+        "note_en": "The shared response form holds only on the respective variable domains; the Fano peak embedding excludes `q=0` and has `x=q²≥0`, whereas the Stern–Volmer `q` is arbitrary."
+      },
+      {
+        "left": "Stern–Volmer：截距固定 1，斜率 `K_SV` 随 `k0,kq` 变化",
+        "right": "Fano 峰：斜率与截距均等于 `D²`",
+        "status": "conditional",
+        "note_zh": "两系数结构只在 `K_SV=D²=1` 时同时满足；一般的 `k0=1,kq=2` 给出斜率 2、截距 1，不能由任何 Fano 峰响应实现。",
+        "note_en": "The two coefficient structures agree only when `K_SV=D²=1`; the generic example `k0=1,kq=2` gives slope 2 and intercept 1, which no Fano peak response realizes."
+      },
+      {
+        "left": "Stern–Volmer：纯动态、单一荧光团群体、无静态猝灭",
+        "right": "Fano：单共振、单连续谱、孤立理想线型，无重叠共振/背景",
+        "status": "independent",
+        "note_zh": "两端物理假设针对不同模型对象，既不互相蕴含也不冲突；本关系只复用二者的代数仿射响应形式。",
+        "note_en": "The physical assumptions concern different model objects, neither implying nor conflicting with one another; the relation reuses only their algebraic affine-response form."
+      },
+      {
+        "left": "Stern–Volmer：`k0,kq,q` 使用摩尔浓度/速率单位（`K_SV` 为 M⁻¹）",
+        "right": "Fano：`q, ε, D` 为无量纲线型参数",
+        "status": "not_comparable",
+        "note_zh": "`AffineResponse` 只保留实数值和符号约定，不比较量纲；两端单位体系没有物理换算。",
+        "note_en": "`AffineResponse` retains only real values and symbol conventions, not dimensions; no physical unit conversion between the two systems is made."
+      },
+      {
+        "left": "Stern–Volmer：`k0=1,kq=1,q=1` 给出比值 2",
+        "right": "Fano：`D=1,q=1,ε=1` 给出线型 2（极大值）",
+        "status": "compatible",
+        "note_zh": "见证中两端数值和仿射形状可同时成立：`K_SV=D²=1` 时响应均为 `x↦x+1`，在 `x=1` 处为 2；这只是代数交集，不是同一物理变量。",
+        "note_en": "In the witness the two numerical values and affine shapes coexist: at `K_SV=D²=1` both responses are `x↦x+1`, taking value 2 at `x=1`; this is only an algebraic intersection, not one physical variable."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "mathematicalCoincidence",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "Left: `k0≠0` for the Stern–Volmer ratio identity; `kq` arbitrary; the kernel `sternVolmerResponse` has slope `kq/k0` and intercept `1`.",
+      "Right: Fano profile `F_q(ε)` and `q≠0` for the finite peak at `ε=1/q`; `D≥0` for the global upper bound `F_q(ε) ≤ D²(1+q²)`.",
+      "Bridge: both formulas are embedded in `ChemLean.Kernel.AffineResponse`; Stern–Volmer uses input `q`, Fano peak uses input `x=q²` with slope = intercept = `D²`."
+    ],
+    "assumptions_zh": [
+      "左端：Stern–Volmer 比值恒等式需 `k0≠0`，`kq` 任意；kernel 响应斜率为 `kq/k0`、截距为 `1`。",
+      "右端：Fano 线型 `F_q(ε)`；有限峰值在 `q≠0` 时于 `ε=1/q` 取得；全局上界 `F_q(ε)≤D²(1+q²)` 需 `D≥0`。",
+      "桥：两端公式嵌入 `ChemLean.Kernel.AffineResponse`；Stern–Volmer 变量为 `q`，Fano 峰变量为 `x=q²`，后者斜率与截距均为 `D²`。"
+    ],
+    "assumptions_en": [
+      "Left: the Stern–Volmer ratio identity requires `k0≠0` and arbitrary `kq`; the kernel response has slope `kq/k0` and intercept `1`.",
+      "Right: the Fano profile `F_q(ε)` has its finite peak at `ε=1/q` for `q≠0`; the global upper bound `F_q(ε)≤D²(1+q²)` requires `D≥0`.",
+      "Bridge: both formulas embed into `ChemLean.Kernel.AffineResponse`; Stern–Volmer uses input `q`, while the Fano peak uses input `x=q²` with slope and intercept both `D²`."
+    ],
+    "witness_declaration": "ChemRelation.witness",
+    "witness": "`ChemRelation.witness` at `k0=kq=D=q=1`: Stern–Volmer ratio `=2`, Fano profile `profile 1 1 1=2`, both affine responses have slope `1`, and `response 1` agrees between the two (with the Fano response evaluated at `1²`). Additionally, `noFullParameterIdentification` witnesses `k0=1,kq=2` with Stern–Volmer slope `2≠1=intercept`, impossible for a Fano peak response whose slope and intercept are always equal.",
+    "summary_zh": "证明 `mathematicalCoincidence`：在共享 kernel 接口 `AffineResponse` 内，左端 Stern–Volmer 比值对 `k0≠0` 写成关于浓度 `q` 的仿射响应，截距固定为 `1`、斜率 `K_SV=kq/k0`；右端 Fano 线型在 `q≠0` 的峰点 `ε=1/q` 取 `D²(1+q²)`，可写成关于平方不对称参数 `x=q²` 的仿射响应，斜率与截距均为 `D²`，并且该值对 `D≥0` 给出全线型上界。两端共享的只是“单变量仿射响应 `slope*x+intercept`”形式；系数结构不同：Fano 峰恒有斜率=截距，而 Stern–Volmer 截距恒为 1、斜率可任意（如 `k0=1,kq=2` 给出斜率 2），且 Fano 变量域 `x=q²≥0` 不同于 Stern–Volmer 的任意实浓度。在 `K_SV=D²=1` 处存在单个响应形状交集，见证 `k0=kq=D=q=1` 使两边均等于 `x↦x+1` 且在 `x=1` 取 2；这说明关系是代数形状巧合，不蕴含两模型或参数族等价。前提失效时（如 `k0=0`、Fano `q=0`、静态猝灭或重叠共振）两端分别退化并可按参数域、系数约束与物理变量区分。",
+    "summary_en": "A `mathematicalCoincidence` is proved: inside the shared kernel interface `AffineResponse`, the left Stern–Volmer ratio for `k0≠0` is an affine response in concentration `q` with fixed intercept `1` and slope `K_SV=kq/k0`; the right Fano profile at its peak `ε=1/q` (`q≠0`) takes `D²(1+q²)`, which is an affine response in the squared asymmetry parameter `x=q²` with slope and intercept both `D²`, and for `D≥0` this value gives a global upper bound. The two endpoints share only the single-variable affine-response form `slope*x+intercept`; their coefficient structures differ: the Fano peak always has slope = intercept, while the Stern–Volmer response always has intercept 1 and arbitrary slope (e.g. `k0=1,kq=2` gives slope 2), and the Fano domain `x=q²≥0` differs from arbitrary real Stern–Volmer concentration. At `K_SV=D²=1` there is a single response-shape intersection, witnessed by `k0=kq=D=q=1`, where both are `x↦x+1` and take value 2 at `x=1`; hence the relation is an algebraic coincidence of shape, not model or parameter-family equivalence. When premises fail (e.g. `k0=0`, Fano `q=0`, static quenching, or overlapping resonances), the endpoints degenerate separately and are distinguishable by parameter domain, coefficient constraints, and physical variable.",
+    "limitations_zh": "结论限于共享 `AffineResponse` 形式及 Fano 峰值的代数嵌入；不涉及绝对强度、实验拟合、静态猝灭、重叠共振、多连续谱或参数族的一般等价。",
+    "limitations_en": "The conclusion is limited to the shared `AffineResponse` form and the algebraic embedding of the Fano peak value; it does not cover absolute intensities, experimental fitting, static quenching, overlapping resonances, multiple continua, or general equivalence of parameter families."
+  },
+  "limitations_zh": "本关系是仿射响应形状的数学巧合与可区分性结果，不是 Stern–Volmer 与 Fano 的模型等价或结果等价；物理变量 `q` 与 `q²`、参数 `K_SV` 与 `D²` 均未作一般同一。",
+  "limitations_en": "This relation is a mathematical coincidence of affine-response shape plus distinguishability, not model or result equivalence between Stern–Volmer and Fano; the physical variables `q` versus `q²` and parameters `K_SV` versus `D²` are not generally identified."
+}
