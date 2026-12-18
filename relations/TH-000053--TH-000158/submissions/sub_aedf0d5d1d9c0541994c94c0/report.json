@@ -1,0 +1,240 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "discipline_hash": "b90ee105418b944d0df7e6a070a1a92e5efdf68a09c5dfe0af81ad6b0fa95834",
+  "statement_hash": "f410cda5ea8cc6fdac433893888581f27c13a333c10e2e617652ced03baeea7e",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.fockSolution",
+        "ChemRelation.selfConsistent"
+      ],
+      "description_zh": "关系只构造一个单占据轨道、零库仑/交换平均场（`J=K=0`）的 HF 模型 `hoeHFModelAt c v`，其单电子算符取 HOE 哈密顿量、占据轨道取数基向量 `basis v`。这不是一般 Hartree–Fock 理论：多占据轨道、非零库仑/交换场、变分优化与 HF 能量上界均未进入本模型。",
+      "description_en": "The relation constructs only a single-occupied-orbital HF model `hoeHFModelAt c v` with zero Coulomb/exchange mean field (`J=K=0`), one-electron operator the HOE Hamiltonian, and occupied orbital `basis v`. This is not general Hartree–Fock theory: multiple occupied orbitals, nonzero Coulomb/exchange fields, variational optimization, and the HF energy upper bound do not enter this model."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.fockSpectrum"
+      ],
+      "description_zh": "左端 HF 的单电子空间是一般实向量空间，右端 HOE 使用数基系数空间 `ℕ → ℂ`。桥接把后者按实数标量限制为实向量空间并取 `h = hoeHamiltonianLin c`；这不构造复自旋轨道内积、位置/动量的无界定义域，也不声称 HOE 数基模型等于真实分子轨道空间。",
+      "description_en": "The left HF one-electron space is an arbitrary real vector space, while the right HOE endpoint uses the number-basis coefficient space `ℕ → ℂ`. The bridge restricts scalars to `ℝ` and sets `h = hoeHamiltonianLin c`; it constructs neither a complex spin-orbital inner product nor unbounded position/momentum domains, and does not claim the HOE number-basis model equals a real molecular orbital space."
+    },
+    {
+      "category": "applicability",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.fockSpectrum",
+        "ChemRelation.eigenvalueSpacing"
+      ],
+      "description_zh": "HOE 的谱分类与等间距结论只在数基系数模型中成立；本关系将它们用于桥接 Fock 算符，因此只得到该零平均场、单占据实例的 Fock 本征值分类与 `c` 间距，不推出一般 HF 的 SCF 收敛性、唯一性、变分能量上界或实际分子能谱。",
+      "description_en": "The HOE spectral classification and equal-spacing result hold only in the number-basis coefficient model; using them for the bridge Fock operator yields only the Fock eigenvalue classification and `c` spacing for this zero-mean-field, single-occupied instance, not SCF convergence, uniqueness, the variational energy bound, or real molecular spectra for general HF."
+    },
+    {
+      "category": "definition",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.hoeHamiltonianLin",
+        "ChemRelation.hoeHFModelAt"
+      ],
+      "description_zh": "`hoeHamiltonianLin` 把 HOE 哈密顿量包装为实线性自同态，`hoeHFModelAt` 构造单占据零平均场的 HF 模型；`hoeHF_fock_apply` 证明其 Fock 算符等于该线性映射，所有后续结论均由这些定义与端点定理推出。",
+      "description_en": "`hoeHamiltonianLin` wraps the HOE Hamiltonian as a real-linear endomorphism, and `hoeHFModelAt` constructs the single-occupied zero-mean-field HF model; `hoeHF_fock_apply` proves its Fock operator equals that linear map, and all later conclusions follow from these definitions and endpoint theorems."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "description_zh": "继承前提兼容性：左端关于 `VariationalFockBridge`、`HFRayleigh` 能量上界、SCF 收敛性及自旋轨道函数空间的缺口均未触发，因为本关系只使用 `HFModel.fock`/`IsFockSolution`/`IsSelfConsistent` 的定义层；右端关于无界定义域、Gaussian–Hermite 归一化与 `L²` 完备性的缺口也未触发，因为只使用数基代数与谱定理。",
+      "description_en": "Inherited-premise compatibility: the left gaps concerning `VariationalFockBridge`, the `HFRayleigh` energy bound, SCF convergence, and spin-orbital function spaces are not triggered because the relation uses only the definition layer `HFModel.fock`/`IsFockSolution`/`IsSelfConsistent`; the right gaps concerning unbounded domains, Gaussian–Hermite normalization, and `L²` completeness are not triggered because only number-basis algebra and the spectral theorem are used."
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "在单占据、零平均场的 Hartree–Fock 模型与谐振子数基系数表示内比较两端：左端 TH-000053 提供实向量空间 `χ`、实线性 Fock 算符 `HFSCF.HFModel.fock`、Fock 方程 `IsFockSolution` 与 SCF 不动点 `IsSelfConsistent`；右端 TH-000158 提供数基系数空间 `HOE.State = ℕ → ℂ`、哈密顿量 `HOE.hamiltonian c`、数基向量 `HOE.basis v`、能量 `HOE.energy c v = (v+1/2)c`，以及本征基、完整谱分类和等间距定理。桥接把 `HOE.State` 视为实向量空间，令单电子算符 `h` 等于 `HOE.hamiltonian c`，取单占据轨道 `occ={()}`、占据轨道 `HOE.basis v` 和零库仑/交换平均场 `J=K=0`，定义 HF 模型 `hoeHFModelAt c v`。",
+    "description_en": "Compare the two endpoints inside the single-occupied-orbital, zero-mean-field Hartree–Fock model and the harmonic-oscillator number-basis coefficient representation: the left TH-000053 supplies a real vector space `χ`, a real-linear Fock operator `HFSCF.HFModel.fock`, the Fock equation `IsFockSolution`, and the SCF fixed point `IsSelfConsistent`; the right TH-000158 supplies the number-basis coefficient space `HOE.State = ℕ → ℂ`, the Hamiltonian `HOE.hamiltonian c`, basis vectors `HOE.basis v`, energies `HOE.energy c v = (v+1/2)c`, and the eigenbasis, complete-spectrum, and equal-spacing theorems. The bridge regards `HOE.State` as a real vector space, takes the one-electron operator `h` to be `HOE.hamiltonian c`, chooses the single occupied orbital `occ={()}` with orbital `HOE.basis v`, and sets the Coulomb/exchange mean field to zero (`J=K=0`), defining the HF model `hoeHFModelAt c v`.",
+    "assumptions_zh": [
+      "左端：实向量空间 `χ` 上的线性单电子部分 `h`、库仑/交换算符族 `J,K`、有限占据集 `occ`、占据轨道 `orbital` 与行列式能量泛函；Fock 方程要求占据轨道非零并满足 `fock χ_i = ε_i χ_i`，SCF 固定点要求 `SCFStep orb orb`。",
+      "右端：`HOE.State = ℕ → ℂ` 上的数基系数模型，参数 `c : ℝ`（物理意义为 `ħω`），`basis v` 为单位数基向量，`hamiltonian c` 对角作用，`energy c v = (v+1/2)c`；使用 `hamiltonian_basis`、`spectrum_eq_energy` 与 `energy_spacing`。",
+      "桥：`χ = HOE.State` 仅在实标量限制下使用；`h = hoeHamiltonianLin c` 由 `HOE.hamiltonian c` 包装为实线性映射；`occ={()}`、`orbital () = basis v`、`J=K=0`，因此 Fock 算符恰为 `h`。"
+    ],
+    "assumptions_en": [
+      "Left: a linear one-electron part `h`, Coulomb/exchange operator families `J,K`, a finite occupied set `occ`, occupied orbitals `orbital`, and a determinant energy functional on a real vector space `χ`; the Fock equation requires occupied orbitals to be nonzero and satisfy `fock χ_i = ε_i χ_i`, and an SCF fixed point requires `SCFStep orb orb`.",
+      "Right: the number-basis coefficient model on `HOE.State = ℕ → ℂ`, a parameter `c : ℝ` (physically `ħω`), unit number-basis vectors `basis v`, diagonal action of `hamiltonian c`, and `energy c v = (v+1/2)c`; the theorems `hamiltonian_basis`, `spectrum_eq_energy`, and `energy_spacing` are used.",
+      "Bridge: `χ = HOE.State` is used only via restriction of scalars to `ℝ`; `h = hoeHamiltonianLin c` wraps `HOE.hamiltonian c` as a real-linear map; `occ={()}`, `orbital () = basis v`, and `J=K=0`, so the Fock operator is exactly `h`."
+    ],
+    "exclusions_zh": [
+      "只处理单占据、零库仑/交换平均场的 HF 模型；不处理多占据轨道、非零 `J,K`、真实电子相互作用或一般 Hartree–Fock Fock 方程。",
+      "不使用左端的 `hf_scf_main`、`VariationalFockBridge`、`HFRayleigh`、HF 能量上界与相关能；本关系只实例化 Fock 方程与 SCF 自洽性的定义层。",
+      "不声称 HOE 哈密顿量是实际分子或原子体系的 HF Fock 算符，也不把数基本征值解释为真实电子轨道能量；见证取无量纲参数 `c=1`。",
+      "不使用 Gaussian–Hermite 波函数的归一化或薛定谔方程求解，也不声称数基模型等价于 `L²(ℝ)` 无界位置/动量算符模型。",
+      "不涉及 SCF 一般收敛性、唯一性、单位换算、复自旋轨道内积结构或真实物理能标。"
+    ],
+    "exclusions_en": [
+      "Only the single-occupied-orbital, zero-Coulomb/exchange-mean-field HF model is handled; multiple occupied orbitals, nonzero `J,K`, real electron interactions, and general Hartree–Fock Fock equations are not covered.",
+      "The left `hf_scf_main`, `VariationalFockBridge`, `HFRayleigh`, HF energy upper bound, and correlation energy are not used; the relation instantiates only the definition layer of the Fock equation and SCF self-consistency.",
+      "No claim is made that the HOE Hamiltonian is the HF Fock operator of a real molecule or atom, nor that number-basis eigenvalues are physical electronic orbital energies; the witness uses the dimensionless parameter `c=1`.",
+      "Neither Gaussian–Hermite normalization nor the Schrödinger equation is used, and the number-basis model is not claimed equivalent to an `L²(ℝ)` unbounded position/momentum operator model.",
+      "General SCF convergence and uniqueness, unit conversion, complex spin-orbital inner-product structure, and real physical energy scales are not covered."
+    ],
+    "description": "在单占据、零平均场的 Hartree–Fock 模型与谐振子数基系数表示内比较两端：左端 TH-000053 提供实向量空间 `χ`、实线性 Fock 算符 `HFSCF.HFModel.fock`、Fock 方程 `IsFockSolution` 与 SCF 不动点 `IsSelfConsistent`；右端 TH-000158 提供数基系数空间 `HOE.State = ℕ → ℂ`、哈密顿量 `HOE.hamiltonian c`、数基向量 `HOE.basis v`、能量 `HOE.energy c v = (v+1/2)c`，以及本征基、完整谱分类和等间距定理。桥接把 `HOE.State` 视为实向量空间，令单电子算符 `h` 等于 `HOE.hamiltonian c`，取单占据轨道 `occ={()}`、占据轨道 `HOE.basis v` 和零库仑/交换平均场 `J=K=0`，定义 HF 模型 `hoeHFModelAt c v`。",
+    "assumptions": [
+      "左端：实向量空间 `χ` 上的线性单电子部分 `h`、库仑/交换算符族 `J,K`、有限占据集 `occ`、占据轨道 `orbital` 与行列式能量泛函；Fock 方程要求占据轨道非零并满足 `fock χ_i = ε_i χ_i`，SCF 固定点要求 `SCFStep orb orb`。",
+      "右端：`HOE.State = ℕ → ℂ` 上的数基系数模型，参数 `c : ℝ`（物理意义为 `ħω`），`basis v` 为单位数基向量，`hamiltonian c` 对角作用，`energy c v = (v+1/2)c`；使用 `hamiltonian_basis`、`spectrum_eq_energy` 与 `energy_spacing`。",
+      "桥：`χ = HOE.State` 仅在实标量限制下使用；`h = hoeHamiltonianLin c` 由 `HOE.hamiltonian c` 包装为实线性映射；`occ={()}`、`orbital () = basis v`、`J=K=0`，因此 Fock 算符恰为 `h`。"
+    ],
+    "exclusions": [
+      "只处理单占据、零库仑/交换平均场的 HF 模型；不处理多占据轨道、非零 `J,K`、真实电子相互作用或一般 Hartree–Fock Fock 方程。",
+      "不使用左端的 `hf_scf_main`、`VariationalFockBridge`、`HFRayleigh`、HF 能量上界与相关能；本关系只实例化 Fock 方程与 SCF 自洽性的定义层。",
+      "不声称 HOE 哈密顿量是实际分子或原子体系的 HF Fock 算符，也不把数基本征值解释为真实电子轨道能量；见证取无量纲参数 `c=1`。",
+      "不使用 Gaussian–Hermite 波函数的归一化或薛定谔方程求解，也不声称数基模型等价于 `L²(ℝ)` 无界位置/动量算符模型。",
+      "不涉及 SCF 一般收敛性、唯一性、单位换算、复自旋轨道内积结构或真实物理能标。"
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "HFSCF.HFModel.fock / fockOn / meanField",
+      "right": "ChemRelation.hoeHamiltonianLin c / HOE.hamiltonian c",
+      "mapping_zh": "在 `J=K=0`、`occ={()}`、`orbital () = basis v` 的桥接模型中，`meanField` 为零，`fockOn` 的和为零，故 `fock` 等于 `hoeHamiltonianLin c`（`hoeHF_fock_apply`）。",
+      "mapping_en": "In the bridge model with `J=K=0`, `occ={()}`, and `orbital () = basis v`, `meanField` vanishes and the `fockOn` sum is zero, so `fock` equals `hoeHamiltonianLin c` (`hoeHF_fock_apply`)."
+    },
+    {
+      "left": "HFSCF.HFModel.IsFockSolution / IsSelfConsistent / SCFStep",
+      "right": "HOE.basis v / HOE.hamiltonian_basis / HOE.energy c v",
+      "mapping_zh": "`HOE.hamiltonian_basis` 给出 `basis v` 的哈密顿量本征方程；`fockEigenEquation` 将其改写为桥接 Fock 算符的本征方程，`fockSolution` 与 `selfConsistent` 分别满足 `IsFockSolution` 与 `IsSelfConsistent` 的非零/本征要求。",
+      "mapping_en": "`HOE.hamiltonian_basis` gives the Hamiltonian eigen-equation for `basis v`; `fockEigenEquation` rewrites it as the bridge Fock-operator eigen-equation, and `fockSolution`/`selfConsistent` satisfy the nonzero/eigenvector requirements of `IsFockSolution` and `IsSelfConsistent`."
+    },
+    {
+      "left": "HFSCF.HFModel 的任意 Fock 本征向量与本征值",
+      "right": "HOE.spectrum_eq_energy / HOE.energy_spacing",
+      "mapping_zh": "对桥接 Fock 算符 `hoeHamiltonianLin c` 的任意非零本征向量，`fockSpectrum` 用 `HOE.spectrum_eq_energy` 证明其本征值必为某个 `energy c v`；`eigenvalueSpacing` 用 `HOE.energy_spacing` 得到相邻本征值差为 `c`。",
+      "mapping_en": "For every nonzero eigenvector of the bridge Fock operator `hoeHamiltonianLin c`, `fockSpectrum` uses `HOE.spectrum_eq_energy` to prove its eigenvalue is some `energy c v`; `eigenvalueSpacing` uses `HOE.energy_spacing` to get consecutive eigenvalue difference `c`."
+    },
+    {
+      "left": "HFSCF 的一般变分分支（HFRayleigh、VariationalFockBridge、相关能）",
+      "right": "HOE 的 Gaussian–Hermite 波函数、`xOp`、`pOp` 与 `canonical_commutator`",
+      "mapping_zh": "未建立对应且本关系未使用；变分/相关能与波函数/位置动量分支均不属于当前单占据零平均场、数基谱组合。",
+      "mapping_en": "No correspondence is established and none is used; the variational/correlation-energy and wavefunction/position-momentum branches do not belong to this single-occupied zero-mean-field number-basis spectral composition."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "source": "agent",
+      "statement_zh": "状态空间与单电子算符识别：取 `χ = HOE.State = ℕ → ℂ`（按实数标量限制为实向量空间），并将 `HOE.hamiltonian c` 包装为实线性映射 `hoeHamiltonianLin c`；把 HF 的单电子部分 `h` 取为该映射。",
+      "statement_en": "State-space and one-electron-operator identification: take `χ = HOE.State = ℕ → ℂ` (viewed as a real vector space by restriction of scalars) and wrap `HOE.hamiltonian c` as the real-linear map `hoeHamiltonianLin c`; set the HF one-electron part `h` to this map.",
+      "status": "convention",
+      "discharged_by": "Definitions: ChemRelation.hoeHamiltonianLin, ChemRelation.hoeHFModelAt"
+    },
+    {
+      "id": "B2",
+      "source": "agent",
+      "statement_zh": "单占据与零平均场限制：取 `occ={()}`、`orbital () = HOE.basis v`、`J = K = 0`，故 `meanField` 为零且 `fock = h`。这是为了构造可精确求解的 HF 实例，不声称一般 HF 具有零库仑/交换场。",
+      "statement_en": "Single-occupied-orbital and zero-mean-field restriction: take `occ={()}`, `orbital () = HOE.basis v`, and `J = K = 0`, so `meanField` vanishes and `fock = h`. This constructs an exactly solvable HF instance and does not claim a general HF theory has zero Coulomb/exchange fields.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Definitions: ChemRelation.hoeHFModelAt; lemma ChemRelation.hoeHF_fock_apply"
+    },
+    {
+      "id": "B3",
+      "source": "agent",
+      "statement_zh": "HOE 本征基/谱/间距用于 HF 方程：`HOE.hamiltonian_basis` 证明 `basis v` 是 Fock 算符本征向量，`HOE.spectrum_eq_energy` 分类所有非零本征值，`HOE.energy_spacing` 给出相邻 Fock 本征值间距 `c`。",
+      "statement_en": "The HOE eigenbasis/spectrum/spacing discharges the HF equations: `HOE.hamiltonian_basis` proves `basis v` is a Fock eigenvector, `HOE.spectrum_eq_energy` classifies all nonzero eigenvalues, and `HOE.energy_spacing` gives consecutive Fock eigenvalue spacing `c`.",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.fockEigenEquation, ChemRelation.fockSolution, ChemRelation.selfConsistent, ChemRelation.fockSpectrum, ChemRelation.eigenvalueSpacing"
+    },
+    {
+      "id": "B4",
+      "source": "agent",
+      "statement_zh": "不使用左端变分桥与能量上界：`VariationalFockBridge`、`HFRayleigh`、`hf_scf_main` 和 HF 变分上界不在本关系中；只使用 Fock/SCF 定义层和右端数基代数。",
+      "statement_en": "The left variational bridge and energy bound are not used: `VariationalFockBridge`, `HFRayleigh`, `hf_scf_main`, and the HF variational upper bound are outside this relation; only the Fock/SCF definition layer and the right number-basis algebra are used.",
+      "status": "excluded",
+      "discharged_by": "premise_gaps and limitations; no variational bridge is asserted"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "实向量空间 `χ`（`AddCommGroup` + `Module ℝ`）",
+        "right": "复数系数空间 `HOE.State = ℕ → ℂ`",
+        "status": "conditional",
+        "note_zh": "复数空间按实数标量限制后是实向量空间，故可作为左端 `χ`；本关系只使用实线性结构，不声称两端复内积/自旋模型等价。",
+        "note_en": "Restricting scalars to `ℝ` makes the complex coefficient space a real vector space, so it can serve as `χ`; the relation uses only real-linear structure and does not claim equivalence of complex inner-product or spin models."
+      },
+      {
+        "left": "一般 HF 的 `J,K` 由占据轨道构造，`fock = h + ∑(J-K)`",
+        "right": "HOE 没有库仑/交换平均场概念",
+        "status": "conditional",
+        "note_zh": "桥接模型显式取 `J=K=0` 且只有一个占据轨道，因此兼容性仅在这一零平均场限制中成立；非零相互作用不包含在内。",
+        "note_en": "The bridge model explicitly takes `J=K=0` and a single occupied orbital, so compatibility holds only in this zero-mean-field restriction; nonzero interactions are not included."
+      },
+      {
+        "left": "Fock 解要求占据轨道非零，`IsSelfConsistent` 是 `SCFStep orb orb`",
+        "right": "HOE `basis v` 是非零数基向量，`hamiltonian_basis` 给出其本征方程",
+        "status": "compatible",
+        "note_zh": "HOE 数基向量非零且被哈密顿量对角化，正好满足单占据 Fock 解与 SCF 固定点的非零/本征条件。",
+        "note_en": "The HOE number-basis vector is nonzero and diagonalized by the Hamiltonian, exactly meeting the nonzero/eigenvector requirements of the single-occupied Fock solution and SCF fixed point."
+      },
+      {
+        "left": "一般 HF 的 SCF 收敛性与不动点存在性未被左端声明",
+        "right": "对每个 `v`，桥接模型显式给出常值 SCF 固定点",
+        "status": "conditional",
+        "note_zh": "HOE 本征基为这个特殊桥接模型提供了显式不动点；这不证明一般 HF 的 SCF 收敛或不动点存在。",
+        "note_en": "The HOE eigenbasis supplies explicit fixed points for this special bridge model; it does not prove SCF convergence or fixed-point existence for general HF."
+      },
+      {
+        "left": "HF 的变分桥 `VariationalFockBridge`、`HFRayleigh` 能量上界与相关能",
+        "right": "HOE 无变分行列式、相关能或精确非相对论能量概念",
+        "status": "no_counterpart",
+        "note_zh": "两端在这些对象上没有对应关系，本关系不使用左端变分分支。",
+        "note_en": "The endpoints have no counterpart for these objects, and the relation does not use the left variational branch."
+      },
+      {
+        "left": "能量单位按 HF 约定为一致 SI 或 Hartree",
+        "right": "HOE 能量为裸实数 `c=ħω`，无单位换算",
+        "status": "independent",
+        "note_zh": "本关系只比较实代数本征值 `energy c v` 与 Fock 本征值，不做物理单位换算；见证用无量纲 `c=1`。",
+        "note_en": "The relation compares the real algebraic eigenvalues `energy c v` with Fock eigenvalues without physical unit conversion; the witness uses dimensionless `c=1`."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "Left: `HFSCF.HFModel` definitions on a real vector space `χ`; the bridge model sets `χ = HOE.State` under restriction of scalars, `h = hoeHamiltonianLin c`, `occ={()}`, `orbital () = basis v`, `J=K=0`.",
+      "Right: HOE number-basis coefficient model with `HOE.State = ℕ → ℂ`, `basis v`, `hamiltonian c`, and `energy c v`; use `HOE.hamiltonian_basis`, `HOE.spectrum_eq_energy`, and `HOE.energy_spacing`.",
+      "Bridge: a single occupied orbital and vanishing Coulomb/exchange mean field; Fock operator equals the HOE Hamiltonian, so all HOE number-basis eigenvectors solve the Fock equation and the HOE spectrum gives the complete Fock eigenvalue classification and spacing."
+    ],
+    "assumptions_zh": [
+      "左端：实向量空间 `χ` 上的 `HFSCF.HFModel` 定义；桥接模型取 `χ=HOE.State`（实数标量限制）、`h=hoeHamiltonianLin c`、`occ={()}`、`orbital ()=basis v`、`J=K=0`。",
+      "右端：HOE 数基系数模型 `HOE.State=ℕ→ℂ`、`basis v`、`hamiltonian c`、`energy c v`；使用 `hamiltonian_basis`、`spectrum_eq_energy` 与 `energy_spacing`。",
+      "桥：单占据轨道且库仑/交换平均场为零；Fock 算符等于 HOE 哈密顿量，因此所有 HOE 数基本征向量满足 Fock 方程，HOE 谱定理给出 Fock 本征值的完整分类与间距。"
+    ],
+    "assumptions_en": [
+      "Left: the `HFSCF.HFModel` definitions on a real vector space `χ`; the bridge model takes `χ=HOE.State` (restriction of scalars), `h=hoeHamiltonianLin c`, `occ={()}`, `orbital ()=basis v`, and `J=K=0`.",
+      "Right: the HOE number-basis coefficient model `HOE.State=ℕ→ℂ`, `basis v`, `hamiltonian c`, and `energy c v`; uses `hamiltonian_basis`, `spectrum_eq_energy`, and `energy_spacing`.",
+      "Bridge: one occupied orbital and vanishing Coulomb/exchange mean field; the Fock operator equals the HOE Hamiltonian, so all HOE number-basis eigenvectors solve the Fock equation and the HOE spectral theorem gives the complete Fock eigenvalue classification and spacing."
+    ],
+    "witness_declaration": "ChemRelation.witness",
+    "witness": "`ChemRelation.witness` at `c=1`, `v=0,1`: `hoeHFModelAt 1 0` and `hoeHFModelAt 1 1` are Fock solutions; their Fock eigen-equations have eigenvalues `1/2` and `3/2`, and `(3/2)-(1/2)=1`.",
+    "summary_zh": "证明 `conditionalComposition`：把 HOE 数基系数空间 `ℕ→ℂ` 视为实向量空间，将 HOE 哈密顿量 `HOE.hamiltonian c` 包装为实线性映射 `hoeHamiltonianLin c`，并构造单占据、零库仑/交换平均场的 HF 模型 `hoeHFModelAt c v`（`J=K=0`、占据轨道 `basis v`）。因此 Fock 算符等于该哈密顿量；右端 `HOE.hamiltonian_basis` 给出 Fock 本征方程 `fock (basis v)=energy c v • basis v`，`HOE.spectrum_eq_energy` 给出桥接 Fock 算符任意非零本征值的完整分类，`HOE.energy_spacing` 给出相邻 Fock 本征值间距 `c`。每个 `v` 的模型都是 Fock 解，其占据轨道是自洽 SCF 不动点；见证 `c=1` 下 `v=0,1` 的 Fock 本征值为 `1/2,3/2`，间距 `1`。该关系仅在单占据、零平均场的特设模型与数基谱模型中成立，不声称一般 Hartree–Fock 与谐振子等价，也不涉及真实库仑/交换场、HF 变分能量上界或 SCF 一般收敛性。",
+    "summary_en": "A `conditionalComposition` is proved: regard the HOE number-basis coefficient space `ℕ→ℂ` as a real vector space, wrap the HOE Hamiltonian `HOE.hamiltonian c` as the real-linear map `hoeHamiltonianLin c`, and construct the single-occupied, zero-Coulomb/exchange-mean-field HF model `hoeHFModelAt c v` (`J=K=0`, occupied orbital `basis v`). The Fock operator therefore equals that Hamiltonian; the right `HOE.hamiltonian_basis` gives the Fock eigen-equation `fock (basis v)=energy c v • basis v`, `HOE.spectrum_eq_energy` classifies all nonzero eigenvalues of the bridge Fock operator, and `HOE.energy_spacing` gives consecutive Fock eigenvalue spacing `c`. Each `v` model is a Fock solution and its occupied orbital is a self-consistent SCF fixed point; the witness at `c=1` has Fock eigenvalues `1/2,3/2` for `v=0,1`, with spacing `1`. The relation holds only in this ad hoc single-occupied zero-mean-field model and the number-basis spectral model; it does not claim equivalence between general Hartree–Fock and the harmonic oscillator, nor cover real Coulomb/exchange fields, the HF variational energy upper bound, or general SCF convergence.",
+    "limitations_zh": "结论限于单占据、零库仑/交换平均场的 HF 定义层与 HOE 数基谱；不涉及真实电子排斥、多占据 SCF、变分能量上界、相关能、HF 收敛性、Gaussian–Hermite 归一化或无界位置/动量定义域。",
+    "limitations_en": "The conclusion is limited to the single-occupied, zero-Coulomb/exchange-mean-field HF definition layer and the HOE number-basis spectrum; real electron repulsion, multi-occupied SCF, the variational energy upper bound, correlation energy, HF convergence, Gaussian–Hermite normalization, and unbounded position/momentum domains are not covered."
+  },
+  "limitations_zh": "本关系是特设 HF 实例与数基谐振子模型之间的条件组合，不是 Hartree–Fock 与谐振子理论的模型等价或结果等价；其 Fock 算符没有非零库仑/交换自洽场非线性。",
+  "limitations_en": "The relation is a conditional composition between an ad hoc HF instance and the number-basis oscillator model, not model or result equivalence between Hartree–Fock and harmonic-oscillator theories; its Fock operator has no nonzero Coulomb/exchange self-consistent-field nonlinearity."
+}
