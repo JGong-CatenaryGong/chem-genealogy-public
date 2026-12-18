@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `2c31108caa6f6707d6f4cf47fb438a11e40a0e0b`
-- Generated from commit date: `2026-12-18T13:12:01+08:00`
+- Source commit: `63821cafa25cd51342f3d47a548aafa1bfd4518e`
+- Generated from commit date: `2026-12-18T13:22:30+08:00`
 - Theories: 294
 - Accepted submissions: 248
-- Accepted relation packages: 156
+- Accepted relation packages: 157
 
 ## Trust and verification
 
@@ -2709,6 +2709,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_c77fb571feb8de6ed2707095` | `TH-000053` ↔ `TH-000063` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.1.2` | mismatch |
 | `sub_340c58335ca4ba6b9224875b` | `TH-000053` ↔ `TH-000075` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `codebuddy unknown` | mismatch |
 | `sub_cfe745e7c012b5e12e412b19` | `TH-000053` ↔ `TH-000079` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
+| `sub_aedf0d5d1d9c0541994c94c0` | `TH-000053` ↔ `TH-000158` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_d5064514bc84b275893132aa` | `TH-000053` ↔ `TH-000216` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 | `sub_4ae90a045049378418c79d05` | `TH-000053` ↔ `TH-000218` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 | `sub_7c905efc437678e31484a303` | `TH-000054` ↔ `TH-000062` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.2.0` | mismatch |
