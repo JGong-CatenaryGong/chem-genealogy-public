@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `63821cafa25cd51342f3d47a548aafa1bfd4518e`
-- Generated from commit date: `2026-12-18T13:22:30+08:00`
-- Theories: 294
-- Accepted submissions: 248
+- Source commit: `7b59572c0cdee140486f5e01f64937e012110993`
+- Generated from commit date: `2026-12-18T16:09:52+08:00`
+- Theories: 295
+- Accepted submissions: 249
 - Accepted relation packages: 157
 
 ## Trust and verification
@@ -1873,6 +1873,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_1eda509d2700e6d68e8ce595` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+
+### TH-000208 · 凸包相共存与杠杆规则
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_692dc77ad2ab0416af7c52ba` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `zcode 4.2.1` | mismatch |
 
 ### TH-000209 · 费米子第二量子化与Fock代数
 
