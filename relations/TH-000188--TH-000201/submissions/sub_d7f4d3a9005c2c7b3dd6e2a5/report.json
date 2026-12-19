@@ -1,0 +1,500 @@
+{
+ "discipline_version": "v2",
+ "kernel_compatibility": "same",
+ "premise_gaps": [
+  {
+   "id": "G1",
+   "category": "model_assumption",
+   "affected_results": [
+    "ChemRelation.cottrellSystem",
+    "ChemRelation.BridgePackage",
+    "ChemRelation.RelationStatement",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "物理桥：把 Cottrell 理想扩散控制区认同为单物种、单价、零电场、无生成的 Nernst–Planck 特例（`cottrellSystem`）。这是对两张卡片模型范围的建模解读（左卡片自述不含迁移、对流、双电层与有限动力学；右卡片提供电势与多物种通量），不是任何一侧的定理。Lean 中该特例被显式构造，其结构字段由 `ChemRelation.bridgePackage` 证出，但“该特例就是 Cottrell 区”的语义认同仍需读者接受。",
+   "description_en": "Physical bridge: the identification of the Cottrell ideal diffusion-controlled regime with the single-species, monovalent, zero-field, source-free Nernst–Planck specialization (`cottrellSystem`). This is a modelling reading of the two cards' scopes (the left card states that migration, convection, double layer and finite kinetics are excluded; the right card supplies the potential and multi-species flux), not a theorem of either side. The specialization is constructed explicitly in Lean and its fields are proved in `ChemRelation.bridgePackage`, but the semantic identification 'this specialization is the Cottrell regime' still has to be accepted by the reader.",
+   "resolution": "conditional",
+   "source": "bridge"
+  },
+  {
+   "id": "G2",
+   "category": "convention",
+   "affected_results": [
+    "ChemRelation.cottrellTime",
+    "ChemRelation.cottrellSystem",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "时间窗口与时间重参数化：右工件的 `NernstPlanckSystem` 要求浓度对所有实数时刻一阶时间可微、对空间二阶可微，而左工件相似解只在 $t>0$ 定义且在 $t=0$ 奇异；桥因此使用正的、光滑的 `cottrellTime τ0`（在 $t\\ge\\tau_0$ 上为恒等），把物理结论限制在正时间窗口，并在窗口外重塑时间轴以满足正则性字段。这是时间坐标约定，不是物理前提。",
+   "description_en": "Time window and time reparametrization: the right `NernstPlanckSystem` requires first time differentiability and second space differentiability of the concentration at all real times, whereas the left similarity solution is defined only for $t>0$ and singular at $t=0$; the bridge therefore uses the positive smooth `cottrellTime τ0` (the identity for $t\\ge\\tau_0$), restricts the physical conclusions to the positive window, and reshapes the time axis outside the window so that the regularity fields hold. This is a time-coordinate convention, not a physical premise.",
+   "resolution": "conditional",
+   "source": "bridge"
+  },
+  {
+   "id": "G3",
+   "category": "convention",
+   "affected_results": [
+    "ChemRelation.cottrellSystem",
+    "ChemRelation.RelationStatement",
+    "ChemRelation.current_eq_currentDensity"
+   ],
+   "description_zh": "单价比与 Faraday 预因子：桥取电活性物种的离子电荷数 $z=1$（右工件 $z:\\iota\\to\\mathbb Z$），而保留左工件的电子数 $n:\\mathbb R_{>0}$ 作为 Faraday 电流的化学计量预因子；两者不认同。于是电流密度字典为 $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$；若 $z\\ne1$ 则为 $i=(n/z)A\\,(-i_{\\mathrm{NP},0})$，该推广未形式化。",
+   "description_en": "Monovalent charge and Faraday prefactor: the bridge sets the electroactive species' ionic charge number to $z=1$ (the right $z:\\iota\\to\\mathbb Z$), while retaining the left electron count $n:\\mathbb R_{>0}$ as the faradaic stoichiometric prefactor; the two are not identified. The current density dictionary is therefore $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$; for $z\\ne1$ it would be $i=(n/z)A\\,(-i_{\\mathrm{NP},0})$, which is not formalized.",
+   "resolution": "resolved",
+   "source": "bridge"
+  },
+  {
+   "id": "G4",
+   "category": "convention",
+   "affected_results": [
+    "ChemRelation.cottrellSystem",
+    "ChemRelation.current_eq_currentDensity"
+   ],
+   "description_zh": "单位与 Faraday 常量：两侧都使用相干 SI 单位，并把 Faraday 常量取自 kernel 的 `ChemLean.Kernel.PhysicalConstants`；桥接系统的 `constants` 与左工件 `M.constants` 完全相同（`cottrellSystem.constants := M.constants`），因此 $F$ 在电流字典中自动一致，不做单位换算、不固定 $F$ 的数值、不引入热力学参考态。",
+   "description_en": "Units and Faraday constant: both sides use coherent SI units and take the Faraday constant from the kernel `ChemLean.Kernel.PhysicalConstants`; the bridged system's `constants` is literally the left `M.constants` (`cottrellSystem.constants := M.constants`), so $F$ agrees automatically in the current dictionary; no unit conversion is performed, no numerical value of $F$ is fixed, and no thermodynamic reference state is introduced.",
+   "resolution": "resolved",
+   "source": "bridge"
+  },
+  {
+   "id": "G5",
+   "category": "applicability",
+   "affected_results": [
+    "ChemRelation.RelationStatement",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "边界条件与参考态：左工件的 $c(0,t)=0$ 是理想电势阶跃的 Dirichlet 边界条件，不是 Nernst/Boltzmann 平衡；右工件不规定边界条件（其守恒定理只使用无通量边界）。桥只把左工件的 Dirichlet 数据施加到 Nernst–Planck 场，并在零通量分支之外讨论表面通量，不建立 $c_b$ 与电势的能斯特关系。",
+   "description_en": "Boundary condition and reference state: the left $c(0,t)=0$ is the Dirichlet boundary condition of an ideal potential step, not a Nernst/Boltzmann equilibrium; the right theory fixes no boundary condition (its conservation theorems only use zero normal flux). The bridge merely imposes the left Dirichlet data on the Nernst–Planck field and discusses the surface flux outside the zero-flux branch; no Nernst relation between $c_b$ and a potential is established.",
+   "resolution": "resolved",
+   "source": "bridge"
+  },
+  {
+   "id": "G6",
+   "category": "applicability",
+   "affected_results": [
+    "ChemRelation.Result",
+    "ChemRelation.charge_balance"
+   ],
+   "description_zh": "右工件全局谓词的限制：`SatisfiesSpeciesBalance`、`NPFLUX.charge_current_conservation` 以及 `NPFLUX.box_*`/`smooth_domain_*` 积分守恒律都是全局（所有时刻）命题；桥接场只在窗口 $t\\ge\\tau_0$ 上满足物种平衡，因此这些全局定理不能直接实例化到 Cottrell 场。本关系只证明窗口上的局部平衡与局部电荷平衡，并把全局谓词的适用性记为未建立。",
+   "description_en": "Restriction of the right global predicates: `SatisfiesSpeciesBalance`, `NPFLUX.charge_current_conservation`, and the `NPFLUX.box_*`/`smooth_domain_*` integral conservation laws are global (all-times) statements; the bridged field satisfies the species balance only on the window $t\\ge\\tau_0$, so these global theorems cannot be instantiated directly at the Cottrell field. The relation proves only the window-local balance and the window-local charge balance and records the applicability of the global predicates as not established.",
+   "resolution": "open",
+   "source": "bridge"
+  },
+  {
+   "id": "G7",
+   "category": "convention",
+   "affected_results": [
+    "ChemRelation.cottrellSystem",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "继承自左工件的约定：$n$ 编码为满足 $n>0$ 的实数而非正整数（左卡片未规定类型）；角点取 `profile 0 0 = 0`；电流是无方向的正大小。本关系对任意正实数 $n$ 成立、把电流解释为正大小并给出符号字典 $i=nA\\,(-i_{\\mathrm{NP},0})$；角点约定正是 $t=0$ 空间不连续与“全局认同被反驳”的来源。",
+   "description_en": "Conventions inherited from the left artifact: $n$ is encoded as a real number with $n>0$ rather than a positive integer (the card does not fix the type); the corner value is `profile 0 0 = 0`; the current is a positive magnitude without a direction. The relation holds for arbitrary positive real $n$, interprets the current as a positive magnitude and provides the sign dictionary $i=nA\\,(-i_{\\mathrm{NP},0})$; the corner convention is precisely the source of the $t=0$ spatial discontinuity and of the refuted global identification.",
+   "resolution": "resolved",
+   "source": "left"
+  },
+  {
+   "id": "G8",
+   "category": "applicability",
+   "affected_results": [
+    "ChemRelation.Result"
+   ],
+   "description_zh": "继承自左工件的开放缺口：左工件不证明扩散初边值问题的解的唯一性（或一般存在性/正则性），只证明所给相似解满足方程与初边值条件。本关系沿用该限制，不使用唯一性，也不声称 Nernst–Planck 初边值问题的唯一性；`Result` 只对显式相似解陈述。",
+   "description_en": "Open gap inherited from the left artifact: the left artifact does not prove uniqueness (or a general existence/regularity theory) for the diffusion initial-boundary value problem; it only proves that the given similarity solution satisfies the equation and the initial-boundary conditions. The relation inherits this restriction, does not use uniqueness, and does not claim uniqueness for the Nernst–Planck initial-boundary value problem; `Result` is stated for the explicit similarity solution only.",
+   "resolution": "open",
+   "source": "left"
+  },
+  {
+   "id": "G9",
+   "category": "model_assumption",
+   "affected_results": [
+    "ChemRelation.cottrellSystem",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "继承自右工件的正则性字段：`NernstPlanckSystem` 显式携带所有时刻的时间/空间一阶、空间二阶可微字段（A4）。本桥必须满足这些字段，因此不能在 $t=0$ 使用物理相似解；这正是把关系限制到正时间窗口的制度性原因。桥接系统的时间可微字段由 `cottrellTime_differentiable`、`profile_lift_space_differentiable`、`profile_lift_space_twice` 证出。",
+   "description_en": "Regularity fields inherited from the right artifact: `NernstPlanckSystem` explicitly carries first time/space and second space differentiability at all times (A4). The bridge must satisfy these fields, so the physical similarity solution cannot be used at $t=0$; this is the structural reason the relation is restricted to a positive time window. The bridged system's differentiability fields are proved by `cottrellTime_differentiable`, `profile_lift_space_differentiable` and `profile_lift_space_twice`.",
+   "resolution": "conditional",
+   "source": "right"
+  },
+  {
+   "id": "G10",
+   "category": "applicability",
+   "affected_results": [
+    "ChemRelation.Result"
+   ],
+   "description_zh": "继承自右工件的零通量正性假设：`zero_flux_log_potential_gradient` 与 `boltzmann_profile_of_zero_flux` 需要 $c_i>0$ 与处处零通量（右 A5）。桥接系统的电极表面通量严格为负，因此该分支的前提不成立；本关系不实例化该分支，也不声称 Cottrell 场是 Boltzmann 分布。",
+   "description_en": "Positivity hypothesis inherited from the right zero-flux branch: `zero_flux_log_potential_gradient` and `boltzmann_profile_of_zero_flux` require $c_i>0$ and everywhere-zero flux (right A5). The bridged system has a strictly negative electrode surface flux, so the hypotheses of that branch fail; the relation does not instantiate the branch and does not claim that the Cottrell field is a Boltzmann distribution.",
+   "resolution": "resolved",
+   "source": "right"
+  },
+  {
+   "id": "G11",
+   "category": "model_assumption",
+   "affected_results": [
+    "ChemRelation.cottrellSystem",
+    "ChemRelation.Result"
+   ],
+   "description_zh": "继承自两侧的适用域限制：左工件排除有限电极动力学、迁移、对流、双电层充电、有限电解池边界与短时非物理发散；右工件排除浓溶液关联、体相平流、含时磁矢势与未建模缔合平衡。桥接系统只在这些排除都成立的理想稀溶液、零电场、单物种、无生成范围内工作。",
+   "description_en": "Applicability restrictions inherited from both sides: the left artifact excludes finite electrode kinetics, migration, convection, double-layer charging, finite-cell boundaries and nonphysical short-time divergences; the right artifact excludes concentrated-solution correlations, bulk advection, time-dependent magnetic vector potentials and unmodelled association equilibria. The bridged system works only inside these exclusions: ideal dilute, zero field, single species, source-free.",
+   "resolution": "resolved",
+   "source": "left/right"
+  }
+ ],
+ "candidate_space": {
+  "description": "See description_zh / description_en for the authoritative bilingual description of the shared candidate space.",
+  "description_zh": "候选空间是两条已形式化模型类在本关系中被桥接的交集，记作参数包 $(M,\\tau_0,\\tau)$：$M$ 为 `COTTRELL.CottrellModel`（$n>0$、$A>0$、$c_b>0$、$D>0$，Faraday 常量 $F>0$ 取自 kernel），$\\tau_0>0$，$\\tau>\\tau_0$，以及右工件的桥接系统 $S(\\tau_0)=\\texttt{cottrellSystem}\\ M\\ \\tau_0\\ h_{\\tau_0}$。左层：平面半无限扩散模型 $\\partial_t c=D\\partial_{xx}c$，$c(x,0)=c_b$、$c(0,t)=0$、$c(x,t)\\to c_b$，相似解 $c_b\\operatorname{erf}(x/(2\\sqrt{Dt}))$，表面梯度 $c_b/\\sqrt{\\pi Dt}$，电流 $i(t)=nFAc_b\\sqrt{D/(\\pi t)}$，$i(t)\\sqrt t=nFAc_b\\sqrt{D/\\pi}$，累积电荷 $Q(t)=2nFAc_b\\sqrt{Dt/\\pi}$。右层：$\\texttt{Point}=\\mathrm{Fin}\\,3\\to\\mathbb R$ 上的理想稀溶液 Nernst–Planck 系统，kernel $(F,R)$、$T>0$、$D_i>0$、$z_i\\in\\mathbb Z$、时间无关电势 $\\phi$、生成速率 $\\mathcal R_i$、显式正则性字段，通量 $\\mathbf J_i=-D_i\\nabla c_i-(D_iz_iF/RT)c_i\\nabla\\phi$、电流密度 $\\mathbf i=F\\sum_i z_i\\mathbf J_i$、电荷密度 $\\rho=F\\sum_i z_ic_i$，以及局部与积分平衡律。桥：单一单价物种（$\\iota=\\texttt{Unit}$、$z=1$）、$D=D_M$、$\\phi\\equiv0$（零电场，无迁移）、$\\mathcal R\\equiv0$，浓度 $c(\\mathbf x,t)=M.\\texttt{profile}(x_0,\\texttt{cottrellTime}\\ \\tau_0\\ t)$，其中 `cottrellTime` 是正的、光滑的、在 $t\\ge\\tau_0$ 上为恒等映射的时间重参数化。在窗口 $t\\ge\\tau_0$ 上桥接场复现 Cottrell 剖面与 Cottrell 电流。全时刻认同（$\\tau_0=0$、$\\tau=t$）不在候选空间内，它被 `ChemRelation.naive_identification_refuted` 反驳。本候选空间内实际建立的关系类型是条件组合：（i）Cottrell 场上的 Nernst–Planck 物种平衡；（ii）纯扩散通量（迁移为零）；（iii）电流密度字典 $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$；（iv）局部电荷平衡；（v）严格为负的表面通量；（vi）窗口电荷增量恒等式；（vii）零通量 Boltzmann 分支的排除；（viii）全局认同的反驳。未建立：模型等价、结果等价、全局（全时刻）嵌入、右工件积分平衡律对 Cottrell 场的适用性，以及候选空间之外的关系。",
+  "description_en": "The candidate space is the intersection of the two formalized model classes on which the bridge is stated. It is the packet $(M,\\tau_0,\\tau)$ with $M$ a `COTTRELL.CottrellModel` (positive $n,A,c_b,D$ and kernel $F>0$), $\\tau_0>0$, $\\tau>\\tau_0$, and the bridged Nernst–Planck system $S(\\tau_0)=\\texttt{cottrellSystem}\\ M\\ \\tau_0\\ h_{\\tau_0}$ of the right theory. Left layer: the planar semi-infinite diffusion model $\\partial_t c=D\\partial_{xx}c$ with $c(x,0)=c_b$, $c(0,t)=0$ and $c(x,t)\\to c_b$, its similarity solution $c_b\\operatorname{erf}(x/(2\\sqrt{Dt}))$, the surface gradient $c_b/\\sqrt{\\pi Dt}$, the current $i(t)=nFAc_b\\sqrt{D/(\\pi t)}$, the constant $i(t)\\sqrt t=nFAc_b\\sqrt{D/\\pi}$ and the accumulated charge $Q(t)=2nFAc_b\\sqrt{Dt/\\pi}$. Right layer: the ideal-dilute Nernst–Planck system on `Point = Fin 3 → ℝ` with kernel $(F,R)$, $T>0$, $D_i>0$, $z_i\\in\\mathbb Z$, time-independent potential $\\phi$, production $\\mathcal R_i$, structure regularity fields, flux $\\mathbf J_i=-D_i\\nabla c_i-(D_iz_iF/RT)c_i\\nabla\\phi$, current density $\\mathbf i=F\\sum_i z_i\\mathbf J_i$, charge density $\\rho=F\\sum_i z_ic_i$, and the local and integral balance laws. Bridge: the single monovalent species ($\\iota=\\texttt{Unit}$, $z=1$), $D=D_M$, $\\phi\\equiv0$ (zero field, no migration), $\\mathcal R\\equiv0$, and concentration $c(\\mathbf x,t)=M.\\texttt{profile}(x_0,\\texttt{cottrellTime}\\ \\tau_0\\ t)$, where `cottrellTime` is a positive smooth time reparametrization equal to the identity for $t\\ge\\tau_0$. On the window $t\\ge\\tau_0$ the bridged fields reproduce the Cottrell profile and the Cottrell current. The all-times identification ($\\tau_0=0$, $\\tau=t$) is outside the candidate space; it is refuted by `ChemRelation.naive_identification_refuted`. Within this candidate space the established relation is a conditional composition: (i) Nernst–Planck species balance at the Cottrell field; (ii) purely diffusive flux (vanishing migration); (iii) the current density dictionary $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$; (iv) the local charge balance; (v) a strictly negative surface flux; (vi) the window charge-increment identity; (vii) exclusion of the zero-flux Boltzmann branch; (viii) refutation of the global identification. Not established: model equivalence, result equivalence, global (all-time) embedding, applicability of the right integral balance laws to the Cottrell field, and any relation outside the candidate space.",
+  "assumptions_zh": [
+   "左 A1–A3：$c_b>0$、$D>0$、$A>0$、$n>0$（实数）、kernel 的 $F>0$、$x\\ge0$、$t>0$，平面半无限理想扩散模型（$\\partial_tc=D\\partial_{xx}c$ 的相似解）。",
+   "左 A4：理想电势阶跃与无限快表面反应：$c(0,t)=0$（$t>0$）、$c(x,0)=c_b$（$x>0$）、$x\\to\\infty$ 时 $c\\to c_b$；误差函数按卡片积分定义；角点约定 `profile 0 0 = 0`。",
+   "右 A1：空间取 $\\texttt{Point}=\\mathrm{Fin}\\,3\\to\\mathbb R$，梯度/散度为坐标偏导有限和，长方体面通量按外法向约定。",
+   "右 A2：理想稀溶液 Nernst–Planck：$T>0$、$D_i>0$、$z_i\\in\\mathbb Z$、活度系数取 1、无体相平流、时间无关静电标量势 $\\phi$；kernel 的 $F,R>0$。",
+   "右 A3/A4：$\\partial_tc_i+\\nabla\\cdot\\mathbf J_i=\\mathcal R_i$，$\\mathbf i=F\\sum_i z_i\\mathbf J_i$，$\\rho=F\\sum_i z_ic_i$；浓度对时间一阶可微、对空间二阶可微，且结构字段对所有实数时刻成立。",
+   "右 A5/A6：物种正性 `hcpos` 只用于零通量 Boltzmann 分支；一般光滑区域的散度定理作为 `SmoothDomain` 显式字段，长方体上的积分平衡律无条件（本关系未使用）。",
+   "桥 BP2–BP5：$\\iota=\\texttt{Unit}$、$z=1$、$D=D_M$、$\\phi\\equiv0$、$\\mathcal R\\equiv0$；浓度沿坐标 $x_0$ 由 `cottrellTime` 重参数化的左工件剖面给出；窗口 $\\tau_0=\\tau/2$ 且 $\\tau>0$。",
+   "具体见证：$n=A=c_b=D=F=1$，$\\tau=1/\\pi$，$\\tau_0=1/(2\\pi)$。"
+  ],
+  "assumptions_en": [
+   "Left A1–A3: $c_b>0$, $D>0$, $A>0$, $n>0$ (real), kernel $F>0$, $x\\ge0$, $t>0$; the planar semi-infinite ideal diffusion model (similarity solution of $\\partial_tc=D\\partial_{xx}c$).",
+   "Left A4: ideal potential step with infinitely fast surface reaction: $c(0,t)=0$ ($t>0$), $c(x,0)=c_b$ ($x>0$), $c(x,t)\\to c_b$ as $x\\to\\infty$; the error function is the card's integral formula; the corner convention `profile 0 0 = 0`.",
+   "Right A1: space is `Point = Fin 3 → ℝ`; gradient and divergence are finite sums of coordinate partial derivatives; box face flux uses the outward-normal convention.",
+   "Right A2: ideal-dilute Nernst–Planck: $T>0$, $D_i>0$, $z_i\\in\\mathbb Z$, activity coefficients fixed at 1, no bulk advection, time-independent electrostatic scalar potential $\\phi$; kernel $F,R>0$.",
+   "Right A3/A4: $\\partial_tc_i+\\nabla\\cdot\\mathbf J_i=\\mathcal R_i$, $\\mathbf i=F\\sum_i z_i\\mathbf J_i$, $\\rho=F\\sum_i z_ic_i$; concentration is first time differentiable and second space differentiable, and the structure fields hold at all real times.",
+   "Right A5/A6: concentration positivity `hcpos` is used only in the zero-flux Boltzmann branch; the divergence theorem on general smooth domains is an explicit `SmoothDomain` field, while the box balance laws are unconditional (not used here).",
+   "Bridge BP2–BP5: $\\iota=\\texttt{Unit}$, $z=1$, $D=D_M$, $\\phi\\equiv0$, $\\mathcal R\\equiv0$; concentration along the coordinate $x_0$ is the left profile at the reparametrized time `cottrellTime`; window $\\tau_0=\\tau/2$ with $\\tau>0$.",
+   "Concrete witness: $n=A=c_b=D=F=1$, $\\tau=1/\\pi$, $\\tau_0=1/(2\\pi)$."
+  ],
+  "exclusions_zh": [
+   "不声称 Cottrell 剖面能在所有实数时刻成为 Nernst–Planck 浓度场：该全局认同被 `ChemRelation.naive_identification_refuted` / `ChemRelation.no_global_identification` 反驳（左剖面在 $t=0$ 处空间不连续，与右结构所有时刻空间可微冲突）。",
+   "不声称模型等价或结果等价：两侧形式化的对象不同（一维相似解与表面电流大小，对比三维场方程、通量/电流密度向量与积分平衡律）；本关系是带显式约定的窗口局部条件组合。",
+   "不使用右工件的零通量 Boltzmann 分支：桥接系统的电极表面通量严格为负（`ChemRelation.not_zero_flux_state`），`NPFLUX.zero_flux_log_potential_gradient` 与 `NPFLUX.boltzmann_profile_of_zero_flux` 的零通量假设不成立。",
+   "不使用右工件的积分守恒律（`NPFLUX.box_total_amount_conserved`、`NPFLUX.box_charge_conserved`、`NPFLUX.smooth_domain_*`）作用于 Cottrell 场：它们要求全局 `SatisfiesSpeciesBalance`，而桥接场只在窗口上有该平衡；不作此声称。",
+   "不声称右工件的全局 `NPFLUX.charge_current_conservation` 定理适用于 Cottrell 场；只证明窗口上的局部电荷平衡（由 `chargeDensity_deriv`、`currentDensity_divergence` 与窗口平衡推出）。",
+   "不提供扩散初边值问题的存在性或唯一性理论（继承左工件的开放前提缺口）；使用的是显式相似解。",
+   "不涉及有限电极动力学、双电层充电、非零电场迁移、对流、有限电解池边界、非理想/浓溶液、缔合平衡、多物种耦合、电中性或支持电解质。",
+   "不建立 $c_b$ 与电极电势之间的 Nernst/Boltzmann 关系；理想阶跃作为 Dirichlet 边界条件施加，桥中 $\\phi\\equiv0$。",
+   "不把电子数 $n$ 与离子电荷数 $z$ 认同；桥取 $z=1$ 并保留 $n$ 作为 Faraday 预因子；若一般 $z$，字典应为 $i=(n/z)A\\,(-i_{\\mathrm{NP},0})$，该推广未形式化。",
+   "不做单位换算或量纲分析；两侧使用相干 SI 与共享 kernel，且不固定 $F$ 的数值。",
+   "不声称候选空间之外的情形：周期或有界区域、含时电势、体相生成、多维 Cottrell 几何、旋转圆盘/微电极几何。"
+  ],
+  "exclusions_en": [
+   "No claim that the Cottrell profile is a Nernst–Planck concentration field at all real times: that global identification is refuted by `ChemRelation.naive_identification_refuted` / `ChemRelation.no_global_identification` (the left profile is spatially discontinuous at $t=0$, conflicting with the right structure's all-times spatial differentiability).",
+   "No model equivalence and no result equivalence: the two formalizations have different objects (a one-dimensional similarity solution and a surface current magnitude, versus three-dimensional field equations, flux/current-density vectors and integral balance laws); the relation is a window-local conditional composition with explicit conventions.",
+   "No use of the right zero-flux Boltzmann branch: the bridged system's electrode surface flux is strictly negative (`ChemRelation.not_zero_flux_state`), so the zero-flux hypotheses of `NPFLUX.zero_flux_log_potential_gradient` and `NPFLUX.boltzmann_profile_of_zero_flux` fail.",
+   "No use of the right integral conservation laws (`NPFLUX.box_total_amount_conserved`, `NPFLUX.box_charge_conserved`, `NPFLUX.smooth_domain_*`) for the Cottrell field: they require the global `SatisfiesSpeciesBalance`, which the bridged field satisfies only on the window; no such claim is made.",
+   "No claim that the right global `NPFLUX.charge_current_conservation` theorem applies to the Cottrell field; only the local charge balance on the window is proved (from `chargeDensity_deriv`, `currentDensity_divergence` and the window balance).",
+   "No existence or uniqueness theory for the diffusion initial-boundary value problem (inherited from the left open premise gap); the explicit similarity solution is used.",
+   "No finite electrode kinetics, double-layer charging, nonzero-field migration, convection, finite-cell boundaries, non-ideal/concentrated solutions, association equilibria, multi-species coupling, electroneutrality or supporting electrolyte.",
+   "No Nernst/Boltzmann relation between $c_b$ and an electrode potential; the ideal step is imposed as a Dirichlet boundary condition and the bridge sets $\\phi\\equiv0$.",
+   "No identification of the electron count $n$ with the ionic charge $z$; the bridge takes $z=1$ and keeps $n$ as the Faraday prefactor; for general $z$ the dictionary would be $i=(n/z)A\\,(-i_{\\mathrm{NP},0})$, which is not formalized.",
+   "No unit conversion or dimensional analysis; both sides use coherent SI and the shared kernel, and no numerical value of $F$ is fixed.",
+   "No claims outside the candidate space: periodic or bounded domains, time-dependent potentials, bulk production, multi-dimensional Cottrell geometries, rotating-disc or microelectrode geometries."
+  ]
+ },
+ "symbol_mapping": [
+  {
+   "left": "`COTTRELL.CottrellModel.D`",
+   "right": "`NernstPlanckSystem.D ()` of the bridged system",
+   "mapping_zh": "桥取 `(cottrellSystem M τ0 hτ0).D () = M.D`，因此扩散率字典是恒等映射（BP3/G1）；`bridgePackage` 的 `diffusivity` 字段证出它。",
+   "mapping_en": "The bridge sets `(cottrellSystem M τ0 hτ0).D () = M.D`, so the diffusivity dictionary is the identity (BP3/G1); the `diffusivity` field of `bridgePackage` proves it."
+  },
+  {
+   "left": "`COTTRELL.CottrellModel.profile` (i.e. $c_b\\operatorname{erf}(x/(2\\sqrt{Dt}))$ for $t>0$)",
+   "right": "`NernstPlanckSystem.concentration () x t` of the bridged system",
+   "mapping_zh": "桥定义 `concentration () x t = M.profile (x 0) (cottrellTime τ0 t)`。在窗口 $t\\ge\\tau_0$ 上 `cottrellTime τ0 t = t`，故浓度场等于左剖面沿坐标 $x_0$ 的提升；窗口外时间轴被重参数化以满足右工件的正则性字段（G2）。",
+   "mapping_en": "The bridge defines `concentration () x t = M.profile (x 0) (cottrellTime τ0 t)`. On the window $t\\ge\\tau_0$, `cottrellTime τ0 t = t`, so the concentration field is the lift of the left profile along the coordinate $x_0$; outside the window the time axis is reparametrized to satisfy the right regularity fields (G2)."
+  },
+  {
+   "left": "`COTTRELL.CottrellModel.diffusionFlux` ($D\\,\\partial_x c$, positive magnitude)",
+   "right": "`NPFLUX.speciesFlux` of the bridged system",
+   "mapping_zh": "在零电场下 `speciesFlux` 只有 $0$-分量且 `speciesFlux ... x t 0 = -M.D * deriv (fun ξ => M.profile ξ τ) (x 0)`，即通量是左工件扩散通量大小的负值（指向电极的入流）；一般 $k\\ne0$ 分量为零。`speciesFlux_cottrellSystem` 与 `RelationStatement` 的通量分支记录该字典。",
+   "mapping_en": "At zero field, `speciesFlux` has only the $0$-component, with `speciesFlux ... x t 0 = -M.D * deriv (fun ξ => M.profile ξ τ) (x 0)`, i.e. the flux is the negative of the left diffusion-flux magnitude (inward flux towards the electrode); for $k\\ne0$ the component vanishes. `speciesFlux_cottrellSystem` and the flux branch of `RelationStatement` record this dictionary."
+  },
+  {
+   "left": "`COTTRELL.CottrellModel.current` ($i(t)=nFAc_b\\sqrt{D/(\\pi t)}$)",
+   "right": "`NPFLUX.currentDensity` of the bridged system at the electrode surface",
+   "mapping_zh": "字典为 $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$，即左工件的正电流大小等于 $nA$ 乘右工件表面电流密度负的 $-0$ 分量；`current_eq_currentDensity` 证明它（窗口 $\\tau>\\tau_0$）。具体见证给出 $i(1/\\pi)=1$ 与 $i_{\\mathrm{NP},0}(0,1/\\pi)=-1$。",
+   "mapping_en": "The dictionary is $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$, i.e. the left positive current magnitude equals $nA$ times the negative $0$-component of the right surface current density; `current_eq_currentDensity` proves it on the window $\\tau>\\tau_0$. The concrete witness gives $i(1/\\pi)=1$ and $i_{\\mathrm{NP},0}(0,1/\\pi)=-1$."
+  },
+  {
+   "left": "`COTTRELL.CottrellModel.n` (dimensionless electron number, real $n>0$)",
+   "right": "`NernstPlanckSystem.z ()` (signed charge number, $\\mathbb Z$)",
+   "mapping_zh": "不认同：桥取 $z=1$，而 $n$ 保留为 Faraday 电流的化学计量预因子（G3）。若误把 $n$ 当作 $z$，则在 $n\\ne1$ 时电流字典会差因子 $n$；形式化只在 $z=1$ 下证明字典。",
+   "mapping_en": "Not identified: the bridge takes $z=1$ while $n$ is retained as the faradaic stoichiometric prefactor (G3). Identifying $n$ with $z$ would change the current dictionary by a factor $n$ when $n\\ne1$; the dictionary is proved only for $z=1$."
+  },
+  {
+   "left": "`ChemLean.Kernel.PhysicalConstants.F` used by `CottrellModel.constants`",
+   "right": "`NernstPlanckSystem.constants.F` used by the bridged system",
+   "mapping_zh": "同一 kernel 常量：`cottrellSystem.constants := M.constants`，所以两侧 Faraday 常量逐字相同；不做单位换算（G4）。",
+   "mapping_en": "The same kernel constant: `cottrellSystem.constants := M.constants`, so the Faraday constant is literally identical on both sides; no unit conversion is performed (G4)."
+  },
+  {
+   "left": "`COTTRELL.CottrellModel.charge` ($Q(t)=2nFAc_b\\sqrt{Dt/\\pi}$)",
+   "right": "time integral of the negative `NPFLUX.currentDensity` on the window",
+   "mapping_zh": "窗口积分字典：`charge τ - charge τ0 = n A ∫_{τ0}^{τ} (-i_NP,0(0,s)) ds`（`charge_window`、`charge_increment`）。左工件的电荷闭合公式与右工件的表面电流在窗口上互为积分；右工件的全局电荷守恒定理未使用（G6）。",
+   "mapping_en": "Window integral dictionary: `charge τ - charge τ0 = n A ∫_{τ0}^{τ} (-i_NP,0(0,s)) ds` (`charge_window`, `charge_increment`). The left closed-form charge and the right surface current are time integrals of each other on the window; the right global charge conservation theorem is not used (G6)."
+  }
+ ],
+ "bridge_premises": [
+  {
+   "id": "BP1",
+   "statement_zh": "符号与单位字典：两侧使用相干 SI 单位（浓度 $\\mathrm{mol\\,m^{-3}}$、扩散率 $\\mathrm{m^2\\,s^{-1}}$、长度 $\\mathrm m$、时间 $\\mathrm s$、电流 $\\mathrm A$、电荷 $\\mathrm C$），Faraday 常量取自共享 kernel `ChemLean.Kernel.PhysicalConstants`；不做单位换算或量纲分析。",
+   "statement_en": "Symbol and unit dictionary: both sides use coherent SI units (concentration $\\mathrm{mol\\,m^{-3}}$, diffusivity $\\mathrm{m^2\\,s^{-1}}$, length $\\mathrm m$, time $\\mathrm s$, current $\\mathrm A$, charge $\\mathrm C$) and take the Faraday constant from the shared kernel `ChemLean.Kernel.PhysicalConstants`; no unit conversion or dimensional analysis is performed.",
+   "source": "left A1–A4; right A1–A4; shared kernel `PhysicalConstants`",
+   "status": "convention",
+   "discharged_by": "Definitions: `cottrellSystem.constants := M.constants`; `ChemRelation.coordDeriv_lift`, `ChemRelation.profile_lift_coordDeriv` fix the coordinate realization `Point = Fin 3 → ℝ`. No conversion is used."
+  },
+  {
+   "id": "BP2",
+   "statement_zh": "时间窗口与时间重参数化：桥使用正的、光滑的 `cottrellTime τ0`，它在 $t\\ge\\tau_0$ 上为恒等映射；物理结论只在窗口 $t\\ge\\tau_0$ 上陈述，窗口外时间轴被重塑以满足右工件的全局正则性字段。这是时间坐标约定，不是额外的物理前提。",
+   "statement_en": "Time window and time reparametrization: the bridge uses the positive smooth `cottrellTime τ0`, which is the identity for $t\\ge\\tau_0$; physical conclusions are stated only on the window $t\\ge\\tau_0$, and the time axis outside the window is reshaped to satisfy the right global regularity fields. This is a time-coordinate convention, not an extra physical premise.",
+   "source": "left A1/A4 (t>0 domain, short-time singularity); right A4 (all-times differentiability); task premise-gap comparison",
+   "status": "convention",
+   "discharged_by": "`ChemRelation.cottrellTime_of_ge`, `ChemRelation.cottrellTime_pos`, `ChemRelation.cottrellTime_differentiable`, `ChemRelation.bridgePackage` (`window`, `profileWindow`, `timeShift`). The window threshold is part of `ChemRelation.RelationStatement` and `ChemRelation.BridgePackage`; the global identification with `τ = t` is refuted by `ChemRelation.naive_identification_refuted`."
+  },
+  {
+   "id": "BP3",
+   "statement_zh": "零电场、单物种、无生成的 Nernst–Planck 特例：桥取 $\\iota=\\texttt{Unit}$、$z=1$、$D=D_M$、$\\phi\\equiv0$（迁移通量恒为零）、$\\mathcal R\\equiv0$，并把浓度场取为左剖面的坐标提升。这是把 Cottrell 理想扩散控制区与右工件模型类对齐的物理桥。",
+   "statement_en": "Zero-field, single-species, source-free Nernst–Planck specialization: the bridge takes $\\iota=\\texttt{Unit}$, $z=1$, $D=D_M$, $\\phi\\equiv0$ (migration flux identically zero), $\\mathcal R\\equiv0$, and the concentration field as the coordinate lift of the left profile. This is the physical bridge aligning the Cottrell ideal diffusion-controlled regime with the right model class.",
+   "source": "left A1/A6 scope (migration, convection, finite kinetics excluded); right A2/A3 (potential, migration flux, production); cards' statements",
+   "status": "explicit_hypothesis",
+   "discharged_by": "Not discharged as a theorem of either card. Realized by construction in `ChemRelation.cottrellSystem` and its fields are proved in `ChemRelation.bridgePackage` (`species`, `diffusivity`, `fieldFree`, `sourceFree`); the modelling reading that this specialization is the Cottrell regime is the bridge the reader must accept."
+  },
+  {
+   "id": "BP4",
+   "statement_zh": "单价比与 Faraday 预因子：桥取 $z=1$ 并把 $n$ 保留为 Faraday 电流的化学计量预因子；$n$ 与 $z$ 不认同。窗口上的电流字典为 $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$。",
+   "statement_en": "Monovalent charge and Faraday prefactor: the bridge sets $z=1$ and keeps $n$ as the faradaic stoichiometric prefactor; $n$ and $z$ are not identified. The current dictionary on the window is $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$.",
+   "source": "left A2 (n>0, real, dimensionless); right A2 (z_i ∈ ℤ)",
+   "status": "convention",
+   "discharged_by": "`ChemRelation.cottrellSystem` (`z := fun _ => 1`), `ChemRelation.current_eq_currentDensity`, `ChemRelation.Witness.witness_current_dictionary`. With general $z$ the dictionary would be $i=(n/z)A\\,(-i_{\\mathrm{NP},0})$, not formalized."
+  },
+  {
+   "id": "BP5",
+   "statement_zh": "边界数据与参考态：左工件的 $c(0,t)=0$ 作为 Dirichlet 边界条件施加到桥接浓度场，不把它解释为 Nernst/Boltzmann 平衡；不做 $c_b$ 与电极电势之间的能斯特关系（桥中 $\\phi\\equiv0$）。",
+   "statement_en": "Boundary data and reference state: the left $c(0,t)=0$ is imposed on the bridged concentration field as a Dirichlet boundary condition, not interpreted as a Nernst/Boltzmann equilibrium; no Nernst relation between $c_b$ and an electrode potential is made (the bridge has $\\phi\\equiv0$).",
+   "source": "left A4 (ideal step, infinitely fast surface reaction); right has no boundary condition",
+   "status": "convention",
+   "discharged_by": "`ChemRelation.cottrellSystem` concentration field; `ChemRelation.Witness.witness_boundary` exhibits $c(0,1/\\pi)=0$. The right zero-flux branch is separately excluded (BP7)."
+  },
+  {
+   "id": "BP6",
+   "statement_zh": "被检验并排除的全局认同：把右工件的浓度场在所有实数时刻直接认同为左剖面（$\\tau=t$）。左剖面在 $t=0$ 处空间不连续（`profile 0 0 = 0` 而 $x>0$ 时 $=c_b$），与右结构所有时刻空间可微冲突。",
+   "statement_en": "Tested and excluded global identification: directly identifying the right concentration field with the left profile at all real times ($\\tau=t$). The left profile is spatially discontinuous at $t=0$ (`profile 0 0 = 0` while it equals $c_b$ for $x>0$), conflicting with the right structure's all-times spatial differentiability.",
+   "source": "left corner convention `profile 0 0 = 0` and short-time divergence; right A4 regularity",
+   "status": "excluded",
+   "discharged_by": "Refuted by `ChemRelation.naive_identification_refuted` and `ChemRelation.no_global_identification`; no global identification is assumed anywhere."
+  },
+  {
+   "id": "BP7",
+   "statement_zh": "被检验并排除的零通量 Boltzmann 分支：不把 Cottrell 场当作右工件的零通量态；桥接场的电极表面通量严格为负（$\\partial_x c>0$ 而通量指向电极），因此 `zero_flux_log_potential_gradient` 与 `boltzmann_profile_of_zero_flux` 的零通量前提不成立。",
+   "statement_en": "Tested and excluded zero-flux Boltzmann branch: the Cottrell field is not a zero-flux state of the right theory; the bridged electrode surface flux is strictly negative ($\\partial_x c>0$ while the flux points towards the electrode), so the zero-flux hypotheses of `zero_flux_log_potential_gradient` and `boltzmann_profile_of_zero_flux` fail.",
+   "source": "right A5 (hcpos and zero flux); left A4 (absorbing boundary c(0,t)=0)",
+   "status": "excluded",
+   "discharged_by": "Refuted by `ChemRelation.surface_flux_neg` and `ChemRelation.not_zero_flux_state`; the zero-flux branch is not instantiated."
+  },
+  {
+   "id": "BP8",
+   "statement_zh": "继承的开放/既有缺口：左工件的 $n:\\mathbb R_{>0}$（非正整数）、角点值 `profile 0 0 = 0`、电流仅为正大小（无方向约定），以及不证明初边值问题唯一性的开放缺口。本关系保留这些约定与缺口：主定理对任意正实数 $n$ 成立，电流字典带显式符号，不声称唯一性。",
+   "statement_en": "Inherited open/existing gaps: the left $n:\\mathbb R_{>0}$ (not a positive integer), the corner value `profile 0 0 = 0`, the current as a positive magnitude without a direction convention, and the open gap that the initial-boundary value problem's uniqueness is not proved. The relation keeps these conventions and gaps: the main theorem holds for arbitrary positive real $n$, the current dictionary carries an explicit sign, and no uniqueness is claimed.",
+   "source": "left premise_gaps (n type, corner value, current sign, no uniqueness)",
+   "status": "inherited",
+   "discharged_by": "Not discharged by the relation; these are inherited from the left artifact and documented in the candidate space and exclusions. The relation is stated for all positive real $n$ and only for the explicit similarity profile."
+  }
+ ],
+ "assumption_compatibility": {
+  "matrix": [
+   {
+    "left": "left A1: planar semi-infinite diffusion model with $c_b>0$, $D>0$, $x\\ge0$, $t>0$",
+    "right": "right A1: space is `Point = Fin 3 → ℝ`, with coordinate gradient/divergence",
+    "status": "conditional",
+    "note_zh": "两者的空间维数不同：左层是一维半无限区间，右层是三维坐标空间。只有沿 $x_0$ 的一维提升（对 $x_1,x_2$ 常数）才可同时成立；桥正是这样提升的（BP3）。",
+    "note_en": "The spatial dimensions differ: the left layer is a one-dimensional half-line, the right layer is a three-dimensional coordinate space. They can hold simultaneously only after the one-dimensional lift along $x_0$ (constant in $x_1,x_2$), which is what the bridge does (BP3)."
+   },
+   {
+    "left": "left A1/A6: quiescent diffusion, migration and convection excluded",
+    "right": "right A2: migration flux $-(D_iz_iF/RT)c_i\\nabla\\phi$ with potential $\\phi$",
+    "status": "conditional",
+    "note_zh": "右工件允许迁移，左工件明确排除迁移；只有零电场（$\\nabla\\phi=0$，桥取 $\\phi\\equiv0$）或 $z_i=0$ 时两者同时成立。桥采用 $\\phi\\equiv0$，并证明迁移通量恒为零。",
+    "note_en": "The right theory allows migration while the left explicitly excludes it; they coexist only at zero field ($\\nabla\\phi=0$, the bridge takes $\\phi\\equiv0$) or $z_i=0$. The bridge takes $\\phi\\equiv0$ and proves the migration flux vanishes identically."
+   },
+   {
+    "left": "left A1: a single electroactive species",
+    "right": "right A2: multi-species index $\\iota$ with concentrations $c_i$, $z_i$, $D_i$",
+    "status": "conditional",
+    "note_zh": "左工件只有一个电活性物种；右工件按物种索引。桥限制到 $\\iota=\\texttt{Unit}$、单物种；多物种耦合（电中性、支持电解质）不在候选空间内。",
+    "note_en": "The left theory has one electroactive species; the right theory indexes species. The bridge restricts to $\\iota=\\texttt{Unit}$, a single species; multi-species coupling (electroneutrality, supporting electrolyte) is outside the candidate space."
+   },
+   {
+    "left": "left A1/A4: no homogeneous reaction; the ideal diffusion model has no production term",
+    "right": "right A3: species balance with production $\\mathcal R_i$",
+    "status": "conditional",
+    "note_zh": "左工件没有生成项；右工件允许 $\\mathcal R_i$。桥取 $\\mathcal R\\equiv0$，于是右工件的物种平衡退化为左工件的扩散方程；有体相生成时 Cottrell 平衡不成立。",
+    "note_en": "The left theory has no production term; the right theory allows $\\mathcal R_i$. The bridge takes $\\mathcal R\\equiv0$, so the right species balance reduces to the left diffusion equation; with bulk production the Cottrell balance fails."
+   },
+   {
+    "left": "left A3: kernel Faraday constant with $F>0$",
+    "right": "right A2: kernel $F,R>0$",
+    "status": "compatible",
+    "note_zh": "两侧都从 kernel `ChemLean.Kernel.PhysicalConstants` 取常量；桥接系统的 `constants` 与左工件完全相同，故 $F$ 一致且无需换算（G4）。",
+    "note_en": "Both sides take their constants from the kernel `ChemLean.Kernel.PhysicalConstants`; the bridged system's `constants` is literally the left one, so $F$ agrees and no conversion is needed (G4)."
+   },
+   {
+    "left": "left A4: Dirichlet data $c(0,t)=0$ ($t>0$), initial data $c(x,0)=c_b$, far field $c\\to c_b$",
+    "right": "right model: no boundary conditions; the conservation theorems use zero normal flux",
+    "status": "no_counterpart",
+    "note_zh": "右工件对浓度场不设边界条件，因此左工件的吸收边界与初值/远场数据在右侧没有对应物；桥显式把这些数据作为提升剖面的性质（并由 `witness_boundary` 展示电极处为零）。",
+    "note_en": "The right theory imposes no boundary condition on the concentration field, so the left absorbing boundary and the initial/far-field data have no counterpart on the right; the bridge imposes them explicitly as properties of the lifted profile (and `witness_boundary` exhibits the zero electrode value)."
+   },
+   {
+    "left": "left A1/A4 + corner convention: profile defined only for $t>0$ with `profile 0 0 = 0` and a short-time divergence",
+    "right": "right A4: first time and second space differentiability at all real times",
+    "status": "incompatible",
+    "note_zh": "作为同一个场，二者不能同时成立：$t\\to0^+$ 时左剖面趋于符号函数，而右结构要求 $t=0$ 空间可微。该不相容被 `naive_identification_refuted` 形式化证明，并由时间重参数化 + 正时间窗口（BP2）绕开，而不是被消去。",
+    "note_en": "As one and the same field, the two cannot hold simultaneously: as $t\\to0^+$ the left profile tends to the sign function, while the right structure requires spatial differentiability at $t=0$. The incompatibility is proved formally by `naive_identification_refuted` and circumvented (not removed) by the time reparametrization and the positive window (BP2)."
+   },
+   {
+    "left": "left A2: electron number $n:\\mathbb R_{>0}$ (dimensionless)",
+    "right": "right A2: signed charge number $z_i\\in\\mathbb Z$",
+    "status": "independent",
+    "note_zh": "两者约束不同对象：$n$ 是每反应事件的电子数（Faraday 电流的化学计量因子），$z_i$ 是离子电荷数。桥取 $z=1$ 并保留 $n$ 作为预因子（G3）；把二者认同会在 $n\\ne1$ 时给出不同的电流字典。",
+    "note_en": "They constrain different objects: $n$ is the number of electrons per reaction event (the stoichiometric factor of the faradaic current), while $z_i$ is the ionic charge number. The bridge takes $z=1$ and keeps $n$ as prefactor (G3); identifying them would give a different current dictionary when $n\\ne1$."
+   },
+   {
+    "left": "left A2: electrode area $A>0$ (in $\\mathrm{m^2}$)",
+    "right": "right model: no electrode area or geometry parameter",
+    "status": "no_counterpart",
+    "note_zh": "右工件是局部的场方程，不含面积参数；面积只通过电流字典 $i=nA\\,(-i_{\\mathrm{NP},0})$ 出现，桥把它作为左工件的量保留。",
+    "note_en": "The right theory is a local field equation without an area parameter; the area enters only through the current dictionary $i=nA\\,(-i_{\\mathrm{NP},0})$, and the bridge keeps it as a left quantity."
+   },
+   {
+    "left": "left A1: bulk concentration $c_b>0$ and far-field condition",
+    "right": "right A2/A5: concentration field $c_i(\\mathbf x,t)$, positivity `hcpos` only for the zero-flux branch",
+    "status": "no_counterpart",
+    "note_zh": "右工件没有体相浓度参数，也没有远场条件；$c_b$ 只作为左剖面参数进入桥接浓度场。右工件的 `hcpos` 正性假设在本桥的零通量分支中未被使用。",
+    "note_en": "The right theory has no bulk concentration parameter and no far-field condition; $c_b$ enters the bridged concentration field only as the left profile parameter. The right positivity hypothesis `hcpos` is not used in this bridge's zero-flux branch."
+   },
+   {
+    "left": "left A4: ideal potential step (Dirichlet $c(0,t)=0$); no thermodynamic reference state",
+    "right": "right A2: time-independent electrostatic potential $\\phi$; no thermodynamic reference state",
+    "status": "independent",
+    "note_zh": "左工件的阶跃是边界数据而不是 Nernst 平衡，右工件的 $\\phi$ 也只是静电势；两侧都没有热力学标准态。桥取 $\\phi\\equiv0$，不建立 $c_b$ 与电极电势的关系（BP5）。",
+    "note_en": "The left step is boundary data, not a Nernst equilibrium, and the right $\\phi$ is merely an electrostatic potential; neither side has a thermodynamic standard state. The bridge takes $\\phi\\equiv0$ and establishes no relation between $c_b$ and an electrode potential (BP5)."
+   },
+   {
+    "left": "left A1: ideal dilute single species (no activity coefficients, no convection)",
+    "right": "right A2: ideal dilute, constant activity coefficients fixed at 1, no bulk advection",
+    "status": "compatible",
+    "note_zh": "两侧的理想稀溶液与无对流假设一致；右工件的恒定活度系数取 1 与左工件直接用浓度梯度扩散一致。",
+    "note_en": "The ideal-dilute and no-advection assumptions agree; the right constant activity coefficients fixed at 1 agree with the left direct concentration-gradient diffusion."
+   },
+   {
+    "left": "left A2/A3: $D>0$ constant diffusion coefficient",
+    "right": "right A2: constant $D_i>0$",
+    "status": "compatible",
+    "note_zh": "两者都是正常数、恒定扩散率；桥把它们认定为同一数值（`cottrellSystem.D := fun _ => M.D`）。",
+    "note_en": "Both are positive constant diffusivities; the bridge identifies them as the same number (`cottrellSystem.D := fun _ => M.D`)."
+   }
+  ]
+ },
+ "result": {
+  "status": "proved",
+  "relation_kind": "conditionalComposition",
+  "declaration": "ChemRelation.Result",
+  "supporting_declarations": [
+   "ChemRelation.RelationStatement",
+   "ChemRelation.BridgePackage",
+   "ChemRelation.bridgePackage",
+   "ChemRelation.cottrellTime",
+   "ChemRelation.cottrellTime_of_le",
+   "ChemRelation.cottrellTime_of_ge",
+   "ChemRelation.cottrellTime_pos",
+   "ChemRelation.cottrellTime_differentiable",
+   "ChemRelation.cottrellSystem",
+   "ChemRelation.coordDeriv_lift",
+   "ChemRelation.profile_lift_coordDeriv",
+   "ChemRelation.profile_lift_space_differentiable",
+   "ChemRelation.profile_lift_space_twice",
+   "ChemRelation.speciesFlux_cottrellSystem",
+   "ChemRelation.divergence_axis0",
+   "ChemRelation.divergence_speciesFlux_cottrellSystem",
+   "ChemRelation.profile_heat_equation_all",
+   "ChemRelation.cottrell_balance",
+   "ChemRelation.currentDensity_cottrellSystem",
+   "ChemRelation.current_eq_currentDensity",
+   "ChemRelation.charge_balance",
+   "ChemRelation.surface_flux_neg",
+   "ChemRelation.charge_window",
+   "ChemRelation.charge_increment",
+   "ChemRelation.naive_identification_refuted",
+   "ChemRelation.no_global_identification",
+   "ChemRelation.not_zero_flux_state",
+   "ChemRelation.Witness.witness_Result",
+   "ChemRelation.Witness.witness_current",
+   "ChemRelation.Witness.witness_currentDensity",
+   "ChemRelation.Witness.witness_speciesFlux",
+   "ChemRelation.Witness.witness_current_dictionary",
+   "ChemRelation.Witness.witness_boundary",
+   "ChemRelation.Witness.witness_balance"
+  ],
+  "assumptions_used": [
+   "`M : COTTRELL.CottrellModel` with `n A c_b D > 0` and kernel `F > 0` (left A1–A3)",
+   "`τ > 0` (physical Cottrell time); bridge threshold `τ₀ = τ/2 > 0` with `τ₀ < τ`",
+   "bridge specialization: `ι = Unit`, `z = 1`, `D = M.D`, `φ ≡ 0`, `R ≡ 0`, `concentration () x t = M.profile (x 0) (cottrellTime τ₀ t)` (BP2–BP4)",
+   "right structure regularity fields satisfied by the reparametrized field at all real times (proved in `cottrellSystem`)",
+   "left side: `COTTRELL.hasDerivAt_profile_x`, `COTTRELL.hasDerivAt_profile_t`, `COTTRELL.hasDerivAt_profile_xx`, `COTTRELL.current_eq_constantK_mul_rpow`, `COTTRELL.surface_gradient_formula`",
+   "right side: `NPFLUX.speciesFlux_apply`, `NPFLUX.coord0Map`, `NPFLUX.coordDeriv_const`, `NPFLUX.chargeDensity_deriv`, `NPFLUX.currentDensity_divergence`"
+  ],
+  "assumptions_zh": [
+   "左工件数据：`M : COTTRELL.CottrellModel`，$n,A,c_b,D>0$，kernel $F>0$（左 A1–A3）。",
+   "正的物理 Cottrell 时间 $\\tau>0$；桥阈值 $\\tau_0=\\tau/2>0$ 且 $\\tau_0<\\tau$。",
+   "桥特例：$\\iota=\\texttt{Unit}$、$z=1$、$D=M.D$、$\\phi\\equiv0$、$\\mathcal R\\equiv0$、`concentration () x t = M.profile (x 0) (cottrellTime τ0 t)`（BP2–BP4）。",
+   "右结构正则性字段：重参数化场在所有实数时刻满足一阶时间、二阶空间可微（在 `cottrellSystem` 中证出）。",
+   "左工件定理：`COTTRELL.hasDerivAt_profile_x`、`COTTRELL.hasDerivAt_profile_t`、`COTTRELL.hasDerivAt_profile_xx`、`COTTRELL.current_eq_constantK_mul_rpow`、`COTTRELL.surface_gradient_formula`。",
+   "右工件引理：`NPFLUX.speciesFlux_apply`、`NPFLUX.coord0Map`、`NPFLUX.coordDeriv_const`、`NPFLUX.chargeDensity_deriv`、`NPFLUX.currentDensity_divergence`。"
+  ],
+  "assumptions_en": [
+   "Left data: `M : COTTRELL.CottrellModel` with `n A c_b D > 0` and kernel `F > 0` (left A1–A3).",
+   "A positive physical Cottrell time `τ > 0`; bridge threshold `τ₀ = τ/2 > 0` with `τ₀ < τ`.",
+   "Bridge specialization: `ι = Unit`, `z = 1`, `D = M.D`, `φ ≡ 0`, `R ≡ 0`, `concentration () x t = M.profile (x 0) (cottrellTime τ₀ t)` (BP2–BP4).",
+   "Right structure regularity fields: the reparametrized field is first time and second space differentiable at all real times (proved in `cottrellSystem`).",
+   "Left theorems: `COTTRELL.hasDerivAt_profile_x`, `COTTRELL.hasDerivAt_profile_t`, `COTTRELL.hasDerivAt_profile_xx`, `COTTRELL.current_eq_constantK_mul_rpow`, `COTTRELL.surface_gradient_formula`.",
+   "Right lemmas: `NPFLUX.speciesFlux_apply`, `NPFLUX.coord0Map`, `NPFLUX.coordDeriv_const`, `NPFLUX.chargeDensity_deriv`, `NPFLUX.currentDensity_divergence`."
+  ],
+  "witness": {
+   "declaration": "ChemRelation.Witness.witness_Result",
+   "values_zh": "取单位 Cottrell 模型 $n=A=c_b=D=F=1$，物理时间 $\\tau=1/\\pi$，桥阈值 $\\tau_0=1/(2\\pi)$：`witness_current` 给出 $i(1/\\pi)=1$，`witness_currentDensity` 给出 $i_{\\mathrm{NP},0}(0,1/\\pi)=-1$，`witness_speciesFlux` 给出表面通量 $-1<0$，`witness_boundary` 给出电极浓度 $c(0,1/\\pi)=0$，`witness_current_dictionary` 验证 $i(1/\\pi)=nA\\,(-i_{\\mathrm{NP},0})=1$，`witness_balance` 验证电极处的 Nernst–Planck 物种平衡。这些是具体值，不是额外假设。",
+   "values_en": "With the unit Cottrell model $n=A=c_b=D=F=1$, physical time $\\tau=1/\\pi$, and bridge threshold $\\tau_0=1/(2\\pi)$: `witness_current` gives $i(1/\\pi)=1$, `witness_currentDensity` gives $i_{\\mathrm{NP},0}(0,1/\\pi)=-1$, `witness_speciesFlux` gives the surface flux $-1<0$, `witness_boundary` gives the electrode concentration $c(0,1/\\pi)=0$, `witness_current_dictionary` verifies $i(1/\\pi)=nA\\,(-i_{\\mathrm{NP},0})=1$, and `witness_balance` verifies the Nernst–Planck species balance at the electrode. These are concrete values, not extra hypotheses."
+  },
+  "boundary_zh": "边界与排除：朴素全局认同 $c(x,t)=\\texttt{profile}(x_0,t)$ 被 `ChemRelation.no_global_identification` 反驳（$t=0$ 处空间不连续）；Cottrell 场不是零通量 Boltzmann 态（`ChemRelation.not_zero_flux_state`）；右工件的全局物种平衡、全局 `charge_current_conservation` 与 `box_*`/`smooth_domain_*` 积分守恒律不能实例化到全时刻 Cottrell 场（G6）；$\\tau=t$ 的模型等价、结果等价与任何单位换算/量纲分析都不成立。",
+  "boundary_en": "Boundary and exclusions: the naive global identification $c(x,t)=\\texttt{profile}(x_0,t)$ is refuted (`ChemRelation.no_global_identification`, spatial discontinuity at $t=0$); the Cottrell field is not a zero-flux Boltzmann state (`ChemRelation.not_zero_flux_state`); the right global species balance, global `charge_current_conservation` and the `box_*`/`smooth_domain_*` integral conservation laws cannot be instantiated at the all-times Cottrell field (G6); model equivalence with $\\tau=t$, result equivalence, and any unit conversion or dimensional analysis do not hold.",
+  "summary_zh": "本关系是**条件组合**：Cottrell 模型通过桥 `cottrellSystem` 嵌入为单物种、单价、零电场、无生成的 Nernst–Planck 系统（$\\iota=\\texttt{Unit}$、$z=1$、$\\phi\\equiv0$、$\\mathcal R\\equiv0$、$D=D_M$），并在正时间窗口（阈值 $\\tau_0$、物理时间 $\\tau>\\tau_0$）上被 `ChemRelation.Result` 证明：（i）Cottrell 场满足 Nernst–Planck 物种平衡（等价于左工件热方程 $\\partial_t c=D\\partial_{xx}c$）；（ii）Nernst–Planck 通量纯扩散、迁移为零；（iii）电流字典 $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$，其积分形式为 `charge_increment`；（iv）局部电荷平衡；（v）电极表面通量严格为负。由于右工件要求所有实数时刻的正则性而左剖面在 $t=0$ 奇异，$\\tau=t$ 的全局认同被反驳（`no_global_identification`），关系只能是窗口局部的。前提失效时可区分性：若 $\\nabla\\phi\\ne0$ 或 $\\mathcal R\\ne0$，则右通量不再纯扩散且热方程平衡失效，可通过 Nernst–Planck 通量的迁移分量或体相生成项区分；若检验 $t=0$ 处的空间可微性，则全局嵌入立即失败；若检验零通量条件，则 Cottrell 场的非零（负）表面通量把它与 Boltzmann 分支区分开；若 $z\\ne1$，则电流字典变为 $i=(n/z)A\\,(-i_{\\mathrm{NP},0})$，可通过表面电流密度与 $nA$ 的比值区分。因此本关系不是模型等价或结果等价，而是带显式桥前提的窗口局部条件组合。",
+  "summary_en": "This is a **conditional composition**: the Cottrell model is embedded through `cottrellSystem` as the single-species, monovalent, zero-field, source-free Nernst–Planck system ($\\iota=\\texttt{Unit}$, $z=1$, $\\phi\\equiv0$, $\\mathcal R\\equiv0$, $D=D_M$), and on the positive time window (threshold $\\tau_0$, physical time $\\tau>\\tau_0$) `ChemRelation.Result` proves: (i) the Cottrell field satisfies the Nernst–Planck species balance (equivalently the left heat equation $\\partial_t c=D\\partial_{xx}c$); (ii) the Nernst–Planck species flux is purely diffusive, with vanishing migration; (iii) the current dictionary $i(\\tau)=nA\\,(-i_{\\mathrm{NP},0}(0,\\tau))$, whose integral form is `charge_increment`; (iv) the local charge balance; (v) a strictly negative electrode surface flux. Because the right theory requires regularity at all real times while the left profile is singular at $t=0$, the global identification $\\tau=t$ is refuted (`no_global_identification`), so the relation is necessarily window-local. Distinguishability when premises fail: if $\\nabla\\phi\\ne0$ or $\\mathcal R\\ne0$, the right flux is no longer purely diffusive and the heat-equation balance fails, which is distinguished by the migration component of the Nernst–Planck flux or by the bulk production; if the spatial differentiability at $t=0$ is probed, the global embedding fails immediately; if the zero-flux condition is probed, the nonzero (negative) surface flux of the Cottrell field separates it from the Boltzmann branch; if $z\\ne1$, the current dictionary becomes $i=(n/z)A\\,(-i_{\\mathrm{NP},0})$, distinguished by the ratio of the surface current density to $nA$. Hence the relation is not a model equivalence or a result equivalence but a window-local conditional composition with explicit bridge premises."
+ },
+ "limitations_zh": [
+  "关系只覆盖正时间窗口：`cottrellTime` 把窗口外的时间轴重塑以满足右结构的正则性字段，因此窗口外的 Nernst–Planck 浓度场不再等于左剖面。",
+  "桥接场的全局 `SatisfiesSpeciesBalance` 不成立（也不声称），因此右工件的全局守恒定理（`charge_current_conservation`、`box_*`、`smooth_domain_*`）未被实例化；只证明了窗口上的局部物种平衡与局部电荷平衡。",
+  "`cottrellSystem` 的物种数被固定为 `Unit`；多物种、电中性、支持电解质耦合都没有形式化。",
+  "电流字典只在 $z=1$ 下证明；一般 $z$ 的 $n/z$ 因子未形式化。",
+  "没有使用或证明扩散初边值问题的唯一性；相似解的唯一性缺口由左工件继承。",
+  "没有建立 Cottrell 电流与右工件积分电荷（`boxCharge`/`domainCharge`）之间的直接等式；只得到表面电流密度的窗口积分恒等式。",
+  "没有对 $t\\to0^+$ 的短时奇异行为做物理正则化（右结构通过窗口与重参数化绕开它，而非消除它）。"
+ ],
+ "limitations_en": [
+  "The relation covers only a positive time window: `cottrellTime` reshapes the time axis outside the window to satisfy the right regularity fields, so outside the window the Nernst–Planck concentration field no longer equals the left profile.",
+  "The bridged field does not satisfy (and no claim is made for) the global `SatisfiesSpeciesBalance`; hence the right global conservation theorems (`charge_current_conservation`, `box_*`, `smooth_domain_*`) are not instantiated, and only the window-local species balance and local charge balance are proved.",
+  "The species index of `cottrellSystem` is fixed to `Unit`; multi-species, electroneutrality and supporting-electrolyte couplings are not formalized.",
+  "The current dictionary is proved only for $z=1$; the general-$z$ factor $n/z$ is not formalized.",
+  "No uniqueness of the diffusion initial-boundary value problem is used or proved; the similarity-solution uniqueness gap is inherited from the left artifact.",
+  "No direct identity between the Cottrell current and the right integral charge (`boxCharge`/`domainCharge`) is established; only the window-integral identity of the surface current density is obtained.",
+  "No physical regularization of the short-time $t\\to0^+$ singularity is provided (the right structure is circumvented by the window and the reparametrization, not regularized)."
+ ],
+ "review_notes_zh": [
+  "请人工核对：关系类型 `conditionalComposition` 是否恰当（也可按“零电场极限”读作 `regimeLimit`）；本报告选择 `conditionalComposition`，因为结论是显式桥前提下的窗口局部组合，而非一个参数极限的严格退化。",
+  "请核对桥前提 BP3（把 Cottrell 区认同为零电场单物种无生成 Nernst–Planck 特例）是否可由两张卡片的适用范围直接接受；Lean 中该特例由构造给出，语义认同仍需读者接受。",
+  "请核对时间重参数化 `cottrellTime` 作为 convention 是否可接受；它是为了满足右工件所有时刻的正则性字段而引入的，不影响正时间窗口上的物理结论。",
+  "请核对 `n`（电子数）与 `z`（离子电荷数）的区分：本关系只证明 $z=1$ 的字典；若策展认为应把左工件的 $n$ 直接映射为右工件的 $z$，则需额外的 $n\\in\\mathbb Z_{>0}$ 前提并重做 `n/z` 因子。"
+ ],
+ "review_notes_en": [
+  "Human check: whether `conditionalComposition` is the right relation kind (it could also be read as a `regimeLimit` of the zero-field case); this report chooses `conditionalComposition` because the conclusions are window-local combinations under explicit bridge premises rather than a strict parameter-limit degeneration.",
+  "Human check: whether bridge premise BP3 (identifying the Cottrell regime with the zero-field single-species source-free Nernst–Planck specialization) can be accepted directly from the two cards' scopes; in Lean the specialization is given by construction and the semantic identification remains with the reader.",
+  "Human check: whether the time reparametrization `cottrellTime` is acceptable as a convention; it exists to satisfy the right structure's all-times regularity fields and does not affect the physical conclusions on the positive window.",
+  "Human check: the distinction between $n$ (electron count) and $z$ (ionic charge number). The relation proves only the $z=1$ dictionary; if curation wants to map the left $n$ to the right $z$ directly, an extra premise $n\\in\\mathbb Z_{>0}$ and the $n/z$ factor would have to be redone."
+ ]
+}
