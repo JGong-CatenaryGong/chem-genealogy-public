@@ -1,0 +1,213 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "discipline_hash": "b90ee105418b944d0df7e6a070a1a92e5efdf68a09c5dfe0af81ad6b0fa95834",
+  "statement_hash": "03d2007306d281177440df2858b488adb1ea9add4dec64864143f05c96b59dd4",
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.sgmStationaryZero"
+      ],
+      "description_zh": "本关系只识别有限实向量的一阶变分零判据：LCAO 残差向量 `residual H S E c` 与 SGM 轨道梯度向量 `M.G κ` 都通过“向量为零 ↔ 平方和为零 ↔ 驻点”这一代数骨架相连。两个向量属于不同参数空间（AO 系数空间 vs 轨道转动空间），不能据此建立 `c↔κ`、`(H,S,E)↔E(κ)` 或物理方程等价。",
+      "description_en": "The relation recognizes only the finite-real-vector zero first-variation criterion: the LCAO residual vector `residual H S E c` and the SGM orbital-gradient vector `M.G κ` are linked through the algebraic skeleton 'vector zero ↔ sum of squares zero ↔ stationarity'. The vectors belong to different parameter spaces (AO-coefficient space vs orbital-rotation space), so no `c↔κ`, `(H,S,E)↔E(κ)`, or physical-equation equivalence follows."
+    },
+    {
+      "category": "applicability",
+      "resolution": "conditional",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.lcSecularStationary"
+      ],
+      "description_zh": "关系只使用 LCAO 的驻点/久期方程零判据和 SGM 的平方梯度零点判据；不比较 LCAO 的 Pauli 填充、成键/反键分类、键级或占据表，也不比较 SGM 的局部/全局极小、Hessian 正负方向、鞍点和激发态身份。",
+      "description_en": "The relation uses only the LCAO stationarity/secular-equation zero criterion and the SGM zero-squared-gradient criterion; it does not compare LCAO Pauli filling, bonding/antibonding classification, bond order, or occupation tables, nor SGM local/global minima, Hessian signs, saddles, or excited-state identity."
+    },
+    {
+      "category": "convention",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.residualSq"
+      ],
+      "description_zh": "`residualSq` 是本工件新增的桥接定义，表示有限实向量的平方和；`sgmSquaredGradient` 证明它与 SGM 的 `gradSq` 定义相同。比较 LCAO 时将标量域特化为 `ℝ`，不做单位换算。",
+      "description_en": "`residualSq` is the bridge definition introduced here for the sum of squares of a finite real vector; `sgmSquaredGradient` proves it is the defining sum in SGM's `gradSq`. LCAO is specialized to the scalar field `ℝ` for the comparison, with no unit conversion."
+    },
+    {
+      "category": "model_assumption",
+      "resolution": "resolved",
+      "source": "agent",
+      "affected_results": [
+        "ChemRelation.Result"
+      ],
+      "description_zh": "继承前提兼容性：左端关于有限 AO/占据表、非零归一化试探态和物理变分解释的缺口不被触发，因为本关系只使用 `LCAO.Stationary`、`residual` 与 `stationary_iff_secular` 的代数定义；右端关于光滑链式法则字段、轨道转动模型物理来源与非 Aufbau 激发态身份的缺口也不被触发，因为只使用 `gradSq`/`IsSCF` 的零集判据。",
+      "description_en": "Inherited-premise compatibility: left gaps about finite AO/occupation tables, nonzero normalized trial states, and physical variational interpretation are not triggered because the relation uses only the algebraic definitions of `LCAO.Stationary`, `residual`, and `stationary_iff_secular`; right gaps about line-chain-rule fields, physical origin of the rotation model, and non-Aufbau excited-state identity are not triggered because only the zero-set criterion `gradSq`/`IsSCF` is used."
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "在有限实向量的一阶变分/驻点判据代数层比较两端：左端 TH-000054 的 LCAO 久期残差 `LCAO.residual H S E c : Fin n → ℝ` 与对偶测试驻点谓词 `LCAO.Stationary r := ∀ w, ∑ μ w_μ r_μ=0`；右端 TH-000224 的 SGM 轨道转动梯度 `M.G κ : Fin K → ℝ` 与平方梯度目标 `SGM.gradSq M κ = ∑ i, (M.G κ i)^2`。候选空间把 LCAO 的标量域特化到 `ℝ`，比较“残差/梯度向量为零”“平方和为零”“驻点性”三个判据的代数等价性；不识别原子轨道系数空间与轨道转动参数空间，不比较 LCAO 的占据/键级与 SGM 的局部极小/鞍点物理含义。",
+    "description_en": "Compare the two endpoints at the algebraic level of finite real first-variation/stationarity criteria: the left TH-000054 LCAO secular residual `LCAO.residual H S E c : Fin n → ℝ` and the dual-test stationarity predicate `LCAO.Stationary r := ∀ w, ∑ μ w_μ r_μ=0`; the right TH-000224 SGM orbital-rotation gradient `M.G κ : Fin K → ℝ` and squared-gradient objective `SGM.gradSq M κ = ∑ i, (M.G κ i)^2`. The candidate space specializes LCAO's scalar field to `ℝ` and compares the algebraic equivalence of 'residual/gradient vector zero', 'sum of squares zero', and 'stationarity'; it does not identify atomic-orbital coefficient space with orbital-rotation parameter space, nor compare the physical meanings of LCAO occupations/bond order with SGM local minima/saddles.",
+    "assumptions_zh": [
+      "左端：LCAO 有限 `n` 维原子轨道系数空间，`H,S : Fin n → Fin n → ℝ`，能量 `E : ℝ`，系数 `c : Fin n → ℝ`；`residual` 给出元素 `r_μ=∑ν(H_{μν}-E S_{μν}) c_ν`，`Stationary r` 要求对所有对偶测试向量 `w` 有 `∑μ w_μ r_μ=0`，`Secular` 要求每个 `r_μ=0`。",
+      "右端：SGM 有限 `K` 维轨道转动空间 `Rot K = Fin K → ℝ`，`RotationModel K` 给出 `E,G,H` 与每条直线的链式法则；平方梯度为 `gradSq M κ=∑i (G κ i)^2`，SCF 驻点定义为 `IsSCF M κ := M.G κ=0`。",
+      "桥：两端都使用有限实向量 `r` 的平方和 `residualSq r=∑i (r_i)^2`；左端 `LCAO.Stationary r` 在实向量空间等价于 `r=0`，右端 `gradSq` 与 `residualSq (M.G κ)` 定义相同。只共享这一零向量/平方和骨架。"
+    ],
+    "assumptions_en": [
+      "Left: the finite `n`-dimensional LCAO atomic-orbital coefficient space with `H,S : Fin n → Fin n → ℝ`, energy `E : ℝ`, and coefficients `c : Fin n → ℝ`; `residual` gives `r_μ=∑ν(H_{μν}-E S_{μν}) c_ν`, `Stationary r` requires `∑μ w_μ r_μ=0` for every dual test vector `w`, and `Secular` requires every `r_μ=0`.",
+      "Right: the finite `K`-dimensional SGM orbital-rotation space `Rot K = Fin K → ℝ`, with `RotationModel K` carrying `E,G,H` and line chain rules; the squared gradient is `gradSq M κ=∑i (G κ i)^2` and the SCF stationarity condition is `IsSCF M κ := M.G κ=0`.",
+      "Bridge: both sides use the finite real-vector squared norm `residualSq r=∑i (r_i)^2`; over real vectors `LCAO.Stationary r` is equivalent to `r=0`, and SGM's `gradSq` is definitionally `residualSq (M.G κ)`. Only this zero-vector/sum-of-squares skeleton is shared."
+    ],
+    "exclusions_zh": [
+      "不识别 LCAO 系数向量 `c` 与 SGM 轨道转动参数 `κ`，也不声称 `n=K` 或任何参数空间同构。",
+      "不把 LCAO 久期方程与 SGM 梯度方程视为同一物理方程；前者是固定 `(H,S,E)` 的线性本征系数条件，后者是光滑能量关于独立轨道转动的驻点条件。",
+      "不比较 LCAO 的 Pauli 填充、成键/反键分类、键级符号与 SGM 的局部/全局极小、Hessian 鞍点与激发态身份。",
+      "不推导 SGM 激发态 SCF 鞍点或平方梯度算法收敛性，也不声称 LCAO 轨道满足 SGM 的轨道转动驻点条件。",
+      "不做能量/系数单位换算或真实分子轨道计算。"
+    ],
+    "exclusions_en": [
+      "No identification of the LCAO coefficient vector `c` with the SGM orbital-rotation parameter `κ`, and no claim that `n=K` or that the parameter spaces are isomorphic.",
+      "The LCAO secular equation and the SGM gradient equation are not treated as the same physical equation: the former is a fixed-`(H,S,E)` linear eigen-coefficient condition, while the latter is a stationarity condition for a smooth energy with respect to independent orbital rotations.",
+      "No comparison of LCAO Pauli filling, bonding/antibonding classification, or bond-order sign with SGM local/global minima, Hessian saddles, or excited-state identity.",
+      "No derivation of excited-state SCF saddles or convergence of squared-gradient algorithms, and no claim that LCAO orbitals satisfy an SGM orbital-rotation stationarity condition.",
+      "No energy/coefficient unit conversion or real molecular-orbital calculation is performed."
+    ],
+    "description": "在有限实向量的一阶变分/驻点判据代数层比较两端：左端 TH-000054 的 LCAO 久期残差 `LCAO.residual H S E c : Fin n → ℝ` 与对偶测试驻点谓词 `LCAO.Stationary r := ∀ w, ∑ μ w_μ r_μ=0`；右端 TH-000224 的 SGM 轨道转动梯度 `M.G κ : Fin K → ℝ` 与平方梯度目标 `SGM.gradSq M κ = ∑ i, (M.G κ i)^2`。候选空间把 LCAO 的标量域特化到 `ℝ`，比较“残差/梯度向量为零”“平方和为零”“驻点性”三个判据的代数等价性；不识别原子轨道系数空间与轨道转动参数空间，不比较 LCAO 的占据/键级与 SGM 的局部极小/鞍点物理含义。",
+    "assumptions": [
+      "左端：LCAO 有限 `n` 维原子轨道系数空间，`H,S : Fin n → Fin n → ℝ`，能量 `E : ℝ`，系数 `c : Fin n → ℝ`；`residual` 给出元素 `r_μ=∑ν(H_{μν}-E S_{μν}) c_ν`，`Stationary r` 要求对所有对偶测试向量 `w` 有 `∑μ w_μ r_μ=0`，`Secular` 要求每个 `r_μ=0`。",
+      "右端：SGM 有限 `K` 维轨道转动空间 `Rot K = Fin K → ℝ`，`RotationModel K` 给出 `E,G,H` 与每条直线的链式法则；平方梯度为 `gradSq M κ=∑i (G κ i)^2`，SCF 驻点定义为 `IsSCF M κ := M.G κ=0`。",
+      "桥：两端都使用有限实向量 `r` 的平方和 `residualSq r=∑i (r_i)^2`；左端 `LCAO.Stationary r` 在实向量空间等价于 `r=0`，右端 `gradSq` 与 `residualSq (M.G κ)` 定义相同。只共享这一零向量/平方和骨架。"
+    ],
+    "exclusions": [
+      "不识别 LCAO 系数向量 `c` 与 SGM 轨道转动参数 `κ`，也不声称 `n=K` 或任何参数空间同构。",
+      "不把 LCAO 久期方程与 SGM 梯度方程视为同一物理方程；前者是固定 `(H,S,E)` 的线性本征系数条件，后者是光滑能量关于独立轨道转动的驻点条件。",
+      "不比较 LCAO 的 Pauli 填充、成键/反键分类、键级符号与 SGM 的局部/全局极小、Hessian 鞍点与激发态身份。",
+      "不推导 SGM 激发态 SCF 鞍点或平方梯度算法收敛性，也不声称 LCAO 轨道满足 SGM 的轨道转动驻点条件。",
+      "不做能量/系数单位换算或真实分子轨道计算。"
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "LCAO.residual H S E c / LCAO.Stationary / LCAO.Secular",
+      "right": "ChemRelation.residualSq / SGM.gradSq / SGM.IsSCF",
+      "mapping_zh": "`residualSq r=∑i (r_i)^2` 是共同平方和形式；`lcStationaryZero` 给出 `LCAO.Stationary r↔r=0`，`residualSqZero` 给出 `residualSq r=0↔LCAO.Stationary r`，`lcSecularStationary` 把 LCAO 残差驻点性等同于 `LCAO.Secular`。`sgmSquaredGradient` 证明 `SGM.gradSq M κ=residualSq (M.G κ)`，`sgmStationaryZero` 再用右端 `gradSq_eq_zero_iff` 得 `LCAO.Stationary (M.G κ)↔SGM.IsSCF M κ`。",
+      "mapping_en": "`residualSq r=∑i (r_i)^2` is the common sum-of-squares form; `lcStationaryZero` gives `LCAO.Stationary r↔r=0`, `residualSqZero` gives `residualSq r=0↔LCAO.Stationary r`, and `lcSecularStationary` identifies LCAO residual stationarity with `LCAO.Secular`. `sgmSquaredGradient` proves `SGM.gradSq M κ=residualSq (M.G κ)`, and `sgmStationaryZero` uses the right `gradSq_eq_zero_iff` to get `LCAO.Stationary (M.G κ)↔SGM.IsSCF M κ`."
+    },
+    {
+      "left": "LCAO 系数 `c : Fin n → ℝ` 与固定 `(H,S,E)` 的线性残差",
+      "right": "SGM 轨道转动参数 `κ : Fin K → ℝ` 与光滑能量 `E(κ)` 的梯度",
+      "mapping_zh": "未建立对应：参数空间、变量含义和生成方式不同；共享的只是零向量/平方和判据的代数形状。",
+      "mapping_en": "No correspondence is established: the parameter spaces, variable meanings, and generation mechanisms differ; only the algebraic shape of the zero-vector/sum-of-squares criterion is shared."
+    },
+    {
+      "left": "LCAO 的 Pauli 填充、成键/反键分类、键级 `bondOrder`",
+      "right": "SGM 的局部/全局极小、Hessian 鞍点、激发态 SCF 身份",
+      "mapping_zh": "未建立对应且本关系未使用；这些分支不参与零判据的数学巧合。",
+      "mapping_en": "No correspondence is established and none is used; these branches do not enter the mathematical coincidence of zero criteria."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "source": "agent",
+      "statement_zh": "共享实向量平方和骨架：定义 `residualSq r = ∑ i, (r i)^2`；`sgmSquaredGradient` 证明对任意 SGM 模型 `SGM.gradSq M κ = residualSq (M.G κ)`。",
+      "statement_en": "Shared real-vector sum-of-squares skeleton: define `residualSq r = ∑ i, (r i)^2`; `sgmSquaredGradient` proves that for every SGM model `SGM.gradSq M κ = residualSq (M.G κ)`.",
+      "status": "convention",
+      "discharged_by": "Definitions: ChemRelation.residualSq; ChemRelation.sgmSquaredGradient"
+    },
+    {
+      "id": "B2",
+      "source": "agent",
+      "statement_zh": "LCAO 对偶驻点—零向量等价：对实向量 `r`，`LCAO.Stationary r ↔ r=0`，从而 `residualSq r=0 ↔ LCAO.Stationary r`；对久期残差还等价于 `LCAO.Secular`。",
+      "statement_en": "LCAO dual-test stationarity/zero-vector equivalence: for a real vector `r`, `LCAO.Stationary r ↔ r=0`, hence `residualSq r=0 ↔ LCAO.Stationary r`; for the secular residual this is also equivalent to `LCAO.Secular`.",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.lcStationaryZero, ChemRelation.residualSqZero, ChemRelation.lcSecularStationary"
+    },
+    {
+      "id": "B3",
+      "source": "agent",
+      "statement_zh": "SGM 零平方梯度—SCF 等价：复用右端 `SGM.gradSq_eq_zero_iff`，并结合共同平方和骨架，得到 `LCAO.Stationary (M.G κ) ↔ SGM.IsSCF M κ`。",
+      "statement_en": "SGM zero-squared-gradient/SCF equivalence: reuse the right `SGM.gradSq_eq_zero_iff` together with the shared sum-of-squares skeleton to obtain `LCAO.Stationary (M.G κ) ↔ SGM.IsSCF M κ`.",
+      "status": "discharged",
+      "discharged_by": "ChemRelation.sgmStationaryZero"
+    },
+    {
+      "id": "B4",
+      "source": "agent",
+      "statement_zh": "参数空间同一被排除：LCAO 残差向量位于固定 `(H,S,E)` 的原子轨道系数空间，SGM 梯度向量位于轨道转动空间；本关系只识别有限实向量的零判据形状，不建立 `c↔κ` 或物理方程同一。",
+      "statement_en": "Parameter-space identification is excluded: the LCAO residual vector lies in atomic-orbital coefficient space for fixed `(H,S,E)`, while the SGM gradient vector lies in orbital-rotation space; the relation recognizes only the finite-real-vector zero-criterion shape and establishes no `c↔κ` or physical equation identification.",
+      "status": "excluded",
+      "discharged_by": "ChemRelation.witness and premise_gaps: distinct parameter spaces and nonzero/zero witnesses"
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "LCAO 对任意 `CommRing K` 定义，比较时需取实标量",
+        "right": "SGM 全部量在实数域 `ℝ` 上",
+        "status": "conditional",
+        "note_zh": "本关系将 LCAO 的 `K` 特化到 `ℝ`；不声称在任意 `CommRing` 上与 SGM 等价，虽然 LCAO 对偶零判据本身可推广到多类环。",
+        "note_en": "The relation specializes LCAO's `K` to `ℝ`; no equivalence with SGM over an arbitrary `CommRing` is claimed, although the LCAO dual zero criterion itself extends to many rings."
+      },
+      {
+        "left": "LCAO 有限 `n` 维系数向量 `c : Fin n → ℝ` 与残差 `residual H S E c`",
+        "right": "SGM 有限 `K` 维轨道转动向量 `κ : Fin K → ℝ` 与梯度 `M.G κ`",
+        "status": "conditional",
+        "note_zh": "两端都是有限实向量，但参数空间、量纲和生成方式不同；共享零向量/平方和判据只在代数层成立，没有 `n↔K` 或 `c↔κ` 映射。",
+        "note_en": "Both are finite real vectors, but their parameter spaces, dimensions, and generation differ; the shared zero-vector/sum-of-squares criterion holds only algebraically, with no `n↔K` or `c↔κ` map."
+      },
+      {
+        "left": "LCAO `residual H S E c` 关于系数 `c` 线性，固定 `H,S,E`",
+        "right": "SGM `M.G κ` 是光滑能量 `E(κ)` 的轨道转动梯度",
+        "status": "no_counterpart",
+        "note_zh": "左端残差没有“对 κ 求导”的准则，右端梯度也没有固定线性矩阵 `(H,S,E)` 的意义；本关系只把它们都归结为零向量判据。",
+        "note_en": "The left residual is not a derivative with respect to `κ`, and the right gradient is not a fixed linear matrix `(H,S,E)` condition; the relation only reduces both to a zero-vector criterion."
+      },
+      {
+        "left": "LCAO 的 Pauli 填充、成键/反键、键级与占据分类",
+        "right": "SGM 的局部/全局极小、Hessian 二次型、鞍点与激发态身份",
+        "status": "no_counterpart",
+        "note_zh": "这些专门分支没有对应且本关系未使用；只比较驻点的一阶变分为零条件。",
+        "note_en": "These specialized branches have no counterpart and are not used; only the zero first-variation condition for stationarity is compared."
+      },
+      {
+        "left": "LCAO 能量/积分量以 `Dimension.energy` 记录，系数无量纲",
+        "right": "SGM 能量 J、梯度 J/rad，转动坐标无量纲",
+        "status": "independent",
+        "note_zh": "本关系只做实数向量的代数零判据，不比较物理解释或单位换算。",
+        "note_en": "The relation performs only the algebraic zero criterion for real vectors and compares neither physical interpretation nor unit conversion."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "mathematicalCoincidence",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "Left: LCAO over `K = ℝ`, finite `n`, matrices `H,S : Fin n → Fin n → ℝ`, energy `E : ℝ`, coefficient vector `c : Fin n → ℝ`; `Stationary` and `Secular` as defined.",
+      "Right: finite `K`, an SGM `RotationModel K`, point `κ : Rot K`; `gradSq M κ = ∑ i, (M.G κ i)^2` and `IsSCF M κ := M.G κ = 0`.",
+      "Bridge: common squared norm `residualSq`; use `LCAO.stationary_iff_secular` and `SGM.gradSq_eq_zero_iff`; no map between `c` and `κ` is asserted."
+    ],
+    "assumptions_zh": [
+      "左端：`K=ℝ` 上的 LCAO，有限 `n`，矩阵 `H,S : Fin n → Fin n → ℝ`，能量 `E : ℝ`，系数向量 `c : Fin n → ℝ`；使用定义的 `Stationary` 与 `Secular`。",
+      "右端：有限 `K` 的 SGM `RotationModel K` 与点 `κ : Rot K`；`gradSq M κ = ∑ i, (M.G κ i)^2`，`IsSCF M κ := M.G κ = 0`。",
+      "桥：共同平方范数 `residualSq`；使用 `LCAO.stationary_iff_secular` 与 `SGM.gradSq_eq_zero_iff`；不声称 `c` 与 `κ` 之间的映射。"
+    ],
+    "assumptions_en": [
+      "Left: LCAO over `K=ℝ`, finite `n`, matrices `H,S : Fin n → Fin n → ℝ`, energy `E : ℝ`, coefficient vector `c : Fin n → ℝ`; uses the defined `Stationary` and `Secular`.",
+      "Right: finite `K`, an SGM `RotationModel K`, and a point `κ : Rot K`; `gradSq M κ = ∑ i, (M.G κ i)^2` and `IsSCF M κ := M.G κ = 0`.",
+      "Bridge: common squared norm `residualSq`; uses `LCAO.stationary_iff_secular` and `SGM.gradSq_eq_zero_iff`; no map between `c` and `κ` is asserted."
+    ],
+    "witness_declaration": "ChemRelation.witness",
+    "witness": "`ChemRelation.witness`: for LCAO `n=1, H=6, S=2`, the coefficient `c=1` is stationary/secular at `E=3` and not stationary at `E=2`; for SGM `minModel`, `gradSq 0=0`, `gradSq 1=1`, `LCAO.Stationary (minModel.G 0)`, and not `LCAO.Stationary (minModel.G 1)`.",
+    "summary_zh": "证明 `mathematicalCoincidence`：两端都把驻点性写成有限实向量的一阶变分为零。左端 LCAO 的对偶测试住点谓词 `LCAO.Stationary r := ∀w, ∑w_μ r_μ=0` 在 `ℝ` 上等价于 `r=0`（`lcStationaryZero`），从而与平方和 `residualSq r=0` 等价（`residualSqZero`）；对久期残差还等价于 `LCAO.Secular`（`lcSecularStationary`）。右端 SGM 的平方梯度 `gradSq M κ=∑i (G κ i)^2` 与 `residualSq (M.G κ)` 定义相同（`sgmSquaredGradient`），因此 `LCAO.Stationary (M.G κ)` 与 `SGM.IsSCF M κ` 等价（`sgmStationaryZero`）。共享的只是“零向量↔平方和为零↔驻点”的代数骨架；LCAO 向量位于固定 `(H,S,E)` 的原子轨道系数空间，SGM 向量位于轨道转动空间，二者没有参数映射。见证 `n=1,H=6,S=2` 给出 `E=3,c=1` 驻点而 `E=2,c=1` 非驻点；SGM `minModel` 在原点 `gradSq=0`、在 `κ=1` 时 `gradSq=1`。因此这不是 LCAO 与 SGM 的模型/结果等价，只是驻点判据的数学巧合；前提失效时（如非实标量域、不同维度、非驻点）两端可按参数空间和判据对象区分。",
+    "summary_en": "A `mathematicalCoincidence` is proved: both endpoints formulate stationarity as vanishing of a finite real first-variation vector. The left LCAO dual-test stationarity predicate `LCAO.Stationary r := ∀w, ∑w_μ r_μ=0` is equivalent over `ℝ` to `r=0` (`lcStationaryZero`) and hence to `residualSq r=0` (`residualSqZero`); for the secular residual it is also equivalent to `LCAO.Secular` (`lcSecularStationary`). The right SGM squared gradient `gradSq M κ=∑i (G κ i)^2` is definitionally `residualSq (M.G κ)` (`sgmSquaredGradient`), so `LCAO.Stationary (M.G κ)` is equivalent to `SGM.IsSCF M κ` (`sgmStationaryZero`). Only the algebraic skeleton 'zero vector ↔ sum of squares zero ↔ stationarity' is shared; the LCAO vector lies in AO-coefficient space for fixed `(H,S,E)` while the SGM vector lies in orbital-rotation space, with no parameter map. The witness `n=1,H=6,S=2` has `E=3,c=1` stationary and `E=2,c=1` nonstationary; SGM `minModel` has `gradSq=0` at the origin and `gradSq=1` at `κ=1`. Thus this is not model/result equivalence between LCAO and SGM, only a mathematical coincidence of stationarity criteria; when premises fail (e.g. non-real scalars, different dimensions, nonstationary points), the endpoints are distinguishable by parameter space and criterion object.",
+    "limitations_zh": "结论限于 LCAO 驻点/久期残差与 SGM 平方梯度零集的代数形状，不涉及 LCAO 的占据/键级物理内容、SGM 的极小/鞍点分类，也不建立参数或模型等价。",
+    "limitations_en": "The conclusion is limited to the algebraic shape of LCAO stationarity/secular residual and the SGM zero set of squared gradient; it does not cover LCAO occupation/bond-order physics or SGM minimum/saddle classification, and establishes neither parameter nor model equivalence."
+  },
+  "limitations_zh": "本关系是有限实向量零判据的数学巧合及可区分性结果，不是 LCAO 分子轨道理论与 SGM 激发态 SCF 理论的等价；原子轨道系数空间与轨道转动参数空间没有同一化。",
+  "limitations_en": "This relation is a mathematical coincidence of finite-real-vector zero criteria plus distinguishability, not equivalence between LCAO molecular-orbital theory and excited-state SCF theory; atomic-orbital coefficient space and orbital-rotation parameter space are not identified."
+}
