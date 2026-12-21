@@ -1,0 +1,733 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` are used; `sorry`, `admit`, custom axioms, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem, key auxiliary theorems, and nontriviality witnesses.",
+    "policy_zh": "仅使用 Lean 标准三公理 `propext`、`Classical.choice`、`Quot.sound`；禁用 `sorry`、`admit`、自定义公理、`native_decide` 与 `unsafe`。已对主定理、关键辅助定理和非平凡性见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "RDM2.rankOne_apply",
+      "RDM2.integrable_pairDensity_of_normalized",
+      "RDM2.oneRDM_diag_eq",
+      "RDM2.overlap_isHermitian",
+      "RDM2.overlap_posDef",
+      "RDM2.overlap_isUnit",
+      "RDM2.sum_inv_entry",
+      "RDM2.dualBasisVec_biorth",
+      "RDM2.witnessPsi_integrable",
+      "RDM2.witness_product_count_singleton",
+      "RDM2.witnessPsi_normalized",
+      "RDM2.witnessPsi_antisymmetric",
+      "RDM2.witnessPsi_pairDensity_at_01",
+      "RDM2.witnessPsi_pairDensity_at_00",
+      "RDM2.witnessPsi_pairDensity_nonzero",
+      "RDM2.witnessPsi_pairDensity_diag_zero",
+      "RDM2.witnessBasis_apply_zero",
+      "RDM2.stdBasis1_apply_zero",
+      "RDM2.witness_overlap_00",
+      "RDM2.witness_overlapInv_00",
+      "RDM2.witness_dualBasisVec_zero",
+      "RDM2.witness_dualBasisVec_biorth",
+      "RDM2.witnessBasis_norm_sq",
+      "RDM2.witness_dualBasisVec_norm_sq",
+      "RDM2.witness_twoBasis_00_norm_sq",
+      "RDM2.witness_dualProductBasisVec_00_norm_sq",
+      "RDM2.witness_dualProductBasisVec_biorth",
+      "RDM2.witness_contraction_coefficient"
+    ],
+    "definitions": [
+      "RDM2.atomicUnitsConvention",
+      "RDM2.twoRDM",
+      "RDM2.pairDensity",
+      "RDM2.oneRDM",
+      "RDM2.PairExchangeAntisymmetric",
+      "RDM2.IsNormalized",
+      "RDM2.rankOne",
+      "RDM2.OneParticleSpace",
+      "RDM2.TwoParticleSpace",
+      "RDM2.overlap",
+      "RDM2.overlapInv",
+      "RDM2.dualBasisVec",
+      "RDM2.twoBasis",
+      "RDM2.dualProductBasisVec",
+      "RDM2.witnessPsi",
+      "RDM2.witnessUnit",
+      "RDM2.stdBasis1",
+      "RDM2.witnessBasis"
+    ],
+    "main_theorems": [
+      "RDM2.pairDensity_trace",
+      "RDM2.pairDensity_trace_of_isNormalized",
+      "RDM2.oneRDM_trace",
+      "RDM2.twoRDM_basis_expansion",
+      "RDM2.basis_expansion_of_dual",
+      "RDM2.twoRDM_diag_eq_pairDensity",
+      "RDM2.dualBasisVec_eq_sInv_sum",
+      "RDM2.dualProductBasisVec_biorth",
+      "RDM2.pairDensity_diag_eq_zero_of_antisymm",
+      "RDM2.twoRDM_swap_of_antisymm",
+      "RDM2.twoRDM_hermitian",
+      "RDM2.pairDensity_nonneg"
+    ],
+    "nontriviality_checks": [
+      "RDM2.witnessPsi_pairDensity_trace",
+      "RDM2.witnessPsi_normalized",
+      "RDM2.witnessPsi_pairDensity_nonzero",
+      "RDM2.witnessPsi_pairDensity_diag_zero",
+      "RDM2.witness_twoRDM_basis_expansion",
+      "RDM2.witnessBasis_norm_sq",
+      "RDM2.witness_dualProductBasisVec_biorth",
+      "RDM2.witness_contraction_coefficient"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "`Ψ` is a spin-suppressed N-electron wavefunction with `N ≥ 2`; the integration runs over the remaining `N − 2` electron coordinates other than `r₁,r₂`.",
+        "statement_zh": "`Ψ` 是无自旋的 N 电子波函数，`N ≥ 2`；积分遍及除 `r₁,r₂` 外的其余 N−2 个电子坐标。"
+      },
+      {
+        "id": "A2",
+        "source": "gap",
+        "statement_en": "The configuration space is modeled as the product measurable space `(X × X) × Y` with measure `(μ.prod μ).prod ν`, where `Y` represents the joint configuration space of the remaining `N − 2` electrons; `μ` and `ν` are σ-finite (Lebesgue measure on `R³` is the intended special case), so that Fubini's theorem applies.",
+        "statement_zh": "配置空间建模为乘积可测空间 `(X × X) × Y`，测度为 `(μ.prod μ).prod ν`，其中 `Y` 表示其余 N−2 个电子的联合配置空间；`μ`、`ν` 为 σ-有限测度（Lebesgue 测度 `R³` 是预期的特例），以便使用 Fubini 定理。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "`Ψ` is L²-normalized: `fun p => Complex.normSq (Ψ p)` is integrable with respect to `(μ.prod μ).prod ν` and its integral equals 1.",
+        "statement_zh": "`Ψ` 是 L²-归一化的：`fun p => Complex.normSq (Ψ p)` 关于 `(μ.prod μ).prod ν` 可积，且其积分为 1。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "`Ψ` is antisymmetric under the exchange of the two distinguished electron coordinates: `Ψ ((x',x),y) = -Ψ ((x,x'),y)`; this is the transposition fragment of full N-electron antisymmetry on the distinguished pair.",
+        "statement_zh": "`Ψ` 在交换两个指定电子坐标下反对称：`Ψ ((x',x),y) = -Ψ ((x,x'),y)`；这是完整 N 电子反对称性在指定电子对上的转置片段。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "`{χ_μ}` is a finite linearly independent one-particle basis (not required to be orthonormal or complete in the full space); `S_{μν} = ⟨χ_μ|χ_ν⟩`; the 2-RDM matrix elements are `⟨χ_μ χ_ν| γ̂₂ |χ_λ χ_κ⟩`, and the real-space 2-RDM is obtained by contraction with the dual basis `χ̃^μ`.",
+        "statement_zh": "`{χ_μ}` 是有限、线性无关的单粒子基（不要求正交归一或在全空间完备）；`S_{μν} = ⟨χ_μ|χ_ν⟩`；2-RDM 矩阵元按 `⟨χ_μ χ_ν| γ̂₂ |χ_λ χ_κ⟩` 定义，并由对偶基 `χ̃^μ` 的收缩给出实空间 2-RDM。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "The finite-basis part works in the finite-dimensional complex inner-product space `OneParticleSpace n = EuclideanSpace ℂ (Fin n)` spanned by the given basis; the two-particle space is the tensor square `TwoParticleSpace n`, and the two-particle basis is the product basis `χ_μ ⊗ χ_ν`. The artifact does not claim that the finite-basis 2-RDM equals the exact full-space 2-RDM.",
+        "statement_zh": "有限基部分在给定基张成的有限维复内积空间 `OneParticleSpace n = EuclideanSpace ℂ (Fin n)` 中工作，两粒子空间取张量平方 `TwoParticleSpace n`，两粒子基取乘积基 `χ_μ ⊗ χ_ν`；本工件不声称有限基 2-RDM 等于精确全空间 2-RDM。"
+      },
+      {
+        "id": "A7",
+        "source": "card",
+        "statement_en": "When numerical values are assigned, lengths are in bohr and energies in hartree (atomic units); the artifact records this convention but makes no numerical length or energy assignment.",
+        "statement_zh": "赋予数值时长度以 bohr、能量以 hartree（原子单位）计；本工件记录该约定，但不做任何数值长度或能量赋值。"
+      },
+      {
+        "id": "A8",
+        "source": "gap",
+        "statement_en": "The artifact does not formalize the spin-resolved 2-RDM, does not treat linearly dependent bases (pseudoinverse of `S` or removal of redundant functions), and does not prove a non-uniqueness witness for the statement that the 2-RDM contains information beyond the 1-RDM; these are explicit scope limitations.",
+        "statement_zh": "本工件不形式化自旋分辨的 2-RDM，不处理线性相关基（`S` 的伪逆或删去冗余函数），也不证明“2-RDM 包含超出 1-RDM 的信息”的非唯一性见证；这些属于明确的范围限制。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A7"
+        ],
+        "name": "RDM2.atomicUnitsConvention",
+        "role_en": "Records the atomic-unit convention (bohr and hartree) of the theory card; the main theorems and the finite-basis contraction theorem are dimensionless or scale-free and make no numerical assignment.",
+        "role_zh": "记录理论卡的原子单位约定（bohr 与 hartree）；主定理与有限基收缩定理都是无量纲或尺度无关的，不进行数值赋值。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Length in bohr, energy in hartree (atomic units).",
+        "units_zh": "长度 bohr、能量 hartree（原子单位）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "RDM2.twoRDM",
+        "role_en": "The real-space second-order reduced density-matrix kernel `γ₂(a,a') = N(N-1) ∫ Ψ*(a',y) Ψ(a,y) dy`.",
+        "role_zh": "实空间二阶约化密度矩阵核 `γ₂(a,a') = N(N-1) ∫ Ψ*(a',y) Ψ(a,y) dy`。",
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (ν : Measure Y) (N : ℕ) (Ψ : (X × X) × Y → ℂ) (a a' : X × X) : ℂ",
+        "units_en": "Atomic units; dimensionless under normalized wavefunctions (interpreted in a.u.).",
+        "units_zh": "原子单位；归一化波函数下为无量纲（按 a.u. 理解）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.pairDensity",
+        "role_en": "The pair density, i.e. the diagonal of the 2-RDM: `γ₂(a) = N(N-1) ∫ |Ψ(a,y)|² dy`.",
+        "role_zh": "电子对密度，即 2-RDM 的对角元：`γ₂(a) = N(N-1) ∫ |Ψ(a,y)|² dy`。",
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (ν : Measure Y) (N : ℕ) (Ψ : (X × X) × Y → ℂ) (a : X × X) : ℝ",
+        "units_en": "Atomic units; nonnegative real.",
+        "units_zh": "原子单位；非负实数。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "RDM2.oneRDM",
+        "role_en": "The first-order reduced density matrix obtained by contracting the 2-RDM over the second electron coordinate: `γ₁(r,r') = (N-1)⁻¹ ∫ γ₂(r,r₂,r',r₂) dr₂`.",
+        "role_zh": "由 2-RDM 对第二个电子坐标积分得到的的一阶约化密度矩阵：`γ₁(r,r') = (N-1)⁻¹ ∫ γ₂(r,r₂,r',r₂) dr₂`。",
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (μ : Measure X) (ν : Measure Y) (N : ℕ) (Ψ : (X × X) × Y → ℂ) (r r' : X) : ℂ",
+        "units_en": "Atomic units; dimensionless (interpreted in a.u.).",
+        "units_zh": "原子单位；无量纲（按 a.u. 理解）。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "RDM2.PairExchangeAntisymmetric",
+        "role_en": "Antisymmetry under exchange of the two distinguished electron coordinates, the fragment of full N-electron antisymmetry on the selected pair.",
+        "role_zh": "两个指定电子坐标交换下的反对称性，是完整 N 电子反对称性在所选电子对上的片段。",
+        "signature": "{X Y : Type*} (Ψ : (X × X) × Y → ℂ) : Prop",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "RDM2.IsNormalized",
+        "role_en": "L²-normalization predicate: `|Ψ|²` is integrable and has integral 1.",
+        "role_zh": "L²-归一化谓词：`|Ψ|²` 可积且积分为 1。",
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (μ : Measure X) (ν : Measure Y) (Ψ : (X × X) × Y → ℂ) : Prop",
+        "units_en": "Dimensionless (a.u.).",
+        "units_zh": "无量纲（a.u.）。"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "name": "RDM2.rankOne",
+        "role_en": "The rank-one linear operator `x ↦ ⟪w,x⟫ • v`, used for the dual-basis expansion.",
+        "role_zh": "秩一线性算子 `x ↦ ⟪w,x⟫ • v`，用于对偶基展开。",
+        "signature": "{W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] (v w : W) : W →ₗ[ℂ] W",
+        "units_en": "Determined by the scalar convention on `W`; atomic units in the finite-basis part.",
+        "units_zh": "由 `W` 上的标量约定决定；有限基部分按 a.u.。"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "name": "RDM2.OneParticleSpace",
+        "role_en": "The finite-dimensional complex one-particle space `EuclideanSpace ℂ (Fin n)`.",
+        "role_zh": "有限维复单粒子空间 `EuclideanSpace ℂ (Fin n)`。",
+        "signature": "(n : ℕ) : Type",
+        "units_en": "Coordinates are interpreted in a.u.",
+        "units_zh": "坐标按 a.u. 理解。"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "name": "RDM2.TwoParticleSpace",
+        "role_en": "The two-particle space, the tensor square `OneParticleSpace n ⊗[ℂ] OneParticleSpace n`.",
+        "role_zh": "两粒子空间，即 tensor square `OneParticleSpace n ⊗[ℂ] OneParticleSpace n`。",
+        "signature": "(n : ℕ) : Type",
+        "units_en": "Coordinates are interpreted in a.u.",
+        "units_zh": "坐标按 a.u. 理解。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "RDM2.overlap",
+        "role_en": "The overlap matrix of the finite basis, `S_{μν} = ⟨χ_μ|χ_ν⟩`.",
+        "role_zh": "有限基的重叠矩阵 `S_{μν} = ⟨χ_μ|χ_ν⟩`。",
+        "signature": "(n : ℕ) (χ : Basis (Fin n) ℂ (OneParticleSpace n)) : Matrix (Fin n) (Fin n) ℂ",
+        "units_en": "Dimensionless (a.u.).",
+        "units_zh": "无量纲（a.u.）。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "RDM2.overlapInv",
+        "role_en": "The inverse overlap matrix `S⁻¹`, used for the `S⁻¹` contraction of the dual basis.",
+        "role_zh": "重叠矩阵的逆 `S⁻¹`，用于对偶基的 `S⁻¹` 收缩。",
+        "signature": "(n : ℕ) (χ : Basis (Fin n) ℂ (OneParticleSpace n)) : Matrix (Fin n) (Fin n) ℂ",
+        "units_en": "Dimensionless (a.u.).",
+        "units_zh": "无量纲（a.u.）。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "RDM2.dualBasisVec",
+        "role_en": "The dual-basis vectors `χ̃^μ`, constructed by the Riesz representative of the algebraic dual basis; equivalently the `S⁻¹`-combination (see `RDM2.dualBasisVec_eq_sInv_sum`).",
+        "role_zh": "对偶基向量 `χ̃^μ`；由代数对偶基的 Riesz 表示构造，等价于 `S⁻¹` 组合（见 `RDM2.dualBasisVec_eq_sInv_sum`）。",
+        "signature": "(n : ℕ) (χ : Basis (Fin n) ℂ (OneParticleSpace n)) (i : Fin n) : OneParticleSpace n",
+        "units_en": "Coordinates are interpreted in a.u.",
+        "units_zh": "坐标按 a.u. 理解。"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "name": "RDM2.twoBasis",
+        "role_en": "The two-particle product basis `χ_μ ⊗ χ_ν`.",
+        "role_zh": "两粒子乘积基 `χ_μ ⊗ χ_ν`。",
+        "signature": "(n : ℕ) (χ : Basis (Fin n) ℂ (OneParticleSpace n)) : Basis (Fin n × Fin n) ℂ (TwoParticleSpace n)",
+        "units_en": "Coordinates are interpreted in a.u.",
+        "units_zh": "坐标按 a.u. 理解。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "RDM2.dualProductBasisVec",
+        "role_en": "The dual two-particle product basis `χ̃^μ ⊗ χ̃^ν`, whose biorthogonality is proved by `RDM2.dualProductBasisVec_biorth`.",
+        "role_zh": "两粒子对偶乘积基 `χ̃^μ ⊗ χ̃^ν`，其双正交性由 `RDM2.dualProductBasisVec_biorth` 证明。",
+        "signature": "(n : ℕ) (χ : Basis (Fin n) ℂ (OneParticleSpace n)) (i : Fin n × Fin n) : TwoParticleSpace n",
+        "units_en": "Coordinates are interpreted in a.u.",
+        "units_zh": "坐标按 a.u. 理解。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.witnessPsi",
+        "role_en": "Finite-configuration-space witness: a normalized, pair-exchange antisymmetric two-electron wavefunction on `Fin 4 × Fin 4 × Unit`, used for the nontriviality checks.",
+        "role_zh": "有限配置空间见证：在 `Fin 4 × Fin 4 × Unit` 上取值的归一化反对称两电子波函数，用于非平凡性检查。",
+        "signature": "(p : (Fin 4 × Fin 4) × Unit) : ℂ",
+        "units_en": "Dimensionless (a.u.).",
+        "units_zh": "无量纲（a.u.）。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "RDM2.witnessUnit",
+        "role_en": "The scalar unit `2` used for the nonorthonormal basis witness.",
+        "role_zh": "见证非正交基用的标量单位 `2`。",
+        "signature": "ℂˣ",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "name": "RDM2.stdBasis1",
+        "role_en": "The standard orthonormal basis of the one-dimensional complex Euclidean space.",
+        "role_zh": "一维复 Euclid 空间的标准正交基。",
+        "signature": "Basis (Fin 1) ℂ (OneParticleSpace 1)",
+        "units_en": "Coordinates are interpreted in a.u.",
+        "units_zh": "坐标按 a.u. 理解。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "RDM2.witnessBasis",
+        "role_en": "The nonorthonormal basis witness `χ₀ = 2 e₀`, with overlap entry 4 and dual basis `(1/2) e₀`.",
+        "role_zh": "非正交基见证 `χ₀ = 2 e₀`，其重叠矩阵元为 4、对偶基为 `(1/2) e₀`。",
+        "signature": "Basis (Fin 1) ℂ (OneParticleSpace 1)",
+        "units_en": "Coordinates are interpreted in a.u.",
+        "units_zh": "坐标按 a.u. 理解。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "`X` and `Y` are measurable spaces and `μ`, `ν` are σ-finite measures.",
+          "`Ψ : (X × X) × Y → ℂ` and `|Ψ|²` is integrable with integral 1 with respect to `(μ.prod μ).prod ν`.",
+          "`N ≥ 2` (`_hN` is the electron-number bound in the physical context; the algebraic identity also holds for smaller `N`)."
+        ],
+        "explicit_assumptions_zh": [
+          "`X`, `Y` 是可测空间，`μ`, `ν` 是 σ-有限测度。",
+          "`Ψ : (X × X) × Y → ℂ` 且 `|Ψ|²` 关于 `(μ.prod μ).prod ν` 可积、积分为 1。",
+          "`N ≥ 2`（`_hN` 为物理上下文中的电子数下界；代数恒等式对更小 N 也成立）。"
+        ],
+        "name": "RDM2.pairDensity_trace",
+        "proof_type_en": "Theorem: for an L²-normalized wavefunction on the product configuration space, first use `MeasureTheory.integral_prod` (Fubini's theorem) to rewrite `∫∫ γ₂` as `N(N-1) ∫ |Ψ|²`, then use normalization to obtain `N(N-1)`.",
+        "proof_type_zh": "定理：对乘积配置空间上的 L²-归一化波函数，先用 `MeasureTheory.integral_prod`（Fubini 定理）把 `∫∫ γ₂` 化为 `N(N-1) ∫ |Ψ|²`，再用归一化条件得到 `N(N-1)`。",
+        "relation_relevant": true,
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y} [SFinite μ] [SFinite ν] {N : ℕ} (_hN : 2 ≤ N) (Ψ : (X × X) × Y → ℂ) (hint : Integrable (fun p => Complex.normSq (Ψ p)) ((μ.prod μ).prod ν)) (hnorm : ∫ p, Complex.normSq (Ψ p) ∂((μ.prod μ).prod ν) = 1) : ∫ a : X × X, pairDensity ν N Ψ a ∂(μ.prod μ) = ((N * (N - 1) : ℕ) : ℝ)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "`h : IsNormalized μ ν Ψ`, i.e. `|Ψ|²` is integrable and `∫ |Ψ|² = 1`.",
+          "`μ`, `ν` are σ-finite and `N ≥ 2`."
+        ],
+        "explicit_assumptions_zh": [
+          "`h : IsNormalized μ ν Ψ`，即 `|Ψ|²` 可积且 `∫ |Ψ|² = 1`。",
+          "`μ`, `ν` σ-有限，`N ≥ 2`。"
+        ],
+        "name": "RDM2.pairDensity_trace_of_isNormalized",
+        "proof_type_en": "Theorem: unpack the fields of `IsNormalized` (integrability and normalization) and apply `pairDensity_trace`.",
+        "proof_type_zh": "定理：将 `IsNormalized` 的字段展开为可积性与归一化两个假设后直接应用 `pairDensity_trace`。",
+        "relation_relevant": true,
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y} [SFinite μ] [SFinite ν] {N : ℕ} (hN : 2 ≤ N) (Ψ : (X × X) × Y → ℂ) (h : IsNormalized μ ν Ψ) : ∫ a : X × X, pairDensity ν N Ψ a ∂(μ.prod μ) = ((N * (N - 1) : ℕ) : ℝ)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "`|Ψ|²` is integrable with integral 1.",
+          "`μ`, `ν` are σ-finite.",
+          "`N ≥ 2`, hence `N-1 ≠ 0`."
+        ],
+        "explicit_assumptions_zh": [
+          "`Ψ` 的 `|Ψ|²` 可积且积分为 1。",
+          "`μ`, `ν` σ-有限。",
+          "`N ≥ 2`，从而 `N-1 ≠ 0`。"
+        ],
+        "name": "RDM2.oneRDM_trace",
+        "proof_type_en": "Theorem: use `oneRDM_diag_eq` to write `γ₁(r,r)` as an integral of the pair density, then apply Fubini and `pairDensity_trace` to get `(N-1)⁻¹ · N(N-1) = N`.",
+        "proof_type_zh": "定理：由 `oneRDM_diag_eq` 将 `γ₁(r,r)` 写成对电子对密度的积分，再用 Fubini 与 `pairDensity_trace` 得到 `(N-1)⁻¹ · N(N-1) = N`。",
+        "relation_relevant": true,
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y} [SFinite μ] [SFinite ν] {N : ℕ} (hN : 2 ≤ N) (Ψ : (X × X) × Y → ℂ) (hint : Integrable (fun p => Complex.normSq (Ψ p)) ((μ.prod μ).prod ν)) (hnorm : ∫ p, Complex.normSq (Ψ p) ∂((μ.prod μ).prod ν) = 1) : ∫ r : X, oneRDM μ ν N Ψ r r ∂μ = (N : ℂ)"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`χ` is a linearly independent basis of the finite-dimensional complex inner-product space `OneParticleSpace n`; it is not required to be orthonormal.",
+          "The two-particle space is the tensor square, with product basis `χ_μ ⊗ χ_ν` and dual product basis `χ̃^μ ⊗ χ̃^ν`."
+        ],
+        "explicit_assumptions_zh": [
+          "`χ` 是有限维复内积空间 `OneParticleSpace n` 的线性无关基；不要求正交归一。",
+          "两粒子空间为张量平方，乘积基为 `χ_μ ⊗ χ_ν`，对偶乘积基为 `χ̃^μ ⊗ χ̃^ν`。"
+        ],
+        "name": "RDM2.twoRDM_basis_expansion",
+        "proof_type_en": "Theorem: apply the general dual-basis expansion `basis_expansion_of_dual` together with product-basis biorthogonality `dualProductBasisVec_biorth`.",
+        "proof_type_zh": "定理：由一般对偶基展开 `basis_expansion_of_dual` 与乘积基双正交性 `dualProductBasisVec_biorth` 直接得到。",
+        "relation_relevant": true,
+        "signature": "(n : ℕ) (χ : Basis (Fin n) ℂ (OneParticleSpace n)) (G : TwoParticleSpace n →ₗ[ℂ] TwoParticleSpace n) : G = ∑ i, ∑ j, ⟪twoBasis n χ i, G (twoBasis n χ j)⟫_ℂ • rankOne (dualProductBasisVec n χ i) (dualProductBasisVec n χ j)"
+      },
+      {
+        "assumption_ids": [
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`p` is a finite basis; `q` is biorthogonal to `p` (`⟪q i,p j⟫ = δ_{ij}`).",
+          "`W` is a complex inner-product space and `G` is an arbitrary linear operator."
+        ],
+        "explicit_assumptions_zh": [
+          "`p` 是有限基；`q` 与 `p` 双正交（`⟪q i,p j⟫ = δ_{ij}`）。",
+          "`W` 是复内积空间，`G` 是任意线性算子。"
+        ],
+        "name": "RDM2.basis_expansion_of_dual",
+        "proof_type_en": "Theorem: express `x = ∑ j, ⟪q j,x⟫ • p j` in the `p` basis, expand `G(p j) = ∑ i, ⟪p i,G(p j)⟫ • q i` using biorthogonality, and compare coefficients to obtain the operator identity.",
+        "proof_type_zh": "定理：利用 `p` 基展开 `x = ∑ j, ⟪q j,x⟫ • p j` 与 `q` 的双正交性展开 `G(p j) = ∑ i, ⟪p i,G(p j)⟫ • q i`，比较系数得到算子等式。",
+        "relation_relevant": true,
+        "signature": "{W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] {ι : Type*} [Fintype ι] [DecidableEq ι] (p : Basis ι ℂ W) (q : ι → W) (hbiorth : ∀ i j, ⟪q i, p j⟫_ℂ = if i = j then 1 else 0) (G : W →ₗ[ℂ] W) : G = ∑ i, ∑ j, ⟪p i, G (p j)⟫_ℂ • rankOne (q i) (q j)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`Ψ` and `N` are arbitrary; no integrability assumption is used."
+        ],
+        "explicit_assumptions_zh": [
+          "`Ψ` 任意，`N` 任意；不使用可积性假设。"
+        ],
+        "name": "RDM2.twoRDM_diag_eq_pairDensity",
+        "proof_type_en": "Theorem: use `star z * z = |z|²` (`Complex.normSq_eq_conj_mul_self`) and `integral_ofReal` to convert the complex integral to the real integral.",
+        "proof_type_zh": "定理：用 `star z * z = |z|²`（`Complex.normSq_eq_conj_mul_self`）和 `integral_ofReal` 把复积分化为实积分。",
+        "relation_relevant": true,
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (ν : Measure Y) (N : ℕ) (Ψ : (X × X) × Y → ℂ) (a : X × X) : twoRDM ν N Ψ a a = (pairDensity ν N Ψ a : ℂ)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`Ψ` and `N` are arbitrary; normalization or integrability is not needed."
+        ],
+        "explicit_assumptions_zh": [
+          "`Ψ` 任意，`N` 任意；不需要归一化或可积性。"
+        ],
+        "name": "RDM2.pairDensity_nonneg",
+        "proof_type_en": "Theorem: `N(N-1) ≥ 0` and `∫ |Ψ|² ≥ 0`, using `integral_nonneg` and `Complex.normSq_nonneg`.",
+        "proof_type_zh": "定理：`N(N-1) ≥ 0` 且 `∫ |Ψ|² ≥ 0`，由 `integral_nonneg` 与 `Complex.normSq_nonneg` 得到。",
+        "relation_relevant": true,
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (ν : Measure Y) (N : ℕ) (Ψ : (X × X) × Y → ℂ) (a : X × X) : 0 ≤ pairDensity ν N Ψ a"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`hanti : PairExchangeAntisymmetric Ψ`, i.e. `Ψ((x',x),y) = -Ψ((x,x'),y)`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hanti : PairExchangeAntisymmetric Ψ`，即 `Ψ((x',x),y) = -Ψ((x,x'),y)`。"
+        ],
+        "name": "RDM2.pairDensity_diag_eq_zero_of_antisymm",
+        "proof_type_en": "Theorem: antisymmetry gives `Ψ((x,x),y) = -Ψ((x,x),y)`, hence `Ψ((x,x),y)=0`; thus `|Ψ((x,x),y)|²=0` and the integral vanishes.",
+        "proof_type_zh": "定理：反对称性给出 `Ψ((x,x),y) = -Ψ((x,x),y)`，故 `Ψ((x,x),y)=0`，于是 `|Ψ((x,x),y)|²=0` 且积分为零。",
+        "relation_relevant": true,
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (ν : Measure Y) (N : ℕ) (Ψ : (X × X) × Y → ℂ) (hanti : PairExchangeAntisymmetric Ψ) (x : X) : pairDensity ν N Ψ (x, x) = 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`hanti : PairExchangeAntisymmetric Ψ`."
+        ],
+        "explicit_assumptions_zh": [
+          "`hanti : PairExchangeAntisymmetric Ψ`。"
+        ],
+        "name": "RDM2.twoRDM_swap_of_antisymm",
+        "proof_type_en": "Theorem: apply `hanti` pointwise to the integrand; the two minus signs cancel, and then use `integral_congr_ae`.",
+        "proof_type_zh": "定理：对积分内的乘积逐点使用 `hanti`，两个负号相消，再用 `integral_congr_ae`。",
+        "relation_relevant": true,
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (ν : Measure Y) (N : ℕ) (Ψ : (X × X) × Y → ℂ) (hanti : PairExchangeAntisymmetric Ψ) (x x' y y' : X) : twoRDM ν N Ψ (y, x) (y', x') = twoRDM ν N Ψ (x, y) (x', y')"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "`Ψ` is arbitrary; no integrability assumption is needed."
+        ],
+        "explicit_assumptions_zh": [
+          "`Ψ` 任意；不需要可积性假设。"
+        ],
+        "name": "RDM2.twoRDM_hermitian",
+        "proof_type_en": "Theorem: use `integral_conj` and the pointwise complex-conjugation identity to obtain `star γ₂(a',a) = γ₂(a,a')`.",
+        "proof_type_zh": "定理：用 `integral_conj` 与逐点复共轭恒等式得到 `star γ₂(a',a) = γ₂(a,a')`。",
+        "relation_relevant": true,
+        "signature": "{X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] (ν : Measure Y) (N : ℕ) (Ψ : (X × X) × Y → ℂ) (a a' : X × X) : star (twoRDM ν N Ψ a' a) = twoRDM ν N Ψ a a'"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`χ` is a linearly independent basis; therefore the Gram matrix `S` is positive definite and invertible (`overlap_posDef`, `overlap_isUnit`)."
+        ],
+        "explicit_assumptions_zh": [
+          "`χ` 是线性无关基；因此 Gram 矩阵 `S` 正定且可逆（`overlap_posDef`, `overlap_isUnit`）。"
+        ],
+        "name": "RDM2.dualBasisVec_eq_sInv_sum",
+        "proof_type_en": "Theorem: use biorthogonality `dualBasisVec_biorth` and the matrix identity `(S⁻¹)·S = 1` (`sum_inv_entry`) to show that the dual basis equals the `S⁻¹`-combination.",
+        "proof_type_zh": "定理：由双正交性 `dualBasisVec_biorth` 和矩阵恒等式 `(S⁻¹)·S = 1`（`sum_inv_entry`）证明对偶基等于 `S⁻¹` 的线性组合。",
+        "relation_relevant": true,
+        "signature": "(n : ℕ) (χ : Basis (Fin n) ℂ (OneParticleSpace n)) (i : Fin n) : dualBasisVec n χ i = ∑ j, overlapInv n χ j i • χ j"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "explicit_assumptions_en": [
+          "`χ` is a finite basis; `dualBasisVec` is biorthogonal to `χ`."
+        ],
+        "explicit_assumptions_zh": [
+          "`χ` 是有限基；`dualBasisVec` 与 `χ` 双正交。"
+        ],
+        "name": "RDM2.dualProductBasisVec_biorth",
+        "proof_type_en": "Theorem: use the tensor-product inner-product formula `⟪a⊗b,c⊗d⟫ = ⟪a,c⟫⟪b,d⟫` and one-particle biorthogonality to obtain four-index biorthogonality.",
+        "proof_type_zh": "定理：由张量积内积公式 `⟪a⊗b,c⊗d⟫ = ⟪a,c⟫⟪b,d⟫` 与一维对偶基双正交性得到四指标双正交性。",
+        "relation_relevant": true,
+        "signature": "(n : ℕ) (χ : Basis (Fin n) ℂ (OneParticleSpace n)) (i j : Fin n × Fin n) : ⟪dualProductBasisVec n χ i, twoBasis n χ j⟫_ℂ = if i = j then 1 else 0"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Electron number; `pairDensity_trace` and `oneRDM_trace` assume `2 ≤ N`. The algebraic identity of `pairDensity_trace` also holds for smaller `N`, but the physical second-order reduced density-matrix interpretation requires `N ≥ 2`.",
+        "constraint_zh": "电子数；`pairDensity_trace` 与 `oneRDM_trace` 假设 `2 ≤ N`。对更小的 `N`，`pairDensity_trace` 的代数恒等式仍成立，但物理上的二阶约化密度矩阵解读要求 `N ≥ 2`。",
+        "name": "N",
+        "type": "ℕ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "constraint_en": "Spin-suppressed N-electron wavefunction; `|Ψ|²` is integrable with integral 1 (normalization); the antisymmetry conclusions assume antisymmetry under exchange of the two distinguished coordinates.",
+        "constraint_zh": "无自旋的 N 电子波函数；`|Ψ|²` 可积且积分为 1（归一化）；在反对称性结论中假设两个指定坐标交换下反对称。",
+        "name": "Ψ",
+        "type": "(X × X) × Y → ℂ",
+        "units_en": "Dimensionless (interpreted in atomic units).",
+        "units_zh": "无量纲（按原子单位理解）。"
+      },
+      {
+        "constraint_en": "Measurable spaces; `μ`, `ν` are σ-finite measures; the configuration-space measure is `(μ.prod μ).prod ν`, where the first `X × X` carries `r₁,r₂` and `Y` carries the remaining `N−2` electron coordinates.",
+        "constraint_zh": "可测空间；`μ`、`ν` 为 σ-有限测度；配置空间测度为 `(μ.prod μ).prod ν`，其中第一个 `X × X` 携带 `r₁,r₂`，`Y` 携带其余 N−2 个电子坐标。",
+        "name": "X, Y, μ, ν",
+        "type": "可测空间与测度；`μ : Measure X`、`ν : Measure Y`",
+        "units_en": "Abstract; atomic units when interpreted numerically.",
+        "units_zh": "抽象；数值解释时按原子单位。"
+      },
+      {
+        "constraint_en": "Size of the finite one-particle basis; `χ` is indexed by `Fin n`.",
+        "constraint_zh": "有限单粒子基的大小；`χ` 是 `Fin n` 指标的基。",
+        "name": "n",
+        "type": "ℕ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "constraint_en": "A linearly independent finite basis; it is not required to be orthonormal or complete in the full one-particle space. The artifact works in the finite-dimensional span of the basis.",
+        "constraint_zh": "线性无关的有限基，不要求正交归一，也不要求在完整单粒子空间中完备；本工件在基张成的有限维空间中工作。",
+        "name": "χ",
+        "type": "Basis (Fin n) ℂ (OneParticleSpace n)",
+        "units_en": "Basis functions in atomic units.",
+        "units_zh": "基函数按原子单位。"
+      },
+      {
+        "constraint_en": "Overlap matrix `S_{μν} = ⟨χ_μ|χ_ν⟩`; `overlap_posDef` and `overlap_isUnit` prove that it is positive definite and invertible for a linearly independent basis; `overlapInv = S⁻¹`.",
+        "constraint_zh": "重叠矩阵 `S_{μν} = ⟨χ_μ|χ_ν⟩`；由 `overlap_posDef` 与 `overlap_isUnit` 证明其在基线性无关时正定且可逆；`overlapInv = S⁻¹`。",
+        "name": "S = overlap n χ",
+        "type": "Matrix (Fin n) (Fin n) ℂ",
+        "units_en": "Dimensionless (atomic units).",
+        "units_zh": "无量纲（原子单位）。"
+      },
+      {
+        "constraint_en": "An arbitrary linear operator on the finite-basis two-particle space, representing the finite-basis 2-RDM; `twoRDM_basis_expansion` gives its dual-basis contraction expansion.",
+        "constraint_zh": "有限基两粒子空间上的任意线性算子，表示 2-RDM 的有限基表示；`twoRDM_basis_expansion` 对其给出对偶基收缩展开。",
+        "name": "G",
+        "type": "TwoParticleSpace n →ₗ[ℂ] TwoParticleSpace n",
+        "units_en": "Interpreted in atomic units.",
+        "units_zh": "按原子单位理解。"
+      }
+    ],
+    "units_conventions_en": "Lengths are in bohr and energies in hartree (atomic units); the 2-RDM kernel and pair density are understood in atomic units. The abstract measure-theoretic definitions and the finite-basis contraction theorems assign no numerical values, so no numerical length or energy scale is fixed; no thermodynamic standard state or absolute energy zero is used.",
+    "units_conventions_zh": "长度以 bohr、能量以 hartree（原子单位）计；2-RDM 核与电子对密度按原子单位理解。抽象测度论定义与有限基收缩定理不做数值赋值，因此长度/能量的数值尺度未固定；不使用热力学标准态或绝对能量零点。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "RDM2.pairDensity_trace",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "RDM2.atomicUnitsConvention",
+    "RDM2.twoRDM",
+    "RDM2.pairDensity",
+    "RDM2.oneRDM",
+    "RDM2.PairExchangeAntisymmetric",
+    "RDM2.IsNormalized",
+    "RDM2.rankOne",
+    "RDM2.OneParticleSpace",
+    "RDM2.TwoParticleSpace",
+    "RDM2.overlap",
+    "RDM2.overlapInv",
+    "RDM2.dualBasisVec",
+    "RDM2.twoBasis",
+    "RDM2.dualProductBasisVec",
+    "RDM2.witnessPsi",
+    "RDM2.witnessUnit",
+    "RDM2.stdBasis1",
+    "RDM2.witnessBasis"
+  ],
+  "relation_relevant_results": [
+    "RDM2.pairDensity_trace",
+    "RDM2.pairDensity_trace_of_isNormalized",
+    "RDM2.oneRDM_trace",
+    "RDM2.twoRDM_basis_expansion",
+    "RDM2.basis_expansion_of_dual",
+    "RDM2.twoRDM_diag_eq_pairDensity",
+    "RDM2.dualBasisVec_eq_sInv_sum",
+    "RDM2.dualProductBasisVec_biorth",
+    "RDM2.pairDensity_diag_eq_zero_of_antisymm",
+    "RDM2.twoRDM_swap_of_antisymm",
+    "RDM2.twoRDM_hermitian",
+    "RDM2.pairDensity_nonneg",
+    "RDM2.witnessPsi_pairDensity_trace",
+    "RDM2.witness_twoRDM_basis_expansion"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh Definitions.lean Statements.lean Proofs/Witness.lean Proofs.lean Theory.lean",
+      "./check.sh Check.lean",
+      "./check.sh CheckNames.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Under the fixed toolchain `lean-4.36.0-mathlib-v4.36.0` and kernel `kernel-1.0.0`, Definitions, Statements, Proofs/Witness, Proofs, and Theory compile file by file; no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe` was found, and there is no full `import Mathlib`. The `#print axioms` audit of the main theorem, key auxiliary results, and nontriviality witnesses shows only `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "在固定工具链 `lean-4.36.0-mathlib-v4.36.0` 与 kernel `kernel-1.0.0` 下，Definitions、Statements、Proofs/Witness、Proofs、Theory 逐文件编译通过；未发现 `sorry`、`admit`、自定义公理、`native_decide`、`unsafe`，也没有 `import Mathlib` 全量导入。主定理、关键辅助结果及非平凡性见证的 `#print axioms` 审计仅显示 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "33c12f2b851c2e429dbd9a6ecd218d3f1cba646fc4227997f7fa666417645b7a",
+  "theory_no": "TH-000257",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
