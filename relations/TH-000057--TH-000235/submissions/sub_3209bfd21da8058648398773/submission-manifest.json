@@ -1,0 +1,151 @@
+{
+  "agent_disclosure": {
+    "harness": "codebuddy",
+    "harness_version": "unknown",
+    "model_id": "deepseek-v4.1-flash",
+    "model_provider": "custom"
+  },
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_en": "Energy-unit convention alignment: the left Fock orbital energy ε_k and the right adiabatic gap ΔE are both recorded with energy units through the shared kernel record `ChemLean.Kernel.QuantityConvention` (left 'Hartree (atomic units) or coherent SI energy', right 'energy unit (Joule in coherent SI)'); this only aligns unit/symbol conventions, performs no numerical conversion, and does not assert equality of the two energies.",
+      "statement_zh": "能量单位约定对齐：左侧 Fock 轨道能量 ε_k 与右侧绝热能隙 ΔE 都通过共享 kernel 记录 `ChemLean.Kernel.QuantityConvention` 以能量单位记录（左侧 ‘Hartree (atomic units) or coherent SI energy’，右侧 ‘energy unit (Joule in coherent SI)’）；仅为单位/符号约定对齐，不进行数值换算，也不断言两个能量相等。",
+      "status": "convention"
+    },
+    {
+      "id": "B2",
+      "statement_en": "Candidate value identification (excluded): the left frozen ionization energy `Koopmans.ionizationEnergyFrozen W n k` and the right adiabatic gap `CISEAM.gap a b d q` are the same real number for every left/right model and point.",
+      "statement_zh": "候选数值识别（已排除）：左侧冻结电离能 `Koopmans.ionizationEnergyFrozen W n k` 与右侧绝热能隙 `CISEAM.gap a b d q` 对任意左/右模型与点都是同一个实数。",
+      "status": "excluded"
+    },
+    {
+      "id": "B3",
+      "statement_en": "Physical bridge candidate (not discharged): a map from the frozen-orbital HF integral data and occupations to nuclear-coordinate-dependent two-level Hamiltonian coefficients (a(q), b(q), d(q)) that would link the Koopmans ionization energy quantitatively to the CI seam/adibatic gap within one electronic-structure model (e.g. via ionization-potential surfaces, nonadiabatic couplings, or excited-state energy differences).",
+      "statement_zh": "物理桥候选（未消去）：存在从冻结轨道 HF 积分数据与占据数到核坐标依赖二态 Hamiltonian 系数 (a(q), b(q), d(q)) 的映射，使 Koopmans 电离能与 CI 缝/绝热能隙在同一电子结构模型内建立定量联系（例如经由电离势面、非绝热耦合或激发态能量差）。",
+      "status": "open"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Left: `Koopmans.OrbitalIntegrals` carries the diagonal core elements h, the Coulomb-minus-exchange integrals g, and the implicit integral properties g_symm (g_ij=g_ji) and g_self (g_kk=0); occupations are n_i∈{0,1} (IsOccupation), and the frozen-orbital approximation is implemented by `removeOccupation`/`addOccupation` changing only one component.",
+      "Left: the error-decomposition/cancellation theorems carry explicit hypotheses ΔR≤0, ΔC≥0, −ΔC≤ΔR (`koopmansError_abs_le_correlation`, `koopmansError_abs_lt_sum`).",
+      "Right: `Q : Type*` is an arbitrary topological space (`[TopologicalSpace Q]`), a,b,d are continuous, and D is compact; the positive-gap conclusion needs D∩C=∅, zero-gap accessibility needs (D∩C).Nonempty; the static statement involves neither nonadiabatic couplings nor trajectory flux.",
+      "Both interfaces are interpreted in classical logic, the same ChemLean kernel 1.0.0 (toolchain lean-4.36.0-mathlib-v4.36.0) and Lean's real type ℝ; cross-theory discussion is carried out only under the explicit definitions `ChemRelation.bridgePremise_energyUnitConvention` and `ChemRelation.bridgePremise_gapEqualsIonizationEnergy`."
+    ],
+    "assumptions_zh": [
+      "左侧：`Koopmans.OrbitalIntegrals` 携带核心对角元 h、库仑减交换积分 g，以及隐含积分性质 g_symm（g_ij=g_ji）与 g_self（g_kk=0）；占据数为 n_i∈{0,1}（IsOccupation），冻结轨道近似由 `removeOccupation`/`addOccupation` 只改动单个分量实现。",
+      "左侧：误差分解/抵消定理带显式假设 ΔR≤0、ΔC≥0、−ΔC≤ΔR（`koopmansError_abs_le_correlation`、`koopmansError_abs_lt_sum`）。",
+      "右侧：`Q : Type*` 为任意拓扑空间（`[TopologicalSpace Q]`），a,b,d 连续，D 紧致；正能隙结论需 D∩C=∅，零能隙可达需 (D∩C).Nonempty；静态结论不涉及非绝热耦合或轨迹通量。",
+      "两侧均在同一经典逻辑、同一 ChemLean kernel 1.0.0（toolchain lean-4.36.0-mathlib-v4.36.0）与 Lean 实数 ℝ 上解释；跨理论讨论仅在显式定义 `ChemRelation.bridgePremise_energyUnitConvention` 与 `ChemRelation.bridgePremise_gapEqualsIonizationEnergy` 下进行。"
+    ],
+    "description": "候选空间限定为双方已接受接口的直接组合：左侧 TH-000057 是有限指标集 ι 上的冻结轨道 Hartree–Fock 代数恒等式（占据数 n_i∈{0,1}，二次型 HF 能量 hfEnergy、轨道能量 orbitalEnergy、冻结电离能 ionizationEnergyFrozen 与电子亲和势 electronAffinityFrozen，以及精确电离能的误差分解 ΔR+ΔC 与部分抵消界），对象是自旋轨道积分数据 W、占据向量 n、轨道指标 k 与能量实数；右侧 TH-000235 是任意拓扑空间 Q 上的二态实对称 Hamilton 量（连续系数 a,b,d，绝热能隙 ΔE(q)=√((a−d)²+4b²)，CI 缝 C={q | a=d ∧ b=0}）与紧致约束域 D⊆Q，对象是核坐标点 q、能量隙函数与路径 ConfinedPath，结论为“正能隙一致下界 / 零能隙点可达”的二分。候选关系形式仅包括：(a) 能量单位约定的对齐（两侧各自 via ChemLean.Kernel.QuantityConvention 记录 ε_k 与 ΔE 的能量单位）；(b) 候选数值识别（左侧冻结电离能与右侧绝热能隙为同一实数）；(c) 经由核坐标相关的二态 Hamilton 量从 HF 积分数据映射到 a,b,d 的物理桥（两侧接口均未形式化该映射）；(d) 模型等价、结果等价、蕴含、条件组合、前提依赖或极限退化等实质关系。 The candidate space is restricted to direct combinations of the two accepted interfaces: the left TH-000057 is a frozen-orbital Hartree–Fock algebraic identity on a finite index type ι (occupations n_i∈{0,1}, the quadratic form hfEnergy, the orbital energy orbitalEnergy, the frozen ionization energy ionizationEnergyFrozen and electron affinity electronAffinityFrozen, plus the exact error decomposition ΔR+ΔC and partial-cancellation bounds), with objects being spin-orbital integral data W, occupation vector n, orbital index k, and real energies; the right TH-000235 is a real symmetric two-level Hamiltonian on an arbitrary topological space Q (continuous coefficients a,b,d, adiabatic gap ΔE(q)=√((a−d)²+4b²), CI seam C={q | a=d ∧ b=0}) together with a compact confined domain D⊆Q, with objects being nuclear-coordinate points q, the gap function, and paths ConfinedPath, and with the conclusion being the dichotomy 'uniform positive gap bound / accessible zero-gap point'. Candidate relation forms are limited to: (a) alignment of energy-unit conventions (each side records the energy unit of ε_k and ΔE via ChemLean.Kernel.QuantityConvention); (b) a candidate value identification (left frozen ionization energy equals right adiabatic gap as the same real number); (c) a physical bridge mapping HF integral data to nuclear-coordinate-dependent two-level coefficients a,b,d (neither interface formalizes this map); (d) substantive relations such as model equivalence, result equivalence, implication, conditional composition, premise dependence, or regime limit.",
+    "description_en": "The candidate space is restricted to direct combinations of the two accepted interfaces: the left TH-000057 is a frozen-orbital Hartree–Fock algebraic identity on a finite index type ι (occupations n_i∈{0,1}, the quadratic form hfEnergy, the orbital energy orbitalEnergy, the frozen ionization energy ionizationEnergyFrozen and electron affinity electronAffinityFrozen, plus the exact error decomposition ΔR+ΔC and partial-cancellation bounds), with objects being spin-orbital integral data W, occupation vector n, orbital index k, and real energies; the right TH-000235 is a real symmetric two-level Hamiltonian on an arbitrary topological space Q (continuous coefficients a,b,d, adiabatic gap ΔE(q)=√((a−d)²+4b²), CI seam C={q | a=d ∧ b=0}) together with a compact confined domain D⊆Q, with objects being nuclear-coordinate points q, the gap function, and paths ConfinedPath, and with the conclusion being the dichotomy 'uniform positive gap bound / accessible zero-gap point'. Candidate relation forms are limited to: (a) alignment of energy-unit conventions (each side records the energy unit of ε_k and ΔE via ChemLean.Kernel.QuantityConvention); (b) a candidate value identification (left frozen ionization energy equals right adiabatic gap as the same real number); (c) a physical bridge mapping HF integral data to nuclear-coordinate-dependent two-level coefficients a,b,d (neither interface formalizes this map); (d) substantive relations such as model equivalence, result equivalence, implication, conditional composition, premise dependence, or regime limit.",
+    "description_zh": "候选空间限定为双方已接受接口的直接组合：左侧 TH-000057 是有限指标集 ι 上的冻结轨道 Hartree–Fock 代数恒等式（占据数 n_i∈{0,1}，二次型 HF 能量 hfEnergy、轨道能量 orbitalEnergy、冻结电离能 ionizationEnergyFrozen 与电子亲和势 electronAffinityFrozen，以及精确电离能的误差分解 ΔR+ΔC 与部分抵消界），对象是自旋轨道积分数据 W、占据向量 n、轨道指标 k 与能量实数；右侧 TH-000235 是任意拓扑空间 Q 上的二态实对称 Hamilton 量（连续系数 a,b,d，绝热能隙 ΔE(q)=√((a−d)²+4b²)，CI 缝 C={q | a=d ∧ b=0}）与紧致约束域 D⊆Q，对象是核坐标点 q、能量隙函数与路径 ConfinedPath，结论为“正能隙一致下界 / 零能隙点可达”的二分。候选关系形式仅包括：(a) 能量单位约定的对齐（两侧各自 via ChemLean.Kernel.QuantityConvention 记录 ε_k 与 ΔE 的能量单位）；(b) 候选数值识别（左侧冻结电离能与右侧绝热能隙为同一实数）；(c) 经由核坐标相关的二态 Hamilton 量从 HF 积分数据映射到 a,b,d 的物理桥（两侧接口均未形式化该映射）；(d) 模型等价、结果等价、蕴含、条件组合、前提依赖或极限退化等实质关系。",
+    "exclusions_en": [
+      "The left frozen ionization energy (which can be negative, e.g. −5 in the demo model) is not identified with the right adiabatic gap (a square root, always nonnegative); the candidate value identification B2 is refuted and excluded.",
+      "Alignment of the two sides' energy-unit conventions (Hartree/coherent SI energy versus joule of coherent SI) is not interpreted as a numerical conversion or equality; neither interface fixes a numerical reference state or conversion factor.",
+      "No map from HF integral data (h, g, n) to nuclear-coordinate-dependent two-level Hamiltonian coefficients (a(q), b(q), d(q)) is introduced, nor nonadiabatic couplings, trajectory flux, nonradiative rates, excited-state electronic structure, or the effect of aggregation on D: both cards explicitly exclude these.",
+      "Shared vocabulary (both concern molecular energies / appear in photochemistry and electronic-structure contexts t15/t14, or share the word 'energy') is not taken to assert substantive equivalence, implication, conditional composition, or premise dependence; and `not_established` is not interpreted as 'unrelated'."
+    ],
+    "exclusions_zh": [
+      "不把左侧冻结电离能（可为负，例如 demo 模型为 −5）与右侧绝热能隙（平方根，恒非负）识别为同一物理量；数值识别候选 B2 已被反证排除。",
+      "不把两侧的能量单位约定对齐（Hartree/相干 SI 能量 与 焦耳相干 SI）解释为数值换算或等式；两侧接口都未规定参考态数值或换算因子。",
+      "不引入从 HF 积分数据 (h, g, n) 到核坐标依赖二态 Hamiltonian 系数 (a(q), b(q), d(q)) 的映射，不引入非绝热耦合、轨迹通量、非辐射速率、激发态电子结构或聚集对 D 的影响：左侧卡片与右侧卡片均明确排除这些内容。",
+      "不以“都涉及分子能量/都出现在光化学与电子结构语境（t15/t14）”或共用 ‘能量’ 一词断言实质等价、蕴含、条件组合或前提依赖；也不把 `not_established` 解释为“无关”。"
+    ]
+  },
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "declarations_used": [
+        "Koopmans.OrbitalIntegrals",
+        "Koopmans.hfEnergy",
+        "Koopmans.orbitalEnergy",
+        "Koopmans.IsOccupation",
+        "Koopmans.IsOccupied",
+        "Koopmans.IsVirtual",
+        "Koopmans.removeOccupation",
+        "Koopmans.addOccupation",
+        "Koopmans.ionizationEnergyFrozen",
+        "Koopmans.electronAffinityFrozen",
+        "Koopmans.KoopmansBenchmark",
+        "Koopmans.koopmans_ionization",
+        "Koopmans.koopmans_affinity",
+        "Koopmans.exactIonizationEnergy_eq",
+        "Koopmans.koopmansError_eq_relaxation_add_correlation",
+        "Koopmans.koopmansError_abs_le_correlation",
+        "Koopmans.koopmansError_abs_lt_sum",
+        "Koopmans.demoW",
+        "Koopmans.demoN",
+        "Koopmans.demo_ionization",
+        "Koopmans.demo_energy_values",
+        "Koopmans.demo_affinity"
+      ],
+      "submission_id": "sub_55ad259f78d8666f69d1a8c1",
+      "theory_no": "TH-000057",
+      "version": 3
+    },
+    "right": {
+      "declarations_used": [
+        "CISEAM.nuclearCoordinateConvention",
+        "CISEAM.adiabaticGapConvention",
+        "CISEAM.hamiltonian",
+        "CISEAM.gap",
+        "CISEAM.seam",
+        "CISEAM.ConfinedPath",
+        "CISEAM.seam_eq_zeroSet",
+        "CISEAM.seam_disjoint_iff_gap_pos",
+        "CISEAM.exists_pos_gap_of_seam_disjoint",
+        "CISEAM.no_path_reaches_seam",
+        "CISEAM.exists_zero_gap_of_inter_nonempty",
+        "CISEAM.seam_accessibility_dichotomy",
+        "CISEAM.witnessA",
+        "CISEAM.witnessB",
+        "CISEAM.witnessD",
+        "CISEAM.witnessDomain",
+        "CISEAM.witnessCrossA",
+        "CISEAM.witnessCrossB",
+        "CISEAM.witnessCrossD",
+        "CISEAM.witnessCrossDomain",
+        "CISEAM.witness_explicit_epsilon",
+        "CISEAM.witness_zero_gap_accessible",
+        "CISEAM.witnessCross_mem_seam"
+      ],
+      "submission_id": "sub_2f3728b295605a08e7cd4979",
+      "theory_no": "TH-000235",
+      "version": 1
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    "Proofs.LeftInterface (faithful copy of TH-000057 v3 submission sub_55ad259f78d8666f69d1a8c1)",
+    "Proofs.RightInterface (faithful copy of TH-000235 v1 submission sub_2f3728b295605a08e7cd4979)",
+    "ChemLean.Kernel.Units",
+    "Mathlib minimal modules imported by the two interface copies"
+  ],
+  "kernel_compatibility": "same",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "relation_kind": "mathematicalCoincidence",
+  "solver": {
+    "affiliation": null,
+    "display_name": "Nemo19951",
+    "github_login": "Nemo19951",
+    "github_url": "https://github.com/Nemo19951",
+    "orcid_id": null,
+    "orcid_url": null,
+    "username": "nemo",
+    "visibility": "public"
+  },
+  "statement_hash": "d0f7b886c0a3a95d074e0169eedc1006d244ad42a46bb1577c6e93c6441a859e"
+}
