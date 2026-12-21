@@ -1,0 +1,196 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片把过渡态态数和写成对指标 $j$ 的求和 $\\sum_j\\Theta(\\varepsilon-\\varepsilon_j^\\ddagger)$，未显式声明求和为有限和，也未显式说明路径简并度的编码方式。本工件按有限分子正交模式取有限指标型 `ι`（`Fintype ι`），并把路径简并度实现为能级在指标族中的重复；`RRKM.tsSum_pathLift` 证明 $d$ 重重复使 $N^\\ddagger$ 乘以 $d$。",
+      "description_en": "The card writes the transition-state sum as $\\sum_j\\Theta(\\varepsilon-\\varepsilon_j^\\ddagger)$ without explicitly stating that the sum is finite or specifying the encoding of path degeneracy. The artifact takes a finite index type `ι` (`Fintype ι`) for the finite molecular orthogonal modes and encodes path degeneracy by repeated entries in the family; `RRKM.tsSum_pathLift` proves that $d$-fold repetition multiplies $N^\\ddagger$ by $d$.",
+      "affected_results": [
+        "RRKM.Channel",
+        "RRKM.tsSum",
+        "RRKM.Channel.pathLift",
+        "RRKM.tsSum_pathLift",
+        "RRKM.rrkm_rate_law"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片只规定 $E<E_0$ 与 $E>E_0$ 两段，未规定 $E=E_0$ 的值；卡片也只对 $E>E_0$ 且 $\\rho(E)>0$ 陈述公式，未规定 $\\rho(E)=0$ 的值。为使 `RRKM.rate` 成为全函数，在 $E=E_0$ 采用公式分支，在 $\\rho(E)=0$ 时 Lean 的实数除法约定给出 0。主定理 `RRKM.rrkm_rate_law` 不对这些未指定情形作断言。",
+      "description_en": "The card prescribes only the regimes $E<E_0$ and $E>E_0$ and does not fix the value at $E=E_0$; it states the formula only for $E>E_0$ with $\\rho(E)>0$ and does not fix the value at $\\rho(E)=0$. To make `RRKM.rate` a total function, the formula branch is used at $E=E_0$, and at $\\rho(E)=0$ Lean's real-division convention yields 0. The main theorem `RRKM.rrkm_rate_law` asserts nothing in these unspecified cases.",
+      "affected_results": [
+        "RRKM.rate",
+        "RRKM.rrkm_rate_law"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片要求“指定能量及守恒对称性扇区”，并要求角动量等守恒量固定或在态计数中一致处理。本工件把通道声明为位于某一固定扇区（`RRKM.Channel.sectorLabel` 仅作文本标签），不建模对称群作用、角动量量子数或跨扇区求和；因此结论只针对固定扇区内的单通道，不对扇区混合或角动量平均作断言。",
+      "description_en": "The card requires a specified energy and conserved-symmetry sector and requires angular momentum and other conserved quantities to be held fixed or included consistently in the state counts. The artifact declares the channel to lie in one fixed sector (`RRKM.Channel.sectorLabel` is only a text label) and models no symmetry-group action, angular-momentum quantum numbers, or sum over sectors; the conclusions therefore concern one channel within one fixed sector and assert nothing about sector mixing or angular-momentum averaging.",
+      "affected_results": [
+        "RRKM.Channel",
+        "RRKM.rrkm_rate_law"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "RRKM.rrkm_rate_law",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`C : RRKM.Channel ι` 与 `[Fintype ι]`：单一单分子通道，位于一个固定能量与守恒对称性扇区；`C.constants` 为 kernel `ChemLean.Kernel.PhysicalConstants`，提供 $h>0$。",
+      "`C.threshold = E_0` 为零点能校正阈值，`C.tsEnergy j = ε_j^‡` 为除去反应坐标的正交模式能量，`C.density E = ρ(E)` 为反应物活性态密度；路径简并度通过能级重复计入 $N^\\ddagger$。",
+      "速率分支：`E < E_0` 时第一条分支给出 $k(E)=0$；`E_0 < E` 且 `ρ(E) > 0` 时第二条分支给出 $k(E)=N^\\ddagger(E-E_0)/[h\\rho(E)]$。",
+      "RRKM 统计模型：分子内能量快速随机化、反应物微正则布居、固定分割面上的单位透过率且无回穿；角动量等守恒量固定在扇区中；不含隧穿、非 RRKM 动力学、碰撞活化、依赖压力的主方程弛豫或热平均。",
+      "全函数化约定：$E=E_0$ 采用公式分支，$\\rho(E)=0$ 时 Lean 的实数除法给出 0；主定理不对这些卡片未规定的取值作断言。"
+    ],
+    "assumptions_en": [
+      "`C : RRKM.Channel ι` with `[Fintype ι]`: a single unimolecular channel in one fixed energy and conserved-symmetry sector; `C.constants` is the kernel `ChemLean.Kernel.PhysicalConstants` supplying $h>0$.",
+      "`C.threshold = E_0` is the zero-point-corrected threshold, `C.tsEnergy j = ε_j^‡` are orthogonal-mode energies excluding the reaction coordinate, and `C.density E = ρ(E)` is the reactant density of active states; path degeneracy enters $N^\\ddagger$ through repeated energies.",
+      "Rate branches: for `E < E_0` the first branch gives $k(E)=0$; for `E_0 < E` with `ρ(E) > 0` the second branch gives $k(E)=N^\\ddagger(E-E_0)/[h\\rho(E)]$.",
+      "RRKM statistical model: rapid intramolecular energy randomization, microcanonical reactant population, and unit transmission through a fixed dividing surface without recrossing; conserved quantities such as angular momentum are fixed in the sector; no tunnelling, non-RRKM dynamics, collisional activation, pressure-dependent master-equation relaxation, or thermal averaging.",
+      "Totalization conventions: the formula branch is used at $E=E_0$ and Lean's real division gives 0 at $\\rho(E)=0$; the main theorem asserts nothing about these values unspecified by the card."
+    ],
+    "summary_zh": "主定理 `RRKM.rrkm_rate_law` 给出固定能量与固定守恒对称性扇区中单一单分子通道的 RRKM 速率律：$E<E_0$ 时 $k(E)=0$；$E>E_0$ 且 $\\rho(E)>0$ 时 $k(E)=N^\\ddagger(E-E_0)/[h\\rho(E)]$，其中 $N^\\ddagger(\\varepsilon)=\\sum_j\\Theta(\\varepsilon-\\varepsilon_j^\\ddagger)$ 与 $\\Theta(x)=1$（$x\\ge0$）否则 $0$。同一适用情形下还证明 $0<k(E)\\iff0<N^\\ddagger(E-E_0)$，以及 $k(E)$ 是方程 $r\\,h\\rho(E)=N^\\ddagger(E-E_0)$ 的唯一解。辅助定理给出 $N^\\ddagger$ 的单调性、零点集、饱和值和路径简并度缩放，并给出速率在无开放能级时为零、在全部能级开放时等于能级数除以 $h\\rho(E)$ 的推论。",
+    "summary_en": "The main theorem `RRKM.rrkm_rate_law` states the RRKM rate law for a single unimolecular channel at fixed energy in one fixed conserved-symmetry sector: $k(E)=0$ for $E<E_0$; and $k(E)=N^\\ddagger(E-E_0)/[h\\rho(E)]$ for $E>E_0$ with $\\rho(E)>0$, where $N^\\ddagger(\\varepsilon)=\\sum_j\\Theta(\\varepsilon-\\varepsilon_j^\\ddagger)$ and $\\Theta(x)=1$ for $x\\ge0$ and $0$ otherwise. In the same regime it also proves $0<k(E)\\iff0<N^\\ddagger(E-E_0)$ and that $k(E)$ is the unique solution of $r\\,h\\rho(E)=N^\\ddagger(E-E_0)$. Auxiliary theorems give monotonicity, the zero set, saturation, and path-degeneracy scaling of $N^\\ddagger$, and derive that the rate vanishes when no transition-state level is open and equals the level count over $h\\rho(E)$ when all levels are open.",
+    "proof_type_zh": "主定理由四个合取项组成，分别使用 `RRKM.rate_eq_zero_of_lt`（定义展开）、`RRKM.rate_eq_formula`（定义展开）、`RRKM.rate_pos_iff`（正分母约去）与 `RRKM.rate_unique`（非零分母的除法唯一性）。后两项使用 kernel 的 $h>0$ 与显式假设 $\\rho(E)>0$，并非纯定义展开。",
+    "proof_type_en": "The main theorem consists of four conjuncts, using `RRKM.rate_eq_zero_of_lt` (definitional), `RRKM.rate_eq_formula` (definitional), `RRKM.rate_pos_iff` (cancelling a positive denominator), and `RRKM.rate_unique` (uniqueness of division by a nonzero denominator). The last two use the kernel's $h>0$ and the explicit hypothesis $\\rho(E)>0$ and are not pure definitional unfoldings."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "当 $E<E_0$ 时 $k(E)=0$；当 $E>E_0$ 且 $\\rho(E)>0$ 时，$k(E)=N^\\ddagger(E-E_0)/[h\\rho(E)]$，其中 $h$ 为 Planck 常数。",
+      "card_statement_en": "$k(E)=0$ for $E<E_0$; for $E>E_0$ and $\\rho(E)>0$, $k(E)=N^\\ddagger(E-E_0)/[h\\rho(E)]$, where $h$ is Planck's constant.",
+      "lean_declaration": "RRKM.rrkm_rate_law",
+      "mapping_zh": "`RRKM.rrkm_rate_law` 的前两个合取项逐字对应卡片的两条速率分支（用 `RRKM.rate`、`RRKM.tsSum` 与 `RRKM.Channel.threshold` 表示）；第三个合取项是同一适用情形下由 $h>0$、$\\rho(E)>0$ 与 $N^\\ddagger\\ge0$ 推出的正性等价；第四个合取项是同一方程的解唯一性。",
+      "mapping_en": "The first two conjuncts of `RRKM.rrkm_rate_law` match the card's two rate branches verbatim (expressed with `RRKM.rate`, `RRKM.tsSum`, and `RRKM.Channel.threshold`); the third conjunct is the positivity equivalence derived in the same regime from $h>0$, $\\rho(E)>0$, and $N^\\ddagger\\ge0$; the fourth conjunct is uniqueness of the solution of the same equation."
+    },
+    {
+      "card_statement_zh": "定义过渡态态数和 $N^\\ddagger(\\varepsilon)=\\sum_j\\Theta(\\varepsilon-\\varepsilon_j^\\ddagger)$，其中 $\\varepsilon_j^\\ddagger$ 为除去反应坐标的正交模式能量，$x\\ge0$ 时 $\\Theta(x)=1$，否则为零，反应路径简并度计入该态数和。",
+      "card_statement_en": "Define the transition-state sum of states $N^\\ddagger(\\varepsilon)=\\sum_j\\Theta(\\varepsilon-\\varepsilon_j^\\ddagger)$, where $\\varepsilon_j^\\ddagger$ are orthogonal-mode energies excluding the reaction coordinate, $\\Theta(x)=1$ for $x\\ge0$ and zero otherwise, and path degeneracy is included in the sum.",
+      "lean_declaration": "RRKM.tsSum_pathLift",
+      "mapping_zh": "`RRKM.theta` 定义 $\\Theta$，`RRKM.tsSum` 定义有限和 $\\sum_j\\Theta(\\varepsilon-\\varepsilon_j^\\ddagger)$，`RRKM.Channel.tsEnergy` 存放正交模式能量。路径简并度通过能级重复编码，`RRKM.tsSum_pathLift` 证明 $d$ 重重复使 $N^\\ddagger$ 乘以 $d$。",
+      "mapping_en": "`RRKM.theta` defines $\\Theta$, `RRKM.tsSum` defines the finite sum $\\sum_j\\Theta(\\varepsilon-\\varepsilon_j^\\ddagger)$, and `RRKM.Channel.tsEnergy` stores the orthogonal-mode energies. Path degeneracy is encoded by repeated energies, and `RRKM.tsSum_pathLift` proves that $d$-fold repetition multiplies $N^\\ddagger$ by $d$."
+    },
+    {
+      "card_statement_zh": "对于指定能量及守恒对称性扇区中的单一单分子通道；角动量等守恒量必须固定，或在态计数中一致处理。",
+      "card_statement_en": "For a single unimolecular channel in a specified energy and conserved-symmetry sector; conserved quantities such as angular momentum must be held fixed or included consistently in the state counts.",
+      "lean_declaration": "RRKM.Channel",
+      "mapping_zh": "`RRKM.Channel` 把通道固定在一个守恒对称性扇区（`sectorLabel`），能量 $E$ 作为 `RRKM.rate C E` 的自变量；不对扇区求和。`RRKM.Channel` 不含对称群作用或角动量量子数的形式化，这一点记录在 `premise_gaps` 与 `interface` 中。",
+      "mapping_en": "`RRKM.Channel` fixes the channel inside one conserved-symmetry sector (`sectorLabel`) and treats the energy $E$ as the argument of `RRKM.rate C E`; no sum over sectors is taken. `RRKM.Channel` does not formalize a symmetry-group action or angular-momentum quantum numbers; this is recorded in `premise_gaps` and `interface`."
+    },
+    {
+      "card_statement_zh": "令 $E$ 为总内能、$E_0$ 为零点能校正后的阈值，二者单位均为 $\\mathrm{J}$；$\\rho(E)$ 为反应物活性自由度态密度，单位为 $\\mathrm{J^{-1}}$；$h$ 单位为 $\\mathrm{J\\,s}$，$k$ 单位为 $\\mathrm{s^{-1}}$。",
+      "card_statement_en": "Let $E$ be the total internal energy and $E_0$ the zero-point-corrected threshold, both in $\\mathrm{J}$; let $\\rho(E)$ be the reactant density of active states in $\\mathrm{J^{-1}}$; $h$ is in $\\mathrm{J\\,s}$ and $k$ is in $\\mathrm{s^{-1}}$.",
+      "lean_declaration": "RRKM.energyConvention",
+      "mapping_zh": "`RRKM.energyConvention`、`RRKM.densityConvention`、`RRKM.stateSumConvention`、`RRKM.rateConvention` 与 `RRKM.actionConvention` 以 kernel `QuantityConvention` 记录符号、单位与参考态；Lean 中以实数计算，$h$ 取自 kernel `PhysicalConstants`。",
+      "mapping_en": "`RRKM.energyConvention`, `RRKM.densityConvention`, `RRKM.stateSumConvention`, `RRKM.rateConvention`, and `RRKM.actionConvention` record symbols, units, and reference states via the kernel `QuantityConvention`; Lean computations use real numbers and $h$ comes from the kernel `PhysicalConstants`."
+    },
+    {
+      "card_statement_zh": "当 $E<E_0$ 时 $k(E)=0$。",
+      "card_statement_en": "$k(E)=0$ for $E<E_0$.",
+      "lean_declaration": "RRKM.rate_eq_zero_of_lt",
+      "mapping_zh": "`RRKM.rate_eq_zero_of_lt` 单独陈述阈值以下分支。",
+      "mapping_en": "`RRKM.rate_eq_zero_of_lt` states the below-threshold branch separately."
+    },
+    {
+      "card_statement_zh": "当 $E>E_0$ 且 $\\rho(E)>0$ 时 $k(E)=N^\\ddagger(E-E_0)/[h\\rho(E)]$。",
+      "card_statement_en": "For $E>E_0$ and $\\rho(E)>0$, $k(E)=N^\\ddagger(E-E_0)/[h\\rho(E)]$.",
+      "lean_declaration": "RRKM.rate_eq_formula",
+      "mapping_zh": "`RRKM.rate_eq_formula` 单独陈述阈值以上且密度为正的分支。",
+      "mapping_en": "`RRKM.rate_eq_formula` states the above-threshold branch with positive density separately."
+    },
+    {
+      "card_statement_zh": "该结论属于 RRKM 统计模型，假设分子内能量快速随机化、反应物服从微正则分布，并以无回穿的单位透过率通过固定分割面。",
+      "card_statement_en": "This is the RRKM statistical model with rapid intramolecular energy randomization, a microcanonical reactant population, and unit transmission through a fixed dividing surface without recrossing.",
+      "lean_declaration": "RRKM.rate",
+      "mapping_zh": "`RRKM.rate` 直接在这些模型假设下定义 $k(E)$；假设本身记录为 `interface.assumptions` 中的 A4，没有作为需要证明的动力学命题加入 Lean。",
+      "mapping_en": "`RRKM.rate` defines $k(E)$ directly under these model assumptions; the assumptions themselves are recorded as A4 in `interface.assumptions` and are not added to Lean as dynamical propositions to be proved."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "RRKM.Witness.rate_at_three_halves",
+      "kind": "concrete_witness",
+      "detail_zh": "见证通道 $E_0=0$、$\\varepsilon^\\ddagger=(1,2)$、$h=1$、$\\rho\\equiv1$。在 $E=3/2$ 时 $N^\\ddagger(3/2)=\\Theta(1/2)+\\Theta(-1/2)=1$，故 $k(3/2)=1$。这是对主定理非常数、非常数零值的具体计算。",
+      "detail_en": "Witness channel with $E_0=0$, $\\varepsilon^\\ddagger=(1,2)$, $h=1$, and $\\rho\\equiv1$. At $E=3/2$, $N^\\ddagger(3/2)=\\Theta(1/2)+\\Theta(-1/2)=1$, so $k(3/2)=1$. This is a concrete computation of a nonconstant, nonzero rate value for the main theorem."
+    },
+    {
+      "check": "RRKM.Witness.rate_at_half",
+      "kind": "concrete_witness",
+      "detail_zh": "同一见证在 $E=1/2$ 时已超过阈值 $E_0=0$，但 $N^\\ddagger(1/2)=\\Theta(-1/2)+\\Theta(-3/2)=0$，故 $k(1/2)=0$。这说明速率不只是阈值指示函数，过渡态态数和确实进入结果。",
+      "detail_en": "For the same witness at $E=1/2$, the energy already exceeds the threshold $E_0=0$, yet $N^\\ddagger(1/2)=\\Theta(-1/2)+\\Theta(-3/2)=0$ and hence $k(1/2)=0$. This shows the rate is not merely a threshold indicator: the transition-state sum of states genuinely enters the result."
+    },
+    {
+      "check": "RRKM.Witness.rate_at_one",
+      "kind": "boundary_witness",
+      "detail_zh": "在 $E=1$ 时超额能量恰为 $\\varepsilon_0^\\ddagger=1$，使用卡片规定的 $\\Theta(0)=1$ 得 $N^\\ddagger(1)=1$、$k(1)=1$；这检查了 $x\\ge0$ 的边界约定。",
+      "detail_en": "At $E=1$ the excess energy is exactly $\\varepsilon_0^\\ddagger=1$; the card's convention $\\Theta(0)=1$ gives $N^\\ddagger(1)=1$ and $k(1)=1$, checking the $x\\ge0$ boundary convention."
+    },
+    {
+      "check": "RRKM.Witness.rate_at_two",
+      "kind": "boundary_witness",
+      "detail_zh": "在 $E=2$ 时两个能级都开放（第二个恰在边界 $\\Theta(0)=1$），$N^\\ddagger(2)=2$、$k(2)=2$；这说明多个开放能级的计数正确。",
+      "detail_en": "At $E=2$ both levels are open (the second exactly on the boundary, $\\Theta(0)=1$), giving $N^\\ddagger(2)=2$ and $k(2)=2$; this checks the count with multiple open levels."
+    },
+    {
+      "check": "RRKM.Witness.rate_at_three_halves_pos",
+      "kind": "positivity_witness",
+      "detail_zh": "由 `RRKM.Witness.rate_at_three_halves` 得 $0<k(3/2)$，主定理的正性结论有非空实例。",
+      "detail_en": "`RRKM.Witness.rate_at_three_halves` gives $0<k(3/2)$, providing a non-vacuous instance of the main theorem's positivity statement."
+    },
+    {
+      "check": "RRKM.Witness.pathLift_rate",
+      "kind": "path_degeneracy_witness",
+      "detail_zh": "把见证能级各重复两次（`channel.pathLift 2`）后，$E=3/2$ 处 $N^\\ddagger$ 与 $k$ 都从 1 变为 2；这验证了路径简并度计入态数和。",
+      "detail_en": "Duplicating every witness level twice (`channel.pathLift 2`) changes both $N^\\ddagger$ and $k$ at $E=3/2$ from 1 to 2, verifying that path degeneracy is included in the sum of states."
+    },
+    {
+      "check": "RRKM.Witness.rate_pos_iff_instance",
+      "kind": "relation_instance",
+      "detail_zh": "在 $E=3/2$ 处阈值条件与 $\\rho(E)>0$ 均已证明，`RRKM.rate_pos_iff` 给出 $0<k(3/2)\\iff0<N^\\ddagger(3/2)$；这是关系相关结果的具体实例。",
+      "detail_en": "At $E=3/2$ both the threshold condition and $\\rho(E)>0$ are proved; `RRKM.rate_pos_iff` gives $0<k(3/2)\\iff0<N^\\ddagger(3/2)$, a concrete instance of the relation-relevant result."
+    },
+    {
+      "check": "RRKM.Witness.main_theorem_instance",
+      "kind": "theorem_instance",
+      "detail_zh": "`RRKM.Witness.main_theorem_instance` 把主定理 `RRKM.rrkm_rate_law` 的公式分支应用到见证通道，并同时给出 $0<k(3/2)$；主定理的假设非空且结论非平凡。",
+      "detail_en": "`RRKM.Witness.main_theorem_instance` applies the formula branch of `RRKM.rrkm_rate_law` to the witness channel and also provides $0<k(3/2)$; the hypotheses of the main theorem are non-vacuous and the conclusion is nontrivial."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": [
+    "把过渡态正交模式集合实现为有限指标型 `ι`（`Fintype ι`），把路径简并度实现为能级重复，并用 `RRKM.Channel.pathLift` 与 `RRKM.tsSum_pathLift` 显式化。",
+    "`RRKM.rate` 在 $E=E_0$ 处取公式分支；在 $\\rho(E)=0$ 处采用 Lean 实数除法约定（结果为 0）。这是全函数化约定，主定理不对未指定情形成立断言。",
+    "守恒对称性扇区用 `RRKM.Channel.sectorLabel` 文本标签记录；不引入对称群作用、角动量量子数或跨扇区求和。",
+    "复用 kernel `ChemLean.Kernel.PhysicalConstants` 的 $h$ 字段及 $h>0$ 证明；其余配套常数不进入公式，不固定数值。",
+    "不把 RRKM 动力学假设（能量快速随机化、微正则反应物布居、单位透过率、无回穿）编码为需要证明的额外字段：卡片直接把 $k(E)$ 定义为这些模型假设下的速率表达式；形式化在文档与 interface 中记录这些假设，不把它们伪装成已证明的动力学命题。",
+    "阈值 $E_0$ 不要求正性；态密度 $\\rho(E)$ 作为任意函数输入，仅在公式分支显式假设 $\\rho(E)>0$，不做全局非负性假设。",
+    "见证 `RRKM.Witness` 使用 $h=1$、$\\rho\\equiv1$、$E_0=0$、能级 $1,2$ 的简单数值，仅用于非空性检查，不表示物理常数或真实分子能级。"
+  ],
+  "definition_decisions_en": [
+    "The transition-state orthogonal-mode set is implemented as a finite index type `ι` (`Fintype ι`), and path degeneracy is implemented by repeated energies and made explicit by `RRKM.Channel.pathLift` and `RRKM.tsSum_pathLift`.",
+    "`RRKM.rate` uses the formula branch at $E=E_0$ and Lean's real-division convention (value 0) at $\\rho(E)=0$. These are totalization conventions; the main theorem asserts nothing in the unspecified cases.",
+    "The conserved-symmetry sector is recorded by the text label `RRKM.Channel.sectorLabel`; no symmetry-group action, angular-momentum quantum numbers, or sum over sectors is introduced.",
+    "The $h$ field and the $h>0$ proof of the kernel `ChemLean.Kernel.PhysicalConstants` are reused; the companion constants do not enter the formula and are not assigned numerical values.",
+    "The RRKM dynamical assumptions (rapid energy randomization, microcanonical reactant population, unit transmission, and no recrossing) are not encoded as extra fields to be proved: the card directly defines $k(E)$ as the rate expression under these model assumptions. The formalization records the assumptions in the documentation and interface without presenting them as proved dynamical propositions.",
+    "No positivity is required for the threshold $E_0$; the density $\\rho(E)$ is an arbitrary input function, and $\\rho(E)>0$ is assumed explicitly only in the formula branch. No global nonnegativity is assumed.",
+    "The witness `RRKM.Witness` uses the simple values $h=1$, $\\rho\\equiv1$, $E_0=0$, and levels $1,2$ only for non-vacuity checks; they are not physical constants or real molecular energies."
+  ],
+  "units_conventions_zh": "采用相干 SI 的实数表示：$E$、$E_0$、$\\varepsilon$、$\\varepsilon_j^\\ddagger$ 以 $\\mathrm{J}$ 计，$\\rho(E)$ 以 $\\mathrm{J^{-1}}$ 计，$h$ 以 $\\mathrm{J\\,s}$ 计，$k(E)$ 以 $\\mathrm{s^{-1}}$ 计，$N^\\ddagger$ 无量纲。$E$ 从反应物基态计量，$E_0$ 为零点能校正阈值。Lean 中所有数值量都是实数，不固定物理常数的数值、不做单位换算；符号与参考态记录在 `RRKM.energyConvention`、`RRKM.densityConvention`、`RRKM.stateSumConvention`、`RRKM.rateConvention` 与 `RRKM.actionConvention` 中。",
+  "units_conventions_en": "Real-valued coherent SI representation: $E$, $E_0$, $\\varepsilon$, and $\\varepsilon_j^\\ddagger$ are in $\\mathrm{J}$; $\\rho(E)$ is in $\\mathrm{J^{-1}}$; $h$ is in $\\mathrm{J\\,s}$; $k(E)$ is in $\\mathrm{s^{-1}}$; $N^\\ddagger$ is dimensionless. $E$ is measured from the reactant ground state and $E_0$ is the zero-point-corrected threshold. In Lean all numerical quantities are real numbers; no numerical values of physical constants are fixed and no unit conversion is performed. Symbols and reference conventions are recorded in `RRKM.energyConvention`, `RRKM.densityConvention`, `RRKM.stateSumConvention`, `RRKM.rateConvention`, and `RRKM.actionConvention`.",
+  "limitations_zh": [
+    "不形式化隧穿、非 RRKM 动力学、碰撞活化、依赖压力的主方程弛豫或热平均，与卡片的非声称一致。",
+    "不建模对称群、角动量量子数、跨扇区求和或跨通道求和；只处理固定守恒对称性扇区中的单一单分子通道。",
+    "态密度 $\\rho(E)$ 与正交模式能级 $\\varepsilon_j^\\ddagger$ 作为模型输入，不由微观 Hamiltonian 推导；不计算具体分子的态密度、阈值或速率数值。",
+    "不推导热平均速率常数、与热过渡态理论的显式对应、细致平衡或压力依赖的主方程；卡片明确排除这些内容。",
+    "不对 $E=E_0$ 或 $\\rho(E)=0$ 的物理取值作断言；这些情形仅按全函数化约定定义。"
+  ],
+  "limitations_en": [
+    "Tunnelling, non-RRKM dynamics, collisional activation, pressure-dependent master-equation relaxation, and thermal averaging are not formalized, in agreement with the card's non-claims.",
+    "No symmetry group, angular-momentum quantum numbers, sum over sectors, or sum over channels is modeled; only a single unimolecular channel in one fixed conserved-symmetry sector is treated.",
+    "The density of states $\\rho(E)$ and the orthogonal-mode energies $\\varepsilon_j^\\ddagger$ are model inputs, not derived from a microscopic Hamiltonian; no numerical density, threshold, or rate is computed for a concrete molecule.",
+    "No thermal average rate constant, explicit correspondence with thermal transition-state theory, detailed balance, or pressure-dependent master equation is derived; the card explicitly excludes these.",
+    "No physical claims are made about the values at $E=E_0$ or $\\rho(E)=0$; these cases are only defined by totalization conventions."
+  ]
+}
