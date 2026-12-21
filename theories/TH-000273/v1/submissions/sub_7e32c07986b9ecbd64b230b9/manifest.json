@@ -1,0 +1,460 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "theory_no": "TH-000273",
+  "theory_version": 1,
+  "statement_hash": "9709b63f17c731475d5558ec28630ea2187f0fb1fd2278ba801901be691de524",
+  "module": "Theory",
+  "primary_declaration": "GRWALK.spectral_moment_identity",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "provisional_definitions": [
+    "GRWALK.momentConvention",
+    "GRWALK.walkCount",
+    "GRWALK.closedWalkCount",
+    "GRWALK.totalClosedWalkCount",
+    "GRWALK.adjacencyEigenvalues",
+    "GRWALK.spectralMoment",
+    "GRWALK.Witness.edgeGraph"
+  ],
+  "declarations": {
+    "definitions": [
+      "GRWALK.momentConvention",
+      "GRWALK.walkCount",
+      "GRWALK.closedWalkCount",
+      "GRWALK.totalClosedWalkCount",
+      "GRWALK.adjacencyEigenvalues",
+      "GRWALK.spectralMoment",
+      "GRWALK.Witness.edgeGraph"
+    ],
+    "main_theorems": [
+      "GRWALK.spectral_moment_identity",
+      "GRWALK.adjMatrix_pow_apply_eq_walkCount",
+      "GRWALK.adjMatrix_pow_diag_eq_closedWalkCount",
+      "GRWALK.sum_diag_adjMatrix_pow_eq_totalClosedWalkCount",
+      "GRWALK.trace_adjMatrix_pow_eq_totalClosedWalkCount",
+      "GRWALK.trace_adjMatrix_pow_eq_spectralMoment",
+      "GRWALK.trace_pow_eq_sum_eigenvalues",
+      "GRWALK.charpoly_roots_eq_adjacencyEigenvalues"
+    ],
+    "auxiliary_theorems": [
+      "GRWALK.adjacencyHermitian",
+      "GRWALK.adjacencyEigenvalues_mem_spectrum",
+      "GRWALK.Witness.adjMatrix_edgeGraph",
+      "GRWALK.Witness.sq_adjMatrix_edgeGraph",
+      "GRWALK.Witness.trace_pow_two_edgeGraph",
+      "GRWALK.Witness.closedWalkCount_zero_two",
+      "GRWALK.Witness.closedWalkCount_one_two",
+      "GRWALK.Witness.totalClosedWalkCount_two",
+      "GRWALK.Witness.spectralMoment_two",
+      "GRWALK.Witness.main_theorem_instance",
+      "GRWALK.Witness.main_theorem_instance_values"
+    ],
+    "nontriviality_checks": [
+      "GRWALK.Witness.trace_pow_two_edgeGraph",
+      "GRWALK.Witness.closedWalkCount_zero_two",
+      "GRWALK.Witness.closedWalkCount_one_two",
+      "GRWALK.Witness.totalClosedWalkCount_two",
+      "GRWALK.Witness.main_theorem_instance",
+      "GRWALK.Witness.main_theorem_instance_values"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "GRWALK.spectral_moment_identity",
+    "GRWALK.adjMatrix_pow_apply_eq_walkCount",
+    "GRWALK.adjMatrix_pow_diag_eq_closedWalkCount",
+    "GRWALK.sum_diag_adjMatrix_pow_eq_totalClosedWalkCount",
+    "GRWALK.trace_adjMatrix_pow_eq_totalClosedWalkCount",
+    "GRWALK.trace_adjMatrix_pow_eq_spectralMoment",
+    "GRWALK.trace_pow_eq_sum_eigenvalues",
+    "GRWALK.charpoly_roots_eq_adjacencyEigenvalues"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "GRWALK.momentConvention",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "role_zh": "记录邻接谱矩与闭途径计数的量纲约定：$A$、$A^k$、$W_k$、$\\lambda_r$ 与 $\\operatorname{Tr}(A^k)$ 均为无量纲实数；复用 kernel 的 `QuantityConvention`。",
+        "role_en": "Records the dimension convention for adjacency spectral moments and closed-walk enumeration: $A$, $A^k$, $W_k$, $\\lambda_r$, and $\\operatorname{Tr}(A^k)$ are all dimensionless real numbers; reuses the kernel `QuantityConvention`.",
+        "assumption_ids": [
+          "A3",
+          "A6"
+        ],
+        "units_zh": "无量纲；参考对象是图 $G$ 本身，不做单位换算。",
+        "units_en": "Dimensionless; the reference is the graph $G$ itself, with no unit conversion."
+      },
+      {
+        "name": "GRWALK.walkCount",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → (u v : V) → ℕ",
+        "role_zh": "长度 $k$ 途径计数 $\\#\\{p : G.Walk\\ u\\ v \\mid p.\\mathrm{length}=k\\}$；Mathlib 的 `G.Walk` 是满足相邻条件的顶点序列，其长度是边数。",
+        "role_en": "Length-$k$ walk count $\\#\\{p : G.Walk\\ u\\ v \\mid p.\\mathrm{length}=k\\}$; Mathlib's `G.Walk` is a vertex sequence with adjacent consecutive vertices, and its length is the number of edges.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "units_zh": "无量纲（计数）。",
+        "units_en": "Dimensionless (a count)."
+      },
+      {
+        "name": "GRWALK.closedWalkCount",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → V → ℕ",
+        "role_zh": "从顶点 $v$ 出发并回到 $v$ 的长度 $k$ 闭途径数，即 `walkCount G k v v`；起点 $v$ 是显式计数参数。",
+        "role_en": "Number of length-$k$ closed walks starting and ending at $v$, namely `walkCount G k v v`; the starting vertex $v$ is an explicit counting parameter.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "无量纲（计数）。",
+        "units_en": "Dimensionless (a count)."
+      },
+      {
+        "name": "GRWALK.totalClosedWalkCount",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → ℕ",
+        "role_zh": "长度 $k$ 闭途径总数 $W_k = \\sum_v \\mathrm{closedWalkCount}\\,G\\,k\\,v$，按顶点序列与明确起点计数。",
+        "role_en": "Total number $W_k = \\sum_v \\mathrm{closedWalkCount}\\,G\\,k\\,v$ of length-$k$ closed walks counted as vertex sequences with an explicit starting vertex.",
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "units_zh": "无量纲（计数）。",
+        "units_en": "Dimensionless (a count)."
+      },
+      {
+        "name": "GRWALK.adjacencyEigenvalues",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → ℝ",
+        "role_zh": "邻接矩阵 $A = G.\\mathrm{adjMatrix}\\ \\mathbb{R}$ 的实本征值，按顶点集 $V$ 索引并按代数重数计数；由 Mathlib 的 `Matrix.IsHermitian.eigenvalues` 给出。",
+        "role_en": "Real eigenvalues of the adjacency matrix $A = G.\\mathrm{adjMatrix}\\ \\mathbb{R}$, indexed by $V$ and counted with algebraic multiplicity; given by Mathlib's `Matrix.IsHermitian.eigenvalues`.",
+        "assumption_ids": [
+          "A1",
+          "A3",
+          "A5"
+        ],
+        "units_zh": "无量纲（实邻接矩阵的本征值）。",
+        "units_en": "Dimensionless (eigenvalues of a real adjacency matrix)."
+      },
+      {
+        "name": "GRWALK.spectralMoment",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → ℝ",
+        "role_zh": "第 $k$ 个邻接谱矩 $\\sum_r \\lambda_r^k$。",
+        "role_en": "The $k$-th adjacency spectral moment $\\sum_r \\lambda_r^k$.",
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless."
+      },
+      {
+        "name": "GRWALK.Witness.edgeGraph",
+        "signature": "SimpleGraph (Fin 2)",
+        "role_zh": "见证图：两顶点完全图（单条边），用于非空性检查；不是理论卡的新增模型假设。",
+        "role_en": "Witness graph: the complete graph on two vertices (a single edge), used for the non-vacuity check; it is not an additional model assumption of the Theory Card.",
+        "assumption_ids": [
+          "A1",
+          "A5"
+        ],
+        "units_zh": "无量纲；顶点集为 `Fin 2`。",
+        "units_en": "Dimensionless; the vertex set is `Fin 2`."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "GRWALK.spectral_moment_identity",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → 0 < k → (∀ v : V, (G.adjMatrix ℝ ^ k) v v = (GRWALK.closedWalkCount G k v : ℝ)) ∧ ((∑ v : V, (G.adjMatrix ℝ ^ k) v v) = (GRWALK.totalClosedWalkCount G k : ℝ)) ∧ (Matrix.trace (G.adjMatrix ℝ ^ k) = (GRWALK.totalClosedWalkCount G k : ℝ)) ∧ (Matrix.trace (G.adjMatrix ℝ ^ k) = GRWALK.spectralMoment G k)",
+        "proof_type_zh": "将四个已证结论组合成主定理：逐顶点闭途径恒等式 `GRWALK.adjMatrix_pow_diag_eq_closedWalkCount`、对角元之和等于 $W_k$ 的 `GRWALK.sum_diag_adjMatrix_pow_eq_totalClosedWalkCount`、迹等于 $W_k$ 的 `GRWALK.trace_adjMatrix_pow_eq_totalClosedWalkCount`，以及迹等于谱矩的 `GRWALK.trace_adjMatrix_pow_eq_spectralMoment`。路径计数部分使用 Mathlib 的邻接矩阵幂—途径计数定理，谱部分使用实谱定理；证明不是定义展开。",
+        "proof_type_en": "Combines four proved results: the per-vertex closed-walk identity `GRWALK.adjMatrix_pow_diag_eq_closedWalkCount`, the sum-of-diagonal equals $W_k$ result `GRWALK.sum_diag_adjMatrix_pow_eq_totalClosedWalkCount`, the trace-equals-$W_k$ result `GRWALK.trace_adjMatrix_pow_eq_totalClosedWalkCount`, and the trace-equals-spectral-moment result `GRWALK.trace_adjMatrix_pow_eq_spectralMoment`. The walk part uses Mathlib's adjacency-power–walk-counting theorem and the spectral part uses the real spectral theorem; the proof is not a definitional unfolding.",
+        "explicit_assumptions_zh": [
+          "`V` 为有限顶点类型（`[Fintype V]`、`[DecidableEq V]`），`(G : SimpleGraph V)` 为无向简单图，且 `[DecidableRel G.Adj]`；这些是有限图的表示条件。",
+          "`k : ℕ` 且 `0 < k`：与理论卡的正整数 $k$ 一致。",
+          "邻接矩阵为 `G.adjMatrix ℝ`，即 $A_{uv}=1$（$u\\sim v$）否则 $0$；`GRWALK.closedWalkCount` 使用 `SimpleGraph.Walk`，`GRWALK.totalClosedWalkCount` 按顶点序列与明确起点计数。",
+          "`GRWALK.spectralMoment` 使用邻接矩阵的实本征值 `GRWALK.adjacencyEigenvalues`，由 `Matrix.IsHermitian.eigenvalues` 按代数重数给出；`GRWALK.charpoly_roots_eq_adjacencyEigenvalues` 证明其恰为特征多项式根多重集。",
+          "不使用任何额外物理前提、数值参数、单位换算、标准态或参考态。"
+        ],
+        "explicit_assumptions_en": [
+          "`V` is a finite vertex type (`[Fintype V]`, `[DecidableEq V]`), `(G : SimpleGraph V)` is an undirected simple graph, and `[DecidableRel G.Adj]` holds; these are representation conditions for finite graphs.",
+          "`k : ℕ` with `0 < k`, matching the positive integer $k$ of the Theory Card.",
+          "The adjacency matrix is `G.adjMatrix ℝ`, i.e. $A_{uv}=1$ for $u\\sim v$ and $0$ otherwise; `GRWALK.closedWalkCount` uses `SimpleGraph.Walk`, and `GRWALK.totalClosedWalkCount` counts vertex sequences with an explicit starting vertex.",
+          "`GRWALK.spectralMoment` uses the real eigenvalues `GRWALK.adjacencyEigenvalues` of the adjacency matrix, supplied with algebraic multiplicity by `Matrix.IsHermitian.eigenvalues`; `GRWALK.charpoly_roots_eq_adjacencyEigenvalues` proves they are exactly the root multiset of the characteristic polynomial.",
+          "No additional physical premise, numerical parameter, unit conversion, standard state, or reference state is used."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "GRWALK.adjMatrix_pow_apply_eq_walkCount",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → (u v : V) → (G.adjMatrix ℝ ^ k) u v = (GRWALK.walkCount G k u v : ℝ)",
+        "proof_type_zh": "调用 Mathlib 的 `SimpleGraph.adjMatrix_pow_apply_eq_card_walk`，再按 `GRWALK.walkCount` 的定义展开右端。",
+        "proof_type_en": "Applies Mathlib's `SimpleGraph.adjMatrix_pow_apply_eq_card_walk` and unfolds the right-hand side by the definition of `GRWALK.walkCount`.",
+        "explicit_assumptions_zh": [
+          "有限顶点类型与可判定邻接的简单图 `G`。",
+          "`k : ℕ`，`u v : V`；这里对 $k=0$ 也成立，主定理只在 $0<k$ 使用。"
+        ],
+        "explicit_assumptions_en": [
+          "Finite vertex type and simple graph `G` with decidable adjacency.",
+          "`k : ℕ` and `u v : V`; this also holds at $k=0$, while the main theorem uses only $0<k$."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "GRWALK.adjMatrix_pow_diag_eq_closedWalkCount",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → (v : V) → (G.adjMatrix ℝ ^ k) v v = (GRWALK.closedWalkCount G k v : ℝ)",
+        "proof_type_zh": "取 `GRWALK.adjMatrix_pow_apply_eq_walkCount` 中 $u=v$，右端按 `GRWALK.closedWalkCount` 定义化简。",
+        "proof_type_en": "Specializes `GRWALK.adjMatrix_pow_apply_eq_walkCount` to $u=v$ and simplifies the right-hand side using the definition of `GRWALK.closedWalkCount`.",
+        "explicit_assumptions_zh": [
+          "有限顶点类型、简单图 `G` 与可判定邻接。",
+          "`k : ℕ` 与 `v : V`。"
+        ],
+        "explicit_assumptions_en": [
+          "Finite vertex type, simple graph `G`, and decidable adjacency.",
+          "`k : ℕ` and `v : V`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "GRWALK.sum_diag_adjMatrix_pow_eq_totalClosedWalkCount",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → (∑ v : V, (G.adjMatrix ℝ ^ k) v v) = (GRWALK.totalClosedWalkCount G k : ℝ)",
+        "proof_type_zh": "对 `GRWALK.adjMatrix_pow_diag_eq_closedWalkCount` 在 `Finset.univ` 上求和，并用自然数和的实数转换与 `GRWALK.totalClosedWalkCount` 的定义化简。",
+        "proof_type_en": "Sums `GRWALK.adjMatrix_pow_diag_eq_closedWalkCount` over `Finset.univ` and simplifies using the cast of a sum of natural numbers and the definition of `GRWALK.totalClosedWalkCount`.",
+        "explicit_assumptions_zh": [
+          "有限顶点类型、简单图 `G` 与可判定邻接。",
+          "`k : ℕ`。"
+        ],
+        "explicit_assumptions_en": [
+          "Finite vertex type, simple graph `G`, and decidable adjacency.",
+          "`k : ℕ`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "GRWALK.trace_adjMatrix_pow_eq_totalClosedWalkCount",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → Matrix.trace (G.adjMatrix ℝ ^ k) = (GRWALK.totalClosedWalkCount G k : ℝ)",
+        "proof_type_zh": "把 `Matrix.trace` 展开为对角元之和，再应用 `GRWALK.sum_diag_adjMatrix_pow_eq_totalClosedWalkCount`。",
+        "proof_type_en": "Unfolds `Matrix.trace` as the sum of diagonal entries and applies `GRWALK.sum_diag_adjMatrix_pow_eq_totalClosedWalkCount`.",
+        "explicit_assumptions_zh": [
+          "有限顶点类型、简单图 `G` 与可判定邻接。",
+          "`k : ℕ`。"
+        ],
+        "explicit_assumptions_en": [
+          "Finite vertex type, simple graph `G`, and decidable adjacency.",
+          "`k : ℕ`."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "GRWALK.trace_adjMatrix_pow_eq_spectralMoment",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (k : ℕ) → Matrix.trace (G.adjMatrix ℝ ^ k) = GRWALK.spectralMoment G k",
+        "proof_type_zh": "把 `GRWALK.trace_pow_eq_sum_eigenvalues` 应用于 Hermitian 邻接矩阵 `G.adjMatrix ℝ`，并按 `GRWALK.spectralMoment` 与 `GRWALK.adjacencyEigenvalues` 的定义改写。",
+        "proof_type_en": "Applies `GRWALK.trace_pow_eq_sum_eigenvalues` to the Hermitian adjacency matrix `G.adjMatrix ℝ` and rewrites using the definitions of `GRWALK.spectralMoment` and `GRWALK.adjacencyEigenvalues`.",
+        "explicit_assumptions_zh": [
+          "有限顶点类型、简单图 `G` 与可判定邻接。",
+          "`k : ℕ`；邻接矩阵实对称因而 Hermitian。"
+        ],
+        "explicit_assumptions_en": [
+          "Finite vertex type, simple graph `G`, and decidable adjacency.",
+          "`k : ℕ`; the adjacency matrix is real symmetric and hence Hermitian."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A3",
+          "A5"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "GRWALK.trace_pow_eq_sum_eigenvalues",
+        "signature": "{W : Type u} → [Fintype W] → [DecidableEq W] → (A : Matrix W W ℝ) → (hA : A.IsHermitian) → (k : ℕ) → Matrix.trace (A ^ k) = ∑ i, (hA.eigenvalues i) ^ k",
+        "proof_type_zh": "使用 `Matrix.IsHermitian.spectral_theorem` 把 $A$ 写为 $U D U^*$，其中 $D$ 是本征值对角矩阵；由环同态性得 $A^k=U D^k U^*$，用迹的循环不变性得 $\\operatorname{Tr}(A^k)=\\operatorname{Tr}(D^k)$，最后用 `diagonal_pow` 与 `trace_diagonal` 计算。",
+        "proof_type_en": "Uses `Matrix.IsHermitian.spectral_theorem` to write $A = U D U^*$ with $D$ the diagonal matrix of eigenvalues; multiplicativity gives $A^k = U D^k U^*$, cyclicity of trace gives $\\operatorname{Tr}(A^k)=\\operatorname{Tr}(D^k)$, and `diagonal_pow` with `trace_diagonal` computes the final sum.",
+        "explicit_assumptions_zh": [
+          "`W` 为有限指标类型（`[Fintype W]`、`[DecidableEq W]`）。",
+          "`A : Matrix W W ℝ` 与假设 `hA : A.IsHermitian`。",
+          "`k : ℕ`。"
+        ],
+        "explicit_assumptions_en": [
+          "`W` is a finite index type (`[Fintype W]`, `[DecidableEq W]`).",
+          "`A : Matrix W W ℝ` with hypothesis `hA : A.IsHermitian`.",
+          "`k : ℕ`."
+        ],
+        "assumption_ids": [
+          "A3"
+        ],
+        "relation_relevant": true
+      },
+      {
+        "name": "GRWALK.charpoly_roots_eq_adjacencyEigenvalues",
+        "signature": "{V : Type u} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (G.adjMatrix ℝ).charpoly.roots = Multiset.map (fun r => GRWALK.adjacencyEigenvalues G r) Finset.univ.val",
+        "proof_type_zh": "调用 Mathlib 的 `Matrix.IsHermitian.roots_charpoly_eq_eigenvalues`，并化简共轭本征值映射。",
+        "proof_type_en": "Applies Mathlib's `Matrix.IsHermitian.roots_charpoly_eq_eigenvalues` and simplifies the conjugated eigenvalue map.",
+        "explicit_assumptions_zh": [
+          "有限顶点类型、简单图 `G` 与可判定邻接。",
+          "邻接矩阵实对称，因此 `GRWALK.adjacencyHermitian` 给出其 Hermitian 性。"
+        ],
+        "explicit_assumptions_en": [
+          "Finite vertex type, simple graph `G`, and decidable adjacency.",
+          "The adjacency matrix is real symmetric, so `GRWALK.adjacencyHermitian` supplies its Hermiticity."
+        ],
+        "assumption_ids": [
+          "A1",
+          "A3",
+          "A5"
+        ],
+        "relation_relevant": true
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_zh": "研究对象为有限无向简单图 $G$，顶点类型为 `V` 且 `[Fintype V]`，$A$ 为 $|V|\\times |V|$ 邻接矩阵；每对相邻顶点 $u\\sim v$ 对应 $A_{uv}=1$，否则 $A_{uv}=0$。图无自环、无向、无权重。",
+        "statement_en": "The object is a finite undirected simple graph $G$ on a vertex type `V` with `[Fintype V]`; $A$ is the $|V|\\times |V|$ adjacency matrix with $A_{uv}=1$ if $u\\sim v$ and $A_{uv}=0$ otherwise. The graph is loopless, undirected, and unweighted."
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_zh": "对每个正整数 $k$，长度 $k$ 的途径是顶点序列 $v_0,\\ldots,v_k$ 且 $v_{i-1}\\sim v_i$；闭途径满足 $v_0=v_k$。$W_k$ 按顶点序列计数并带明确起点，因此不同的起点选择分别计数；闭途径可重复顶点与边，不是简单环。",
+        "statement_en": "For each positive integer $k$, a length-$k$ walk is a vertex sequence $v_0,\\ldots,v_k$ with $v_{i-1}\\sim v_i$; it is closed when $v_0=v_k$. The count $W_k$ is by vertex sequences with an explicit starting vertex, so different choices of starting vertex are counted separately; closed walks may repeat vertices and edges and are not simple cycles."
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_zh": "邻接矩阵 $A$ 是无量纲实矩阵；由于 $G$ 无向，$A$ 实对称从而 Hermitian。其本征值 $\\lambda_r$ 均为实数，按代数重数计数。",
+        "statement_en": "The adjacency matrix $A$ is a dimensionless real matrix; since $G$ is undirected, $A$ is real symmetric and hence Hermitian. Its eigenvalues $\\lambda_r$ are all real and are counted with algebraic multiplicity."
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_zh": "主定理只对正整数 $k$ 断言（`0 < k`）。本工件不声称有限个谱矩确定图的同构类型，也不声称同谱图必然同构。",
+        "statement_en": "The main theorem asserts the identity for positive integers $k$ (`0 < k`). The artifact does not claim that finitely many spectral moments determine a graph up to isomorphism, nor that cospectral graphs are isomorphic."
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_zh": "形式化复用 Mathlib 的 `SimpleGraph.Walk`、`SimpleGraph.adjMatrix` 与 `Matrix.IsHermitian.eigenvalues`；`[DecidableEq V]` 与 `[DecidableRel G.Adj]` 是 Lean 的实现条件，对有限图在经典逻辑下自动可得，不排除任何有限简单图，也不增加数学/物理前提。",
+        "statement_en": "The formalization reuses Mathlib's `SimpleGraph.Walk`, `SimpleGraph.adjMatrix`, and `Matrix.IsHermitian.eigenvalues`; `[DecidableEq V]` and `[DecidableRel G.Adj]` are Lean implementation requirements, classically automatic for finite graphs, and exclude no finite simple graph and add no mathematical or physical premise."
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_zh": "不需要任何物理假设、数值参数、单位换算、标准态或参考态；邻接矩阵元、途径计数、迹与本征值的量纲均为无量纲。",
+        "statement_en": "No physical assumptions, numerical parameters, unit conversions, standard states, or reference states are required; adjacency matrix entries, walk counts, traces, and eigenvalues are all dimensionless."
+      }
+    ],
+    "units_conventions_zh": "邻接矩阵元 $A_{uv}$ 无量纲；途径计数 $W_k$ 为无量纲计数；本征值 $\\lambda_r$ 与谱矩 $\\sum_r\\lambda_r^k$ 无量纲；迹 $\\operatorname{Tr}(A^k)$ 无量纲。形式化使用 Lean 的实数矩阵，不进行任何单位换算，也不涉及标准态或参考态。",
+    "units_conventions_en": "Adjacency matrix entries $A_{uv}$ are dimensionless; the walk count $W_k$ is a dimensionless count; eigenvalues $\\lambda_r$ and spectral moments $\\sum_r\\lambda_r^k$ are dimensionless; the trace $\\operatorname{Tr}(A^k)$ is dimensionless. The formalization uses Lean real matrices, performs no unit conversion, and involves no standard state or reference state.",
+    "model_parameters": [
+      {
+        "name": "V",
+        "type": "Type* with [Fintype V] [DecidableEq V]",
+        "constraint_zh": "有限顶点类型，$n=|V|$；相等可判定，在经典逻辑下对有限类型自动可得，不排除任何有限图。",
+        "constraint_en": "Finite vertex type with $n=|V|$; equality is decidable, which is classically automatic for finite types and excludes no finite graph."
+      },
+      {
+        "name": "G",
+        "type": "SimpleGraph V with [DecidableRel G.Adj]",
+        "constraint_zh": "无向简单图：邻接关系对称且无自环；无向、无权重；邻接可判定是 Lean 实现条件。",
+        "constraint_en": "Undirected simple graph: adjacency is symmetric and loopless; undirected and unweighted; decidable adjacency is a Lean implementation requirement."
+      },
+      {
+        "name": "A",
+        "type": "G.adjMatrix ℝ : Matrix V V ℝ",
+        "constraint_zh": "邻接矩阵 $A_{uv}=1$（$u\\sim v$）或 $0$（否则）；无量纲、实对称，从而 Hermitian。",
+        "constraint_en": "Adjacency matrix $A_{uv}=1$ if $u\\sim v$ and $0$ otherwise; dimensionless, real symmetric, hence Hermitian."
+      },
+      {
+        "name": "k",
+        "type": "ℕ with 0 < k",
+        "constraint_zh": "正整数长度；主定理显式限制为 $k>0$；辅助引理对任意 $k\\in\\mathbb{N}$ 成立。",
+        "constraint_en": "Positive integer length; the main theorem explicitly restricts to $k>0$, while the auxiliary lemmas hold for all $k\\in\\mathbb{N}$."
+      },
+      {
+        "name": "λ",
+        "type": "GRWALK.adjacencyEigenvalues G : V → ℝ",
+        "constraint_zh": "邻接矩阵的实本征值，按顶点集 $V$ 索引并按代数重数计数；恰为特征多项式在 $\\mathbb{R}$ 上的根多重集。",
+        "constraint_en": "Real eigenvalues of the adjacency matrix, indexed by `V` and counted with algebraic multiplicity; they are exactly the root multiset of the characteristic polynomial over $\\mathbb{R}$."
+      },
+      {
+        "name": "W_k",
+        "type": "GRWALK.totalClosedWalkCount G k : ℕ",
+        "constraint_zh": "长度 $k$ 闭途径总数，按顶点序列与明确起点计数；闭途径可重复顶点与边。",
+        "constraint_en": "Total number of length-$k$ closed walks counted as vertex sequences with an explicit starting vertex; closed walks may repeat vertices and edges."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理、一般谱引理、途径计数结果、谱矩结果与全部见证运行 `#print axioms` 审计。",
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem, the general spectral lemma, the walk-counting results, the spectral-moment result, and all witnesses."
+  },
+  "self_check": {
+    "commands": [
+      "./build.sh"
+    ],
+    "status": "passed",
+    "passed": true,
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Witness、Proofs、Theory），无 `sorry`/`admit`/自定义公理/`native_decide`/`unsafe`；`#print axioms` 显示主定理、一般谱引理、途径计数与谱矩结果及全部见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Witness, Proofs, Theory) with no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe`; `#print axioms` shows that the main theorem, the general spectral lemma, the walk-counting and spectral-moment results, and all witnesses depend only on `propext`, `Classical.choice`, and `Quot.sound`."
+  },
+  "agent_disclosure": {
+    "model_id": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2"
+  }
+}
