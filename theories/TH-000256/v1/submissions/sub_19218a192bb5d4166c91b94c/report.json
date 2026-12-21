@@ -1,0 +1,179 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "convention",
+      "description_zh": "卡片规定赋予数值时使用原子单位。Lean 的测度与函数是抽象数学对象，未把 bohr/hartree 编成依赖单位类型；本工件以共享 `QuantityConvention` 和接口文本记录长度 bohr、能量 hartree、核与密度 $\\mathrm{bohr}^{-3}$。这不改变任何数值等式。",
+      "description_en": "The card specifies atomic units when numerical values are assigned. Lean's measures and functions are abstract mathematical objects rather than dependently unit-typed values; the shared `QuantityConvention` and interface record lengths in bohr, energies in hartree, and kernel/density in $\\mathrm{bohr}^{-3}$. This changes no numerical identity.",
+      "affected_results": [
+        "RDM1.quantityConvention",
+        "RDM1.firstOrderReducedDensityMatrix_main"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "description_zh": "理论卡直接写出对偶基双正交关系。要在 Bochner 积分中从 `canonicalDual` 的有限和定义严格推出该关系，需要每对 $χ_ν^*χ_ρ$ 可积，以便使用 `integral_finsetSum`；同时保留线性无关基组对应的重叠矩阵行列式可逆条件。两个条件均显式出现在 `canonicalDual_reversed_pairing` 与 `canonicalDual_biorthogonal` 签名中，不影响无条件的主收缩恒等式。",
+      "description_en": "The Theory Card states the dual-basis biorthogonality relation directly. Deriving it from the finite-sum definition of `canonicalDual` in the Bochner integral requires integrability of every pairwise product $χ_ν^*χ_ρ$ for `integral_finsetSum`; the invertible-overlap determinant condition corresponding to linear independence is also retained. Both conditions occur explicitly in `canonicalDual_reversed_pairing` and `canonicalDual_biorthogonal` and do not affect the unconditional main contraction identity.",
+      "affected_results": [
+        "RDM1.canonicalDual_reversed_pairing",
+        "RDM1.canonicalDual_biorthogonal"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "RDM1.firstOrderReducedDensityMatrix_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`W : ElectronWavefunction μ n` 提供 $n+1$ 电子波函数的归一化与任意不同电子交换反对称性。",
+      "`S` 满足 `Sᴴ = S`；对积分定义的重叠矩阵，该前提由 `overlapMatrix_hermitian` 证明。",
+      "基组只需有限；主收缩恒等式不要求正交、完备或额外可积性。对偶关系另由带 G2 条件的 `canonicalDual_biorthogonal` 给出。",
+      "收缩等式是有限基组表示核的等式，不声称不完备基组逐点重构精确全空间核；不包含 $γ_2$ 或能量公式。"
+    ],
+    "assumptions_en": [
+      "`W : ElectronWavefunction μ n` supplies normalization and antisymmetry under exchange of distinct electrons for an $(n+1)$-electron wavefunction.",
+      "`S` satisfies `Sᴴ = S`; for the integral overlap matrix this premise is proved by `overlapMatrix_hermitian`.",
+      "The basis need only be finite; the main contraction identity requires neither orthogonality, completeness, nor extra integrability. The dual relation is separately supplied by `canonicalDual_biorthogonal` under G2.",
+      "The contraction equalities concern the finite-basis represented kernel and do not claim pointwise reconstruction of the exact full-space kernel by an incomplete basis; no $γ_2$ or energy formula is included."
+    ],
+    "summary_zh": "证明实空间一阶约化密度矩阵的对角等于实电子密度且密度逐点非负，归一化波函数给出 $∫ρ(r)dr=n+1$。对任意复厄米重叠矩阵，证明 $∑D_{μν}\\tildeχ^μ(r)\\tildeχ^{ν*}(r')=χ(r)(S^{-1}DS^{-1})χ(r')^*$，证明过程使用四重有限和重排与 $(S^{-1})^\\dagger=S^{-1}$，而非单纯定义展开；并证明 $S=1$ 时对偶基等于原基组、收缩化简为 $∑D_{μν}χ_μ(r)χ_ν(r')^*$。",
+    "summary_en": "Proves that the diagonal of the real-space first-order reduced density matrix equals the real electron density and is pointwise nonnegative, with normalized wavefunctions giving $∫ρ(r)dr=n+1$. For every complex Hermitian overlap matrix, proves $∑D_{μν}\\tildeχ^μ(r)\\tildeχ^{ν*}(r')=χ(r)(S^{-1}DS^{-1})χ(r')^*$ using fourfold finite-sum reindexing and $(S^{-1})^\\dagger=S^{-1}$, not mere definition unfolding; also proves that at $S=1$ the dual equals the primal basis and the contraction reduces to $∑D_{μν}χ_μ(r)χ_ν(r')^*$."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "设 $\\Psi$ 为归一化反对称的 $N$ 电子波函数，$γ_1(r,r')=N∫\\Psi^*(r',z)\\Psi(r,z)dz$。",
+      "card_statement_en": "Let $\\Psi$ be a normalized antisymmetric $N$-electron wavefunction and $γ_1(r,r')=N∫\\Psi^*(r',z)\\Psi(r,z)dz$.",
+      "lean_declaration": "`RDM1.ElectronWavefunction`, `RDM1.gamma1`, `RDM1.tailMeasure`",
+      "mapping_zh": "`ElectronWavefunction` 以 $N=n+1$、迭代归一化和交换变号字段实现前提；`gamma1` 的积分测度正是 `Fin n` 尾坐标乘积测度，复共轭位置与卡片一致。",
+      "mapping_en": "`ElectronWavefunction` implements the premises through $N=n+1$, iterated normalization, and exchange-sign fields; `gamma1` integrates over precisely the `Fin n` tail product measure, with conjugation in the card's position."
+    },
+    {
+      "card_statement_zh": "对角元为电子密度，且 $∫γ_1(r)dr=N$。",
+      "card_statement_en": "The diagonal is the electron density and $∫γ_1(r)dr=N$.",
+      "lean_declaration": "`RDM1.electronDensity`, `RDM1.gamma1_diagonal`, `RDM1.integral_electronDensity`, `RDM1.integral_gamma1_diagonal`",
+      "mapping_zh": "`electronDensity` 是实值范数平方积分；`gamma1_diagonal` 用 `Complex.conj_mul'` 和实值积分强制转换证明对角相等，`integral_electronDensity` 由归一化字段得到电子数。",
+      "mapping_en": "`electronDensity` is the real norm-square integral; `gamma1_diagonal` proves diagonal equality using `Complex.conj_mul'` and real-integral coercion, while `integral_electronDensity` derives the electron number from the normalization field."
+    },
+    {
+      "card_statement_zh": "一阶约化密度矩阵的定义不依赖基组。",
+      "card_statement_en": "The definition of the first-order reduced density matrix is basis independent.",
+      "lean_declaration": "`RDM1.gamma1`",
+      "mapping_zh": "`gamma1` 的参数只有测度、尾坐标数、波函数和两个位置变量，不含任何基组或重叠矩阵，因此基组无关性由接口类型直接保证。",
+      "mapping_en": "The arguments of `gamma1` comprise only the measure, tail size, wavefunction, and two position variables, with no basis or overlap matrix; basis independence is thus enforced directly by the interface type."
+    },
+    {
+      "card_statement_zh": "$S_{μν}=〈χ_μ|χ_ν〉$，$γ^{(1)}_{μν}=〈χ_μ|\\hatγ_1|χ_ν〉$，其中 $\\hatγ_1$ 是以 $γ_1$ 为核的积分算符。",
+      "card_statement_en": "$S_{μν}=〈χ_μ|χ_ν〉$ and $γ^{(1)}_{μν}=〈χ_μ|\\hatγ_1|χ_ν〉$, where $\\hatγ_1$ is the integral operator with kernel $γ_1$.",
+      "lean_declaration": "`RDM1.overlapMatrix`, `RDM1.kernelMatrix`, `RDM1.overlapMatrix_hermitian`",
+      "mapping_zh": "两个定义分别逐项对应重叠积分和先作用核积分算符再取内积的矩阵元；`overlapMatrix_hermitian` 证明复重叠矩阵的厄米性。",
+      "mapping_en": "The two definitions match respectively the overlap integral and matrix elements obtained by applying the kernel integral operator before taking the inner product; `overlapMatrix_hermitian` proves Hermitian symmetry of the complex overlap."
+    },
+    {
+      "card_statement_zh": "对偶基收缩等价于 $χ(r)(S^{-1}γ^{(1)}S^{-1})χ(r')^*$，无需基组正交或完备。",
+      "card_statement_en": "Dual-basis contraction is equivalent to $χ(r)(S^{-1}γ^{(1)}S^{-1})χ(r')^*$, without requiring an orthogonal or complete basis.",
+      "lean_declaration": "`RDM1.dualContraction_eq_inverseContraction`, `RDM1.dualContraction_expand`, `RDM1.sum4_swap`",
+      "mapping_zh": "`canonicalDual` 用 $S^{-1}$ 展开，`dualContraction_expand` 将收缩化为四重和，`sum4_swap` 重排指标，再由逆矩阵厄米性合并成 `inverseContraction`。定理签名没有正交或完备条件。",
+      "mapping_en": "`canonicalDual` expands through $S^{-1}$, `dualContraction_expand` produces a fourfold sum, `sum4_swap` reindexes it, and Hermitian symmetry of the inverse combines the result into `inverseContraction`. No orthogonality or completeness condition occurs in the theorem signature."
+    },
+    {
+      "card_statement_zh": "线性无关基组的对偶基满足 $〈\\tildeχ^μ|χ_ν〉=δ^μ_ν$。",
+      "card_statement_en": "For a linearly independent basis, the dual basis satisfies $〈\\tildeχ^μ|χ_ν〉=δ^μ_ν$.",
+      "lean_declaration": "`RDM1.canonicalDual_reversed_pairing`, `RDM1.canonicalDual_biorthogonal`",
+      "mapping_zh": "先证反向内积等于 $SS^{-1}=1$，再取复共轭得到卡片方向的双正交关系；积分与有限和交换及可逆性条件显式保留为 G2。",
+      "mapping_en": "First proves that the reversed pairing equals $SS^{-1}=1$, then takes complex conjugation to obtain the card's biorthogonality direction; integral-sum interchange and invertibility premises remain explicit as G2."
+    },
+    {
+      "card_statement_zh": "若基组正交归一，则 $S=1$、$\\tildeχ^μ=χ_μ$，收缩化简为原始基组双重和。",
+      "card_statement_en": "If the basis is orthonormal, then $S=1$ and $\\tildeχ^μ=χ_μ$, reducing contraction to the primal-basis double sum.",
+      "lean_declaration": "`RDM1.canonicalDual_one`, `RDM1.inverseContraction_one`, `RDM1.dualContraction_one`",
+      "mapping_zh": "三个定理分别证明对偶基化简、逆重叠收缩化简和对偶收缩化简，合并于主定理的最后两个结论。",
+      "mapping_en": "These theorems respectively prove simplification of the dual basis, inverse-overlap contraction, and dual contraction; the last two conclusions of the main theorem bundle the reduction."
+    },
+    {
+      "card_statement_zh": "不完备基组只影响有限基组 1-RDM 相对精确全空间 1-RDM 的精度；线性相关时需伪逆或删除冗余函数。",
+      "card_statement_en": "An incomplete basis affects only the accuracy of the finite-basis 1-RDM relative to the exact full-space 1-RDM; a linearly dependent basis requires a pseudoinverse or removal of redundant functions.",
+      "lean_declaration": "`RDM1.dualContraction`, `RDM1.inverseContraction`, `RDM1.dualContraction_eq_inverseContraction`",
+      "mapping_zh": "两个 `Contraction` 定义只构造有限基组表示核，主定理不把它无条件等同于 `gamma1`；普通逆仅用于可逆重叠矩阵，未对奇异重叠矩阵声称普通逆公式。",
+      "mapping_en": "The two `Contraction` definitions construct only a finite-basis represented kernel, and the main theorem does not unconditionally identify it with `gamma1`; the ordinary inverse is used only for invertible overlap, with no ordinary-inverse claim for singular overlap."
+    },
+    {
+      "card_statement_zh": "自旋被忽略，可将自旋并入坐标；本定义不包含 $γ_2$ 的二粒子关联信息；数值采用 bohr 与 hartree。",
+      "card_statement_en": "Spin is suppressed and may be included in the coordinates; this definition does not contain the two-particle correlation information of $γ_2$; numerical units are bohr and hartree.",
+      "lean_declaration": "`RDM1.ElectronWavefunction`, `RDM1.quantityConvention`",
+      "mapping_zh": "抽象坐标 `R` 可直接替换为位置-自旋坐标；代码中没有 $γ_2$ 或能量定义，`quantityConvention` 复用 kernel 记录原子单位。",
+      "mapping_en": "The abstract coordinate `R` can be instantiated by a position-spin coordinate; no $γ_2$ or energy definition occurs in the code, and `quantityConvention` reuses the kernel to record atomic units."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "RDM1.unit_normalization_witness",
+      "kind": "concrete_normalized_wavefunction_and_electron_number",
+      "detail_zh": "构造 `Unit` 上 Dirac 测度的单电子波函数，直接证明归一化字段与反对称性可 inhabitation，并得到对角密度和密度总积分都严格等于 $1$。这验证了主定理波函数前提非空且电子数结论不是零值退化。",
+      "detail_en": "Constructs a one-electron wavefunction on `Unit` with Dirac measure, proves its normalization and antisymmetry fields, and obtains both diagonal density and total density integral exactly equal to $1$. This verifies that the wavefunction premises are inhabited and the electron-number conclusion is not a zero-value degeneration."
+    },
+    {
+      "check": "RDM1.unit_electronDensity",
+      "kind": "nonzero_diagonal_density_evaluation",
+      "detail_zh": "对同一单电子见证独立计算 `electronDensity` 为 $1$，而不是仅调用总积分定理，从而检查实值对角定义和复共轭-范数对应在具体模型中一致。",
+      "detail_en": "Independently evaluates `electronDensity` as $1$ for the same one-electron witness rather than merely invoking the total-integral theorem, checking that the real diagonal definition and conjugate-norm correspondence agree in a concrete model."
+    },
+    {
+      "check": "RDM1.nonorthonormal_basis_witness",
+      "kind": "nonorthonormal_inverse_overlap_exact_factor",
+      "detail_zh": "在一维复矩阵例中取 $S=[2]$、$D=[4]$，先证明 $S^{-1}=[1/2]$，再计算对偶收缩与逆重叠收缩都等于 $1$。这里 $S\\ne1$，所以见证了非正交情形下 $S^{-1}DS^{-1}$ 因子的实质作用。",
+      "detail_en": "Takes $S=[2]$ and $D=[4]$ in a one-dimensional complex matrix example, proves $S^{-1}=[1/2]$, and evaluates both dual and inverse-overlap contractions as $1$. Since $S\\ne1$, this witnesses the substantive role of the $S^{-1}DS^{-1}$ factor away from the orthonormal case."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "KG-RDM1-REAL-SPACE",
+      "concept_zh": "实空间多电子波函数、一阶约化密度核、积分算符矩阵元和非正交对偶基收缩的共享接口。",
+      "concept_en": "A shared interface for real-space many-electron wavefunctions, first-order reduced density kernels, integral-operator matrix elements, and nonorthogonal dual-basis contractions.",
+      "signature": "ElectronWavefunction (μ : Measure R) (n : ℕ); gamma1 (μ : Measure R) (n : ℕ) (Ψ : R → (Fin n → R) → ℂ) (r r' : R) : ℂ; kernelMatrix (μ : Measure R) (K : R → R → ℂ) (χ : ι → R → ℂ) : Matrix ι ι ℂ; canonicalDual (S : Matrix ι ι ℂ) (χ : ι → R → ℂ) : ι → R → ℂ",
+      "status": "open"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision_zh": "使用 $N=n+1$ 而不是任意自然数 $N$ 加 `N-1` 截断减法，保证尾坐标类型始终为 `Fin n`，并使 $N\\geq1$ 由类型直接表达。反对称性在重组后的 `Fin (n+1)` 波函数上陈述，归一化采用与 `gamma1` 相同的尾积分。",
+      "decision_en": "Uses $N=n+1$ rather than an arbitrary natural `N` with truncated `N-1`, keeping the tail type exactly `Fin n` and enforcing $N\\geq1$ at the type level. Antisymmetry is stated on the reassembled `Fin (n+1)` wavefunction, while normalization uses the same tail integral as `gamma1`."
+    },
+    {
+      "decision_zh": "电子密度直接定义为实值范数平方积分，而非复核的实部；`gamma1_diagonal` 证明二者在复数强制转换下相等。这使非负性和电子数积分无需额外复分析。",
+      "decision_en": "Defines electron density directly as the real norm-square integral rather than as the real part of the complex kernel; `gamma1_diagonal` proves their equality under complex coercion. This makes nonnegativity and electron-number integration independent of additional complex analysis."
+    },
+    {
+      "decision_zh": "对偶基采用原始基组张成空间内的典范 $S^{-1}$ 展开。复内积下一般恒等式先涉及 $S^{-1}DS^{-1\\dagger}$，再由重叠矩阵厄米性化为卡片的 $S^{-1}DS^{-1}$；本工件没有错误地要求实对称重叠矩阵。",
+      "decision_en": "Uses the canonical $S^{-1}$ expansion of the dual basis inside the span of the primal basis. For complex inner products the general identity first involves $S^{-1}DS^{-1\\dagger}$ and then reduces to the card's $S^{-1}DS^{-1}$ by Hermitian overlap; no erroneous restriction to real symmetric overlap is imposed."
+    },
+    {
+      "decision_zh": "严格区分 `dualContraction`/`inverseContraction` 给出的有限基组表示核与 `gamma1` 给出的精确全空间核。没有额外支撑或完备性前提时，不证明二者逐点相等；这与卡片关于不完备性只影响精度的范围说明一致。",
+      "decision_en": "Strictly distinguishes the finite-basis represented kernel given by `dualContraction`/`inverseContraction` from the exact full-space kernel `gamma1`. Without additional support or completeness premises, no pointwise equality is proved; this matches the card's scope statement that incompleteness affects accuracy."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "采用原子单位：长度数值为 bohr，若赋予能量数值则为 hartree。波函数、核与密度按 $\\mathrm{bohr}^{-3N/2}$ 和 $\\mathrm{bohr}^{-3}$ 解释，$N$ 为无量纲电子数。`quantityConvention` 是共享 kernel 的字符串级约定记录，不声称 Lean 类型层执行量纲检查。",
+    "units_conventions_en": "Atomic units are used: numerical lengths are in bohr and energies, if assigned, in hartree. Wavefunctions, kernels, and densities are interpreted with dimensions $\\mathrm{bohr}^{-3N/2}$ and $\\mathrm{bohr}^{-3}$ respectively, while $N$ is a dimensionless electron count. `quantityConvention` is a shared-kernel string-level convention record and does not claim type-level dimensional checking in Lean."
+  },
+  "limitations": [
+    {
+      "description_zh": "未形式化二阶约化密度矩阵 $γ_2$、由 $γ_1,γ_2$ 计算精确电子能量的公式或任何 Hamiltonian；这些在卡片中只作为背景和非自足性说明出现。",
+      "description_en": "The second-order reduced density matrix $γ_2$, the exact electronic-energy formula using $γ_1,γ_2$, and Hamiltonians are not formalized; they occur only as background and a non-self-sufficiency remark in the card."
+    },
+    {
+      "description_zh": "未证明任意有限基组表示核对精确全空间核的误差界，也未构造伪逆；线性相关情形仅按卡片范围说明排除在普通逆公式之外。",
+      "description_en": "No error bound between an arbitrary finite-basis represented kernel and the exact full-space kernel is proved, and no pseudoinverse is constructed; the linearly dependent case is excluded from the ordinary-inverse formula as stated in the scope."
+    },
+    {
+      "description_zh": "非空见证使用离散测度而非三维连续分子波函数；它验证的是一般数学接口与定理前提，不提供具体化学体系的数值结果。",
+      "description_en": "The non-vacuity witnesses use discrete measures rather than a three-dimensional continuous molecular wavefunction; they validate the general mathematical interface and premises, not numerical results for a specific chemical system."
+    },
+    {
+      "description_zh": "归一化与收缩结论不需要波函数反对称性这一证明步骤，但反对称性仍按理论卡保留为 `ElectronWavefunction` 的显式字段，没有从模型中删除。",
+      "description_en": "Antisymmetry is not a proof step needed for the marginal normalization and contraction identities, but it remains an explicit field of `ElectronWavefunction` as required by the Theory Card and has not been removed from the model."
+    }
+  ]
+}
