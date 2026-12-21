@@ -1,0 +1,762 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound` are used; `sorry`, `admit`, custom axioms, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem, key auxiliary theorems, and nontriviality witnesses.",
+    "policy_zh": "仅使用 Lean 标准三公理 `propext`、`Classical.choice`、`Quot.sound`；禁用 `sorry`、`admit`、自定义公理、`native_decide` 与 `unsafe`。已对主定理、关键辅助定理和非平凡性见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "CFT.octahedralPotential_apply",
+      "CFT.t2gIncl_injective",
+      "CFT.egIncl_injective",
+      "CFT.mem_T2g_iff",
+      "CFT.mem_Eg_iff",
+      "CFT.mem_T2g",
+      "CFT.mem_Eg",
+      "CFT.octahedralPotential_mem_T2g",
+      "CFT.octahedralPotential_mem_Eg",
+      "CFT.finrank_T2g",
+      "CFT.finrank_Eg",
+      "CFT.card_DOrbital",
+      "CFT.orbitalSpace_finrank",
+      "CFT.isCompl_T2g_Eg",
+      "CFT.trace_eq_of_isCompl_eigenspaces",
+      "CFT.octahedralPotential_trace_via_eigenspaces",
+      "CFT.sphericalFieldPotential_trace",
+      "CFT.barycenterRule_iff_barycenterEnergy",
+      "CFT.weighted_shift_sum_zero",
+      "CFT.t2g_shift_relative",
+      "CFT.eg_shift_relative",
+      "CFT.splittingParameter_pos_iff",
+      "CFT.barycenterEnergy_eq_trace_div",
+      "CFT.shifts_and_order_of_barycenterRule",
+      "CFT.witness_splittingParameter",
+      "CFT.witnessDelta_pos",
+      "CFT.witness_barycenterRule",
+      "CFT.witness_trace",
+      "CFT.witness2_splittingParameter",
+      "CFT.witness2Delta_pos",
+      "CFT.witness2_barycenterRule",
+      "CFT.witness2_trace",
+      "CFT.witnessT2gVector_ne_zero",
+      "CFT.witnessEgVector_ne_zero",
+      "CFT.witness_t2g_vector",
+      "CFT.witness_eg_vector",
+      "CFT.witness_t2g_vector_eigenvalue",
+      "CFT.witness_eg_vector_eigenvalue"
+    ],
+    "definitions": [
+      "CFT.DOrbital",
+      "CFT.instFintypeDOrbital",
+      "CFT.OrbitalSpace",
+      "CFT.orbitalBasis",
+      "CFT.t2gIncl",
+      "CFT.egIncl",
+      "CFT.T2g",
+      "CFT.Eg",
+      "CFT.octahedralPotential",
+      "CFT.sphericalFieldPotential",
+      "CFT.splittingParameter",
+      "CFT.barycenterEnergy",
+      "CFT.barycenterRule",
+      "CFT.energyConvention",
+      "CFT.witnessEpsT",
+      "CFT.witnessEpsE",
+      "CFT.witnessEpsB",
+      "CFT.witness2EpsT",
+      "CFT.witness2EpsE",
+      "CFT.witness2EpsB",
+      "CFT.witnessT2gVector",
+      "CFT.witnessEgVector"
+    ],
+    "main_theorems": [
+      "CFT.main_barycenter_splitting",
+      "CFT.main_barycenter_splitting_general",
+      "CFT.barycenterRule_iff_shifts",
+      "CFT.barycenterRule_iff_trace",
+      "CFT.octahedralPotential_spectral_structure",
+      "CFT.octahedralPotential_trace",
+      "CFT.octahedralPotential_eq_t2g",
+      "CFT.octahedralPotential_eq_eg",
+      "CFT.T2g_eq_span",
+      "CFT.Eg_eq_span"
+    ],
+    "nontriviality_checks": [
+      "CFT.witness_main_instance",
+      "CFT.witness2_main_instance",
+      "CFT.witness_t2g_vector",
+      "CFT.witness_eg_vector",
+      "CFT.witnessT2gVector_ne_zero",
+      "CFT.witnessEgVector_ne_zero",
+      "CFT.witness_barycenterRule",
+      "CFT.witness2_barycenterRule"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The five real d orbitals are labeled `d_xy`, `d_xz`, `d_yz`, `d_{z²}`, and `d_{x²−y²}`; `T_{2g}` is the span of the first three (dimension 3) and `E_g` is the span of the last two (dimension 2).",
+        "statement_zh": "五个实 d 轨道记作 `d_xy`、`d_xz`、`d_yz`、`d_{z²}`、`d_{x²−y²}`；`T_{2g}` 是前三个轨道的张成（维数 3），`E_g` 是后两个轨道的张成（维数 2）。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "`V_o` is the spin-independent electrostatic potential of six equal negative point charges on the positive and negative coordinate axes in ideal O_h geometry; octahedral symmetry gives two invariant eigenspaces satisfying `V_o|_{T_{2g}} = ε_t I_3` and `V_o|_{E_g} = ε_e I_2`.",
+        "statement_zh": "`V_o` 是理想 O_h 几何中六个等量负点电荷在坐标轴正负方向产生的自旋无关静电势；八面体对称性给出两个不变本征子空间，满足 `V_o|_{T_{2g}} = ε_t I_3` 与 `V_o|_{E_g} = ε_e I_2`。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "`ε_b` is the common energy of the five d orbitals in the sphericalized field of the same total ligand charge.",
+        "statement_zh": "`ε_b` 是相同总配体电荷的球对称化场中五个 d 轨道的共同能量。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "Degeneracy-weighted barycenter conservation is formalized as the trace condition `tr(V_o) = 5 ε_b`; the main theorem takes this condition as an explicit hypothesis. The card states the barycenter rule but does not derive the trace identity from the multipole expansion or point-charge integrals, so the artifact records it as an explicit model premise.",
+        "statement_zh": "简并度加权的重心守恒以迹条件 `tr(V_o) = 5 ε_b` 形式化；主定理以该条件为显式假设。理论卡陈述了重心规则，但没有从六个点电荷的多极展开或点电荷积分给出迹恒等式的推导，因此本工件把它登记为显式模型前提。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "`Δ_o = ε_e − ε_t > 0`; all energies are in J.",
+        "statement_zh": "`Δ_o = ε_e − ε_t > 0`；所有能量以 J 为单位。"
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_en": "The model is one-electron, without spin–orbit coupling, ideal-octahedral, and point-charge electrostatic; it does not determine many-electron term energies, high-spin or low-spin occupation, covalency, or distorted and tetrahedral complexes.",
+        "statement_zh": "模型是单电子、无自旋轨道耦合、理想八面体、点电荷静电模型；它不决定多电子谱项能量、高自旋或低自旋占据、共价性，也不处理畸变配合物和四面体配合物。"
+      },
+      {
+        "id": "A7",
+        "source": "gap",
+        "statement_en": "The artifact does not introduce a radial d-orbital wavefunction, ligand distance, point-charge magnitude, or explicit point-charge Coulomb integrals; the action of the octahedral potential on the five-dimensional d-orbital space is characterized directly by its scalar eigenvalues on `T_{2g}` and `E_g`. This abstraction is an explicit modeling choice.",
+        "statement_zh": "本工件没有引入径向 d 轨道波函数、配体距离、点电荷电量或显式点电荷库仑积分；八面体势在五维 d 轨道空间上的作用直接由其在 `T_{2g}`、`E_g` 上的标量本征值刻画。该抽象化是显式模型选择。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CFT.DOrbital",
+        "role_en": "Index type of the five real d orbitals: `d_xy`, `d_xz`, `d_yz`, `d_{z²}`, and `d_{x²−y²}`; the first three span `T_{2g}` and the last two span `E_g`.",
+        "role_zh": "五个实 d 轨道的索引类型：`d_xy`、`d_xz`、`d_yz`、`d_{z²}`、`d_{x²−y²}`；前三者张成 `T_{2g}`，后两者张成 `E_g`。",
+        "signature": "inductive CFT.DOrbital : Type := dxy | dxz | dyz | dz2 | dx2y2",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CFT.instFintypeDOrbital",
+        "role_en": "Explicit finite enumeration of the five d orbitals, used for the matrix trace and dimension computations.",
+        "role_zh": "五个 d 轨道的显式有限枚举，供矩阵迹和维数计算使用。",
+        "signature": "Fintype CFT.DOrbital",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CFT.OrbitalSpace",
+        "role_en": "The five-dimensional real coefficient space of the five real d orbitals; a one-electron d-orbital state is a real vector in this space.",
+        "role_zh": "五个实 d 轨道的五维实系数空间；一个单电子 d 轨道态是该空间中的一个实向量。",
+        "signature": "Type := CFT.DOrbital → ℝ",
+        "units_en": "Orbital coefficients are unitless; energies are operator eigenvalues in J.",
+        "units_zh": "轨道系数无单位；能量由算符本征值以 J 给出。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CFT.orbitalBasis",
+        "role_en": "Standard basis vector of a single d orbital, used to express `T_{2g}` and `E_g` as `Submodule.span`.",
+        "role_zh": "单个 d 轨道的标准基向量，用于把 `T_{2g}`、`E_g` 写成 `Submodule.span`。",
+        "signature": "(o : CFT.DOrbital) : CFT.OrbitalSpace",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CFT.t2gIncl",
+        "role_en": "Inclusion of the three `T_{2g}` orbital coefficients into the five-dimensional d-orbital space; its range is defined as `CFT.T2g`.",
+        "role_zh": "从三个 `T_{2g}` 轨道系数到五维 d 轨道空间的包含映射；其值域定义为 `CFT.T2g`。",
+        "signature": "(Fin 3 → ℝ) →ₗ[ℝ] CFT.OrbitalSpace",
+        "units_en": "Coefficients are unitless.",
+        "units_zh": "系数无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CFT.egIncl",
+        "role_en": "Inclusion of the two `E_g` orbital coefficients into the five-dimensional d-orbital space; its range is defined as `CFT.Eg`.",
+        "role_zh": "从两个 `E_g` 轨道系数到五维 d 轨道空间的包含映射；其值域定义为 `CFT.Eg`。",
+        "signature": "(Fin 2 → ℝ) →ₗ[ℝ] CFT.OrbitalSpace",
+        "units_en": "Coefficients are unitless.",
+        "units_zh": "系数无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CFT.T2g",
+        "role_en": "The range of `t2gIncl`, equal to `span{d_xy, d_xz, d_yz}`; its dimension is 3 (see `CFT.T2g_eq_span` and `CFT.finrank_T2g`).",
+        "role_zh": "`t2gIncl` 的值域，等于 `span{d_xy, d_xz, d_yz}`；维数为 3（见 `CFT.T2g_eq_span` 与 `CFT.finrank_T2g`）。",
+        "signature": "Submodule ℝ CFT.OrbitalSpace",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "CFT.Eg",
+        "role_en": "The range of `egIncl`, equal to `span{d_{z²}, d_{x²−y²}}`; its dimension is 2 (see `CFT.Eg_eq_span` and `CFT.finrank_Eg`).",
+        "role_zh": "`egIncl` 的值域，等于 `span{d_{z²}, d_{x²−y²}}`；维数为 2（见 `CFT.Eg_eq_span` 与 `CFT.finrank_Eg`）。",
+        "signature": "Submodule ℝ CFT.OrbitalSpace",
+        "units_en": "Unitless.",
+        "units_zh": "无单位。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A7"
+        ],
+        "name": "CFT.octahedralPotential",
+        "role_en": "The octahedral ligand-field potential operator, acting as the scalar `ε_t` on `T_{2g}` and as the scalar `ε_e` on `E_g`; this is the explicit model for the card's `V_o|_{T_{2g}} = ε_t I_3` and `V_o|_{E_g} = ε_e I_2`.",
+        "role_zh": "八面体配体场势算符，在 `T_{2g}` 上为标量 `ε_t`，在 `E_g` 上为标量 `ε_e`；这是理论卡中 `V_o|_{T_{2g}} = ε_t I_3`、`V_o|_{E_g} = ε_e I_2` 的显式模型。",
+        "signature": "(ε_t ε_e : ℝ) : CFT.OrbitalSpace →ₗ[ℝ] CFT.OrbitalSpace",
+        "units_en": "Eigenvalues `ε_t` and `ε_e` are in J.",
+        "units_zh": "本征值 `ε_t`、`ε_e` 以 J 为单位。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A6"
+        ],
+        "name": "CFT.sphericalFieldPotential",
+        "role_en": "The sphericalized-field potential `ε_b • id`; all five d orbitals have common energy `ε_b`, and its trace is `5 ε_b` (see `CFT.sphericalFieldPotential_trace`).",
+        "role_zh": "球对称化场势 `ε_b • id`，五个 d 轨道共同能量为 `ε_b`；其迹为 `5 ε_b`（见 `CFT.sphericalFieldPotential_trace`）。",
+        "signature": "(ε_b : ℝ) : CFT.OrbitalSpace →ₗ[ℝ] CFT.OrbitalSpace",
+        "units_en": "`ε_b` is in J.",
+        "units_zh": "`ε_b` 以 J 为单位。"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "name": "CFT.splittingParameter",
+        "role_en": "The octahedral splitting parameter `Δ_o = ε_e − ε_t`.",
+        "role_zh": "八面体劈裂参数 `Δ_o = ε_e − ε_t`。",
+        "signature": "(ε_t ε_e : ℝ) : ℝ",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "name": "CFT.barycenterEnergy",
+        "role_en": "The degeneracy-weighted barycenter value `(3 ε_t + 2 ε_e) / 5`.",
+        "role_zh": "简并度加权的能级重心值 `(3 ε_t + 2 ε_e) / 5`。",
+        "signature": "(ε_t ε_e : ℝ) : ℝ",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "name": "CFT.barycenterRule",
+        "role_en": "The barycenter rule `3 ε_t + 2 ε_e = 5 ε_b`.",
+        "role_zh": "重心规则 `3 ε_t + 2 ε_e = 5 ε_b`。",
+        "signature": "(ε_t ε_e ε_b : ℝ) : Prop",
+        "units_en": "All terms are in J; the coefficients are dimensionless.",
+        "units_zh": "方程各项以 J 为单位，系数无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A5",
+          "A6"
+        ],
+        "name": "CFT.energyConvention",
+        "role_en": "Records the energy unit J and the reference convention using the shared kernel type `QuantityConvention`.",
+        "role_zh": "用共享 kernel 类型 `QuantityConvention` 记录能量单位 J 与参考约定。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "All energies are in J; no thermodynamic standard state is used.",
+        "units_zh": "所有能量以 J 为单位；不使用热力学标准态。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "CFT.witnessEpsT",
+        "role_en": "Witness `T_{2g}` energy `ε_t = -2/5`.",
+        "role_zh": "见证 `T_{2g}` 能级 `ε_t = -2/5`。",
+        "signature": "ℝ",
+        "units_en": "J (numerical witness, not data for a specific complex).",
+        "units_zh": "J（数值见证，不是具体配合物数据）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "CFT.witnessEpsE",
+        "role_en": "Witness `E_g` energy `ε_e = 3/5`.",
+        "role_zh": "见证 `E_g` 能级 `ε_e = 3/5`。",
+        "signature": "ℝ",
+        "units_en": "J (numerical witness).",
+        "units_zh": "J（数值见证）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "CFT.witnessEpsB",
+        "role_en": "Witness barycenter energy `ε_b = 0`.",
+        "role_zh": "见证重心能量 `ε_b = 0`。",
+        "signature": "ℝ",
+        "units_en": "J (numerical witness).",
+        "units_zh": "J（数值见证）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "CFT.witness2EpsT",
+        "role_en": "Second-witness `T_{2g}` energy `ε_t = 7`.",
+        "role_zh": "第二个见证的 `T_{2g}` 能级 `ε_t = 7`。",
+        "signature": "ℝ",
+        "units_en": "J (numerical witness).",
+        "units_zh": "J（数值见证）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "CFT.witness2EpsE",
+        "role_en": "Second-witness `E_g` energy `ε_e = 12`.",
+        "role_zh": "第二个见证的 `E_g` 能级 `ε_e = 12`。",
+        "signature": "ℝ",
+        "units_en": "J (numerical witness).",
+        "units_zh": "J（数值见证）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "CFT.witness2EpsB",
+        "role_en": "Second-witness barycenter energy `ε_b = 9`.",
+        "role_zh": "第二个见证的重心能量 `ε_b = 9`。",
+        "signature": "ℝ",
+        "units_en": "J (numerical witness).",
+        "units_zh": "J（数值见证）。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "CFT.witnessT2gVector",
+        "role_en": "The nonzero witness vector `d_xy + 2 d_xz − d_yz` in `T_{2g}`.",
+        "role_zh": "`T_{2g}` 中的非零见证向量 `d_xy + 2 d_xz − d_yz`。",
+        "signature": "CFT.OrbitalSpace",
+        "units_en": "Unitless; only an eigenspace check.",
+        "units_zh": "无单位，仅用于本征作用检查。"
+      },
+      {
+        "assumption_ids": [],
+        "name": "CFT.witnessEgVector",
+        "role_en": "The nonzero witness vector `d_{z²} + 2 d_{x²−y²}` in `E_g`.",
+        "role_zh": "`E_g` 中的非零见证向量 `d_{z²} + 2 d_{x²−y²}`。",
+        "signature": "CFT.OrbitalSpace",
+        "units_en": "Unitless; only an eigenspace check.",
+        "units_zh": "无单位，仅用于本征作用检查。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7"
+        ],
+        "explicit_assumptions_en": [
+          "`ε_t, ε_e, ε_b : ℝ` are energies on the same additive scale (J).",
+          "`hΔ : 0 < CFT.splittingParameter ε_t ε_e`, i.e. `Δ_o = ε_e − ε_t > 0`.",
+          "`h_trace : tr(CFT.octahedralPotential ε_t ε_e) = 5 ε_b`, the trace form of degeneracy-weighted barycenter conservation.",
+          "`CFT.octahedralPotential ε_t ε_e` acts as the scalar `ε_t` on the 3-dimensional `CFT.T2g` and as the scalar `ε_e` on the 2-dimensional `CFT.Eg`; these subspaces are the spans of the five real d orbitals and form a direct-sum decomposition.",
+          "The model is one-electron, spin-independent, ideal-octahedral point-charge, without spin–orbit coupling (see `A6`)."
+        ],
+        "explicit_assumptions_zh": [
+          "`ε_t, ε_e, ε_b : ℝ` 是同一加性尺度上的能量（J）。",
+          "`hΔ : 0 < CFT.splittingParameter ε_t ε_e`，即 `Δ_o = ε_e − ε_t > 0`。",
+          "`h_trace : tr(CFT.octahedralPotential ε_t ε_e) = 5 ε_b`，即简并度加权重心守恒的迹形式。",
+          "`CFT.octahedralPotential ε_t ε_e` 在 3 维 `CFT.T2g` 和 2 维 `CFT.Eg` 上分别为标量 `ε_t`、`ε_e`；这两个子空间是五个实 d 轨道的张成并构成直和分解。",
+          "模型为单电子、自旋无关、理想八面体点电荷模型，无自旋轨道耦合（见 `A6`）。"
+        ],
+        "name": "CFT.main_barycenter_splitting",
+        "proof_type_en": "Theorem: in the five-dimensional real d-orbital model, if `Δ_o > 0` and the octahedral potential satisfies the trace condition `tr(V_o) = 5 ε_b`, then `CFT.octahedralPotential_trace` first gives `3 ε_t + 2 ε_e = 5 ε_b` and linear arithmetic yields `ε_t = ε_b − (2/5) Δ_o`, `ε_e = ε_b + (3/5) Δ_o`, and the ordering `ε_t < ε_b < ε_e`.",
+        "proof_type_zh": "定理：在五维实 d 轨道模型中，若 `Δ_o > 0` 且八面体势满足迹条件 `tr(V_o) = 5 ε_b`，则 `CFT.octahedralPotential_trace` 先用迹恒等式给出 `3 ε_t + 2 ε_e = 5 ε_b`，再由线性算术得到 `ε_t = ε_b − (2/5) Δ_o`、`ε_e = ε_b + (3/5) Δ_o` 以及能级次序 `ε_t < ε_b < ε_e`。",
+        "relation_relevant": true,
+        "signature": "(ε_t ε_e ε_b : ℝ) (hΔ : 0 < CFT.splittingParameter ε_t ε_e) (h_trace : (LinearMap.trace ℝ CFT.OrbitalSpace) (CFT.octahedralPotential ε_t ε_e) = 5 * ε_b) : ε_t = ε_b - 2 / 5 * CFT.splittingParameter ε_t ε_e ∧ ε_e = ε_b + 3 / 5 * CFT.splittingParameter ε_t ε_e ∧ CFT.barycenterRule ε_t ε_e ε_b ∧ ε_t < ε_b ∧ ε_b < ε_e"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`T` and `E` are complementary subspaces of `V` of dimensions 3 and 2.",
+          "`A` acts as the scalar `ε_t` on `T` and as the scalar `ε_e` on `E`.",
+          "`hΔ : 0 < CFT.splittingParameter ε_t ε_e` and `tr(A) = 5 ε_b`.",
+          "`V` is a finite-dimensional real vector space; all energies are in J."
+        ],
+        "explicit_assumptions_zh": [
+          "`T` 与 `E` 是 `V` 的互补子空间，维数分别为 3 和 2。",
+          "`A` 在 `T` 上为标量 `ε_t`，在 `E` 上为标量 `ε_e`。",
+          "`hΔ : 0 < CFT.splittingParameter ε_t ε_e` 且 `tr(A) = 5 ε_b`。",
+          "`V` 是有限维实向量空间；所有能量以 J 为单位。"
+        ],
+        "name": "CFT.main_barycenter_splitting_general",
+        "proof_type_en": "Theorem: for any finite-dimensional real vector space with a direct-sum decomposition into a 3-dimensional subspace `T` and a 2-dimensional subspace `E`, if a linear operator acts as the scalar `ε_t` on `T` and `ε_e` on `E`, and `Δ_o > 0`, `tr(A) = 5 ε_b`, then `CFT.trace_eq_of_isCompl_eigenspaces` gives `tr(A) = 3 ε_t + 2 ε_e`, from which the barycenter rule, the shift formulas, and the ordering follow.",
+        "proof_type_zh": "定理：对任意有限维实向量空间及其 3 维/2 维直和分解，若线性算符在两个子空间上分别以 `ε_t`、`ε_e` 为标量，且 `Δ_o > 0`、`tr(A) = 5 ε_b`，则 `CFT.trace_eq_of_isCompl_eigenspaces` 给出 `tr(A) = 3 ε_t + 2 ε_e`，从而重心规则、位移公式与能级次序全部成立。",
+        "relation_relevant": true,
+        "signature": "{V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] (T E : Submodule ℝ V) (hcompl : IsCompl T E) (hT : Module.finrank ℝ T = 3) (hE : Module.finrank ℝ E = 2) (A : V →ₗ[ℝ] V) (ε_t ε_e ε_b : ℝ) (hT_eig : ∀ x ∈ T, A x = ε_t • x) (hE_eig : ∀ y ∈ E, A y = ε_e • y) (hΔ : 0 < CFT.splittingParameter ε_t ε_e) (h_trace : (LinearMap.trace ℝ V) A = 5 * ε_b) : ε_t = ε_b - 2 / 5 * CFT.splittingParameter ε_t ε_e ∧ ε_e = ε_b + 3 / 5 * CFT.splittingParameter ε_t ε_e ∧ CFT.barycenterRule ε_t ε_e ε_b ∧ ε_t < ε_b ∧ ε_b < ε_e"
+      },
+      {
+        "assumption_ids": [
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`Δ_o = CFT.splittingParameter ε_t ε_e = ε_e − ε_t`; no additional assumptions.",
+          "Energies are in J."
+        ],
+        "explicit_assumptions_zh": [
+          "`Δ_o = CFT.splittingParameter ε_t ε_e = ε_e − ε_t`；无额外假设。",
+          "能量以 J 为单位。"
+        ],
+        "name": "CFT.barycenterRule_iff_shifts",
+        "proof_type_en": "Theorem: the barycenter equation `3 ε_t + 2 ε_e = 5 ε_b` is equivalent to the two shift formulas; after unfolding `CFT.splittingParameter`, both directions are linear arithmetic.",
+        "proof_type_zh": "定理：重心方程 `3 ε_t + 2 ε_e = 5 ε_b` 与两条位移公式等价；证明展开 `CFT.splittingParameter` 后分别用线性算术。",
+        "relation_relevant": true,
+        "signature": "(ε_t ε_e ε_b : ℝ) : CFT.barycenterRule ε_t ε_e ε_b ↔ (ε_t = ε_b - 2 / 5 * CFT.splittingParameter ε_t ε_e ∧ ε_e = ε_b + 3 / 5 * CFT.splittingParameter ε_t ε_e)"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`CFT.octahedralPotential` acts as the scalar `ε_t` on `CFT.T2g` and as the scalar `ε_e` on `CFT.Eg`, with dimensions 3 and 2.",
+          "`ε_b` is the common sphericalized-field energy (`CFT.sphericalFieldPotential ε_b` has trace `5 ε_b`)."
+        ],
+        "explicit_assumptions_zh": [
+          "`CFT.octahedralPotential` 在 `CFT.T2g`、`CFT.Eg` 上分别为标量 `ε_t`、`ε_e`，且二者维数为 3、2。",
+          "`ε_b` 是球对称化场的共同能量（`CFT.sphericalFieldPotential ε_b` 的迹为 `5 ε_b`）。"
+        ],
+        "name": "CFT.barycenterRule_iff_trace",
+        "proof_type_en": "Theorem: the barycenter equation is equivalent to the trace condition `tr(V_o) = 5 ε_b`, because `CFT.octahedralPotential_trace` gives `tr(V_o) = 3 ε_t + 2 ε_e`.",
+        "proof_type_zh": "定理：重心方程等价于迹条件 `tr(V_o) = 5 ε_b`；这是因为 `CFT.octahedralPotential_trace` 给出 `tr(V_o) = 3 ε_t + 2 ε_e`。",
+        "relation_relevant": true,
+        "signature": "(ε_t ε_e ε_b : ℝ) : CFT.barycenterRule ε_t ε_e ε_b ↔ (LinearMap.trace ℝ CFT.OrbitalSpace) (CFT.octahedralPotential ε_t ε_e) = 5 * ε_b"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A7"
+        ],
+        "explicit_assumptions_en": [
+          "`CFT.T2g` and `CFT.Eg` are the spans of the five real d orbitals and form a direct sum of the five-dimensional space.",
+          "`CFT.octahedralPotential ε_t ε_e` is the scalar `ε_t` on `T_{2g}` and the scalar `ε_e` on `E_g`.",
+          "No radial wavefunction or explicit point-charge integrals are introduced (see `A7`)."
+        ],
+        "explicit_assumptions_zh": [
+          "`CFT.T2g` 与 `CFT.Eg` 是五个实 d 轨道的张成并构成五维空间的直和。",
+          "`CFT.octahedralPotential ε_t ε_e` 在 `T_{2g}` 上为标量 `ε_t`，在 `E_g` 上为标量 `ε_e`。",
+          "不引入径向波函数或显式点电荷积分（见 `A7`）。"
+        ],
+        "name": "CFT.octahedralPotential_spectral_structure",
+        "proof_type_en": "Theorem: bundles the two invariant eigenspaces of the octahedral potential, their scalar actions, the direct-sum decomposition, dimensions 3 and 2, and the trace identity; this corresponds directly to the card's symmetry assertion.",
+        "proof_type_zh": "定理：综合八面体势的两个不变本征子空间、标量作用、直和分解、维数 3/2 与迹恒等式；它直接对应理论卡的对称性断言。",
+        "relation_relevant": true,
+        "signature": "(ε_t ε_e : ℝ) : (∀ f ∈ CFT.T2g, (CFT.octahedralPotential ε_t ε_e) f = ε_t • f) ∧ (∀ f ∈ CFT.Eg, (CFT.octahedralPotential ε_t ε_e) f = ε_e • f) ∧ IsCompl CFT.T2g CFT.Eg ∧ Module.finrank ℝ CFT.T2g = 3 ∧ Module.finrank ℝ CFT.Eg = 2 ∧ (LinearMap.trace ℝ CFT.OrbitalSpace) (CFT.octahedralPotential ε_t ε_e) = 3 * ε_t + 2 * ε_e"
+      },
+      {
+        "assumption_ids": [
+          "A7"
+        ],
+        "explicit_assumptions_en": [
+          "`V` is finite-dimensional and `T`, `E` are complementary subspaces of `V`.",
+          "`A` acts as the scalar `ε_T` on `T` and `ε_E` on `E`."
+        ],
+        "explicit_assumptions_zh": [
+          "`V` 有限维，`T` 与 `E` 是 `V` 的互补子空间。",
+          "`A` 在 `T`、`E` 上分别为标量 `ε_T`、`ε_E`。"
+        ],
+        "name": "CFT.trace_eq_of_isCompl_eigenspaces",
+        "proof_type_en": "Theorem: the direct-sum linear equivalence `Submodule.prodEquivOfIsCompl` conjugates the operator to a product of two scalar blocks; using invariance of trace under conjugation and additivity on products gives `dim(T) ε_T + dim(E) ε_E`.",
+        "proof_type_zh": "定理：用直和分解的线性等价 `Submodule.prodEquivOfIsCompl` 把算符共轭为两个标量块的乘积，利用迹在共轭与乘积下的可加性得到 `dim(T) ε_T + dim(E) ε_E`。",
+        "relation_relevant": true,
+        "signature": "{V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] (T E : Submodule ℝ V) (h : IsCompl T E) (ε_T ε_E : ℝ) (A : V →ₗ[ℝ] V) (hA_T : ∀ x ∈ T, A x = ε_T • x) (hA_E : ∀ y ∈ E, A y = ε_E • y) : (LinearMap.trace ℝ V) A = ↑(Module.finrank ℝ T) * ε_T + ↑(Module.finrank ℝ E) * ε_E"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A7"
+        ],
+        "explicit_assumptions_en": [
+          "`CFT.octahedralPotential` is `ε_t` on the three `T_{2g}` orbitals and `ε_e` on the two `E_g` orbitals."
+        ],
+        "explicit_assumptions_zh": [
+          "`CFT.octahedralPotential` 在三个 `T_{2g}` 轨道上为 `ε_t`，在两个 `E_g` 轨道上为 `ε_e`。"
+        ],
+        "name": "CFT.octahedralPotential_trace",
+        "proof_type_en": "Theorem: in the standard d-orbital basis the octahedral potential matrix is diagonal with three entries `ε_t` and two entries `ε_e`, hence trace `3 ε_t + 2 ε_e`; `CFT.octahedralPotential_trace_via_eigenspaces` derives the same result from the general direct-sum theorem.",
+        "proof_type_zh": "定理：在标准 d 轨道基下，八面体势矩阵为对角矩阵，三个对角元为 `ε_t`、两个为 `ε_e`，故迹为 `3 ε_t + 2 ε_e`；`CFT.octahedralPotential_trace_via_eigenspaces` 用一般直和定理给出同一结论。",
+        "relation_relevant": true,
+        "signature": "(ε_t ε_e : ℝ) : (LinearMap.trace ℝ CFT.OrbitalSpace) (CFT.octahedralPotential ε_t ε_e) = 3 * ε_t + 2 * ε_e"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`T_{2g}` is the span of the three `T_{2g}` orbitals and `f` belongs to `T_{2g}`."
+        ],
+        "explicit_assumptions_zh": [
+          "`T_{2g}` 是三个 `T_{2g}` 轨道的张成；`f` 属于 `T_{2g}`。"
+        ],
+        "name": "CFT.octahedralPotential_eq_t2g",
+        "proof_type_en": "Theorem: for every `f ∈ T_{2g}`, the coordinate characterization `f(d_{z²}) = f(d_{x²−y²}) = 0` gives `V_o f = ε_t • f`.",
+        "proof_type_zh": "定理：对任意 `f ∈ T_{2g}`，由 `f(d_{z²}) = f(d_{x²−y²}) = 0` 的坐标刻画得到 `V_o f = ε_t • f`。",
+        "relation_relevant": true,
+        "signature": "(ε_t ε_e : ℝ) {f : CFT.OrbitalSpace} (hf : f ∈ CFT.T2g) : (CFT.octahedralPotential ε_t ε_e) f = ε_t • f"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "`E_g` is the span of the two `E_g` orbitals and `f` belongs to `E_g`."
+        ],
+        "explicit_assumptions_zh": [
+          "`E_g` 是两个 `E_g` 轨道的张成；`f` 属于 `E_g`。"
+        ],
+        "name": "CFT.octahedralPotential_eq_eg",
+        "proof_type_en": "Theorem: for every `f ∈ E_g`, the coordinate characterization `f(d_xy) = f(d_xz) = f(d_yz) = 0` gives `V_o f = ε_e • f`.",
+        "proof_type_zh": "定理：对任意 `f ∈ E_g`，由 `f(d_xy) = f(d_xz) = f(d_yz) = 0` 的坐标刻画得到 `V_o f = ε_e • f`。",
+        "relation_relevant": true,
+        "signature": "(ε_t ε_e : ℝ) {f : CFT.OrbitalSpace} (hf : f ∈ CFT.Eg) : (CFT.octahedralPotential ε_t ε_e) f = ε_e • f"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "The five real d-orbital labels and the `T_{2g}` subspace are as specified in `A1`."
+        ],
+        "explicit_assumptions_zh": [
+          "五个实 d 轨道的标号与 `T_{2g}` 子空间按 `A1` 指定。"
+        ],
+        "name": "CFT.T2g_eq_span",
+        "proof_type_en": "Theorem: the range definition of `CFT.T2g` agrees with the card's definition as the span of `{d_xy, d_xz, d_yz}`.",
+        "proof_type_zh": "定理：`CFT.T2g` 的值域定义与理论卡中 `span{d_xy, d_xz, d_yz}` 的定义一致。",
+        "relation_relevant": true,
+        "signature": "CFT.T2g = Submodule.span ℝ {CFT.orbitalBasis CFT.DOrbital.dxy, CFT.orbitalBasis CFT.DOrbital.dxz, CFT.orbitalBasis CFT.DOrbital.dyz}"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "explicit_assumptions_en": [
+          "The five real d-orbital labels and the `E_g` subspace are as specified in `A1`."
+        ],
+        "explicit_assumptions_zh": [
+          "五个实 d 轨道的标号与 `E_g` 子空间按 `A1` 指定。"
+        ],
+        "name": "CFT.Eg_eq_span",
+        "proof_type_en": "Theorem: the range definition of `CFT.Eg` agrees with the card's definition as the span of `{d_{z²}, d_{x²−y²}}`.",
+        "proof_type_zh": "定理：`CFT.Eg` 的值域定义与理论卡中 `span{d_{z²}, d_{x²−y²}}` 的定义一致。",
+        "relation_relevant": true,
+        "signature": "CFT.Eg = Submodule.span ℝ {CFT.orbitalBasis CFT.DOrbital.dz2, CFT.orbitalBasis CFT.DOrbital.dx2y2}"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Energy of the triply degenerate `T_{2g}` level; the eigenvalue of `CFT.octahedralPotential ε_t ε_e` on `CFT.T2g`. The main theorem does not require positivity.",
+        "constraint_zh": "`T_{2g}` 三重能级的能量；`CFT.octahedralPotential ε_t ε_e` 在 `CFT.T2g` 上的本征值。主定理不要求其正性。",
+        "name": "ε_t",
+        "type": "ℝ",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "constraint_en": "Energy of the doubly degenerate `E_g` level; the eigenvalue of `CFT.octahedralPotential ε_t ε_e` on `CFT.Eg`. The main theorem does not require positivity.",
+        "constraint_zh": "`E_g` 二重能级的能量；`CFT.octahedralPotential ε_t ε_e` 在 `CFT.Eg` 上的本征值。主定理不要求其正性。",
+        "name": "ε_e",
+        "type": "ℝ",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "constraint_en": "Common energy of the five d orbitals in the sphericalized field; the main theorem assumes the trace condition `tr(V_o) = 5 ε_b`.",
+        "constraint_zh": "球对称化场中五个 d 轨道的共同能量；主定理假设迹条件 `tr(V_o) = 5 ε_b`。",
+        "name": "ε_b",
+        "type": "ℝ",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "constraint_en": "The octahedral splitting parameter `Δ_o = ε_e − ε_t`; the main theorem assumes `0 < Δ_o`.",
+        "constraint_zh": "八面体劈裂参数 `Δ_o = ε_e − ε_t`；主定理假设 `0 < Δ_o`。",
+        "name": "Δ_o",
+        "type": "ℝ（由 `CFT.splittingParameter` 定义）",
+        "units_en": "J.",
+        "units_zh": "J。"
+      },
+      {
+        "constraint_en": "`n_T2g = 3` and `n_Eg = 2`; they are proved by `CFT.finrank_T2g` and `CFT.finrank_Eg` and are the degeneracies.",
+        "constraint_zh": "`n_T2g = 3`、`n_Eg = 2`；它们由 `CFT.finrank_T2g`、`CFT.finrank_Eg` 证明，是简并度。",
+        "name": "n_T2g, n_Eg",
+        "type": "ℕ（由五维 d 轨道模型固定）",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "constraint_en": "The octahedral ligand-field potential; it is `ε_t I_3` on `T_{2g}` and `ε_e I_2` on `E_g`. The model is one-electron, spin-independent, ideal O_h, without spin–orbit coupling.",
+        "constraint_zh": "八面体配体场势；在 `T_{2g}` 上为 `ε_t I_3`，在 `E_g` 上为 `ε_e I_2`，模型为单电子、自旋无关、理想 O_h、无自旋轨道耦合。",
+        "name": "V_o",
+        "type": "CFT.OrbitalSpace →ₗ[ℝ] CFT.OrbitalSpace",
+        "units_en": "Eigenvalues are in J.",
+        "units_zh": "本征值以 J 为单位。"
+      },
+      {
+        "constraint_en": "The trace condition `tr(V_o) = 5 ε_b` is an explicit hypothesis of the main theorem and represents degeneracy-weighted barycenter conservation.",
+        "constraint_zh": "迹条件 `tr(V_o) = 5 ε_b` 是主定理的显式假设，表示简并度加权的重心守恒。",
+        "name": "tr(V_o)",
+        "type": "ℝ",
+        "units_en": "J.",
+        "units_zh": "J。"
+      }
+    ],
+    "units_conventions_en": "All energies (`ε_t`, `ε_e`, `ε_b`) and the splitting parameter `Δ_o` are in J; the degeneracies 3 and 2 and the coefficients 2/5 and 3/5 are dimensionless; orbital labels and the coefficient space are unitless. No thermodynamic standard state is used; all energies are compared on one common additive scale, with `ε_b` the barycenter reference energy of the sphericalized field.",
+    "units_conventions_zh": "所有能量（`ε_t`, `ε_e`, `ε_b`）与劈裂参数 `Δ_o` 均以 J 为单位；简并度 3、2 与系数 2/5、3/5 无量纲；轨道标签与系数空间无单位。不使用热力学标准态；所有能量在同一加性尺度上比较，`ε_b` 作为球对称化场的重心参考能量。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "CFT.main_barycenter_splitting",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "CFT.DOrbital",
+    "CFT.instFintypeDOrbital",
+    "CFT.OrbitalSpace",
+    "CFT.orbitalBasis",
+    "CFT.t2gIncl",
+    "CFT.egIncl",
+    "CFT.T2g",
+    "CFT.Eg",
+    "CFT.octahedralPotential",
+    "CFT.sphericalFieldPotential",
+    "CFT.splittingParameter",
+    "CFT.barycenterEnergy",
+    "CFT.barycenterRule",
+    "CFT.energyConvention",
+    "CFT.witnessEpsT",
+    "CFT.witnessEpsE",
+    "CFT.witnessEpsB",
+    "CFT.witness2EpsT",
+    "CFT.witness2EpsE",
+    "CFT.witness2EpsB",
+    "CFT.witnessT2gVector",
+    "CFT.witnessEgVector"
+  ],
+  "relation_relevant_results": [
+    "CFT.main_barycenter_splitting",
+    "CFT.main_barycenter_splitting_general",
+    "CFT.barycenterRule_iff_shifts",
+    "CFT.barycenterRule_iff_trace",
+    "CFT.octahedralPotential_spectral_structure",
+    "CFT.trace_eq_of_isCompl_eigenspaces",
+    "CFT.octahedralPotential_trace",
+    "CFT.octahedralPotential_eq_t2g",
+    "CFT.octahedralPotential_eq_eg",
+    "CFT.T2g_eq_span",
+    "CFT.Eg_eq_span",
+    "CFT.barycenterRule_iff_barycenterEnergy",
+    "CFT.weighted_shift_sum_zero",
+    "CFT.t2g_shift_relative",
+    "CFT.eg_shift_relative",
+    "CFT.isCompl_T2g_Eg",
+    "CFT.finrank_T2g",
+    "CFT.finrank_Eg"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh Definitions.lean Statements.lean Proofs/Witness.lean Proofs.lean Theory.lean",
+      "./check.sh Check.lean",
+      "./check.sh CheckNames.lean"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Under the fixed toolchain `lean-4.36.0-mathlib-v4.36.0` and kernel `kernel-1.0.0`, Definitions, Statements, Proofs/Witness, Proofs, and Theory compile file by file; no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe` was found, and there is no full `import Mathlib`. The `#print axioms` audit of the main theorem and key results shows only `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "在固定工具链 `lean-4.36.0-mathlib-v4.36.0` 与 kernel `kernel-1.0.0` 下，Definitions、Statements、Proofs/Witness、Proofs、Theory 逐文件编译通过；未发现 `sorry`、`admit`、自定义公理、`native_decide`、`unsafe`，也没有 `import Mathlib` 全量导入。主定理及关键结果的 `#print axioms` 审计仅显示 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "1b63c4439f51ee87fe427071548cd2103aca1c1504e1d99e5532afc98d952acf",
+  "theory_no": "TH-000267",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
