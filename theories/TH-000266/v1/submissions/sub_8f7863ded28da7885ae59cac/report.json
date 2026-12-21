@@ -1,0 +1,198 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "convention",
+      "description_zh": "卡片中的物理量带有单位。Lean 形式化将所有量表示为 coherent-SI 实数数值（由 `FiberedNPT.quantityConvention` 记录）：$V,V_0$ 以 $\\mathrm{m^3}$、$E_N,\\mathcal H$ 以 $\\mathrm{J}$、$p$ 以 $\\mathrm{Pa}$、$\\beta$ 以 $\\mathrm{J^{-1}}$、$k_B$ 以 $\\mathrm{J\\,K^{-1}}$ 计，$Z_N,\\Delta_N$ 无量纲；相空间测度 `dΓ` 抽象为 `phaseMeasure V`，视为已吸收 $N!h^{3N}$ 的归一化测度。此外，卡片的 $C_p=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$ 是固定 $N$ 粒子体系的单体系热容（$\\mathrm{J\\,K^{-1}}$），而非 kernel `HeatCapacityCurve` 的摩尔热容。",
+      "description_en": "The card's physical quantities carry units. The Lean formalization represents all quantities as coherent-SI numerical reals (recorded by `FiberedNPT.quantityConvention`): $V,V_0$ in $\\mathrm{m^3}$, $E_N,\\mathcal H$ in $\\mathrm{J}$, $p$ in $\\mathrm{Pa}$, $\\beta$ in $\\mathrm{J^{-1}}$, and $k_B$ in $\\mathrm{J\\,K^{-1}}$, with $Z_N,\\Delta_N$ dimensionless; the phase-space measure `dΓ` is abstracted as `phaseMeasure V`, regarded as already normalized by $N!h^{3N}$. Moreover, the card's $C_p=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$ is the single-system heat capacity at fixed $N$ ($\\mathrm{J\\,K^{-1}}$), not the molar heat capacity of kernel `HeatCapacityCurve`.",
+      "affected_results": [
+        "NPT.FiberedNPT.quantityConvention",
+        "NPT.FiberedNPT.heatCapacityP",
+        "NPT.heatCapacityP_eq_var_div"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "description_zh": "要在 Lean 的标准 `deriv` 下把 `Var(𝓗)` 等同于 `deriv (deriv (ln ∘ Δ_N))`（而不仅是单点 `HasDerivAt`），需要在 $\\beta$ 的某个开邻域 $s$ 上逐点成立 `Δ_N(b,p) > 0` 与 `HasDerivAt (weightIntegral · p) (-firstMomentIntegral b p) b`，以便在开邻域上识别 `deriv (ln ∘ Δ_N) b = -⟨𝓗⟩_b` 后再求导。这一正则性条件作为显式参数 `hs`、`hso`、`hWpos`、`h1`、`h2` 保留在主定理签名中。",
+      "description_en": "To identify `Var(𝓗)` with `deriv (deriv (ln ∘ Δ_N))` under Lean's standard `deriv` (rather than only a pointwise `HasDerivAt` statement), one needs `Δ_N(b,p) > 0` and `HasDerivAt (weightIntegral · p) (-firstMomentIntegral b p) b` pointwise on an open neighborhood $s$ of $\\beta$, so that `deriv (ln ∘ Δ_N) b = -⟨𝓗⟩_b` holds on the neighborhood before differentiating again. This regularity condition is retained as explicit parameters `hs`, `hso`, `hWpos`, `h1`, `h2` in the main theorem signatures.",
+      "affected_results": [
+        "NPT.npt_fluctuation_response",
+        "NPT.var_enthalpy_eq_second_deriv_logDelta",
+        "NPT.heatCapacityP_eq_var_div",
+        "NPT.general_ensemble_response"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "description_zh": "卡片将“可在积分号下求导”列为假设。`NPT.npt_fluctuation_response` 直接以体积积分的 `HasDerivAt` 作为显式假设；而 `NPT.npt_fluctuation_response_of_dominated` 与 `DominatedRegularity.npt_main` 进一步给出充分条件：在开邻域 $s$ 上存在可积的内层（$d\\Gamma$）与外层（$dV$）局部控制函数并满足可测性条件，经 `hasDerivAt_integral_of_dominated_loc_of_deriv_le` 推出积分号下求导。若既无 `HasDerivAt` 假设也无可积控制函数，则求导与积分交换可能失效。",
+      "description_en": "The card lists differentiability under the integral sign as an assumption. `NPT.npt_fluctuation_response` assumes `HasDerivAt` of the volume integrals directly, whereas `NPT.npt_fluctuation_response_of_dominated` and `DominatedRegularity.npt_main` provide explicit sufficient conditions: integrable local inner ($d\\Gamma$) and outer ($dV$) dominators and measurability on an open neighborhood $s$, from which `hasDerivAt_integral_of_dominated_loc_of_deriv_le` derives differentiation under the integral sign. Without either the `HasDerivAt` hypotheses or integrable dominators, interchanging differentiation and integration can fail.",
+      "affected_results": [
+        "NPT.npt_fluctuation_response",
+        "NPT.npt_fluctuation_response_of_dominated",
+        "NPT.FiberedNPT.DominatedRegularity",
+        "NPT.FiberedNPT.DominatedRegularity.npt_main"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G4",
+      "category": "reference",
+      "description_zh": "参考体积不变性要求 $V_0\\ne 0$（物理上 $V_0>0$，故 $\\mathrm{m^3}$ 意义下参考体积为正）。在 `nptDelta_rescale_referenceVolume` 中 `Δ_N(c * V₀) = c⁻¹ * Δ_N(V₀)` 对任意实数 `c` 由 `mul_inv` 成立；对数与均值/方差/热容的不变性则在 $c>0$（或矩比值处的 $c\\ne 0$）且邻域内 $\\Delta_N\\ne 0$ 时成立。",
+      "description_en": "Reference-volume invariance requires $V_0\\ne 0$ (physically $V_0>0$ as a volume in $\\mathrm{m^3}$). In `nptDelta_rescale_referenceVolume`, `Δ_N(c * V₀) = c⁻¹ * Δ_N(V₀)` holds for every real `c` by `mul_inv`; invariance of the logarithm and of the mean/variance/heat capacity holds for $c>0$ (or $c\\ne 0$ for the moment ratios) with $\\Delta_N\\ne 0$ on the neighborhood.",
+      "affected_results": [
+        "NPT.nptDelta_rescale_referenceVolume",
+        "NPT.npt_logDelta_rescale_referenceVolume",
+        "NPT.npt_fluctuation_response"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "NPT.npt_fluctuation_response",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`F : NPT.FiberedNPT` 为固定粒子数 $N$ 的经典纤维化相空间模型，每个体积 $V$ 配备构型空间 `Γ V`、归一化相空间测度 `phaseMeasure V` 与内能 `energy V`（$\\mathrm{J}$）。",
+      "参考体积 `V₀ > 0`（$\\mathrm{m^3}$）不依赖于 $\\beta,p$；温度 `T > 0`（$\\mathrm{K}$），Boltzmann 常数 `kB > 0`（$\\mathrm{J\\,K^{-1}}$），且 `β = inverseTemperature kB T`。",
+      "在开邻域 `s ∈ 𝓝 β`（`IsOpen s`）上 `F.nptDelta V₀ b p > 0`，且在固定 $p$ 时体积配分积分与一阶矩积分分别满足 `HasDerivAt`（导数为 `-firstMomentIntegral` 与 `-secondMomentIntegral`），对应卡片“相关积分收敛、一阶与二阶矩有限且可在积分号下求导，固定 $N,p$”。",
+      "在 $\\beta$ 处体积权重、一阶矩、二阶矩被积函数在 `Ioi 0` 上可积，且几乎处处每个体积纤维上的零阶、一阶、二阶被积函数在 `phaseMeasure V` 上可积。",
+      "所有前提均显式出现在定理参数中（G1–G4 见 `premise_gaps`）；无自定义公理、无隐藏物理桥前提；不对特定分子动力学恒压算法或热力学极限相变作断言。"
+    ],
+    "assumptions_en": [
+      "`F : NPT.FiberedNPT` is a classical fibered phase-space model at fixed particle number $N$, supplying a configuration space `Γ V`, normalized phase-space measure `phaseMeasure V`, and internal energy `energy V` (in $\\mathrm{J}$) at each volume $V$.",
+      "The reference volume `V₀ > 0` ($\\mathrm{m^3}$) is independent of $\\beta,p$; temperature `T > 0` ($\\mathrm{K}$), Boltzmann constant `kB > 0` ($\\mathrm{J\\,K^{-1}}$), and `β = inverseTemperature kB T`.",
+      "On an open neighborhood `s ∈ 𝓝 β` (`IsOpen s`), `F.nptDelta V₀ b p > 0`, and at fixed $p$ the volume partition integral and first-moment integral satisfy `HasDerivAt` (with derivatives `-firstMomentIntegral` and `-secondMomentIntegral`), formalizing the card's assumption of convergent integrals, finite first/second moments, and differentiation under the integral sign at fixed $N,p$.",
+      "At $\\beta$, the volume weight, first-moment, and second-moment integrands are integrable on `Ioi 0`, and for almost every volume the fiber zeroth-, first-, and second-moment integrands are integrable against `phaseMeasure V`.",
+      "All premises occur explicitly as theorem parameters (see G1–G4 in `premise_gaps`); there are no custom axioms or hidden physical bridge premises, and no claim is made about specific molecular-dynamics barostats or thermodynamic-limit phase transitions."
+    ],
+    "summary_zh": "证明经典等温等压系综的焓涨落–响应恒等式：对归一化 NPT 权重关于 $\\beta$ 在固定 $p$ 下求导，得到 $\\langle\\mathcal H\\rangle=-\\partial_\\beta\\ln\\Delta_N$ 与 $\\operatorname{Var}(\\mathcal H)=\\partial_\\beta^2\\ln\\Delta_N$；通过将 $\\operatorname{Var}(\\mathcal H)$ 写为中心化二阶矩 $\\int(\\mathcal H-\\langle\\mathcal H\\rangle)^2 w\\,d\\Gamma\\,dV/V_0$ 除以配分积分，证明 $\\operatorname{Var}(\\mathcal H)\\ge 0$（从而 $\\partial_\\beta^2\\ln\\Delta_N\\ge 0$）。再利用 $\\beta=1/(k_BT)$ 的链式法则得到 $C_p=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$。最后证明改变固定参考体积 $V_0\\mapsto cV_0$（$c>0$）仅使 $\\Delta_N$ 乘以 $c^{-1}$，而保持 $\\langle\\mathcal H\\rangle$、$\\operatorname{Var}(\\mathcal H)$ 与 $C_p$ 不变。另提供由局部控制函数 discharge 积分号下求导的版本 `NPT.npt_fluctuation_response_of_dominated`，以及一维经典理想气体的精确非空见证。",
+    "summary_en": "Proves the enthalpy fluctuation–response identities of the classical isothermal–isobaric ensemble: differentiating the normalized NPT weight with respect to $\\beta$ at fixed $p$ yields $\\langle\\mathcal H\\rangle=-\\partial_\\beta\\ln\\Delta_N$ and $\\operatorname{Var}(\\mathcal H)=\\partial_\\beta^2\\ln\\Delta_N$. By expressing $\\operatorname{Var}(\\mathcal H)$ as the centered second moment $\\int(\\mathcal H-\\langle\\mathcal H\\rangle)^2 w\\,d\\Gamma\\,dV/V_0$ divided by the partition integral, proves $\\operatorname{Var}(\\mathcal H)\\ge 0$ (hence $\\partial_\\beta^2\\ln\\Delta_N\\ge 0$). The chain rule for $\\beta=1/(k_BT)$ gives $C_p=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$. Finally, changing the fixed reference volume $V_0\\mapsto cV_0$ ($c>0$) multiplies $\\Delta_N$ by $c^{-1}$ while leaving $\\langle\\mathcal H\\rangle$, $\\operatorname{Var}(\\mathcal H)$, and $C_p$ unchanged. Also provides `NPT.npt_fluctuation_response_of_dominated`, which discharges differentiation under the integral sign from local dominators, and an exact non-vacuity witness for the 1D classical ideal gas."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "令 $Z_N(V,\\beta)=\\int_{\\Gamma_N(V)}e^{-\\beta E_N(\\Gamma)}d\\Gamma$ 为无量纲正则配分函数，并定义 $\\Delta_N(\\beta,p)=V_0^{-1}\\int_0^\\infty Z_N(V,\\beta)e^{-\\beta pV}dV$，$V_0$ 不依赖于 $\\beta,p$。",
+      "card_statement_en": "Let $Z_N(V,\\beta)=\\int_{\\Gamma_N(V)}e^{-\\beta E_N(\\Gamma)}d\\Gamma$ be the dimensionless canonical partition function, and define $\\Delta_N(\\beta,p)=V_0^{-1}\\int_0^\\infty Z_N(V,\\beta)e^{-\\beta pV}dV$, where $V_0$ is independent of $\\beta,p$.",
+      "lean_declaration": "`NPT.FiberedNPT`, `NPT.FiberedNPT.canonicalZ`, `NPT.FiberedNPT.weightIntegral`, `NPT.FiberedNPT.nptDelta`",
+      "mapping_zh": "`FiberedNPT` 按体积 $V$ 纤维化相空间与内能；`canonicalZ` 与 `nptDelta` 逐项对应卡片积分定义，外层体积积分在 `Set.Ioi 0` 上取值。",
+      "mapping_en": "`FiberedNPT` fibers phase space and internal energy over volume $V$; `canonicalZ` and `nptDelta` match the card's integral definitions term by term, with the outer volume integral taken over `Set.Ioi 0`."
+    },
+    {
+      "card_statement_zh": "微观焓为 $\\mathcal H(\\Gamma,V)=E_N(\\Gamma)+pV$，对归一化 NPT 权重求导。",
+      "card_statement_en": "The microscopic enthalpy is $\\mathcal H(\\Gamma,V)=E_N(\\Gamma)+pV$, and one differentiates the normalized NPT weight.",
+      "lean_declaration": "`NPT.microEnthalpy`, `NPT.FiberedNPT.microEnthalpy`, `NPT.FiberedNPT.nptDensity`, `NPT.nptDensity_normalized`",
+      "mapping_zh": "`microEnthalpy` 定义 $\\mathcal H=E+pV$；`nptDensity` 定义归一化权重 $(V_0\\Delta_N)^{-1}e^{-\\beta\\mathcal H}$，`nptDensity_normalized` 证明其归一化为 1。",
+      "mapping_en": "`microEnthalpy` defines $\\mathcal H=E+pV$; `nptDensity` defines the normalized weight $(V_0\\Delta_N)^{-1}e^{-\\beta\\mathcal H}$, and `nptDensity_normalized` proves that it integrates to 1."
+    },
+    {
+      "card_statement_zh": "$\\langle\\mathcal H\\rangle=-\\left.\\partial_\\beta\\ln\\Delta_N\\right|_p$。",
+      "card_statement_en": "$\\langle\\mathcal H\\rangle=-\\left.\\partial_\\beta\\ln\\Delta_N\\right|_p$.",
+      "lean_declaration": "`NPT.mean_enthalpy_eq_neg_deriv_logDelta`, `NPT.npt_mean_enthalpy_eq_neg_deriv_logDelta`",
+      "mapping_zh": "在固定 $p$ 的开邻域上，将 $\\ln\\Delta_N$ 写为常数加 $\\ln W$，应用 Boltzmann 一阶对数导数引理得到 `meanEnthalpy = -deriv (ln ∘ nptDelta)`。",
+      "mapping_en": "On an open neighborhood at fixed $p$, writes $\\ln\\Delta_N$ as a constant plus $\\ln W$ and applies the first Boltzmann log-derivative lemma to obtain `meanEnthalpy = -deriv (ln ∘ nptDelta)`."
+    },
+    {
+      "card_statement_zh": "$\\operatorname{Var}(\\mathcal H)=\\left.\\partial_\\beta^2\\ln\\Delta_N\\right|_p\\ge 0$。",
+      "card_statement_en": "$\\operatorname{Var}(\\mathcal H)=\\left.\\partial_\\beta^2\\ln\\Delta_N\\right|_p\\ge 0$.",
+      "lean_declaration": "`NPT.var_enthalpy_eq_second_deriv_logDelta`, `NPT.var_enthalpy_nonneg`, `NPT.variance_eq_centered_div`, `NPT.variance_nonneg_of_integrable`",
+      "mapping_zh": "由二阶对数导数恒等式得到 `varEnthalpy = deriv (deriv (ln ∘ nptDelta))`；同时将方差写为中心化平方积分除以正配分积分，独立证明其非负性。",
+      "mapping_en": "The second log-derivative identity gives `varEnthalpy = deriv (deriv (ln ∘ nptDelta))`; independently, writing the variance as a centered square integral divided by the positive partition integral proves its non-negativity."
+    },
+    {
+      "card_statement_zh": "$C_p=(\\partial\\langle\\mathcal H\\rangle/\\partial T)_{N,p}=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$，单位为 $\\mathrm{J\\,K^{-1}}$。",
+      "card_statement_en": "$C_p=(\\partial\\langle\\mathcal H\\rangle/\\partial T)_{N,p}=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$, in $\\mathrm{J\\,K^{-1}}$.",
+      "lean_declaration": "`NPT.inverseTemperature`, `NPT.FiberedNPT.heatCapacityP`, `NPT.heatCapacityP_eq_var_div`, `NPT.hasDerivAt_inverseTemperature`",
+      "mapping_zh": "`heatCapacityP` 定义为 `deriv (fun T' => meanEnthalpy (1/(kB*T'))) T`；利用 `dβ/dT = -1/(kB*T²)` 与 `∂β⟨𝓗⟩ = -Var(𝓗)` 的链式法则证明该恒等式。",
+      "mapping_en": "`heatCapacityP` is defined as `deriv (fun T' => meanEnthalpy (1/(kB*T'))) T`; the chain rule with `dβ/dT = -1/(kB*T²)` and `∂β⟨𝓗⟩ = -Var(𝓗)` proves the identity."
+    },
+    {
+      "card_statement_zh": "这些恒等式要求相关积分收敛、一阶与二阶矩有限且可在积分号下求导，对 $\\beta$ 求导时固定 $N$ 和 $p$。",
+      "card_statement_en": "These identities assume convergence of the required integrals, finite first and second moments, and differentiability under the integral sign, with $N$ and $p$ held fixed during $\\beta$ differentiation.",
+      "lean_declaration": "`NPT.npt_fluctuation_response`, `NPT.npt_fluctuation_response_of_dominated`, `NPT.FiberedNPT.DominatedRegularity`, `NPT.FiberedNPT.hasDerivAt_weightIntegral_of_dominated`, `NPT.FiberedNPT.hasDerivAt_firstMomentIntegral_of_dominated`",
+      "mapping_zh": "主定理将收敛性、矩有限性与积分号下求导列为显式假设；`DominatedRegularity` 版本进一步从局部可积控制函数严格推出内外两层积分号下求导。",
+      "mapping_en": "The main theorem lists convergence, finite moments, and differentiation under the integral sign as explicit hypotheses; the `DominatedRegularity` version further derives two-level differentiation under the integral sign from local integrable dominators."
+    },
+    {
+      "card_statement_zh": "改变固定的 $V_0$ 只会使 $\\Delta_N$ 乘以常数，不改变这些恒等式。",
+      "card_statement_en": "Changing the fixed $V_0$ only rescales $\\Delta_N$ and leaves the identities unchanged.",
+      "lean_declaration": "`NPT.nptDelta_rescale_referenceVolume`, `NPT.npt_logDelta_rescale_referenceVolume`, `NPT.npt_deriv_logDelta_rescale_referenceVolume`, `NPT.npt_second_deriv_logDelta_rescale_referenceVolume`, `NPT.npt_meanEnthalpy_rescale_referenceVolume`, `NPT.npt_varEnthalpy_rescale_referenceVolume`, `NPT.npt_heatCapacityP_rescale_referenceVolume`",
+      "mapping_zh": "证明 $\\Delta_N(cV_0)=c^{-1}\\Delta_N(V_0)$、$\\ln\\Delta_N(cV_0)=\\ln c^{-1}+\\ln\\Delta_N(V_0)$，并证明 $\\langle\\mathcal H\\rangle$、`Var(𝓗)`、`C_p` 及一阶/二阶对数导数均保持不变。",
+      "mapping_en": "Proves $\\Delta_N(cV_0)=c^{-1}\\Delta_N(V_0)$ and $\\ln\\Delta_N(cV_0)=\\ln c^{-1}+\\ln\\Delta_N(V_0)$, and shows that $\\langle\\mathcal H\\rangle$, `Var(𝓗)`, `C_p`, and the first/second log-derivatives are all unchanged."
+    },
+    {
+      "card_statement_zh": "本陈述不对任何特定分子动力学恒压算法作断言，也不处理热力学极限中相变的非解析性。",
+      "card_statement_en": "No assertion is made about a particular molecular-dynamics barostat or about nonanalytic thermodynamic-limit phase transitions.",
+      "lean_declaration": "`NPT.FiberedNPT`, `NPT.npt_fluctuation_response`, `NPT.FiberedNPT.quantityConvention`",
+      "mapping_zh": "模型仅保留固定 $N$ 的平衡相空间测度接口，不含任何动力学恒压算法或热力学极限构造；该边界同时记录在假设 A5 中。",
+      "mapping_en": "The model retains only the equilibrium phase-space measure interface at fixed $N$, with no dynamical barostat or thermodynamic-limit construction; this boundary is also recorded in assumption A5."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "NPT.idealGas1D_npt_response",
+      "kind": "concrete_model_exact_values_and_strict_positivity",
+      "detail_zh": "构造真实的一维单粒子经典理想气体相空间模型 `idealGas1D`（构型空间 `[0,V] × ℝ`，测度 `dq du / h`，内能 `u²/(2m)`），证明其满足全部 `DominatedRegularity` 条件，并在 $\\beta=1/(k_BT)$ 下得到精确值 $\\langle\\mathcal H\\rangle=(5/2)k_BT$、`Var(𝓗)=(5/2)(k_BT)² > 0`、`C_p=(5/2)k_B > 0`。这同时验证了主定理假设可被满足，且焓方差严格为正而非退化为 0。",
+      "detail_en": "Constructs a genuine 1D single-particle classical ideal-gas phase-space model `idealGas1D` (configuration space `[0,V] × ℝ`, measure `dq du / h`, internal energy `u²/(2m)`), proves it satisfies all `DominatedRegularity` conditions, and derives the exact values $\\langle\\mathcal H\\rangle=(5/2)k_BT$, `Var(𝓗)=(5/2)(k_BT)² > 0`, and `C_p=(5/2)k_B > 0` at $\\beta=1/(k_BT)$. This verifies that the main theorem's hypotheses are inhabitable and that the enthalpy variance is strictly positive rather than degenerate."
+    },
+    {
+      "check": "NPT.idealGas1D_canonicalZ",
+      "kind": "phase_space_integral_evaluation",
+      "detail_zh": "通过乘积测度 Fubini 与一维 Gaussian 积分，从相空间积分定义直接算出 $Z_1(V,\\beta)=(V/h)\\sqrt{2\\pi m/\\beta}$，而非将配分函数作为未解释的公设函数引入。",
+      "detail_en": "Evaluates $Z_1(V,\\beta)=(V/h)\\sqrt{2\\pi m/\\beta}$ directly from the phase-space integral definition via product-measure Fubini and the 1D Gaussian integral, rather than postulating the partition function as an uninterpreted function."
+    },
+    {
+      "check": "NPT.idealGas1D_nptDelta",
+      "kind": "improper_volume_integral_evaluation",
+      "detail_zh": "利用 Euler Gamma 积分 $\\int_0^\\infty V e^{-\\beta pV}dV=(\\beta p)^{-2}$，算出 $\\Delta_1(\\beta,p)=\\sqrt{2\\pi m}/(hV_0p^2)\\,\\beta^{-5/2}$，进而由闭式对数求导独立验证 $\\partial_\\beta\\ln\\Delta_1=-5/(2\\beta)$ 与 $\\partial_\\beta^2\\ln\\Delta_1=5/(2\\beta^2)$。",
+      "detail_en": "Uses Euler's Gamma integral $\\int_0^\\infty V e^{-\\beta pV}dV=(\\beta p)^{-2}$ to evaluate $\\Delta_1(\\beta,p)=\\sqrt{2\\pi m}/(hV_0p^2)\\,\\beta^{-5/2}$, and independently verifies $\\partial_\\beta\\ln\\Delta_1=-5/(2\\beta)$ and $\\partial_\\beta^2\\ln\\Delta_1=5/(2\\beta^2)$ by differentiating the closed form."
+    },
+    {
+      "check": "NPT.idealGas1D_hasDerivAt_weightIntegral",
+      "kind": "domination_hypotheses_inhabited",
+      "detail_zh": "在开区间 $(\\beta/2,\\infty)$ 上显式构造内层 Gaussian 控制函数与外层多项式乘指数控制函数，证明一维理想气体的体积配分积分真正满足积分号下求导并返回一阶矩被积函数可积性（另见 `NPT.idealGas1D_dominatedRegularity`），排除了主定理前提不可满足的疑虑。",
+      "detail_en": "Explicitly constructs inner Gaussian dominators and outer polynomial-times-exponential dominators on $(\\beta/2,\\infty)$, proving that the 1D ideal gas genuinely satisfies differentiation under the volume integral sign together with integrability of the first-moment integrand (see also `NPT.idealGas1D_dominatedRegularity`), ruling out vacuity of the main theorem's premises."
+    },
+    {
+      "check": "NPT.idealGas1D_varEnthalpy_eq",
+      "kind": "second_derivative_cross_check",
+      "detail_zh": "将主定理给出的 `Var(𝓗) = ∂²β ln Δ_N` 与闭式配分函数 `Δ_1 = C β^(-5/2)` 的直接二阶求导结果 `5/(2β²)` 对照，验证一般累积量证明与显式积分计算完全一致。",
+      "detail_en": "Cross-checks the main theorem's `Var(𝓗) = ∂²β ln Δ_N` against direct second differentiation of the closed-form partition function `Δ_1 = C β^(-5/2)`, yielding `5/(2β²)` and confirming agreement between the general cumulant proof and explicit integration."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "采用“一般测度空间 Boltzmann 系综 + 按体积纤维化的 `FiberedNPT`”双层定义：前者复用测度论累积量结构，后者直接对应卡片中的 $Z_N(V,\\beta)$ 与 $\\Delta_N(\\beta,p)=V_0^{-1}\\int_0^\\infty Z_N e^{-\\beta pV}dV$，避免引入不必要的 $\\Sigma$-类型测度构造。",
+      "decision_en": "Adopts a two-layer design—general measure-space Boltzmann ensemble plus volume-fibered `FiberedNPT`: the former captures measure-theoretic cumulants, while the latter matches the card's $Z_N(V,\\beta)$ and $\\Delta_N(\\beta,p)=V_0^{-1}\\int_0^\\infty Z_N e^{-\\beta pV}dV$ directly without unnecessary sigma-type measure constructions."
+    },
+    {
+      "decision_zh": "共享 kernel `ChemLean.Kernel.StatMech.DiscreteEnsemble` 仅覆盖有限离散正则系综，`ChemLean.Kernel.Thermo.HeatCapacityCurve` 默认摩尔热容单位；因此本工件在本地定义连续 NPT 相空间接口，并复用 kernel 的 `QuantityConvention` 记录单位与参考约定，不重复定义 SI 单位系统。",
+      "decision_en": "The shared kernel's `ChemLean.Kernel.StatMech.DiscreteEnsemble` covers only finite discrete canonical ensembles, and `ChemLean.Kernel.Thermo.HeatCapacityCurve` defaults to molar heat capacity; thus this artifact defines the continuous NPT phase-space interface locally while reusing the kernel's `QuantityConvention` for units and reference conventions rather than redefining the SI unit system."
+    },
+    {
+      "decision_zh": "二阶对数导数恒等式需要 `deriv (deriv (ln ∘ Δ_N))`，因此在 $\\beta$ 的开邻域 $s$ 上假设逐点 `HasDerivAt` 与正性；同时提供 `DominatedRegularity` 将“积分号下求导”细化为可机械验证的局部控制函数条件，并提供解包定理。",
+      "decision_en": "The second log-derivative identity involves `deriv (deriv (ln ∘ Δ_N))`, so pointwise `HasDerivAt` and positivity are assumed on an open neighborhood $s$ of $\\beta$; `DominatedRegularity` further refines 'differentiability under the integral sign' into mechanically checkable local domination conditions, accompanied by an unpacking theorem."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "所有 Lean 实数均按 coherent-SI 数值解释：体积 $V,V_0,\\ell$ 以 $\\mathrm{m^3}$ 计，内能 $E_N$ 与微观/平均焓 $\\mathcal H,\\langle\\mathcal H\\rangle$ 以 $\\mathrm{J}$ 计，焓方差以 $\\mathrm{J^2}$ 计，压力 $p$ 以 $\\mathrm{Pa}$ 计（故 $pV$ 以 $\\mathrm{J}$ 计），温度 $T$ 以 $\\mathrm{K}$ 计，Boltzmann 常数 $k_B$ 以 $\\mathrm{J\\,K^{-1}}$ 计，逆温 $\\beta=1/(k_BT)$ 以 $\\mathrm{J^{-1}}$ 计，因此 $\\beta E_N$ 与 $\\beta pV$ 均无量纲；$Z_N(V,\\beta)$ 与 $\\Delta_N(\\beta,p)=V_0^{-1}\\int_0^\\infty Z_N e^{-\\beta pV}dV$ 均无量纲；$C_p=(\\partial\\langle\\mathcal H\\rangle/\\partial T)_{N,p}$ 以 $\\mathrm{J\\,K^{-1}}$ 计。参考约定：粒子数 $N$ 与压力 $p$ 固定，$V_0>0$ 为不依赖于 $\\beta,p$ 的固定参考体积，相空间测度 $d\\Gamma$ 为通常的归一化测度（已吸收 $N!h^{3N}$ 因子，使 $Z_N$ 无量纲）。注意本卡片的 $C_p$ 是固定 $N$ 粒子体系的单体系热容，不同于共享 kernel `ChemLean.Kernel.HeatCapacityCurve` 默认的摩尔热容约定（$\\mathrm{J\\,mol^{-1}\\,K^{-1}}$，对应 $C_{p,m}=N_A C_p/n$ 或每摩尔 $\\operatorname{Var}/(RT^2)$）。",
+    "units_conventions_en": "All Lean reals are interpreted as coherent-SI numerical values: volumes $V,V_0$ in $\\mathrm{m^3}$; internal energy $E_N$ and microscopic/mean enthalpy $\\mathcal H,\\langle\\mathcal H\\rangle$ in $\\mathrm{J}$; enthalpy variance in $\\mathrm{J^2}$; pressure $p$ in $\\mathrm{Pa}$ (so $pV$ is in $\\mathrm{J}$); temperature $T$ in $\\mathrm{K}$; Boltzmann constant $k_B$ in $\\mathrm{J\\,K^{-1}}$; inverse temperature $\\beta=1/(k_BT)$ in $\\mathrm{J^{-1}}$, making $\\beta E_N$ and $\\beta pV$ dimensionless; $Z_N(V,\\beta)$ and $\\Delta_N(\\beta,p)=V_0^{-1}\\int_0^\\infty Z_N e^{-\\beta pV}dV$ are dimensionless; and $C_p=(\\partial\\langle\\mathcal H\\rangle/\\partial T)_{N,p}$ is in $\\mathrm{J\\,K^{-1}}$. Reference conventions: particle number $N$ and pressure $p$ are held fixed, $V_0>0$ is a fixed reference volume independent of $\\beta,p$, and $d\\Gamma$ is the conventional normalized phase-space measure (absorbing $N!h^{3N}$ so that $Z_N$ is dimensionless). Note that the card's $C_p$ is the single-system heat capacity at fixed $N$, distinct from the molar default of the shared kernel `ChemLean.Kernel.HeatCapacityCurve` ($\\mathrm{J\\,mol^{-1}\\,K^{-1}}$, i.e. molar $C_{p,m}$ with $\\operatorname{Var}/(RT^2)$ per mole)."
+  },
+  "limitations": [
+    {
+      "description_zh": "主定理以平衡系综的收敛性、有限矩与积分号下求导为条件，不证明任意给定分子间势函数都满足这些解析条件，也不处理热力学极限 $N\\to\\infty$ 时的非解析相变。",
+      "description_en": "The main theorem is conditional on convergence, finite moments, and differentiation under the integral sign for the equilibrium ensemble; it does not prove that arbitrary intermolecular potentials satisfy these analytic conditions, nor does it treat nonanalytic phase transitions in the thermodynamic limit $N\\to\\infty$."
+    },
+    {
+      "description_zh": "本工件不涉及任何分子动力学恒压算法（如 Berendsen、Nosé–Hoover、Parrinello–Rahman barostat）的采样正确性或动力学性质。",
+      "description_en": "This artifact makes no statement about the sampling correctness or dynamical properties of any molecular-dynamics barostat (such as Berendsen, Nosé–Hoover, or Parrinello–Rahman)."
+    },
+    {
+      "description_zh": "显式见证目前给出一维单粒子经典理想气体；三维 $N$ 粒子理想气体的 $N!h^{3N}$ 归一化与 $(N+5/2)k_B$ 热容未在本卡片范围内展开。",
+      "description_en": "The explicit witness currently covers the one-dimensional single-particle classical ideal gas; the $N!h^{3N}$ normalization and $(N+5/2)k_B$ heat capacity of a 3D $N$-particle ideal gas are not expanded within this card's scope."
+    }
+  ]
+}
