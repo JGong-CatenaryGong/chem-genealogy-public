@@ -1,0 +1,155 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "model_assumption",
+      "description_zh": "理论卡陈述微观可逆性与平衡涨落回归蕴含倒易对称性，但未给出可在 Lean 中逐步重演的平衡协方差、时间相关函数及时间反演等式等随机微观模型。本工件因此把该卡片的结论 $L^T=L$ 保留为主定理显式前提 `hreciprocity`，不声称已从更基础的统计动力学推出它。",
+      "description_en": "The Theory Card states that microscopic reversibility and equilibrium-fluctuation regression imply reciprocal symmetry, but it does not supply a stochastic microscopic model with explicit equilibrium covariances, time-correlation functions, and time-reversal identities that could be replayed step by step in Lean. The card's conclusion $L^T=L$ is therefore retained as the explicit main-theorem premise `hreciprocity`; no derivation from more fundamental statistical dynamics is claimed.",
+      "affected_results": [
+        "ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main",
+        "ONREC.onsager_main_witness"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "description_zh": "卡片从所有允许力向量上的非负性过渡到矩阵对称部分的全局半正定性，但未以数学方式指定允许域。全局 `Matrix.PosSemidef` 需要对每个实向量都有二次型非负，因此本工件把允许域明确取为整个 `ι → ℝ`。若实际允许域只是子集，则现有前提只支持该子集上的非负性，不能无条件推出同一全局矩阵结论。",
+      "description_en": "The card passes from nonnegativity on every admissible force vector to global positive semidefiniteness of the symmetric part without mathematically specifying the admissible domain. Global `Matrix.PosSemidef` requires a nonnegative quadratic form for every real vector, so this artifact explicitly takes the admissible domain to be all of `ι → ℝ`. If the physical domain is only a subset, the present premise supports nonnegativity on that subset and does not unconditionally yield the same global matrix conclusion.",
+      "affected_results": [
+        "ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main",
+        "ONREC.symmetricPart_posSemidef_of_entropyProduction_nonneg",
+        "ONREC.entropyProduction_nonneg_iff_symmetricPart_posSemidef"
+      ],
+      "resolution": "conditional"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "有限指标 `ι` 对应近平衡、时间反演偶变量；$L$ 是实线性响应矩阵，力和通量按 $\\sigma=\\sum_iJ_iX_i$ 共轭。",
+      "`hreciprocity : L.IsSymm` 显式提供微观可逆性与平衡涨落回归给出的倒易对称结论，对应 G1。",
+      "`hsecondLaw : ∀ X, 0 ≤ entropyProduction L X` 对所有实向量给出第二定律非负性；全域量化对应 G2。",
+      "适用范围为零磁场、无 Coriolis 耦合、无时间反演奇变量及共轭参数化；不声称非线性远离平衡响应。"
+    ],
+    "assumptions_en": [
+      "The finite index `ι` represents near-equilibrium time-reversal-even variables; $L$ is a real linear-response matrix and forces and fluxes are conjugate through $\\sigma=\\sum_iJ_iX_i$.",
+      "`hreciprocity : L.IsSymm` explicitly supplies the reciprocal-symmetry conclusion from microscopic reversibility and equilibrium-fluctuation regression, corresponding to G1.",
+      "`hsecondLaw : ∀ X, 0 ≤ entropyProduction L X` gives second-law nonnegativity for every real vector; the universal-domain condition corresponds to G2.",
+      "The scope is zero magnetic field, no Coriolis coupling, no time-reversal-odd variables, and conjugate parameterization; nonlinear far-from-equilibrium response is not claimed."
+    ],
+    "summary_zh": "主定理把倒易对称性 $L^T=L$ 与耗散所要求的 $(L+L^T)/2$ 半正定性作为两个独立限制同时给出。证明先严格建立 $\\sum_iJ_iX_i=X^TLX$ 和 $X^T(L+L^T)X/2=X^TLX$，再由全域非负性构造 `Matrix.PosSemidef`；该半正定证明不使用倒易前提。另有具体 $2\\times2$ 反例证明非负性不能推出倒易性。",
+    "summary_en": "The main theorem presents reciprocal symmetry $L^T=L$ and positive semidefiniteness of $(L+L^T)/2$ required by dissipation as two independent restrictions. The proof establishes $\\sum_iJ_iX_i=X^TLX$ and $X^T(L+L^T)X/2=X^TLX$ exactly, then constructs `Matrix.PosSemidef` from global nonnegativity; this semidefiniteness proof does not use reciprocity. A concrete $2\\times2$ counterexample separately proves that positivity does not imply reciprocity."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对于近平衡整体系统，选取有限个时间反演偶热力学变量和实共轭力 $X_i$、通量 $J_i$。",
+      "card_statement_en": "For a whole system near equilibrium, choose finitely many time-reversal-even thermodynamic variables with real conjugate forces $X_i$ and fluxes $J_i$.",
+      "lean_declaration": "`ONREC.ForceVector`, `ONREC.FluxVector`, `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`",
+      "mapping_zh": "有限类型 `ι` 上的实函数分别表示力和通量；适用范围、时间反演偶性及整体近平衡条件由接口假设 A1 和 A6 明确限定。",
+      "mapping_en": "Real functions on a finite type `ι` represent forces and fluxes; the scope, time-reversal parity, and whole-system near-equilibrium conditions are fixed explicitly by interface assumptions A1 and A6."
+    },
+    {
+      "card_statement_zh": "由 $J_i=\\sum_jL_{ij}X_j$ 定义实唯象矩阵。",
+      "card_statement_en": "Define the real phenomenological matrix by $J_i=\\sum_jL_{ij}X_j$.",
+      "lean_declaration": "`ONREC.phenomenologicalFlux`",
+      "mapping_zh": "`phenomenologicalFlux L X` 正好定义为 `L *ᵥ X`，其逐分量展开就是卡片的有限和，且无额外仿射截距。",
+      "mapping_en": "`phenomenologicalFlux L X` is defined exactly as `L *ᵥ X`, whose component expansion is the card's finite sum, with no additional affine offset."
+    },
+    {
+      "card_statement_zh": "不可逆熵产生率为 $\\sigma=\\sum_iJ_iX_i=X^TLX$。",
+      "card_statement_en": "The irreversible entropy-production rate is $\\sigma=\\sum_iJ_iX_i=X^TLX$.",
+      "lean_declaration": "`ONREC.entropyProduction`, `ONREC.quadraticForm`, `ONREC.entropyProduction_eq_quadraticForm`",
+      "mapping_zh": "两个定义分别对应卡片的双线性求和与矩阵二次型，`entropyProduction_eq_quadraticForm` 通过有限和及实乘法交换证明二者相等，而非仅约定它们相同。",
+      "mapping_en": "The two definitions correspond respectively to the card's bilinear sum and matrix quadratic form; `entropyProduction_eq_quadraticForm` proves their equality using finite sums and commutativity of real multiplication rather than merely identifying them by convention."
+    },
+    {
+      "card_statement_zh": "微观可逆性以及平衡涨落按同一线性定律回归，蕴含对所有 $i,j$ 均有 $L_{ij}=L_{ji}$。",
+      "card_statement_en": "Microscopic reversibility together with regression of equilibrium fluctuations according to the same linear law implies $L_{ij}=L_{ji}$ for all $i,j$.",
+      "lean_declaration": "`ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`",
+      "mapping_zh": "主定理的 `hreciprocity : L.IsSymm` 与 $L^T=L$ 完全对应，并作为第一项结论保留；随机微观桥接未在 Lean 中重建，已登记为 G1。",
+      "mapping_en": "The main theorem's `hreciprocity : L.IsSymm` corresponds exactly to $L^T=L$ and is retained as the first conclusion; the stochastic microscopic bridge is not reconstructed in Lean and is recorded as G1."
+    },
+    {
+      "card_statement_zh": "第二定律要求对所有允许力向量都有 $\\sigma=X^TLX\\geq0$，所以对称部分 $(L+L^T)/2$ 为半正定矩阵。",
+      "card_statement_en": "The second-law requirement is $\\sigma=X^TLX\\geq0$ for every admissible force vector, so the symmetric part $(L+L^T)/2$ is positive semidefinite.",
+      "lean_declaration": "`ONREC.symmetricPart`, `ONREC.quadraticForm_symmetricPart`, `ONREC.symmetricPart_posSemidef_of_entropyProduction_nonneg`, `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`",
+      "mapping_zh": "`quadraticForm_symmetricPart` 证明转置部分对二次型无贡献，`symmetricPart_posSemidef_of_entropyProduction_nonneg` 从非负性构造半正定性；主定理将其与倒易结论合取。允许域的全实向量解释登记为 G2。",
+      "mapping_en": "`quadraticForm_symmetricPart` proves that the transposed part does not alter the quadratic form, and `symmetricPart_posSemidef_of_entropyProduction_nonneg` constructs positive semidefiniteness from nonnegativity; the main theorem conjoins this with reciprocity. The all-real-vector interpretation of admissibility is recorded as G2."
+    },
+    {
+      "card_statement_zh": "倒易对称性限制与耗散半正定限制彼此独立，单有熵产生非负性不能证明倒易对称性。",
+      "card_statement_en": "The reciprocal-symmetry and dissipative positive-semidefiniteness restrictions are distinct, and positivity alone does not prove reciprocity.",
+      "lean_declaration": "`ONREC.positiveNonsymmetricMatrix`, `ONREC.positivity_alone_does_not_prove_reciprocity`",
+      "mapping_zh": "矩阵 $\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}$ 被证明具有非负熵产生和半正定对称部分，同时明确证明其不对称；主定理的半正定辅助证明也不调用 `hreciprocity`。",
+      "mapping_en": "The matrix $\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}$ is proved to have nonnegative entropy production and a positive-semidefinite symmetric part while explicitly being nonsymmetric; the main semidefiniteness auxiliary proof also never invokes `hreciprocity`."
+    },
+    {
+      "card_statement_zh": "$\\sigma$ 的单位为 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$，各矩阵元单位由通量--力配对确定。",
+      "card_statement_en": "The unit of $\\sigma$ is $\\mathrm{J\\,K^{-1}\\,s^{-1}}$, and matrix-component units are fixed by the flux--force pairing.",
+      "lean_declaration": "`ONREC.entropyProductionDimension`, `ONREC.entropyProductionUnit`, `ONREC.DimensionalPairing`, `ONREC.DimensionalPairing.coefficient_paired_dimension`",
+      "mapping_zh": "共享 kernel 的 `Dimension` 与 `SIUnit` 记录熵产生单位；`DimensionalPairing` 字段检查每个矩阵元和共轭对的量纲关系，辅助定理进一步证明每个 $L_{ij}X_jX_i$ 项具有熵产生量纲。",
+      "mapping_en": "Shared-kernel `Dimension` and `SIUnit` record the entropy-production unit; `DimensionalPairing` fields check every matrix-entry and conjugate-pair dimension relation, and the auxiliary theorem proves that every $L_{ij}X_jX_i$ term has entropy-production dimension."
+    },
+    {
+      "card_statement_zh": "本陈述不处理非线性远离平衡响应或任意非共轭参数化，并假设零磁场、无 Coriolis 耦合和时间反演奇变量。",
+      "card_statement_en": "The statement does not cover nonlinear far-from-equilibrium response or arbitrary nonconjugate parameterizations, and assumes zero magnetic field and no Coriolis coupling or time-reversal-odd variables.",
+      "lean_declaration": "`ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`",
+      "mapping_zh": "Lean 模型只有线性矩阵响应和共轭双线性熵产生，没有磁场、Coriolis、奇变量或非线性响应参数；接口 A1、A2、A6 与限制部分明确阻止把这些结论外推到未建模范围。",
+      "mapping_en": "The Lean model contains only linear matrix response and conjugate bilinear entropy production, with no magnetic-field, Coriolis, odd-variable, or nonlinear-response parameters; interface A1, A2, A6 and the limitations explicitly prevent extrapolation beyond the modeled scope."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "ONREC.onsager_main_witness",
+      "kind": "concrete_reciprocal_offdiagonal_model_with_nonzero_entropy",
+      "detail_zh": "取 $L=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$，逐项证明其对称并对任意 $x,y$ 得到 $\\sigma=x^2+y^2+(x+y)^2\\geq0$。随后应用主定理得到对称部分半正定，并计算 $\\sigma(1,0)=2$。因此主定理两个前提可同时满足，且见证包含非零非对角耦合和非零熵产生，不是空类型或零结论退化。",
+      "detail_en": "For $L=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$, symmetry is proved entrywise and $\\sigma=x^2+y^2+(x+y)^2\\geq0$ for arbitrary $x,y$. The main theorem then yields positive semidefiniteness of the symmetric part, and evaluation gives $\\sigma(1,0)=2$. Thus both main premises are simultaneously inhabited, with nonzero off-diagonal coupling and nonzero entropy production rather than an empty-type or zero-value degeneration."
+    },
+    {
+      "check": "ONREC.positivity_alone_does_not_prove_reciprocity",
+      "kind": "dissipative_nonreciprocal_counterexample",
+      "detail_zh": "对 $L=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}$ 直接化简得到 $\\sigma(x,y)=(x+y)^2\\geq0$，并由一般定理得到其对称部分半正定；同时第 $(1,0)$ 与 $(0,1)$ 矩阵元分别为 $0$ 和 $2$，严格证明 $L$ 不对称。该反例机械检查卡片关于非负性不能单独证明倒易性的非声明。",
+      "detail_en": "For $L=\\begin{pmatrix}1&2\\\\0&1\\end{pmatrix}$, simplification gives $\\sigma(x,y)=(x+y)^2\\geq0$, and the general theorem yields a positive-semidefinite symmetric part; meanwhile entries $(1,0)$ and $(0,1)$ are respectively $0$ and $2$, proving that $L$ is not symmetric. This counterexample mechanically checks the card's non-claim that positivity alone cannot prove reciprocity."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions": [
+    {
+      "decision_zh": "使用任意有限类型 `ι` 上的实矩阵，而不是固定维数或向量列表。这样主定理直接覆盖任意有限变量集合，并复用 Mathlib 的 `Matrix.IsSymm` 与 `Matrix.PosSemidef` 关系接口。",
+      "decision_en": "Uses real matrices over an arbitrary finite type `ι`, rather than a fixed dimension or vector lists. The main theorem therefore covers any finite variable set and reuses Mathlib's `Matrix.IsSymm` and `Matrix.PosSemidef` relation interfaces."
+    },
+    {
+      "decision_zh": "实矩阵元表示协调 SI 下的数值，物理量纲由共享 `Dimension`、`SIUnit` 与局部 `DimensionalPairing` 记录。没有把不同单位的矩阵元错误声明为依赖单位类型，也没有声称裸实数自动完成量纲检查。",
+      "decision_en": "Real matrix entries are numerical representatives in coherent SI, while physical dimensions are recorded by shared `Dimension`, `SIUnit`, and local `DimensionalPairing`. Differently dimensioned entries are not falsely typed as dependently unit-typed values, and bare reals are not claimed to perform dimensional checking automatically."
+    },
+    {
+      "decision_zh": "把倒易对称性保留为显式 `hreciprocity`，把非负性保留为显式 `hsecondLaw`。对称部分半正定的辅助定理只需要后者，从依赖结构上防止把两个物理限制混为一谈。",
+      "decision_en": "Reciprocity remains the explicit `hreciprocity`, while nonnegativity remains the explicit `hsecondLaw`. The auxiliary positive-semidefiniteness theorem needs only the latter, preventing the two physical restrictions from being conflated at the dependency level."
+    },
+    {
+      "decision_zh": "为得到标准全局 `Matrix.PosSemidef`，将允许域显式取为所有 `ι → ℝ`。未假设正定性、可逆性、严格正熵产生或 $L$ 本身对称来证明对称部分半正定。",
+      "decision_en": "To obtain standard global `Matrix.PosSemidef`, admissibility is explicitly all of `ι → ℝ`. Positive definiteness, invertibility, strictly positive entropy production, and symmetry of $L$ itself are not assumed in proving positive semidefiniteness of the symmetric part."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "采用协调 SI 数值表示。$\\sigma$ 使用 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$，其 kernel 量纲为 $L^2MT^{-3}\\Theta^{-1}$；$\\dim L_{ij}=\\dim J_i-\\dim X_j$，且 $\\dim J_i+\\dim X_i=\\dim\\sigma$。$X=0$ 是平衡参考点，未指定温度、压力或其他标准态数值。`QuantityConvention` 是字符串级约定，`DimensionalPairing` 才提供 Lean 字段级量纲等式。",
+    "units_conventions_en": "Coherent-SI numerical representatives are used. The unit of $\\sigma$ is $\\mathrm{J\\,K^{-1}\\,s^{-1}}$, with kernel dimension $L^2MT^{-3}\\Theta^{-1}$; $\\dim L_{ij}=\\dim J_i-\\dim X_j$ and $\\dim J_i+\\dim X_i=\\dim\\sigma$. The equilibrium reference is $X=0$, with no numerical temperature, pressure, or other standard state fixed. `QuantityConvention` is a string-level convention, while `DimensionalPairing` supplies Lean field-level dimensional equalities."
+  },
+  "limitations": [
+    {
+      "description_zh": "未形式化平衡涨落的概率分布、时间相关函数或时间反演下的协方差恒等式，因此本工件是卡片倒易结论及其矩阵后果的形式化，不是从第一性统计动力学完整推导 Onsager 定理。",
+      "description_en": "Equilibrium-fluctuation probability distributions, time-correlation functions, and covariance identities under time reversal are not formalized. This artifact therefore formalizes the card's reciprocity conclusion and its matrix consequences, not a complete derivation of Onsager's theorem from first-principles statistical dynamics."
+    },
+    {
+      "description_zh": "主定理采用全域实向量非负性；对仅含平衡邻域、锥、仿射子空间或其他真子集的允许域，需要额外域假设和相应的局部半正定表述，本工件不作此类推广。",
+      "description_en": "The main theorem uses nonnegativity on the whole real vector space. Admissible domains that are only equilibrium neighborhoods, cones, affine subspaces, or other proper subsets require additional domain premises and corresponding restricted positivity statements; no such generalization is claimed."
+    },
+    {
+      "description_zh": "不包含有磁场或 Coriolis 耦合时的 Casimir 符号、时间反演奇变量、非线性响应、非共轭坐标变换或任意非平衡稳态。",
+      "description_en": "Casimir signs with magnetic fields or Coriolis coupling, time-reversal-odd variables, nonlinear response, nonconjugate coordinate transformations, and arbitrary nonequilibrium steady states are not included."
+    }
+  ]
+}
