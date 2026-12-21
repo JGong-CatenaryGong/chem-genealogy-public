@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `0301bdd084926a2d0e4ff9e49c5c65d2d07925d1`
-- Generated from commit date: `2026-12-21T01:28:26+08:00`
+- Source commit: `fd4668f8cc6171a37ebb7e0f89350f8333ccf279`
+- Generated from commit date: `2026-12-21T12:59:02+08:00`
 - Theories: 295
 - Accepted submissions: 249
-- Accepted relation packages: 169
+- Accepted relation packages: 170
 
 ## Trust and verification
 
@@ -2778,6 +2778,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_0d722574d12b2bfd5b288f11` | `TH-000213` ↔ `TH-000218` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 | `sub_c2f462090a74c4f27478e12b` | `TH-000218` ↔ `TH-000235` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_b7c9ea0e8eba0c0d75c00e4e` | `TH-000224` ↔ `TH-000229` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+| `sub_8cd17485f62f337f9e2e9313` | `TH-000226` ↔ `TH-000253` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 | `sub_b5f8a619ce2dbcaf12b55dd9` | `TH-000231` ↔ `TH-000232` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_45f43750a03dc6b14b5e4cc3` | `TH-000232` ↔ `TH-000035` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_ec8bb1f4ed769f4cba87c0ee` | `TH-000232` ↔ `TH-000242` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
