@@ -1,0 +1,450 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "theory_no": "TH-000268",
+  "theory_version": 1,
+  "task_id": "job_ba68d211526bfe4269df0457",
+  "name_zh": "Curtin–Hammett快速平衡产物比定律",
+  "name_en": "Curtin–Hammett Fast-Equilibrium Product-Ratio Law",
+  "abbreviation": "CHRATIO",
+  "statement_hash": "2cc6a13efed041c997e4647ee83ee5722136477168c7eb688908a580092116ae",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "ChemLean.CHRATIO.curtin_hammett_product_ratio",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Proofs/Checks.lean",
+    "Proofs/CurtinHammett.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "kernel_imports": [
+    "ChemLean.Kernel.Kinetics"
+  ],
+  "provisional_definitions": [
+    "ChemLean.CHRATIO.CurtinHammettNetwork",
+    "ChemLean.CHRATIO.formationRateA",
+    "ChemLean.CHRATIO.formationRateB",
+    "ChemLean.CHRATIO.branchingRatio",
+    "ChemLean.CHRATIO.chratioConvention",
+    "ChemLean.CHRATIO.witnessPreEquilibrium",
+    "ChemLean.CHRATIO.witnessNetwork"
+  ],
+  "declarations": {
+    "definitions": [
+      "ChemLean.CHRATIO.formationRateA",
+      "ChemLean.CHRATIO.formationRateB",
+      "ChemLean.CHRATIO.branchingRatio",
+      "ChemLean.CHRATIO.chratioConvention",
+      "ChemLean.CHRATIO.witnessPreEquilibrium",
+      "ChemLean.CHRATIO.witnessNetwork"
+    ],
+    "main_theorems": [
+      "ChemLean.CHRATIO.curtin_hammett_product_ratio",
+      "ChemLean.CHRATIO.curtin_hammett_rate_ratio",
+      "ChemLean.CHRATIO.curtin_hammett_product_balance"
+    ],
+    "auxiliary_theorems": [
+      "ChemLean.CHRATIO.formationRateB_eq_branching_mul",
+      "ChemLean.CHRATIO.branchingRatio_pos",
+      "ChemLean.CHRATIO.product_formation_rate_ratio",
+      "ChemLean.CHRATIO.product_balance",
+      "ChemLean.CHRATIO.product_ratio",
+      "ChemLean.CHRATIO.productB_pos",
+      "ChemLean.CHRATIO.curtin_hammett_product_ratio_core",
+      "ChemLean.CHRATIO.witness_product_ratio_core",
+      "ChemLean.CHRATIO.witness_product_ratio_eq_ten_core",
+      "ChemLean.CHRATIO.witness_minor_conformer_dominates_core"
+    ],
+    "nontriviality_checks": [
+      "ChemLean.CHRATIO.witness_product_ratio",
+      "ChemLean.CHRATIO.witness_minor_conformer_dominates"
+    ]
+  },
+  "formalization_kind": "substantive",
+  "relation_relevant_results": [
+    "ChemLean.CHRATIO.curtin_hammett_product_ratio",
+    "ChemLean.CHRATIO.curtin_hammett_rate_ratio",
+    "ChemLean.CHRATIO.curtin_hammett_product_balance"
+  ],
+  "interface": {
+    "definitions": [
+      {
+        "name": "ChemLean.CHRATIO.CurtinHammettNetwork",
+        "signature": "structure CurtinHammettNetwork where\n  preEquilibrium : ChemLean.Kernel.PreEquilibriumApprox\n  kA kB : ℝ\n  kA_pos : 0 < kA\n  kB_pos : 0 < kB\n  A B PA PB : ChemLean.Kernel.ConcentrationTrajectory\n  maintainedPreEquilibrium : ∀ t : ℝ, 0 ≤ t → B.conc t = preEquilibrium.K_eq * A.conc t\n  productRateA : ∀ t : ℝ, 0 ≤ t → HasDerivAt PA.conc (kA * A.conc t) t\n  productRateB : ∀ t : ℝ, 0 ≤ t → HasDerivAt PB.conc (kB * B.conc t) t\n  productA_initial : PA.conc 0 = 0\n  productB_initial : PB.conc 0 = 0",
+        "role_zh": "维持预均衡的双反应物—双产物一级动力学模型；所有物理假设均为可检查字段，主定理另以完全显式字段实例化该结构。",
+        "role_en": "A maintained-pre-equilibrium two-reactant/two-product first-order kinetic model; every physical premise is an inspectable field, and the primary theorem separately instantiates the structure with fully explicit fields.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A7",
+          "G1",
+          "G2"
+        ],
+        "units_zh": "浓度轨迹共用 kernel 默认的 $\\mathrm{mol/L}$；$k_A,k_B$ 的数值取 $\\mathrm{s^{-1}}$；$K_{AB}$ 与分支比无量纲。",
+        "units_en": "Concentration trajectories share the kernel default $\\mathrm{mol/L}$; numerical $k_A,k_B$ values use $\\mathrm{s^{-1}}$; $K_{AB}$ and the branching ratio are dimensionless.",
+        "reference_state_zh": "固定均匀混合反应条件；无热力学标准态。",
+        "reference_state_en": "Fixed homogeneous well-mixed reaction conditions; no thermodynamic standard state."
+      },
+      {
+        "name": "ChemLean.CHRATIO.formationRateA",
+        "signature": "def formationRateA (N : CurtinHammettNetwork) (t : ℝ) : ℝ := N.kA * N.A.conc t",
+        "role_zh": "$A\\to P_A$ 的瞬时一级生成速率 $k_A[A](t)$。",
+        "role_en": "The instantaneous first-order formation rate $k_A[A](t)$ for $A\\to P_A$.",
+        "assumption_ids": [
+          "A2",
+          "A4",
+          "A7"
+        ],
+        "units_zh": "$\\mathrm{mol\\,L^{-1}\\,s^{-1}}$。",
+        "units_en": "$\\mathrm{mol\\,L^{-1}\\,s^{-1}}$.",
+        "reference_state_zh": "无额外参考态。",
+        "reference_state_en": "No additional reference state."
+      },
+      {
+        "name": "ChemLean.CHRATIO.formationRateB",
+        "signature": "def formationRateB (N : CurtinHammettNetwork) (t : ℝ) : ℝ := N.kB * N.B.conc t",
+        "role_zh": "$B\\to P_B$ 的瞬时一级生成速率 $k_B[B](t)$。",
+        "role_en": "The instantaneous first-order formation rate $k_B[B](t)$ for $B\\to P_B$.",
+        "assumption_ids": [
+          "A2",
+          "A4",
+          "A7"
+        ],
+        "units_zh": "$\\mathrm{mol\\,L^{-1}\\,s^{-1}}$。",
+        "units_en": "$\\mathrm{mol\\,L^{-1}\\,s^{-1}}$.",
+        "reference_state_zh": "无额外参考态。",
+        "reference_state_en": "No additional reference state."
+      },
+      {
+        "name": "ChemLean.CHRATIO.branchingRatio",
+        "signature": "def branchingRatio (N : CurtinHammettNetwork) : ℝ := (N.kB / N.kA) * N.preEquilibrium.K_eq",
+        "role_zh": "快速平衡分支比 $R_{B/A}=(k_B/k_A)K_{AB}$。",
+        "role_en": "The fast-equilibrium branching ratio $R_{B/A}=(k_B/k_A)K_{AB}$.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "units_zh": "无量纲。",
+        "units_en": "Dimensionless.",
+        "reference_state_zh": "不是热力学标准态或额外平衡常数。",
+        "reference_state_en": "Not a thermodynamic standard state or an additional equilibrium constant."
+      },
+      {
+        "name": "ChemLean.CHRATIO.chratioConvention",
+        "signature": "def chratioConvention : ChemLean.Kernel.QuantityConvention",
+        "role_zh": "记录浓度、一级速率常数、平衡比与分支比的共同单位及固定反应条件。",
+        "role_en": "Records the common units for concentrations, first-order rate constants, equilibrium and branching ratios, and the fixed reaction conditions.",
+        "assumption_ids": [
+          "A7"
+        ],
+        "units_zh": "浓度 $\\mathrm{mol/L}$；速率常数 $\\mathrm{s^{-1}}$；$K_{AB}$ 与比值无量纲。",
+        "units_en": "Concentrations $\\mathrm{mol/L}$; rate constants $\\mathrm{s^{-1}}$; $K_{AB}$ and ratios dimensionless.",
+        "reference_state_zh": "固定均匀混合条件；无热力学标准态。",
+        "reference_state_en": "Fixed homogeneous well-mixed conditions; no thermodynamic standard state."
+      },
+      {
+        "name": "ChemLean.CHRATIO.witnessPreEquilibrium",
+        "signature": "def witnessPreEquilibrium : ChemLean.Kernel.PreEquilibriumApprox := { kForward := 1, kReverse := 10, ... }",
+        "role_zh": "非平凡性见证的互变数据，给出 $K_{AB}=1/10$。",
+        "role_en": "Interconversion data for the non-vacuity witness, giving $K_{AB}=1/10$.",
+        "assumption_ids": [
+          "A1"
+        ],
+        "units_zh": "$q_{AB},q_{BA}$ 的数值取 $\\mathrm{s^{-1}}$。",
+        "units_en": "Numerical $q_{AB},q_{BA}$ values use $\\mathrm{s^{-1}}$.",
+        "reference_state_zh": "无额外参考态。",
+        "reference_state_en": "No additional reference state."
+      },
+      {
+        "name": "ChemLean.CHRATIO.witnessNetwork",
+        "signature": "def witnessNetwork : CurtinHammettNetwork",
+        "role_zh": "取 $q_{AB}=1,q_{BA}=10,k_A=1,k_B=100,[A]=1,[B]=1/10,[P_A]=t,[P_B]=10t$ 的具体模型。",
+        "role_en": "A concrete model with $q_{AB}=1,q_{BA}=10,k_A=1,k_B=100,[A]=1,[B]=1/10,[P_A]=t,[P_B]=10t$.",
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A7"
+        ],
+        "units_zh": "与 `chratioConvention` 相同。",
+        "units_en": "The same as `chratioConvention`.",
+        "reference_state_zh": "固定均匀混合条件；无热力学标准态。",
+        "reference_state_en": "Fixed homogeneous well-mixed conditions; no thermodynamic standard state."
+      }
+    ],
+    "main_results": [
+      {
+        "name": "ChemLean.CHRATIO.curtin_hammett_product_ratio",
+        "signature": "(P : ChemLean.Kernel.PreEquilibriumApprox) (kA kB : ℝ) (hkA : 0 < kA) (hkB : 0 < kB) (A B PA PB : ChemLean.Kernel.ConcentrationTrajectory) (hpre : ∀ t : ℝ, 0 ≤ t → B.conc t = P.K_eq * A.conc t) (hPA : ∀ t : ℝ, 0 ≤ t → HasDerivAt PA.conc (kA * A.conc t) t) (hPB : ∀ t : ℝ, 0 ≤ t → HasDerivAt PB.conc (kB * B.conc t) t) (hPA0 : PA.conc 0 = 0) (hPB0 : PB.conc 0 = 0) {t : ℝ} (ht : 0 ≤ t) (hpos : 0 < PA.conc t) : PB.conc t / PA.conc t = (kB / kA) * P.K_eq",
+        "proof_type_zh": "实质定理：由维持预均衡将两个瞬时速率成比例，再在 $[0,t]$ 上使用 `norm_image_sub_le_of_norm_deriv_le_segment'` 证明 $[P_B]-R_{B/A}[P_A]$ 为常数，并用零初值解除常数；不是 `rfl` 或纯定义展开。",
+        "proof_type_en": "Substantive theorem: maintained pre-equilibrium makes the instantaneous rates proportional; `norm_image_sub_le_of_norm_deriv_le_segment'` on $[0,t]$ then makes $[P_B]-R_{B/A}[P_A]$ constant, and zero initial values remove the constant. It is not `rfl` or a pure definitional unfolding.",
+        "explicit_assumptions_zh": [
+          "`P : ChemLean.Kernel.PreEquilibriumApprox`，即 $q_{AB},q_{BA}>0$ 且 $K_{AB}=q_{AB}/q_{BA}$。",
+          "`kA kB : ℝ` 且 `hkA : 0 < kA`、`hkB : 0 < kB`。",
+          "`A B PA PB : ChemLean.Kernel.ConcentrationTrajectory`，浓度取共同 $\\mathrm{mol/L}$ 单位。",
+          "`hpre : ∀ t ≥ 0, B.conc t = P.K_eq * A.conc t`，即维持预均衡的交叉相乘形式。",
+          "`hPA` 与 `hPB`：在全部非负时间满足两条一级产物通道的 `HasDerivAt` 速率律。",
+          "`hPA0` 与 `hPB0`：两种产物在 $t=0$ 时浓度为零。",
+          "`ht : 0 ≤ t` 与 `hpos : 0 < PA.conc t`。"
+        ],
+        "explicit_assumptions_en": [
+          "`P : ChemLean.Kernel.PreEquilibriumApprox`, i.e. $q_{AB},q_{BA}>0$ and $K_{AB}=q_{AB}/q_{BA}$.",
+          "`kA kB : ℝ` with `hkA : 0 < kA` and `hkB : 0 < kB`.",
+          "`A B PA PB : ChemLean.Kernel.ConcentrationTrajectory`, with concentrations in the common $\\mathrm{mol/L}$ unit.",
+          "`hpre : ∀ t ≥ 0, B.conc t = P.K_eq * A.conc t`, the cross-multiplied maintained-pre-equilibrium relation.",
+          "`hPA` and `hPB`: the two first-order product-channel `HasDerivAt` rate laws at every nonnegative time.",
+          "`hPA0` and `hPB0`: both product concentrations vanish at $t=0$.",
+          "`ht : 0 ≤ t` and `hpos : 0 < PA.conc t`."
+        ],
+        "relation_relevant": true,
+        "summary_zh": "在维持预均衡、两条不可逆一级产物通道与零产物初值下，证明 $t\\ge0$ 且 $[P_A](t)>0$ 时 $[P_B](t)/[P_A](t)=(k_B/k_A)K_{AB}$。",
+        "summary_en": "Under maintained pre-equilibrium, two irreversible first-order product channels, and zero initial product concentrations, proves $[P_B](t)/[P_A](t)=(k_B/k_A)K_{AB}$ for $t\\ge0$ with $[P_A](t)>0$."
+      },
+      {
+        "name": "ChemLean.CHRATIO.curtin_hammett_rate_ratio",
+        "signature": "(N : ChemLean.CHRATIO.CurtinHammettNetwork) {t : ℝ} (ht : 0 ≤ t) (hA : N.A.conc t ≠ 0) : deriv N.PB.conc t / deriv N.PA.conc t = ChemLean.CHRATIO.formationRateB N t / ChemLean.CHRATIO.formationRateA N t ∧ deriv N.PB.conc t / deriv N.PA.conc t = ChemLean.CHRATIO.branchingRatio N",
+        "proof_type_zh": "实质定理：使用产物速率导数的唯一性、维持预均衡和正 $k_A$ 消去非零分母；不是定义展开。",
+        "proof_type_en": "Substantive theorem: uses uniqueness of derivatives for the product rate laws, maintained pre-equilibrium, and positive $k_A$ to cancel a nonzero denominator; not a definitional unfolding.",
+        "explicit_assumptions_zh": [
+          "`N : CurtinHammettNetwork`，其全部字段显式给出正速率常数、维持预均衡、速率律与零初值。",
+          "`ht : 0 ≤ t`。",
+          "`hA : N.A.conc t ≠ 0`，保证瞬时速率比的分母非零。"
+        ],
+        "explicit_assumptions_en": [
+          "`N : CurtinHammettNetwork`, whose fields explicitly provide positive rate constants, maintained pre-equilibrium, rate laws, and zero initial values.",
+          "`ht : 0 ≤ t`.",
+          "`hA : N.A.conc t ≠ 0`, ensuring a nonzero denominator for the instantaneous rate ratio."
+        ],
+        "relation_relevant": true,
+        "summary_zh": "证明瞬时产物生成速率比既等于 $(k_B[B])/(k_A[A])$，又等于分支比 $(k_B/k_A)K_{AB}$。",
+        "summary_en": "Proves that the instantaneous product-formation rate ratio equals both $(k_B[B])/(k_A[A])$ and the branching ratio $(k_B/k_A)K_{AB}$."
+      },
+      {
+        "name": "ChemLean.CHRATIO.curtin_hammett_product_balance",
+        "signature": "(N : ChemLean.CHRATIO.CurtinHammettNetwork) {t : ℝ} (ht : 0 ≤ t) : N.PB.conc t = ChemLean.CHRATIO.branchingRatio N * N.PA.conc t",
+        "proof_type_zh": "实质定理：在 $[0,t]$ 上应用零导数区间均值定理，再由两种产物的零初值得到累积量分支恒等式。",
+        "proof_type_en": "Substantive theorem: applies the zero-derivative interval mean-value theorem on $[0,t]$ and then uses zero initial product concentrations to obtain the accumulated-amount branching identity.",
+        "explicit_assumptions_zh": [
+          "`N : CurtinHammettNetwork`，包含全部显式动力学前提。",
+          "`ht : 0 ≤ t`。"
+        ],
+        "explicit_assumptions_en": [
+          "`N : CurtinHammettNetwork`, containing all explicit kinetic premises.",
+          "`ht : 0 ≤ t`."
+        ],
+        "relation_relevant": true,
+        "summary_zh": "证明零初值下 $[P_B](t)=((k_B/k_A)K_{AB})[P_A](t)$，无需预先假设 $[P_A](t)>0$。",
+        "summary_en": "Proves $[P_B](t)=((k_B/k_A)K_{AB})[P_A](t)$ with zero initial values, without presupposing $[P_A](t)>0$."
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_zh": "$A\\rightleftharpoons B$ 的两个互变速率常数 $q_{AB},q_{BA}>0$，单位 $\\mathrm{s^{-1}}$，且 $K_{AB}=q_{AB}/q_{BA}$；由 kernel `PreEquilibriumApprox` 承载。",
+        "statement_en": "The two interconversion rate constants $q_{AB},q_{BA}>0$ have unit $\\mathrm{s^{-1}}$, and $K_{AB}=q_{AB}/q_{BA}$; they are carried by the kernel `PreEquilibriumApprox`."
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_zh": "$A\\to P_A$ 与 $B\\to P_B$ 为不可逆一级通道，固定速率常数 $k_A,k_B>0$，单位 $\\mathrm{s^{-1}}$。",
+        "statement_en": "$A\\to P_A$ and $B\\to P_B$ are irreversible first-order channels with fixed rate constants $k_A,k_B>0$ in $\\mathrm{s^{-1}}$."
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_zh": "在非负时间维持预均衡：$[B](t)=K_{AB}[A](t)$。在 $[A](t)\\ne0$ 时它等价于卡片的 $[B](t)/[A](t)=K_{AB}$。",
+        "statement_en": "Maintained pre-equilibrium at nonnegative times: $[B](t)=K_{AB}[A](t)$. When $[A](t)\\ne0$, this is equivalent to the card's $[B](t)/[A](t)=K_{AB}$."
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_zh": "在非负时间，$d[P_A]/dt=k_A[A](t)$ 且 $d[P_B]/dt=k_B[B](t)$；Lean 以 `HasDerivAt` 明确编码这两条速率律。",
+        "statement_en": "At nonnegative times, $d[P_A]/dt=k_A[A](t)$ and $d[P_B]/dt=k_B[B](t)$; Lean encodes these two rate laws explicitly with `HasDerivAt`."
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_zh": "两种产物在 $t=0$ 时初始浓度均为零，并在同一时间区间 $[0,t]$ 内累积。",
+        "statement_en": "Both products have zero initial concentration at $t=0$ and accumulate over the same interval $[0,t]$."
+      },
+      {
+        "id": "A6",
+        "source": "card",
+        "statement_zh": "累积产物比定理取 $t\\ge0$，并只在 $[P_A](t)>0$ 时作除法；瞬时速率比另要求 $[A](t)\\ne0$。",
+        "statement_en": "The accumulated product-ratio theorem takes $t\\ge0$ and divides only when $[P_A](t)>0$; the instantaneous rate-ratio theorem separately requires $[A](t)\\ne0$."
+      },
+      {
+        "id": "A7",
+        "source": "card",
+        "statement_zh": "所有浓度采用共同物质的量–体积单位，速率常数与反应条件固定；模型只有上述两条产物通道，不含额外通道或产物逆反应。",
+        "statement_en": "All concentrations use a common amount-per-volume unit, rate coefficients and conditions are fixed, and the model contains only the two stated product channels, with no additional channel or product reverse reaction."
+      },
+      {
+        "id": "G1",
+        "source": "gap",
+        "statement_zh": "卡片只给定定性快速平衡极限，没有有限互变速率下的定量尺度分离参数或误差界；本工件因此以维持预均衡为显式条件，只证明极限分支律。",
+        "statement_en": "The card gives only a qualitative fast-equilibrium limit, with no quantitative scale-separation parameter or error bound at finite interconversion rates; this artifact therefore takes maintained pre-equilibrium as an explicit condition and proves only the limiting branching law."
+      },
+      {
+        "id": "G2",
+        "source": "gap",
+        "statement_zh": "从瞬时速率比例推出累积比例需要产物轨迹在非负时间满足 `HasDerivAt` 正则性；该数学正则性作为 `hPA`、`hPB` 显式假设保留。",
+        "statement_en": "Passing from proportional instantaneous rates to accumulated amounts requires `HasDerivAt` regularity of the product trajectories at nonnegative times; this mathematical regularity is retained as the explicit hypotheses `hPA` and `hPB`."
+      }
+    ],
+    "units_conventions_zh": "四种浓度 $[A],[B],[P_A],[P_B]$ 共用 kernel `ConcentrationTrajectory` 的默认 $\\mathrm{mol/L}$ 单位；$q_{AB},q_{BA},k_A,k_B$ 的实数值取 $\\mathrm{s^{-1}}$；$K_{AB}$、瞬时速率比与累积产物比均无量纲。参考态是固定均匀混合反应条件，不引入温度、压力或热力学标准态。单位约定由 `chratioConvention` 记录，主公式直接使用实数值。",
+    "units_conventions_en": "The four concentrations $[A],[B],[P_A],[P_B]$ share the kernel `ConcentrationTrajectory` default $\\mathrm{mol/L}$ unit; real values of $q_{AB},q_{BA},k_A,k_B$ use $\\mathrm{s^{-1}}$; $K_{AB}$, instantaneous rate ratios, and accumulated product ratios are dimensionless. The reference is fixed homogeneous well-mixed reaction conditions, with no introduced temperature, pressure, or thermodynamic standard state. `chratioConvention` records the convention, while the main formulas use real values directly.",
+    "model_parameters": [
+      {
+        "name": "P / q_AB / q_BA",
+        "type": "ChemLean.Kernel.PreEquilibriumApprox",
+        "constraint_zh": "`P.kForward > 0`、`P.kReverse > 0`，且 `P.K_eq = P.kForward / P.kReverse`；数值单位为 $\\mathrm{s^{-1}}$。",
+        "constraint_en": "`P.kForward > 0` and `P.kReverse > 0`, with `P.K_eq = P.kForward / P.kReverse`; numerical values use $\\mathrm{s^{-1}}$.",
+        "role_zh": "互变速率与预平衡常数。",
+        "role_en": "Interconversion rates and pre-equilibrium constant."
+      },
+      {
+        "name": "kA",
+        "type": "ℝ",
+        "constraint_zh": "`0 < kA`；数值单位为 $\\mathrm{s^{-1}}$。",
+        "constraint_en": "`0 < kA`; numerical value uses $\\mathrm{s^{-1}}$.",
+        "role_zh": "$A\\to P_A$ 一级速率常数。",
+        "role_en": "First-order rate constant for $A\\to P_A$."
+      },
+      {
+        "name": "kB",
+        "type": "ℝ",
+        "constraint_zh": "`0 < kB`；数值单位为 $\\mathrm{s^{-1}}$。",
+        "constraint_en": "`0 < kB`; numerical value uses $\\mathrm{s^{-1}}$.",
+        "role_zh": "$B\\to P_B$ 一级速率常数。",
+        "role_en": "First-order rate constant for $B\\to P_B$."
+      },
+      {
+        "name": "A / B",
+        "type": "ChemLean.Kernel.ConcentrationTrajectory",
+        "constraint_zh": "浓度数值共用 $\\mathrm{mol/L}$；除瞬时速率比所需的 `A.conc t ≠ 0` 外，不额外假设正性。",
+        "constraint_en": "Concentration values share $\\mathrm{mol/L}$; no positivity is assumed beyond `A.conc t ≠ 0` when needed for the instantaneous rate ratio.",
+        "role_zh": "两个快速互变反应物的浓度轨迹。",
+        "role_en": "Concentration trajectories of the two rapidly interconverting reactants."
+      },
+      {
+        "name": "PA / PB",
+        "type": "ChemLean.Kernel.ConcentrationTrajectory",
+        "constraint_zh": "浓度数值共用 $\\mathrm{mol/L}$，在 $0$ 处为零，并满足显式 `HasDerivAt` 速率律；累积比另要求 `PA.conc t > 0`。",
+        "constraint_en": "Concentration values share $\\mathrm{mol/L}$, vanish at $0$, and satisfy the explicit `HasDerivAt` rate laws; the accumulated ratio separately requires `PA.conc t > 0`.",
+        "role_zh": "两种产物的浓度轨迹。",
+        "role_en": "Concentration trajectories of the two products."
+      },
+      {
+        "name": "hpre",
+        "type": "Prop",
+        "constraint_zh": "`∀ t ≥ 0, B.conc t = P.K_eq * A.conc t`。",
+        "constraint_en": "`∀ t ≥ 0, B.conc t = P.K_eq * A.conc t`.",
+        "role_zh": "维持预均衡假设。",
+        "role_en": "Maintained-pre-equilibrium hypothesis."
+      },
+      {
+        "name": "hPA / hPB",
+        "type": "Prop",
+        "constraint_zh": "在全部非负时间分别满足 `HasDerivAt PA.conc (kA * A.conc t) t` 与 `HasDerivAt PB.conc (kB * B.conc t) t`。",
+        "constraint_en": "At every nonnegative time, satisfy `HasDerivAt PA.conc (kA * A.conc t) t` and `HasDerivAt PB.conc (kB * B.conc t) t`, respectively.",
+        "role_zh": "两条不可逆一级产物通道的速率律与所需正则性。",
+        "role_en": "Rate laws and required regularity for the two irreversible first-order product channels."
+      },
+      {
+        "name": "hPA0 / hPB0",
+        "type": "Prop",
+        "constraint_zh": "`PA.conc 0 = 0` 且 `PB.conc 0 = 0`。",
+        "constraint_en": "`PA.conc 0 = 0` and `PB.conc 0 = 0`.",
+        "role_zh": "两种产物的零初值条件。",
+        "role_en": "Zero-initial-value conditions for both products."
+      },
+      {
+        "name": "t",
+        "type": "ℝ",
+        "constraint_zh": "`0 ≤ t`；累积产物比还要求 `0 < PA.conc t`。",
+        "constraint_en": "`0 ≤ t`; the accumulated product ratio additionally requires `0 < PA.conc t`.",
+        "role_zh": "共同累积时间的终点。",
+        "role_en": "Endpoint of the common accumulation interval."
+      },
+      {
+        "name": "N",
+        "type": "ChemLean.CHRATIO.CurtinHammettNetwork",
+        "constraint_zh": "结构体字段完整给出上述所有模型数据与假设；投影可直接检查，主定理提供显式字段实例化。",
+        "constraint_en": "The structure fields provide all model data and hypotheses above; projections are directly inspectable, and the primary theorem supplies an explicit-field instantiation.",
+        "role_zh": "速率比与累积平衡定理的打包模型参数。",
+        "role_en": "Packaged model parameter for the rate-ratio and accumulated-balance theorems."
+      }
+    ]
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "forbidden_constructs_absent": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "audit_result_zh": "对主定理、瞬时速率比、累积平衡、分支比正性、产物正性与两个见证定理执行 `#print axioms`，结果均只依赖 `[propext, Classical.choice, Quot.sound]`；全部 Lean 源文件不含禁止构造。",
+    "audit_result_en": "`#print axioms` was run on the primary theorem, instantaneous rate ratio, accumulated balance, branching-ratio positivity, product positivity, and both witness theorems; every result depends only on `[propext, Classical.choice, Quot.sound]`. No Lean source contains a forbidden construct."
+  },
+  "self_check": {
+    "environment": {
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib": "v4.36.0 (kernel-1.0.0 prebuilt oleans)",
+      "kernel_release": "kernel-1.0.0",
+      "toolchain_id": "lean-4.36.0-mathlib-v4.36.0",
+      "lean_path_note_zh": "`LEAN_PATH` 包含本地编译输出、`kernel-1.0.0` olean 目录及其依赖包 olean 目录，与平台校验环境一致。",
+      "lean_path_note_en": "`LEAN_PATH` contains the local build output, the `kernel-1.0.0` olean directory, and its dependency-package olean directories, matching the platform validator."
+    },
+    "commands": [
+      "../tools/lc --root . Definitions.lean -o Definitions.olean",
+      "../tools/lc --root . Proofs/CurtinHammett.lean -o Proofs/CurtinHammett.olean",
+      "../tools/lc --root . Proofs/Checks.lean -o Proofs/Checks.olean",
+      "../tools/lc --root . Proofs.lean -o Proofs.olean",
+      "../tools/lc --root . Statements.lean -o Statements.olean",
+      "../tools/lc --root . Theory.lean -o Theory.olean",
+      "../tools/lc --root . Audit.lean > audit.log 2>&1",
+      "python3 ../tools/selfcheck.py . --task-json task_show.json > selfcheck.log 2>&1"
+    ],
+    "logs": [
+      "audit.log",
+      "selfcheck.log"
+    ],
+    "notes_zh": "前六条命令按依赖顺序编译；第七条打印公理与签名；第八条复现平台文件收集、禁止构造扫描、manifest/report 契约、statement hash、拓扑序编译与主声明公理审计。提交前清理 `Proofs/` 下的编译产物，避免收集器把二进制文件纳入提交包。",
+    "notes_en": "The first six commands compile in dependency order; the seventh prints axioms and signatures; the eighth mirrors platform file collection, forbidden-construct scanning, manifest/report contracts, statement hash, topological compilation, and primary-declaration axiom audit. Build artifacts under `Proofs/` are removed before submission so the collector does not include binaries."
+  },
+  "agent_disclosure": {
+    "model_id": "step-5",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown"
+  }
+}
