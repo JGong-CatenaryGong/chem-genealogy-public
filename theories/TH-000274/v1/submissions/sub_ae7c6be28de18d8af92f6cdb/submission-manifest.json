@@ -1,0 +1,649 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Depends only on the three standard Lean axioms; `sorry`, `admit`, custom `axiom`, `native_decide`, and `unsafe` are forbidden. `#print axioms` audits were run on the main theorem, auxiliary derivative identities, the isotropic elastic identity, and all witnesses.",
+    "policy_zh": "仅依赖 Lean 标准三公理；禁用 `sorry`、`admit`、自定义 `axiom`、`native_decide` 与 `unsafe`。已对主定理、辅助导数恒等式、各向同性弹性恒等式与全部见证运行 `#print axioms` 审计。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "FRSWELL.chainCoefficient_pos",
+      "FRSWELL.thermalEnergy_pos",
+      "FRSWELL.swollenVolume_eq_additive",
+      "FRSWELL.mixingDerivativeAlgebra",
+      "FRSWELL.elasticDerivativeAlgebra",
+      "FRSWELL.chainCoefficient_mul_molarVolume",
+      "FRSWELL.hasDerivAt_phiOfMolecules",
+      "FRSWELL.solventMoleculeNumber_pos",
+      "FRSWELL.phiOfMolecules_solventMoleculeNumber",
+      "FRSWELL.Witness.phi_pos",
+      "FRSWELL.Witness.phi_lt_one",
+      "FRSWELL.Witness.residual_zero",
+      "FRSWELL.Witness.residual_chi_difference",
+      "FRSWELL.Witness.residual_chi_ne",
+      "FRSWELL.Witness.equilibrium_witness",
+      "FRSWELL.Witness.main_theorem_instance"
+    ],
+    "definitions": [
+      "FRSWELL.volumeConvention",
+      "FRSWELL.molarVolumeConvention",
+      "FRSWELL.chainDensityConvention",
+      "FRSWELL.freeEnergyConvention",
+      "FRSWELL.Model",
+      "FRSWELL.chainCoefficient",
+      "FRSWELL.thermalEnergy",
+      "FRSWELL.swollenVolume",
+      "FRSWELL.solventMoleculeNumber",
+      "FRSWELL.isotropicStretch",
+      "FRSWELL.mixingFreeEnergy",
+      "FRSWELL.elasticFreeEnergy",
+      "FRSWELL.isotropicMixingFreeEnergy",
+      "FRSWELL.isotropicElasticFreeEnergy",
+      "FRSWELL.totalFreeEnergy",
+      "FRSWELL.frResidual",
+      "FRSWELL.phiOfMolecules",
+      "FRSWELL.IsSolventEquilibrium",
+      "FRSWELL.Witness.physConstants",
+      "FRSWELL.Witness.baseModel",
+      "FRSWELL.Witness.phi",
+      "FRSWELL.Witness.chiStar",
+      "FRSWELL.Witness.witnessModel"
+    ],
+    "main_theorems": [
+      "FRSWELL.equilibrium_implies_frEquation",
+      "FRSWELL.equilibrium_implies_frEquation_at_molecules",
+      "FRSWELL.isotropicElasticFreeEnergy_eq_general",
+      "FRSWELL.hasDerivAt_totalFreeEnergy",
+      "FRSWELL.hasDerivAt_totalFreeEnergy_of_molecules"
+    ],
+    "nontriviality_checks": [
+      "FRSWELL.Witness.residual_zero",
+      "FRSWELL.Witness.residual_chi_difference",
+      "FRSWELL.Witness.residual_chi_ne",
+      "FRSWELL.Witness.equilibrium_witness",
+      "FRSWELL.Witness.main_theorem_instance"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Proofs/Witness.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The neutral gel has dry reference volume $V_0$ and swollen volume $V$, assumes additive volumes, and defines $\\phi=V_0/V\\in(0,1)$; the artifact represents $V=V_0/\\phi$ by `FRSWELL.swollenVolume` and $N_1=(N_A V_0/\\bar V_1)(\\phi^{-1}-1)$ by `FRSWELL.solventMoleculeNumber`.",
+        "statement_zh": "中性凝胶具有干参考体积 $V_0$ 与溶胀体积 $V$，采用体积可加约定，并定义 $\\phi=V_0/V\\in(0,1)$；本工件用 `FRSWELL.swollenVolume` 表示 $V=V_0/\\phi$，用 `FRSWELL.solventMoleculeNumber` 表示 $N_1=(N_A V_0/\\bar V_1)(\\phi^{-1}-1)$。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The effective network-chain density satisfies $\\nu_e>0$, the interaction parameter $\\chi$ is dimensionless, $T$ is the temperature and $p$ the pressure held fixed during solvent exchange, and $N_1$ is the number of solvent molecules.",
+        "statement_zh": "有效网络链密度 $\\nu_e>0$，相互作用参数 $\\chi$ 为无量纲量，$T$ 为温度，$p$ 为压力且在固定 $T$、$p$ 下考察溶剂交换；$N_1$ 为溶剂分子数。"
+      },
+      {
+        "id": "A3",
+        "source": "gap",
+        "statement_en": "$V_0>0$, $\\bar V_1>0$, $T>0$, and the kernel constants satisfy $N_A>0$ and $k_B>0$; these positivity conditions are carried explicitly by fields of `FRSWELL.Model` and by the kernel `PhysicalConstants` record.",
+        "statement_zh": "$V_0>0$、$\\bar V_1>0$、$T>0$，且 kernel 常数 $N_A>0$、$k_B>0$；这些正性由 `FRSWELL.Model` 的显式字段以及 kernel `PhysicalConstants` 携带。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "The model class is isotropic additive-volume swelling of a dry-reference affine Gaussian network with only mixing and elastic free energies; ionic osmotic pressure, finite chain extensibility, network defects, and composition-dependent $\\chi$ are absent.",
+        "statement_zh": "模型类为干参考、仿射 Gaussian 网络的各向同性体积可加溶胀，只保留混合自由能与弹性自由能；不含离子渗透压、有限链伸长性、网络缺陷或随组成变化的 $\\chi$。"
+      },
+      {
+        "id": "A5",
+        "source": "card",
+        "statement_en": "The solvent-equilibrium condition is $\\partial(\\Delta F_{\\mathrm{mix}}+\\Delta F_{\\mathrm{el}})/\\partial N_1=0$ at fixed $T$ and $p$; the artifact implements it as `FRSWELL.IsSolventEquilibrium`, the vanishing of the derivative with respect to $N_1$.",
+        "statement_zh": "溶剂平衡条件为固定 $T$、$p$ 下 $\\partial(\\Delta F_{\\mathrm{mix}}+\\Delta F_{\\mathrm{el}})/\\partial N_1=0$；本工件用 `FRSWELL.IsSolventEquilibrium` 将之实现为关于 $N_1$ 的导数为零。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "FRSWELL.volumeConvention",
+        "role_en": "Kernel record for the symbols, units, and dry-reference convention of $V_0$, $V$, and $\\phi$; reuses `ChemLean.Kernel.QuantityConvention`.",
+        "role_zh": "记录 $V_0$、$V$、$\\phi$ 的符号、单位与干参考态约定的 kernel 记录；复用 `ChemLean.Kernel.QuantityConvention`。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbols `V0, V, φ`; units $\\mathrm{m^3}$, $\\mathrm{m^3}$, dimensionless; reference is the dry reference volume $V_0$ with additive-volume swelling.",
+        "units_zh": "符号 `V0, V, φ`；单位 $\\mathrm{m^3}$、$\\mathrm{m^3}$、无量纲；参考态为干参考体积 $V_0$ 与体积可加溶胀。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "FRSWELL.molarVolumeConvention",
+        "role_en": "Kernel record for the symbol, unit, and pure-solvent reference convention of the solvent molar volume $\\bar V_1$.",
+        "role_zh": "记录溶剂摩尔体积 $\\bar V_1$ 的符号、单位与纯溶剂参考态约定。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `V1bar`; unit $\\mathrm{m^3\\,mol^{-1}}$; reference is the pure solvent.",
+        "units_zh": "符号 `V1bar`；单位 $\\mathrm{m^3\\,mol^{-1}}$；参考态为纯溶剂。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "FRSWELL.chainDensityConvention",
+        "role_en": "Kernel record for the symbol, unit, and dry-reference-volume convention of the effective network-chain density $\\nu_e$.",
+        "role_zh": "记录有效网络链密度 $\\nu_e$ 的符号、单位与干参考体积约定。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbol `nu_e`; unit $\\mathrm{mol\\,m^{-3}}$; reference is the dry reference volume $V_0$.",
+        "units_zh": "符号 `nu_e`；单位 $\\mathrm{mol\\,m^{-3}}$；参考态为干参考体积 $V_0$。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "FRSWELL.freeEnergyConvention",
+        "role_en": "Kernel record for the units and reference-state convention of $\\Delta F_{\\mathrm{mix}}$, $\\Delta F_{\\mathrm{el}}$, and the total free energy.",
+        "role_zh": "记录 $\\Delta F_{\\mathrm{mix}}$、$\\Delta F_{\\mathrm{el}}$ 与总自由能的单位与参考态约定。",
+        "signature": "ChemLean.Kernel.QuantityConvention",
+        "units_en": "Symbols `ΔF_mix, ΔF_el, ΔF`; unit $\\mathrm{J}$; reference is the dry-reference affine Gaussian network at fixed $T$ and $p$.",
+        "units_zh": "符号 `ΔF_mix, ΔF_el, ΔF`；单位 $\\mathrm{J}$；参考态为固定 $T$、$p$ 下的干参考仿射 Gaussian 网络。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "FRSWELL.Model",
+        "role_en": "Parameter structure of the Flory–Rehner model: a kernel `PhysicalConstants` record (supplying $N_A$ and $k_B$), dry reference volume $V_0$, solvent molar volume $\\bar V_1$, effective network-chain density $\\nu_e$, interaction parameter $\\chi$, temperature $T$, pressure $p$, and positivity fields for $V_0,\\bar V_1,\\nu_e,T$.",
+        "role_zh": "Flory–Rehner 模型的参数结构：kernel `PhysicalConstants`（提供 $N_A$、$k_B$）、干参考体积 $V_0$、溶剂摩尔体积 $\\bar V_1$、有效网络链密度 $\\nu_e$、相互作用参数 $\\chi$、温度 $T$、压力 $p$ 以及 $V_0,\\bar V_1,\\nu_e,T$ 的正性字段。",
+        "signature": "Type",
+        "units_en": "Fields are interpreted in coherent SI: volumes in $\\mathrm{m^3}$, molar volume in $\\mathrm{m^3\\,mol^{-1}}$, chain density in $\\mathrm{mol\\,m^{-3}}$, temperature in $\\mathrm{K}$, pressure in $\\mathrm{Pa}$; $\\chi$ is dimensionless; no numerical values are fixed.",
+        "units_zh": "字段以相干 SI 解释：体积 $\\mathrm{m^3}$、摩尔体积 $\\mathrm{m^3\\,mol^{-1}}$、链密度 $\\mathrm{mol\\,m^{-3}}$、温度 $\\mathrm{K}$、压力 $\\mathrm{Pa}$；$\\chi$ 无量纲；不固定数值。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "name": "FRSWELL.chainCoefficient",
+        "role_en": "The dimensionless coefficient $C=N_A V_0/\\bar V_1$ converting $\\phi^{-1}-1$ into the solvent molecule number $N_1$.",
+        "role_zh": "无量纲系数 $C=N_A V_0/\\bar V_1$，把 $\\phi^{-1}-1$ 转换为溶剂分子数 $N_1$。",
+        "signature": "(M : FRSWELL.Model) : ℝ",
+        "units_en": "Dimensionless; the units of $N_A V_0/\\bar V_1$ cancel.",
+        "units_zh": "无量纲；由 $N_A V_0/\\bar V_1$ 的量纲相消得到。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "FRSWELL.thermalEnergy",
+        "role_en": "Thermal energy $k_BT$ in $\\mathrm{J}$.",
+        "role_zh": "热能 $k_BT$，单位为 $\\mathrm{J}$。",
+        "signature": "(M : FRSWELL.Model) : ℝ",
+        "units_en": "$\\mathrm{J}$; given by the product of $k_B$ and $T$.",
+        "units_zh": "$\\mathrm{J}$；由 $k_B$ 与 $T$ 的乘积给出。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "FRSWELL.swollenVolume",
+        "role_en": "Swollen volume $V=V_0/\\phi$; this links the card's $V$ and $\\phi$ through the additive-volume relation.",
+        "role_zh": "溶胀体积 $V=V_0/\\phi$；这样把卡片中的 $V$ 与 $\\phi$ 通过体积可加关系联系起来。",
+        "signature": "(M : FRSWELL.Model) (φ : ℝ) : ℝ",
+        "units_en": "$\\mathrm{m^3}$.",
+        "units_zh": "$\\mathrm{m^3}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "FRSWELL.solventMoleculeNumber",
+        "role_en": "Solvent molecule number $N_1=C(\\phi^{-1}-1)$ implied by the additive-volume relation.",
+        "role_zh": "体积可加关系给出的溶剂分子数 $N_1=C(\\phi^{-1}-1)$。",
+        "signature": "(M : FRSWELL.Model) (φ : ℝ) : ℝ",
+        "units_en": "Dimensionless (a molecule count); physically the number of solvent molecules.",
+        "units_zh": "无量纲（分子数）；物理上为分子个数。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "FRSWELL.isotropicStretch",
+        "role_en": "Isotropic principal stretch $\\alpha=\\phi^{-1/3}$.",
+        "role_zh": "各向同性主伸长比 $\\alpha=\\phi^{-1/3}$。",
+        "signature": "(φ : ℝ) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "FRSWELL.mixingFreeEnergy",
+        "role_en": "Mixing free energy $\\Delta F_{\\mathrm{mix}}=N_1 k_BT[\\ln(1-\\phi)+\\chi\\phi]$.",
+        "role_zh": "混合自由能 $\\Delta F_{\\mathrm{mix}}=N_1 k_BT[\\ln(1-\\phi)+\\chi\\phi]$。",
+        "signature": "(N1 kBT φ χ : ℝ) : ℝ",
+        "units_en": "$\\mathrm{J}$; `kBT` is in $\\mathrm{J}$ and `N1`, `φ`, `χ` are dimensionless.",
+        "units_zh": "$\\mathrm{J}$；`kBT` 以 $\\mathrm{J}$ 计，`N1`、`φ`、`χ` 无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "FRSWELL.elasticFreeEnergy",
+        "role_en": "Elastic free energy of the affine Gaussian network $\\Delta F_{\\mathrm{el}}=(N_A\\nu_e V_0 k_BT/2)[\\alpha_x^2+\\alpha_y^2+\\alpha_z^2-3-\\ln(\\alpha_x\\alpha_y\\alpha_z)]$.",
+        "role_zh": "仿射 Gaussian 网络的弹性自由能 $\\Delta F_{\\mathrm{el}}=(N_A\\nu_e V_0 k_BT/2)[\\alpha_x^2+\\alpha_y^2+\\alpha_z^2-3-\\ln(\\alpha_x\\alpha_y\\alpha_z)]$。",
+        "signature": "(NA nu_e V0 kBT αx αy αz : ℝ) : ℝ",
+        "units_en": "$\\mathrm{J}$; the $\\alpha_i$ are dimensionless.",
+        "units_zh": "$\\mathrm{J}$；$\\alpha_i$ 无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "FRSWELL.isotropicMixingFreeEnergy",
+        "role_en": "Isotropic mixing free energy after substituting the additive-volume function of $\\phi$ for $N_1$.",
+        "role_zh": "把 $N_1$ 用体积可加关系取为 $\\phi$ 的函数后的各向同性混合自由能。",
+        "signature": "(M : FRSWELL.Model) (φ : ℝ) : ℝ",
+        "units_en": "$\\mathrm{J}$.",
+        "units_zh": "$\\mathrm{J}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A4"
+        ],
+        "name": "FRSWELL.isotropicElasticFreeEnergy",
+        "role_en": "Isotropic elastic free energy after substituting $\\alpha_i=\\phi^{-1/3}$, simplified to $(N_A\\nu_e V_0 k_BT/2)(3\\phi^{-2/3}-3+\\ln\\phi)$; `FRSWELL.isotropicElasticFreeEnergy_eq_general` proves agreement with the original three-stretch expression.",
+        "role_zh": "代入 $\\alpha_i=\\phi^{-1/3}$ 后的各向同性弹性自由能，化简为 $(N_A\\nu_e V_0 k_BT/2)(3\\phi^{-2/3}-3+\\ln\\phi)$；`FRSWELL.isotropicElasticFreeEnergy_eq_general` 证明其与原三向表达式一致。",
+        "signature": "(M : FRSWELL.Model) (φ : ℝ) : ℝ",
+        "units_en": "$\\mathrm{J}$.",
+        "units_zh": "$\\mathrm{J}$。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "FRSWELL.totalFreeEnergy",
+        "role_en": "Total model free energy $\\Delta F_{\\mathrm{mix}}+\\Delta F_{\\mathrm{el}}$ as a function of $\\phi$ along the isotropic branch.",
+        "role_zh": "模型总自由能 $\\Delta F_{\\mathrm{mix}}+\\Delta F_{\\mathrm{el}}$，沿各向同性支路作为 $\\phi$ 的函数。",
+        "signature": "(M : FRSWELL.Model) (φ : ℝ) : ℝ",
+        "units_en": "$\\mathrm{J}$.",
+        "units_zh": "$\\mathrm{J}$。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "FRSWELL.frResidual",
+        "role_en": "The Flory–Rehner scalar residual $\\ln(1-\\phi)+\\phi+\\chi\\phi^2+\\nu_e\\bar V_1(\\phi^{1/3}-\\phi/2)$; the main theorem proves that it vanishes.",
+        "role_zh": "Flory–Rehner 标量残差 $\\ln(1-\\phi)+\\phi+\\chi\\phi^2+\\nu_e\\bar V_1(\\phi^{1/3}-\\phi/2)$；主定理证明其为零。",
+        "signature": "(M : FRSWELL.Model) (φ : ℝ) : ℝ",
+        "units_en": "Dimensionless; $\\nu_e\\bar V_1$ is dimensionless.",
+        "units_zh": "无量纲；$\\nu_e\\bar V_1$ 无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "FRSWELL.phiOfMolecules",
+        "role_en": "Volume fraction $\\phi=C(C+N_1)^{-1}$ obtained from the additive-volume relation, used to write the free energy as a function of $N_1$.",
+        "role_zh": "由体积可加关系反解出的体积分数 $\\phi=C(C+N_1)^{-1}$，用于把自由能写成 $N_1$ 的函数。",
+        "signature": "(M : FRSWELL.Model) (N1 : ℝ) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "name": "FRSWELL.IsSolventEquilibrium",
+        "role_en": "Solvent-equilibrium predicate: the derivative at $N_1$ of $N_1\\mapsto\\mathrm{totalFreeEnergy}\\,M\\,(\\phiOfMolecules\\,M\\,N_1)$ is zero, i.e. a `HasDerivAt` with derivative $0$.",
+        "role_zh": "溶剂平衡谓词：定义 $N_1\\mapsto\\mathrm{totalFreeEnergy}\\,M\\,(\\phiOfMolecules\\,M\\,N_1)$ 在 $N_1$ 处导数为零，即 `HasDerivAt` 的导数为 $0$。",
+        "signature": "(M : FRSWELL.Model) (N1 : ℝ) : Prop",
+        "units_en": "Prop (a dimensionless relation); in the derivative condition the free energy is in $\\mathrm{J}$ and $N_1$ is dimensionless, so the zero derivative has units of $\\mathrm{J}$.",
+        "units_zh": "Prop（无量纲关系）；导数条件中自由能以 $\\mathrm{J}$、$N_1$ 无量纲，零导数量纲为 $\\mathrm{J}$。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A3"
+        ],
+        "name": "FRSWELL.Witness.physConstants",
+        "role_en": "Simple positive physical-constant record for the witness: $R=F=k_B=N_A=e=h=c=1$; used only for non-vacuity checks, not as actual physical values.",
+        "role_zh": "见证用的简单正物理常数记录：$R=F=k_B=N_A=e=h=c=1$；仅用于非空性检查，不声称这些是真实物理常数值。",
+        "signature": "ChemLean.Kernel.PhysicalConstants",
+        "units_en": "Abstract positive real constants; no physical values or unit conversions are fixed.",
+        "units_zh": "抽象的正实数常数；不固定真实数值或单位换算。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "FRSWELL.Witness.baseModel",
+        "role_en": "One-parameter witness family: $V_0=\\bar V_1=\\nu_e=T=1$, $p=1$, and interaction parameter $\\chi$.",
+        "role_zh": "见证用的一参数模型族：取 $V_0=\\bar V_1=\\nu_e=T=1$、$p=1$，相互作用参数为 $\\chi$。",
+        "signature": "(χ : ℝ) : FRSWELL.Model",
+        "units_en": "Uses the coherent-SI fields of `FRSWELL.Model`; the witness values are simplified dimensionless choices.",
+        "units_zh": "使用 `FRSWELL.Model` 的相干 SI 字段；见证中数值为无量纲的简化取值。"
+      },
+      {
+        "assumption_ids": [
+          "A1"
+        ],
+        "name": "FRSWELL.Witness.phi",
+        "role_en": "Interior volume fraction of the witness, $\\phi=1/8$.",
+        "role_zh": "见证的内部体积分数 $\\phi=1/8$。",
+        "signature": "ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A4"
+        ],
+        "name": "FRSWELL.Witness.chiStar",
+        "role_en": "Interaction parameter chosen so that the witness residual vanishes at $\\phi=1/8$.",
+        "role_zh": "为使见证残差在 $\\phi=1/8$ 处为零而选择的相互作用参数。",
+        "signature": "ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "FRSWELL.Witness.witnessModel",
+        "role_en": "Concrete witness model `FRSWELL.Witness.baseModel FRSWELL.Witness.chiStar`.",
+        "role_zh": "具体见证模型 `FRSWELL.Witness.baseModel FRSWELL.Witness.chiStar`。",
+        "signature": "FRSWELL.Model",
+        "units_en": "As in `FRSWELL.Model`.",
+        "units_zh": "同 `FRSWELL.Model`。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`M : FRSWELL.Model`, whose fields give $V_0>0$, $\\bar V_1>0$, $\\nu_e>0$, $T>0$, and the kernel's positive $N_A$, $k_B$; $\\chi$ is an arbitrary real number and $p$ is fixed.",
+          "`hφ0 : 0 < φ` and `hφ1 : φ < 1`: an interior swelling state.",
+          "`heq : FRSWELL.IsSolventEquilibrium M (FRSWELL.solventMoleculeNumber M φ)`: the total free energy has zero derivative with respect to $N_1$ at fixed $T$ and $p$.",
+          "Only mixing and elastic contributions, dry-reference affine Gaussian network, isotropic additive-volume swelling; no ionic osmotic pressure, finite chain extensibility, network defects, or composition-dependent $\\chi$."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : FRSWELL.Model`，其字段给出 $V_0>0$、$\\bar V_1>0$、$\\nu_e>0$、$T>0$，以及 kernel 的正 $N_A$、$k_B$；$\\chi$ 为任意实数，$p$ 固定。",
+          "`hφ0 : 0 < φ` 与 `hφ1 : φ < 1`：内部溶胀态。",
+          "`heq : FRSWELL.IsSolventEquilibrium M (FRSWELL.solventMoleculeNumber M φ)`：固定 $T$、$p$ 下总自由能对 $N_1$ 的导数为零。",
+          "只含混合与弹性贡献、干参考仿射 Gaussian 网络、各向同性体积可加；不含离子渗透压、有限链伸长性、网络缺陷或组成依赖的 $\\chi$。"
+        ],
+        "name": "FRSWELL.equilibrium_implies_frEquation",
+        "proof_type_en": "Unfold `FRSWELL.totalFreeEnergy` and `FRSWELL.solventMoleculeNumber` and combine derivatives with `HasDerivAt`; `FRSWELL.hasDerivAt_totalFreeEnergy_of_molecules` gives the derivative with respect to $N_1$ as $k_BT$ times `FRSWELL.frResidual`; then `HasDerivAt.unique` and $k_BT>0$ force the residual to vanish, and the definition is unfolded.",
+        "proof_type_zh": "展开 `FRSWELL.totalFreeEnergy` 与 `FRSWELL.solventMoleculeNumber`，用 `HasDerivAt` 组合求导；`FRSWELL.hasDerivAt_totalFreeEnergy_of_molecules` 给出对 $N_1$ 的导数为 $k_BT$ 乘以 `FRSWELL.frResidual`；再用 `HasDerivAt.unique` 与 $k_BT>0$ 得到残差为零，最后展开定义。",
+        "relation_relevant": true,
+        "signature": "(M : FRSWELL.Model) {φ : ℝ} (hφ0 : 0 < φ) (hφ1 : φ < 1) (heq : FRSWELL.IsSolventEquilibrium M (FRSWELL.solventMoleculeNumber M φ)) : Real.log (1 - φ) + φ + M.chi * φ ^ 2 + M.nu_e * M.V1bar * (φ ^ (1 / 3) - φ / 2) = 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "`M : FRSWELL.Model` and `hn : 0 < n`.",
+          "`heq : FRSWELL.IsSolventEquilibrium M n`."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : FRSWELL.Model` 及 `hn : 0 < n`。",
+          "`heq : FRSWELL.IsSolventEquilibrium M n`。"
+        ],
+        "name": "FRSWELL.equilibrium_implies_frEquation_at_molecules",
+        "proof_type_en": "`FRSWELL.hasDerivAt_totalFreeEnergy_of_molecules` identifies the derivative as $k_BT\\cdot\\mathrm{frResidual}$; `HasDerivAt.unique` and $k_BT\\ne0$ then give a zero residual.",
+        "proof_type_zh": "由 `FRSWELL.hasDerivAt_totalFreeEnergy_of_molecules` 得到导数 $k_BT\\cdot\\mathrm{frResidual}$，再用 `HasDerivAt.unique` 和 $k_BT\\ne0$ 推出残差为零。",
+        "relation_relevant": true,
+        "signature": "(M : FRSWELL.Model) {n : ℝ} (hn : 0 < n) (heq : FRSWELL.IsSolventEquilibrium M n) : FRSWELL.frResidual M (FRSWELL.phiOfMolecules M n) = 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`M : FRSWELL.Model` and `hφ : 0 < φ`."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : FRSWELL.Model` 与 `hφ : 0 < φ`。"
+        ],
+        "name": "FRSWELL.isotropicElasticFreeEnergy_eq_general",
+        "proof_type_en": "Use the power and addition identities for real powers to prove $(\\phi^{-1/3})^2=\\phi^{-2/3}$ and $(\\phi^{-1/3})^3=\\phi^{-1}$, then $\\ln(\\phi^{-1})=-\\ln\\phi$ identifies the two expressions.",
+        "proof_type_zh": "用 $\\mathrm{rpow}$ 的乘方/加法恒等式证明 $(\\phi^{-1/3})^2=\\phi^{-2/3}$ 与 $(\\phi^{-1/3})^3=\\phi^{-1}$，再由 $\\ln(\\phi^{-1})=-\\ln\\phi$ 得到两个表达式相等。",
+        "relation_relevant": true,
+        "signature": "(M : FRSWELL.Model) {φ : ℝ} (hφ : 0 < φ) : FRSWELL.isotropicElasticFreeEnergy M φ = FRSWELL.elasticFreeEnergy M.constants.NA M.nu_e M.V0 (FRSWELL.thermalEnergy M) (FRSWELL.isotropicStretch φ) (FRSWELL.isotropicStretch φ) (FRSWELL.isotropicStretch φ)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`M : FRSWELL.Model`, `hφ0 : 0 < φ`, and `hφ1 : φ < 1`."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : FRSWELL.Model`，`hφ0 : 0 < φ` 与 `hφ1 : φ < 1`。"
+        ],
+        "name": "FRSWELL.hasDerivAt_totalFreeEnergy",
+        "proof_type_en": "Apply the product, power, logarithm, and composition rules of `HasDerivAt` to the mixing and elastic terms, then simplify algebraically with $\\phi\\in(0,1)$ to obtain $-C k_BT\\phi^{-2}\\cdot\\mathrm{frResidual}$.",
+        "proof_type_zh": "分别对混合项与弹性项使用 `HasDerivAt` 的乘积、幂、对数和组合规则，再用 $\\phi\\in(0,1)$ 进行代数化简，得到导数等于 $-C k_BT\\phi^{-2}\\cdot\\mathrm{frResidual}$。",
+        "relation_relevant": true,
+        "signature": "(M : FRSWELL.Model) {φ : ℝ} (hφ0 : 0 < φ) (hφ1 : φ < 1) : HasDerivAt (FRSWELL.totalFreeEnergy M) (-(FRSWELL.chainCoefficient M * FRSWELL.thermalEnergy M * (φ ^ 2)⁻¹ * FRSWELL.frResidual M φ)) φ"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`M : FRSWELL.Model` and `hn : 0 < n`."
+        ],
+        "explicit_assumptions_zh": [
+          "`M : FRSWELL.Model` 与 `hn : 0 < n`。"
+        ],
+        "name": "FRSWELL.hasDerivAt_totalFreeEnergy_of_molecules",
+        "proof_type_en": "Combine `FRSWELL.hasDerivAt_totalFreeEnergy` with `FRSWELL.hasDerivAt_phiOfMolecules` by the chain rule; for $n>0$ and $C>0$, $\\phi=C/(C+n)\\in(0,1)$, and multiplying by $\\phi^{-2}$ simplifies the derivative to $k_BT\\cdot\\mathrm{frResidual}$.",
+        "proof_type_zh": "使用链式法则组合 `FRSWELL.hasDerivAt_totalFreeEnergy` 与 `FRSWELL.hasDerivAt_phiOfMolecules`；在 $n>0$ 与 $C>0$ 下 $\\phi=C/(C+n)\\in(0,1)$，且导数乘以 $\\phi^{-2}$ 后化简为 $k_BT\\cdot\\mathrm{frResidual}$。",
+        "relation_relevant": true,
+        "signature": "(M : FRSWELL.Model) {n : ℝ} (hn : 0 < n) : HasDerivAt (fun x : ℝ => FRSWELL.totalFreeEnergy M (FRSWELL.phiOfMolecules M x)) (FRSWELL.thermalEnergy M * FRSWELL.frResidual M (FRSWELL.phiOfMolecules M n)) n"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Supplies positive $N_A$ and $k_B$; its other fields ($R,F,e^-,h,c$) are companion records of the kernel interface, do not enter the Flory–Rehner equation, and are not assigned numerical values.",
+        "constraint_zh": "提供正的 $N_A$ 与 $k_B$；其 $R,F,e^-,h,c$ 等字段是 kernel 接口的配套记录，不进入 Flory–Rehner 方程，也不固定数值。",
+        "name": "constants",
+        "type": "ChemLean.Kernel.PhysicalConstants"
+      },
+      {
+        "constraint_en": "Dry reference volume with $0 < V_0$; no numerical value is fixed.",
+        "constraint_zh": "干参考体积，$0 < V_0$；不固定数值。",
+        "name": "V0",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Solvent molar volume $\\bar V_1$ with $0 < \\bar V_1$; no numerical value is fixed.",
+        "constraint_zh": "溶剂摩尔体积 $\\bar V_1$，$0 < \\bar V_1$；不固定数值。",
+        "name": "V1bar",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Effective network-chain density with $0 < \\nu_e$; no numerical value is fixed.",
+        "constraint_zh": "有效网络链密度，$0 < \\nu_e$；不固定数值。",
+        "name": "nu_e",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Dimensionless interaction parameter; no sign or range restriction is imposed.",
+        "constraint_zh": "无量纲相互作用参数；不设符号或范围限制。",
+        "name": "chi",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Temperature with $0 < T$, measured in $\\mathrm{K}$; held fixed under differentiation.",
+        "constraint_zh": "温度，$0 < T$，以 $\\mathrm{K}$ 计；在求导时固定。",
+        "name": "T",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Pressure in $\\mathrm{Pa}$; retained as a fixed parameter, does not enter the card's mixing and elastic free energies, and is not required to be positive.",
+        "constraint_zh": "压力，以 $\\mathrm{Pa}$ 计；作为固定参数保留，不进入卡片给出的混合与弹性自由能，也不要求正性。",
+        "name": "p",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Polymer volume fraction with $0 < \\phi < 1$; the state variable of the main theorem, not a field of `FRSWELL.Model`.",
+        "constraint_zh": "聚合物体积分数，$0 < \\phi < 1$；主定理的状态变量，不是 `FRSWELL.Model` 的字段。",
+        "name": "φ",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Swollen volume given by $V=V_0/\\phi$ (`FRSWELL.swollenVolume`) and compatible with $V=V_0+(N_1/N_A)\\bar V_1$.",
+        "constraint_zh": "溶胀体积，由 $V=V_0/\\phi$ 给出（`FRSWELL.swollenVolume`），并与 $N_1$ 通过 $V=V_0+(N_1/N_A)\\bar V_1$ 相容。",
+        "name": "V",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Solvent molecule number given by $N_1=C(\\phi^{-1}-1)$; positive for $0<\\phi<1$.",
+        "constraint_zh": "溶剂分子数，由 $N_1=C(\\phi^{-1}-1)$ 给出；在 $0<\\phi<1$ 时为正。",
+        "name": "N1",
+        "type": "ℝ"
+      },
+      {
+        "constraint_en": "Dimensionless principal stretches; on the isotropic branch they are $\\alpha_x=\\alpha_y=\\alpha_z=\\phi^{-1/3}$.",
+        "constraint_zh": "无量纲主伸长比；各向同性支路取 $\\alpha_x=\\alpha_y=\\alpha_z=\\phi^{-1/3}$。",
+        "name": "α_x, α_y, α_z",
+        "type": "ℝ"
+      }
+    ],
+    "units_conventions_en": "Coherent SI is used: $V_0$ and $V$ in $\\mathrm{m^3}$, $\\bar V_1$ in $\\mathrm{m^3\\,mol^{-1}}$, $\\nu_e$ in $\\mathrm{mol\\,m^{-3}}$, $N_A$ in $\\mathrm{mol^{-1}}$, $k_B$ in $\\mathrm{J\\,K^{-1}}$, $T$ in $\\mathrm{K}$, $p$ in $\\mathrm{Pa}$, and free energies in $\\mathrm{J}$; $\\phi$, $\\chi$, the $\\alpha_i$, and $N_1$ are dimensionless. In Lean the quantities are real numbers; no numerical values are fixed, no unit conversion is performed, and no standard-state reference temperature or pressure is set. Symbols and reference conventions are recorded by `FRSWELL.volumeConvention`, `FRSWELL.molarVolumeConvention`, `FRSWELL.chainDensityConvention`, and `FRSWELL.freeEnergyConvention` reusing the kernel `QuantityConvention`.",
+    "units_conventions_zh": "采用相干 SI：$V_0$、$V$ 以 $\\mathrm{m^3}$ 计，$\\bar V_1$ 以 $\\mathrm{m^3\\,mol^{-1}}$ 计，$\\nu_e$ 以 $\\mathrm{mol\\,m^{-3}}$ 计，$N_A$ 以 $\\mathrm{mol^{-1}}$ 计，$k_B$ 以 $\\mathrm{J\\,K^{-1}}$ 计，$T$ 以 $\\mathrm{K}$ 计，$p$ 以 $\\mathrm{Pa}$ 计，自由能以 $\\mathrm{J}$ 计；$\\phi$、$\\chi$、$\\alpha_i$ 与 $N_1$ 无量纲。Lean 中各量取实数，不固定数值，不做单位换算，也不设定标准态参考温度或压力；符号与参考态由 `FRSWELL.volumeConvention`、`FRSWELL.molarVolumeConvention`、`FRSWELL.chainDensityConvention`、`FRSWELL.freeEnergyConvention` 复用 kernel `QuantityConvention` 记录。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "FRSWELL.equilibrium_implies_frEquation",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "FRSWELL.volumeConvention",
+    "FRSWELL.molarVolumeConvention",
+    "FRSWELL.chainDensityConvention",
+    "FRSWELL.freeEnergyConvention",
+    "FRSWELL.Model",
+    "FRSWELL.chainCoefficient",
+    "FRSWELL.thermalEnergy",
+    "FRSWELL.swollenVolume",
+    "FRSWELL.solventMoleculeNumber",
+    "FRSWELL.isotropicStretch",
+    "FRSWELL.mixingFreeEnergy",
+    "FRSWELL.elasticFreeEnergy",
+    "FRSWELL.isotropicMixingFreeEnergy",
+    "FRSWELL.isotropicElasticFreeEnergy",
+    "FRSWELL.totalFreeEnergy",
+    "FRSWELL.frResidual",
+    "FRSWELL.phiOfMolecules",
+    "FRSWELL.IsSolventEquilibrium",
+    "FRSWELL.Witness.physConstants",
+    "FRSWELL.Witness.baseModel",
+    "FRSWELL.Witness.phi",
+    "FRSWELL.Witness.chiStar",
+    "FRSWELL.Witness.witnessModel"
+  ],
+  "relation_relevant_results": [
+    "FRSWELL.equilibrium_implies_frEquation",
+    "FRSWELL.equilibrium_implies_frEquation_at_molecules",
+    "FRSWELL.hasDerivAt_totalFreeEnergy_of_molecules",
+    "FRSWELL.hasDerivAt_totalFreeEnergy",
+    "FRSWELL.isotropicElasticFreeEnergy_eq_general",
+    "FRSWELL.swollenVolume_eq_additive",
+    "FRSWELL.hasDerivAt_phiOfMolecules"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "Local per-file compilation passed (Definitions, Statements, Proofs/Witness, Proofs, Theory) with no `sorry`, `admit`, custom axiom, `native_decide`, or `unsafe`; `#print axioms` shows that the main theorem, auxiliary derivative identities, and all witnesses depend only on `propext`, `Classical.choice`, and `Quot.sound`.",
+    "summary_zh": "本地逐文件编译通过（Definitions、Statements、Proofs/Witness、Proofs、Theory），无 `sorry`/`admit`/自定义公理、`native_decide` 或 `unsafe`；`#print axioms` 显示主定理、辅助导数恒等式与全部见证仅依赖 `propext`、`Classical.choice`、`Quot.sound`。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "f1f36e36913b97e4b8683a6afb5f9d95f2c3bd99e9f6d77c51134ec082729543",
+  "theory_no": "TH-000274",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
