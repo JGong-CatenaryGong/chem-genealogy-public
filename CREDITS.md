@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `3bbe5f79eb8fb2a9335ac2413948ee0c2120c026`
-- Generated from commit date: `2026-12-22T01:35:56+08:00`
-- Theories: 295
-- Accepted submissions: 249
+- Source commit: `d2203915eecf2c18aa6d5be9b3c81ef5c22fb6b0`
+- Generated from commit date: `2026-12-22T06:51:29+08:00`
+- Theories: 300
+- Accepted submissions: 254
 - Accepted relation packages: 172
 
 ## Trust and verification
@@ -2224,6 +2224,51 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_a96722dc7a3b399e50b76b60` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.1` | mismatch |
+
+### TH-000256 · 一阶约化密度矩阵(1-RDM)
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_19218a192bb5d4166c91b94c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `zcode 4.2.1` | mismatch |
+
+### TH-000257 · 二阶约化密度矩阵(2-RDM)
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_146bead61eb2baa569f43604` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000265 · RRKM微正则单分子速率与阈值
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_bc6e7a8e7208813f73474342` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000266 · 等温等压系综的焓响应与涨落
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_8f7863ded28da7885ae59cac` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-for-coding` | `zcode 4.2.1` | mismatch |
+
+### TH-000267 · 八面体Crystal-Field劈裂与重心规则
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a3668816c7841cfb09499079` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
