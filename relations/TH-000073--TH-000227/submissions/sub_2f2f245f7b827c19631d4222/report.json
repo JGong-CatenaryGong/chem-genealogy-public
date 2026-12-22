@@ -1,0 +1,469 @@
+{
+  "protocol_version": 1,
+  "discipline_version": "v2",
+  "discipline_hash": "b90ee105418b944d0df7e6a070a1a92e5efdf68a09c5dfe0af81ad6b0fa95834",
+  "task_id": "job_d16bff1236b413ce5a430d9f",
+  "relation_kind": "conditionalComposition",
+  "statement_hash": "b24e616f75f033d71136b2921718d55db7855089520c78fd0d283f160122591f",
+  "premise_gaps": [
+    {
+      "id": "BRIDGE-GAP-01",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent bridge, explicit hypothesis B1",
+      "description_zh": "桥前提 B1：把左侧密度映射到右侧参考密度（`toRightDensity rho = P.referenceDensity`），并把右侧零耦合基态解码为左侧占据轨道（`decode (P.groundState 0) = orb`）。这两条等同不是任何一端已接受工件的定理：右端 `AdiabaticConnectionPath` 的 `State` 和 `Density` 是抽象类型，左端则使用具体的 `Space → ℝ` 密度与 `Fin n → Orbital` 轨道族。Lean 中它们作为 `KSACBridge.density_compat` 与 `KSACBridge.endpoint_state` 的显式字段保留；`ChemRelation.Result` 只在桥存在时成立。",
+      "description_en": "Bridge premise B1: map the left density to the right reference density (`toRightDensity rho = P.referenceDensity`) and decode the right zero-coupling ground state to the left occupied orbitals (`decode (P.groundState 0) = orb`). These identifications are not theorems of either accepted artifact: the right `AdiabaticConnectionPath` has abstract types `State` and `Density`, while the left uses concrete `Space → ℝ` densities and `Fin n → Orbital` orbital families. In Lean they are retained as the explicit fields `KSACBridge.density_compat` and `KSACBridge.endpoint_state`; `ChemRelation.Result` holds only when such a bridge exists.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.witness",
+        "ChemRelation.no_bridge_with_zero_xc"
+      ],
+      "source_zh": "agent 桥前提，显式假设 B1",
+      "source_en": "agent bridge, explicit hypothesis B1"
+    },
+    {
+      "id": "BRIDGE-GAP-02",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "agent bridge, explicit hypothesis B2",
+      "description_zh": "桥前提 B2：左侧 `xc` 泛函在桥密度上的数值等于右侧绝热连接交换相关积分 `ChemLean.ACHYB.xcEnergy P`。左端 `KSDFT.energy` 只把 `xc : Density → ℝ` 当作任意参数，未证明它等于任何路径积分；右端只定义 `xcEnergy = ∫₀¹ W_λ dλ`，没有左侧泛函接口。Lean 以 `KSACBridge.xc_matches` 保留此假设；`ChemRelation.no_bridge_with_zero_xc` 证明它与右侧 `linearWitness` 的 `xcEnergy = 3` 结合时不能被取为恒零的 `xc` 满足，说明该前提独立而不可由左侧自洽性消去。",
+      "description_en": "Bridge premise B2: the value of the left `xc` functional at the bridge density equals the right adiabatic-connection exchange–correlation integral `ChemLean.ACHYB.xcEnergy P`. The left `KSDFT.energy` treats `xc : Density → ℝ` as an arbitrary parameter and does not prove it equals any path integral; the right defines only `xcEnergy = ∫₀¹ W_λ dλ` and has no left functional interface. Lean retains this assumption as `KSACBridge.xc_matches`; `ChemRelation.no_bridge_with_zero_xc` shows that for the right `linearWitness` path with `xcEnergy = 3` it cannot be satisfied by an identically zero `xc`, so the premise is independent and cannot be discharged by left self-consistency.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.witness",
+        "ChemRelation.no_bridge_with_zero_xc"
+      ],
+      "source_zh": "agent 桥前提，显式假设 B2",
+      "source_en": "agent bridge, explicit hypothesis B2"
+    },
+    {
+      "id": "LEFT-GAP-01",
+      "category": "applicability",
+      "resolution": "conditional",
+      "source": "inherited from TH-000073 v3 submission sub_f8955ccb7ca41f17f0f273f6",
+      "description_zh": "左端 Theory Card 的物理解读要求给定算符在轨道定义域上实现拉普拉斯、占据与正交归一及边界条件成立，且外势项可积。本关系只使用 `KSDFT.selfConsistent` 的代数形式；`ChemRelation.Result` 不证明这些物理条件，只在左端自洽数据已给出的范围内组合。",
+      "description_en": "The left Theory Card's physical reading requires the supplied operator to implement the Laplacian on the orbital domain, valid occupations and orthonormality and boundary conditions, and an integrable external-potential term. This relation uses only the algebraic form of `KSDFT.selfConsistent`; `ChemRelation.Result` does not prove these physical conditions and composes only within supplied left self-consistent data.",
+      "affected_results": [
+        "KSDFT.occupied_balance",
+        "KSDFT.energy",
+        "ChemRelation.Result"
+      ],
+      "source_zh": "继承自 TH-000073 v3 提交 sub_f8955ccb7ca41f17f0f273f6",
+      "source_en": "inherited from TH-000073 v3 submission sub_f8955ccb7ca41f17f0f273f6"
+    },
+    {
+      "id": "LEFT-GAP-02",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "inherited from TH-000073 v3 submission sub_f8955ccb7ca41f17f0f273f6",
+      "description_zh": "左端基态比较要求所选能量泛函在可容许密度集上取全局极小，比较密度也须可容许；自洽性本身不蕴含全局极小。本关系的主定理不把左侧极小化作为前提（右侧路径自带 `groundState_minimizes`），并在 `ChemRelation.selfConsistent_not_implies_minimizes` 给出具体左端反例：一个自洽不动点不是某个可容许能量泛函的全局极小。",
+      "description_en": "The left ground-state comparison requires a global minimizer of the chosen energy functional on the admissible set and an admissible comparator; self-consistency alone does not imply global minimality. The main theorem of this relation does not use left minimisation as a premise (the right path carries its own `groundState_minimizes`), and `ChemRelation.selfConsistent_not_implies_minimizes` gives a concrete left counterexample: a self-consistent fixed point is not a global minimizer of some admissible energy functional.",
+      "affected_results": [
+        "KSDFT.ground_energy_bound",
+        "ChemRelation.selfConsistent_not_implies_minimizes"
+      ],
+      "source_zh": "继承自 TH-000073 v3 提交 sub_f8955ccb7ca41f17f0f273f6",
+      "source_en": "inherited from TH-000073 v3 submission sub_f8955ccb7ca41f17f0f273f6"
+    },
+    {
+      "id": "LEFT-GAP-03",
+      "category": "applicability",
+      "resolution": "open",
+      "source": "inherited from TH-000073 v3 submission sub_f8955ccb7ca41f17f0f273f6",
+      "description_zh": "左端若要把所选泛函等同于相互作用体系的精确基态，还须精确泛函、相应势与泛函的变分相容性及非相互作用可表示性；近似泛函不能自动给出精确物理密度。桥前提 B2 只把左端 `xc` 的某个值与右端精确路径积分对齐，不证明左端使用的是精确泛函或该泛函满足这些条件；该缺口保持开放。",
+      "description_en": "To identify the chosen left functional with the exact interacting ground state, the left side additionally needs the exact functional, variational compatibility of its potentials and functional, and noninteracting representability; an approximate functional does not automatically give the exact physical density. Bridge premise B2 only aligns one value of the left `xc` with the right exact path integral and does not prove that the left uses the exact functional or that it satisfies these conditions; the gap remains open.",
+      "affected_results": [
+        "KSDFT.ground_energy_bound",
+        "ChemRelation.Result"
+      ],
+      "source_zh": "继承自 TH-000073 v3 提交 sub_f8955ccb7ca41f17f0f273f6",
+      "source_en": "inherited from TH-000073 v3 submission sub_f8955ccb7ca41f17f0f273f6"
+    },
+    {
+      "id": "RIGHT-GAP-01",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "inherited from TH-000227 v1 submission sub_33f971e7eee6f288563fca32",
+      "description_zh": "右端要求每个 $\\lambda\\in[0,1]$ 满足 $v$-representability 且密度固定路径上存在基态；工件把这些条件编码为 `AdiabaticConnectionPath` 的 `externalPotential`、`groundState`、`groundState_admissible`、`density_fixed` 与 `groundState_minimizes` 字段，不证明任意密度 $\\rho$ 的 $v$-representability 或基态存在性。本关系继承这些路径字段；`ChemRelation.Result` 只对给定路径成立。",
+      "description_en": "The right side requires $v$-representability for every $\\lambda\\in[0,1]$ and ground states along the density-fixed path; the artifact encodes these conditions as the `externalPotential`, `groundState`, `groundState_admissible`, `density_fixed` and `groundState_minimizes` fields of `AdiabaticConnectionPath`, without proving $v$-representability or ground-state existence for an arbitrary density $\\rho$. This relation inherits those path fields; `ChemRelation.Result` holds only for a given path.",
+      "affected_results": [
+        "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+        "ChemRelation.Result"
+      ],
+      "source_zh": "继承自 TH-000227 v1 提交 sub_33f971e7eee6f288563fca32",
+      "source_en": "inherited from TH-000227 v1 submission sub_33f971e7eee6f288563fca32"
+    },
+    {
+      "id": "RIGHT-GAP-02",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "inherited from TH-000227 v1 submission sub_33f971e7eee6f288563fca32",
+      "description_zh": "右端把 $W_\\lambda$ 在 $[0,1]$ 上的可积性作为显式字段 `integrability_W` 假设，而不是从哈密顿量或波函数正则性推出；主积分恒等式只对满足该字段的路径成立。本关系继承此字段，且 `ChemRelation.Result` 中调用的右端积分恒等式只在该路径上使用。",
+      "description_en": "The right side assumes interval-integrability of $W_\\lambda$ on $[0,1]$ as the explicit field `integrability_W` rather than deriving it from Hamiltonian or wavefunction regularity; the main integral identity holds only for paths satisfying that field. This relation inherits the field, and the right integral identity used in `ChemRelation.Result` is applied only to such a path.",
+      "affected_results": [
+        "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "ChemLean.ACHYB.xcEnergy",
+        "ChemRelation.Result"
+      ],
+      "source_zh": "继承自 TH-000227 v1 提交 sub_33f971e7eee6f288563fca32",
+      "source_en": "inherited from TH-000227 v1 submission sub_33f971e7eee6f288563fca32"
+    },
+    {
+      "id": "RIGHT-GAP-03",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "source": "inherited from TH-000227 v1 submission sub_33f971e7eee6f288563fca32",
+      "description_zh": "右端把多体 Hilbert 空间、费米子反对称性和 $\\hat T,\\hat V_{ee},\\hat V_{\\mathrm{ext}}^\\lambda$ 的算符期望抽象为状态类型、密度映射与实值期望函数；这是承载 Theory Card 公式的最小接口，不构造具体量子多体系统。本关系继承该抽象接口，不声称具体多体实现。",
+      "description_en": "The right side abstracts the many-body Hilbert space, fermionic antisymmetry, and operator expectations of $\\hat T,\\hat V_{ee},\\hat V_{\\mathrm{ext}}^\\lambda$ into a state type, density map and real-valued expectation functions; this is the minimal interface carrying the Theory Card formula and does not construct a concrete quantum many-body system. This relation inherits that abstract interface and does not claim a concrete many-body realization.",
+      "affected_results": [
+        "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "ChemLean.ACHYB.energyAt",
+        "ChemLean.ACHYB.couplingEE",
+        "ChemRelation.Result"
+      ],
+      "source_zh": "继承自 TH-000227 v1 提交 sub_33f971e7eee6f288563fca32",
+      "source_en": "inherited from TH-000227 v1 submission sub_33f971e7eee6f288563fca32"
+    },
+    {
+      "id": "RIGHT-GAP-04",
+      "category": "applicability",
+      "resolution": "resolved",
+      "source": "inherited from TH-000227 v1 submission sub_33f971e7eee6f288563fca32",
+      "description_zh": "右端工件只形式化 Theory Card 陈述的精确路径积分与端点减法恒等式，不提供显式关联泛函，也不证明任意杂化插值或近似泛函满足精确路径/端点条件；这些内容按理论卡属于范围外。本关系不添加此类断言。",
+      "description_en": "The right artifact formalizes only the exact path-integral and endpoint-subtraction identities stated in the Theory Card; it supplies no explicit correlation functional and does not justify arbitrary hybrid interpolations or prove that approximate functionals satisfy the exact path/endpoint conditions, which the card places outside scope. This relation adds no such assertion.",
+      "affected_results": [
+        "ChemLean.ACHYB.correlationEnergy",
+        "ChemLean.ACHYB.xcEnergy"
+      ],
+      "source_zh": "继承自 TH-000227 v1 提交 sub_33f971e7eee6f288563fca32",
+      "source_en": "inherited from TH-000227 v1 submission sub_33f971e7eee6f288563fca32"
+    },
+    {
+      "id": "CONV-GAP-01",
+      "category": "convention",
+      "resolution": "resolved",
+      "source": "agent convention bridge",
+      "description_zh": "左端 `KSDFT.energy` 返回 `ChemLean.Kernel.Quantity Dimension.energy`，其 `.val` 为实标量；右端以实标量表示能量并用 `QuantityConvention` 记录单位。桥只在实标量层面对齐两侧能量，采用同一相干能量约定，不做数值单位换算。",
+      "description_en": "The left `KSDFT.energy` returns `ChemLean.Kernel.Quantity Dimension.energy`, whose `.val` is a real scalar; the right represents energies as real scalars and records units through `QuantityConvention`. The bridge aligns energies only at the real-scalar level under one coherent energy convention and performs no numerical unit conversion.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.witness"
+      ],
+      "source_zh": "agent 单位约定桥",
+      "source_en": "agent convention bridge"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间由三部分组成。(i) 左端：所有 `KSDFT` 非相互作用 Kohn–Sham 自洽数据——有限占据指标 `Fin n`、轨道族 `orb`、密度 `rho = KSDFT.density orb`、局域势映射 `vj`, `vxc`、外势 `ext`、轨道能 `eps`，以及 `KSDFT.selfConsistent` 的本征方程。(ii) 右端：所有 `ChemLean.ACHYB.AdiabaticConnectionPath`——对每个 $\\lambda\\in[0,1]$ 具有可容许且密度固定的基态最小化者 `groundState`，并带有 `integrability_W` 的密度固定绝热连接路径；量包括 $W_\\lambda$、$E_{xc}=\\int_0^1W_\\lambda\\,d\\lambda$、$E_x=W_0$ 与 $E_c=E_{xc}-E_x$。(iii) 显式桥 `ChemRelation.KSACBridge`：把左侧密度经 `toRightDensity` 映射到右侧参考密度，把右侧零耦合基态经 `decode` 解码为左侧占据轨道，并把左侧 `xc` 泛函在桥密度上的值等同于右侧 `xcEnergy` 路径积分。关系只在该桥存在的交集内检验。被搜索但未建立的候选包括从左侧自洽性直接推出右侧路径、无条件 `modelEquivalence` 或 `resultEquivalence`、$\\lambda\\to0$ 极限退化和对任一端理论的 `refutation`；这些记为 `not_established`，不表示两理论无关。",
+    "description_en": "The candidate space has three parts. (i) Left: all `KSDFT` noninteracting Kohn–Sham self-consistent data—a finite occupied index `Fin n`, an orbital family `orb`, density `rho = KSDFT.density orb`, local potential maps `vj`, `vxc`, external potential `ext`, orbital energies `eps`, and the eigen-equations of `KSDFT.selfConsistent`. (ii) Right: all `ChemLean.ACHYB.AdiabaticConnectionPath`s—density-fixed adiabatic-connection paths with an admissible density-fixed ground-state minimizer `groundState` for every $\\lambda\\in[0,1]$ and with `integrability_W`; the quantities are $W_\\lambda$, $E_{xc}=\\int_0^1W_\\lambda\\,d\\lambda$, $E_x=W_0$ and $E_c=E_{xc}-E_x$. (iii) The explicit bridge `ChemRelation.KSACBridge`: it maps the left density through `toRightDensity` to the right reference density, decodes the right zero-coupling ground state through `decode` to the left occupied orbitals, and identifies the left `xc` functional at the bridge density with the right path integral `xcEnergy`. The relation is checked only inside the intersection where such a bridge exists. Candidates that were searched but not established include deriving the right path directly from left self-consistency, unconditional `modelEquivalence` or `resultEquivalence`, the $\\lambda\\to0$ regime limit, and a `refutation` of either endpoint theory; these are recorded as `not_established`, not as evidence that the theories are unrelated.",
+    "assumptions_zh": [
+      "左侧 `KSDFT.selfConsistent` 的轨道密度与本征方程数据：`rho = KSDFT.density orb`，且对所有占据指标与空间点有 `KSDFT.hamiltonian ... = eps idx * orb idx`。",
+      "右侧 `AdiabaticConnectionPath` 的路径字段：`groundState_admissible`、`density_fixed`、`groundState_minimizes` 与 `integrability_W`。",
+      "桥前提 B1：存在 `toRightDensity` 与 `decode`，满足 `toRightDensity rho = P.referenceDensity` 和 `decode (P.groundState 0) = orb`。",
+      "桥前提 B2：左侧 `xc` 泛函在桥密度上的值等于右侧 `xcEnergy`，即 `xcl rho = ChemLean.ACHYB.xcEnergy P`（Lean 中为 `B.xc B.rho = ChemLean.ACHYB.xcEnergy B.P`）。",
+      "能量比较在同一相干单位制下以实标量进行；左端 `Quantity` 的数值与右端实标量使用同一能量约定。"
+    ],
+    "assumptions_en": [
+      "Left `KSDFT.selfConsistent` orbital-density and eigen-equation data: `rho = KSDFT.density orb` and `KSDFT.hamiltonian ... = eps idx * orb idx` for every occupied index and spatial point.",
+      "Right `AdiabaticConnectionPath` fields: `groundState_admissible`, `density_fixed`, `groundState_minimizes` and `integrability_W`.",
+      "Bridge premise B1: there are `toRightDensity` and `decode` satisfying `toRightDensity rho = P.referenceDensity` and `decode (P.groundState 0) = orb`.",
+      "Bridge premise B2: the left `xc` functional at the bridge density equals right `xcEnergy`, i.e. `xcl rho = ChemLean.ACHYB.xcEnergy P` (in Lean, `B.xc B.rho = ChemLean.ACHYB.xcEnergy B.P`).",
+      "Energies are compared as real scalars in one coherent unit convention; the numerical value of the left `Quantity` and the right real scalar use the same energy convention."
+    ],
+    "exclusions_zh": [
+      "不声称左侧自洽性推出右侧路径的 $v$-representability、基态存在性或 `groundState_minimizes`。",
+      "不声称左侧一般 `xc` 泛函无条件等于右侧 `xcEnergy`；该等同是显式桥前提 B2。",
+      "不声称精确绝热连接路径给出显式关联泛函、证明任意杂化插值或使近似泛函满足精确端点条件。",
+      "不声称两侧对同一个物理体系给出相同数值，也不声称两种方法可以互换。",
+      "不把桥前提失败或搜索失败当作两理论无关的证据；未建立的关系保留为 `not_established`。"
+    ],
+    "exclusions_en": [
+      "It is not claimed that left self-consistency implies right-path $v$-representability, ground-state existence, or `groundState_minimizes`.",
+      "It is not claimed that a general left `xc` functional equals right `xcEnergy` unconditionally; that identification is explicit bridge premise B2.",
+      "It is not claimed that the exact adiabatic-connection path supplies an explicit correlation functional, justifies an arbitrary hybrid interpolation, or makes approximate functionals satisfy the exact path or endpoint conditions.",
+      "It is not claimed that the two sides give the same numerical value for one physical system or that the two methods are interchangeable.",
+      "Failure of a bridge premise or a failed proof search is not treated as evidence that the theories are unrelated; unestablished relations are retained as `not_established`."
+    ],
+    "description": "候选空间由三部分组成。(i) 左端：所有 `KSDFT` 非相互作用 Kohn–Sham 自洽数据——有限占据指标 `Fin n`、轨道族 `orb`、密度 `rho = KSDFT.density orb`、局域势映射 `vj`, `vxc`、外势 `ext`、轨道能 `eps`，以及 `KSDFT.selfConsistent` 的本征方程。(ii) 右端：所有 `ChemLean.ACHYB.AdiabaticConnectionPath`——对每个 $\\lambda\\in[0,1]$ 具有可容许且密度固定的基态最小化者 `groundState`，并带有 `integrability_W` 的密度固定绝热连接路径；量包括 $W_\\lambda$、$E_{xc}=\\int_0^1W_\\lambda\\,d\\lambda$、$E_x=W_0$ 与 $E_c=E_{xc}-E_x$。(iii) 显式桥 `ChemRelation.KSACBridge`：把左侧密度经 `toRightDensity` 映射到右侧参考密度，把右侧零耦合基态经 `decode` 解码为左侧占据轨道，并把左侧 `xc` 泛函在桥密度上的值等同于右侧 `xcEnergy` 路径积分。关系只在该桥存在的交集内检验。被搜索但未建立的候选包括从左侧自洽性直接推出右侧路径、无条件 `modelEquivalence` 或 `resultEquivalence`、$\\lambda\\to0$ 极限退化和对任一端理论的 `refutation`；这些记为 `not_established`，不表示两理论无关。 The candidate space has three parts. (i) Left: all `KSDFT` noninteracting Kohn–Sham self-consistent data—a finite occupied index `Fin n`, an orbital family `orb`, density `rho = KSDFT.density orb`, local potential maps `vj`, `vxc`, external potential `ext`, orbital energies `eps`, and the eigen-equations of `KSDFT.selfConsistent`. (ii) Right: all `ChemLean.ACHYB.AdiabaticConnectionPath`s—density-fixed adiabatic-connection paths with an admissible density-fixed ground-state minimizer `groundState` for every $\\lambda\\in[0,1]$ and with `integrability_W`; the quantities are $W_\\lambda$, $E_{xc}=\\int_0^1W_\\lambda\\,d\\lambda$, $E_x=W_0$ and $E_c=E_{xc}-E_x$. (iii) The explicit bridge `ChemRelation.KSACBridge`: it maps the left density through `toRightDensity` to the right reference density, decodes the right zero-coupling ground state through `decode` to the left occupied orbitals, and identifies the left `xc` functional at the bridge density with the right path integral `xcEnergy`. The relation is checked only inside the intersection where such a bridge exists. Candidates that were searched but not established include deriving the right path directly from left self-consistency, unconditional `modelEquivalence` or `resultEquivalence`, the $\\lambda\\to0$ regime limit, and a `refutation` of either endpoint theory; these are recorded as `not_established`, not as evidence that the theories are unrelated."
+  },
+  "symbol_mapping": [
+    {
+      "left": "`KSDFT.density`",
+      "right": "`ChemLean.ACHYB.AdiabaticConnectionPath.referenceDensity` / `densityOf`",
+      "mapping_zh": "左侧 `KSDFT.density orb` 由占据轨道模平方和给出。桥通过 `KSACBridge.toRightDensity` 把该具体密度映射到右侧抽象密度类型，并以 `density_compat` 要求 `toRightDensity rho = P.referenceDensity`。这不是定义恒等：右侧 `Density` 是路径结构的任意类型，映射存在性由 B1 显式假设。",
+      "mapping_en": "The left `KSDFT.density orb` is the occupied-orbital norm-square sum. The bridge maps this concrete density into the right abstract density type through `KSACBridge.toRightDensity` and requires `toRightDensity rho = P.referenceDensity` by `density_compat`. This is not a definitional identity: the right `Density` is an arbitrary type field of the path structure, and the existence of the map is explicit bridge premise B1."
+    },
+    {
+      "left": "`KSDFT.selfConsistent` and `KSDFT.hamiltonian`",
+      "right": "`ChemLean.ACHYB.AdiabaticConnectionPath.groundState 0` (`ksState`)",
+      "mapping_zh": "左侧非相互作用 Kohn–Sham 自洽数据（轨道、密度、外势/库仑/交换相关局域势的本征方程）位于耦合 $\\lambda=0$ 的端点。桥用 `decode` 把右侧零耦合基态解码为左侧轨道族，并以 `endpoint_state` 要求 `decode (P.groundState 0) = orb`。该映射只对齐 $\\lambda=0$ 端点；$\\lambda>0$ 的路径状态没有左侧轨道路由。",
+      "mapping_en": "The left noninteracting Kohn–Sham self-consistent data (orbitals, density, eigen-equations with local external/Coulomb/exchange–correlation potentials) sit at the coupling $\\lambda=0$ endpoint. The bridge uses `decode` to decode the right zero-coupling ground state into the left orbital family and requires `decode (P.groundState 0) = orb` by `endpoint_state`. This mapping aligns only the $\\lambda=0$ endpoint; path states at $\\lambda>0$ have no left orbital route."
+    },
+    {
+      "left": "`KSDFT.energy` parameter `xc` evaluated at `rho`",
+      "right": "`ChemLean.ACHYB.xcEnergy` ($E_{xc}=\\int_0^1 W_\\lambda\\,d\\lambda$)",
+      "mapping_zh": "左端能量分解包含一个任意密度泛函 `xc : Density → ℝ`；右侧定义 `xcEnergy P = ∫₀¹ (⟨Ψ_λ|V_ee|Ψ_λ⟩ - U[ρ]) dλ`。桥以 `xc_matches : xc rho = xcEnergy P` 把左端该参数的桥密度值等同于右端路径积分。右侧主定理随后给出 `xcEnergy P = correlationEnergy P + exactExchange P`，从而在桥下把左端 `xc` 的值分解为关联能与精确交换能。",
+      "mapping_en": "The left energy decomposition contains an arbitrary density functional `xc : Density → ℝ`; the right defines `xcEnergy P = ∫₀¹ (⟨Ψ_λ|V_ee|Ψ_λ⟩ - U[ρ]) dλ`. The bridge uses `xc_matches : xc rho = xcEnergy P` to identify the bridge-density value of the left parameter with the right path integral. The right main theorem then gives `xcEnergy P = correlationEnergy P + exactExchange P`, so under the bridge the left `xc` value is decomposed into correlation and exact exchange."
+    },
+    {
+      "left": "`KSDFT.minimizes` (left global minimizer predicate)",
+      "right": "`ChemLean.ACHYB.AdiabaticConnectionPath.groundState_minimizes`",
+      "mapping_zh": "两者都是全局极小化谓词，但定义域不同：左侧在密度集上对 `KSDFT.energy` 极小化，右侧在抽象状态集上对 `energyAt` 极小化。本关系不建立二者的无条件等价；右侧路径字段被继承，而左侧极小化不用于主定理，`ChemRelation.selfConsistent_not_implies_minimizes` 说明左端自洽性不蕴含该谓词。",
+      "mapping_en": "Both are global-minimizer predicates but have different domains: the left minimizes `KSDFT.energy` over densities, while the right minimizes `energyAt` over abstract states. This relation does not establish an unconditional equivalence between them; the right path field is inherited, left minimisation is not used by the main theorem, and `ChemRelation.selfConsistent_not_implies_minimizes` shows that left self-consistency does not imply the left predicate."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "statement_zh": "密度/状态解码：存在 `toRightDensity : KSDFT.Density → P.Density` 与 `decode : P.State → Fin n → KSDFT.Orbital`，满足 `toRightDensity rho = P.referenceDensity` 且 `decode (P.groundState 0) = orb`。这是把左侧 Kohn–Sham 数据与右侧密度固定路径的零耦合端点对齐的接口桥。",
+      "statement_en": "Density/state decoding: there exist `toRightDensity : KSDFT.Density → P.Density` and `decode : P.State → Fin n → KSDFT.Orbital` such that `toRightDensity rho = P.referenceDensity` and `decode (P.groundState 0) = orb`. This is the interface bridge aligning the left Kohn–Sham data with the zero-coupling endpoint of the right density-fixed path.",
+      "source": "agent bridge; explicit fields of `ChemRelation.KSACBridge`; neither accepted artifact derives this alignment",
+      "source_zh": "agent 桥前提；`ChemRelation.KSACBridge` 的显式字段；两个已接受工件都不推出该对齐",
+      "source_en": "agent bridge; explicit fields of `ChemRelation.KSACBridge`; neither accepted artifact derives this alignment",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Not discharged; retained as `KSACBridge.density_compat` and `KSACBridge.endpoint_state`, both explicit arguments of `ChemRelation.Result`."
+    },
+    {
+      "id": "B2",
+      "statement_zh": "交换相关识别：左侧 `xc` 泛函在桥密度上的值等于右侧路径积分 `xcEnergy`，即 `xc rho = ChemLean.ACHYB.xcEnergy P`。它把左端任意参数 `xc` 的具体取值与右端 $E_{xc}=\\int_0^1 W_\\lambda\\,d\\lambda$ 对齐；不是由任何一端接口自动推出。",
+      "statement_en": "Exchange–correlation identification: the left `xc` functional at the bridge density equals the right path integral `xcEnergy`, i.e. `xc rho = ChemLean.ACHYB.xcEnergy P`. It aligns a particular value of the left arbitrary parameter `xc` with the right $E_{xc}=\\int_0^1 W_\\lambda\\,d\\lambda$, and is not automatic from either interface.",
+      "source": "agent bridge; explicit field of `ChemRelation.KSACBridge`; the left interface treats `xc` as an arbitrary functional and the right interface has no left functional",
+      "source_zh": "agent 桥前提；`ChemRelation.KSACBridge` 的显式字段；左端接口把 `xc` 当作任意泛函，右端接口没有左侧泛函",
+      "source_en": "agent bridge; explicit field of `ChemRelation.KSACBridge`; the left interface treats `xc` as an arbitrary functional and the right interface has no left functional",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Not discharged; retained as `KSACBridge.xc_matches`. `ChemRelation.no_bridge_with_zero_xc` shows it cannot be removed for the concrete `linearWitness` path."
+    },
+    {
+      "id": "B3",
+      "statement_zh": "右端路径的 $v$-representability 与密度固定基态存在性：对每个 $\\lambda\\in[0,1]$，`groundState lam` 可容许、与参考密度相同且极小化 `energyAt P lam`。Lean 将这些条件承载为 `AdiabaticConnectionPath` 的字段。",
+      "statement_en": "Right-path $v$-representability and density-fixed ground-state existence: for every $\\lambda\\in[0,1]$, `groundState lam` is admissible, has the reference density, and minimizes `energyAt P lam`. Lean carries these conditions as `AdiabaticConnectionPath` fields.",
+      "source": "right accepted artifact TH-000227 v1, `AdiabaticConnectionPath` fields",
+      "source_zh": "右端已接受工件 TH-000227 v1 的 `AdiabaticConnectionPath` 字段",
+      "source_en": "right accepted artifact TH-000227 v1, `AdiabaticConnectionPath` fields",
+      "status": "inherited",
+      "discharged_by": "Carried by `AdiabaticConnectionPath.groundState_admissible`, `density_fixed` and `groundState_minimizes`; not proved for an arbitrary density."
+    },
+    {
+      "id": "B4",
+      "statement_zh": "右端可积性：$W_\\lambda$ 在 $[0,1]$ 上区间可积，Lean 字段为 `AdiabaticConnectionPath.integrability_W`。右端积分恒等式仅在此条件下使用。",
+      "statement_en": "Right integrability: $W_\\lambda$ is interval-integrable on $[0,1]$, the Lean field `AdiabaticConnectionPath.integrability_W`. The right integral identities are used only under this condition.",
+      "source": "right accepted artifact TH-000227 v1, `integrability_W` field",
+      "source_zh": "右端已接受工件 TH-000227 v1 的 `integrability_W` 字段",
+      "source_en": "right accepted artifact TH-000227 v1, `integrability_W` field",
+      "status": "inherited",
+      "discharged_by": "Carried by `AdiabaticConnectionPath.integrability_W`; not derived from Hamiltonian or wavefunction regularity."
+    },
+    {
+      "id": "B5",
+      "statement_zh": "左侧自洽与算符条件：`B.hsc : KSDFT.selfConsistent ...` 提供左侧轨道密度与本征方程数据；左端物理解读所需的拉普拉斯实现、占据、正交归一、边界条件与外势可积性仍是继承缺口。",
+      "statement_en": "Left self-consistency and operator conditions: `B.hsc : KSDFT.selfConsistent ...` supplies the left orbital-density and eigen-equation data; the Laplacian realization, occupations, orthonormality, boundary conditions and external-potential integrability needed for the left physical reading remain inherited gaps.",
+      "source": "left accepted artifact TH-000073 v3, `KSDFT.selfConsistent` and Theory Card premise gaps",
+      "source_zh": "左端已接受工件 TH-000073 v3 的 `KSDFT.selfConsistent` 与 Theory Card 前提缺口",
+      "source_en": "left accepted artifact TH-000073 v3, `KSDFT.selfConsistent` and Theory Card premise gaps",
+      "status": "inherited",
+      "discharged_by": "Carried by `KSDFT.selfConsistent` (`B.hsc`); the physical operator/domain conditions are not derived by this relation."
+    },
+    {
+      "id": "B6",
+      "statement_zh": "能量单位约定：两侧能量以同一相干单位制下的实标量比较；左端使用 `Quantity` 的 `.val`，右端使用实能量标量，桥不引入数值换算。",
+      "statement_en": "Energy-unit convention: energies on both sides are compared as real scalars under one coherent unit convention; the left uses the `.val` of `Quantity`, the right uses real energy scalars, and the bridge introduces no numerical conversion.",
+      "source": "agent convention bridge; both accepted artifacts use coherent energy scalars",
+      "source_zh": "agent 单位约定桥；两个已接受工件均使用相干能量标量",
+      "source_en": "agent convention bridge; both accepted artifacts use coherent energy scalars",
+      "status": "convention",
+      "discharged_by": "Defined at the real-scalar level in `ChemRelation.Result`; `ChemLean.Kernel.Quantity.val` and the right real scalar are compared without conversion."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "`KSDFT.density` / `KSDFT.selfConsistent` density field (left A1, A2)",
+        "right": "`AdiabaticConnectionPath.densityOf` / `referenceDensity` / `density_fixed` (right A1)",
+        "status": "conditional",
+        "note_zh": "左侧密度由具体轨道模平方和定义，右侧密度是抽象类型字段；只有经桥 B1 的 `toRightDensity` 与 `density_compat` 对齐后才能同时讨论。",
+        "note_en": "The left density is defined by a concrete orbital norm-square sum, while the right density is an abstract type field; they can be discussed together only after alignment through bridge B1's `toRightDensity` and `density_compat`."
+      },
+      {
+        "left": "`KSDFT.energy` decomposition T_s + J + ∫V_ext ρ + E_xc (left A3)",
+        "right": "`energyAt = kinetic + λ ee + externalPotential`, `W_λ`, `xcEnergy` and the endpoint subtraction (right A1, A2)",
+        "status": "conditional",
+        "note_zh": "左端把 Hartree 与交换相关分开写在能量泛函中，右端把电子排斥期望写入 $W_\\lambda$ 并减去固定 Hartree 能；两侧仅在桥 B2 的 `xc_matches` 下对齐交换相关标量，且不声称左端 Hartree 项等于右端 `hartreeEnergy`。",
+        "note_en": "The left energy functional writes Hartree and exchange–correlation separately, while the right writes the electron–electron expectation into $W_\\lambda$ and subtracts the fixed Hartree energy; the sides align only through bridge B2's `xc_matches` for the exchange–correlation scalar, and no equality between the left Hartree term and the right `hartreeEnergy` is claimed."
+      },
+      {
+        "left": "`KSDFT.hamiltonian` local potentials and orbital eigen-equations (left A2)",
+        "right": "`groundState_minimizes` and density-fixed path states for all $\\lambda$ (right A1)",
+        "status": "conditional",
+        "note_zh": "左端只给出一个自洽本征方程系统，没有 $\\lambda$ 族；右侧对所有 $\\lambda$ 要求路径基态。桥只把右侧 $\\lambda=0$ 端点解码到左侧轨道，故两者的共同范围限于该端点，不能同时把完整右侧路径当作左侧轨道方程的解。",
+        "note_en": "The left supplies one self-consistent eigen-equation system with no $\\lambda$ family, while the right requires path ground states for all $\\lambda$. The bridge decodes only the right $\\lambda=0$ endpoint into the left orbitals, so the common range is limited to that endpoint; the full right path cannot be treated as a solution of the left orbital equations."
+      },
+      {
+        "left": "left G1 operator/Laplacian/occupation/orthonormality/boundary conditions",
+        "right": "right A3 abstract state and expectation functions; no Laplacian/domain field",
+        "status": "no_counterpart",
+        "note_zh": "右端把多体 Hilbert 空间和算符期望抽象为任意状态类型与实值函数，没有轨道定义域、拉普拉斯实现、正交归一或边界条件字段；这些条件在右端没有对应物，但也不与右端抽象接口矛盾。",
+        "note_en": "The right abstracts the many-body Hilbert space and operator expectations into an arbitrary state type and real-valued functions, with no orbital domain, Laplacian realization, orthonormality or boundary-condition field; these left conditions have no right counterpart, but they do not contradict the right abstract interface either."
+      },
+      {
+        "left": "left G2 global minimizer of the chosen functional (`KSDFT.minimizes`)",
+        "right": "right A1 `groundState_minimizes` along the density-fixed path",
+        "status": "conditional",
+        "note_zh": "右侧路径显式带有逐 $\\lambda$ 的极小化字段，左侧则要求额外的全局极小假设且自洽性不蕴含它；两者可在桥的 $\\lambda=0$ 端点对齐，但必须保留各自的极小化域，且左端 `selfConsistent_not_implies_minimizes` 给出反例。",
+        "note_en": "The right path carries explicit per-$\\lambda$ minimisation fields, while the left additionally requires global minimisation and self-consistency does not imply it; they can align at the bridge's $\\lambda=0$ endpoint only while retaining their distinct minimisation domains, and `selfConsistent_not_implies_minimizes` gives a left counterexample."
+      },
+      {
+        "left": "left G3 exact functional, variational compatibility and noninteracting representability",
+        "right": "right A1 $v$-representability and path ground-state existence; right G1 exact path conditions",
+        "status": "conditional",
+        "note_zh": "两侧都要求精确性：右端把路径存在性与 $v$-representability 作为字段，左端把这些条件列为开放缺口。桥 B2 只对齐一个交换相关值，不能补齐精确泛函或表示性证明。",
+        "note_en": "Both sides require exactness: the right carries path existence and $v$-representability as fields, while the left lists these conditions as open gaps. Bridge B2 aligns only one exchange–correlation value and cannot supply the exact functional or representability proof."
+      },
+      {
+        "left": "no adiabatic-coupling or path-integral assumption",
+        "right": "right A2 integrability of $W_\\lambda$ on $[0,1]$",
+        "status": "no_counterpart",
+        "note_zh": "左端接口没有耦合参数 $\\lambda$、路径或积分假设；右端的可积性场在左端没有对应物，但二者不冲突。",
+        "note_en": "The left interface has no coupling parameter $\\lambda$, path or integral assumption; the right integrability field has no left counterpart, but the two do not conflict."
+      },
+      {
+        "left": "left energy is `ChemLean.Kernel.Quantity Dimension.energy` (real scalar `.val`)",
+        "right": "right real scalar energies with `QuantityConvention`",
+        "status": "compatible",
+        "note_zh": "两侧都在实标量层面比较能量，采用同一相干能量约定；`Quantity` 只是左端维度记录，桥不需要数值单位换算。",
+        "note_en": "Both sides compare energies at the real-scalar level under the same coherent energy convention; `Quantity` is only the left dimension record and the bridge needs no numerical unit conversion."
+      },
+      {
+        "left": "left statement allows a chosen approximate $E_{xc}$",
+        "right": "right G5 exact identities only; no approximate functional or arbitrary hybrid justification",
+        "status": "independent",
+        "note_zh": "左端陈述讨论所选近似泛函下的自洽解，右端只形式化精确路径恒等式且明确不认证近似泛函或杂化插值；二者管的是不同对象，互不蕴含也不矛盾。",
+        "note_en": "The left statement treats self-consistent solutions for a chosen approximate functional, while the right formalizes only exact path identities and explicitly does not certify approximate functionals or hybrid interpolations; they concern different objects and neither implies nor contradicts the other."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "kernel_compatibility_detail_zh": "两端形式化均基于 kernel-1.0.0（工具链 lean-4.36.0-mathlib-v4.36.0）。左端使用 `ChemLean.Kernel.Dimensions`，右端使用 `ChemLean.Kernel.Units`；命名空间 `KSDFT` 与 `ChemLean.ACHYB` 不相交，可直接在同一包中共存，不需要跨版本桥。",
+  "kernel_compatibility_detail_en": "Both formalizations are based on kernel-1.0.0 (toolchain lean-4.36.0-mathlib-v4.36.0). The left uses `ChemLean.Kernel.Dimensions`, the right uses `ChemLean.Kernel.Units`; the namespaces `KSDFT` and `ChemLean.ACHYB` are disjoint and coexist in one package, so no cross-version bridge is needed.",
+  "left": {
+    "theory_no": "TH-000073",
+    "name": "Kohn–Sham Density-Functional Theory",
+    "name_en": "Kohn–Sham Density-Functional Theory",
+    "name_zh": "Kohn–Sham密度泛函理论",
+    "version": 3,
+    "submission_id": "sub_f8955ccb7ca41f17f0f273f6",
+    "repo_commit": "28a27d8cc702f8000899c3cdd06c876ca8a4706d",
+    "primary_declaration": "KSDFT.occupied_balance"
+  },
+  "right": {
+    "theory_no": "TH-000227",
+    "name": "Adiabatic-Connection Correlation-Energy Integral",
+    "name_en": "Adiabatic-Connection Correlation-Energy Integral",
+    "name_zh": "绝热连接关联能积分",
+    "version": 1,
+    "submission_id": "sub_33f971e7eee6f288563fca32",
+    "repo_commit": "0d551602de1585711ab4301cb092139e4d1c4e50",
+    "primary_declaration": "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling"
+  },
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "declaration": "ChemRelation.Result",
+    "module": "ChemRelation",
+    "witness_declaration": "ChemRelation.witness",
+    "boundary_declaration": "ChemRelation.selfConsistent_not_implies_minimizes",
+    "supporting_declarations": [
+      "ChemRelation.KSACBridge",
+      "ChemRelation.bridgePremise",
+      "ChemRelation.bridgePremise_holds",
+      "ChemRelation.witnessBridge",
+      "ChemRelation.witness",
+      "ChemRelation.no_bridge_with_zero_xc",
+      "ChemRelation.selfConsistent_not_implies_minimizes",
+      "ChemRelation.Result_witness_xc_decomposition",
+      "ChemRelation.Result_witness_energy"
+    ],
+    "assumptions_used": [
+      "`B : ChemRelation.KSACBridge` with the explicit bridge fields `density_compat`, `endpoint_state` and `xc_matches` (B1, B2)",
+      "the left self-consistency field `B.hsc : KSDFT.selfConsistent ...` and the left accepted theorem `KSDFT.occupied_balance`",
+      "the right path fields `groundState_admissible`, `density_fixed`, `groundState_minimizes` and `integrability_W` (B3, B4)",
+      "the right accepted theorems `ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling` and `ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange`",
+      "the real-scalar energy convention B6 and the shared kernel release"
+    ],
+    "assumptions_used_zh": [
+      "`B : ChemRelation.KSACBridge` 及其显式桥字段 `density_compat`、`endpoint_state`、`xc_matches`（B1、B2）",
+      "左端自洽字段 `B.hsc : KSDFT.selfConsistent ...` 与左端已接受定理 `KSDFT.occupied_balance`",
+      "右端路径字段 `groundState_admissible`、`density_fixed`、`groundState_minimizes`、`integrability_W`（B3、B4）",
+      "右端已接受定理 `ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling` 与 `ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange`",
+      "实标量能量约定 B6 与共享 kernel release"
+    ],
+    "assumptions_used_en": [
+      "`B : ChemRelation.KSACBridge` with the explicit bridge fields `density_compat`, `endpoint_state` and `xc_matches` (B1, B2)",
+      "the left self-consistency field `B.hsc : KSDFT.selfConsistent ...` and the left accepted theorem `KSDFT.occupied_balance`",
+      "the right path fields `groundState_admissible`, `density_fixed`, `groundState_minimizes` and `integrability_W` (B3, B4)",
+      "the right accepted theorems `ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling` and `ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange`",
+      "the real-scalar energy convention B6 and the shared kernel release"
+    ],
+    "witness": [
+      "ChemRelation.witness",
+      "ChemRelation.witnessBridge",
+      "ChemRelation.Result_witness_xc_decomposition",
+      "ChemRelation.Result_witness_energy"
+    ],
+    "witness_zh": "`ChemRelation.witnessBridge` 是具体非空桥：右端取 `ChemLean.ACHYB.linearWitness`（`E_xc=3`、`E_x=2`、`E_c=1`），左端取一轨道、零算符/零势、`rho=1`、`orb=1`、`eps=0` 的自洽不动点，并令 `xc ≡ 3`。`ChemRelation.witness` 证明存在这样的桥且 `B.xc B.rho=3`、`ChemLean.ACHYB.exactExchange B.P=2`、`ChemLean.ACHYB.correlationEnergy B.P=1`、`3=1+2`；`ChemRelation.Result_witness_energy` 把主结果的能量分解具体化。该见证排除空前提假证明。",
+    "witness_en": "`ChemRelation.witnessBridge` is a concrete non-empty bridge: the right side is `ChemLean.ACHYB.linearWitness` (`E_xc=3`, `E_x=2`, `E_c=1`), the left side is a one-orbital zero-operator/zero-potential self-consistent fixed point with `rho=1`, `orb=1`, `eps=0`, and `xc ≡ 3`. `ChemRelation.witness` proves that such a bridge exists with `B.xc B.rho=3`, `ChemLean.ACHYB.exactExchange B.P=2`, `ChemLean.ACHYB.correlationEnergy B.P=1`, and `3=1+2`; `ChemRelation.Result_witness_energy` instantiates the main energy decomposition. This witness rules out a vacuous proof from empty premises.",
+    "summary_zh": "严格证明的是**条件组合**（`conditionalComposition`），不是无条件蕴含、模型内等价或结果等价。显式桥 `ChemRelation.KSACBridge` 把一个左端 `KSDFT.selfConsistent` 数据与一个右端 `ChemLean.ACHYB.AdiabaticConnectionPath` 相连：B1 通过 `toRightDensity`/`decode` 对齐密度与 $\\lambda=0$ 端点，B2 以 `xc_matches` 把左侧 `xc rho` 等同于右侧 $E_{xc}=\\int_0^1W_\\lambda\\,d\\lambda$。在该桥下 `ChemRelation.Result` 严格证明：(1) 左端 `KSDFT.occupied_balance` 的逐点轨道平衡恒等式成立；(2) 右端 `ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling` 的关联能积分恒等式成立；(3) 右端 `ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange` 给出 $E_{xc}=E_c+E_x$，因此 `B.xc B.rho = E_c + E_x`；(4) 左端 `KSDFT.energy` 在桥密度上的值把其中的交换相关项替换为 $E_c+E_x$。非空见证 `ChemRelation.witness` 使用右侧 `linearWitness` 与左侧平凡自洽不动点，得到 $E_{xc}=3$、$E_x=2$、$E_c=1$、$3=1+2$。桥前提不是任何一端定理的推论：若 B2 失效（例如左侧 `xc ≡ 0`），`ChemRelation.no_bridge_with_zero_xc` 证明与 `linearWitness` 路径不存在满足桥的实例，两侧在此可区分；若 B1 失效，密度/零耦合端点没有解码，无法把左侧数据放入右侧路径；右侧 $v$-representability、路径存在性与可积性仍由其自身字段假设，左侧物理解读的拉普拉斯/正交归一/边界条件与全局极小化仍为继承缺口（`ChemRelation.selfConsistent_not_implies_minimizes` 给出左侧极小化反例）。该关系不声称两侧互换、不提供显式关联泛函，也不证明近似泛函满足精确路径条件。",
+    "summary_en": "The strict relation proved is a **conditional composition** (`conditionalComposition`), not an unconditional implication, model equivalence or result equivalence. The explicit bridge `ChemRelation.KSACBridge` links a left `KSDFT.selfConsistent` data set to a right `ChemLean.ACHYB.AdiabaticConnectionPath`: B1 aligns the density and the $\\lambda=0$ endpoint through `toRightDensity`/`decode`, and B2 identifies the left `xc rho` with the right $E_{xc}=\\int_0^1W_\\lambda\\,d\\lambda$ through `xc_matches`. Under this bridge `ChemRelation.Result` proves: (1) the pointwise left `KSDFT.occupied_balance` orbital balance identity; (2) the right `ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling` correlation-energy integral identity; (3) the right `ChemLean.ACHYB.xcEnergy_eq_correlationEnergy_add_exactExchange` gives $E_{xc}=E_c+E_x$, hence `B.xc B.rho = E_c + E_x`; and (4) the left `KSDFT.energy` at the bridge density has its exchange–correlation term replaced by $E_c+E_x$. The non-empty witness `ChemRelation.witness` uses the right `linearWitness` and a trivial left self-consistent fixed point, giving $E_{xc}=3$, $E_x=2$, $E_c=1$, and $3=1+2$. The bridge premises are not consequences of either endpoint: if B2 fails (for example left `xc ≡ 0`), `ChemRelation.no_bridge_with_zero_xc` proves that no bridge instance exists with the `linearWitness` path, so the two sides are distinguishable there; if B1 fails, the density/zero-coupling endpoint has no decoding and the left data cannot be placed into the right path. Right $v$-representability, path existence and integrability remain its own field assumptions; the left physical Laplacian/orthonormality/boundary conditions and global minimality remain inherited gaps (`ChemRelation.selfConsistent_not_implies_minimizes` gives a left minimality counterexample). The relation does not claim interchangeability, supplies no explicit correlation functional, and does not prove that approximate functionals satisfy the exact path conditions."
+  },
+  "not_established": [
+    {
+      "relation_kind": "implication",
+      "candidate_zh": "从左侧 `KSDFT.selfConsistent` 直接推出右侧存在满足 `AdiabaticConnectionPath` 全部字段的路径。",
+      "candidate_en": "Derive directly from left `KSDFT.selfConsistent` that a path satisfying every `AdiabaticConnectionPath` field exists on the right.",
+      "evidence_zh": "左侧自洽性只约束一个密度与轨道本征方程，不提供 $\\lambda$ 族、$v$-representability 或逐 $\\lambda$ 全局极小化；`ChemRelation.selfConsistent_not_implies_minimizes` 还给出左端自洽不动点不是全局极小的具体反例。桥 B1 的密度/端点解码也不是左端定理。该候选在候选空间内未建立，记为 `not_established`，不表示两理论无关。",
+      "evidence_en": "Left self-consistency constrains only one density and orbital eigen-equation and supplies no $\\lambda$ family, $v$-representability or per-$\\lambda$ global minimisation; `ChemRelation.selfConsistent_not_implies_minimizes` also gives a concrete left self-consistent fixed point that is not a global minimizer. Bridge B1's density/endpoint decoding is not a left theorem either. This candidate is not established in the candidate space and is recorded as `not_established`, not as evidence that the theories are unrelated."
+    },
+    {
+      "relation_kind": "modelEquivalence",
+      "candidate_zh": "`KSDFT` 模型类与右侧绝热连接路径模型类在共享模型类与桥前提下描述同一对象。",
+      "candidate_en": "The `KSDFT` model class and the right adiabatic-connection path model class describe the same object under a shared model class and bridge premises.",
+      "evidence_zh": "左侧的轨道族、具体密度函数与局域势本征方程在右侧没有对应接口；右侧的 $\\lambda$ 路径、$W_\\lambda$ 积分与抽象状态最小化在左侧没有对应接口。两侧只在显式桥 B1/B2 下于一个端点密度和交换相关标量上相交，且桥前提未被任一端证明。未建立 `modelEquivalence`。",
+      "evidence_en": "The left orbital family, concrete density functions and local-potential eigen-equations have no counterpart interface on the right; the right $\\lambda$ path, $W_\\lambda$ integral and abstract-state minimisation have no counterpart on the left. The sides intersect only on one endpoint density and one exchange–correlation scalar under explicit bridges B1/B2, and the bridge premises are not proved by either endpoint. `modelEquivalence` is not established."
+    },
+    {
+      "relation_kind": "resultEquivalence",
+      "candidate_zh": "左端 `KSDFT.occupied_balance` / `KSDFT.ground_energy_bound` 与右端 `ChemLean.ACHYB.main` 对同一个量给出相同结果。",
+      "candidate_en": "Left `KSDFT.occupied_balance` / `KSDFT.ground_energy_bound` and right `ChemLean.ACHYB.main` give the same result for one quantity.",
+      "evidence_zh": "左端主定理是逐点轨道能量平衡恒等式，`ground_energy_bound` 是比较一个密度与可容许密度的能量序；右端主定理是 $E_c$ 的路径积分恒等式以及 $E_{xc}=E_c+E_x$ 的端点减法。二者涉及不同量：左侧没有 $E_c$、$E_x$ 或路径积分，右侧没有轨道本征方程。桥只在 B2 下把左端 `xc` 的某个值放进右侧分解，不能使两个主定理成为同一个估计量的两个结果。未建立 `resultEquivalence`。",
+      "evidence_en": "The left main theorem is a pointwise orbital energy-balance identity, and `ground_energy_bound` compares an energy order between one density and admissible densities; the right main theorem is the path-integral identity for $E_c$ and the endpoint subtraction $E_{xc}=E_c+E_x$. They concern different quantities: the left has no $E_c$, $E_x$ or path integral, and the right has no orbital eigen-equation. The bridge only inserts one value of the left `xc` into the right decomposition under B2 and does not make the two main theorems two results for one estimator. `resultEquivalence` is not established."
+    },
+    {
+      "relation_kind": "regimeLimit",
+      "candidate_zh": "左端 Kohn–Sham 理论作为右端绝热连接路径在 $\\lambda\to0$ 的极限退化。",
+      "candidate_en": "The left Kohn–Sham theory as the $\\lambda\to0$ regime limit of the right adiabatic-connection path.",
+      "evidence_zh": "左端只给出一个固定耦合点的自洽数据，不含 $\\lambda$ 参数或极限；右侧虽有 $\\lambda=0$ 端点 `groundState 0`，但左端与 `groundState 0` 的轨道解码仅由桥 B1 显式假设，且左端 `KSDFT.selfConsistent` 本身不是右侧路径族的极限陈述。未建立 `regimeLimit`。",
+      "evidence_en": "The left gives self-consistent data at one fixed coupling point and has no $\\lambda$ parameter or limit; although the right has the $\\lambda=0$ endpoint `groundState 0`, the orbital decoding between the left data and `groundState 0` is only explicit bridge B1, and left `KSDFT.selfConsistent` itself is not a limiting statement about the right path family. `regimeLimit` is not established."
+    },
+    {
+      "relation_kind": "refutation",
+      "candidate_zh": "在候选空间内找到左端或右端主定理的反例，或证明两侧前提不相容。",
+      "candidate_en": "Find a counterexample to a left or right main theorem in the candidate space, or prove the two premise sets incompatible.",
+      "evidence_zh": "两端主定理在其自身前提下均在 Lean 中通过公理审计，且本包未找到使两侧前提同时成立的模型中出现矛盾。`ChemRelation.no_bridge_with_zero_xc` 排除的是桥前提 B2 的一个特定取值（左侧 `xc ≡ 0` 与 `linearWitness` 的 `xcEnergy=3`），不是反驳左端或右端理论；`selfConsistent_not_implies_minimizes` 是左端前提缺口 G2 的具体见证。未建立 `refutation`。",
+      "evidence_en": "Both main theorems pass the axiom audit in Lean under their own hypotheses, and this package found no contradiction in a model where both premise sets hold. `ChemRelation.no_bridge_with_zero_xc` excludes one particular value of bridge premise B2 (left `xc ≡ 0` with `linearWitness` having `xcEnergy=3`), not a refutation of either endpoint theory; `selfConsistent_not_implies_minimizes` is a concrete witness for the left premise gap G2. `refutation` is not established."
+    }
+  ],
+  "limitations_zh": [
+    "本关系只在显式桥 `ChemRelation.KSACBridge` 存在时成立；桥前提 B1（密度/状态解码）与 B2（交换相关识别）不能由任何一端定理推出。",
+    "不提供显式关联泛函，不证明 $v$-representability、路径基态存在性、左侧物理拉普拉斯/正交归一/边界条件或近似泛函的精确路径条件。",
+    "不声称左端自洽性蕴含全局极小化；`ChemRelation.selfConsistent_not_implies_minimizes` 给出反例。",
+    "不声称无条件 `modelEquivalence` 或 `resultEquivalence`；相关候选作为 `not_established` 保留。"
+  ],
+  "limitations_en": [
+    "The relation holds only when the explicit bridge `ChemRelation.KSACBridge` exists; bridge premises B1 (density/state decoding) and B2 (exchange–correlation identification) are not derivable from either endpoint theorem.",
+    "It supplies no explicit correlation functional and does not prove $v$-representability, path ground-state existence, left physical Laplacian/orthonormality/boundary conditions, or exact path conditions for approximate functionals.",
+    "It does not claim that left self-consistency implies global minimisation; `ChemRelation.selfConsistent_not_implies_minimizes` provides a counterexample.",
+    "It does not claim unconditional `modelEquivalence` or `resultEquivalence`; those candidates are retained as `not_established`."
+  ],
+  "review_notes_zh": "机器验收应检查本包标准布局、双方接口副本的来源注释、主声明 `ChemRelation.Result`、具体见证 `ChemRelation.witness`、排除点 `ChemRelation.no_bridge_with_zero_xc` 与 `ChemRelation.selfConsistent_not_implies_minimizes`，以及 `#print axioms` 仅含标准三公理。关系结论仍需人工/策展审查。",
+  "review_notes_en": "Machine acceptance should check the standard layout, the source comments in both interface copies, the primary declaration `ChemRelation.Result`, the concrete witness `ChemRelation.witness`, the exclusion points `ChemRelation.no_bridge_with_zero_xc` and `ChemRelation.selfConsistent_not_implies_minimizes`, and that `#print axioms` contains only the three standard axioms. The relation conclusion still requires human/curation review."
+}
