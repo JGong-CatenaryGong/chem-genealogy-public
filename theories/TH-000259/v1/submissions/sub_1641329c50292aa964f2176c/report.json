@@ -1,0 +1,252 @@
+{
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "卡片未显式声明波函数的可测性。形式化中把 `hMeas : Measurable Ψ` 作为显式假设；这是用 Lebesgue/Bochner 积分与 Tonelli 定理的必要正则性条件。",
+      "description_en": "The card does not explicitly state measurability of the wavefunction. The formalization carries `hMeas : Measurable Ψ` as an explicit hypothesis; this is the regularity condition needed for the Lebesgue/Bochner integrals and Tonelli's theorem.",
+      "affected_results": [
+        "PDEN2.pairDensity_integral_eq",
+        "PDEN2.pairDensityE_integral_eq",
+        "PDEN2.pairDensity_integral_eq_of_normalized",
+        "PDEN2.lintegral_rawPairDensityE_eq",
+        "PDEN2.lintegral_pairDensityE_eq",
+        "PDEN2.integral_rawPairDensity_eq_one",
+        "PDEN2.pairDensity_integral_eq_spatial3D",
+        "PDEN2.witnessPsi_pairDensity_integral"
+      ],
+      "resolution": "conditional",
+      "source": "agent"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片把积分写在三维空间坐标上（自旋忽略），但没有明确写出单电子测度空间。形式化使用抽象可测空间 `X` 与 σ-有限测度 `μ`，并要求 `[SigmaFinite μ]` 以应用 Fubini–Tonelli；忽略自旋的三维情形由 `pairDensity_integral_eq_spatial3D` 实例化为 `X = ℝ × ℝ × ℝ` 与 Lebesgue 测度。",
+      "description_en": "The card writes the integrals over three-dimensional spatial coordinates (spin suppressed) but does not name the one-particle measure space explicitly. The formalization uses an abstract measurable space `X` with a σ-finite measure `μ` and requires `[SigmaFinite μ]` for Fubini–Tonelli; the spin-suppressed three-dimensional case is instantiated as `X = ℝ × ℝ × ℝ` with Lebesgue measure in `pairDensity_integral_eq_spatial3D`.",
+      "affected_results": [
+        "PDEN2.pairDensity_integral_eq",
+        "PDEN2.pairDensityE_integral_eq",
+        "PDEN2.pairConfigEquiv_measurePreserving",
+        "PDEN2.pairDensity_integral_eq_spatial3D"
+      ],
+      "resolution": "resolved",
+      "source": "agent"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "卡片讨论 $N$ 电子体系的二阶约化密度矩阵；约化积分需要分离两个电子坐标，因此 $N\\ge2$。形式化用 $N=n+2$（`n : ℕ`）保证这一点；$N=0,1$ 的零电子对情形不在主定理范围内。唯一电子对计数 `uniquePairCount_two_mul` 对任意 $N$ 成立。",
+      "description_en": "The card discusses the second-order reduced density matrix of an $N$-electron system; the reduction integral separates two electron coordinates, so $N\\ge2$. The formalization takes $N=n+2$ (`n : ℕ`), which guarantees this; the zero-pair cases $N=0,1$ are outside the main theorem's scope. The unique-pair count `uniquePairCount_two_mul` holds for every $N$.",
+      "affected_results": [
+        "PDEN2.twoRDM",
+        "PDEN2.pairDensity",
+        "PDEN2.pairDensity_integral_eq",
+        "PDEN2.pairDensityE_integral_eq"
+      ],
+      "resolution": "resolved",
+      "source": "agent"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片只说波函数“归一化”，没有指定用实积分还是扩展非负积分书写。形式化以 `∫⁻ ENNReal.ofReal (‖Ψ x‖²) = 1` 定义 `IsNormalized`，并在实数版本中由同一条假设推出 $L^1$ 可积性与实积分归一化；两种写法在有限可测情形一致。",
+      "description_en": "The card only says that the wavefunction is normalized and does not specify whether this is written as a real integral or an extended-nonnegative integral. The formalization defines `IsNormalized` by `∫⁻ ENNReal.ofReal (‖Ψ x‖²) = 1` and, in the real-valued version, derives $L^1$ integrability and the real normalization from the same hypothesis; the two formulations agree in the finite measurable case.",
+      "affected_results": [
+        "PDEN2.IsNormalized",
+        "PDEN2.pairDensity_integral_eq_of_normalized",
+        "PDEN2.integral_rawPairDensity_eq_one",
+        "PDEN2.pairDensity_integral_eq",
+        "PDEN2.pairDensity_integral_eq_spatial3D"
+      ],
+      "resolution": "resolved",
+      "source": "agent"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "PDEN2.pairDensity_integral_eq",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`X` 是带 `MeasurableSpace` 的坐标类型，`μ : Measure X` 是 σ-有限测度；`n : ℕ`，总电子数 `N = n + 2`。",
+      "`Ψ : (Fin (n + 2) → X) → ℂ` 可测（`hMeas : Measurable Ψ`）。",
+      "`hNorm : IsNormalized μ Ψ`，即 `∫⁻ ENNReal.ofReal (‖Ψ x‖ ^ 2) = 1`。",
+      "`hAnti : IsAntisymmetric Ψ`，即波函数关于电子换位反对称。",
+      "积分恒等式不涉及能量；原子单位仅作为长度/能量约定记录在 `PDEN2.atomicUnits` 中。"
+    ],
+    "assumptions_en": [
+      "`X` carries a `MeasurableSpace`, `μ : Measure X` is a σ-finite measure, and `n : ℕ` with total electron number `N = n + 2`.",
+      "`Ψ : (Fin (n + 2) → X) → ℂ` is measurable (`hMeas : Measurable Ψ`).",
+      "`hNorm : IsNormalized μ Ψ`, i.e. `∫⁻ ENNReal.ofReal (‖Ψ x‖ ^ 2) = 1`.",
+      "`hAnti : IsAntisymmetric Ψ`, i.e. the wavefunction is antisymmetric under electron transpositions.",
+      "The integral identity involves no energy; the atomic-unit convention is recorded as metadata in `PDEN2.atomicUnits`."
+    ],
+    "summary_zh": "对归一、可测、反对称的 $N=n+2$ 电子波函数，电子对密度的二重空间积分等于有序电子对数 $N(N-1)$。证明用 `pairConfigEquiv` 的测度保持性把前两个坐标的迭代积分与其余坐标的内层积分归约为 $N$ 电子全空间的 $L^2$ 归一化积分。",
+    "summary_en": "For a normalized, measurable, antisymmetric $N=n+2$ electron wavefunction, the double spatial integral of the electron pair density equals the number of ordered electron pairs $N(N-1)$. The proof uses the measure-preserving coordinate equivalence `pairConfigEquiv` to reduce the iterated integral in the first two coordinates and the inner integral over the remaining coordinates to the $N$-electron $L^2$ normalization integral."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "二阶约化密度矩阵为 $\\gamma_2(r_1,r_2,r_1',r_2')=N(N-1)\\int\\Psi^*(r_1',r_2',r_3,\\ldots,r_N)\\Psi(r_1,r_2,r_3,\\ldots,r_N)\\,dr_3\\cdots dr_N$。",
+      "card_statement_en": "The second-order reduced density matrix is $\\gamma_2(r_1,r_2,r_1',r_2')=N(N-1)\\int\\Psi^*(r_1',r_2',r_3,\\ldots,r_N)\\Psi(r_1,r_2,r_3,\\ldots,r_N)\\,dr_3\\cdots dr_N$.",
+      "lean_declaration": "PDEN2.twoRDM",
+      "mapping_zh": "`PDEN2.withPair` 把指定的两个坐标放在前两个位置，`PDEN2.twoRDM` 在剩余 `n = N-2` 个坐标的乘积测度上使用 Bochner 积分；系数 `orderedPairCount (n+2)` 即 `N(N-1)`。",
+      "mapping_en": "`PDEN2.withPair` inserts the two distinguished coordinates in the first two slots; `PDEN2.twoRDM` uses the Bochner integral over the product measure on the remaining `n = N-2` coordinates, and the factor `orderedPairCount (n+2)` is `N(N-1)`."
+    },
+    {
+      "card_statement_zh": "令 $r_1'=r_1$ 且 $r_2'=r_2$ 得电子对密度 $\\gamma_2(r_1,r_2)=\\gamma_2(r_1,r_2,r_1,r_2)=N(N-1)\\int|\\Psi(r_1,r_2,r_3,\\ldots,r_N)|^2\\,dr_3\\cdots dr_N$。",
+      "card_statement_en": "Setting $r_1'=r_1$ and $r_2'=r_2$ gives the electron pair density $\\gamma_2(r_1,r_2)=\\gamma_2(r_1,r_2,r_1,r_2)=N(N-1)\\int|\\Psi(r_1,r_2,r_3,\\ldots,r_N)|^2\\,dr_3\\cdots dr_N$.",
+      "lean_declaration": "PDEN2.twoRDM_diag_eq_pairDensity",
+      "mapping_zh": "该定理证明 `twoRDM` 的对角元等于 `pairDensity`；证明用 `Complex.conj_mul'` 与 `integral_complex_ofReal`。",
+      "mapping_en": "This theorem proves that the diagonal of `twoRDM` equals `pairDensity`; the proof uses `Complex.conj_mul'` and `integral_complex_ofReal`."
+    },
+    {
+      "card_statement_zh": "它满足 $\\iint\\gamma_2(r_1,r_2)\\,dr_1dr_2=N(N-1)$。",
+      "card_statement_en": "It satisfies $\\iint\\gamma_2(r_1,r_2)\\,dr_1dr_2=N(N-1)$.",
+      "lean_declaration": "PDEN2.pairDensity_integral_eq",
+      "mapping_zh": "主定理证明该二重积分等于 `orderedPairCount (n+2)`，即 $N(N-1)$。",
+      "mapping_en": "The main theorem proves that this double integral equals `orderedPairCount (n+2)`, namely $N(N-1)$."
+    },
+    {
+      "card_statement_zh": "它满足 $\\iint\\gamma_2(r_1,r_2)\\,dr_1dr_2=N(N-1)$。",
+      "card_statement_en": "It satisfies $\\iint\\gamma_2(r_1,r_2)\\,dr_1dr_2=N(N-1)$.",
+      "lean_declaration": "PDEN2.pairDensityE_integral_eq",
+      "mapping_zh": "同一恒等式的扩展非负积分版本，使用 `∫⁻` 且不要求额外的可积性假设。",
+      "mapping_en": "The extended-nonnegative-integral version of the same identity, using `∫⁻` and requiring no extra integrability assumptions."
+    },
+    {
+      "card_statement_zh": "自旋被忽略；若 $r_j$ 包含自旋坐标则得到对应的自旋分辨电子对密度。",
+      "card_statement_en": "Spin is suppressed; if $r_j$ includes a spin coordinate one obtains the corresponding spin-resolved pair density.",
+      "lean_declaration": "PDEN2.pairDensity_integral_eq",
+      "mapping_zh": "定理对任意带测度的可测坐标类型 `X` 成立；忽略自旋时取 `X = ℝ × ℝ × ℝ`，包含自旋时取含自旋的 `X`，因此自旋分辨情形由同一抽象定理覆盖。",
+      "mapping_en": "The theorem holds for any measurable coordinate type `X` with a measure; the spin-suppressed case takes `X = ℝ × ℝ × ℝ`, while including spin amounts to taking an `X` with spin, so the spin-resolved case is covered by the same abstract theorem."
+    },
+    {
+      "card_statement_zh": "它在全空间的二重积分等于有序电子对数，即唯一电子对数的两倍。",
+      "card_statement_en": "Its double integral over all space equals the number of ordered electron pairs, twice the number of unique pairs.",
+      "lean_declaration": "PDEN2.pairDensity_integral_eq_two_mul_uniquePairCount",
+      "mapping_zh": "把主定理的 $N(N-1)$ 右端改写为 `2 * uniquePairCount N`。",
+      "mapping_en": "Rewrite the $N(N-1)$ right-hand side of the main theorem as `2 * uniquePairCount N`."
+    },
+    {
+      "card_statement_zh": "而不同电子对的数目为 $\\frac12N(N-1)$。",
+      "card_statement_en": "The number of unique electron pairs is $\\frac12N(N-1)$.",
+      "lean_declaration": "PDEN2.uniquePairCount_two_mul",
+      "mapping_zh": "`uniquePairCount N = orderedPairCount N / 2`，定理证明 `2 * uniquePairCount N = orderedPairCount N`。",
+      "mapping_en": "`uniquePairCount N = orderedPairCount N / 2`; the theorem proves `2 * uniquePairCount N = orderedPairCount N`."
+    },
+    {
+      "card_statement_zh": "设 $\\Psi(r_1,\\ldots,r_N)$ 为 $N$ 电子体系的归一化反对称波函数。",
+      "card_statement_en": "Let $\\Psi(r_1,\\ldots,r_N)$ be the normalized, antisymmetric $N$-electron wavefunction.",
+      "lean_declaration": "PDEN2.IsNormalized",
+      "mapping_zh": "归一化条件实现为 `IsNormalized μ Ψ`，即 `∫⁻ ENNReal.ofReal (‖Ψ x‖²) = 1`。",
+      "mapping_en": "The normalization condition is implemented as `IsNormalized μ Ψ`, i.e. `∫⁻ ENNReal.ofReal (‖Ψ x‖²) = 1`."
+    },
+    {
+      "card_statement_zh": "设 $\\Psi(r_1,\\ldots,r_N)$ 为 $N$ 电子体系的归一化反对称波函数。",
+      "card_statement_en": "Let $\\Psi(r_1,\\ldots,r_N)$ be the normalized, antisymmetric $N$-electron wavefunction.",
+      "lean_declaration": "PDEN2.IsAntisymmetric",
+      "mapping_zh": "反对称性实现为 `IsAntisymmetric Ψ`，用电子换位 `Equiv.swap i j` 表述。",
+      "mapping_en": "Antisymmetry is implemented as `IsAntisymmetric Ψ`, expressed using electron transpositions `Equiv.swap i j`."
+    },
+    {
+      "card_statement_zh": "成立条件与范围：$\\Psi$ 归一且反对称，积分遍及除 $r_1,r_2$ 外的所有电子坐标。",
+      "card_statement_en": "Conditions and scope: $\\Psi$ is normalized and antisymmetric, and the integration runs over all electron coordinates except $r_1,r_2$.",
+      "lean_declaration": "PDEN2.pairDensity_integral_eq_spatial3D",
+      "mapping_zh": "把一般主定理实例化到 $X=\\mathbb{R}\\times\\mathbb{R}\\times\\mathbb{R}$ 与 Lebesgue 测度，对应卡片中忽略自旋的三维空间坐标设定；积分遍及除前两个坐标外的其余坐标。",
+      "mapping_en": "Instantiate the general main theorem at $X=\\mathbb{R}\\times\\mathbb{R}\\times\\mathbb{R}$ with Lebesgue measure, matching the card's spin-suppressed three-dimensional coordinate setting; the integral runs over all coordinates except the first two."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "PDEN2.orderedPairCount_pos",
+      "kind": "value_positivity",
+      "detail_zh": "对任意 `n : ℕ`，`orderedPairCount (n+2) = (n+2)(n+1) > 0`，因此主定理的右端不是零，归一化恒等式不是空洞的零等于零。",
+      "detail_en": "For every `n : ℕ`, `orderedPairCount (n+2) = (n+2)(n+1) > 0`; hence the right-hand side of the main theorem is nonzero and the normalization identity is not the vacuous `0 = 0`."
+    },
+    {
+      "check": "PDEN2.witnessPsi_antisymmetric",
+      "kind": "hypothesis_witness",
+      "detail_zh": "该见证波函数在交换两个电子坐标时变号：支撑对 `(0,1)↔(1,0)` 与 `(2,3)↔(3,2)` 的取值相反。",
+      "detail_en": "The witness wavefunction changes sign under swapping the two electron coordinates: the support pairs `(0,1)↔(1,0)` and `(2,3)↔(3,2)` carry opposite values."
+    },
+    {
+      "check": "PDEN2.witnessPsi_normalized",
+      "kind": "hypothesis_witness",
+      "detail_zh": "在 `X = Fin 4`、计数测度和两电子空间 `Fin 2 → Fin 4` 上，`witnessPsi` 满足 `IsNormalized`；非负积分化为 16 项有限和，其中 4 个支撑点的值为 `±1/2`，总和为 1。",
+      "detail_en": "On `X = Fin 4` with counting measure and the two-electron space `Fin 2 → Fin 4`, `witnessPsi` satisfies `IsNormalized`; the nonnegative integral reduces to a finite sum of 16 terms, four nonzero support values `±1/2`, and the total is 1."
+    },
+    {
+      "check": "PDEN2.witnessPsi_pairDensity_integral",
+      "kind": "concrete_instance",
+      "detail_zh": "把主定理 `pairDensity_integral_eq` 应用于见证，得到双积分值为 `2 = orderedPairCount 2`，即 `N=2` 时的 $N(N-1)$。",
+      "detail_en": "Applying the main theorem `pairDensity_integral_eq` to the witness gives the double integral value `2 = orderedPairCount 2`, i.e. $N(N-1)$ for $N=2$."
+    },
+    {
+      "check": "PDEN2.witnessPsi_pairDensity_integral_ne_zero",
+      "kind": "nonvanishing",
+      "detail_zh": "见证的双积分等于 2，故不为 0；若电子对密度恒为零，则其双积分必为 0，因此见证上的电子对密度不恒为零。",
+      "detail_en": "The witness double integral equals 2, hence is nonzero; if the pair density were identically zero, its double integral would be zero, so the pair density is not identically zero on the witness."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "KG-RDM2-REAL-SPACE",
+      "concept_zh": "实空间多电子波函数、二阶约化密度矩阵核、约化积分、对角电子对密度及其 $N(N-1)$ 归一化积分，以及单行列式特例的共享接口；与已登记的 `KG-RDM1-REAL-SPACE` 同属约化密度矩阵族，本条目专门覆盖二阶核。当前 `kernel-1.0.0` 没有 $N$ 电子波函数、2-RDM 或电子对密度类型，本工件在 `PDEN2.twoRDM`、`PDEN2.pairDensity`、`PDEN2.pairDensityE`、`PDEN2.IsNormalized` 中给出临时接口。",
+      "concept_en": "A shared interface for real-space many-electron wavefunctions, second-order reduced density matrix kernels, reduction integrals, diagonal electron pair densities and their $N(N-1)$ normalization integral, including the single-determinant special case; it belongs to the same reduced-density-matrix family as the registered `KG-RDM1-REAL-SPACE` but specifically covers the second-order kernel. `kernel-1.0.0` has no $N$-electron wavefunction, 2-RDM or pair-density types; this artifact provides provisional interfaces in `PDEN2.twoRDM`, `PDEN2.pairDensity`, `PDEN2.pairDensityE`, and `PDEN2.IsNormalized`.",
+      "signature": "PDEN2.withPair; PDEN2.twoRDM; PDEN2.pairDensity; PDEN2.pairDensityE; PDEN2.IsNormalized; PDEN2.IsAntisymmetric; PDEN2.orderedPairCount; PDEN2.uniquePairCount",
+      "status": "open"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "id": "D1",
+      "decision_zh": "坐标顺序：用 `withPair` 把两个指定坐标置于前两位；`pairConfigEquiv` 给出可测等价。卡片中的积分遍及除 $r_1,r_2$ 外的所有坐标，与之一致。",
+      "decision_en": "Coordinate order: `withPair` places the two distinguished coordinates in the first two slots and `pairConfigEquiv` gives the measurable equivalence. This matches the card's integration over all coordinates except $r_1,r_2$."
+    },
+    {
+      "id": "D2",
+      "decision_zh": "反对称性用换位 `Equiv.swap i j` 定义；满足所有换位的变号条件等价于由排列符号给出的完全反对称性。",
+      "decision_en": "Antisymmetry is defined using transpositions `Equiv.swap i j`; the sign-change condition for all transpositions is equivalent to full antisymmetry given by the permutation sign."
+    },
+    {
+      "id": "D3",
+      "decision_zh": "同时提供实值 Bochner 积分版本 `pairDensity` 与扩展非负积分版本 `pairDensityE`；后者用于无额外可积性假设的 Tonelli 证明，前者与卡片中用普通积分书写的形式一致。",
+      "decision_en": "Both a real-valued Bochner-integral version `pairDensity` and an extended-nonnegative-integral version `pairDensityE` are provided; the latter supports the Tonelli proof without extra integrability assumptions, while the former matches the card's ordinary-integral notation."
+    },
+    {
+      "id": "D4",
+      "decision_zh": "归一化用 `∫⁻ ENNReal.ofReal (‖Ψ x‖²) = 1` 表示；它等价于有限可测波函数的实 $L^2$ 归一化，并在实数版本证明中用于推出可积性。",
+      "decision_en": "Normalization is represented by `∫⁻ ENNReal.ofReal (‖Ψ x‖²) = 1`; this is equivalent to real $L^2$ normalization for finite measurable wavefunctions and is used to derive integrability in the real-valued proof."
+    },
+    {
+      "id": "D5",
+      "decision_zh": "单位：用 `ChemLean.Kernel.QuantityConvention` 记录原子单位，并用 `Dimension.pow Dimension.volume (-2)` 得到三维电子对密度的 $L^{-6}$ 量纲；主恒等式本身无量纲。",
+      "decision_en": "Units: `ChemLean.Kernel.QuantityConvention` records atomic units, and `Dimension.pow Dimension.volume (-2)` gives the $L^{-6}$ dimension of the three-dimensional pair density; the main identity itself is dimensionless."
+    }
+  ],
+  "units_conventions": {
+    "units_conventions_zh": "卡片使用原子单位：长度以 bohr 计，能量以 hartree 计。本工件只形式化无量纲的二重积分恒等式，不固定能量数值；`PDEN2.atomicUnits` 以文本记录该约定。忽略自旋的三维坐标情形下，电子对密度的量纲为 $L^{-6}$（bohr$^{-6}$），由 `PDEN2.pairDensityDim_eq` 证明；坐标类型 `X` 与测度 `μ` 保持抽象，若 `X` 包含自旋则得到自旋分辨情形。",
+    "units_conventions_en": "The card uses atomic units: lengths in bohr and energies in hartree. This artifact formalizes only the dimensionless double-integral identity and fixes no numerical energy; `PDEN2.atomicUnits` records the convention as text. In the spin-suppressed three-dimensional case the pair density has dimension $L^{-6}$ (bohr$^{-6}$), proved as `PDEN2.pairDensityDim_eq`; the coordinate type `X` and measure `μ` remain abstract, and if `X` includes spin one obtains the spin-resolved case."
+  },
+  "limitations": [
+    {
+      "description_zh": "本工件不构造 $N$ 粒子 Slater 行列式、反对称 Hilbert 空间或 Fock 空间；波函数是一个一般的可测函数，卡片给出的约化积分作为 2-RDM 的定义。",
+      "description_en": "The artifact does not construct an $N$-particle Slater determinant, an antisymmetric Hilbert space, or a Fock space; the wavefunction is a general measurable function and the card's reduction integral is taken as the definition of the 2-RDM."
+    },
+    {
+      "description_zh": "反对称性出现在主定理假设中，但归一化积分恒等式本身并不使用它；`pairDensity_integral_eq_of_normalized` 仅由可测性与归一化证明该恒等式，主定理保留 `hAnti` 以匹配卡片条件。",
+      "description_en": "Antisymmetry appears among the main theorem's hypotheses, but the normalization integral identity itself does not use it; `pairDensity_integral_eq_of_normalized` proves the identity from measurability and normalization alone, and the main theorem retains `hAnti` to match the card's conditions."
+    },
+    {
+      "description_zh": "自旋分辨情形由让坐标类型 `X` 包含自旋来覆盖；本工件没有另立一个自旋分辨的单独定理。",
+      "description_en": "The spin-resolved case is covered by letting the coordinate type `X` include spin; the artifact does not state a separate spin-resolved theorem."
+    },
+    {
+      "description_zh": "本工件不形式化电子-电子相互作用能、Coulomb 积分或电子对关联函数的详细定义；卡片只给出了电子对密度及其积分恒等式。",
+      "description_en": "The artifact does not formalize the electron-electron interaction energy, Coulomb integrals, or detailed definitions of pair correlation functions; the card only states the pair density and its integral identity."
+    },
+    {
+      "description_zh": "主归一化定理覆盖 $N=n+2\\ge2$；$N=0,1$ 的零电子对情形不在其范围内，虽然唯一电子对计数对任意 $N$ 成立。",
+      "description_en": "The main normalization theorem covers $N=n+2\\ge2$; the zero-pair cases $N=0,1$ are outside its scope, although the unique-pair count holds for every $N$."
+    },
+    {
+      "description_zh": "当前 kernel 没有多电子波函数、2-RDM 或电子对密度接口；本工件使用本地临时定义，并在 `kernel_gaps` 中复用 `KG-RDM2-REAL-SPACE`。",
+      "description_en": "The current kernel has no many-electron wavefunction, 2-RDM, or pair-density interface; this artifact uses local provisional definitions and reuses `KG-RDM2-REAL-SPACE` in `kernel_gaps`."
+    }
+  ]
+}
