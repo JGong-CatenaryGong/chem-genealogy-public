@@ -1,0 +1,153 @@
+{
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "unknown",
+    "model_id": "kimi-code-cn/kimi-for-coding",
+    "model_provider": "custom"
+  },
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "status": "explicit_hypothesis"
+    },
+    {
+      "id": "BP2",
+      "status": "convention"
+    }
+  ],
+  "candidate_space": {
+    "assumptions_en": [
+      "Both accepted artifacts target the same kernel (kernel-1.0.0, lean-4.36.0-mathlib-v4.36.0) and toolchain; no version-compatibility bridge is needed.",
+      "On the left take arbitrary `K : ℕ` and `M : SGM.RotationModel K` (the full interface with chain-rule fields); on the right take arbitrary `P : ChemLean.ACHYB.AdiabaticConnectionPath` (with fields `groundState_admissible`, `density_fixed`, `groundState_minimizes`, `integrability_W`).",
+      "The explicit bridge premise `ChemRelation.bridgePremise M P` is kept as a hypothesis of the main result (BP1): bijection `f`, admissibility `∀ κ, P.admissible (f κ)`, and energy identification `∀ κ, M.E κ = energyAt P 1 (f κ)`.",
+      "The composition proof uses only the two interfaces' proved theorems and fields: `SGM.globalMin_isSCF`, `SGM.globalMin_gradSq_zero`, `SGM.witness`, `ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling`, `ChemLean.ACHYB.linearWitness_xcEnergy_ne_correlationEnergy`, `groundState_minimizes`.",
+      "The correlation integral is the interval integral over `Set.Icc 0 1` with `volume` measure, as in the right interface; the squared gradient is `∑ᵢ (G κ i)^2`, as in the left interface.",
+      "No physical hypothesis, unit-conversion factor, or mechanistic assumption is introduced beyond BP1 and the two sides' own premises."
+    ],
+    "assumptions_zh": [
+      "双方已接受工件处于同一 kernel（kernel-1.0.0，lean-4.36.0-mathlib-v4.36.0），同一 toolchain；无版本兼容 bridge。",
+      "左端取任意 `K : ℕ` 与 `M : SGM.RotationModel K`（含链式法则字段的完整接口）；右端取任意 `P : ChemLean.ACHYB.AdiabaticConnectionPath`（含 `groundState_admissible`、`density_fixed`、`groundState_minimizes`、`integrability_W` 字段）。",
+      "显式桥前提 `ChemRelation.bridgePremise M P` 作为主结论的假设保留（BP1）：双射 `f`、可接纳性 `∀ κ, P.admissible (f κ)`、能量识别 `∀ κ, M.E κ = energyAt P 1 (f κ)`。",
+      "组合证明只引用双方接口中已证的定理与字段：`SGM.globalMin_isSCF`、`SGM.globalMin_gradSq_zero`、`SGM.witness`、`ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling`、`ChemLean.ACHYB.linearWitness_xcEnergy_ne_correlationEnergy`、`groundState_minimizes`。",
+      "关联能积分在 `volume` 测度、`Set.Icc 0 1` 上按右端接口的区间积分理解；平方梯度按左端接口的 `∑ᵢ (G κ i)^2` 理解。",
+      "除 BP1 与双方自身前提外不引入任何物理假设、单位换算因子或机制性假设。"
+    ],
+    "description": "Candidate space: strictly provable relations between TH-000224 (SGM) and TH-000227 (ACHYB) via the explicit bridge premise `ChemRelation.bridgePremise` (bijection + admissibility + energy identification at the fully interacting endpoint), the conditional composition `ChemRelation.Result`, the inhabited witness pair `shiftModel`/`shiftPath` with `E_c = 1/6`, and the recorded negative result for all relation directions without the bridge.",
+    "description_en": "The candidate space is the set of strictly provable relations, within both accepted interfaces and under explicit bridge premises, between TH-000224 (SGM: excited-state SCF stationarity and squared-gradient minimization, `SGM.RotationModel K`: smooth energy `E`, orbital gradient `G`, Hessian quadratic form `H κ v` on the finite-dimensional orbital-rotation space `Fin K → ℝ` with chain-rule fields `hasLineDeriv`/`hasLineDeriv2`, squared-gradient objective `J(κ) = ∑ᵢ G(κ)ᵢ²`, `IsSCF := G κ = 0`, `IsGlobalMin := ∀ κ', E κ ≤ E κ'`) and TH-000227 (ACHYB: adiabatic-connection correlation-energy integral, `ChemLean.ACHYB.AdiabaticConnectionPath`: density-fixed ground-state path `λ ↦ Ψ_λ`, `energyAt P λ = T + λ·V_ee + V_ee^ext` expectation, `W_λ = ⟨V_ee⟩_λ − U[ρ]`, `E_xc = ∫₀¹ W_λ dλ`, `E_x = W_0`, `E_c = E_xc − E_x`). The space is checked item by item. (1) Definitional/structural mapping: the carrier types differ (`Fin K → ℝ` vs an abstract `State`), so no definitional decoder exists; the only bridgeable quantity is the energy functional — the fully interacting (`λ = 1`) path energy `energyAt P 1` on the right and the electronic energy `E` on the left. (2) Explicit bridge premise `ChemRelation.bridgePremise M P`: a bijection `f : SGM.Rot K → P.State` such that every orbital point is admissible (`P.admissible (f κ)`) and `M.E κ = energyAt P 1 (f κ)`; this is the only hypothesis class of the relation, recorded as BP1 (`explicit_hypothesis`). (3) Conditional composition: under BP1, the path's `groundState_minimizes` at `λ = 1` pulls back along `f` to `SGM.IsGlobalMin M κ₁` (the `hglob` step of `ChemRelation.Result`), and the left interface's proved theorems `SGM.globalMin_isSCF` and `SGM.globalMin_gradSq_zero` make `κ₁` an SCF stationary point with `J(κ₁) = 0`, while the right interface's proved theorem `ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling` keeps the exact correlation integral `E_c = ∫₀¹ (⟨V_ee⟩_λ − ⟨V_ee⟩_0) dλ` — both conclusions hold simultaneously on the same orbit under the bridge. (4) Non-empty witness: `ChemRelation.shiftModel` (shifted quadratic `E(κ) = (κ₀−1)²/2 + 3/2` with unique global minimum at `κ₀ = 1`) and `ChemRelation.shiftPath` (moving-minimizer path `groundState λ = λ`, `energyAt P λ ψ = (λ/2)(ψ−λ)² + 2λ − λ³/2`) satisfy BP1 with `f = fun κ => κ 0`, and `ChemRelation.witness_instance` proves the composed conclusions on them with nonzero correlation energy `E_c = 1/6`. (5) Compatibility boundaries: on the left, a zero of `J` need not be an energy minimum (`ChemRelation.left_boundary`, `saddleModel` origin: `J = 0` but not `IsLocalMin`), so bridge transfer must pass through global minimality, not the zero set of `J`; on the right, the exchange endpoint separates `E_xc` from `E_c` (`ChemRelation.right_boundary`, `linearWitness` has `E_x = 2 ≠ 0` hence `E_xc ≠ E_c`), so the bridge concerns only the `λ = 1` endpoint, not the `λ = 0` exchange endpoint. (6) Negative result without the bridge: the two interfaces share no object, and implication, equivalence, observational equivalence, distinguishability, refutation and regime-limit directions are all unprovable — recorded per the discipline as a negative result inside the candidate space, not claimed as 'unrelated'.",
+    "description_zh": "候选空间是已接受形式化 TH-000224（SGM：激发态 SCF 驻点与平方梯度极小化，`SGM.RotationModel K`：有限维轨道转动空间 `Fin K → ℝ` 上的光滑能量 `E`、轨道梯度 `G`、Hessian 二次型 `H κ v`，链式法则字段 `hasLineDeriv`/`hasLineDeriv2`，平方梯度目标 `J(κ) = ∑ᵢ G(κ)ᵢ²`，`IsSCF := G κ = 0`，`IsGlobalMin := ∀ κ', E κ ≤ E κ'`）与 TH-000227（ACHYB：绝热连接关联能积分，`ChemLean.ACHYB.AdiabaticConnectionPath`：密度固定的 `λ ↦ Ψ_λ` 基态路径、`energyAt P λ = T + λ·V_ee + V_ext^λ` 期望、`W_λ = ⟨V_ee⟩_λ − U[ρ]`、`E_xc = ∫₀¹ W_λ dλ`、`E_x = W_0`、`E_c = E_xc − E_x`）在双方接口与显式桥前提下严格可证明的关系。逐项检验如下。(1) 定义性/结构性映射：两工件载体类型不同（`Fin K → ℝ` 对抽象 `State`），不存在定义性解码；唯一可桥接的量是能量泛函——右端 `λ = 1` 全相互作用端点的基态能量 `energyAt P 1` 与左端电子能量 `E`。(2) 显式桥前提 `ChemRelation.bridgePremise M P`：存在双射 `f : SGM.Rot K → P.State`，使得每个轨道点被接纳（`P.admissible (f κ)`）且 `M.E κ = energyAt P 1 (f κ)`；这是本关系唯一的假设类，记为 BP1（`explicit_hypothesis`）。(3) 条件组合：在 BP1 下，路径 `groundState_minimizes` 在 `λ = 1` 的全局极小性沿 `f` 拉回为 `SGM.IsGlobalMin M κ₁`（`ChemRelation.Result` 中的 `hglob`），再由左端已证定理 `SGM.globalMin_isSCF`、`SGM.globalMin_gradSq_zero` 得 `κ₁` 为 SCF 驻点且 `J(κ₁) = 0`；同时右端已证定理 `ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling` 给出 `E_c = ∫₀¹ (⟨V_ee⟩_λ − ⟨V_ee⟩_0) dλ`——两侧结论在桥前提下的同一轨道上同时成立。(4) 非空见证：`ChemRelation.shiftModel`（平移二次型 `E(κ) = (κ₀−1)²/2 + 3/2`，唯一全局极小在 `κ₀ = 1`）与 `ChemRelation.shiftPath`（移动极小点路径 `groundState λ = λ`，`energyAt P λ ψ = (λ/2)(ψ−λ)² + 2λ − λ³/2`）满足 BP1（`f = fun κ => κ 0`），且 `ChemRelation.witness_instance` 证出组合结论在其上实例化，关联能取非零值 `E_c = 1/6`。(5) 相容性边界：左端 `J` 的零点不必是能量极小（`ChemRelation.left_boundary`，`saddleModel` 原点：`J = 0` 但非 `IsLocalMin`），故桥的传递必须经过全局极小性而非 `J` 的零点集；右端交换端点把 `E_xc` 与 `E_c` 分离（`ChemRelation.right_boundary`，`linearWitness` 上 `E_x = 2 ≠ 0` 故 `E_xc ≠ E_c`），故桥只涉及 `λ = 1` 端点，不涉及 `λ = 0` 交换端点。(6) 无桥时的负结果：没有 BP1，两接口不存在公共对象，蕴含、等价、观测等价、可区分性、反驳、极限退化等方向均不可证——按纪律记录为候选空间内的负结果，不声称“无关”。",
+    "exclusions_en": [
+      "No claim of `modelEquivalence`/`resultEquivalence`/`observationalEquivalence`: the two formalizations have non-isomorphic carrier types and structures; `E_c` and `J` are different objects; the bridge is an identification at the level of the energy functional only.",
+      "No implication or refutation in either direction: without the bridge the sides share no object; with the bridge there is only a conditional composition; the two sides' premises are mutually consistent (simultaneously satisfiable, witnessed by `ChemRelation.witness_instance`).",
+      "No bridging of the left excited-state/saddle content to the right: SGM's saddle non-extremum and non-universal saddle order do not enter the composition; the bridge passes only through the `λ = 1` global minimizer.",
+      "No claim that the right exchange-endpoint content is carried by the left: `E_x = W_0`, the exact-exchange decomposition, and `E_xc ≠ E_c` (when `E_x ≠ 0`) remain within the right interface.",
+      "No claim that the bridge premise holds universally: `bridgePremise` is a stringent identification (bijection + pointwise energy identification + admissibility); most pairs `(M, P)` fail it; its inhabitation is witnessed by `shiftModel`/`shiftPath`, and its limited generality is noted in the limitations.",
+      "No claim that any numerical conclusion transfers: `E_c = 1/6` is only the witness value on `shiftPath`; iterative-algorithm convergence, explicit correlation functionals, approximate functionals/hybrid interpolations, nuclear-coordinate PES saddle classification, and nonadiabatic coupling are all outside both cards.",
+      "No full `import Mathlib`; no `sorry`/`admit`/custom `axiom`/`native_decide`/`unsafe`; `#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound`."
+    ],
+    "exclusions_zh": [
+      "不声称 `modelEquivalence`/`resultEquivalence`/`observationalEquivalence`：两侧形式化的载体类型与结构不同构，`E_c` 与 `J` 是不同对象；桥只是能量泛函层面的识别。",
+      "不声称蕴含或反驳任一侧：无桥时两侧无公共对象，有桥时只是条件组合；两侧前提互不矛盾（可同时成立，见证见 `ChemRelation.witness_instance`）。",
+      "不把左端激发态/鞍点内容桥接到右端：SGM 的鞍点非极值、鞍点阶数不普遍等结论不进入组合；桥只经过 `λ = 1` 全局极小点。",
+      "不声称右端交换端点内容被左端承载：`E_x = W_0`、精确交换分解、`E_xc ≠ E_c`（当 `E_x ≠ 0`）留在右端接口内。",
+      "不声称桥前提普遍成立：`bridgePremise` 是苛刻的识别条件（双射 + 能量逐点识别 + 可接纳性），大多数 `(M, P)` 对不满足；其非空性由 `shiftModel`/`shiftPath` 见证，其一般性受限性见 limitations。",
+      "不声称任何数值结论可迁移：`E_c = 1/6` 只是 `shiftPath` 上的见证值；迭代算法收敛、显式关联泛函、近似泛函/hybrid 插值、核坐标 PES 鞍点分类、非绝热耦合等均不在双方卡片范围内。",
+      "不使用 `import Mathlib` 全量导入；不使用 `sorry`/`admit`/自定义 `axiom`/`native_decide`/`unsafe`；`#print axioms` 仅显示 `propext`、`Classical.choice`、`Quot.sound`。"
+    ]
+  },
+  "discipline_version": "v2",
+  "endpoints": {
+    "left": {
+      "declarations_used": [
+        "SGM.Rot",
+        "SGM.RotationModel",
+        "SGM.RotationModel.E",
+        "SGM.RotationModel.G",
+        "SGM.RotationModel.H",
+        "SGM.IsSCF",
+        "SGM.IsGlobalMin",
+        "SGM.gradSq",
+        "SGM.saddleModel",
+        "SGM.globalMin_isSCF",
+        "SGM.globalMin_gradSq_zero",
+        "SGM.witness",
+        "SGM.energyDimension",
+        "SGM.energyConvention"
+      ],
+      "submission_id": "sub_a1b33000c59c33cb5df3986d",
+      "theory_no": "TH-000224",
+      "version": 1
+    },
+    "right": {
+      "declarations_used": [
+        "ChemLean.ACHYB.AdiabaticConnectionPath",
+        "ChemLean.ACHYB.AdiabaticConnectionPath.admissible",
+        "ChemLean.ACHYB.AdiabaticConnectionPath.groundState",
+        "ChemLean.ACHYB.AdiabaticConnectionPath.groundState_admissible",
+        "ChemLean.ACHYB.AdiabaticConnectionPath.groundState_minimizes",
+        "ChemLean.ACHYB.AdiabaticConnectionPath.integrability_W",
+        "ChemLean.ACHYB.energyAt",
+        "ChemLean.ACHYB.couplingEE",
+        "ChemLean.ACHYB.correlationEnergy",
+        "ChemLean.ACHYB.xcEnergy",
+        "ChemLean.ACHYB.linearWitness",
+        "ChemLean.ACHYB.correlationEnergy_eq_integral_ee_sub_zeroCoupling",
+        "ChemLean.ACHYB.linearWitness_xcEnergy_ne_correlationEnergy"
+      ],
+      "submission_id": "sub_33f971e7eee6f288563fca32",
+      "theory_no": "TH-000227",
+      "version": 1
+    }
+  },
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "Theory.lean",
+    "Proofs/LeftInterface.lean",
+    "Proofs/RightInterface.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "imports": [
+    "Proofs.LeftInterface",
+    "Proofs.RightInterface",
+    "ChemLean.Kernel.Dimensions",
+    "ChemLean.Kernel.Units",
+    "Mathlib.Analysis.Calculus.Deriv.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Calculus.Deriv.Pow",
+    "Mathlib.Analysis.Calculus.Deriv.Slope",
+    "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+    "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+    "Mathlib.Topology.Order.LocalExtr",
+    "Mathlib.Topology.Order.LeftRightNhds",
+    "Mathlib.Topology.Order.Basic",
+    "Mathlib.Topology.Algebra.MulAction",
+    "Mathlib.Topology.Algebra.Order.Field",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Tactic.FunProp",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+  ],
+  "kernel_compatibility": "same",
+  "module": "ChemRelation",
+  "primary_declaration": "ChemRelation.Result",
+  "relation_kind": "conditionalComposition",
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "28f2870613a7e256f9c18bbd8fdc6227beef1a22387aa8b6ac64610a21684953"
+}
