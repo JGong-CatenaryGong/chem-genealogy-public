@@ -1,0 +1,216 @@
+{
+  "premise_gaps": [
+    {
+      "id": "G1",
+      "category": "definition",
+      "resolution": "conditional",
+      "description_zh": "卡片用 N 电子反对称归一化波函数定义 `γ₁`、`γ₂` 及其 `N(N-1)` 归一化；本工件把 `γ₁`、`γ₂` 作为外部核函数，不构造波函数、不实现偏迹积分，也不把电子数 `N` 作为 Lean 参数。因此“这些核来自波函数偏迹”的等同作为模型输入，而不是已验证的推导。",
+      "description_en": "The card defines `γ₁`, `γ₂` and their `N(N-1)` normalization through an N-electron antisymmetric normalized wavefunction; the artifact treats `γ₁`, `γ₂` as external kernels, neither constructs the wavefunction nor implements the partial-trace integral, and does not take the electron number `N` as a Lean parameter. The identification that these kernels arise as partial traces of a wavefunction is therefore a model input rather than a proved derivation.",
+      "affected_results": [
+        "VEE.PairKernel",
+        "VEE.pairDensity",
+        "VEE.electronRepulsionEnergy",
+        "VEE.vee_main",
+        "VEE.vee_spin",
+        "VEE.vee_eq_of_same_pairdensity"
+      ]
+    },
+    {
+      "id": "G2",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "description_zh": "对任意 2-RDM 核，加权电子对被积函数不一定可积。`vee_spin` 与 `vee_add` 显式假设每个加权核关于乘积测度可积；`vee_nonneg`、`vee_eq_of_same_pairdensity`、`vee_smul` 与 `vee_eq_coulomb_add_exchange` 不依赖该假设。",
+      "description_en": "For an arbitrary 2-RDM kernel, the weighted pair integrand need not be integrable. `vee_spin` and `vee_add` explicitly assume that each weighted kernel is integrable with respect to the product measure; `vee_nonneg`, `vee_eq_of_same_pairdensity`, `vee_smul`, and `vee_eq_coulomb_add_exchange` do not rely on this assumption.",
+      "affected_results": [
+        "VEE.vee_spin",
+        "VEE.vee_add",
+        "VEE.vee_main"
+      ]
+    },
+    {
+      "id": "G3",
+      "category": "model_assumption",
+      "resolution": "conditional",
+      "description_zh": "非负性结论需要电子对密度对角元的实部逐点非负。物理上 `γ₂(r₁,r₂,r₁,r₂)=N(N-1)∫|Ψ|²` 非负，但卡片未单独把它写成数学前提；`vee_nonneg`、`vee_spin_nonneg` 与 `vee_main` 以 `hρ` 显式假设。",
+      "description_en": "Nonnegativity requires the real part of the pair-density diagonal to be pointwise nonnegative. Physically `γ₂(r₁,r₂,r₁,r₂)=N(N-1)∫|Ψ|²` is nonnegative, but the card does not state this as a separate mathematical premise; `vee_nonneg`, `vee_spin_nonneg`, and `vee_main` assume it explicitly via `hρ`.",
+      "affected_results": [
+        "VEE.vee_nonneg",
+        "VEE.vee_spin_nonneg",
+        "VEE.vee_main"
+      ]
+    },
+    {
+      "id": "G4",
+      "category": "convention",
+      "resolution": "resolved",
+      "description_zh": "`pairCoulombKernel x y = 1/|x-y|` 采用 Lean 总除法在 `x=y` 处取 `0`。若电子对密度可积，该单点值不影响 Bochner 积分；记录为表示约定。",
+      "description_en": "`pairCoulombKernel x y = 1/|x-y|` uses Lean's total division and takes the value `0` at `x=y`. If the pair density is integrable, this single-point value does not affect the Bochner integral; we record it as a representation convention.",
+      "affected_results": [
+        "VEE.pairCoulombKernel",
+        "VEE.pairInteraction",
+        "VEE.electronRepulsionEnergy"
+      ]
+    },
+    {
+      "id": "G5",
+      "category": "definition",
+      "resolution": "conditional",
+      "description_zh": "卡片只说 `V_ee` 可分成只依赖 `γ₁` 的 Coulomb 部分与依赖 `γ₂` 的交换部分，未唯一指定该分解。本工件选择 `J[γ₁]` 加剩余 `V_ee - J[γ₁]` 作为 Coulomb/交换-相关分解；交换-相关剩余同时依赖 `γ₂` 与 `γ₁`。",
+      "description_en": "The card only states that `V_ee` splits into a Coulomb part depending only on `γ₁` and an exchange part depending on `γ₂`, without uniquely specifying the split. The artifact chooses `J[γ₁]` plus the remainder `V_ee - J[γ₁]` as the Coulomb / exchange-correlation decomposition; the exchange-correlation remainder depends on both `γ₂` and `γ₁`.",
+      "affected_results": [
+        "VEE.coulombPart",
+        "VEE.exchangeCorrelationPart",
+        "VEE.vee_eq_coulomb_add_exchange",
+        "VEE.exchangeCorrelationPart_eq_of_same_diagonals"
+      ]
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "VEE.vee_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`Γ` 是有限自旋指标集；`γ1 : VEE.Kernel` 与 `γ2 : Γ → VEE.PairKernel` 是外部供给的约化密度矩阵核族。",
+      "`hρ`：每个自旋分辨电子对密度的对角实部逐点非负；`hI`：每个加权电子对被积函数在 `volume.prod volume` 下可积。",
+      "能量以 hartree、长度以 bohr（原子单位）计；电子-电子相互作用为非相对论 Coulomb 排斥，核固定。",
+      "2-RDM 与 1-RDM 不从 N 电子波函数构造；`N(N-1)` 归一化与偏迹等同作为模型输入（见前提缺口 G1）。"
+    ],
+    "assumptions_en": [
+      "`Γ` is a finite spin index set; `γ1 : VEE.Kernel` and `γ2 : Γ → VEE.PairKernel` are externally supplied reduced density matrix kernel families.",
+      "`hρ`: the real diagonal of every spin-resolved pair density is pointwise nonnegative; `hI`: every weighted pair integrand is integrable under `volume.prod volume`.",
+      "Energy is in hartree and length in bohr (atomic units); the electron-electron interaction is nonrelativistic Coulomb repulsion and nuclei are fixed.",
+      "The 2-RDM and 1-RDM are not constructed from an N-electron wavefunction; the `N(N-1)` normalization and the partial-trace identification are model inputs (see premise gap G1)."
+    ],
+    "summary_zh": "证明自旋求和的电子-电子排斥能是因子 `1/2` 乘以各自旋分辨 Coulomb 积分之和，对非负自旋分辨电子对密度非负，可拆成只依赖 1-RDM 对角元的 Coulomb 部分与交换-相关剩余，并且只依赖 2-RDM 的对角电子对密度。还证明 2-RDM 核的线性性、Coulomb 部分对 1-RDM 对角元的依赖，以及补充总能量 `E_elec=T+V_ne+V_ee` 和 `E=T+V_ne+V_ee+V_nn` 的定义恒等式。",
+    "summary_en": "Proves that the spin-summed electron-electron repulsion energy is the factor `1/2` times the sum of the spin-resolved Coulomb integrals, is nonnegative for nonnegative spin-resolved pair densities, splits into a Coulomb part depending only on the 1-RDM diagonal and an exchange-correlation remainder, and depends only on the diagonal pair density of the 2-RDM. Also proves linearity in the 2-RDM kernel, the dependence of the Coulomb part on the 1-RDM diagonal, and the definitional identities for the supplementary total energy `E_elec=T+V_ne+V_ee` and `E=T+V_ne+V_ee+V_nn`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "精确电子-电子排斥能为 `V_ee = 1/2 ∬ γ₂(r₁,r₂,r₁,r₂)/|r₁-r₂| dr₁ dr₂`；因子 `1/2` 避免重复计算电子对。",
+      "card_statement_en": "The exact electron-electron repulsion energy is `V_ee = 1/2 ∬ γ₂(r₁,r₂,r₁,r₂)/|r₁-r₂| dr₁ dr₂`; the factor `1/2` compensates double counting of electron pairs.",
+      "lean_declaration": "VEE.electronRepulsionEnergy",
+      "mapping_zh": "`VEE.electronRepulsionEnergy γ2` 用 `volume.prod volume` 上的六维 Bochner 积分实现二重积分，取 `pairDensity γ2 z.1 z.2 = (γ2 z.1 z.2 z.1 z.2).re`，并显式乘 `1/2`。",
+      "mapping_en": "`VEE.electronRepulsionEnergy γ2` implements the double integral as the six-dimensional Bochner integral over `volume.prod volume`, takes `pairDensity γ2 z.1 z.2 = (γ2 z.1 z.2 z.1 z.2).re`, and multiplies explicitly by `1/2`."
+    },
+    {
+      "card_statement_zh": "`γ₂(r₁,r₂,r₁',r₂') = N(N-1) ∫ Ψ*(r₁',r₂',r₃,…) Ψ(r₁,r₂,r₃,…) dr₃…dr_N`，并对电子自旋作隐式求和。",
+      "card_statement_en": "`γ₂(r₁,r₂,r₁',r₂') = N(N-1) ∫ Ψ*(r₁',r₂',r₃,…) Ψ(r₁,r₂,r₃,…) dr₃…dr_N`, with an implicit summation over electron spin.",
+      "lean_declaration": "VEE.spinSummedPairKernel",
+      "mapping_zh": "本工件不构造波函数或偏迹；对任意有限自旋族 `γ2 : Γ → VEE.PairKernel`，`spinSummedPairKernel γ2` 定义 `∑_σ γ2 σ`。`VEE.vee_spin` 证明该自旋求和与 Coulomb 积分交换，`VEE.vee_pairDensity_spin` 证明对角电子对密度是各自旋对角元之和。",
+      "mapping_en": "The artifact does not construct a wavefunction or partial trace; for any finite spin family `γ2 : Γ → VEE.PairKernel`, `spinSummedPairKernel γ2` defines `∑_σ γ2 σ`. `VEE.vee_spin` proves that this spin sum interchanges with the Coulomb integral, and `VEE.vee_pairDensity_spin` proves that the diagonal pair density is the sum of the spin-resolved diagonals."
+    },
+    {
+      "card_statement_zh": "该表达式同时包含 Coulomb 项和交换-相关项，`V_ee` 可分成只依赖 `γ₁` 的 Coulomb 部分和依赖 `γ₂` 的交换部分。",
+      "card_statement_en": "The expression contains both Coulomb and exchange-correlation contributions, and `V_ee` can be split into a Coulomb part depending only on `γ₁` and an exchange part depending on `γ₂`.",
+      "lean_declaration": "VEE.vee_eq_coulomb_add_exchange",
+      "mapping_zh": "`VEE.coulombPart γ1` 由 1-RDM 对角元通过 `J[ρ]=1/2 ∬ ρ(r₁)ρ(r₂)/|r₁-r₂|` 构造；`VEE.exchangeCorrelationPart γ1 γ2 = V_ee(γ2) - coulombPart γ1`；`VEE.vee_eq_coulomb_add_exchange` 证明 `V_ee = coulombPart γ1 + exchangeCorrelationPart γ1 γ2`，`coulombPart_eq_of_same_diagonal` 证明 Coulomb 部分只依赖 `γ1` 的对角元。",
+      "mapping_en": "`VEE.coulombPart γ1` is built from the 1-RDM diagonal through `J[ρ]=1/2 ∬ ρ(r₁)ρ(r₂)/|r₁-r₂|`; `VEE.exchangeCorrelationPart γ1 γ2 = V_ee(γ2) - coulombPart γ1`; `VEE.vee_eq_coulomb_add_exchange` proves `V_ee = coulombPart γ1 + exchangeCorrelationPart γ1 γ2`, and `coulombPart_eq_of_same_diagonal` proves that the Coulomb part depends only on the diagonal of `γ1`."
+    },
+    {
+      "card_statement_zh": "成立条件与范围：相互作用为非相对论 Coulomb 排斥，核固定，`γ₂(r₁,r₂,r₁,r₂)` 为自旋求和后的电子对密度；能量以 hartree、长度以 bohr（原子单位）计。",
+      "card_statement_en": "Conditions and scope: the interaction is nonrelativistic Coulomb repulsion, the nuclei are fixed, and `γ₂(r₁,r₂,r₁,r₂)` is the spin-summed pair density; energies are in hartree and lengths in bohr (atomic units).",
+      "lean_declaration": "VEE.pairCoulombKernel",
+      "mapping_zh": "`VEE.pairCoulombKernel x y = 1/distance x y` 表示非相对论 Coulomb 核，并证明其非负与对称；`VEE.pairDensity` 取 2-RDM 对角实部；`VEE.Nucleus.position` 为固定核位置；`VEE.quantityConvention` 记录 hartree/bohr 原子单位约定。",
+      "mapping_en": "`VEE.pairCoulombKernel x y = 1/distance x y` represents the nonrelativistic Coulomb kernel, with proved nonnegativity and symmetry; `VEE.pairDensity` takes the real diagonal of the 2-RDM; `VEE.Nucleus.position` is the fixed nuclear position; `VEE.quantityConvention` records the hartree/bohr atomic-unit convention."
+    },
+    {
+      "card_statement_zh": "补充说明：精确电子能量为 `E_elec = T + V_ne + V_ee`，加上核-核排斥 `V_nn = ∑_{a<b} Z_aZ_b/|R_a-R_b|` 即得固定核下总能量。",
+      "card_statement_en": "Supplementary remark: the exact electronic energy is `E_elec = T + V_ne + V_ee`, and adding the nuclear-nuclear repulsion `V_nn = ∑_{a<b} Z_aZ_b/|R_a-R_b|` gives the fixed-nucleus total energy.",
+      "lean_declaration": "VEE.electronicEnergy",
+      "mapping_zh": "`VEE.electronicEnergy nuclei γ1 γ2 kineticDiagonal` 定义为 `T + V_ne + V_ee`，其中 `V_ne` 由 `vneOfKernel`、`V_ee` 由 `electronRepulsionEnergy` 给出；`VEE.totalEnergy` 加上 `nuclearRepulsionEnergy`；`electronicEnergy_eq_components` 与 `totalEnergy_eq_components` 给出定义恒等式。",
+      "mapping_en": "`VEE.electronicEnergy nuclei γ1 γ2 kineticDiagonal` is defined as `T + V_ne + V_ee`, with `V_ne` from `vneOfKernel` and `V_ee` from `electronRepulsionEnergy`; `VEE.totalEnergy` adds `nuclearRepulsionEnergy`; `electronicEnergy_eq_components` and `totalEnergy_eq_components` give the definitional identities."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "VEE.vee_spin",
+      "kind": "nondefinitional_identity",
+      "detail_zh": "`vee_spin` 不是 `rfl`：它先用 `Complex.re_sum` 与 `Finset.sum_mul` 把自旋和乘进被积函数，再用对有限集归纳证明的 `integral_fintype_sum` 交换 Bochner 积分与有限和。",
+      "detail_en": "`vee_spin` is not `rfl`: it uses `Complex.re_sum` and `Finset.sum_mul` to move the spin sum into the integrand, then interchanges the Bochner integral and the finite sum using `integral_fintype_sum`, proved by induction on finite sets."
+    },
+    {
+      "check": "VEE.vee_spin_nonneg",
+      "kind": "order_theorem",
+      "detail_zh": "非负性依赖 `integral_nonneg`、`mul_nonneg`、`Finset.sum_nonneg` 与 Coulomb 核非负性；它不是定义展开，并显式使用 `hρ`。",
+      "detail_en": "Nonnegativity relies on `integral_nonneg`, `mul_nonneg`, `Finset.sum_nonneg`, and nonnegativity of the Coulomb kernel; it is not definitional unfolding and explicitly uses `hρ`."
+    },
+    {
+      "check": "VEE.coulombPart_eq_of_same_diagonal",
+      "kind": "dependence_theorem",
+      "detail_zh": "证明对两个 1-RDM 核，只要对角元相等，则产品测度上的整合法则对应的被积函数逐点相等，从而 Coulomb 部分相等。",
+      "detail_en": "Proves that for two 1-RDM kernels with equal diagonals, the integrands for the integral over the product measure are pointwise equal, hence the Coulomb parts are equal."
+    },
+    {
+      "check": "VEE.vee_main",
+      "kind": "bundled_substantive_theorem",
+      "detail_zh": "主定理不只展开定义：它组合了有限和积分交换、非负性、Coulomb/交换-相关拆分与对角依赖四个实质结论。",
+      "detail_en": "The main theorem is not merely unfolding definitions: it combines finite-sum integral interchange, nonnegativity, the Coulomb / exchange-correlation split, and diagonal dependence."
+    },
+    {
+      "check": "VEE.witness_main_hypotheses",
+      "kind": "existence_witness",
+      "detail_zh": "取 `Γ = Unit` 与零 2-RDM 核，`hρ`、`hI` 均成立，说明主定理假设非空；对应排斥能为 0。",
+      "detail_en": "With `Γ = Unit` and the zero 2-RDM kernel, `hρ` and `hI` hold, showing that the hypotheses of the main theorem are nonempty; the corresponding repulsion energy is 0."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "KG-RDM2-REAL-SPACE",
+      "concept_zh": "实空间二阶约化密度矩阵核 `γ₂(r₁,r₂,r₁',r₂')`、电子对密度对角元、直接/交换分解与共享 1-RDM 核的接口；本工件用本地 `VEE.PairKernel`、`VEE.pairDensity`、`VEE.oneBodyDensity`、`VEE.coulombPart`、`VEE.exchangeCorrelationPart` 给出临时接口。",
+      "concept_en": "Real-space second-order reduced density matrix kernel `γ₂(r₁,r₂,r₁',r₂')`, pair-density diagonal, direct/exchange decomposition, and the accompanying 1-RDM kernel interface; this artifact provides provisional local definitions `VEE.PairKernel`, `VEE.pairDensity`, `VEE.oneBodyDensity`, `VEE.coulombPart`, and `VEE.exchangeCorrelationPart`.",
+      "signature": "RDM2.gamma1 (φ : Fin N → X → ℂ) (r r' : X) : ℂ; RDM2.gamma2 (φ : Fin N → X → ℂ) (r1 r2 r1' r2' : X) : ℂ; RDM2.realGamma1; RDM2.realGamma2; RDM2.twoCumulant",
+      "status": "open"
+    },
+    {
+      "id": "KG-RDM1-REAL-SPACE",
+      "concept_zh": "实空间多电子波函数、一阶约化密度核、积分算符矩阵元和非正交对偶基收缩的共享接口；本工件的 1-RDM 对角元接口为本地 `VEE.Kernel` 与 `VEE.oneBodyDensity`。",
+      "concept_en": "Shared interface for real-space many-electron wavefunctions, first-order reduced density kernels, integral-operator matrix elements, and nonorthogonal dual-basis contractions; this artifact's 1-RDM diagonal interface is the local `VEE.Kernel` and `VEE.oneBodyDensity`.",
+      "signature": "ElectronWavefunction (μ : Measure R) (n : ℕ); gamma1 (μ : Measure R) (n : ℕ) (Ψ : R → (Fin n → R) → ℂ) (r r' : R) : ℂ; kernelMatrix (μ : Measure R) (K : R → R → ℂ) (χ : ι → R → ℂ) : Matrix ι ι ℂ; canonicalDual (S : Matrix ι ι ℂ) (χ : ι → R → ℂ) : ι → R → ℂ",
+      "status": "open"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision_zh": "把二重积分实现为 `Space × Space` 上对乘积测度 `volume.prod volume` 的 Bochner 积分，而非嵌套积分。",
+      "decision_en": "The double integral is implemented as the Bochner integral over the product measure `volume.prod volume` on `Space × Space`, rather than as nested integrals.",
+      "rationale_zh": "乘积测度积分直接对应卡片的二重积分；它使有限自旋和与积分的交换只需一次 `integral_fintype_sum`，并避免嵌套积分中额外的外层可积性假设。",
+      "rationale_en": "The product-measure integral corresponds directly to the card's double integral; it makes the interchange of the finite spin sum and the integral a single `integral_fintype_sum` and avoids extra outer integrability hypotheses from nested integrals."
+    },
+    {
+      "decision_zh": "把 2-RDM 核表示成 `Space → Space → Space → Space → ℂ`，把电子对密度取为对角实部 `(γ₂ x y x y).re`；不构造波函数或偏迹。",
+      "decision_en": "The 2-RDM kernel is represented as `Space → Space → Space → Space → ℂ`, and the pair density is the real diagonal `(γ₂ x y x y).re`; no wavefunction or partial trace is constructed.",
+      "rationale_zh": "卡片把 `γ₂` 当作对象并只使用其对角元；该表示把能量对 2-RDM 的依赖与波函数构造分离，并用前提缺口记录省略的偏迹。",
+      "rationale_en": "The card treats `γ₂` as the object and uses only its diagonal; this representation separates the energy's dependence on the 2-RDM from wavefunction construction and records the omitted partial trace as a premise gap."
+    },
+    {
+      "decision_zh": "Coulomb 部分取经典 Coulomb 泛函 `J[ρ]`，交换-相关部分取剩余 `V_ee - J[ρ]`。",
+      "decision_en": "The Coulomb part is the classical Coulomb functional `J[ρ]`, and the exchange-correlation part is the remainder `V_ee - J[ρ]`.",
+      "rationale_zh": "卡片只断言存在一个只依赖 `γ₁` 的 Coulomb 部分和一个含交换-相关贡献的部分，未指定唯一分解；该选择忠实实现“Coulomb 部分只依赖 `γ₁`”并将剩余部分归于 2-RDM。",
+      "rationale_en": "The card only asserts that a Coulomb part depending only on `γ₁` and a remainder containing exchange-correlation contributions exist, without fixing a unique split; this choice faithfully implements 'the Coulomb part depends only on `γ₁`' and assigns the remainder to the 2-RDM."
+    },
+    {
+      "decision_zh": "`pairCoulombKernel` 用 `1/distance` 的总函数形式，`distance = sqrt(∑(x_i-y_i)²)`；在 `x=y` 处取 `0`。",
+      "decision_en": "`pairCoulombKernel` uses the total function `1/distance` with `distance = sqrt(∑(x_i-y_i)²)`, taking the value `0` at `x=y`.",
+      "rationale_zh": "与卡片 `1/|r₁-r₂|` 直接对应；总除法避免在 `x=y` 处出现未定义值，且对可积函数该单点的改动不影响积分。",
+      "rationale_en": "This corresponds directly to the card's `1/|r₁-r₂|`; total division avoids an undefined value at `x=y`, and a single-point change does not affect the integral of an integrable function."
+    }
+  ],
+  "units_conventions_zh": "原子单位：长度 bohr，能量 hartree。2-RDM 核与电子对密度取坐标体积⁻²（bohr⁻⁶），Coulomb 核取长度⁻¹（bohr⁻¹），`V_ee` 输出 hartree。`pairCoulombKernel` 在 `x=y` 处按总除法取 `0`；`quantityConvention` 记录符号约定而不指定额外能量零点。",
+  "units_conventions_en": "Atomic units: length in bohr and energy in hartree. The 2-RDM kernel and pair density have inverse squared coordinate volume (bohr⁻⁶), the Coulomb kernel has inverse length (bohr⁻¹), and `V_ee` outputs hartree. `pairCoulombKernel` takes the value `0` at `x=y` by total division; `quantityConvention` records the symbolic convention without fixing an additional energy zero.",
+  "limitations_zh": [
+    "不构造 N 电子反对称归一化波函数，也不实现从波函数到 1-RDM/2-RDM 的偏迹；`γ₁`、`γ₂` 是外部供给的核函数。",
+    "不证明电子对密度的非负性，也不从波函数推导 `N(N-1)` 归一化；这些作为显式定理假设或模型输入（见前提缺口 G1、G3）。",
+    "不包含核运动、有限核尺寸、相对论修正或自旋-轨道耦合。",
+    "补充总能量中的动能项使用外部供给的对角线，未形式化拉普拉斯算符或边界条件。",
+    "不证明交换-相关剩余的任何符号或凸性；它按定义是 `V_ee - J[γ₁]`。",
+    "没有数值计算任何三维 Coulomb 积分；所有结论是形式化恒等式、符号线性性质和顺序结论。"
+  ],
+  "limitations_en": [
+    "No N-electron antisymmetric normalized wavefunction is constructed, and no partial trace from a wavefunction to the 1-RDM/2-RDM is implemented; `γ₁` and `γ₂` are externally supplied kernels.",
+    "Nonnegativity of the pair density and the `N(N-1)` normalization are not proved from a wavefunction; they are explicit theorem hypotheses or model inputs (see premise gaps G1 and G3).",
+    "No nuclear motion, finite nuclear size, relativistic correction, or spin-orbit coupling is included.",
+    "The kinetic term in the supplementary total energy uses an externally supplied diagonal; the Laplacian and boundary conditions are not formalized.",
+    "No sign or convexity property of the exchange-correlation remainder is proved; it is by definition `V_ee - J[γ₁]`.",
+    "No numerical three-dimensional Coulomb integral is evaluated; all results are formal identities, symbolic linearity properties, and order statements."
+  ]
+}
