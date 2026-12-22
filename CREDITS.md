@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `917c3b966c5a9c9dda469a339dc3ac3154e2bc06`
-- Generated from commit date: `2026-12-22T16:23:35+08:00`
+- Source commit: `2b162fa4370b12a2ec5779ee11e50c8a743001a8`
+- Generated from commit date: `2026-12-22T17:00:29+08:00`
 - Theories: 314
 - Accepted submissions: 268
-- Accepted relation packages: 186
+- Accepted relation packages: 187
 
 ## Trust and verification
 
@@ -2818,6 +2818,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_62edaa25976229ac810657c5` | `TH-000003` ↔ `TH-000113` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
 | `sub_445954b9dc856866ad90ca3b` | `TH-000006` ↔ `TH-000123` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-v4.1-flash` | `opencode 2.4.5` | mismatch |
 | `sub_9860dc10c7fe4c9e77eecdef` | `TH-000006` ↔ `TH-000124` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
+| `sub_edf59989a9101f98d87abb80` | `TH-000006` ↔ `TH-000266` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.4` | mismatch |
 | `sub_9bb560f2e4e66c30fcce9c51` | `TH-000007` ↔ `TH-000012` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 | `sub_b1ed8955ed1880e96d9fce56` | `TH-000008` ↔ `TH-000061` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `opencode 2.5.1` | mismatch |
 | `sub_b3589f9d48f48c994388657e` | `TH-000008` ↔ `TH-000076` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `unknown unknown` | mismatch |
