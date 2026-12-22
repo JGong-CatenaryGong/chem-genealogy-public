@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `2b162fa4370b12a2ec5779ee11e50c8a743001a8`
-- Generated from commit date: `2026-12-22T17:00:29+08:00`
+- Source commit: `4d1505fe7ec2f76752fa605bd5a4c9054a586277`
+- Generated from commit date: `2026-12-22T17:02:03+08:00`
 - Theories: 314
 - Accepted submissions: 268
-- Accepted relation packages: 187
+- Accepted relation packages: 188
 
 ## Trust and verification
 
@@ -2949,6 +2949,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_8fe913b46a33f227d546af13` | `TH-000181` ↔ `TH-000182` | Nemo19951 · @nemo · GitHub @Nemo19951 | `deepseek-v4.1-flash` | `codebuddy unknown` | mismatch |
 | `sub_63e2a375331ea364e497c344` | `TH-000183` ↔ `TH-000184` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_79bbcbaa5dacd766cc8176cf` | `TH-000185` ↔ `TH-000200` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+| `sub_4237af1219165c2aacf1dc88` | `TH-000186` ↔ `TH-000222` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.2-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_d7f4d3a9005c2c7b3dd6e2a5` | `TH-000188` ↔ `TH-000201` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_8189f66804e98d1cd2f4d0a4` | `TH-000209` ↔ `TH-000221` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `zcode 4.2.1` | mismatch |
 | `sub_cce5bb07296a0e35ff9b7ad3` | `TH-000209` ↔ `TH-000235` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.2-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
