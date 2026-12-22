@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `7165adea1e95ab7de10c4e74a9c0767c3275a94e`
-- Generated from commit date: `2026-12-22T15:01:06+08:00`
-- Theories: 309
+- Source commit: `eab47f1c1c53e0fff9ded38636e6d1e9a264101e`
+- Generated from commit date: `2026-12-22T15:32:16+08:00`
+- Theories: 312
 - Accepted submissions: 263
-- Accepted relation packages: 181
+- Accepted relation packages: 182
 
 ## Trust and verification
 
@@ -2243,6 +2243,27 @@ This file is generated automatically from committed theory cards, `solver.json`,
 |---|---|---|---|---|
 | `sub_146bead61eb2baa569f43604` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
+### TH-000258 · 由一阶约化密度矩阵给出的电子密度
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000260 · 由一阶约化密度矩阵给出的动能
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+No accepted Lean submission is recorded in this repository.
+
+### TH-000261 · 由一阶约化密度矩阵给出的电子-核吸引能
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+No accepted Lean submission is recorded in this repository.
+
 ### TH-000263 · 单Slater行列式的一阶约化密度矩阵
 
 - Version: 1
@@ -2909,6 +2930,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_0d722574d12b2bfd5b288f11` | `TH-000213` ↔ `TH-000218` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 | `sub_c2f462090a74c4f27478e12b` | `TH-000218` ↔ `TH-000235` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
 | `sub_0539ab5bccf19f746cee6ac0` | `TH-000220` ↔ `TH-000237` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `k3.2-flash` | `zcode unknown` | mismatch |
+| `sub_87e37eebafd879380ebf42ba` | `TH-000220` ↔ `TH-000241` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.4` | mismatch |
 | `sub_7ebbedae8e7b18067512082c` | `TH-000221` ↔ `TH-000252` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.2-flash` | `zcode 4.2.1` | mismatch |
 | `sub_21c93ad370d9c89a8222fac2` | `TH-000224` ↔ `TH-000227` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-code-cn/kimi-for-coding` | `zcode unknown` | mismatch |
 | `sub_b7c9ea0e8eba0c0d75c00e4e` | `TH-000224` ↔ `TH-000229` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
