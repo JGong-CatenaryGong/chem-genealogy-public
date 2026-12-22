@@ -1,0 +1,382 @@
+{
+  "premise_gaps": [
+    {
+      "id": "BP1",
+      "side": "bridge",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.bridgePremise",
+        "ChemRelation.spectralChain",
+        "ChemRelation.Result"
+      ],
+      "resolution": "resolved",
+      "source": "relation bridge premise",
+      "description_zh": "能量与逆温识别（BP1）：左端链 `M : Metropolis.Chain (Fin (d+1))` 满足 `M.beta = β` 且对每个 `i` 有 `M.energy i = t i + v i`（即与右端 `PIMD.spectralEnsemble (fun i => t i + v i) β hβ` 的能量和逆温一致）。由 `ChemRelation.bridgePremise` 定义。 处理结果：由 `ChemRelation.spectralChain` 构造子按定义满足（`ChemRelation.bridgePremise_spectralChain`），在 `ChemRelation.Result` 中已消去而不作为假设保留；非空性由具体见证 `ChemRelation.witness_instance` 实例化。故 `resolution` 记 `resolved`，`bridge_premises` 状态为 `discharged`。",
+      "description_en": "Energy and inverse-temperature identification (BP1): a left chain `M : Metropolis.Chain (Fin (d+1))` satisfies `M.beta = β` and `M.energy i = t i + v i` for every `i` (matching the energy and inverse temperature of `PIMD.spectralEnsemble (fun i => t i + v i) β hβ`). Defined as `ChemRelation.bridgePremise`. Disposition: satisfied definitionally by the `ChemRelation.spectralChain` constructor (`ChemRelation.bridgePremise_spectralChain`) and discharged in `ChemRelation.Result` rather than kept as a hypothesis; non-emptiness is witnessed by `ChemRelation.witness_instance`. Thus `resolution` is `resolved` and `bridge_premises` status is `discharged`."
+    },
+    {
+      "id": "BP2",
+      "side": "bridge",
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.conventionBridgePremise"
+      ],
+      "resolution": "resolved",
+      "source": "relation bridge premise",
+      "description_zh": "单位/自然单位约定对齐（BP2）：左端能量以焦耳计、`β` 以 $\\mathrm{J}^{-1}$ 计（`Metropolis.Chain` 的 SI 约定），右端按无量纲自然单位处理（TH-000222 `units_conventions`：能量、温度、`β` 与时间步长按自然单位处理）；在取一致能量单位（数值单位换算因子为 $1$）后，指数 $-\\beta E_i$ 作为实数计算，使左端 Boltzmann 因子 `Real.exp (-(β * (t i + v i)))` 等于右端 `PIMD.spectralEnsemble` 的 `boltzmannWeight`（简并度为 $1$）。由 `ChemRelation.conventionBridgePremise` 定义。 处理结果：这是双方单位/自然单位记法约定而非物理前提（`convention`），其指数权重等式在 Lean 中由 `ChemRelation.conventionBridgePremise_holds` 证出，无需附加物理假设（`resolution` 记 `resolved`）。",
+      "description_en": "Unit / natural-units convention alignment (BP2): left energies are recorded in joules with `β` in `J⁻¹` (the SI convention of `Metropolis.Chain`), whereas right energies, temperatures, `β` and time steps are treated in dimensionless natural units (TH-000222 `units_conventions`); at matched energy units (numerical unit-conversion factor equal to $1$), the exponent $-\\beta E_i$ is evaluated as a real number so that the left Boltzmann factor `Real.exp (-(β * (t i + v i)))` equals the `boltzmannWeight` of right `PIMD.spectralEnsemble` (unit degeneracy). Defined as `ChemRelation.conventionBridgePremise`. Disposition: this is a unit/natural-unit notation convention rather than a physical premise (`convention`); the exponent-weight identity is proved in Lean by `ChemRelation.conventionBridgePremise_holds`, requiring no extra physical hypothesis (`resolution` = `resolved`)."
+    },
+    {
+      "id": "BP3",
+      "side": "bridge",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.proposalBridgePremise",
+        "ChemRelation.proposalBridge_refuted"
+      ],
+      "resolution": "resolved",
+      "source": "relation bridge premise",
+      "description_zh": "候选桥前提（检验后排除）：左端 Metropolis 转移核 `M.P` 由能量和逆温唯一决定而与对称提议核 `q` 无关，即对所有 `M1 M2 : Metropolis.Chain (Fin 4)`，若能量与 `beta` 逐点相同则 `M1.P = M2.P`。由 `ChemRelation.proposalBridgePremise` 定义。 处理结果：该候选桥未经物理来源支持且已被 Lean 具体反例形式化证伪，按纪律标记为 `excluded` 且绝不作为 `ChemRelation.Result` 的假设；证伪结果本身已作为相容性边界定理形式化证明，候选缺口以“排除”方式关闭（`resolution` 记 `resolved`）。证伪依据：Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.proposalBridge_refuted` refutes `proposalBridgePremise` on `ChemRelation.chainA4` (pairwise-swap `pairSwapProposal4`) and `ChemRelation.chainB4` (uniform off-diagonal `uniformProposal4`) which share identical `energy` and `beta = 1` yet satisfy `P 0 1 = exp(-1)` vs `P 0 1 = exp(-1)/3`; `ChemRelation.proposalDistinguishability` further proves both chains have the SAME `pi` and SAME `partition` and both satisfy detailed balance and stationarity while `chainA4.P ≠ chainB4.P`.",
+      "description_en": "Candidate bridge premise (tested and excluded): the left Metropolis transition kernel `M.P` is determined by energy and inverse temperature alone, independent of the symmetric proposal kernel `q`; i.e., for all `M1 M2 : Metropolis.Chain (Fin 4)` with pointwise equal energies and equal `beta`, `M1.P = M2.P`. Defined as `ChemRelation.proposalBridgePremise`. Disposition: this candidate bridge lacks independent physical support and is formally refuted in Lean by concrete counterexamples; per discipline it is marked `excluded` in `bridge_premises` and never assumed by `ChemRelation.Result`, closing the candidate gap by exclusion (`resolution` = `resolved`). Refutation evidence: Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.proposalBridge_refuted` refutes `proposalBridgePremise` on `ChemRelation.chainA4` (pairwise-swap `pairSwapProposal4`) and `ChemRelation.chainB4` (uniform off-diagonal `uniformProposal4`) which share identical `energy` and `beta = 1` yet satisfy `P 0 1 = exp(-1)` vs `P 0 1 = exp(-1)/3`; `ChemRelation.proposalDistinguishability` further proves both chains have the SAME `pi` and SAME `partition` and both satisfy detailed balance and stationarity while `chainA4.P ≠ chainB4.P`."
+    },
+    {
+      "id": "BP4",
+      "side": "bridge",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.beadIndependenceBridgePremise",
+        "ChemRelation.Z1_ne_Z2_nc"
+      ],
+      "resolution": "resolved",
+      "source": "relation bridge premise",
+      "description_zh": "候选桥前提（检验后排除）：对任意 Hermitian `H : PIMD.SplitHamiltonian 2`，有限珠子数 Trotter 配分函数在 $P=1$ 与 $P=2$ 处相等（在 $\\beta = 1$ 下 `ringPartition H 1 1 = ringPartition H 1 2`），即 `Z_P` 像左端不含 `P` 参数的 `M.partition` 一样与珠子数无关。由 `ChemRelation.beadIndependenceBridgePremise` 定义。 处理结果：该候选桥未经物理来源支持且已被 Lean 具体反例形式化证伪，按纪律标记为 `excluded` 且绝不作为 `ChemRelation.Result` 的假设；证伪结果本身已作为相容性边界定理形式化证明，候选缺口以“排除”方式关闭（`resolution` 记 `resolved`）。证伪依据：Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.Z1_ne_Z2_nc` proves `PIMD.ringPartition Hnc 1 1 ≠ PIMD.ringPartition Hnc 1 2` on the explicit noncommuting Pauli Hamiltonian `Hnc` (`T = diag(1,-1)`, `V = σ_x`, `Hnc.T * Hnc.V ≠ Hnc.V * Hnc.T` proved by `ChemRelation.noncomm_Hnc`), giving `ChemRelation.beadIndependenceBridge_refuted`. `ChemRelation.beadDependenceBoundary` proves that for diagonal `H` one does have `Z_1 = Z_2` while no `P`-free left partition `M.partition` can equal both `Z_1` and `Z_2` on `Hnc`.",
+      "description_en": "Candidate bridge premise (tested and excluded): for every Hermitian `H : PIMD.SplitHamiltonian 2`, the finite-bead Trotter partition function is independent of bead number between `P = 1` and `P = 2` (`ringPartition H 1 1 = ringPartition H 1 2` at `β = 1`), behaving like the left chain partition `M.partition` which has no `P` parameter. Defined as `ChemRelation.beadIndependenceBridgePremise`. Disposition: this candidate bridge lacks independent physical support and is formally refuted in Lean by concrete counterexamples; per discipline it is marked `excluded` in `bridge_premises` and never assumed by `ChemRelation.Result`, closing the candidate gap by exclusion (`resolution` = `resolved`). Refutation evidence: Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.Z1_ne_Z2_nc` proves `PIMD.ringPartition Hnc 1 1 ≠ PIMD.ringPartition Hnc 1 2` on the explicit noncommuting Pauli Hamiltonian `Hnc` (`T = diag(1,-1)`, `V = σ_x`, `Hnc.T * Hnc.V ≠ Hnc.V * Hnc.T` proved by `ChemRelation.noncomm_Hnc`), giving `ChemRelation.beadIndependenceBridge_refuted`. `ChemRelation.beadDependenceBoundary` proves that for diagonal `H` one does have `Z_1 = Z_2` while no `P`-free left partition `M.partition` can equal both `Z_1` and `Z_2` on `Hnc`."
+    },
+    {
+      "id": "BP5",
+      "side": "bridge",
+      "category": "applicability",
+      "affected_results": [
+        "ChemRelation.zeroBeadBridgePremise",
+        "ChemRelation.zeroBeadBridge_refuted"
+      ],
+      "resolution": "resolved",
+      "source": "relation bridge premise",
+      "description_zh": "候选桥前提（检验后排除）：把对角模型的配分函数相等关系推广到零珠子数 `P = 0`，即对任意 `t v : Fin 2 → ℝ`、任意 `0 < β` 和任意对称提议 `S`，`(spectralChain t v β hβ S).partition` 的复数化等于 `ringPartition (diagonalHamiltonian 2 t v) β 0`。由 `ChemRelation.zeroBeadBridgePremise` 定义。 处理结果：该候选桥未经物理来源支持且已被 Lean 具体反例形式化证伪，按纪律标记为 `excluded` 且绝不作为 `ChemRelation.Result` 的假设；证伪结果本身已作为相容性边界定理形式化证明，候选缺口以“排除”方式关闭（`resolution` 记 `resolved`）。证伪依据：Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.ringPartition_zero` proves `PIMD.ringPartition H β 0 = (d : ℂ)` for every `H` and `β` (since `(primitiveKernel H (β/0)) ^ 0 = 1`), while at `t = 0`, `v = 1`, `β = 1` on `Fin 2` the left partition function is `2 * exp(-1) < 2` (`exp(-1) < 1`), contradicting equality in `ChemRelation.zeroBeadBridge_refuted`; bundled in `ChemRelation.zeroBeadBoundary`.",
+      "description_en": "Candidate bridge premise (tested and excluded): extend the diagonal partition-function identity down to bead number `P = 0`; i.e., for all `t v : Fin 2 → ℝ`, all `0 < β` and all symmetric proposals `S`, the complex cast of `(spectralChain t v β hβ S).partition` equals `ringPartition (diagonalHamiltonian 2 t v) β 0`. Defined as `ChemRelation.zeroBeadBridgePremise`. Disposition: this candidate bridge lacks independent physical support and is formally refuted in Lean by concrete counterexamples; per discipline it is marked `excluded` in `bridge_premises` and never assumed by `ChemRelation.Result`, closing the candidate gap by exclusion (`resolution` = `resolved`). Refutation evidence: Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.ringPartition_zero` proves `PIMD.ringPartition H β 0 = (d : ℂ)` for every `H` and `β` (since `(primitiveKernel H (β/0)) ^ 0 = 1`), while at `t = 0`, `v = 1`, `β = 1` on `Fin 2` the left partition function is `2 * exp(-1) < 2` (`exp(-1) < 1`), contradicting equality in `ChemRelation.zeroBeadBridge_refuted`; bundled in `ChemRelation.zeroBeadBoundary`."
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "Metropolis.Chain.stationary_distribution",
+        "Metropolis.metropolis_stationary",
+        "Metropolis.metropolis_canonical"
+      ],
+      "resolution": "open",
+      "source": "agent",
+      "submission_id": "sub_7636f9afa8613a2de9c7987e",
+      "description_zh": "理论卡中“若提议图连通，链不可约，若同时非周期，有限链收敛定理保证其收敛到唯一平稳分布 π”一段（不可约性、非周期性、有限链收敛定理与唯一性）未在 Lean 工件中形式化；工件形式化的是核心的细致平衡与平稳性两条结论。 本关系中的处理方式：主结论 `ChemRelation.Result` 只使用左端已证明的细致平衡、平稳性、归一化与迭代不变性（`Metropolis.Chain.detailed_balance`、`Metropolis.Chain.stationary_distribution`、`Metropolis.metropolis_stationary`、`Metropolis.metropolis_canonical`）以及有限和 `M.partition` 的恒等式，完全不声称也不假设链从非平稳初分布收敛到 `π`。因此该开放缺口被显式保留（`open`）而不阻塞平衡态上的 `resultEquivalence`，但其存在意味着“Metropolis 采样必收敛到量子热平衡”不在本形式化关系内（记为 `not_established`）。",
+      "description_en": "The card's convergence sentence — connected proposal graph implies irreducibility and, with aperiodicity, convergence to the unique stationary distribution π via the finite-chain convergence theorem — is not formalized in this Lean artifact; the artifact formalizes the detailed-balance and stationarity core. Handling in this relation: `ChemRelation.Result` uses only the left proved detailed balance, stationarity, normalization and iterate invariance (`Metropolis.Chain.detailed_balance`, `Metropolis.Chain.stationary_distribution`, `Metropolis.metropolis_stationary`, `Metropolis.metropolis_canonical`) together with finite-sum identities for `M.partition`, and never claims or assumes convergence of the chain to `π` from non-stationary initial distributions. Hence this open gap is retained explicitly (`open`) without blocking the equilibrium `resultEquivalence`, while also meaning that \"Metropolis sampling converges to quantum thermal equilibrium\" is NOT part of our proved relation (recorded as `not_established`)."
+    },
+    {
+      "category": "model_assumption",
+      "affected_results": [
+        "PIMD.ringPartition_eq_ringPolymerPartition",
+        "PIMD.ringPartition_eq_product_trace",
+        "PIMD.ringPartition_swap",
+        "PIMD.ringPartition_diagonal_eq_quantum"
+      ],
+      "resolution": "conditional",
+      "source": "agent",
+      "submission_id": "sub_415d78cf808f59361e142514",
+      "description_zh": "形式化在有限维复矩阵模型 Matrix (Fin d) (Fin d) ℂ 中展开，未形式化一般 Hilbert 空间上自伴无界算子 T、V 的泛函演算、迹类正则性与位置表象连续路径积分。 本关系中的处理方式：主结果仅在右端已形式化的有限维模型内陈述与证明（指标集 `Fin (d+1)`，左端状态空间显式映射为同一 `Fin (d+1)`，哈密顿量取 `PIMD.diagonalHamiltonian`），不声称覆盖一般 Hilbert 空间上自伴无界算子或位置表象连续路径积分。",
+      "description_en": "The formalization works in the finite-dimensional complex matrix model Matrix (Fin d) (Fin d) ℂ; functional calculus for general self-adjoint unbounded operators T, V on Hilbert space, trace-class regularity, and the continuous position-representation path integral are not formalized. Handling in this relation: all statements are made strictly inside Right's formalized finite-dimensional matrix model (index set `Fin (d+1)` matched by Left's state space `Ω = Fin (d+1)`, with `PIMD.diagonalHamiltonian`), claiming nothing about unbounded self-adjoint operators on general Hilbert spaces or continuous position-space path integrals."
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "PIMD.ringPartition_eq_ringPolymerPartition",
+        "PIMD.ringPartition_eq_product_trace"
+      ],
+      "resolution": "open",
+      "source": "agent",
+      "submission_id": "sub_415d78cf808f59361e142514",
+      "description_zh": "对称 Baker–Campbell–Hausdorff 给出的局域 O(τ³) 误差与 Z_P=Z+O(P⁻²) 全局误差估计未在本工件中证明；这些估计需要对光滑限制势、有界导数与迹正则性的显式解析假设。 本关系中的处理方式：在共享的对角（对易）扇区内使用右端已证明的精确有限-$P$ 恒等式 `PIMD.ringPartition_diagonal_eq_quantum` 与 `PIMD.diagonal_quantumPartition_eq_discreteEnsemble`（对每个 `P > 0` 精确相等，不依赖未证明的 $O(\\tau^3)$ / $O(P^{-2})$ 渐近误差估计），因此不依赖该开放误差缺口；在对易扇区之外则由 `BP4` 证明有限-$P$ 失配（`Z_1 ≠ Z_2`）。",
+      "description_en": "The local O(τ³) Baker–Campbell–Hausdorff error bound and the global Z_P=Z+O(P⁻²) convergence estimate are not proved in this artifact; they require explicit analytic hypotheses on smooth confining potentials, bounded derivatives and trace regularity. Handling in this relation: in the shared diagonal (commuting) sector we use only Right's proved exact finite-`P` identities `PIMD.ringPartition_diagonal_eq_quantum` and `PIMD.diagonal_quantumPartition_eq_discreteEnsemble` (exact for every `P > 0`, not relying on the unproved asymptotic error estimates), so this open error gap is never invoked; outside the commuting sector `BP4` proves finite-`P` mismatch (`Z_1 ≠ Z_2`)."
+    },
+    {
+      "category": "applicability",
+      "affected_results": [
+        "PIMD.ringPartition_eq_ringPolymerPartition",
+        "PIMD.ringPartition_diagonal_eq_quantum"
+      ],
+      "resolution": "open",
+      "source": "agent",
+      "submission_id": "sub_415d78cf808f59361e142514",
+      "description_zh": "硬核或奇异势、长程无界相互作用、费米符号问题以及 Monte Carlo 采样误差不在本形式化覆盖范围内，需要另行建模。 本关系中的处理方式：本关系的对角能量 `t i + v i` 为有限实数谱值，Boltzmann 权重严格正、配分函数为有限实数和，完全不涉及硬核/奇异势、长程无界相互作用或费米符号问题；同时本关系证明的是精确配分函数与平稳分布等式，不给出 Monte Carlo 估计量误差或方差界，与左端卡片 `non_claims`（细致平衡本身不规定混合时间或估计量方差）一致。",
+      "description_en": "Hard-core or singular potentials, long-range unbounded interactions, fermionic sign problems and Monte Carlo sampling errors are outside the scope of this formalization and require separate modeling. Handling in this relation: diagonal energies `t i + v i` are finite real spectral values with strictly positive Boltzmann weights and finite-sum partition functions, never touching hard-core/singular potentials, long-range unbounded interactions or fermionic sign problems; our result proves exact partition-function and stationary-distribution identities, not Monte Carlo estimator error or variance bounds, consistent with Left's card exclusion that detailed balance alone does not specify mixing time or estimator variance."
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间是双方已接受形式化接口在共享 `ChemLean.Kernel.StatMech`（`ChemLean.Kernel.DiscreteEnsemble`）与同一内核版本（`kernel-1.0.0`，工具链 `lean-4.36.0-mathlib-v4.36.0`，`kernel_compatibility = \"same\"`）下可严格建立的形式化关系集合。左端（TH-000186）提供有限状态对称提议 Metropolis 链 `Metropolis.Chain Ω`（假设 `A1` 有限非空状态空间、`A2` `0 < beta`、`A3` 提议核对称、对角零、非负且行和为 $1$），已证目标分布 `M.pi` 的细致平衡、平稳性、正性、归一化与迭代不变性，以及不含 `q` 的配分函数 `M.partition = ∑_x exp(-(β E_x))`（但收敛性/不可约性/唯一性未形式化）。右端（TH-000222）提供有限维复 Hermitian 分裂哈密顿量 `PIMD.SplitHamiltonian d`（`T, V` 为 `Matrix (Fin d) (Fin d) ℂ`）、Trotter 配分函数 `PIMD.ringPartition`、精确量子配分函数 `PIMD.quantumPartition`、环形聚合物珠子求和 `PIMD.ringPolymerPartition`，以及对角模型 `PIMD.diagonalHamiltonian` 上对所有 `P > 0` 的精确恒等式 `ringPartition_diagonal_eq_quantum` 与 `ringPartition_diagonal_eq_discreteEnsemble`（能量为 `t i + v i`）。我们考察四类候选映射：(i) 配分函数层面的 `resultEquivalence`（`Ω = Fin (d+1)`、能量 `M.energy i = t i + v i`、逆温 `M.beta = β`，对任意 `SymProposal` 提议 `S`，在 `0 < β` 与 `P > 0` 下成立）；(ii) 概率/平稳测度层面的对应（`M.pi i = (spectralEnsemble ...).prob i` 及平稳性组合）；(iii) 动力学核层面的等价候选 `proposalBridgePremise`（BP3）；(iv) 跨扇区/边界推广候选：对一般 Hermitian `H` 的珠子数无关推广（BP4）与 `P = 0` 零珠子推广（BP5）。检验结果：(i)–(ii) 在主定理 `ChemRelation.Result` 中被严格证明为 `proved` 的 `resultEquivalence`（同时对 `n+1` 珠子数证明与 `PIMD.ringPolymerPartition` 相等，并与 `PIMD.quantumPartition` 相等）；BP3、BP4、BP5 均被具体反例在 Lean 中证伪而记为 `excluded`（构成前提失效时的可区分性证据）。",
+    "description_en": "The candidate space is the set of relations strictly provable from both accepted formalization interfaces over the shared `ChemLean.Kernel.StatMech` (`ChemLean.Kernel.DiscreteEnsemble`) and identical kernel release (`kernel-1.0.0`, toolchain `lean-4.36.0-mathlib-v4.36.0`, `kernel_compatibility = \"same\"`). Left (TH-000186) supplies a finite-state symmetric-proposal Metropolis chain `Metropolis.Chain Ω` (assumptions `A1` finite nonempty state space, `A2` `0 < beta`, `A3` proposal `q` symmetric with zero diagonal, nonnegativity and unit row sums) with proved detailed balance, stationarity, positivity, normalization and iterate invariance of `M.pi` and a `P`-free canonical partition function `M.partition = ∑_x exp(-(β E_x))` (convergence/irreducibility/uniqueness NOT formalized). Right (TH-000222) supplies finite-dimensional complex Hermitian split Hamiltonians `PIMD.SplitHamiltonian d` (`T, V` in `Matrix (Fin d) (Fin d) ℂ`), Trotter partition function `PIMD.ringPartition`, exact quantum partition function `PIMD.quantumPartition`, ring-polymer bead sum `PIMD.ringPolymerPartition`, and on the diagonal model `PIMD.diagonalHamiltonian` the exact identities `ringPartition_diagonal_eq_quantum` and `ringPartition_diagonal_eq_discreteEnsemble` valid for every `P > 0` (with energies `t i + v i`). We test four classes of candidate maps: (i) `resultEquivalence` at the partition-function level (`Ω = Fin (d+1)`, energy map `M.energy i = t i + v i`, inverse-temperature map `M.beta = β`, for arbitrary `SymProposal` proposal `S`, with `0 < β` and `P > 0`); (ii) probability/stationary-measure correspondence (`M.pi i = (spectralEnsemble ...).prob i` combined with stationarity); (iii) a candidate dynamics-kernel equivalence `proposalBridgePremise` (BP3); (iv) cross-regime/boundary extensions: bead-number independence for general Hermitian `H` (BP4) and the `P = 0` zero-bead extension (BP5). Findings: (i)–(ii) are strictly proved as `proved` `resultEquivalence` in `ChemRelation.Result` (also equating `ringPolymerPartition` at `n+1` beads and `quantumPartition`), whereas BP3, BP4 and BP5 are formally refuted by concrete counterexamples and marked `excluded` (providing rigorous distinguishability evidence when premises fail).",
+    "assumptions_zh": [
+      "共享状态空间映射：`Ω = Fin (d + 1)`（右端 `PIMD.spectralEnsemble` 的指标类型），自动具有 `[Fintype]`、`[DecidableEq]` 与 `Nonempty`（左端假设 `A1` 满足）；具体非空见证取 `d = 3`（4 个状态），亦保证满足 `A3` 的非平凡 `q` 存在。",
+      "逆温条件：`0 < β`（左端假设 `A2` 与右端 `PIMD.spectralEnsemble` 的 `hβ : 0 < β` 一致；右端矩阵恒等式本身虽对任意实数 `β` 形式成立，但正则系综解释要求 `β > 0`）。",
+      "桥前提 BP1（能量/逆温映射 `M.beta = β` 且 `M.energy i = t i + v i`）：在主结果 `ChemRelation.Result` 中通过显式构造 `ChemRelation.spectralChain` 被消去（`discharged`），不作为未证假设遗留。",
+      "单位约定 BP2（`convention`）：左端 SI 能量（J）与逆温（$\\mathrm{J}^{-1}$）和右端自然单位无量纲数值在一致单位下按实数比较（换算因子数值为 $1$），指数 $-\\beta E$ 无量纲。",
+      "右端哈密顿量限于对角（从而 `T` 与 `V` 对易）子模型 `PIMD.diagonalHamiltonian (d+1) t v`（这是右端接口自己的定义与精确性定理适用范围），且珠子数满足 `P > 0`（珠子求和 `ringPolymerPartition` 等式写为 `n + 1` 珠子数）。",
+      "左端提议 `S : ChemRelation.SymProposal` 为任意满足左端假设 `A3` 的对称提议；只使用左端已证细致平衡与平稳性结论，不假设左端未形式化的收敛定理。"
+    ],
+    "assumptions_en": [
+      "Shared state-space mapping: `Ω = Fin (d + 1)` (the index type of right `PIMD.spectralEnsemble`), which automatically carries `[Fintype]`, `[DecidableEq]` and `Nonempty` (left assumption `A1` satisfied); the concrete non-vacuity witness uses `d = 3` (4 states), also guaranteeing non-trivial proposals `q` satisfying `A3`.",
+      "Inverse temperature: `0 < β` (matching left assumption `A2` and right `PIMD.spectralEnsemble` hypothesis `hβ : 0 < β`; while right matrix trace identities hold formally for any real `β`, the canonical ensemble interpretation requires `β > 0`).",
+      "Bridge premise BP1 (energy/inverse-temperature map `M.beta = β` and `M.energy i = t i + v i`): discharged in `ChemRelation.Result` by the explicit constructor `ChemRelation.spectralChain` (`discharged`), never left as an unproved assumption.",
+      "Unit convention BP2 (`convention`): left SI energies (J) and inverse temperatures (J⁻¹) and right natural-unit dimensionless numbers are compared as real scalars at matched units (numerical conversion factor equal to 1), with dimensionless exponent `β E`.",
+      "Right Hamiltonian restricted to its diagonal (hence commuting `T` and `V`) submodel `PIMD.diagonalHamiltonian (d+1) t v` (Right's own definition and exactness-theorem domain), with bead number `P > 0` (and `n + 1` beads for the `ringPolymerPartition` equality).",
+      "Left proposal `S : ChemRelation.SymProposal` is any symmetric proposal satisfying left assumption `A3`; only Left's proved detailed balance and stationarity results are used, never Left's unformalized convergence theorem."
+    ],
+    "exclusions_zh": [
+      "非对易的一般 Hermitian `H` 上把 `M.partition` 与 `ringPartition H β P` 对所有 `P > 0` 同时等同：被排除（BP4 在非对易 `Hnc` 上以 `Z_1 ≠ Z_2` 形式化反驳，而固定的 `M.partition` 与 `P` 无关）。",
+      "`P = 0` 零珠子边界：被排除（BP5 被形式化反驳；`ringPartition H β 0 = (d : ℂ)` 是单位矩阵的迹，不等于一般 Boltzmann 配分函数）。",
+      "把左端依赖提议 `q` 的 Metropolis 转移核 `M.P` 等同于只由目标分布决定或与右端 `PIMD.primitiveKernel` 相同的动力学核：被排除（BP3 被形式化反驳，见 `ChemRelation.proposalDistinguishability`）。",
+      "无限维 Hilbert 空间自伴无界算子泛函演算、迹类正则性与位置表象连续路径积分（右端 `model_assumption` 缺口）、非对易哈密顿量的 $P \\to \\infty$ 极限收敛速率与 BCH 误差阶（右端未证明的误差缺口）、左端链从非平稳初态收敛到 `π`（左端 `open` 缺口）。",
+      "硬核/奇异势、长程无界相互作用、费米符号问题、非对称提议（需 Hastings 修正，超出左端公式）以及 Monte Carlo 估计量方差/误差界。"
+    ],
+    "exclusions_en": [
+      "Identifying `M.partition` with `ringPartition H β P` simultaneously for all `P > 0` on general noncommuting Hermitian `H`: excluded (BP4 formally refuted on noncommuting `Hnc` by `Z_1 ≠ Z_2`, whereas a fixed `M.partition` is independent of `P`).",
+      "Zero-bead boundary `P = 0`: excluded (BP5 formally refuted; `ringPartition H β 0 = (d : ℂ)` is the trace of the identity matrix and differs from a general Boltzmann partition function).",
+      "Identifying the proposal-dependent left Metropolis transition kernel `M.P` with a kernel determined solely by the target distribution or with right `PIMD.primitiveKernel`: excluded (BP3 formally refuted in `ChemRelation.proposalDistinguishability`).",
+      "Unbounded self-adjoint operators on infinite-dimensional Hilbert spaces, trace-class regularity and continuous position-space path integrals (right `model_assumption` gap), asymptotic `P → ∞` convergence rates / BCH error orders for noncommuting Hamiltonians (unproved right error gap), and convergence of Left's chain to `π` from non-stationary initial states (left `open` gap).",
+      "Hard-core/singular potentials, long-range unbounded interactions, fermionic sign problems, asymmetric proposals (requiring Hastings correction, outside Left's formula), and Monte Carlo estimator variance or error bounds."
+    ],
+    "description": "Candidate space of provable relations between TH-000186 (Metropolis canonical sampling) and TH-000222 (Trotter ring-polymer partition function) over their shared `DiscreteEnsemble` interface and identical kernel: diagonal/commuting sector `resultEquivalence` proved for every `P > 0` with BP1 discharged and BP2 convention; candidate bridges BP3 (proposal independence), BP4 (bead-number independence for arbitrary Hermitian H) and BP5 (`P = 0`) formally refuted and excluded; non-establishable extensions recorded as `not_established` without claiming unrelatedness."
+  },
+  "symbol_mapping": [
+    {
+      "left": "Metropolis.Chain",
+      "right": "PIMD.diagonalHamiltonian",
+      "mapping_zh": "状态空间取 `Ω = Fin (d+1)`（`ChemRelation.mappedStateSpace`），用 `ChemRelation.spectralChain t v β hβ S` 把右端对角哈密顿量 `PIMD.diagonalHamiltonian (d+1) t v` 的谱数据 `t, v, β` 映射为左端 Metropolis 链；此子模型中 `T = diag t` 与 `V = diag v` 对易。",
+      "mapping_en": "State space mapped to `Ω = Fin (d+1)` (`ChemRelation.mappedStateSpace`); `ChemRelation.spectralChain t v β hβ S` constructs a left Metropolis chain from the spectral data `t, v, β` of right `PIMD.diagonalHamiltonian (d+1) t v`, in which `T = diag t` and `V = diag v` commute."
+    },
+    {
+      "left": "Metropolis.Chain.ensemble",
+      "right": "PIMD.spectralEnsemble",
+      "mapping_zh": "左端构型能量 `M.energy i` 映射为右端 `PIMD.spectralEnsemble` 的 `energy` 字段 `t i + v i`（`ChemRelation.mappedEnergy`），即对角动能与对角势能之和的谱能量 $e_i = t_i + v_i$（桥前提 BP1 的能量部分）。",
+      "mapping_en": "Left configurational energy `M.energy i` maps to the `energy` field `t i + v i` of right `PIMD.spectralEnsemble` (`ChemRelation.mappedEnergy`), i.e., the summed spectral energy $e_i = t_i + v_i$ of diagonal kinetic plus potential terms (energy part of BP1)."
+    },
+    {
+      "left": "Metropolis.Chain",
+      "right": "PIMD.spectralEnsemble",
+      "mapping_zh": "左端逆温 `M.beta` 映射为右端 `PIMD.spectralEnsemble` 的 `beta` 字段 `β`（要求 `0 < β`；桥前提 BP1 的逆温部分），两侧 `beta_pos` 与 `hβ` 相同；SI 与旧自然单位数值比较按约定 BP2。",
+      "mapping_en": "Left inverse temperature `M.beta` maps to the `beta` field `β` of right `PIMD.spectralEnsemble` (requiring `0 < β`; inverse-temperature part of BP1), with matching positivity proofs; SI versus natural-unit numerical reading follows convention BP2."
+    },
+    {
+      "left": "Metropolis.Chain.weight",
+      "right": "PIMD.heatOp",
+      "mapping_zh": "左端未归一化权重 `M.weight i = exp(-(M.beta * M.energy i))` 在映射与 BP2 下等于对角热算子 `PIMD.heatOp (H_diag.T + H_diag.V) β` 的第 $i$ 个对角本征值 `exp(-(β * (t i + v i)))`（见右端 `PIMD.heatOp_diagonal` 与 `PIMD.spectralEnsemble` 权重），作为标量权重映射而非转移矩阵相等。",
+      "mapping_en": "Left unnormalized weight `M.weight i = exp(-(M.beta * M.energy i))` equals, under the mapping and BP2, the `i`-th diagonal eigenvalue `exp(-(β * (t i + v i)))` of the diagonal heat operator `PIMD.heatOp (H_diag.T + H_diag.V) β` (via `PIMD.heatOp_diagonal` and `PIMD.spectralEnsemble` weights) — mapped as scalar weights, not as equality of transition matrices."
+    },
+    {
+      "left": "Metropolis.Chain.partition",
+      "right": "PIMD.ringPartition",
+      "mapping_zh": "左端正则配分函数 `M.partition`（实数，复数化后）与右端 `P` 珠子 Trotter 配分函数 `PIMD.ringPartition H_diag β P` 在对角扇区对每个 `P > 0` 相等（主结果第 1 支），并由右端 `ringPartition_diagonal_eq_discreteEnsemble` 桥接到同一个 `DiscreteEnsemble.partitionFunction`。",
+      "mapping_en": "Left canonical partition function `M.partition` (real, cast to `ℂ`) equals right `P`-bead Trotter partition function `PIMD.ringPartition H_diag β P` in the diagonal sector for every `P > 0` (clause 1 of main result), bridged through `ringPartition_diagonal_eq_discreteEnsemble` to the same `DiscreteEnsemble.partitionFunction`."
+    },
+    {
+      "left": "Metropolis.Chain.partition",
+      "right": "PIMD.quantumPartition",
+      "mapping_zh": "在同一对角（对易）扇区，`(M.partition : ℂ)` 也等于精确量子配分函数 `PIMD.quantumPartition H_diag β`（`Tr e^{-β(T+V)}`），由 `PIMD.ringPartition_diagonal_eq_quantum` 与 `PIMD.diagonal_quantumPartition_eq_discreteEnsemble` 给出（主结果第 2 支）。",
+      "mapping_en": "In the same diagonal (commuting) sector, `(M.partition : ℂ)` also equals the exact quantum partition function `PIMD.quantumPartition H_diag β` (`Tr e^{-β(T+V)}`), via `PIMD.ringPartition_diagonal_eq_quantum` and `PIMD.diagonal_quantumPartition_eq_discreteEnsemble` (clause 2 of main result)."
+    },
+    {
+      "left": "Metropolis.Chain.partition",
+      "right": "PIMD.ringPolymerPartition",
+      "mapping_zh": "左端 `M.partition` 的复数化在 `n+1` 个珠子（任意 `n : ℕ`）时也等于右端环形聚合物珠子求和 `PIMD.ringPolymerPartition H_diag β (n+1)`，由右端 `PIMD.ringPartition_eq_ringPolymerPartition` 结合对角精确性推出（主结果第 3 支）。",
+      "mapping_en": "The complex cast of left `M.partition` also equals the right ring-polymer bead sum `PIMD.ringPolymerPartition H_diag β (n+1)` at `n+1` beads for every `n : ℕ`, via right `PIMD.ringPartition_eq_ringPolymerPartition` combined with diagonal exactness (clause 3 of main result)."
+    },
+    {
+      "left": "Metropolis.Chain.pi",
+      "right": "PIMD.spectralEnsemble",
+      "mapping_zh": "左端平稳 Boltzmann 概率 `M.pi i`（`Metropolis.Chain.pi`，即 `M.ensemble.prob i`）等于 `PIMD.spectralEnsemble (fun i => t i + v i) β hβ` 的归一化概率 `prob i`，且满足复数归一化式 `(M.pi i : ℂ) * ringPartition H_diag β P = ↑(Real.exp (-(β * (t i + v i))))`（主结果第 7–8 支）。",
+      "mapping_en": "Left stationary Boltzmann probability `M.pi i` (`Metropolis.Chain.pi`, i.e., `M.ensemble.prob i`) equals the normalized probability `prob i` of `PIMD.spectralEnsemble (fun i => t i + v i) β hβ`, and satisfies `(M.pi i : ℂ) * ringPartition H_diag β P = ↑(Real.exp (-(β * (t i + v i))))` (clauses 7–8 of main result)."
+    },
+    {
+      "left": "Metropolis.Chain.ensemble",
+      "right": "PIMD.spectralEnsemble",
+      "mapping_zh": "两者都是共享内核 `ChemLean.Kernel.DiscreteEnsemble` 在对应指标集上、简并度恒为 `1` 的实例：左端 `M.ensemble` 的 `partitionFunction` 与右端 `spectralEnsemble` 的 `partitionFunction` 在 BP1 下相等（主结果第 5–6 支使用 `Metropolis.Chain.ensemble_partition_eq`）。",
+      "mapping_en": "Both are instances of the shared kernel `ChemLean.Kernel.DiscreteEnsemble` on the mapped index set with unit degeneracies (`fun _ => 1`): under BP1 the `partitionFunction` of left `M.ensemble` equals that of right `spectralEnsemble` (clauses 5–6 of main result use `Metropolis.Chain.ensemble_partition_eq`)."
+    },
+    {
+      "left": "Metropolis.Chain.P",
+      "right": "PIMD.primitiveKernel",
+      "mapping_zh": "非等同的动力学对照映射（用于划定关系边界）：左端 `M.P` 是依赖提议 `q` 与 Metropolis 接受概率 `A` 的实随机转移矩阵（行和为 $1$、满足细致平衡），而右端 `PIMD.primitiveKernel` 是复矩阵热半群核 `exp(-τT/2) exp(-τV) exp(-τT/2)`，不含提议 `q` 也不保证元素非负或概率归一；本关系不把二者等同（候选桥 BP3 被反驳）。",
+      "mapping_en": "Non-identifying dynamical contrast map (delimiting the relation boundary): left `M.P` is a real stochastic Metropolis transition matrix depending on proposal `q` and acceptance `A` (unit row sums, detailed balance), whereas right `PIMD.primitiveKernel` is a complex heat-semigroup matrix `exp(-τT/2) exp(-τV) exp(-τT/2)` with no proposal parameter and no general entrywise probability interpretation; our relation does NOT identify them (candidate bridge BP3 refuted)."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "status": "discharged",
+      "statement_zh": "能量与逆温识别（BP1）：左端链 `M : Metropolis.Chain (Fin (d+1))` 满足 `M.beta = β` 且对每个 `i` 有 `M.energy i = t i + v i`（即与右端 `PIMD.spectralEnsemble (fun i => t i + v i) β hβ` 的能量和逆温一致）。由 `ChemRelation.bridgePremise` 定义。",
+      "statement_en": "Energy and inverse-temperature identification (BP1): a left chain `M : Metropolis.Chain (Fin (d+1))` satisfies `M.beta = β` and `M.energy i = t i + v i` for every `i` (matching the energy and inverse temperature of `PIMD.spectralEnsemble (fun i => t i + v i) β hβ`). Defined as `ChemRelation.bridgePremise`.",
+      "source": "Symbol/energy mapping between TH-000186 `Metropolis.Chain.energy`/`Metropolis.Chain.beta` and TH-000222 `PIMD.spectralEnsemble` energy `t i + v i` (the energy field used in Right's own theorem `PIMD.ringPartition_diagonal_eq_discreteEnsemble`).",
+      "discharged_by": "Discharged in Lean and NOT left as an assumption of `ChemRelation.Result`: proved unconditionally for `spectralChain t v β hβ S` by `ChemRelation.bridgePremise_spectralChain` (both conjuncts are `rfl`) and instantiated inside `ChemRelation.Result`. It appears only as an explicit antecedent in the auxiliary implication clause (12) of `ResultStatement` and helper lemmas `ChemRelation.partition_eq_of_bridge` / `ChemRelation.ringPartition_eq_of_bridge`, and is discharged there by construction."
+    },
+    {
+      "id": "BP2",
+      "status": "convention",
+      "statement_zh": "单位/自然单位约定对齐（BP2）：左端能量以焦耳计、`β` 以 $\\mathrm{J}^{-1}$ 计（`Metropolis.Chain` 的 SI 约定），右端按无量纲自然单位处理（TH-000222 `units_conventions`：能量、温度、`β` 与时间步长按自然单位处理）；在取一致能量单位（数值单位换算因子为 $1$）后，指数 $-\\beta E_i$ 作为实数计算，使左端 Boltzmann 因子 `Real.exp (-(β * (t i + v i)))` 等于右端 `PIMD.spectralEnsemble` 的 `boltzmannWeight`（简并度为 $1$）。由 `ChemRelation.conventionBridgePremise` 定义。",
+      "statement_en": "Unit / natural-units convention alignment (BP2): left energies are recorded in joules with `β` in `J⁻¹` (the SI convention of `Metropolis.Chain`), whereas right energies, temperatures, `β` and time steps are treated in dimensionless natural units (TH-000222 `units_conventions`); at matched energy units (numerical unit-conversion factor equal to $1$), the exponent $-\\beta E_i$ is evaluated as a real number so that the left Boltzmann factor `Real.exp (-(β * (t i + v i)))` equals the `boltzmannWeight` of right `PIMD.spectralEnsemble` (unit degeneracy). Defined as `ChemRelation.conventionBridgePremise`.",
+      "source": "Recorded units conventions of both Theory Cards / interfaces (TH-000186 `units_conventions_zh`/`en`: coherent SI, energy in joule, β in J⁻¹; TH-000222 `units_conventions_en`: dimensionless formalization in natural units with no unit conversion attached).",
+      "discharged_by": "Convention only, and proved as a real-number identity by `ChemRelation.conventionBridgePremise_holds` and bundled as `ChemRelation.convention_holds` (`conventionBridgePremise` reduces to `1 * exp(...) = exp(...)` on `DiscreteEnsemble.boltzmannWeight` of `PIMD.spectralEnsemble`); not a physical assumption and not an extra hypothesis of `ChemRelation.Result`."
+    },
+    {
+      "id": "BP3",
+      "status": "excluded",
+      "statement_zh": "候选桥前提（检验后排除）：左端 Metropolis 转移核 `M.P` 由能量和逆温唯一决定而与对称提议核 `q` 无关，即对所有 `M1 M2 : Metropolis.Chain (Fin 4)`，若能量与 `beta` 逐点相同则 `M1.P = M2.P`。由 `ChemRelation.proposalBridgePremise` 定义。",
+      "statement_en": "Candidate bridge premise (tested and excluded): the left Metropolis transition kernel `M.P` is determined by energy and inverse temperature alone, independent of the symmetric proposal kernel `q`; i.e., for all `M1 M2 : Metropolis.Chain (Fin 4)` with pointwise equal energies and equal `beta`, `M1.P = M2.P`. Defined as `ChemRelation.proposalBridgePremise`.",
+      "source": "Constructed candidate bridge tested to see whether Left's sampling transition kernel could be identified with a proposal-free canonical operator attached to the shared target distribution or to Right's proposal-free Trotter kernel `PIMD.primitiveKernel`; not sourced as a physical fact.",
+      "discharged_by": "Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.proposalBridge_refuted` refutes `proposalBridgePremise` on `ChemRelation.chainA4` (pairwise-swap `pairSwapProposal4`) and `ChemRelation.chainB4` (uniform off-diagonal `uniformProposal4`) which share identical `energy` and `beta = 1` yet satisfy `P 0 1 = exp(-1)` vs `P 0 1 = exp(-1)/3`; `ChemRelation.proposalDistinguishability` further proves both chains have the SAME `pi` and SAME `partition` and both satisfy detailed balance and stationarity while `chainA4.P ≠ chainB4.P`."
+    },
+    {
+      "id": "BP4",
+      "status": "excluded",
+      "statement_zh": "候选桥前提（检验后排除）：对任意 Hermitian `H : PIMD.SplitHamiltonian 2`，有限珠子数 Trotter 配分函数在 $P=1$ 与 $P=2$ 处相等（在 $\\beta = 1$ 下 `ringPartition H 1 1 = ringPartition H 1 2`），即 `Z_P` 像左端不含 `P` 参数的 `M.partition` 一样与珠子数无关。由 `ChemRelation.beadIndependenceBridgePremise` 定义。",
+      "statement_en": "Candidate bridge premise (tested and excluded): for every Hermitian `H : PIMD.SplitHamiltonian 2`, the finite-bead Trotter partition function is independent of bead number between `P = 1` and `P = 2` (`ringPartition H 1 1 = ringPartition H 1 2` at `β = 1`), behaving like the left chain partition `M.partition` which has no `P` parameter. Defined as `ChemRelation.beadIndependenceBridgePremise`.",
+      "source": "Candidate universal bridge needed to extend the partition-function resultEquivalence from the diagonal/commuting sector to arbitrary Hermitian split Hamiltonians while matching a single `P`-independent classical partition function; tested against Right's finite-`P` `PIMD.ringPartition`.",
+      "discharged_by": "Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.Z1_ne_Z2_nc` proves `PIMD.ringPartition Hnc 1 1 ≠ PIMD.ringPartition Hnc 1 2` on the explicit noncommuting Pauli Hamiltonian `Hnc` (`T = diag(1,-1)`, `V = σ_x`, `Hnc.T * Hnc.V ≠ Hnc.V * Hnc.T` proved by `ChemRelation.noncomm_Hnc`), giving `ChemRelation.beadIndependenceBridge_refuted`. `ChemRelation.beadDependenceBoundary` proves that for diagonal `H` one does have `Z_1 = Z_2` while no `P`-free left partition `M.partition` can equal both `Z_1` and `Z_2` on `Hnc`."
+    },
+    {
+      "id": "BP5",
+      "status": "excluded",
+      "statement_zh": "候选桥前提（检验后排除）：把对角模型的配分函数相等关系推广到零珠子数 `P = 0`，即对任意 `t v : Fin 2 → ℝ`、任意 `0 < β` 和任意对称提议 `S`，`(spectralChain t v β hβ S).partition` 的复数化等于 `ringPartition (diagonalHamiltonian 2 t v) β 0`。由 `ChemRelation.zeroBeadBridgePremise` 定义。",
+      "statement_en": "Candidate bridge premise (tested and excluded): extend the diagonal partition-function identity down to bead number `P = 0`; i.e., for all `t v : Fin 2 → ℝ`, all `0 < β` and all symmetric proposals `S`, the complex cast of `(spectralChain t v β hβ S).partition` equals `ringPartition (diagonalHamiltonian 2 t v) β 0`. Defined as `ChemRelation.zeroBeadBridgePremise`.",
+      "source": "Candidate boundary extension of the positive P > 0 partition equivalence (`PIMD.ringPartition_diagonal_eq_quantum` assumes `0 < P`); tested at the `P = 0` edge of Right's `trotterOp` definition.",
+      "discharged_by": "Refuted in Lean (`excluded`) and never assumed by `Result`: `ChemRelation.ringPartition_zero` proves `PIMD.ringPartition H β 0 = (d : ℂ)` for every `H` and `β` (since `(primitiveKernel H (β/0)) ^ 0 = 1`), while at `t = 0`, `v = 1`, `β = 1` on `Fin 2` the left partition function is `2 * exp(-1) < 2` (`exp(-1) < 1`), contradicting equality in `ChemRelation.zeroBeadBridge_refuted`; bundled in `ChemRelation.zeroBeadBoundary`."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "TH-000186 `A1`: `[Fintype Ω]`、`[DecidableEq Ω]`、`Nonempty Ω`（有限非空状态空间）",
+        "right": "TH-000222 `d` 与 `PIMD.spectralEnsemble`：`Fin (d+1)` 上的有限指标与非空构造（`model_parameters` `d`）",
+        "status": "compatible",
+        "note_zh": "取符号映射 `Ω = Fin (d+1)` 时，`Fintype`、`DecidableEq` 与 `Nonempty` 实例自动成立（`PIMD.spectralEnsemble` 自带 `nonempty` 构造 `⟨⟨0, Nat.succ_pos d⟩⟩`，左端 `spectralChain` 用 `⟨0⟩`），无需附加物理条件。",
+        "note_en": "Under the symbol map `Ω = Fin (d+1)`, `Fintype`, `DecidableEq` and `Nonempty` instances hold automatically (`PIMD.spectralEnsemble` carries `nonempty := ⟨⟨0, Nat.succ_pos d⟩⟩` and left `spectralChain` uses `⟨0⟩`); no extra physical condition is needed."
+      },
+      {
+        "left": "TH-000186 `A2`: `0 < M.beta`（逆温严格为正，`beta_pos`）",
+        "right": "TH-000222 `β : ℝ`：`ringPartition`/`quantumPartition` 形式恒等式对任意实 `β` 成立，但 `PIMD.spectralEnsemble` 与物理解释要求 `0 < β`（`model_parameters` `β`）",
+        "status": "conditional",
+        "note_zh": "正则系综与 `spectralEnsemble` 概率映射只在交集 `0 < β`（及 `M.beta = β`）内成立，主结果显式保留 `hβ : 0 < β`。右端纯矩阵迹恒等式在 `β ≤ 0` 形式上也成立，但不在本关系正则系综适用范围内。",
+        "note_en": "The canonical-ensemble and `spectralEnsemble` probability correspondence holds on the intersection `0 < β` (together with `M.beta = β`), explicitly kept as `hβ : 0 < β` in the main result. Right's purely formal matrix trace identities may hold at `β ≤ 0` but lie outside the canonical-ensemble scope of this relation."
+      },
+      {
+        "left": "TH-000186 `A3`: 提议核 `q` 对称、`q_xx = 0`、非负、行和为 $1$",
+        "right": "TH-000222 提议核参数缺失：`PIMD` 模型无 `q` 参数（只有 Hermitian `T, V` 与 `PIMD.heatOp`）",
+        "status": "no_counterpart",
+        "note_zh": "左端 `A3` 是 Markov 提议机制的假设，在右端接口中没有对应物（右端珠子核由矩阵指数给出）。因此本关系让 `S : SymProposal` 保持任意自由参数（`resultEquivalence` 只针对目标配分函数与平稳测度），而试图把 `P` 也等同起来的候选桥 BP3 被证明为假（`excluded`）。另外注意：若 `|Ω| = 1`（如 `d = 0` 时的 `Fin 1`），`q_xx = 0` 与行和为 $1$ 不能同时成立，故满足 `A3` 的 `S` 只在 `d + 1 ≥ 2` 时存在（构造子 `spectralChain` 显式接收 `S` 故对 `d = 0` 不产生矛盾）。",
+        "note_en": "Left `A3` constrains a Markov proposal mechanism that has no counterpart in Right's interface (whose bead kernel comes from matrix exponentials). Accordingly our relation leaves `S : SymProposal` arbitrary for `resultEquivalence` of target partition function and stationary measure, while the candidate bridge BP3 trying to equate transition kernels too is proved false (`excluded`). Also on a singleton (`d = 0`, `Fin 1`) `q_xx = 0` and unit row sum cannot both hold, so a valid `S` exists only when `d + 1 ≥ 2` (`spectralChain` takes `S` explicitly, so it creates no contradiction at `d = 0`)."
+      },
+      {
+        "left": "TH-000186 `Chain` 能量 `energy : Ω → ℝ` 为任意实值能量（卡片不要求有界或下方有界）",
+        "right": "TH-000222 `SplitHamiltonian.hT`/`hV`：`T, V` 为 Hermitian 复矩阵；`PIMD.diagonalHamiltonian` 要求实谱函数 `t v : Fin (d+1) → ℝ`",
+        "status": "conditional",
+        "note_zh": "只有在桥前提 BP1（`M.energy i = t i + v i`）成立的对角模型上，左端实能量才与右端对角本征能量逐点一致；该条件对 `spectralChain` 按定义满足（BP1 `discharged`），对一般 Hermitian `H`（非对角）不存在简单的逐点标量能量映射，故非对角扇区不在无条件结论内。",
+        "note_en": "Only on diagonal models with bridge premise BP1 (`M.energy i = t i + v i`) do left real energies agree pointwise with right diagonal eigenenergies; this holds by construction for `spectralChain` (BP1 `discharged`). For general non-diagonal Hermitian `H` there is no simple pointwise scalar energy map, so non-diagonal regimes fall outside the unconditional conclusion."
+      },
+      {
+        "left": "TH-000186 `premise_gaps`（`open`）：提议图连通 ⟹ 不可约、非周期 ⟹ 收敛到唯一平稳分布 `π` 未在 Lean 中形式化",
+        "right": "TH-000222 有限-$P$ 精确性定理（`PIMD.ringPartition_diagonal_eq_quantum`，对 `P > 0` 已证）与 `PIMD.ringPartition_eq_ringPolymerPartition`（无链收敛概念）",
+        "status": "independent",
+        "note_zh": "左端缺口关乎 Markov 链的时间收敛与平稳分布唯一性，右端 `ringPartition` 是有限矩阵迹/有限和的多项式型恒等式。本关系只用左端已证平稳性与迭代不变性（不声称从非平稳初态收敛），故与该开放缺口相互独立且兼容；但“采样收敛到量子热平衡”被显式排除在结论之外。",
+        "note_en": "Left's gap concerns Markov-chain convergence in time and uniqueness of the stationary law, whereas right `ringPartition` is a finite matrix trace / finite sum identity. Our relation uses only Left's proved stationarity and iterate invariance (never claiming convergence from non-stationary initial states), so it is independent of and compatible with this open gap, while explicitly excluding \"sampling converges to quantum thermal equilibrium\" from its conclusions."
+      },
+      {
+        "left": "TH-000186 有限离散构型空间 `Ω` 上的 `M.partition` 与 `M.pi`（无 Hilbert 空间算子概念）",
+        "right": "TH-000222 `premise_gaps` 第 1 项（`model_assumption`，`conditional`）：仅在 `Matrix (Fin d) (Fin d) ℂ` 有限维复矩阵模型展开，未形式化一般 Hilbert 空间自伴无界算子与连续路径积分",
+        "status": "conditional",
+        "note_zh": "本关系只在双方共享的有限维离散模型内建立（`Ω = Fin (d+1)` 与 `Matrix (Fin (d+1)) (Fin (d+1)) ℂ`），该交集非空且有限矩阵模型中的算子自动迹类、自动有界（自伴性由 `hT`/`hV` 给出），完全落在该条件性假设之内。",
+        "note_en": "Our relation is established entirely inside the finite-dimensional discrete model shared by both sides (`Ω = Fin (d+1)` and `Matrix (Fin (d+1)) (Fin (d+1)) ℂ`); this intersection is nonempty and inside finite matrices all operators are automatically bounded and trace class (Hermiticity supplied by `hT`/`hV`), satisfying this conditional model assumption."
+      },
+      {
+        "left": "TH-000186 精确有限和 `M.partition`（与珠子数 `P` 无关，不依赖 Trotter 近似误差阶）",
+        "right": "TH-000222 `premise_gaps` 第 2 项（`applicability`，`open`）：对称 BCH 的局域 $O(\\tau^3)$ 与全局 $Z_P = Z + O(P^{-2})$ 误差估计未在工件中证明",
+        "status": "independent",
+        "note_zh": "本关系在平衡态上等价性证明不引用任何未证明的 $O(\\tau^3)$ 或 $O(P^{-2})$ 渐近估计：对角扇区用的是右端已证的精确恒等式（对所有 `P > 0` 误差为零），非对易处则用已证的 `Z_1 ≠ Z_2` 具体反例说明 `P` 依赖性，因此与该开放误差缺口互不依赖。",
+        "note_en": "Our equilibrium equivalence never invokes the unproved asymptotic $O(\\tau^3)$ or $O(P^{-2})$ bounds: in the diagonal sector it uses Right's proved exact identities (zero error at every `P > 0`), and outside commutativity it uses the proved concrete `Z_1 ≠ Z_2` counterexample to show `P`-dependence. Hence it is independent of that open error gap."
+      },
+      {
+        "left": "TH-000186 卡片排除非对称 Hastings 提议且声明细致平衡不规定混合时间/估计量方差；只考虑玻尔兹曼概率目标",
+        "right": "TH-000222 `premise_gaps` 第 3 项（`applicability`，`open`）：硬核/奇异势、长程无界相互作用、费米符号问题与 Monte Carlo 采样误差不属于本形式化",
+        "status": "independent",
+        "note_zh": "双方各自声明的非覆盖范围不冲突且在本关系的交集内均不被触及：我们只处理有限维光滑（矩阵模型中有界）哈密顿量的玻色子型正权重配分函数恒等式与精确平衡分布，不涉及费米符号、奇异势或 Monte Carlo 统计误差阶。",
+        "note_en": "The two sides' declared non-covered regimes do not conflict and are never entered inside our intersection: we treat only bosonic-type positive-weight partition-function identities and exact equilibrium distributions for finite-dimensional (automatically bounded) matrix Hamiltonians, never fermionic sign problems, singular potentials or Monte Carlo statistical error orders."
+      },
+      {
+        "left": "TH-000186 转移核 `M.P` 与提议 `q` 及 Metropolis 接受函数 `M.accept` 绑定（无 Trotter 时间步 `τ` 概念）",
+        "right": "TH-000222 `PIMD.primitiveKernel`/`trotterOp` 依赖时间步 `τ = β/P` 与 `P`，对角元 `P`（珠子数）为正才有精确性定理（`P > 0`）",
+        "status": "conditional",
+        "note_zh": "正结果只在 `P > 0` 的珠子数上成立（`P = 0` 由 BP5 反例排除）；`M.P` 的矩阵元与 `PIMD` 核矩阵元不建立逐项相等（动力学对象不同），关系通过共同的标量配分函数与平稳测度间接组合成立。",
+        "note_en": "The positive result requires bead number `P > 0` (`P = 0` is excluded by BP5's counterexample); individual entries of `M.P` are not identified entrywise with kernel entries of `PIMD` (different dynamical objects), and the composition holds through the common scalar partition function and stationary measure."
+      },
+      {
+        "left": "TH-000186 逆温单位约定：能量以焦耳（J）计，`β = (k_B T)⁻¹` 以 $\\mathrm{J}^{-1}$ 计",
+        "right": "TH-000222 无量纲自然单位约定：`units_conventions` 声明能量、温度、`β` 与时间步长按自然单位处理，矩阵元无物理单位换算",
+        "status": "compatible",
+        "note_zh": "这是纯单位/记法约定差异（BP2，`convention`），通过选取一致能量单位（数值换算因子为 $1$）即可同时成立，指数 `-(β * E)` 在两边都是无量纲实数；对应的标量权重等式由 `ChemRelation.conventionBridgePremise_holds` 证出。",
+        "note_en": "This is purely a unit/notation convention difference (BP2, `convention`) that holds simultaneously upon choosing matched energy units (numerical conversion factor equal to 1): the exponent `-(β * E)` is dimensionless on both sides, and the scalar weight identity is proved by `ChemRelation.conventionBridgePremise_holds`."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "resultEquivalence",
+    "declaration": "ChemRelation.Result",
+    "assumptions_used": [
+      "Right Hamiltonian is taken in its diagonal submodel `H = PIMD.diagonalHamiltonian (d+1) t v` (`t, v : Fin (d+1) → ℝ` arbitrary real spectral functions; here `T` and `V` commute, so Right's proved exactness theorems `PIMD.ringPartition_diagonal_eq_quantum` and `PIMD.ringPartition_diagonal_eq_discreteEnsemble` apply).",
+      "Inverse temperature satisfies `hβ : 0 < β` (shared by left `Metropolis.Chain.beta_pos` and right `PIMD.spectralEnsemble` `hβ`, aligned in natural units per BP2 convention).",
+      "Bead number satisfies `hP : 0 < P` (for equality of `PIMD.ringPartition` and `PIMD.quantumPartition`; equality with `PIMD.ringPolymerPartition` holds at `n + 1` beads for every `n : ℕ`; `P = 0` is explicitly excluded).",
+      "Left state space is `Fin (d+1)` and proposal is any symmetric `S` satisfying the four fields of `ChemRelation.SymProposal` (i.e., left assumption `A3`: `q_symm`, `q_diag`, `q_nonneg`, `q_sum_eq_one`); the energy and inverse-temperature identification `ChemRelation.bridgePremise` (BP1) is discharged by the `spectralChain` constructor (`ChemRelation.bridgePremise_spectralChain`), not an outer hypothesis of `Result`.",
+      "Unit convention BP2 (`convention`): energies and inverse temperatures on both sides are compared as real scalars at matched units with dimensionless exponent; on the left only proved theorems are invoked (`Metropolis.Chain.detailed_balance`, `Metropolis.Chain.stationary_distribution`, `Metropolis.metropolis_stationary`, `Metropolis.metropolis_canonical`), never Left's unformalized convergence/uniqueness theorem (left `open` gap retained verbatim without affecting this conclusion).",
+      "Both endpoints use the same kernel `kernel-1.0.0` and toolchain `lean-4.36.0-mathlib-v4.36.0` (`kernel_compatibility = \"same\"`); axiom audit uses only `propext`, `Classical.choice`, `Quot.sound`."
+    ],
+    "assumptions_zh": [
+      "右端哈密顿量取其对角子模型 `H = PIMD.diagonalHamiltonian (d+1) t v`（`t, v : Fin (d+1) → ℝ` 任意实谱函数；此时 `T` 与 `V` 对易，适用右端已证精确性定理 `PIMD.ringPartition_diagonal_eq_quantum` 与 `PIMD.ringPartition_diagonal_eq_discreteEnsemble`）。",
+      "逆温满足 `hβ : 0 < β`（左端 `Metropolis.Chain.beta_pos` 与右端 `PIMD.spectralEnsemble` 的 `hβ` 共享同一正逆温，按 BP2 自然单位约定对齐）。",
+      "珠子数满足 `hP : 0 < P`（用于 `PIMD.ringPartition` 与 `PIMD.quantumPartition` 的相等；`PIMD.ringPolymerPartition` 相等对所有 `n : ℕ` 在 `n + 1` 珠子上成立；明确排除 `P = 0`）。",
+      "左端状态空间为 `Fin (d+1)`，提议为任意满足 `ChemRelation.SymProposal` 四字段（即左端 `A3`：`q_symm`、`q_diag`、`q_nonneg`、`q_sum_eq_one`）的对称提议 `S`；能量与逆温识别 `ChemRelation.bridgePremise`（BP1）由 `spectralChain` 构造消去（`ChemRelation.bridgePremise_spectralChain`），不是 `Result` 的外层假设。",
+      "单位约定 BP2（`convention`）：两侧能量与逆温在一致单位下按实数标量比较，指数无量纲；左端只调用其已证的 `Metropolis.Chain.detailed_balance`、`Metropolis.Chain.stationary_distribution`、`Metropolis.metropolis_stationary`、`Metropolis.metropolis_canonical` 等定理，不假设未形式化的收敛性/唯一性（左端 `open` 缺口原样保留但不影响本结论）。",
+      "双方 kernel 版本相同：`kernel-1.0.0` 与工具链 `lean-4.36.0-mathlib-v4.36.0`，`kernel_compatibility = \"same\"`；公理审计仅使用 `propext`、`Classical.choice`、`Quot.sound`。"
+    ],
+    "assumptions_en": [
+      "Right Hamiltonian is taken in its diagonal submodel `H = PIMD.diagonalHamiltonian (d+1) t v` (`t, v : Fin (d+1) → ℝ` arbitrary real spectral functions; here `T` and `V` commute, so Right's proved exactness theorems `PIMD.ringPartition_diagonal_eq_quantum` and `PIMD.ringPartition_diagonal_eq_discreteEnsemble` apply).",
+      "Inverse temperature satisfies `hβ : 0 < β` (shared by left `Metropolis.Chain.beta_pos` and right `PIMD.spectralEnsemble` `hβ`, aligned in natural units per BP2 convention).",
+      "Bead number satisfies `hP : 0 < P` (for equality of `PIMD.ringPartition` and `PIMD.quantumPartition`; equality with `PIMD.ringPolymerPartition` holds at `n + 1` beads for every `n : ℕ`; `P = 0` is explicitly excluded).",
+      "Left state space is `Fin (d+1)` and proposal is any symmetric `S` satisfying the four fields of `ChemRelation.SymProposal` (i.e., left assumption `A3`: `q_symm`, `q_diag`, `q_nonneg`, `q_sum_eq_one`); the energy and inverse-temperature identification `ChemRelation.bridgePremise` (BP1) is discharged by the `spectralChain` constructor (`ChemRelation.bridgePremise_spectralChain`), not an outer hypothesis of `Result`.",
+      "Unit convention BP2 (`convention`): energies and inverse temperatures on both sides are compared as real scalars at matched units with dimensionless exponent; on the left only proved theorems are invoked (`Metropolis.Chain.detailed_balance`, `Metropolis.Chain.stationary_distribution`, `Metropolis.metropolis_stationary`, `Metropolis.metropolis_canonical`), never Left's unformalized convergence/uniqueness theorem (left `open` gap retained verbatim without affecting this conclusion).",
+      "Both endpoints use the same kernel `kernel-1.0.0` and toolchain `lean-4.36.0-mathlib-v4.36.0` (`kernel_compatibility = \"same\"`); axiom audit uses only `propext`, `Classical.choice`, `Quot.sound`."
+    ],
+    "witness": "ChemRelation.witness_instance",
+    "summary_zh": "在明确候选空间、符号映射与单位约定内，严格证明了 `resultEquivalence`（主声明 `ChemRelation.Result`，命题 `ChemRelation.ResultStatement`），状态为 `proved`。具体地，在右端已形式化的对角（对易）子模型 `PIMD.diagonalHamiltonian (d+1) t v`（`T = diag t` 与 `V = diag v` 对易）上，把左端 Metropolis 链的状态空间映射为 `Fin (d+1)`、构型能量映射为对角总能量 `t i + v i`（正是右端 `PIMD.spectralEnsemble` 与 `PIMD.ringPartition_diagonal_eq_discreteEnsemble` 的能量）、逆温 `M.beta` 映射为 `β`（`0 < β`），则对任意满足对称提议假设 `A3` 的提议 `S` 以及每一个珠子数 `P > 0`：(1) 两侧给出相同的正则配分函数数值：`(M.partition : ℂ) = PIMD.ringPartition H β P = PIMD.quantumPartition H β`，且对所有 `n` 有 `(M.partition : ℂ) = PIMD.ringPolymerPartition H β (n+1)`（由 `PIMD.ringPartition_eq_ringPolymerPartition`、`PIMD.ringPartition_diagonal_eq_quantum`、`PIMD.diagonal_quantumPartition_eq_discreteEnsemble`、`PIMD.ringPartition_eq_product_trace` 与左端 `M.ensemble_partition_eq` 等桥接），实数层面 `M.partition = (spectralEnsemble ...).partitionFunction = M.ensemble.partitionFunction`。这不是要求 `P → ∞` 的渐近极限，而是有限 `P` 下对每个 `P > 0` 的精确相等。(2) 左端被 Metropolis 链采样的目标分布 `M.pi` 恰为该共同配分函数归一化的 Boltzmann–Gibbs 分布：`M.pi i = (spectralEnsemble ...).prob i` 且 `(M.pi i : ℂ) * ringPartition H β P = ↑(Real.exp (-(β * (t i + v i))))`；同时左端已证结论 `Metropolis.metropolis_stationary`、`Metropolis.metropolis_canonical`、`Metropolis.Chain.detailed_balance`、`Metropolis.Chain.stationary_distribution` 保证 `M.P` 行和为 $1$、`π` 满足细致平衡与平稳性、严格为正且和为 $1$、并在 `M.step` 的任意次迭代下不变（主结果第 9 支），主结果还给出了平衡平均值 `equilibriumAverage` 的 Gibbs 和形式以及 `acceptance_ratio` / `weight_mul_accept_comm` 在映射能量下的形式（第 10–11 支），第 12 支给出对任意 `M'` 在 `bridgePremise` 下的条件形式。桥前提 BP1 由构造子 `spectralChain` 消去（`discharged`），BP2 为单位约定（`convention`），均非未消去的物理假设。非空具体见证 `ChemRelation.witness_instance` 在 `d = 3`（`Fin 4`）、能量 `(0, 1, 1, 1)`、`β = 1`、`P = 2`、成对交换提议上实例化 `Result`，并证明非均匀性 `pi 0 ≠ pi 1` 与 `partition = 1 + 3 * exp(-1)`，排除了空前提假证明。【前提失效时两者是否可区分、如何区分】——两者在前提失效时完全可区分，本包已在 Lean 中形式化证明了具体区分方式：(a) 离开对易/对角扇区（`[T, V] ≠ 0`）时，右端 `Z_P` 一般随珠子数 `P` 改变，而左端 `M.partition` 不含 `P` 参数：在显式非对易哈密顿量 `Hnc`（`T = σ_z = diag(1,-1)`、`V = σ_x`，`ChemRelation.noncomm_Hnc` 证 `[T,V] ≠ 0`）上，`ChemRelation.Z1_ne_Z2_nc` 证明 `ringPartition Hnc 1 1 ≠ ringPartition Hnc 1 2`，故任何固定的 `M.partition` 不可能同时等于 `Z_1` 与 `Z_2`（`ChemRelation.beadDependenceBoundary`）。因此可通过在两个不同珠子数（如 `P = 1` 与 `P = 2`）分别计算 `ringPartition`（或将其与 `quantumPartition` 比较）来区分：相等且与共同 `Z` 一致只在对角精确区保证，非对易区有限 `P` 立即暴露 Trotter 分裂失配；通用的珠子数无关桥 BP4 已被反驳（`excluded`）。(b) 珠子数边界失效（`P = 0`）时可区分：由 `ringPartition H β 0 = (d : ℂ)`（`ChemRelation.ringPartition_zero`）与 Boltzmann 有限和不同（在 `t = 0, v = 1, β = 1` 上 `2 exp(-1) ≠ 2`）即见二者分离，候选桥 BP5 被反驳（`excluded`）。(c) 即使配分函数与平稳分布前提保持、只改变左端提议核 `q`，两者的“采样动力学”也可区分：`ChemRelation.proposalDistinguishability` 在 `chainA4` 与 `chainB4` 上证明 `chainA4.pi = chainB4.pi`、`chainA4.partition = chainB4.partition` 且两者都满足细致平衡与平稳性，但 `chainA4.P ≠ chainB4.P`（`P 0 1` 分别为 `exp(-1)` 与 `exp(-1)/3`），因此 BP3（提议无关性）被反驳（`excluded`）——这也说明本 `resultEquivalence` 只关于共同的目标配分函数与平衡概率测度，不主张左端 Metropolis 转移核与右端 `PIMD.primitiveKernel` 动力学等价。(d) 当 `β ≤ 0` 时，左端 `Chain` 本身的 `beta_pos` 与右端 `spectralEnsemble` 的 `hβ` 均不成立，超出正则系综适用域（右端矩阵迹恒等式虽可在形式上成立，但 `M` 作为正则 Metropolis 链不能存在），可区分性边界由参数域本身给出。负结果与非主张（不声称“无关”）：由于左端收敛定理（不可约、非周期、唯一平稳分布、从非平稳初态收敛）未形式化，本结果只断言 `π` 是平稳分布而非采样必收敛到 `π`；一般非对易哈密顿量在 $P \\to \\infty$ 下的极限等同（`regimeLimit`）涉及右端未证明的收敛/误差估计，在仅凭双方已证接口的候选空间内记为 `not_established`（详见 `limitations`）。公理审计仅含 `propext`、`Classical.choice`、`Quot.sound`。",
+    "summary_en": "Within the declared candidate space, symbol mapping and unit conventions, `resultEquivalence` is strictly proved (primary declaration `ChemRelation.Result`, statement `ChemRelation.ResultStatement`) with status `proved`. Concretely, on Right's formalized diagonal (commuting) submodel `PIMD.diagonalHamiltonian (d+1) t v` (`T = diag t` and `V = diag v` commute), mapping Left's state space to `Fin (d+1)`, configurational energy to the summed diagonal energy `t i + v i` (the exact energy of Right's `PIMD.spectralEnsemble` and `PIMD.ringPartition_diagonal_eq_discreteEnsemble`), and inverse temperature `M.beta` to `β` (`0 < β`), then for every proposal `S` satisfying symmetric-proposal assumption `A3` and every bead number `P > 0`: (1) Both sides yield the same canonical partition function value: `(M.partition : ℂ) = PIMD.ringPartition H β P = PIMD.quantumPartition H β`, and for every `n` `(M.partition : ℂ) = PIMD.ringPolymerPartition H β (n+1)` (bridged via `PIMD.ringPartition_eq_ringPolymerPartition`, `PIMD.ringPartition_diagonal_eq_quantum`, `PIMD.diagonal_quantumPartition_eq_discreteEnsemble`, `PIMD.ringPartition_eq_product_trace` and Left's `M.ensemble_partition_eq`); at the real level `M.partition = (spectralEnsemble ...).partitionFunction = M.ensemble.partitionFunction`. This is exact equality at every finite `P > 0`, not merely an asymptotic `P → ∞` limit. (2) Left's target distribution `M.pi` sampled by the Metropolis chain is precisely the Boltzmann–Gibbs distribution normalized by that common partition function: `M.pi i = (spectralEnsemble ...).prob i` and `(M.pi i : ℂ) * ringPartition H β P = ↑(Real.exp (-(β * (t i + v i))))`; and Left's proved theorems `Metropolis.metropolis_stationary`, `Metropolis.metropolis_canonical`, `Metropolis.Chain.detailed_balance`, `Metropolis.Chain.stationary_distribution` ensure unit row sums of `M.P`, detailed balance and stationarity of `π`, strict positivity and normalization `∑ pi = 1`, and invariance under every iterate of `M.step` (clause 9). Equilibrium averages `equilibriumAverage` as Gibbs sums (clause 10), `acceptance_ratio` and `weight_mul_accept_comm` at the mapped energies (clauses 11) and the general conditional `M'` form under `bridgePremise` (clause 12) are also included. Bridge premise BP1 is discharged by construction via `spectralChain` (`discharged`) and BP2 is a unit convention (`convention`), so neither remains as an unproved physical assumption. The nonempty concrete witness `ChemRelation.witness_instance` instantiates `Result` at `d = 3` (`Fin 4`), energies `(0, 1, 1, 1)`, `β = 1`, `P = 2` and pairwise-swap proposals, and proves non-uniformity `pi 0 ≠ pi 1` together with `partition = 1 + 3 * exp(-1)`, ruling out vacuous-premise proofs. [Are the two sides distinguishable when premises fail, and how?] — Yes, they are strictly distinguishable when premises fail, and this package proves explicit separation criteria in Lean: (a) Outside the commuting/diagonal sector (`[T, V] ≠ 0`), Right's `Z_P` generally depends on bead number `P`, whereas Left's `M.partition` has no `P` parameter: on the explicit noncommuting Hamiltonian `Hnc` (`T = σ_z = diag(1,-1)`, `V = σ_x`, with `Hnc.T * Hnc.V ≠ Hnc.V * Hnc.T` proved by `ChemRelation.noncomm_Hnc`), `ChemRelation.Z1_ne_Z2_nc` proves `ringPartition Hnc 1 1 ≠ ringPartition Hnc 1 2`, so no fixed `M.partition` can equal both `Z_1` and `Z_2` (`ChemRelation.beadDependenceBoundary`). One therefore distinguishes them by evaluating `ringPartition` at two different bead numbers (e.g., `P = 1` vs `P = 2`, or comparing against `quantumPartition`): bead-number independence and common-`Z` equality are guaranteed in the diagonal exact sector, while finite-`P` Trotter splitting mismatch is immediately exposed outside it; the universal bead-independence bridge BP4 is refuted (`excluded`). (b) At the bead-number boundary (`P = 0`) they separate: `ringPartition H β 0 = (d : ℂ)` (`ChemRelation.ringPartition_zero`) is the trace of the identity matrix, which differs from the Boltzmann sum (at `t = 0, v = 1, β = 1`, `2 exp(-1) ≠ 2`); candidate bridge BP5 is refuted (`excluded`). (c) Even when the partition function and stationary-distribution premises hold and only Left's proposal kernel `q` varies, the *sampling dynamics* are distinguishable: `ChemRelation.proposalDistinguishability` proves on `chainA4` and `chainB4` that `chainA4.pi = chainB4.pi`, `chainA4.partition = chainB4.partition` and both satisfy detailed balance and stationarity, yet `chainA4.P ≠ chainB4.P` (`P 0 1` is `exp(-1)` versus `exp(-1)/3`), refuting BP3 (`excluded`). This also shows our `resultEquivalence` concerns only the shared target partition function and equilibrium probability measure — it does NOT claim dynamical equivalence between Left's Metropolis kernel and Right's `PIMD.primitiveKernel`. (d) When `β ≤ 0`, neither Left's `Chain` `beta_pos` nor Right's `spectralEnsemble` `hβ` holds, so the chain leaves the canonical-ensemble domain entirely (Right's formal matrix trace identities may still hold algebraically, but a canonical Metropolis chain `M` cannot exist there). Negative results / non-claims (never asserting \"unrelatedness\"): because Left's convergence theorem (irreducibility, aperiodicity, uniqueness, convergence from non-stationary states) is not formalized, this result asserts only that `π` is stationary — not that sampling converges to `π`. General noncommuting `regimeLimit` (`P → ∞`) identification and unproved BCH error rates rely on Right's open error/convergence gaps and are recorded as `not_established` in the interface-only candidate space (see `limitations`). Axiom audit uses only `propext`, `Classical.choice`, `Quot.sound`."
+  },
+  "limitations_zh": [
+    "候选空间内的 `not_established` 方向之一（严禁解读为“无关”）：在非对易的一般 Hermitian `H` 上，寻找与 `ringPartition H β P` 对所有 `P > 0` 都相等的单一左端配分函数已被 BP4 的反例排除（`Z_1 ≠ Z_2`）；而“取 `P → ∞` 极限后相等”的 `regimeLimit` 依赖右端未形式化证明的 Trotter 极限与 BCH 误差估计（右端 `open` 缺口），在本候选空间（只用双方接口中已证定理与显式定义）内记为 `not_established`，不判定其数学真假的其他方面，更不断言无关。",
+    "动力学核层面的 `modelEquivalence`（左端 Metropolis 转移矩阵 `M.P` 与右端 Trotter 核 `PIMD.primitiveKernel` 或转移矩阵 `trotterOp` 的模型内等价）在候选空间内不成立：`M.P` 依赖提议 `q` 且由接受/拒绝机制构造，BP3 已证其不由目标 `π` 唯一决定；右端核无 `q` 且元素为复数（一般非概率矩阵）。该否定是结构性与可区分性事实，非“搜索失败”。",
+    "“从任意初始分布出发的 Metropolis 采样收敛到对角量子正则分布”作为严格命题在双方已形式化接口内为 `not_established`：左端工件只证明 `π` 的平稳性与不变性（其 `premise_gaps` 明确列出收敛性未形式化），本关系不引入未经证明的遍历性桥前提。",
+    "超出有限维复矩阵模型的连续位置表象路径积分、无限维无界自伴 `T, V`、奇异/硬核势与费米符号问题的关系在双方当前接口内为 `not_established`（右端 `model_assumption`/`applicability` 缺口与左端有限 `Ω` 范围所限）。",
+    "单位约定 BP2 仅消除自然单位与 SI 数值表示的差异；若强行把左端焦耳能量与右端自然单位能量作无量纲数值比较而不指定共同能量单位，则等式没有单位意义（属于 `convention` 范畴而非物理反驳）。"
+  ],
+  "limitations_en": [
+    "Negative candidate-space result recorded as `not_established` (never as \"unrelated\"): on general noncommuting Hermitian `H`, a single left partition function equal to `ringPartition H β P` for all `P > 0` is already refuted by BP4 (`Z_1 ≠ Z_2`); a `regimeLimit` asserting equality in the `P → ∞` limit relies on Right's unformalized Trotter convergence and BCH error bounds (right `open` gap), so within this interface-only candidate space (using only proved theorems and explicit definitions from both interfaces) it is recorded as `not_established`, without judging further mathematical aspects and never asserting irrelevance.",
+    "Dynamical `modelEquivalence` at the transition-kernel level (between left Metropolis matrix `M.P` and right Trotter kernel `PIMD.primitiveKernel` or `trotterOp`) fails in the candidate space: `M.P` depends on proposal `q` and is built via accept/reject, and BP3 proves it is not uniquely fixed by target `π`; right's kernel has no `q` and complex-valued entries (generally not a stochastic matrix). This negative finding rests on structural distinguishability proofs, not failed proof search.",
+    "The statement \"Metropolis sampling starting from an arbitrary initial distribution converges to the diagonal quantum canonical distribution\" is `not_established` within the two formalized interfaces: Left's artifact proves only stationarity and invariance of `π` (its `premise_gaps` explicitly lists convergence as unformalized), and we do not introduce an unproved ergodicity bridge premise.",
+    "Relations involving continuous position-space path integrals beyond finite-dimensional complex matrices, infinite-dimensional unbounded self-adjoint `T, V`, singular/hard-core potentials or fermionic sign problems are `not_established` within the current interfaces (bounded by Right's `model_assumption`/`applicability` gaps and Left's finite `Ω` scope).",
+    "Unit convention BP2 only aligns natural-unit and SI numerical representations; comparing left joule energies with right natural-unit energies numerically without specifying common energy units would render equalities dimensionally meaningless (a `convention` matter, not a physical refutation)."
+  ],
+  "review_notes_zh": "审查要点：(1) 主声明 `ChemRelation.Result`（位于 `Proofs.lean`，`namespace ChemRelation`）的类型 `ChemRelation.ResultStatement` 与证明项同时直接引用双方接口的具体定义与已证定理：左端含 `Metropolis.Chain`、`Metropolis.Chain.pi`、`Metropolis.Chain.P`、`Metropolis.Chain.partition`、`Metropolis.Chain.step`、`Metropolis.Chain.accept`、`Metropolis.Chain.weight`、`Metropolis.Chain.ensemble`、`Metropolis.Chain.equilibriumAverage`、`Metropolis.Chain.detailed_balance`、`Metropolis.Chain.stationary_distribution`、`Metropolis.Chain.acceptance_ratio`、`Metropolis.Chain.weight_mul_accept_comm`、`Metropolis.metropolis_stationary`、`Metropolis.metropolis_canonical`；右端含 `PIMD.diagonalHamiltonian`、`PIMD.spectralEnsemble`、`PIMD.ringPartition`、`PIMD.quantumPartition`、`PIMD.ringPolymerPartition`、`PIMD.heatOp`，并在证明中实际调用 `PIMD.ringPartition_eq_ringPolymerPartition`、`PIMD.ringPartition_eq_product_trace`、`PIMD.ringPartition_diagonal_eq_quantum`、`PIMD.diagonal_quantumPartition_eq_discreteEnsemble`（及辅助定理 `PIMD.ringPartition_diagonal_eq_discreteEnsemble` 与单独证明的 `PIMD.ringPartition_swap` 应用 `swap_ringPartition_eq_of_bridge`）。(2) `Proofs/LeftInterface.lean` 与 `Proofs/RightInterface.lean` 由 task payload 的双方 `source_files` 按依赖拓扑序合并（左端 `Definitions → Proofs → Statements → Theory`，右端 `Definitions → Statements → Proofs → Theory`），仅去掉内部模块 `import` 行，全部非 `import` 行逐行原样保留且顺序不变，文件头注明 `theory_no`、`version`、`submission_id`、`repo_commit`；因此包含全部主定理与 `relation_relevant_results`，签名零篡改。(3) 桥前提状态语义严格对齐纪律 §5：`BP1` 为 `discharged`（`Result` 本身不假设 `bridgePremise`，而是对 `spectralChain` 以 `rfl` 证出并无条件成立；仅在第 12 支一般蕴含式与辅助引理中作为前件出现并在内部被证明消去），`BP2` 为 `convention`（单位约定且等式已证），`BP3`–`BP5` 为 `excluded`（均被具体反例证伪而不作假设）。所有 5 个 `id` 均进入 `report.premise_gaps`（`resolution = resolved`），并与 `manifest.bridge_premises` 的 `id`/`status` 完全一致；继承自左、右工件的 4 个原始 `premise_gaps` 也全部保留在 `report.premise_gaps`（保留原始描述与 `open`/`conditional` 状态，附处理方式说明），并在 `assumption_compatibility.matrix` 中逐对比较。(4) `BP4` 的反例 `Hnc` 不是平凡或病态构造：其 `T = diag(1,-1)`、`V = [[0,1],[1,0]]` 均为实对称（Hermitian）Pauli 矩阵，我们显式用 `Matrix.exp_conj` 与 `PIMD.heatOp_diagonal` 计算了 `heatOp` 的闭式矩阵元，证明 `Z_1 = (e^{-1}+e^{1})^2 / 2`、`Z_1 - Z_2` 的符号由严格凸性给出从而 `Z_1 ≠ Z_2`，并独立证明 `Hnc.T * Hnc.V ≠ Hnc.V * Hnc.T`。这展示了一个非平凡的数学现象：右端“对角模型对所有 `P > 0` Trotter 精确”是结果等价成立的核心分界线，而 `P → ∞` 的收敛性本身在右端接口里并未证明。(5) 所有 6 个提交 Lean 文件均已在本地按依赖顺序独立编译通过（无 `sorry`/`admit`/自定义 `axiom`/`native_decide`/`unsafe`，无 `import Mathlib` 全量导入），`ChemRelation.Result` 及所有主定理的 `#print axioms` 均为 `[propext, Classical.choice, Quot.sound]`。",
+  "review_notes_en": "Review notes: (1) Primary declaration `ChemRelation.Result` (in `Proofs.lean`, namespace `ChemRelation`) has type `ChemRelation.ResultStatement` and proof term referencing concrete definitions and proved theorems from both interfaces. On the left it mentions `Metropolis.Chain`, `Metropolis.Chain.pi`, `Metropolis.Chain.P`, `Metropolis.Chain.partition`, `Metropolis.Chain.step`, `Metropolis.Chain.accept`, `Metropolis.Chain.weight`, `Metropolis.Chain.ensemble`, `Metropolis.Chain.equilibriumAverage`, `Metropolis.Chain.detailed_balance`, `Metropolis.Chain.stationary_distribution`, `Metropolis.Chain.acceptance_ratio`, `Metropolis.Chain.weight_mul_accept_comm`, `Metropolis.metropolis_stationary` and `Metropolis.metropolis_canonical`. On the right it mentions `PIMD.diagonalHamiltonian`, `PIMD.spectralEnsemble`, `PIMD.ringPartition`, `PIMD.quantumPartition`, `PIMD.ringPolymerPartition`, `PIMD.heatOp`, and its proof invokes `PIMD.ringPartition_eq_ringPolymerPartition`, `PIMD.ringPartition_eq_product_trace`, `PIMD.ringPartition_diagonal_eq_quantum`, `PIMD.diagonal_quantumPartition_eq_discreteEnsemble` (plus `PIMD.ringPartition_diagonal_eq_discreteEnsemble` in helpers and `PIMD.ringPartition_swap` in `swap_ringPartition_eq_of_bridge`). (2) `Proofs/LeftInterface.lean` and `Proofs/RightInterface.lean` merge `source_files` from the task payload in dependency topological order (left `Definitions → Proofs → Statements → Theory`, right `Definitions → Statements → Proofs → Theory`), dropping only internal-module `import` lines and keeping every non-import line verbatim and in original order, with a header recording `theory_no`, `version`, `submission_id` and `repo_commit`. Hence all main theorems and `relation_relevant_results` are present with untouched signatures. (3) Bridge-premise statuses follow §5 strictly: `BP1` is `discharged` (`Result` itself does not assume `bridgePremise`; it holds by `rfl` for `spectralChain` and is instantiated unconditionally, appearing only as an antecedent in the general implication clause 12 and helper lemmas where it is proved internally); `BP2` is `convention` (unit convention, identity proved); `BP3`–`BP5` are `excluded` (refuted by concrete counterexamples and never assumed). All five `id`s appear in `report.premise_gaps` (`resolution = resolved`) with matching `id`/`status` in `manifest.bridge_premises`. The four original endpoint `premise_gaps` (one left, three right) are also preserved in `report.premise_gaps` (original descriptions and `open`/`conditional` resolutions kept, with handling notes appended) and compared pairwise in `assumption_compatibility.matrix`. (4) The BP4 counterexample `Hnc` is not degenerate: `T = diag(1,-1)` and `V = [[0,1],[1,0]]` are real symmetric (Hermitian) Pauli matrices; we computed `heatOp` in closed matrix form using `Matrix.exp_conj` and `PIMD.heatOp_diagonal`, proved `Z_1 = (e^{-1}+e^{1})^2 / 2` and derived `Z_1 ≠ Z_2` via positivity of a strictly positive square, and independently proved `Hnc.T * Hnc.V ≠ Hnc.V * Hnc.T`. This highlights the genuine mathematical dividing line: diagonal/commuting exactness for all `P > 0` is precisely where `resultEquivalence` holds, while the general `P → ∞` convergence itself is not proved in Right's interface. (5) All 6 submitted Lean files compile locally in dependency order (no `sorry`/`admit`/custom `axiom`/`native_decide`/`unsafe`, no full `import Mathlib`), and `#print axioms` of `ChemRelation.Result` and all principal theorems reports only `[propext, Classical.choice, Quot.sound]`."
+}
