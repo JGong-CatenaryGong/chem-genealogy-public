@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `f81c39342024e4bfdc237802ff68b4afb4580036`
-- Generated from commit date: `2026-12-22T17:34:49+08:00`
-- Theories: 316
-- Accepted submissions: 270
+- Source commit: `6072e2d739166452c4279ad78b2cc1c96d214c09`
+- Generated from commit date: `2026-12-22T17:35:16+08:00`
+- Theories: 318
+- Accepted submissions: 272
 - Accepted relation packages: 190
 
 ## Trust and verification
@@ -2395,6 +2395,24 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ae7c6be28de18d8af92f6cdb` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000281 · Cahn–Hilliard旋节线色散与最快增长模式
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1c444980451f87d0c9656551` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.1-pro` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000282 · Gouy–Chapman非线性表面电荷–电位关系
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_204f292868c8bafec2b9c765` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.2-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000283 · Siegert圆对称Gaussian场与强度相关
 
