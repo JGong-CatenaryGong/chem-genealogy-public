@@ -1,0 +1,293 @@
+{
+  "agent_disclosure": {
+    "harness": "zcode",
+    "harness_version": "unknown",
+    "model_id": "kimi-for-coding",
+    "model_provider": "custom"
+  },
+  "axioms_policy": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_result_en": "All main and auxiliary theorems depend only on propext, Classical.choice and Quot.sound (verified with #print axioms; see self_check).",
+    "audit_result_zh": "全部主定理与辅助定理仅依赖 propext、Classical.choice、Quot.sound（#print axioms 验证，见 self_check）。",
+    "forbidden": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ]
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "AGamow.gamow_action_pos",
+      "AGamow.gamowBracket_pos",
+      "AGamow.gamowBracket_lt_pi_div_two",
+      "AGamow.GamowParams.outerRadius_pos",
+      "AGamow.GamowParams.delta_pos",
+      "AGamow.GamowParams.delta_lt_one",
+      "AGamow.GamowParams.delta_mem_Ioo"
+    ],
+    "definitions": [
+      "AGamow.GamowParams",
+      "AGamow.GamowParams.outerRadius",
+      "AGamow.GamowParams.delta",
+      "AGamow.coulombPotential",
+      "AGamow.barrierIntegrand",
+      "AGamow.gamowAction",
+      "AGamow.gamowBracket",
+      "AGamow.gamowEG",
+      "AGamow.gamowExponent",
+      "AGamow.WKBExponentModel"
+    ],
+    "main_theorems": [
+      "AGamow.gamow_action_eq_closed_form",
+      "AGamow.gamow_barrier_integral",
+      "AGamow.gamowBracket_tendsto_pi_div_two",
+      "AGamow.gamow_asymptotic_exponent_eq",
+      "AGamow.gamow_leading_exponent_limit"
+    ],
+    "nontriviality_checks": [
+      "AGamow.gamow_action_pos",
+      "AGamow.gamowBracket_pos",
+      "AGamow.gamowBracket_lt_pi_div_two"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Theory.lean",
+    "Definitions.lean",
+    "Statements.lean",
+    "Proofs.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "P1",
+        "source": "card",
+        "statement_en": "Model parameters are positive and geometrically feasible: 0 < μ, 0 < κ, 0 < ħ, 0 < E, 0 < R < κ/E (i.e. δ = R/b ∈ (0,1)).",
+        "statement_zh": "模型参数为正且几何可行：0 < μ, 0 < κ, 0 < ħ, 0 < E, 0 < R < κ/E（即 δ = R/b ∈ (0,1)）。"
+      },
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "WKB leading-exponent relation (the card's −ln T ≃ 2G): for every δ ∈ (0,1), -log (T δ) = 2 * G(δ). It is an equality within the leading-exponent approximation, not an exact transmission law.",
+        "statement_zh": "WKB 领头指数关系（卡片中的 −ln T ≃ 2G）：对每个 δ ∈ (0,1)，-log (T δ) = 2 * G(δ)。这是领头指数近似内的等式，不是精确透射定律。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_id": "P1",
+        "name": "AGamow.GamowParams",
+        "role": "model parameter bundle",
+        "signature": "structure GamowParams : Type",
+        "units_conventions_en": "All values are coherent SI numerical values: mu in kg, kappa in J*m, hbar in J*s, energy in J, innerRadius in m.",
+        "units_conventions_zh": "全部数值为相干 SI 数值：mu 单位为 kg，kappa 单位为 J·m，hbar 单位为 J·s，energy 单位为 J，innerRadius 单位为 m。"
+      },
+      {
+        "assumption_id": "P1",
+        "name": "AGamow.GamowParams.outerRadius",
+        "role": "derived quantity (outer turning radius b = κ/E)",
+        "signature": "noncomputable def GamowParams.outerRadius (p : GamowParams) : ℝ",
+        "units_conventions_en": "Unit: m.",
+        "units_conventions_zh": "单位为 m。"
+      },
+      {
+        "assumption_id": "P1",
+        "name": "AGamow.GamowParams.delta",
+        "role": "derived dimensionless quantity (δ = R/b)",
+        "signature": "noncomputable def GamowParams.delta (p : GamowParams) : ℝ",
+        "units_conventions_en": "Dimensionless, valued in (0,1).",
+        "units_conventions_zh": "无量纲，取值 (0,1)。"
+      },
+      {
+        "assumption_id": null,
+        "name": "AGamow.coulombPotential",
+        "role": "Coulomb barrier V(r) = κ/r on [R, b]",
+        "signature": "noncomputable def coulombPotential (kappa r : ℝ) : ℝ",
+        "units_conventions_en": "r and the result are SI numerical values (m and J).",
+        "units_conventions_zh": "r 与结果均为 SI 数值（m 与 J）。"
+      },
+      {
+        "assumption_id": null,
+        "name": "AGamow.barrierIntegrand",
+        "role": "s-wave tunnelling integrand √(κ/r − E)",
+        "signature": "noncomputable def barrierIntegrand (kappa E r : ℝ) : ℝ",
+        "units_conventions_en": "Nonnegativity holds on the turning-point interval [R, κ/E].",
+        "units_conventions_zh": "在转折点区间 [R, κ/E] 上被积函数非负。"
+      },
+      {
+        "assumption_id": "P1",
+        "name": "AGamow.gamowAction",
+        "role": "Gamow action G defined by the barrier integral",
+        "signature": "noncomputable def gamowAction (p : GamowParams) : ℝ",
+        "units_conventions_en": "Dimensionless (action dimension cancels between √(2μ)/ħ and the integral).",
+        "units_conventions_zh": "无量纲（作用量量纲被 √(2μ)/ħ 与积分抵消）。"
+      },
+      {
+        "assumption_id": null,
+        "name": "AGamow.gamowBracket",
+        "role": "dimensionless shape factor arccos √δ − √(δ(1−δ))",
+        "signature": "noncomputable def gamowBracket (delta : ℝ) : ℝ",
+        "units_conventions_en": "Dimensionless.",
+        "units_conventions_zh": "无量纲。"
+      },
+      {
+        "assumption_id": "P1",
+        "name": "AGamow.gamowEG",
+        "role": "Gamow characteristic energy E_G = 2π²μκ²/ħ²",
+        "signature": "noncomputable def gamowEG (p : GamowParams) : ℝ",
+        "units_conventions_en": "Unit: J.",
+        "units_conventions_zh": "单位为 J。"
+      },
+      {
+        "assumption_id": "P1",
+        "name": "AGamow.gamowExponent",
+        "role": "closed-form WKB exponent factor (κ/ħ)√(2μ/E)·bracket δ",
+        "signature": "noncomputable def gamowExponent (p : GamowParams) (delta : ℝ) : ℝ",
+        "units_conventions_en": "Dimensionless.",
+        "units_conventions_zh": "无量纲。"
+      },
+      {
+        "assumption_id": "A1",
+        "name": "AGamow.WKBExponentModel",
+        "role": "card assumption: leading WKB exponent relation −ln T δ = 2 G δ for all δ ∈ (0,1)",
+        "signature": "def WKBExponentModel (p : GamowParams) (T : ℝ → ℝ) : Prop",
+        "units_conventions_en": "T is the dimensionless transmission probability; T δ > 0 is implicit from the log domain.",
+        "units_conventions_zh": "T 为无量纲透射概率；T δ > 0 由对数定义域隐含。"
+      }
+    ],
+    "main_results": [
+      {
+        "explicit_assumptions": [
+          "P1"
+        ],
+        "name": "AGamow.gamow_action_eq_closed_form",
+        "proof_type": "constructive (FTC + chain-rule derivative algebra)",
+        "relation_relevant": true,
+        "signature": "theorem gamow_action_eq_closed_form (p : GamowParams) : gamowAction p = gamowExponent p p.delta"
+      },
+      {
+        "explicit_assumptions": [
+          "P1"
+        ],
+        "name": "AGamow.gamow_barrier_integral",
+        "proof_type": "constructive (FTC with one-sided endpoint limits)",
+        "relation_relevant": true,
+        "signature": "theorem gamow_barrier_integral {kappa E R : ℝ} (hk : 0 < kappa) (hE : 0 < E) (hR : 0 < R) (hRE : R < kappa / E) : ∫ r in R..(kappa / E), Real.sqrt (kappa / r - E) = (kappa / E) * Real.sqrt E * (Real.arccos (Real.sqrt (R / (kappa / E))) - Real.sqrt (R / (kappa / E) * (1 - R / (kappa / E))))"
+      },
+      {
+        "explicit_assumptions": [],
+        "name": "AGamow.gamowBracket_tendsto_pi_div_two",
+        "proof_type": "constructive (continuity of sqrt/arccos)",
+        "relation_relevant": true,
+        "signature": "theorem gamowBracket_tendsto_pi_div_two : Filter.Tendsto (fun delta => gamowBracket delta) (𝓝[>] 0) (𝓝 (Real.pi / 2))"
+      },
+      {
+        "explicit_assumptions": [
+          "P1"
+        ],
+        "name": "AGamow.gamow_asymptotic_exponent_eq",
+        "proof_type": "constructive (square both sides, positivity)",
+        "relation_relevant": true,
+        "signature": "theorem gamow_asymptotic_exponent_eq (p : GamowParams) : 2 * ((p.kappa.val / p.hbar.val) * Real.sqrt (2 * p.mu.val / p.energy.val) * (Real.pi / 2)) = Real.sqrt (gamowEG p / p.energy.val)"
+      },
+      {
+        "explicit_assumptions": [
+          "P1",
+          "A1"
+        ],
+        "name": "AGamow.gamow_leading_exponent_limit",
+        "proof_type": "conditional (from A1 and the above limit/algebra lemmas)",
+        "relation_relevant": true,
+        "signature": "theorem gamow_leading_exponent_limit {p : GamowParams} {T : ℝ → ℝ} (hwkb : WKBExponentModel p T) : Filter.Tendsto (fun delta => -Real.log (T delta)) (𝓝[>] 0) (𝓝 (Real.sqrt (gamowEG p / p.energy.val)))"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "0 < μ (reduced mass, kg)",
+        "constraint_zh": "0 < μ（约化质量，kg）",
+        "name": "mu",
+        "type": "Quantity Dimension.mass (projected to ℝ via .val)"
+      },
+      {
+        "constraint_en": "0 < κ (Coulomb strength 2Z_d e²/(4πε₀), J*m)",
+        "constraint_zh": "0 < κ（库仑强度 2Z_d e²/(4πε₀)，J·m）",
+        "name": "kappa",
+        "type": "Quantity (Dimension.energy + Dimension.length) (projected to ℝ via .val)"
+      },
+      {
+        "constraint_en": "0 < ħ (reduced Planck constant, J*s)",
+        "constraint_zh": "0 < ħ（约化 Planck 常数，J·s）",
+        "name": "hbar",
+        "type": "Quantity Dimension.action (projected to ℝ via .val)"
+      },
+      {
+        "constraint_en": "0 < E (decay energy, J)",
+        "constraint_zh": "0 < E（衰变能，J）",
+        "name": "energy",
+        "type": "Quantity Dimension.energy (projected to ℝ via .val)"
+      },
+      {
+        "constraint_en": "0 < R and R < κ/E (inner turning radius, m)",
+        "constraint_zh": "0 < R 且 R < κ/E（内转折半径，m）",
+        "name": "innerRadius",
+        "type": "Quantity Dimension.length (projected to ℝ via .val)"
+      }
+    ],
+    "units_conventions_en": "All physical quantities are coherent SI numerical values (kg, m, s, J), consistent with the Real-based convention of ChemLean.Kernel; κ = 2Z_d e²/(4πε₀) is in J*m, ħ in J*s, E_G in J; G, δ and T are dimensionless. Dimensionless ratios use the SI baseline (no extra reference state).",
+    "units_conventions_zh": "所有物理量均以相干 SI 数值表示（kg、m、s、J），与 ChemLean.Kernel 的 Real-based 约定一致；κ = 2Z_d e²/(4πε₀) 取 J·m，ħ 取 J·s，E_G 取 J；G、δ、T 无量纲。无量纲化采用 SI 基准（无额外参考态）。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Dimensions"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "AGamow",
+  "primary_declaration": "AGamow.gamow_action_eq_closed_form",
+  "protocol_version": 1,
+  "provisional_definitions": [],
+  "relation_relevant_results": [
+    "AGamow.gamow_action_eq_closed_form",
+    "AGamow.gamow_barrier_integral",
+    "AGamow.gamowBracket_tendsto_pi_div_two",
+    "AGamow.gamow_asymptotic_exponent_eq",
+    "AGamow.gamow_leading_exponent_limit",
+    "AGamow.gamow_action_pos"
+  ],
+  "self_check": {
+    "axioms_observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "command_en": "lake build compiles all modules; lake env lean Audit.lean runs the #print axioms audit on each main theorem.",
+    "command_zh": "lake build 编译全部模块；lake env lean Audit.lean 对各主定理执行 #print axioms 公理审计。",
+    "commands": [
+      "lake build",
+      "lake env lean Audit.lean"
+    ],
+    "log_file": "selfcheck.log",
+    "status": "passed"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "78faa1825cbfff5873e5f4ac2f7d5b3dacee7be3fe86b7fc2caedca3408cdfcf",
+  "theory_no": "TH-000269",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
