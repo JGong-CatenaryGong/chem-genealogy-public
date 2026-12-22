@@ -1,0 +1,169 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片显式给出 `z > 0`、`n_b > 0`、`ε > 0`，但对 `e`（元电荷，单位 C）、`T`（温度，单位 K）与 `k_B`（Boltzmann 常数）只给出物理名称和单位而未显式写 `>` 条件。首积分常数化简与带符号的 Grahame 根需要 `0 < e`、`0 < k_B`、`0 < T`。本工件将这些正性作为显式定理假设（`he`、`hkB`、`hT`）或打包结构字段（kernel `PhysicalConstants.eCharge_pos`、`PhysicalConstants.kB_pos` 与模型 `T_pos`）明确保留，不隐藏在结论无条件性中。",
+      "description_en": "The card states `z > 0`, `n_b > 0`, and `ε > 0` explicitly, but names `e` (elementary charge, in C), `T` (temperature, in K), and `k_B` (Boltzmann constant) with units only, without explicit `>` inequalities. Clearing denominators in the first integral and selecting the signed Grahame root use `0 < e`, `0 < k_B`, `0 < T`. This artifact keeps them as explicit theorem hypotheses (`he`, `hkB`, `hT`) or structure fields (kernel `PhysicalConstants.eCharge_pos`, `PhysicalConstants.kB_pos`, and model `T_pos`), rather than hiding them behind an unconditional conclusion.",
+      "affected_results": [
+        "GOUYCHAP.first_integral_of_pb",
+        "GOUYCHAP.surface_charge_eq_grahame",
+        "GOUYCHAP.deriv_neg_of_surface_pos",
+        "GOUYCHAP.deriv_pos_of_surface_neg",
+        "GOUYCHAP.GouyChapmanModel",
+        "GOUYCHAP.GouyChapmanModel.first_integral",
+        "GOUYCHAP.GouyChapmanModel.surface_charge"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "卡片写出 `ψ(0) = ψ₀`、`ψ, ψ' → 0`（`x → ∞`）与二阶导数方程 `ψ''(x)`，但未指定函数空间与可微性正则类。本工件将 `ψ` 表示为 `ψ : ℝ → ℝ`，假设 `DifferentiableOn ℝ ψ (Set.Ici 0)` 与 `DifferentiableOn ℝ (deriv ψ) (Set.Ici 0)`，并在表面点 `0` 额外假设 `DifferentiableAt ℝ ψ 0`，使 `deriv ψ 0` 确为真实双侧导数（从而等于右导数 `ψ'(0)`）；PB 方程施加在电解质内部 `Set.Ioi 0`（`x > 0`），首积分在 `x = 0` 的值由右连续性延拓得到；`x → ∞` 用 `Filter.Tendsto ... Filter.atTop (nhds 0)` 形式化。这些正则性均作为显式假设保留。",
+      "description_en": "The card writes `ψ(0) = ψ₀`, `ψ, ψ' → 0` (`x → ∞`), and the second-derivative equation `ψ''(x)` without specifying a function space or regularity class. This artifact represents `ψ` as `ψ : ℝ → ℝ` with `DifferentiableOn ℝ ψ (Set.Ici 0)` and `DifferentiableOn ℝ (deriv ψ) (Set.Ici 0)`, and additionally assumes `DifferentiableAt ℝ ψ 0` at the surface point `0` so that `deriv ψ 0` is the genuine two-sided derivative (equal to the right-hand surface slope `ψ'(0)`). The PB equation is imposed on the electrolyte interior `Set.Ioi 0` (`x > 0`); the value of the first integral at `x = 0` is obtained by right-continuity, and `x → ∞` is formalized as `Filter.Tendsto ... Filter.atTop (nhds 0)`. All regularity assumptions are kept explicit.",
+      "affected_results": [
+        "GOUYCHAP.first_integral_of_pb",
+        "GOUYCHAP.surface_charge_eq_grahame",
+        "GOUYCHAP.surfaceChargeDensity",
+        "GOUYCHAP.GouyChapmanModel",
+        "GOUYCHAP.GouyChapmanModel.first_integral",
+        "GOUYCHAP.GouyChapmanModel.surface_charge"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "卡片在描述中说明 Gouy–Chapman 理论结合 Poisson 静电学与带电平面界面附近的平衡 Boltzmann 离子分布，并在正文中直接给出非线性 PB 方程，但未显式写出单种离子数密度公式。为刻画这一结合关系，本工件以局部 provisional 定义写出 `n_±(x) = n_b exp(∓ z e ψ(x)/(k_B T))` 与扩散层空间电荷密度 `ρ(x) = z e (n_+(x) - n_-(x))`（阴离子带负电荷，价数 `-z`），并证明 `spaceChargeDensity_eq` 与 `poisson_eq_iff_pb_eq`（`-ε ψ'' = ρ` 逐点等价于卡片的 PB 方程）。这些显式离子密度公式仅用于上述桥接恒等式，不构成首积分或 Grahame 主定理的额外假设。",
+      "description_en": "The card's description says Gouy–Chapman theory combines Poisson electrostatics with equilibrium Boltzmann ion distributions near a charged planar interface, and gives the nonlinear PB equation directly in the statement without writing per-species number densities explicitly. To formalize this combination, this artifact defines locally (provisional) `n_±(x) = n_b exp(∓ z e ψ(x)/(k_B T))` and diffuse space charge density `ρ(x) = z e (n_+(x) - n_-(x))` (anion charge number `-z`), and proves `spaceChargeDensity_eq` and `poisson_eq_iff_pb_eq` (`-ε ψ'' = ρ` pointwise equivalent to the card's PB equation). These explicit ion-density formulas appear only in those bridge identities and are not extra assumptions of the first-integral or Grahame main theorems.",
+      "affected_results": [
+        "GOUYCHAP.boltzmannCationDensity",
+        "GOUYCHAP.boltzmannAnionDensity",
+        "GOUYCHAP.spaceChargeDensity",
+        "GOUYCHAP.spaceChargeDensity_eq",
+        "GOUYCHAP.poisson_eq_iff_pb_eq"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "表面电荷符号约定与参考电位零点：卡片指定 `σ_s = -ε ψ'(0)`（单位 `C m^-2`）与扩散层电荷平衡，远场 `ψ → 0` 给出体相参考零点。特别地，仅由平方形式的首积分只能推出 `σ_s = ± √(8 ε n_b k_B T) sinh(...)`；本工件不额外假设 `ψ₀` 的符号或 `ψ'(0)` 的符号，而是从 PB 方程与远场条件证明 `deriv_neg_of_surface_pos` 和 `deriv_pos_of_surface_neg` 来选定正确的带符号分支。",
+      "description_en": "Surface charge sign convention and reference potential zero: the card specifies `σ_s = -ε ψ'(0)` (in `C m^-2`) balancing the diffuse layer, with bulk reference zero from `ψ → 0`. In particular, the squared first integral alone yields only `σ_s = ± √(8 ε n_b k_B T) sinh(...)`. This artifact assumes neither a sign on `ψ₀` nor a sign on `ψ'(0)`, and instead proves `deriv_neg_of_surface_pos` and `deriv_pos_of_surface_neg` from the PB equation and far-field conditions to select the correct signed branch.",
+      "affected_results": [
+        "GOUYCHAP.siUnitsConvention",
+        "GOUYCHAP.surfaceChargeDensity",
+        "GOUYCHAP.surface_charge_eq_grahame",
+        "GOUYCHAP.GouyChapmanModel.surface_charge"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "applicability",
+      "description_zh": "适用范围与排除项边界：结论仅在平衡、平面几何、介电常数恒定、理想 Boltzmann 点离子与半无限对称 `z:z` 电解质的点电荷连续介质模型内成立，且 `x` 的定义域按半空间 `x ≥ 0`（界面 `x = 0`、电解质 `x > 0`）理解。工件不形式化、不主张有限离子尺寸、特异吸附、Stern 层结构、活度修正、溶剂有序化或曲率效应，也不把 Grahame 关系当作无条件的经验电荷定律。",
+      "description_en": "Applicability boundary and non-claims: the relation holds only within the point-ion continuum model of equilibrium, planar geometry, constant permittivity, ideal Boltzmann point ions, and a semi-infinite symmetric `z:z` electrolyte, with `x` understood on the half-space `x ≥ 0` (interface `x = 0`, electrolyte `x > 0`). The artifact does not formalize or assert finite ion size, specific adsorption, Stern-layer structure, activity corrections, solvent ordering, or curvature effects, and does not treat the Grahame relation as an unrestricted empirical charge law.",
+      "affected_results": [
+        "GOUYCHAP.GouyChapmanModel",
+        "GOUYCHAP.surface_charge_eq_grahame",
+        "GOUYCHAP.GouyChapmanModel.surface_charge"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "GOUYCHAP.surface_charge_eq_grahame",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "正参数假设：`hz : 0 < z`、`he : 0 < e`、`hnb : 0 < n_b`、`hε : 0 < ε`、`hT : 0 < T`、`hkB : 0 < kB`（其中 `z`、`n_b`、`ε` 的正性卡片显式给出，`e`、`k_B`、`T` 的正性见 `premise_gaps`）。",
+      "电位正则性：`hψ_diff : DifferentiableOn ℝ ψ (Set.Ici 0)`、`hdψ_diff : DifferentiableOn ℝ (deriv ψ) (Set.Ici 0)` 与 `_hdiff0 : DifferentiableAt ℝ ψ 0`（保证 `deriv ψ 0` 为真实表面导数 `ψ'(0)`）。",
+      "非线性 PB 模型在电解质内部 `x > 0` 成立：`hPB : ∀ x ∈ Set.Ioi (0 : ℝ), deriv (deriv ψ) x = poissonBoltzmannRHS z e n_b ε T kB (ψ x)`。",
+      "表面电位条件 `hψ0 : ψ 0 = ψ₀`，以及远场条件 `hψ_inf : Filter.Tendsto ψ Filter.atTop (nhds 0)`、`hdψ_inf : Filter.Tendsto (deriv ψ) Filter.atTop (nhds 0)`。",
+      "表面电荷密度与右端分别采用卡片给定的定义 `surfaceChargeDensity ε ψ = -ε * deriv ψ 0` 与 `grahameRHS z e n_b ε T kB ψ₀ = Real.sqrt (8 * ε * n_b * kB * T) * Real.sinh (z * e * ψ₀ / (2 * kB * T))`。"
+    ],
+    "assumptions_en": [
+      "Positive parameters: `hz : 0 < z`, `he : 0 < e`, `hnb : 0 < n_b`, `hε : 0 < ε`, `hT : 0 < T`, `hkB : 0 < kB` (positivity of `z`, `n_b`, `ε` is explicit on the card; positivity of `e`, `k_B`, `T` is documented in `premise_gaps`).",
+      "Regularity of the potential: `hψ_diff : DifferentiableOn ℝ ψ (Set.Ici 0)`, `hdψ_diff : DifferentiableOn ℝ (deriv ψ) (Set.Ici 0)`, and `_hdiff0 : DifferentiableAt ℝ ψ 0` (so `deriv ψ 0` is the genuine surface derivative `ψ'(0)`).",
+      "The nonlinear PB model holds inside the electrolyte at `x > 0`: `hPB : ∀ x ∈ Set.Ioi (0 : ℝ), deriv (deriv ψ) x = poissonBoltzmannRHS z e n_b ε T kB (ψ x)`.",
+      "Surface potential condition `hψ0 : ψ 0 = ψ₀` and far-field conditions `hψ_inf : Filter.Tendsto ψ Filter.atTop (nhds 0)` and `hdψ_inf : Filter.Tendsto (deriv ψ) Filter.atTop (nhds 0)`.",
+      "Surface charge density and right-hand side use the card's definitions `surfaceChargeDensity ε ψ = -ε * deriv ψ 0` and `grahameRHS z e n_b ε T kB ψ₀ = Real.sqrt (8 * ε * n_b * kB * T) * Real.sinh (z * e * ψ₀ / (2 * kB * T))`."
+    ],
+    "summary_zh": "在半无限对称 `z:z` 电解质（界面 `x = 0`、电解质 `x > 0`）的非线性 Gouy–Chapman 模型中，若 `z, e, n_b, ε, T, k_B` 均为正、`ψ` 满足所需可微性正则性、PB 方程、`ψ(0) = ψ₀` 以及远场 `ψ, ψ' → 0`，则在卡片符号约定 `σ_s = -ε ψ'(0)` 下精确成立 `σ_s = √(8 ε n_b k_B T) sinh(z e ψ₀/(2 k_B T))`。证明首先利用能量守恒和远场极限导出首积分 `[ψ'(x)]² = (8 n_b k_B T/ε) sinh²(z e ψ(x)/(2 k_B T))`（`x ≥ 0`），再从 PB 方程与远场条件证明表面梯度符号定律 `ψ₀ > 0 ⇒ ψ'(0) < 0` 与 `ψ₀ < 0 ⇒ ψ'(0) > 0`，从而唯一确定平方根分支。主定理 `surface_charge_eq_grahame` 不依赖打包结构体，所有前提均为签名中的显式假设；打包模型 `GouyChapmanModel` 上的解包定理为 `GouyChapmanModel.surface_charge`。",
+    "summary_en": "In the nonlinear Gouy–Chapman model for a semi-infinite symmetric `z:z` electrolyte (interface at `x = 0`, electrolyte at `x > 0`), if `z, e, n_b, ε, T, k_B` are positive, `ψ` satisfies the required differentiability regularity, the PB equation, `ψ(0) = ψ₀`, and far-field conditions `ψ, ψ' → 0`, then under the card's sign convention `σ_s = -ε ψ'(0)` the exact relation `σ_s = √(8 ε n_b k_B T) sinh(z e ψ₀/(2 k_B T))` holds. The proof first derives the first integral `[ψ'(x)]² = (8 n_b k_B T/ε) sinh²(z e ψ(x)/(2 k_B T))` for `x ≥ 0` via energy conservation and far-field limits, then proves the surface-slope sign laws `ψ₀ > 0 ⇒ ψ'(0) < 0` and `ψ₀ < 0 ⇒ ψ'(0) > 0` from the PB equation and far-field conditions to select the square-root branch uniquely. The primary theorem `surface_charge_eq_grahame` does not depend on a structure wrapper (all premises are explicit in its signature); its unpacking counterpart on the bundled `GouyChapmanModel` is `GouyChapmanModel.surface_charge`.",
+    "proof_type_zh": "能量守恒常数化（`IsOpen.is_const_of_deriv_eq_zero`）+ 极限唯一性（`tendsto_nhds_unique`）+ 右连续延拓至 `x = 0` + 首积分平方与表面梯度符号分析（首离集下确界、区间单调性与中值定理）",
+    "proof_type_en": "Conserved energy constancy (`IsOpen.is_const_of_deriv_eq_zero`) + uniqueness of limits (`tendsto_nhds_unique`) + extension to `x = 0` by right-continuity + squared first integral combined with surface-slope sign analysis (infimum of first-exit sets, monotonicity on intervals, and the mean value theorem)"
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对于位于$x=0$的平面界面及$x>0$的半无限对称$z:z$电解质，令$\\psi(x)$为静电势，单位为$\\mathrm{V}$，并满足$\\psi(0)=\\psi_0$以及$x\\to\\infty$时$\\psi,\\psi'\\to0$。",
+      "card_statement_en": "For a planar interface at $x=0$ and a semi-infinite symmetric $z:z$ electrolyte at $x>0$, let $\\psi(x)$ be electrostatic potential in $\\mathrm{V}$, with $\\psi(0)=\\psi_0$ and $\\psi,\\psi'\\to0$ as $x\\to\\infty$.",
+      "lean_declaration": "GOUYCHAP.GouyChapmanModel",
+      "mapping_zh": "平面界面 `x = 0`、电解质 `x > 0` 用半直线 `Set.Ici 0` 正则性与 `Set.Ioi 0` 上的 PB 方程字段表示；表面电位 `ψ(0) = ψ₀` 对应字段 `surface_eq : ψ 0 = ψ₀`；`x → ∞` 时 `ψ, ψ' → 0` 对应 `tendsto_potential` 与 `tendsto_deriv`（`Filter.Tendsto` 沿 `Filter.atTop` 到 `nhds 0`）。同一条款中 `z > 0`、`n_b > 0`、`ε > 0` 与显式定理 `surface_charge_eq_grahame` 中的 `hz`、`hnb`、`hε` 一一对应；电位 `V`、表面电荷 `C m^-2` 等单位记录在 `siUnitsConvention`。",
+      "mapping_en": "The planar interface at `x = 0` and electrolyte at `x > 0` are represented by regularity on `Set.Ici 0` and PB fields on `Set.Ioi 0`; surface potential `ψ(0) = ψ₀` corresponds to `surface_eq : ψ 0 = ψ₀`; `ψ, ψ' → 0` as `x → ∞` correspond to `tendsto_potential` and `tendsto_deriv` (`Filter.Tendsto` along `Filter.atTop` to `nhds 0`). Positivities `z > 0`, `n_b > 0`, `ε > 0` in the next clause match `z_pos`, `n_b_pos`, `ε_pos` (and `hz`, `hnb`, `hε` in `surface_charge_eq_grahame`); units `V` and `C m^-2` are recorded in `siUnitsConvention`."
+    },
+    {
+      "card_statement_zh": "令$z>0$为无量纲价数绝对值，$e$为元电荷，单位为$\\mathrm{C}$，$n_b>0$为每种离子的体相数密度，单位为$\\mathrm{m^{-3}}$，$\\varepsilon>0$为绝对介电常数，单位为$\\mathrm{F\\,m^{-1}}$，$T$为温度，单位为$\\mathrm{K}$，$k_B$为Boltzmann常数，单位为$\\mathrm{J\\,K^{-1}}$。",
+      "card_statement_en": "Let $z>0$ be dimensionless valence magnitude, $e$ elementary charge in $\\mathrm{C}$, $n_b>0$ bulk number density of each ionic species in $\\mathrm{m^{-3}}$, $\\varepsilon>0$ absolute permittivity in $\\mathrm{F\\,m^{-1}}$, $T$ temperature in $\\mathrm{K}$ and $k_B$ Boltzmann's constant in $\\mathrm{J\\,K^{-1}}$.",
+      "lean_declaration": "GOUYCHAP.GouyChapmanModel",
+      "mapping_zh": "参数 `z`、`e`、`n_b`、`ε`、`T`、`k_B` 分别为结构的实数参数（`z`、`n_b`、`ε`、`T` 带显式正性字段 `z_pos`、`n_b_pos`、`ε_pos`、`T_pos`）；`e` 与 `k_B` 复用 kernel `ChemLean.Kernel.PhysicalConstants` 的 `eCharge` 与 `kB`（正性由 kernel 字段 `eCharge_pos`、`kB_pos` 给出），对应 `interface.model_parameters` 中的类型与单位约束。",
+      "mapping_en": "Parameters `z`, `e`, `n_b`, `ε`, `T`, `k_B` are real parameters of the structure (`z`, `n_b`, `ε`, `T` with explicit positivity fields `z_pos`, `n_b_pos`, `ε_pos`, `T_pos`); `e` and `k_B` reuse `eCharge` and `kB` from the kernel `ChemLean.Kernel.PhysicalConstants` (positivity supplied by kernel fields `eCharge_pos` and `kB_pos`), with types and unit constraints listed in `interface.model_parameters`."
+    },
+    {
+      "card_statement_zh": "非线性Poisson–Boltzmann模型为$\\psi''(x)=\\frac{2zen_b}{\\varepsilon}\\sinh\\!\\left(\\frac{ze\\psi(x)}{k_BT}\\right)$。",
+      "card_statement_en": "The nonlinear Poisson–Boltzmann model is $\\psi''(x)=\\frac{2zen_b}{\\varepsilon}\\sinh\\!\\left(\\frac{ze\\psi(x)}{k_BT}\\right)$.",
+      "lean_declaration": "GOUYCHAP.poisson_eq_iff_pb_eq",
+      "mapping_zh": "PB 方程右端由 `poissonBoltzmannRHS z e n_b ε T kB (ψ x)` 精确编码为 `(2 * z * e * n_b / ε) * Real.sinh (z * e * ψ x / (kB * T))`，主定理与首积分的 `hPB` 假设写为 `deriv (deriv ψ) x = poissonBoltzmannRHS ...`（在 `x ∈ Set.Ioi 0` 即 `x > 0` 上）。辅助桥接定理 `poisson_eq_iff_pb_eq` 进一步证明：由局部定义的 Boltzmann 数密度 `n_±` 与 `spaceChargeDensity` 给出的 Poisson 方程 `-ε ψ'' = ρ` 逐点等价于该 PB 方程（体现卡片中 Poisson 静电学与 Boltzmann 分布的结合）。",
+      "mapping_en": "The PB right-hand side is encoded by `poissonBoltzmannRHS z e n_b ε T kB (ψ x)` as `(2 * z * e * n_b / ε) * Real.sinh (z * e * ψ x / (kB * T))`, and the `hPB` hypothesis of the main and first-integral theorems reads `deriv (deriv ψ) x = poissonBoltzmannRHS ...` on `x ∈ Set.Ioi 0` (`x > 0`). The auxiliary bridge theorem `poisson_eq_iff_pb_eq` further proves that Poisson's equation `-ε ψ'' = ρ` with locally defined Boltzmann densities `n_±` and `spaceChargeDensity` is pointwise equivalent to this PB equation, formalizing the card's combination of Poisson electrostatics and Boltzmann distributions."
+    },
+    {
+      "card_statement_zh": "利用无穷远条件得到首积分$[\\psi'(x)]^2=\\frac{8n_bk_BT}{\\varepsilon}\\sinh^2\\!\\left(\\frac{ze\\psi(x)}{2k_BT}\\right)$。",
+      "card_statement_en": "Using the far-field conditions gives the first integral $[\\psi'(x)]^2=\\frac{8n_bk_BT}{\\varepsilon}\\sinh^2\\!\\left(\\frac{ze\\psi(x)}{2k_BT}\\right)$.",
+      "lean_declaration": "GOUYCHAP.first_integral_of_pb",
+      "mapping_zh": "`first_integral_of_pb` 假设 `0 < ε`、`0 < kB`、`0 < T`、`ψ` 与 `deriv ψ` 在 `Set.Ici 0` 上可微、`hPB` 与两个远场极限 `hψ_inf`、`hdψ_inf`，对任意 `x ∈ Set.Ici (0 : ℝ)` 证明 `(deriv ψ x) ^ 2 = firstIntegralRHS z e n_b ε T kB (ψ x)`；`firstIntegralRHS` 展开即为 `(8 * n_b * kB * T / ε) * (Real.sinh (z * e * ψ / (2 * kB * T)))^2`，与卡片首积分逐符号一致。",
+      "mapping_en": "`first_integral_of_pb` assumes `0 < ε`, `0 < kB`, `0 < T`, differentiability of `ψ` and `deriv ψ` on `Set.Ici 0`, `hPB`, and the far-field limits `hψ_inf`, `hdψ_inf`, and proves for every `x ∈ Set.Ici (0 : ℝ)` that `(deriv ψ x) ^ 2 = firstIntegralRHS z e n_b ε T kB (ψ x)`; unfolding `firstIntegralRHS` gives `(8 * n_b * kB * T / ε) * (Real.sinh (z * e * ψ / (2 * kB * T)))^2`, symbol-for-symbol the card's first integral."
+    },
+    {
+      "card_statement_zh": "采用表面电荷密度$\\sigma_s=-\\varepsilon\\psi'(0)$（单位为$\\mathrm{C\\,m^{-2}}$）与扩散层电荷平衡的符号约定，可得$\\sigma_s=\\sqrt{8\\varepsilon n_bk_BT}\\sinh\\!\\left(\\frac{ze\\psi_0}{2k_BT}\\right)$。",
+      "card_statement_en": "With the sign convention that surface charge density $\\sigma_s=-\\varepsilon\\psi'(0)$ in $\\mathrm{C\\,m^{-2}}$ balances the diffuse layer, it follows that $\\sigma_s=\\sqrt{8\\varepsilon n_bk_BT}\\sinh\\!\\left(\\frac{ze\\psi_0}{2k_BT}\\right)$.",
+      "lean_declaration": "GOUYCHAP.surface_charge_eq_grahame",
+      "mapping_zh": "表面电荷密度定义 `surfaceChargeDensity ε ψ := -ε * deriv ψ 0` 对应 `σ_s = -ε ψ'(0)`；Grahame 右端定义 `grahameRHS z e n_b ε T kB ψ₀ := Real.sqrt (8 * ε * n_b * kB * T) * Real.sinh (z * e * ψ₀ / (2 * kB * T))` 对应 `√(8 ε n_b k_B T) sinh(ze ψ₀/(2 k_B T))`。主定理 `surface_charge_eq_grahame` 证明二者在 `ψ 0 = ψ₀` 与上述显式假设下严格相等（原始未展开形式另由 `grahame_charge_formula` 给出：` -ε * deriv ψ 0 = Real.sqrt (...) * Real.sinh (...)`），打包模型版本为 `GouyChapmanModel.surface_charge`。",
+      "mapping_en": "The definition `surfaceChargeDensity ε ψ := -ε * deriv ψ 0` matches `σ_s = -ε ψ'(0)`; `grahameRHS z e n_b ε T kB ψ₀ := Real.sqrt (8 * ε * n_b * kB * T) * Real.sinh (z * e * ψ₀ / (2 * kB * T))` matches `√(8 ε n_b k_B T) sinh(ze ψ₀/(2 k_B T))`. The main theorem `surface_charge_eq_grahame` proves strict equality of the two under `ψ 0 = ψ₀` and the explicit hypotheses (the raw unfolded equation is also stated in `grahame_charge_formula`: `-ε * deriv ψ 0 = Real.sqrt (...) * Real.sinh (...)`), and the bundled-model version is `GouyChapmanModel.surface_charge`."
+    },
+    {
+      "card_statement_zh": "该结论假设平衡、平面几何、介电常数恒定、理想Boltzmann点离子及半无限对称电解质。它不包括有限离子尺寸、特异吸附、Stern层结构、活度修正、溶剂有序化和曲率，不是无条件的经验电荷定律。",
+      "card_statement_en": "This assumes equilibrium, planar geometry, constant permittivity, ideal Boltzmann point ions and a semi-infinite symmetric electrolyte. It excludes finite ion size, specific adsorption, Stern-layer structure, activity corrections, solvent ordering and curvature, and is not an unrestricted empirical charge law.",
+      "lean_declaration": "GOUYCHAP.GouyChapmanModel",
+      "mapping_zh": "模型的适用边界与假设（平衡、平面几何、介电常数恒定、理想 Boltzmann 点离子、半无限对称 `z:z` 电解质）体现在模型参数与方程的定义域限制中；被排除的效应（有限离子尺寸、特异吸附、Stern 层、活度修正、溶剂有序化、曲率）不作为本工件的假设或结论出现，工件不声称无条件的经验电荷定律（详见 `limitations_zh` / `limitations_en` 与 `premise_gaps` 中 `applicability` 项）。",
+      "mapping_en": "The applicability scope and assumptions (equilibrium, planar geometry, constant permittivity, ideal Boltzmann point ions, semi-infinite symmetric `z:z` electrolyte) are reflected in the domain and parameters of the model definitions and equations; excluded effects (finite ion size, specific adsorption, Stern layer, activity corrections, solvent ordering, curvature) appear neither as hypotheses nor as conclusions, and no unrestricted empirical charge law is asserted (see `limitations_zh` / `limitations_en` and the `applicability` item in `premise_gaps`)."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "GOUYCHAP.witness_main_theorem_nontrivial",
+      "kind": "concrete_model",
+      "detail_zh": "在 `z = 1, e = 1, n_b = 1/2, ε = 1, T = 1, k_B = 1` 下，解析剖面 `witnessPsi(x) = 2(log(1 + w(x)) - log(1 - w(x)))`（`w(x) = e^{-x}/2`）被证明满足 `surface_charge_eq_grahame` 的全部显式假设（可微性、PB 方程 `ψ'' = sinh ψ`、远场极限、`ψ(0) = 2 ln 3`），且定理结论两侧分别独立算得精确值 `8/3`，并同时证明 `witnessModel.sigmaS ≠ 0`。这直接证明主定理的前提集非空、结论非平凡（非零电荷）。",
+      "detail_en": "For `z = 1, e = 1, n_b = 1/2, ε = 1, T = 1, k_B = 1`, the analytic profile `witnessPsi(x) = 2(log(1 + w(x)) - log(1 - w(x)))` (`w(x) = e^{-x}/2`) is proved to satisfy every explicit hypothesis of `surface_charge_eq_grahame` (differentiability, PB equation `ψ'' = sinh ψ`, far-field limits, `ψ(0) = 2 ln 3`), and both sides of the conclusion are independently evaluated to the exact value `8/3`, together with `witnessModel.sigmaS ≠ 0`. This certifies that the main theorem's hypotheses are jointly satisfiable and its conclusion is nontrivial (nonzero surface charge)."
+    },
+    {
+      "check": "GOUYCHAP.witness_model_surface_charge",
+      "kind": "concrete_instance",
+      "detail_zh": "具体见证结构 `witnessModel : GouyChapmanModel` 的全部字段均用解析证明填充（非空模型实例），对其应用模型解包定理 `GouyChapmanModel.surface_charge` 得到非定义展开的数值等式 `witnessModel.sigmaS = 8/3`。",
+      "detail_en": "Every field of the concrete witness structure `witnessModel : GouyChapmanModel` is filled with an analytic proof (a nonempty model instance), and applying the model unpacking theorem `GouyChapmanModel.surface_charge` yields the non-definitional numerical identity `witnessModel.sigmaS = 8/3`."
+    },
+    {
+      "check": "GOUYCHAP.witness_surface_potential_pos",
+      "kind": "nondegeneracy",
+      "detail_zh": "证明见证模型的表面电位严格为正：`0 < witnessModel.ψ₀`，其中 `witnessModel.ψ₀ = witnessPsi 0 = 2 * Real.log 3`（由 `Real.log_pos` 对 `1 < 3` 推出）。因此非平凡性检查不依赖于 `ψ₀ = 0` 的平凡零电荷情形。",
+      "detail_en": "Proves the witness model's surface potential is strictly positive: `0 < witnessModel.ψ₀`, where `witnessModel.ψ₀ = witnessPsi 0 = 2 * Real.log 3` (via `Real.log_pos` applied to `1 < 3`). Hence the nontriviality check does not rely on the degenerate `ψ₀ = 0` zero-charge case."
+    },
+    {
+      "check": "GOUYCHAP.witness_slope_neg",
+      "kind": "concrete_instance",
+      "detail_zh": "由解析导数公式独立计算并证明表面电场非零且为负：`deriv witnessPsi 0 = -8/3 < 0`（`witnessPsi_deriv_zero` 与 `norm_num`），与 `ψ₀ > 0` 时的符号定律一致，并由主定理给出 `σ_s = -ε ψ'(0) = 8/3`。",
+      "detail_en": "Independently computes from the analytic derivative formula and proves that the surface electric field is nonzero and negative: `deriv witnessPsi 0 = -8/3 < 0` (via `witnessPsi_deriv_zero` and `norm_num`), matching the sign law for `ψ₀ > 0` and yielding `σ_s = -ε ψ'(0) = 8/3` via the main theorem."
+    }
+  ],
+  "kernel_gaps": [],
+  "definition_decisions_zh": "本工件同时提供两套等价使用方式：（1）显式参数与显式假设的主定理 `first_integral_of_pb` 与 `surface_charge_eq_grahame`（`primary_declaration` 为后者），所有数学前提直接出现在定理签名中，方便关系分析直接匹配而不必解包结构体；（2）打包结构 `GouyChapmanModel` 及其解包定理 `GouyChapmanModel.first_integral`、`GouyChapmanModel.surface_charge`，其中 `e` 与 `k_B` 复用共享 kernel 的 `ChemLean.Kernel.PhysicalConstants`（`eCharge`、`kB` 及其正性字段），单位与参考态约定复用 kernel 的 `QuantityConvention`。所有 `z` 价数符号在 PB 方程中写为 `2 * z * e * n_b / ε`（与卡片 `2zen_b/ε` 中 `z` 为正值的价数绝对值一致；参数约束 `0 < z`），扩散层空间电荷密度写为 `z * e * (n_+ - n_-)` 以反映阳离子 `+z`、阴离子 `-z` 的带电量。为避免平方首积分带来的 `±` 分支歧义，带符号表面电荷公式通过证明表面梯度符号定律（而非添加未声明的单调性前提）得到。",
+  "definition_decisions_en": "This artifact offers two equivalent ways to use the theory: (1) explicit-parameter main theorems `first_integral_of_pb` and `surface_charge_eq_grahame` (`primary_declaration` is the latter), with all mathematical premises explicit in the theorem signatures so relation analysis can match them directly without unpacking a structure; and (2) the bundled structure `GouyChapmanModel` with unpacking theorems `GouyChapmanModel.first_integral` and `GouyChapmanModel.surface_charge`, where `e` and `k_B` reuse the shared kernel `ChemLean.Kernel.PhysicalConstants` (`eCharge`, `kB`, and positivity fields) and unit/reference conventions reuse the kernel `QuantityConvention`. Valence factors in the PB equation are written `2 * z * e * n_b / ε` (matching `2zen_b/ε` on the card with `z` the positive valence magnitude, `0 < z`), and diffuse space charge density is written `z * e * (n_+ - n_-)` to reflect cation charge `+z` and anion charge `-z`. To avoid the `±` branch ambiguity of the squared first integral, the signed surface-charge formula is obtained by proving surface-slope sign laws rather than assuming an undeclared monotonicity premise.",
+  "units_conventions_zh": "全部采用 SI 单位：电位 `ψ` 与表面电位 `ψ₀` 单位为 `V`，元电荷 `e` 单位为 `C`，体相数密度 `n_b` 单位为 `m^-3`，绝对介电常数 `ε` 单位为 `F m^-1`，温度 `T` 单位为 `K`，Boltzmann 常数 `k_B` 单位为 `J K^-1`，价数 `z` 无量纲。参考电位零点取体相 `ψ(∞) = 0`（与 `Filter.Tendsto ψ atTop (nhds 0)` 对应）。表面电荷密度采用卡片指定的符号约定 `σ_s = -ε ψ'(0)`（单位 `C m^-2`），与扩散层电荷平衡：正表面电位对应正表面电荷（辅助定理 `surface_charge_pos_iff` 证明 `0 < σ_s ↔ 0 < ψ₀`）。单位与参考态约定通过 kernel 结构 `ChemLean.Kernel.QuantityConvention`（`siUnitsConvention`）记录。",
+  "units_conventions_en": "All quantities use SI units: potential `ψ` and surface potential `ψ₀` in `V`, elementary charge `e` in `C`, bulk number density `n_b` in `m^-3`, absolute permittivity `ε` in `F m^-1`, temperature `T` in `K`, Boltzmann constant `k_B` in `J K^-1`, and dimensionless valence `z`. The potential reference zero is the bulk reference `ψ(∞) = 0` (corresponding to `Filter.Tendsto ψ atTop (nhds 0)`). Surface charge density follows the card's sign convention `σ_s = -ε ψ'(0)` (in `C m^-2`) balancing the diffuse layer: positive surface potential yields positive surface charge (`surface_charge_pos_iff` proves `0 < σ_s ↔ 0 < ψ₀`). Units and reference conventions are recorded via the kernel structure `ChemLean.Kernel.QuantityConvention` (`siUnitsConvention`).",
+  "limitations_zh": "本工件只在理论卡给定的点电荷连续介质模型内形式化非线性 PB 方程的首积分、表面电荷符号约定与 Gouy–Chapman/Grahame 非线性表面电荷–电位关系，以及相关代数与分析推论。它不形式化有限离子尺寸、特异吸附、Stern 层结构、活度修正、溶剂有序化或界面曲率效应，也不证明 Grahame 关系在这些扩展模型中成立；亦不将关系分析中的结构接口包装当作理论等价证明（`formalization_kind` 为 `substantive`，主定理证明为非平凡解析推导）。",
+  "limitations_en": "This artifact formalizes only the first integral of the nonlinear PB equation, the surface-charge sign convention, and the Gouy–Chapman/Grahame nonlinear surface-charge–potential relation (plus related algebraic and analytic corollaries) within the point-ion continuum model stated on the card. It does not formalize finite ion size, specific adsorption, Stern-layer structure, activity corrections, solvent ordering, or curvature effects, and does not prove the Grahame relation under those extended models; nor does it treat structure interfaces in relation analysis as proofs of theory equivalence (`formalization_kind` is `substantive`, and the main theorems have substantive analytic proofs)."
+}
