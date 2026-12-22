@@ -1,0 +1,168 @@
+{
+  "premise_gaps": [
+    {
+      "category": "definition",
+      "description_zh": "卡片把单 Slater 行列式的一阶约化密度矩阵写成占据自旋轨道的外积和。本工件直接将该占据轨道和作为 `DeterminantData.gamma` 的定义，并证明其厄米性、对角密度、正值性与密度算符幂等性；没有构造 N 电子 Slater 行列式波函数，也没有实现对其余 N−1 个坐标的偏迹/积分来推导该公式。因此主结果以卡片给出的轨道和公式与 N 电子 1-RDM 的等同为条件。",
+      "description_en": "The card states the single-determinant first-order reduced density matrix as the occupied-orbital outer-product sum. This artifact takes that orbital sum directly as the definition of `DeterminantData.gamma` and proves its Hermiticity, diagonal-density identity, positivity, and density-operator idempotency, but it neither constructs the N-electron Slater determinant wavefunction nor implements the partial trace/integration over the remaining N−1 coordinates that derives the formula. The main results are therefore conditional on the card's identification of the orbital-sum expression with the N-electron 1-RDM.",
+      "affected_results": [
+        "SDRDM1.firstOrderReducedDensityMatrix_main",
+        "SDRDM1.gamma_psd",
+        "SDRDM1.gamma_diag_eq_density",
+        "SDRDM1.densityOperator_idempotent"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "convention",
+      "description_zh": "卡片未固定数值单位或能量参考态。`quantityConvention` 以文本记录符号约定；若坐标以 bohr 计则核与密度量纲为 bohr⁻³；不赋予能量数值或参考态。",
+      "description_en": "The card fixes neither a numerical unit nor an energy reference state. `quantityConvention` records a symbolic convention as text; if coordinates are in bohr, the kernel and density have dimension bohr⁻³; no numerical energy or reference state is assigned.",
+      "affected_results": [
+        "SDRDM1.quantityConvention",
+        "SDRDM1.DeterminantData.density"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "SDRDM1.firstOrderReducedDensityMatrix_main",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`D : SDRDM1.DeterminantData 𝕜 H X N` 提供 `N` 个正交归一占据自旋轨道和线性坐标评价泛函。",
+      "`𝕜` 为 `RCLike` 域，覆盖实自旋轨道与复自旋轨道；`star` 分别为恒等与复共轭。",
+      "主定理显式假设 `0 < N`，对应卡片 `N = N_occ ≥ 1`。",
+      "`γ` 按卡片给出的占据轨道和定义；与 N 电子偏迹的等同来自卡片而非本工件的推导（见 G1）。",
+      "`m, x, c` 是任意有限二次型测试数据，不是附加物理假设。"
+    ],
+    "assumptions_en": [
+      "`D : SDRDM1.DeterminantData 𝕜 H X N` provides `N` orthonormal occupied spin orbitals and linear coordinate evaluation functionals.",
+      "`𝕜` is an `RCLike` field, covering real and complex spin orbitals; `star` is the identity or complex conjugation, respectively.",
+      "The main theorem explicitly assumes `0 < N`, matching the card's `N = N_occ ≥ 1`.",
+      "`γ` is defined by the card's occupied-orbital sum; its identification with the N-electron partial trace is taken from the card and is not derived in this artifact (see G1).",
+      "`m, x, c` are arbitrary finite quadratic-form test data, not additional physical assumptions."
+    ],
+    "summary_zh": "证明单 Slater 行列式一阶约化密度核的厄米性、对角元等于电子密度且非负、任意有限二次型的正值性，以及一粒子密度算符的幂等性、占据轨道的本征值为一、与所有占据轨道正交的方向被湮灭。二次型正值性通过有限和重排为 `∑ᵢ Aᵢ star(Aᵢ)` 实现，密度算符幂等性通过 rank-one 复合与占据轨道正交归一性实现，均非单纯定义展开。还给出实/复特化、自旋求和的对角恒等式和逐点函数模型桥。",
+    "summary_en": "Proves Hermiticity of the single-determinant first-order reduced density kernel, the identity of its diagonal with a nonnegative electron density, positivity of every finite quadratic form, and idempotency of the one-particle density operator, together with occupation one on occupied orbitals and annihilation of vectors orthogonal to all occupied orbitals. Quadratic-form positivity is proved by finite-sum reindexing to `∑ᵢ Aᵢ star(Aᵢ)`, and operator idempotency by rank-one composition and orbital orthonormality, neither being definitional unfolding. Real/complex specializations, the spin-summed diagonal identity, and a pointwise function-model bridge are also provided."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "对实自旋轨道，一阶约化密度矩阵为 `γ₁(r₁,r₁') = ∑ᵢ φᵢ(r₁') φᵢ(r₁)`。",
+      "card_statement_en": "For real spin orbitals the first-order reduced density matrix is `γ₁(r₁,r₁') = ∑ᵢ φᵢ(r₁') φᵢ(r₁)`.",
+      "lean_declaration": "SDRDM1.gamma_real",
+      "mapping_zh": "`gamma` 定义为 `∑ᵢ star(φᵢ(y)) φᵢ(x)`；在 `ℝ` 上 `star` 为恒等，`gamma_real` 将其化简为卡片中的实公式。",
+      "mapping_en": "`gamma` is defined as `∑ᵢ star(φᵢ(y)) φᵢ(x)`; on `ℝ`, `star` is the identity, and `gamma_real` reduces it to the card's real formula."
+    },
+    {
+      "card_statement_zh": "对复自旋轨道，相应的收缩为 `γ₁(r₁,r₁') = ∑ᵢ φᵢ*(r₁') φᵢ(r₁)`。",
+      "card_statement_en": "For complex spin orbitals the corresponding contraction is `γ₁(r₁,r₁') = ∑ᵢ φᵢ*(r₁') φᵢ(r₁)`.",
+      "lean_declaration": "SDRDM1.gamma_complex",
+      "mapping_zh": "`gamma` 中 `star` 在 `ℂ` 上就是复共轭；`gamma_complex` 明确给出该特化。",
+      "mapping_en": "In `gamma`, `star` on `ℂ` is complex conjugation; `gamma_complex` states this specialization explicitly."
+    },
+    {
+      "card_statement_zh": "它的对角元给出电子密度。",
+      "card_statement_en": "Its diagonal gives the electron density.",
+      "lean_declaration": "SDRDM1.gamma_diag_eq_density",
+      "mapping_zh": "`density` 定义为 `∑ᵢ ‖φᵢ(x)‖²`，`gamma_diag_eq_density` 证明对角元等于该密度的强制转换；`density_nonneg` 进一步证明非负。",
+      "mapping_en": "`density` is defined as `∑ᵢ ‖φᵢ(x)‖²`; `gamma_diag_eq_density` proves the diagonal equals the coercion of this density, and `density_nonneg` proves nonnegativity."
+    },
+    {
+      "card_statement_zh": "一阶约化密度矩阵只包含该行列式的单粒子信息。",
+      "card_statement_en": "The first-order reduced density matrix contains only the one-particle information of the determinant.",
+      "lean_declaration": "SDRDM1.gamma_psd",
+      "mapping_zh": "将该断言形式化为核的任意有限二次型非负（正核/Gram 性质），证明使用非平凡的有限和重排；`densityOperator_idempotent` 进一步表明对应算符是单粒子正交投影。",
+      "mapping_en": "The assertion is formalized as positivity of every finite quadratic form of the kernel (a positive/Gram kernel), proved by nontrivial finite-sum reindexing; `densityOperator_idempotent` further shows the associated operator is a one-particle orthogonal projection."
+    },
+    {
+      "card_statement_zh": "单个 Slater 行列式，占据自旋轨道正交归一，只有占据自旋轨道贡献。",
+      "card_statement_en": "A single Slater determinant with orthonormal occupied spin orbitals, with only occupied spin orbitals contributing.",
+      "lean_declaration": "SDRDM1.firstOrderReducedDensityMatrix_main",
+      "mapping_zh": "`DeterminantData` 用 `Fin N` 只索引占据轨道并携带 `orthonormal` 字段；主定理证明占据轨道是密度算符的本征值为一的固定方向，与所有占据轨道正交的方向被湮灭。",
+      "mapping_en": "`DeterminantData` uses `Fin N` to index only occupied orbitals and carries the `orthonormal` field; the main theorem proves occupied orbitals are fixed directions with eigenvalue one, and directions orthogonal to all occupied orbitals are annihilated."
+    },
+    {
+      "card_statement_zh": "若需要自旋求和的空间 1-RDM，则对自旋求和。",
+      "card_statement_en": "A spin-summed spatial 1-RDM is obtained by summing over spin.",
+      "lean_declaration": "SDRDM1.spinSummedGamma_diag_eq_density",
+      "mapping_zh": "`spinSummedGamma` 对 `S × Γ` 坐标按自旋指标求和（两个宗量取相同自旋）；该定理证明其对角元是各单自旋对角密度的和。",
+      "mapping_en": "`spinSummedGamma` sums over the spin index for `S × Γ` coordinates (same spin on both arguments); the theorem proves its diagonal is the sum of the single-spin diagonal densities."
+    },
+    {
+      "card_statement_zh": "`γ₁(r₁,r₁')` 是占据自旋轨道在两组位置宗量处的外积之和。",
+      "card_statement_en": "`γ₁(r₁,r₁')` is the sum over occupied spin orbitals of outer products of each spin orbital evaluated at the two position arguments.",
+      "lean_declaration": "SDRDM1.ofFunctions_gamma",
+      "mapping_zh": "`ofFunctions` 把任意逐点函数族实现为占据轨道数据，`ofFunctions_gamma` 证明其核正是卡片中的逐点占据轨道和。",
+      "mapping_en": "`ofFunctions` realizes an arbitrary family of pointwise functions as occupied-orbital data, and `ofFunctions_gamma` proves its kernel is exactly the card's pointwise occupied-orbital sum."
+    },
+    {
+      "card_statement_zh": "该 1-RDM 本身不能确定电子对关联。",
+      "card_statement_en": "The 1-RDM alone does not determine the electron-pair correlations.",
+      "lean_declaration": "SDRDM1.firstOrderReducedDensityMatrix_main",
+      "mapping_zh": "本工件不定义二阶约化密度矩阵或电子对关联，主定理也没有任何关于 `γ₂` 的结论；该非声称在 `limitations_zh` 中显式保留。",
+      "mapping_en": "The artifact defines no second-order reduced density matrix or electron-pair correlation, and the main theorem makes no claim about `γ₂`; this non-claim is retained explicitly in `limitations_en`."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "SDRDM1.nontrivial_witness",
+      "kind": "existence_witness",
+      "detail_zh": "`unitDeterminantComplex` 在 `H = ℂ`、`X = Unit`、`N = 1` 下给出 `γ()() = 1` 且 `density() = 1`，因此核与对角密度不是恒零，主恒等式并非空真。",
+      "detail_en": "`unitDeterminantComplex` over `H = ℂ`, `X = Unit`, `N = 1` gives `γ()() = 1` and `density() = 1`, so the kernel and diagonal density are not identically zero and the main identities are not vacuous."
+    },
+    {
+      "check": "SDRDM1.nontrivial_psd",
+      "kind": "strict_positivity_witness",
+      "detail_zh": "取 `c = 1`，二次型实部等于 `1 > 0`，说明 `gamma_psd` 的非负界在非平凡情形下可取严格正值。",
+      "detail_en": "With `c = 1`, the real part of the quadratic form equals `1 > 0`, showing that the nonnegativity bound of `gamma_psd` is attained strictly in a nontrivial case."
+    },
+    {
+      "check": "SDRDM1.gamma_psd_factor",
+      "kind": "nondefinitional_proof_step",
+      "detail_zh": "`gamma_psd` 依赖有限和重排引理 `gamma_psd_factor`，把四重和整理为 `∑ᵢ Aᵢ star(Aᵢ)`；该引理不是 `rfl` 或单纯定义展开。",
+      "detail_en": "`gamma_psd` relies on the finite-sum reindexing lemma `gamma_psd_factor`, which rearranges a fourfold sum into `∑ᵢ Aᵢ star(Aᵢ)`; this lemma is not `rfl` or mere definitional unfolding."
+    }
+  ],
+  "kernel_gaps": [
+    {
+      "id": "KG-RDM1-REAL-SPACE",
+      "concept_zh": "实空间多电子波函数、一阶约化密度核、积分算符矩阵元和非正交对偶基收缩的共享接口；本工件新增单 Slater 行列式情形的占据轨道和核、对角密度、密度算符和自旋求和局部接口，等待与更大 RDM 接口调和。",
+      "concept_en": "Shared interface for real-space many-electron wavefunctions, the first-order reduced density kernel, integral-operator matrix elements, and nonorthogonal dual-basis contractions; this artifact adds local single-Slater-determinant occupied-orbital kernel, diagonal density, density-operator, and spin-sum interfaces for later reconciliation with the broader RDM interface.",
+      "signature": "SDRDM1.DeterminantData (𝕜 H X : Type*) [RCLike 𝕜] [SeminormedAddCommGroup H] [InnerProductSpace 𝕜 H] (N : ℕ); SDRDM1.DeterminantData.gamma (D) (x y : X) : 𝕜; SDRDM1.DeterminantData.density (D) (x : X) : ℝ; SDRDM1.DeterminantData.densityOperator (D) : H →L[𝕜] H; SDRDM1.DeterminantData.spinSummedGamma",
+      "status": "open"
+    }
+  ],
+  "definition_decisions": [
+    {
+      "decision_zh": "用抽象内积空间 `H` 与线性坐标评价泛函 `eval x : H →ₗ[𝕜] 𝕜` 表示占据自旋轨道，而不固定具体测度或 `L²` 空间。",
+      "decision_en": "Represent occupied spin orbitals in an abstract inner-product space `H` with linear coordinate evaluation functionals `eval x : H →ₗ[𝕜] 𝕜`, rather than fixing a concrete measure or `L²` space.",
+      "rationale_zh": "卡片只使用正交归一性和逐点取值，不指定测度；该表示避免额外的可积性、完备性和测度论前提。`ofFunctions` 进一步对任意逐点轨道函数族恢复卡片的逐点和公式。",
+      "rationale_en": "The card uses only orthonormality and pointwise evaluation and specifies no measure; this representation avoids extra integrability, completeness, and measure-theoretic premises. `ofFunctions` further recovers the card's pointwise sum for any family of pointwise orbital functions."
+    },
+    {
+      "decision_zh": "用单一 `RCLike` 参数和 `star` 统一实自旋轨道与复自旋轨道：实情形 `star` 为恒等，复情形为复共轭。",
+      "decision_en": "Use a single `RCLike` parameter and `star` to unify real and complex spin orbitals: `star` is the identity in the real case and complex conjugation in the complex case.",
+      "rationale_zh": "这样两个卡片公式共享同一核定义，同时通过 `gamma_real` 与 `gamma_complex` 显式给出各自形式。",
+      "rationale_en": "This lets both card formulas share one kernel definition while `gamma_real` and `gamma_complex` explicitly state their respective forms."
+    },
+    {
+      "decision_zh": "把一粒子密度算符及其幂等性作为占据轨道公式的派生单粒子结构加入，而不引入任何两粒子或能量对象。",
+      "decision_en": "Include the one-particle density operator and its idempotency as derived one-particle structure from the occupied-orbital formula, without introducing any two-particle or energy object.",
+      "rationale_zh": "这是对卡片断言“只包含单粒子信息”的算符级形式化，所有假设仍由 `DeterminantData` 的占据轨道和正交归一字段显式携带。",
+      "rationale_en": "This formalizes the card's assertion that the object contains only one-particle information at the operator level; all assumptions remain explicit in the occupied-orbital and orthonormality fields of `DeterminantData`."
+    }
+  ],
+  "units_conventions_zh": "卡片不固定数值单位或能量参考态。`quantityConvention` 以文本记录符号约定；若 `X` 为实空间且坐标以 bohr 计，则 `gamma` 与 `density` 的量纲为 bohr⁻³；若坐标离散则无量纲。本工件不赋予能量数值，也不设置能量参考态。",
+  "units_conventions_en": "The card fixes neither a numerical unit nor an energy reference state. `quantityConvention` records a symbolic convention as text; if `X` is real space and coordinates are in bohr, `gamma` and `density` have dimension bohr⁻³; for discrete coordinates they are dimensionless. The artifact assigns no numerical energy and no energy reference state.",
+  "limitations_zh": [
+    "不构造 N 电子 Slater 行列式波函数，也不实现对其余 N−1 个坐标的偏迹/积分；这记录为前提缺口 G1。",
+    "不定义二阶约化密度矩阵 `γ₂`、电子对关联或能量泛函；因此不对“1-RDM 本身不能确定电子对关联”作形式化证明，只保留为非声称。",
+    "自旋求和只对有限自旋指标和乘积坐标分解 `S × Γ` 给出；更一般的自旋坐标群作用未形式化。",
+    "抽象内积表示不假设完备性或具体测度；与具体 `L²(μ)` 实空间表示的等同未在本工件中证明。"
+  ],
+  "limitations_en": [
+    "The N-electron Slater determinant wavefunction is not constructed, and the partial trace/integration over the remaining N−1 coordinates is not implemented; this is recorded as premise gap G1.",
+    "No second-order reduced density matrix `γ₂`, electron-pair correlation, or energy functional is defined; thus the statement that the 1-RDM alone does not determine pair correlations is not formally proved and is retained as a non-claim.",
+    "Spin summation is provided only for a finite spin index and the product coordinate decomposition `S × Γ`; more general spin-coordinate group actions are not formalized.",
+    "The abstract inner-product representation assumes no completeness and no concrete measure; its identification with a concrete `L²(μ)` real-space representation is not proved in this artifact."
+  ]
+}
