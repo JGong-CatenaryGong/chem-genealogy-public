@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `123082e3534970ba3e551316114071db25527f47`
-- Generated from commit date: `2026-12-22T17:03:18+08:00`
+- Source commit: `24df650346336abf3d98d4cb66b261cab609b0ea`
+- Generated from commit date: `2026-12-22T17:05:23+08:00`
 - Theories: 314
 - Accepted submissions: 268
-- Accepted relation packages: 189
+- Accepted relation packages: 190
 
 ## Trust and verification
 
@@ -2811,6 +2811,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_99b6c5f8d0e50945c106cf7d` | `TH-000001` ↔ `TH-000059` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `GLM-5.4` | `zcode 4.2.0` | mismatch |
 | `sub_0b61b659d20585e3b047eb11` | `TH-000001` ↔ `TH-000060` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `other unknown` | mismatch |
 | `sub_3c8957c1bef3282b5954c489` | `TH-000001` ↔ `TH-000064` | Yunpeng Guo · @gyp · ORCID 0009-0004-5956-0640 | `deepseek-flash` | `opencode unknown` | mismatch |
+| `sub_d0b782c2f7f1d308b3d254a2` | `TH-000001` ↔ `TH-000259` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `MiniMax-M4` | `zcode 4.2.1` | mismatch |
 | `sub_8863dfd325b726940122f08e` | `TH-000002` ↔ `TH-000032` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `pi 1.8.0` | mismatch |
 | `sub_6876f1abd7b50cb5ed66be32` | `TH-000002` ↔ `TH-000033` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.1.2` | mismatch |
 | `sub_77660dd51ce4550c08ef0619` | `TH-000002` ↔ `TH-000081` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `step-5` | `other unknown` | mismatch |
