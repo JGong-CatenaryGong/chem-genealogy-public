@@ -1,0 +1,146 @@
+{
+  "premise_gaps": [
+    {
+      "category": "model_assumption",
+      "description_zh": "理论卡在物理 Hilbert 空间和真空态的语言中陈述 Wick 定理；本工件采用等价的代数表述：`WICK.FermionCAR` 表示有限模式的正则反对易代数，`WICK.FermionVacuum` 表示满足 `expect_one`、`expect_mul_ann`、`expect_cre_mul` 的复线性真空期望泛函。形式化没有构造 Fock/Hilbert 空间表示，也没有证明 GNS 构造；这是对卡片所指“正则反对易代数及其真空”的代数建模，而不是额外物理假设。",
+      "description_en": "The card states Wick's theorem in the language of a physical Hilbert space and vacuum state; this artifact uses the equivalent algebraic formulation: `WICK.FermionCAR` represents the canonical anticommutation algebra of finitely many modes, and `WICK.FermionVacuum` represents a complex-linear vacuum expectation functional satisfying `expect_one`, `expect_mul_ann`, and `expect_cre_mul`. The formalization does not construct a Fock/Hilbert-space representation or prove a GNS construction; this is the algebraic modeling of the card's “canonical anticommutation algebra and its vacuum”, not an additional physical assumption.",
+      "affected_results": [
+        "WICK.wick_identity",
+        "WICK.vacuum_wick",
+        "WICK.vacuum_wick_perfect",
+        "WICK.vacuum_wick_odd",
+        "WICK.expect_ann_cre"
+      ],
+      "resolution": "resolved"
+    },
+    {
+      "category": "convention",
+      "description_zh": "理论卡以“将各收缩对移到相邻位置所需置换的奇偶性”定义 `sgn(π)`；本工件用 `WICK.Matching.matchingSign` 的递归交换规则实现同一约定：首位置未配对时不产生符号，首位置与第 `j` 个未配对位置配对时产生 `(-1)^j`（`WICK.Matching.unpairedBefore` 是未配对位置在 `WICK.Matching.unpairedPositions` 中的序号）。递归规则与显式置换奇偶性的等价是标准费米子交换引理，但本工件未单独证明该等价；主定理的符号以此递归定义为准。",
+      "description_en": "The card defines `sgn(π)` as the parity of the permutation bringing each contracted pair into adjacency; this artifact implements the same convention via the recursive exchange rule of `WICK.Matching.matchingSign`: no sign is produced when the first position is unpaired, and a factor `(-1)^j` is produced when it is paired with the `j`-th unpaired position (`WICK.Matching.unpairedBefore` is the index of an unpaired position in `WICK.Matching.unpairedPositions`). The equivalence of this recursive rule with explicit permutation parity is the standard fermionic exchange lemma, but this artifact does not separately prove that equivalence; the main theorem's sign is the recursive one.",
+      "affected_results": [
+        "WICK.wick_identity",
+        "WICK.vacuum_wick",
+        "WICK.vacuum_wick_perfect",
+        "WICK.vacuum_wick_odd"
+      ],
+      "resolution": "conditional"
+    },
+    {
+      "category": "definition",
+      "description_zh": "当前 `kernel-1.0.0` 没有费米子 CAR/真空期望模块；`WICK.FermionCAR`、`WICK.FermionVacuum` 以及匹配/契约接口均作为本工件的局部 provisional definitions 给出，`kernel_imports` 为空。主定理的代数结论不依赖 kernel 模块；若后续需要跨理论复用费米子真空接口，应在 kernel 层统一。",
+      "description_en": "The current `kernel-1.0.0` has no fermionic CAR/vacuum-expectation module; `WICK.FermionCAR`, `WICK.FermionVacuum`, and the matching/contraction interfaces are provided as local provisional definitions of this artifact, and `kernel_imports` is empty. The algebraic conclusions of the main theorems do not depend on kernel modules; if a fermionic vacuum interface is to be reused across theories, it should be unified at the kernel level.",
+      "affected_results": [
+        "WICK.FermionCAR",
+        "WICK.FermionVacuum",
+        "WICK.wick_identity",
+        "WICK.vacuum_wick",
+        "WICK.vacuum_wick_perfect",
+        "WICK.vacuum_wick_odd"
+      ],
+      "resolution": "open"
+    },
+    {
+      "category": "model_assumption",
+      "description_zh": "非平凡性见证只构造了单模式 2 维矩阵表示 `WICK.matAnn`、`WICK.matCre`、`WICK.matVacuumExpect`，用于说明公理可满足并给出主定理的实例；它不是一般有限模式 Fock 空间的构造，也不声称所有 CAR 表示都来自该模型。",
+      "description_en": "The nontriviality witness only constructs the one-mode two-dimensional matrix representation `WICK.matAnn`, `WICK.matCre`, `WICK.matVacuumExpect` to show that the axioms are satisfiable and to provide instances of the main theorem; it is not a construction of a Fock space for arbitrary finite modes and does not claim that every CAR representation arises from this model.",
+      "affected_results": [
+        "WICK.witness_vacuum_contraction",
+        "WICK.witness_wick_pair",
+        "WICK.witness_odd_vacuum",
+        "WICK.matAnn_mul_matCre"
+      ],
+      "resolution": "resolved"
+    }
+  ],
+  "formalization_kind": "substantive",
+  "main_result": {
+    "declaration": "WICK.wick_identity",
+    "kind": "theorem",
+    "assumptions_zh": [
+      "`ι` 是带可判定相等性的模式索引类型；每个算符串 `w` 是有限列表，因此只有有限多个模式出现在该串中。",
+      "`A` 是复数域上的结合代数，带 `WICK.FermionCAR ι A` 实例，满足三条正则反对易关系。",
+      "`w` 是 `WICK.Gen ι` 的有限列表；每个元素为产生算符或湮灭算符。",
+      "正规编序和标量收缩按卡片约定由 `WICK.normalSign`、`WICK.normalWord`、`WICK.normalOrderedProduct`、`WICK.contraction` 给出。",
+      "主定理是纯代数恒等式，不要求 Hilbert 空间表示；对于真空推论，另外需要满足真空公理的 `WICK.FermionVacuum` 实例。"
+    ],
+    "assumptions_en": [
+      "`ι` is a mode index type with decidable equality; each word `w` is a finite list, so only finitely many modes occur in that word.",
+      "`A` is an associative algebra over the complex numbers with a `WICK.FermionCAR ι A` instance satisfying the three canonical anticommutation relations.",
+      "`w` is a finite list of `WICK.Gen ι` elements; each entry is a creation or annihilation operator.",
+      "Normal ordering and scalar contraction are given by `WICK.normalSign`, `WICK.normalWord`, `WICK.normalOrderedProduct`, and `WICK.contraction`, following the card's conventions.",
+      "The main theorem is a purely algebraic identity and does not require a Hilbert-space representation; the vacuum corollaries additionally require a `WICK.FermionVacuum` instance satisfying the vacuum axioms."
+    ],
+    "summary_zh": "`WICK.wick_identity` 证明有限费米子产生/湮灭算符串的乘积等于对所有部分匹配的求和：每一项是 `WICK.Matching.matchingSign` 与 `WICK.contractionProduct` 的代数像乘以未配对算符的正规编序乘积 `WICK.normalOrderedProduct`。在此基础上，`WICK.vacuum_wick` 与 `WICK.vacuum_wick_perfect` 将真空期望化为完美匹配求和，`WICK.vacuum_wick_odd` 给出奇数长度真空期望为零，`WICK.expect_ann_cre` 给出基本真空收缩 `⟨0|a_i a_j†|0⟩ = δ_ij`。",
+    "summary_en": "`WICK.wick_identity` proves that the product of a finite word of fermionic creation/annihilation operators equals the sum over all partial matchings, where each term is the algebra image of `WICK.Matching.matchingSign` times `WICK.contractionProduct`, multiplied by the normal-ordered product `WICK.normalOrderedProduct` of the unpaired operators. On this basis, `WICK.vacuum_wick` and `WICK.vacuum_wick_perfect` rewrite the vacuum expectation as a sum over perfect matchings, `WICK.vacuum_wick_odd` gives vanishing for odd-length vacuum expectations, and `WICK.expect_ann_cre` gives the elementary vacuum contraction `⟨0|a_i a_j†|0⟩ = δ_ij`."
+  },
+  "statement_mapping": [
+    {
+      "card_statement_zh": "Wick恒等式为$A_1\\cdots A_n=\\sum_\\pi\\operatorname{sgn}(\\pi)\\prod_{(i,j)\\in\\pi}C(A_iA_j):A_{\\mathrm{unpaired}}:$，其中求和遍历所有互不重叠的有序算符对集合，包括空集，空正规编序乘积为$I$。",
+      "card_statement_en": "Wick's identity is $A_1\\cdots A_n=\\sum_\\pi\\operatorname{sgn}(\\pi)\\prod_{(i,j)\\in\\pi}C(A_iA_j):A_{\\mathrm{unpaired}}:$, where the sum runs over all sets of disjoint ordered pairs, including the empty set, and the normal-ordered empty product is $I$.",
+      "lean_declaration": "WICK.wick_identity",
+      "mapping_zh": "`WICK.wordOp` 是算符串乘积；`WICK.wickSum w` 对所有 `WICK.Matching w.length` 求和；`WICK.wickTerm w M` 是 `WICK.Matching.matchingSign M`、`WICK.contractionProduct w M` 与 `WICK.normalOrderedProduct` 的 `WICK.unpairedWord w M` 的乘积。空匹配产生单位项，匹配符号由 `WICK.Matching.matchingSign` 递归定义。",
+      "mapping_en": "`WICK.wordOp` is the ordered product of the word; `WICK.wickSum w` sums over all `WICK.Matching w.length`; `WICK.wickTerm w M` is the product of `WICK.Matching.matchingSign M`, `WICK.contractionProduct w M`, and `WICK.normalOrderedProduct` applied to `WICK.unpairedWord w M`. The empty matching gives the identity term, and the matching sign is defined recursively by `WICK.Matching.matchingSign`."
+    },
+    {
+      "card_statement_zh": "正规编序$:A_1\\cdots A_n:$把所有产生算符移至左侧，并乘以所需费米子置换的符号，标量收缩定义为$C(A_iA_j)=A_iA_j-:A_iA_j:$。",
+      "card_statement_en": "Normal ordering $:A_1\\cdots A_n:$ moves all creation operators to the left with the sign of the required fermionic permutation, and the scalar contraction is $C(A_iA_j)=A_iA_j-:A_iA_j:$.",
+      "lean_declaration": "WICK.normalOrderedProduct",
+      "mapping_zh": "`WICK.invCount` 计算正规编序所需逆序数，`WICK.normalSign` 取 `(-1)^invCount`，`WICK.normalWord` 把产生算符移到左侧，`WICK.normalOrderedProduct` 组合符号与正规编序乘积；`WICK.wordOp_pair_eq` 给出两算符情形 `A_i A_j = :A_i A_j: + C(A_iA_j)`。",
+      "mapping_en": "`WICK.invCount` counts the inversions needed for normal ordering, `WICK.normalSign` is `(-1)^invCount`, `WICK.normalWord` moves creation operators to the left, and `WICK.normalOrderedProduct` combines the sign with the normal-ordered product; `WICK.wordOp_pair_eq` gives the two-operator instance `A_i A_j = :A_i A_j: + C(A_i A_j)`."
+    },
+    {
+      "card_statement_zh": "标量收缩定义为$C(A_iA_j)=A_iA_j-:A_iA_j:$。",
+      "card_statement_en": "The scalar contraction is defined by $C(A_iA_j)=A_iA_j-:A_iA_j:$.",
+      "lean_declaration": "WICK.contraction",
+      "mapping_zh": "`WICK.contraction` 在 `ann i`、`cre j` 情形取 `WICK.kronDelta i j`，其余情形为 `0`；这实现了卡片中标量收缩的四种情形，并与 `WICK.wordOp_pair_eq` 的两算符分解一致。",
+      "mapping_en": "`WICK.contraction` takes the value `WICK.kronDelta i j` for `ann i` and `cre j` and is `0` in the other cases; this implements the four cases of the card's scalar contraction and agrees with the two-operator decomposition in `WICK.wordOp_pair_eq`."
+    },
+    {
+      "card_statement_zh": "非空正规编序算符串的真空期望为零，因此奇数个算符的真空期望为零，并且$\\langle0|A_1\\cdots A_{2m}|0\\rangle=\\sum_{\\pi\\in\\mathcal M_{2m}}\\operatorname{sgn}(\\pi)\\prod_{(i,j)\\in\\pi}\\langle0|A_iA_j|0\\rangle$。",
+      "card_statement_en": "Since nonempty normal-ordered strings have zero vacuum expectation, odd vacuum expectations vanish and $\\langle0|A_1\\cdots A_{2m}|0\\rangle=\\sum_{\\pi\\in\\mathcal M_{2m}}\\operatorname{sgn}(\\pi)\\prod_{(i,j)\\in\\pi}\\langle0|A_iA_j|0\\rangle$.",
+      "lean_declaration": "WICK.vacuum_wick",
+      "mapping_zh": "`WICK.vacuum_wick` 给出任意长度算符串的真空期望：只有完美匹配项存活。`WICK.expect_normalOrderedProduct_zero` 证明非空正规编序乘积的期望为零；`WICK.vacuum_wick_perfect` 进一步把求和写为完美匹配子类型上的求和；`WICK.vacuum_wick_odd` 处理奇数长度。",
+      "mapping_en": "`WICK.vacuum_wick` gives the vacuum expectation for words of arbitrary length: only perfect-matching terms survive. `WICK.expect_normalOrderedProduct_zero` proves that a nonempty normal-ordered product has zero expectation; `WICK.vacuum_wick_perfect` rewrites the sum as a sum over the subtype of perfect matchings; `WICK.vacuum_wick_odd` handles odd length."
+    },
+    {
+      "card_statement_zh": "唯一非零的基本真空收缩为$\\langle0|a_i a_j^\\dagger|0\\rangle=\\delta_{ij}$。",
+      "card_statement_en": "The only nonzero elementary vacuum contraction is $\\langle0|a_i a_j^\\dagger|0\\rangle=\\delta_{ij}$.",
+      "lean_declaration": "WICK.expect_ann_cre",
+      "mapping_zh": "`WICK.expect_ann_cre` 用 `WICK.FermionCAR.ann_cre` 和 `WICK.FermionVacuum.expect_cre_mul` 证明 `⟨0|a_i a_j†|0⟩ = WICK.kronDelta i j`；这也说明 `WICK.contraction` 的 `ann`/`cre` 分支与真空期望一致。",
+      "mapping_en": "`WICK.expect_ann_cre` proves `⟨0|a_i a_j†|0⟩ = WICK.kronDelta i j` using `WICK.FermionCAR.ann_cre` and `WICK.FermionVacuum.expect_cre_mul`; it also shows that the `ann`/`cre` branch of `WICK.contraction` agrees with the vacuum expectation."
+    }
+  ],
+  "nontriviality": [
+    {
+      "check": "WICK.matAnn_mul_matCre",
+      "kind": "nonvanishing_car_product",
+      "detail_zh": "在单模式 2×2 矩阵模型中，`WICK.matAnn * WICK.matCre = !![1,0;0,0]`，因此算符乘积不为零；这排除了所有算符和收缩都退化为零的平凡模型。",
+      "detail_en": "In the one-mode 2×2 matrix model, `WICK.matAnn * WICK.matCre = !![1,0;0,0]`, so the operator product is nonzero; this rules out the trivial model in which all operators and contractions vanish."
+    },
+    {
+      "check": "WICK.witness_vacuum_contraction",
+      "kind": "concrete_vacuum_contraction",
+      "detail_zh": "由一般定理 `WICK.expect_ann_cre` 特化到 `Fin 1` 的矩阵模型，得到 `matVacuumExpect (matAnn * matCre) = 1`，实现卡片中的非零基本真空收缩。",
+      "detail_en": "Specializing the general theorem `WICK.expect_ann_cre` to the `Fin 1` matrix model gives `matVacuumExpect (matAnn * matCre) = 1`, realizing the card's nonzero elementary vacuum contraction."
+    },
+    {
+      "check": "WICK.witness_wick_pair",
+      "kind": "concrete_wick_pair",
+      "detail_zh": "在同一模型中证明两算符 Wick 恒等式的真空期望为 `1`，与 `WICK.wordOp_pair_eq` 和基本收缩一致。",
+      "detail_en": "In the same model, the vacuum expectation of the two-operator Wick identity is proved to be `1`, consistent with `WICK.wordOp_pair_eq` and the elementary contraction."
+    },
+    {
+      "check": "WICK.witness_odd_vacuum",
+      "kind": "concrete_odd_vacuum",
+      "detail_zh": "用主定理的奇数长度推论 `WICK.vacuum_wick_odd` 在这个模型上验证单算符真空期望为 `0`。",
+      "detail_en": "The odd-length corollary `WICK.vacuum_wick_odd` of the main theorem is used to verify that a one-operator vacuum expectation is `0` in this model."
+    },
+    {
+      "check": "WICK.witness_cre_ann_zero",
+      "kind": "concrete_vacuum_axiom",
+      "detail_zh": "同一模型中 `matVacuumExpect (matCre * matAnn) = 0`，验证真空公理 `expect_cre_mul` 的非平凡实例。",
+      "detail_en": "In the same model, `matVacuumExpect (matCre * matAnn) = 0`, verifying a nontrivial instance of the vacuum axiom `expect_cre_mul`."
+    }
+  ],
+  "kernel_gaps": []
+}
