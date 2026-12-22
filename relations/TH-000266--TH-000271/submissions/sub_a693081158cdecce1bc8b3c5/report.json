@@ -1,0 +1,421 @@
+{
+  "premise_gaps": [
+    {
+      "id": "L_GAP1",
+      "category": "convention",
+      "affected_results": [
+        "NPT.FiberedNPT.quantityConvention",
+        "NPT.FiberedNPT.heatCapacityP",
+        "NPT.heatCapacityP_eq_var_div"
+      ],
+      "description_zh": "卡片中的物理量带有单位。Lean 形式化将所有量表示为 coherent-SI 实数数值（由 `FiberedNPT.quantityConvention` 记录）：$V,V_0$ 以 $\\mathrm{m^3}$、$E_N,\\mathcal H$ 以 $\\mathrm{J}$、$p$ 以 $\\mathrm{Pa}$、$\\beta$ 以 $\\mathrm{J^{-1}}$、$k_B$ 以 $\\mathrm{J\\,K^{-1}}$ 计，$Z_N,\\Delta_N$ 无量纲；相空间测度 `dΓ` 抽象为 `phaseMeasure V`，视为已吸收 $N!h^{3N}$ 的归一化测度。此外，卡片的 $C_p=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$ 是固定 $N$ 粒子体系的单体系热容（$\\mathrm{J\\,K^{-1}}$），而非 kernel `HeatCapacityCurve` 的摩尔热容。",
+      "description_en": "The card's physical quantities carry units. The Lean formalization represents all quantities as coherent-SI numerical reals (recorded by `FiberedNPT.quantityConvention`): $V,V_0$ in $\\mathrm{m^3}$, $E_N,\\mathcal H$ in $\\mathrm{J}$, $p$ in $\\mathrm{Pa}$, $\\beta$ in $\\mathrm{J^{-1}}$, and $k_B$ in $\\mathrm{J\\,K^{-1}}$, with $Z_N,\\Delta_N$ dimensionless; the phase-space measure `dΓ` is abstracted as `phaseMeasure V`, regarded as already normalized by $N!h^{3N}$. Moreover, the card's $C_p=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$ is the single-system heat capacity at fixed $N$ ($\\mathrm{J\\,K^{-1}}$), not the molar heat capacity of kernel `HeatCapacityCurve`.",
+      "resolution": "resolved",
+      "source": "left:sub_8f7863ded28da7885ae59cac"
+    },
+    {
+      "id": "L_GAP2",
+      "category": "model_assumption",
+      "affected_results": [
+        "NPT.npt_fluctuation_response",
+        "NPT.var_enthalpy_eq_second_deriv_logDelta",
+        "NPT.heatCapacityP_eq_var_div",
+        "NPT.general_ensemble_response"
+      ],
+      "description_zh": "要在 Lean 的标准 `deriv` 下把 `Var(𝓗)` 等同于 `deriv (deriv (ln ∘ Δ_N))`（而不仅是单点 `HasDerivAt`），需要在 $\\beta$ 的某个开邻域 $s$ 上逐点成立 `Δ_N(b,p) > 0` 与 `HasDerivAt (weightIntegral · p) (-firstMomentIntegral b p) b`，以便在开邻域上识别 `deriv (ln ∘ Δ_N) b = -⟨𝓗⟩_b` 后再求导。这一正则性条件作为显式参数 `hs`、`hso`、`hWpos`、`h1`、`h2` 保留在主定理签名中。",
+      "description_en": "To identify `Var(𝓗)` with `deriv (deriv (ln ∘ Δ_N))` under Lean's standard `deriv` (rather than only a pointwise `HasDerivAt` statement), one needs `Δ_N(b,p) > 0` and `HasDerivAt (weightIntegral · p) (-firstMomentIntegral b p) b` pointwise on an open neighborhood $s$ of $\\beta$, so that `deriv (ln ∘ Δ_N) b = -⟨𝓗⟩_b` holds on the neighborhood before differentiating again. This regularity condition is retained as explicit parameters `hs`, `hso`, `hWpos`, `h1`, `h2` in the main theorem signatures.",
+      "resolution": "conditional",
+      "source": "left:sub_8f7863ded28da7885ae59cac"
+    },
+    {
+      "id": "L_GAP3",
+      "category": "model_assumption",
+      "affected_results": [
+        "NPT.npt_fluctuation_response",
+        "NPT.npt_fluctuation_response_of_dominated",
+        "NPT.FiberedNPT.DominatedRegularity",
+        "NPT.FiberedNPT.DominatedRegularity.npt_main"
+      ],
+      "description_zh": "卡片将“可在积分号下求导”列为假设。`NPT.npt_fluctuation_response` 直接以体积积分的 `HasDerivAt` 作为显式假设；而 `NPT.npt_fluctuation_response_of_dominated` 与 `DominatedRegularity.npt_main` 进一步给出充分条件：在开邻域 $s$ 上存在可积的内层（$d\\Gamma$）与外层（$dV$）局部控制函数并满足可测性条件，经 `hasDerivAt_integral_of_dominated_loc_of_deriv_le` 推出积分号下求导。若既无 `HasDerivAt` 假设也无可积控制函数，则求导与积分交换可能失效。",
+      "description_en": "The card lists differentiability under the integral sign as an assumption. `NPT.npt_fluctuation_response` assumes `HasDerivAt` of the volume integrals directly, whereas `NPT.npt_fluctuation_response_of_dominated` and `DominatedRegularity.npt_main` provide explicit sufficient conditions: integrable local inner ($d\\Gamma$) and outer ($dV$) dominators and measurability on an open neighborhood $s$, from which `hasDerivAt_integral_of_dominated_loc_of_deriv_le` derives differentiation under the integral sign. Without either the `HasDerivAt` hypotheses or integrable dominators, interchanging differentiation and integration can fail.",
+      "resolution": "conditional",
+      "source": "left:sub_8f7863ded28da7885ae59cac"
+    },
+    {
+      "id": "L_GAP4",
+      "category": "reference",
+      "affected_results": [
+        "NPT.nptDelta_rescale_referenceVolume",
+        "NPT.npt_logDelta_rescale_referenceVolume",
+        "NPT.npt_fluctuation_response"
+      ],
+      "description_zh": "参考体积不变性要求 $V_0\\ne 0$（物理上 $V_0>0$，故 $\\mathrm{m^3}$ 意义下参考体积为正）。在 `nptDelta_rescale_referenceVolume` 中 `Δ_N(c * V₀) = c⁻¹ * Δ_N(V₀)` 对任意实数 `c` 由 `mul_inv` 成立；对数与均值/方差/热容的不变性则在 $c>0$（或矩比值处的 $c\\ne 0$）且邻域内 $\\Delta_N\\ne 0$ 时成立。",
+      "description_en": "Reference-volume invariance requires $V_0\\ne 0$ (physically $V_0>0$ as a volume in $\\mathrm{m^3}$). In `nptDelta_rescale_referenceVolume`, `Δ_N(c * V₀) = c⁻¹ * Δ_N(V₀)` holds for every real `c` by `mul_inv`; invariance of the logarithm and of the mean/variance/heat capacity holds for $c>0$ (or $c\\ne 0$ for the moment ratios) with $\\Delta_N\\ne 0$ on the neighborhood.",
+      "resolution": "resolved",
+      "source": "left:sub_8f7863ded28da7885ae59cac"
+    },
+    {
+      "id": "R_GAP1",
+      "category": "model_assumption",
+      "affected_results": [
+        "ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main",
+        "ONREC.onsager_main_witness"
+      ],
+      "description_zh": "理论卡陈述微观可逆性与平衡涨落回归蕴含倒易对称性，但未给出可在 Lean 中逐步重演的平衡协方差、时间相关函数及时间反演等式等随机微观模型。本工件因此把该卡片的结论 $L^T=L$ 保留为主定理显式前提 `hreciprocity`，不声称已从更基础的统计动力学推出它。",
+      "description_en": "The Theory Card states that microscopic reversibility and equilibrium-fluctuation regression imply reciprocal symmetry, but it does not supply a stochastic microscopic model with explicit equilibrium covariances, time-correlation functions, and time-reversal identities that could be replayed step by step in Lean. The card's conclusion $L^T=L$ is therefore retained as the explicit main-theorem premise `hreciprocity`; no derivation from more fundamental statistical dynamics is claimed.",
+      "resolution": "conditional",
+      "source": "right:sub_043adc8b028efe64d534042c"
+    },
+    {
+      "id": "R_GAP2",
+      "category": "model_assumption",
+      "affected_results": [
+        "ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main",
+        "ONREC.symmetricPart_posSemidef_of_entropyProduction_nonneg",
+        "ONREC.entropyProduction_nonneg_iff_symmetricPart_posSemidef"
+      ],
+      "description_zh": "卡片从所有允许力向量上的非负性过渡到矩阵对称部分的全局半正定性，但未以数学方式指定允许域。全局 `Matrix.PosSemidef` 需要对每个实向量都有二次型非负，因此本工件把允许域明确取为整个 `ι → ℝ`。若实际允许域只是子集，则现有前提只支持该子集上的非负性，不能无条件推出同一全局矩阵结论。",
+      "description_en": "The card passes from nonnegativity on every admissible force vector to global positive semidefiniteness of the symmetric part without mathematically specifying the admissible domain. Global `Matrix.PosSemidef` requires a nonnegative quadratic form for every real vector, so this artifact explicitly takes the admissible domain to be all of `ι → ℝ`. If the physical domain is only a subset, the present premise supports nonnegativity on that subset and does not unconditionally yield the same global matrix conclusion.",
+      "resolution": "conditional",
+      "source": "right:sub_043adc8b028efe64d534042c"
+    },
+    {
+      "id": "BP1",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridgePremise",
+        "ChemRelation.heatCapacityOnsagerMatrix"
+      ],
+      "description_zh": "标量对角桥与时标前提：存在正动力学时间尺度 $τ>0$（以 $\\mathrm{s}$ 计），使得右端唯象矩阵等于由左端单体系热容 $C_p$ 诱导的各向同性对角矩阵，即 `hbridge : ChemRelation.bridgePremise L (F.heatCapacityP kB V₀ p T) τ`，展开为 `L = ChemRelation.heatCapacityOnsagerMatrix ι (F.heatCapacityP kB V₀ p T) τ ∧ 0 < τ`。该识别把左端平衡热容经 $C_p/\\tau$ 映射为右端标量传输系数的候选子类，不是任一卡片的定理，在 `ChemRelation.Result` 中作为显式假设保留。 处理方式与消解情况：Retained as explicit hypothesis `hbridge` of `ChemRelation.Result` and `ChemRelation.result` (and `ChemRelation.Result_of_primary_hypotheses`); non-vacuity/satisfiability of the premise intersection proved by `ChemRelation.Witness.idealGas_Result` (for all positive parameters on `NPT.idealGas1D`), `ChemRelation.Witness.witness_Result` ($\\tau=1$, $C_p=5/2$, `L = Matrix.diagonal (fun _ : Fin 2 => 5/2)`), and `ChemRelation.Witness.witness_Result_of_dominated`.",
+      "description_en": "Scalar-diagonal and time-scale bridge premise: there is a positive kinetic time scale $\\tau>0$ (in seconds) such that Right's phenomenological matrix equals the isotropic diagonal matrix induced by Left's single-system heat capacity $C_p$, i.e., `hbridge : ChemRelation.bridgePremise L (F.heatCapacityP kB V₀ p T) τ`, unfolding to `L = ChemRelation.heatCapacityOnsagerMatrix ι (F.heatCapacityP kB V₀ p T) τ ∧ 0 < τ`. This maps Left's equilibrium heat capacity via $C_p/\\tau$ into a candidate subclass of scalar transport coefficients; it is a theorem of neither card and is retained as an explicit hypothesis of `ChemRelation.Result`. Disposition / discharge details: Retained as explicit hypothesis `hbridge` of `ChemRelation.Result` and `ChemRelation.result` (and `ChemRelation.Result_of_primary_hypotheses`); non-vacuity/satisfiability of the premise intersection proved by `ChemRelation.Witness.idealGas_Result` (for all positive parameters on `NPT.idealGas1D`), `ChemRelation.Witness.witness_Result` ($\\tau=1$, $C_p=5/2$, `L = Matrix.diagonal (fun _ : Fin 2 => 5/2)`), and `ChemRelation.Witness.witness_Result_of_dominated`.",
+      "resolution": "conditional",
+      "source": "bridge"
+    },
+    {
+      "id": "BP2",
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.relationConvention",
+        "ChemRelation.rateScaleDimension",
+        "ChemRelation.bridgedForcePairing"
+      ],
+      "description_zh": "符号、单位与力配对约定：实数均为协调 SI 单位下的数值代表；左端 `C_p` 单位为 $\\mathrm{J\\,K^{-1}}$（`ChemLean.Kernel.Dimension.heatCapacity`），`Var(𝓗)` 单位为 $\\mathrm{J^2}$，`τ` 单位为秒（`ChemLean.Kernel.Dimension.time`），`C_p / τ` 与 `ONREC.entropyProductionDimension` 同为 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$；力–通量配对取 `ChemRelation.bridgedForcePairing ι`（即 `ONREC.dimensionlessForcePairing ι`，力无量纲，`coefficientDimension = entropyProductionDimension`）。左端 `C_p` 为固定 $N$ 单体系热容而非摩尔热容。该约定汇总为 `ChemRelation.relationConvention`（`ChemLean.Kernel.QuantityConvention`）。 处理方式与消解情况：Convention only (no physical law asserted). Its arithmetic dimensional identities are machine-checked in Lean: `ChemRelation.rateScaleDimension_eq` (`rateScaleDimension = ONREC.entropyProductionDimension` by `rfl`) and `ChemRelation.bridgedForcePairing_dimension` (via `ONREC.DimensionalPairing.coefficient_paired_dimension`); distinction of unscaled dimensions proved by `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension`.",
+      "description_en": "Symbol, unit, and force-pairing convention: reals represent coherent-SI numerical values; Left's `C_p` has unit $\\mathrm{J\\,K^{-1}}$ (`ChemLean.Kernel.Dimension.heatCapacity`), `Var(𝓗)` has unit $\\mathrm{J^2}$, `τ` is in seconds (`ChemLean.Kernel.Dimension.time`), and `C_p / τ` shares `ONREC.entropyProductionDimension` ($\\mathrm{J\\,K^{-1}\\,s^{-1}}$). Force–flux pairing is `ChemRelation.bridgedForcePairing ι` (`ONREC.dimensionlessForcePairing ι`, dimensionless forces, `coefficientDimension = entropyProductionDimension`). Left's `C_p` is single-system at fixed $N$, not molar. Recorded in `ChemRelation.relationConvention` (`ChemLean.Kernel.QuantityConvention`). Disposition / discharge details: Convention only (no physical law asserted). Its arithmetic dimensional identities are machine-checked in Lean: `ChemRelation.rateScaleDimension_eq` (`rateScaleDimension = ONREC.entropyProductionDimension` by `rfl`) and `ChemRelation.bridgedForcePairing_dimension` (via `ONREC.DimensionalPairing.coefficient_paired_dimension`); distinction of unscaled dimensions proved by `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension`.",
+      "resolution": "resolved",
+      "source": "bridge"
+    },
+    {
+      "id": "BP3",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "NPT.FiberedNPT.DominatedRegularity",
+        "NPT.npt_fluctuation_response"
+      ],
+      "description_zh": "左端继承正则性与参数正性前提：主定理保留 `R : F.DominatedRegularity V₀ β p s`（打包左端参考体积正性 `V₀ > 0`、$\\beta$ 的开邻域、`Δ_N(b,p) > 0`、一阶二阶矩有限与内外层可积局部控制函数，从而保证积分号下求导合法）、`hkB : 0 < kB`、`hT : 0 < T`、`hβ : β = NPT.inverseTemperature kB T`。它们继承自 TH-000266 的 A2–A4 与 premise_gaps（积分收敛、矩有限、积分号下求导），在 `ChemRelation.Result` 中显式保留，不被右端任何假设消去。 处理方式与消解情况：Retained as explicit hypotheses `R`, `hkB`, `hT`, `hβ` of `ChemRelation.Result`; used to call Left's `NPT.npt_fluctuation_response` (via unpacking `R`, see `ChemRelation.result`) and `NPT.npt_fluctuation_response_of_dominated` (`ChemRelation.result_of_dominated`). Discharged on concrete witnesses by Left's own `NPT.idealGas1D_dominatedRegularity` and `NPT.idealGas1D_npt_response` (`ChemRelation.Witness.idealGas_Result`, `ChemRelation.Witness.witness_Result`).",
+      "description_en": "Left inherited regularity and parameter positivity premises: `Result` retains `R : F.DominatedRegularity V₀ β p s` (bundling positivity `V₀ > 0`, open neighborhood of `β`, `Δ_N(b,p) > 0`, finite first and second moments, and integrable inner/outer local dominators discharging differentiation under the integral signs), together with `hkB : 0 < kB`, `hT : 0 < T`, `hβ : β = NPT.inverseTemperature kB T`. Inherited from TH-000266 A2–A4 and premise_gaps (integral convergence, finite moments, differentiation under integral signs), explicitly retained on `ChemRelation.Result` and never discharged by any Right hypothesis. Disposition / discharge details: Retained as explicit hypotheses `R`, `hkB`, `hT`, `hβ` of `ChemRelation.Result`; used to call Left's `NPT.npt_fluctuation_response` (via unpacking `R`, see `ChemRelation.result`) and `NPT.npt_fluctuation_response_of_dominated` (`ChemRelation.result_of_dominated`). Discharged on concrete witnesses by Left's own `NPT.idealGas1D_dominatedRegularity` and `NPT.idealGas1D_npt_response` (`ChemRelation.Witness.idealGas_Result`, `ChemRelation.Witness.witness_Result`).",
+      "resolution": "conditional",
+      "source": "bridge"
+    },
+    {
+      "id": "BP4",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main"
+      ],
+      "description_zh": "桥接标量子类上右端两大前提的消去：`L.IsSymm`（`hreciprocity`）与 `∀ X, 0 ≤ ONREC.entropyProduction L X`（`hsecondLaw`）。在 `BP1` 限定的标量对角矩阵子类上，倒易性由对角矩阵对称性直接证出（不诉诸微观可逆性假设），熵产生非负性由左端 `0 ≤ Var(𝓗)` 与 `C_p = Var(𝓗)/(kB T²)`、`τ > 0` 证出。二者均不作为 `Result` 的额外假设保留，而是作为已证命题传给 `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`。注意：这只在桥接子类内部消去右端前提，并不证明一般矩阵的 `hreciprocity`（一般矩阵仍见继承缺口 `R_GAP1`）。 处理方式与消解情况：Discharged in Lean proofs inside `ChemRelation.result_of_six` (used by `ChemRelation.Result`): `hsymm` proved via `Matrix.isSymm_diagonal`, `hsecond` proved from `hvar0` via `entropyProduction_diagonal_nonneg_iff`, then applied to `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main L hsymm hsecond`; symmetric part identity also proved in `ChemRelation.symmetricPart_heatCapacityOnsagerMatrix` / `hsymPart`. Axiom audit of `ChemRelation.Result` shows only `[propext, Classical.choice, Quot.sound]`.",
+      "description_en": "Discharge of Right's two main premises on the bridged scalar subclass: `L.IsSymm` (`hreciprocity`) and `∀ X, 0 ≤ ONREC.entropyProduction L X` (`hsecondLaw`). Inside `BP1`'s scalar diagonal subclass, reciprocity follows from diagonal symmetry (without invoking any microscopic-reversibility assumption) and entropy-production nonnegativity follows from Left's `0 ≤ Var(𝓗)` with `C_p = Var(𝓗)/(kB T²)` and `τ > 0`. Neither is retained as an extra hypothesis of `Result`; both are passed as proved terms to `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`. This discharges Right's premises ONLY inside the bridged subclass and does NOT prove `hreciprocity` for general matrices (still an inherited gap `R_GAP1` there). Disposition / discharge details: Discharged in Lean proofs inside `ChemRelation.result_of_six` (used by `ChemRelation.Result`): `hsymm` proved via `Matrix.isSymm_diagonal`, `hsecond` proved from `hvar0` via `entropyProduction_diagonal_nonneg_iff`, then applied to `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main L hsymm hsecond`; symmetric part identity also proved in `ChemRelation.symmetricPart_heatCapacityOnsagerMatrix` / `hsymPart`. Axiom audit of `ChemRelation.Result` shows only `[propext, Classical.choice, Quot.sound]`.",
+      "resolution": "resolved",
+      "source": "bridge"
+    },
+    {
+      "id": "BP5",
+      "category": "convention",
+      "affected_results": [
+        "ChemRelation.heatCapacityDimension_ne_entropyProductionDimension",
+        "ChemRelation.dropping_time_scale_forces_tau_eq_one"
+      ],
+      "description_zh": "被排除的候选桥：不引入动力学时间 `τ`、直接把热容当作唯象矩阵元的朴素等同 `L = Matrix.diagonal (fun _ => C_p)`（即令 `C_p / τ` 中的 `τ` 为无量纲 1）。检验后被排除、不作为任何定理假设使用：左端 `C_p` 量纲为 `Dimension.heatCapacity`（$\\mathrm{J\\,K^{-1}}$），而 `ONREC.entropyProductionDimension` 为 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$，两者相差时间量纲；在数值上强行令 `L = diag(C_p)` 只会使 `BP1` 退化为 `τ = 1`（暗中固定 `τ = 1 s`），不是无量纲的自然等同。 处理方式与消解情况：Not used as an assumption anywhere. Formally excluded by Lean proofs `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` (`Dimension.heatCapacity ≠ ONREC.entropyProductionDimension`) and `ChemRelation.dropping_time_scale_forces_tau_eq_one` (for `c_p ≠ 0`, `[Nonempty ι]`, `0 < τ`, equality `diag(c_p) = heatCapacityOnsagerMatrix ι c_p τ` forces `τ = 1`).",
+      "description_en": "Excluded candidate bridge: naive direct identification `L = Matrix.diagonal (fun _ => C_p)` omitting any kinetic time scale `τ` (treating the `τ` in `C_p / τ` as dimensionless 1). Examined and excluded; never used as an assumption: Left's `C_p` has dimension `Dimension.heatCapacity` ($\\mathrm{J\\,K^{-1}}$) whereas `ONREC.entropyProductionDimension` is $\\mathrm{J\\,K^{-1}\\,s^{-1}}$, differing by a time factor; forcing `L = diag(C_p)` numerically merely collapses `BP1` to `τ = 1` (silently setting `τ = 1 s`), not a dimensionless identification. Disposition / discharge details: Not used as an assumption anywhere. Formally excluded by Lean proofs `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` (`Dimension.heatCapacity ≠ ONREC.entropyProductionDimension`) and `ChemRelation.dropping_time_scale_forces_tau_eq_one` (for `c_p ≠ 0`, `[Nonempty ι]`, `0 < τ`, equality `diag(c_p) = heatCapacityOnsagerMatrix ι c_p τ` forces `τ = 1`).",
+      "resolution": "resolved",
+      "source": "bridge"
+    },
+    {
+      "id": "BP6",
+      "category": "model_assumption",
+      "affected_results": [
+        "ChemRelation.bridgeFailure_negativeDiagonal",
+        "ChemRelation.bridgeFailure_nonreciprocal"
+      ],
+      "description_zh": "被排除/反驳的候选无条件蕴含：在无 `BP1` 桥接的任意矩阵上，由左端平衡涨落/热容非负（$\\operatorname{Var}(\\mathcal H)\\ge 0$ 甚至 $>0$）推出右端熵产生非负 $\\forall X,\\sigma\\ge 0$ 或倒易对称 `L.IsSymm`；以及由熵产生非负推出倒易对称。检验后被具体反模型反驳，不作为假设使用。对一般 `L`，右端 `hreciprocity` 与 `hsecondLaw` 保持相互独立（右端 `R_GAP1` 继承保留）。 处理方式与消解情况：Not used as an assumption. Refuted in Lean by `ChemRelation.bridgeFailure_nonreciprocal` (`0 < Var(𝓗)`, `0 < C_p`, `∀ X, 0 ≤ σ L X`, `PosSemidef`, yet `¬ L.IsSymm` and `¬ bridgePremise`), `ChemRelation.bridgeFailure_negativeDiagonal` (`0 < Var(𝓗)`, `0 < C_p`, `L.IsSymm`, yet `¬ ∀ X, 0 ≤ σ L X` and `¬ PosSemidef`), and `ChemRelation.positivity_alone_not_reciprocity_with_npt` (citing `ONREC.positivity_alone_does_not_prove_reciprocity`).",
+      "description_en": "Excluded/refuted unconditional implication candidates: on arbitrary unbridged matrices `L`, deriving Right's entropy-production nonnegativity $\\forall X,\\sigma\\ge 0$ or reciprocity `L.IsSymm` from Left's equilibrium fluctuation/heat-capacity nonnegativity ($\\operatorname{Var}(\\mathcal H)\\ge 0$ or even $>0$); and deriving reciprocity from entropy-production nonnegativity. Examined and refuted by explicit countermodels in Lean; never used as assumptions. For general `L`, Right's `hreciprocity` and `hsecondLaw` remain mutually independent (`hreciprocity` stays an inherited premise under `R_GAP1`). Disposition / discharge details: Not used as an assumption. Refuted in Lean by `ChemRelation.bridgeFailure_nonreciprocal` (`0 < Var(𝓗)`, `0 < C_p`, `∀ X, 0 ≤ σ L X`, `PosSemidef`, yet `¬ L.IsSymm` and `¬ bridgePremise`), `ChemRelation.bridgeFailure_negativeDiagonal` (`0 < Var(𝓗)`, `0 < C_p`, `L.IsSymm`, yet `¬ ∀ X, 0 ≤ σ L X` and `¬ PosSemidef`), and `ChemRelation.positivity_alone_not_reciprocity_with_npt` (citing `ONREC.positivity_alone_does_not_prove_reciprocity`).",
+      "resolution": "resolved",
+      "source": "bridge"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "受限共享候选空间 $\\mathcal{C}$ 为左端经典等温等压（NPT）平衡系综与右端近平衡线性不可逆热力学唯象矩阵模型的交集（经显式桥 `BP1` 耦合）。左端数据为 `NPT.FiberedNPT` 实例 `F`（固定粒子数 $N$ 编码于 `F` 的纤维相空间与测度 `F.phaseMeasure`、内能 `F.energy`），参考体积 $V_0>0$、固定压强 $p$（单位 $\\mathrm{Pa}$，数值按协调 SI 实数）、$k_B>0$（$\\mathrm{J\\,K^{-1}}$）、$T>0$（$\\mathrm{K}$），逆温满足 `hβ : β = NPT.inverseTemperature kB T`（$\\beta=1/(k_B T)$），以及 `β` 的邻域 `s : Set ℝ` 上的局部控制正则性 `R : F.DominatedRegularity V₀ β p s`（或等价地，`ChemRelation.Result_of_primary_hypotheses` 中 `NPT.npt_fluctuation_response` 的 15 条显式积分与 `HasDerivAt` 假设），产生平衡单体系焓方差 `F.varEnthalpy V₀ β p`（$\\operatorname{Var}(\\mathcal H)$，单位 $\\mathrm{J^2}$）与热容 `F.heatCapacityP kB V₀ p T`（$C_p$，单位 $\\mathrm{J\\,K^{-1}}$）。右端数据为有限指标类型 `ι`（`[Fintype ι]`；主定理另取 `[DecidableEq ι]`、`[Nonempty ι]` 以保证二次型非负性判别非空非平凡）、实唯象矩阵 `L : Matrix ι ι ℝ`、全体实力向量 `X : ONREC.ForceVector ι`（即 `ι → ℝ`，继承右端 A5 全局允许域）、熵产生 `ONREC.entropyProduction L X`（$\\sigma=X^TLX$，单位 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$）与对称部分 `ONREC.symmetricPart L`。桥参数为动力学时间尺度 `τ : ℝ`（数值以 $\\mathrm{s}$ 计，`0 < τ`）。正向条件组合只在显式桥前提 `BP1`（`ChemRelation.bridgePremise`：`L = heatCapacityOnsagerMatrix ι C_p τ ∧ 0 < τ`）与 `BP2` 配对/单位约定（`ChemRelation.bridgedForcePairing` 即 `ONREC.dimensionlessForcePairing`）下成立；候选空间同时显式包含 `BP1` 不成立的排除点矩阵（`Matrix.diagonal (fun _ => -1)` 与 `ONREC.positiveNonsymmetricMatrix`）以及非空具体见证（`NPT.idealGas1D` 一维经典理想气体）。",
+    "description_en": "The restricted shared candidate space $\\mathcal{C}$ is the overlap of Left's classical isothermal-isobaric (NPT) equilibrium ensemble with Right's near-equilibrium linear irreversible thermodynamics phenomenological matrix model, coupled only through the explicit bridge `BP1`. Left data: an `NPT.FiberedNPT` instance `F` (fixed particle number $N$ encoded in `F`'s fibers `F.Γ` and measure `F.phaseMeasure`, internal energy `F.energy`), reference volume $V_0>0$, fixed pressure $p$ (in $\\mathrm{Pa}$, coherent-SI reals), $k_B>0$ ($\\mathrm{J\\,K^{-1}}$), $T>0$ ($\\mathrm{K}$), inverse temperature with `hβ : β = NPT.inverseTemperature kB T` ($\\beta=1/(k_B T)$), and local domination regularity `R : F.DominatedRegularity V₀ β p s` on a neighborhood `s : Set ℝ` of `β` (or equivalently the 15 explicit integral and `HasDerivAt` hypotheses of `NPT.npt_fluctuation_response` in `ChemRelation.Result_of_primary_hypotheses`), producing equilibrium single-system enthalpy variance `F.varEnthalpy V₀ β p` ($\\operatorname{Var}(\\mathcal H)$, in $\\mathrm{J^2}$) and heat capacity `F.heatCapacityP kB V₀ p T` ($C_p$, in $\\mathrm{J\\,K^{-1}}$). Right data: a finite index type `ι` (`[Fintype ι]`; `Result` also takes `[DecidableEq ι]` and `[Nonempty ι]` so quadratic nonnegativity is non-vacuous), a real phenomenological matrix `L : Matrix ι ι ℝ`, all real force vectors `X : ONREC.ForceVector ι` (`ι → ℝ`, inheriting Right's A5 global admissible domain), entropy production `ONREC.entropyProduction L X` ($\\sigma=X^TLX$, in $\\mathrm{J\\,K^{-1}\\,s^{-1}}$) and `ONREC.symmetricPart L`. Bridge parameter: a kinetic time scale `τ : ℝ` (numerical value in seconds, `0 < τ`). The positive conditional composition holds only under explicit bridge `BP1` (`ChemRelation.bridgePremise`: `L = heatCapacityOnsagerMatrix ι C_p τ ∧ 0 < τ`) and `BP2` pairing/unit conventions (`ChemRelation.bridgedForcePairing` = `ONREC.dimensionlessForcePairing`). The candidate space also explicitly contains off-bridge exclusion matrices (`Matrix.diagonal (fun _ => -1)` and `ONREC.positiveNonsymmetricMatrix`) where `BP1` fails, as well as concrete non-vacuity witnesses (`NPT.idealGas1D` one-dimensional classical ideal gas).",
+    "assumptions_zh": [
+      "显式桥前提 `BP1`（`hbridge : ChemRelation.bridgePremise L (F.heatCapacityP kB V₀ p T) τ`）：`L = ChemRelation.heatCapacityOnsagerMatrix ι C_p τ`（即 `Matrix.diagonal (fun _ => C_p / τ)`）且 `0 < τ`。作为 `ChemRelation.Result` 的显式假设保留。",
+      "符号/单位/配对约定 `BP2`：所有物理量为协调 SI 实数数值；力配对取 `ChemRelation.bridgedForcePairing ι`（即 `ONREC.dimensionlessForcePairing ι`，力为无量纲）；`τ` 以秒为单位使 `C_p / τ` 的量纲等于 `ONREC.entropyProductionDimension`（`J·K⁻¹·s⁻¹`，由 `ChemRelation.rateScaleDimension_eq` 在 Lean 中证出）。",
+      "左端继承前提 `BP3`：`R : F.DominatedRegularity V₀ β p s`（含 `R.V₀_pos : 0 < V₀`、邻域、开性、`Δ_N > 0` 与内外层可积控制函数）以及 `hkB : 0 < kB`、`hT : 0 < T`、`hβ : β = NPT.inverseTemperature kB T`，全部作为 `ChemRelation.Result` 的显式假设保留（继承自 TH-000266 A2–A4 与 premise_gaps）。",
+      "允许域一致性：主定理沿用右端 A5（`R_GAP2`），将允许力向量取为全部 `X : ONREC.ForceVector ι`（`ι → ℝ`），与全局 `Matrix.PosSemidef` 定义域一致，不另加子域限制。",
+      "右端 `hreciprocity` 与 `hsecondLaw` 在 `Result` 中不作为假设传入：在 `BP1` 子类上二者分别由对角矩阵对称性（`ChemRelation.heatCapacityOnsagerMatrix_isSymm` / `Matrix.isSymm_diagonal`）和左端 `0 ≤ Var(𝓗)`（经 `C_p = Var(𝓗)/(kB T²)` 与 `τ > 0`）证出，再作为已证参数传给 `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`。",
+      "非空性 `Nonempty ι` 仅用于等价式 `（∀ X, 0 ≤ σ） ↔ 0 ≤ C_p/τ` 的反向（必要性）方向（通过在 `X = fun _ => 1` 处取值与 `Fintype.card ι > 0` 证明）；正向 `0 ≤ c → ∀ X, 0 ≤ σ` 对任意 `ι` 成立。"
+    ],
+    "assumptions_en": [
+      "Explicit bridge premise `BP1` (`hbridge : ChemRelation.bridgePremise L (F.heatCapacityP kB V₀ p T) τ`): `L = ChemRelation.heatCapacityOnsagerMatrix ι C_p τ` (i.e., `Matrix.diagonal (fun _ => C_p / τ)`) and `0 < τ`. Retained as an explicit hypothesis of `ChemRelation.Result`.",
+      "Symbol/unit/pairing convention `BP2`: all physical quantities are coherent-SI real numerical values; force pairing is `ChemRelation.bridgedForcePairing ι` (`ONREC.dimensionlessForcePairing ι`, dimensionless forces); `τ` is in seconds so `C_p / τ` has dimension `ONREC.entropyProductionDimension` (`J·K⁻¹·s⁻¹`, proved in Lean by `ChemRelation.rateScaleDimension_eq`).",
+      "Left inherited premises `BP3`: `R : F.DominatedRegularity V₀ β p s` (including `R.V₀_pos : 0 < V₀`, neighborhood, openness, `Δ_N > 0`, and inner/outer integrable dominators) together with `hkB : 0 < kB`, `hT : 0 < T`, `hβ : β = NPT.inverseTemperature kB T`, all retained explicitly on `ChemRelation.Result` (inherited from TH-000266 A2–A4 and premise_gaps).",
+      "Admissible-domain alignment: `Result` follows Right's A5 (`R_GAP2`) and takes admissible force vectors to be all `X : ONREC.ForceVector ι` (`ι → ℝ`), matching the domain of global `Matrix.PosSemidef` with no extra subdomain restriction.",
+      "Right's `hreciprocity` and `hsecondLaw` are NOT assumed as hypotheses of `Result`: on the `BP1` subclass they are proved respectively by diagonal symmetry (`ChemRelation.heatCapacityOnsagerMatrix_isSymm` / `Matrix.isSymm_diagonal`) and from Left's `0 ≤ Var(𝓗)` (via `C_p = Var(𝓗)/(kB T²)` and `τ > 0`), then passed as proved arguments to `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`.",
+      "Non-emptiness `Nonempty ι` is needed only for the necessity direction of `（∀ X, 0 ≤ σ） ↔ 0 ≤ C_p/τ` (proved by evaluation at `X = fun _ => 1` with `Fintype.card ι > 0`); sufficiency `0 ≤ c → ∀ X, 0 ≤ σ` holds for every `ι`."
+    ],
+    "exclusions_zh": [
+      "排除将条件组合推广到不满足 `BP1` 的任意矩阵 `L`：在 `¬ bridgePremise L C_p τ` 处两侧解耦，由排除点引理 `ChemRelation.bridgeFailure_negativeDiagonal` 与 `ChemRelation.bridgeFailure_nonreciprocal` 证明（`L.IsSymm` 与 `σ ≥ 0` 可各自独立成立或失效）。",
+      "排除无时标换算的朴素桥 `L = diag(C_p)`（`BP5`）：因 `Dimension.heatCapacity`（$\\mathrm{J\\,K^{-1}}$）不等于 `ONREC.entropyProductionDimension`（$\\mathrm{J\\,K^{-1}\\,s^{-1}}$），由 `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` 与 `ChemRelation.dropping_time_scale_forces_tau_eq_one` 排除（省略 `τ` 等价于暗中指定 `τ = 1 s`）。",
+      "排除由左端涨落非负性或右端熵产生非负性推出一般倒易对称性 `L.IsSymm` 的候选蕴含（`BP6`）：被 `ChemRelation.bridgeFailure_nonreciprocal` 与右端 `ONREC.positivity_alone_does_not_prove_reciprocity` 反驳。对一般未桥接矩阵，倒易性仍为右端继承前提 `R_GAP1`。",
+      "排除 Onsager 系数与平衡流自相关时间积分（Green–Kubo / 涨落回归动力学）之间的物理推导：左端接口没有时间变量、时间相关函数、回归方程或格林–库博积分，右端工件也明确未从微观随机动力学推出 `hreciprocity`。因此本候选空间不包含、也不声称证明静态热容与真实输运系数之间的物理定量定律。",
+      "排除非线性远离平衡响应、磁场、Coriolis 耦合、时间反演奇变量（右端 A6）以及任意分子动力学恒压算法、热力学极限相变非解析性、摩尔热容曲线 `HeatCapacityCurve`（左端 A5 与单位约定；左端 `C_p` 为固定 $N$ 单体系热容，非摩尔热容）。"
+    ],
+    "exclusions_en": [
+      "Excludes extending the conditional composition to arbitrary unbridged matrices `L` failing `BP1`: where `¬ bridgePremise L C_p τ`, the two sides decouple, proved by exclusion lemmas `ChemRelation.bridgeFailure_negativeDiagonal` and `ChemRelation.bridgeFailure_nonreciprocal` (`L.IsSymm` and `σ ≥ 0` can each hold or fail independently).",
+      "Excludes the naive `τ`-free bridge `L = diag(C_p)` (`BP5`): `Dimension.heatCapacity` ($\\mathrm{J\\,K^{-1}}$) differs from `ONREC.entropyProductionDimension` ($\\mathrm{J\\,K^{-1}\\,s^{-1}}$), proved in Lean by `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` and `ChemRelation.dropping_time_scale_forces_tau_eq_one` (omitting `τ` silently fixes `τ = 1 s`).",
+      "Excludes the candidate implication from left fluctuation positivity or right entropy-production positivity to general reciprocity `L.IsSymm` (`BP6`): refuted by `ChemRelation.bridgeFailure_nonreciprocal` and Right's `ONREC.positivity_alone_does_not_prove_reciprocity`. For general unbridged `L`, reciprocity remains Right's inherited premise `R_GAP1`.",
+      "Excludes a physical derivation of Onsager coefficients from equilibrium current autocorrelation time integrals (Green–Kubo / fluctuation-regression dynamics): Left's interface contains no time variable, time-correlation functions, regression equations, or Green–Kubo integrals, and Right explicitly does not derive `hreciprocity` from stochastic microscopic dynamics. The candidate space neither contains nor claims a physical quantitative law linking static heat capacity to transport coefficients.",
+      "Excludes nonlinear far-from-equilibrium response, magnetic field, Coriolis coupling, and time-reversal-odd variables (Right A6), as well as specific MD barostats, thermodynamic-limit nonanalytic phase transitions, and molar `HeatCapacityCurve` (Left A5 and unit convention; Left's `C_p` is single-system at fixed $N$, not molar)."
+    ],
+    "description": "Restricted candidate space coupling NPT equilibrium enthalpy variance/heat-capacity positivity (TH-000266) with scalar diagonal Onsager matrices L = diag(C_p/τ), τ > 0 (TH-000271) under dimensionless force pairing; off-bridge matrices serve as explicit decoupling/countermodel points."
+  },
+  "symbol_mapping": [
+    {
+      "left": "`NPT.FiberedNPT.heatCapacityP`（`F.heatCapacityP kB V₀ p T`，$C_p$，单体系定压热容，单位 $\\mathrm{J\\,K^{-1}}$）",
+      "right": "`L` 的对角系数 `L i i`（在桥接矩阵 `ChemRelation.heatCapacityOnsagerMatrix ι C_p τ` 中等于 `C_p / τ`），及标量熵产生系数（单位 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$）",
+      "mapping_zh": "经桥 `BP1` 与单位约定 `BP2` 映射：`L = Matrix.diagonal (fun _ : ι => C_p / τ)`，其中 $\\tau>0$ 为秒单位的动力学时间。引入 $\\tau$ 是因为 `C_p` 的量纲是 `Dimension.heatCapacity`（$\\mathrm{J\\,K^{-1}}$），而 `ONREC.entropyProductionDimension` 是 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$（`ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` 证明二者不同，`ChemRelation.rateScaleDimension_eq` 证明 `C_p / τ` 量纲匹配）。这只是受限标量对角子类的形式映射，不断言一般 Onsager 输运系数在物理上等于 $C_p/\\tau$（真实输运系数由 Green–Kubo 时间积分决定，见排除项）。",
+      "mapping_en": "Mapped via bridge `BP1` and unit convention `BP2`: `L = Matrix.diagonal (fun _ : ι => C_p / τ)` with kinetic time $\\tau>0$ in seconds. `τ` is needed because `C_p` has dimension `Dimension.heatCapacity` ($\\mathrm{J\\,K^{-1}}$) whereas `ONREC.entropyProductionDimension` is $\\mathrm{J\\,K^{-1}\\,s^{-1}}$ (`ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` proves them unequal, and `ChemRelation.rateScaleDimension_eq` proves the scaled dimension matches). This is a formal map on a restricted scalar diagonal subclass, not an assertion that general Onsager transport coefficients physically equal $C_p/\\tau$ (real transport coefficients involve Green–Kubo time integrals, see exclusions)."
+    },
+    {
+      "left": "`NPT.FiberedNPT.varEnthalpy`（`F.varEnthalpy V₀ β p`，$\\operatorname{Var}(\\mathcal H)$，单位 $\\mathrm{J^2}$）及其对数配分函数二阶导表示 `deriv (fun b => deriv (fun b' => Real.log (F.nptDelta V₀ b' p)) b) β`",
+      "right": "`ONREC.entropyProduction`（`ONREC.entropyProduction L X`，$\\sigma=X^TLX$）与 `ONREC.symmetricPart L` 的半正定性",
+      "mapping_zh": "在 `BP1` 下建立非负性等价与定量换算，而非物理量直接等同：主定理证明 `（∀ X, 0 ≤ ONREC.entropyProduction L X） ↔ 0 ≤ F.varEnthalpy V₀ β p` （同时 `↔ 0 ≤ F.heatCapacityP kB V₀ p T`），并证明逐向量换算恒等式 `(kB * T ^ 2 * τ) * ONREC.entropyProduction L X = F.varEnthalpy V₀ β p * (∑ i, (X i) ^ 2)`（两侧量纲均为 $\\mathrm{J^2}$，因 $(k_B T^2 \\tau)$ 为 $\\mathrm{J\\,K\\,s}$，乘以 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$ 得 $\\mathrm{J^2}$）。非负性判据在标量对角子类内重合属于二次型非负性的数学巧合（`mathematicalCoincidence`）：左端来自 Gibbs 权重的凸性/中心二阶矩非负（不需要时间演化），右端是第二定律对不可逆过程的限制。",
+      "mapping_en": "Under `BP1`, mapped by nonnegativity equivalence and an exact conversion identity rather than direct physical equality: `Result` proves `（∀ X, 0 ≤ ONREC.entropyProduction L X） ↔ 0 ≤ F.varEnthalpy V₀ β p` (and `↔ 0 ≤ F.heatCapacityP kB V₀ p T`), plus the pointwise conversion identity `(kB * T ^ 2 * τ) * ONREC.entropyProduction L X = F.varEnthalpy V₀ β p * (∑ i, (X i) ^ 2)` (both sides carry units $\\mathrm{J^2}$, since $k_B T^2 \\tau$ in $\\mathrm{J\\,K\\,s}$ multiplied by $\\mathrm{J\\,K^{-1}\\,s^{-1}}$ gives $\\mathrm{J^2}$). The coincidence of nonnegativity criteria inside the scalar diagonal subclass is a `mathematicalCoincidence` of quadratic-form positivity: Left's positivity comes from Gibbs convexity / centered second moments (no time evolution needed), whereas Right's is the second law for irreversible processes."
+    },
+    {
+      "left": "`NPT.FiberedNPT`（固定 $N$ 的平衡 Gibbs 相空间系综，配分函数 `F.nptDelta V₀ β p`）与 `NPT.inverseTemperature`（$\\beta = 1/(k_B T)$）",
+      "right": "右端局域平衡与近平衡背景（接口 A1）及唯象力向量参数空间 `ONREC.ForceVector ι`",
+      "mapping_zh": "候选空间层面的背景对应而非代数变量等同：把左端 NPT 平衡态作为右端“近平衡局域平衡”所参照的热力学平衡背景（固定 $N,p,T$，由 $\\beta=1/(k_B T)$ 参数化）。左端的 $\\beta$（单位 $\\mathrm{J^{-1}}$）与焓响应不在 `Result` 中被等同为右端具体力分量 `X i`；右端力向量 `X` 在本桥中作为无量纲测试向量进入二次型 `ONREC.entropyProduction L X`（`BP2`）。这避免了把静态平衡温度参数硬映射为不可逆热力学力的单位/概念错误。",
+      "mapping_en": "Background correspondence at the candidate-space level rather than algebraic variable identification: Left's NPT equilibrium state serves as the reference thermodynamic equilibrium background (at fixed $N, p, T$, parameterized by $\\beta=1/(k_B T)$) for Right's near-equilibrium local-equilibrium regime. Neither Left's $\\beta$ (unit $\\mathrm{J^{-1}}$) nor enthalpy response is equated with specific Right force components `X i` in `Result`; Right's force vectors `X` enter this bridge as dimensionless test vectors in `ONREC.entropyProduction L X` (`BP2`), avoiding a dimensionally/conceptually wrong identification of a static inverse temperature with irreversible thermodynamic forces."
+    },
+    {
+      "left": "`ChemRelation.heatCapacityOnsagerMatrix` 的对称性（构造自左端标量 $C_p$，由 `Matrix.isSymm_diagonal` 给出）与标量二阶累积量对称形式 `ONREC.symmetricPart` 的类比对象（左端 `NPT.variance_nonneg_of_integrable` 的中心二阶矩二次型非负）",
+      "right": "`Matrix.IsSymm`（右端 `hreciprocity`）与 `ONREC.symmetricPart`（`(L + Lᵀ)/2`）及其 `Matrix.PosSemidef`",
+      "mapping_zh": "左端 `NPT` 形式化本身不含一般矩阵 `L` 或微观可逆性前提（`hreciprocity` 在左端无对应物，见兼容矩阵 `no_counterpart`）。在桥 `BP1` 限定的标量对角矩阵类中，`L.IsSymm` 由 `Matrix.diagonal` 的对称性自动成立，`ONREC.symmetricPart L = L` 由 `ChemRelation.symmetricPart_heatCapacityOnsagerMatrix` 证出，因此右端的 `symmetricPart` 半正定判据退化为标量非负 `0 ≤ C_p / τ`，与左端标量方差非负 `0 ≤ Var(𝓗)`（可经 `NPT.variance_nonneg_of_integrable` 理解为单可观测中心二阶矩二次型非负）对应。该对应不推广到非对角矩阵：`bridgeFailure_nonreciprocal` 明确证明 `hreciprocity` 不能由此推出。",
+      "mapping_en": "Left's `NPT` formalization itself contains neither a general matrix `L` nor a microscopic-reversibility premise (`hreciprocity` has no counterpart on Left; see `no_counterpart` in the compatibility matrix). Inside the scalar diagonal matrix class singled out by `BP1`, `L.IsSymm` holds automatically by `Matrix.diagonal` symmetry and `ONREC.symmetricPart L = L` is proved in `ChemRelation.symmetricPart_heatCapacityOnsagerMatrix`; hence Right's `symmetricPart` positive-semidefiniteness criterion reduces to scalar nonnegativity `0 ≤ C_p / τ`, corresponding to Left's scalar variance nonnegativity `0 ≤ Var(𝓗)` (interpretable via `NPT.variance_nonneg_of_integrable` as nonnegativity of the single-observable centered second-moment quadratic form). This correspondence does NOT extend to non-diagonal matrices: `bridgeFailure_nonreciprocal` proves `hreciprocity` does not follow."
+    },
+    {
+      "left": "`NPT.FiberedNPT.quantityConvention` 与 `NPT.npt_heatCapacityP_rescale_referenceVolume`（$V_0$ 参考体积约定及 $C_p$ 的 $V_0$ 不变性）",
+      "right": "`ONREC.entropyProductionConvention`、`ONREC.entropyProductionUnit`、`ONREC.DimensionalPairing` 与 `ONREC.DimensionalPairing.coefficient_paired_dimension`",
+      "mapping_zh": "单位记录与参考态约定之间的映射（`BP2`）：左端 `quantityConvention` 记录协调 SI 数值与固定 $N,p$、参考体积 $V_0$ 独立于 $\\beta,p$ 的约定；右端 `entropyProductionConvention` 记录 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$ 与“全系统近平衡、共轭力–通量配对”的参考约定，`DimensionalPairing` 逐分量记录量纲相加关系。桥选取 `dimensionlessForcePairing` 使 `coefficientDimension = entropyProductionDimension`，并由 `coefficient_paired_dimension` 保证逐对相加闭合。参考体积 $V_0$ 在右端没有对应参数（`no_counterpart`），但由于 $C_p$ 与桥接 `L` 均满足 $V_0 \\to c V_0$ 不变性（`ChemRelation.heatCapacityOnsagerMatrix_referenceVolume_invariant`），两侧参考约定相容。",
+      "mapping_en": "Mapping between unit records and reference conventions (`BP2`): Left's `quantityConvention` records coherent-SI values with fixed $N, p$ and reference volume $V_0$ independent of $\\beta, p$; Right's `entropyProductionConvention` records $\\mathrm{J\\,K^{-1}\\,s^{-1}}$ and 'whole system near equilibrium, conjugate force–flux pairing', while `DimensionalPairing` records componentwise additive dimensions. The bridge chooses `dimensionlessForcePairing` so `coefficientDimension = entropyProductionDimension`, with additive closure guaranteed by `coefficient_paired_dimension`. Right has no counterpart parameter for reference volume $V_0$ (`no_counterpart`), but the conventions are compatible because both $C_p$ and the bridged `L` are invariant under $V_0 \\to c V_0$ (`ChemRelation.heatCapacityOnsagerMatrix_referenceVolume_invariant`)."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "BP1",
+      "statement_zh": "标量对角桥与时标前提：存在正动力学时间尺度 $τ>0$（以 $\\mathrm{s}$ 计），使得右端唯象矩阵等于由左端单体系热容 $C_p$ 诱导的各向同性对角矩阵，即 `hbridge : ChemRelation.bridgePremise L (F.heatCapacityP kB V₀ p T) τ`，展开为 `L = ChemRelation.heatCapacityOnsagerMatrix ι (F.heatCapacityP kB V₀ p T) τ ∧ 0 < τ`。该识别把左端平衡热容经 $C_p/\\tau$ 映射为右端标量传输系数的候选子类，不是任一卡片的定理，在 `ChemRelation.Result` 中作为显式假设保留。",
+      "statement_en": "Scalar-diagonal and time-scale bridge premise: there is a positive kinetic time scale $\\tau>0$ (in seconds) such that Right's phenomenological matrix equals the isotropic diagonal matrix induced by Left's single-system heat capacity $C_p$, i.e., `hbridge : ChemRelation.bridgePremise L (F.heatCapacityP kB V₀ p T) τ`, unfolding to `L = ChemRelation.heatCapacityOnsagerMatrix ι (F.heatCapacityP kB V₀ p T) τ ∧ 0 < τ`. This maps Left's equilibrium heat capacity via $C_p/\\tau$ into a candidate subclass of scalar transport coefficients; it is a theorem of neither card and is retained as an explicit hypothesis of `ChemRelation.Result`.",
+      "source": "Bridge modeling assumption introduced by this relation artifact to connect Left `NPT.FiberedNPT.heatCapacityP` (TH-000266, sub_8f7863ded28da7885ae59cac) with Right `Matrix` phenomenological coefficients (TH-000271, sub_043adc8b028efe64d534042c); motivated by dimension matching via `ONREC.entropyProductionDimension` and restricted to diagonal matrices for exact reciprocity discharge. Not asserted by either card.",
+      "status": "explicit_hypothesis",
+      "discharged_by": "Retained as explicit hypothesis `hbridge` of `ChemRelation.Result` and `ChemRelation.result` (and `ChemRelation.Result_of_primary_hypotheses`); non-vacuity/satisfiability of the premise intersection proved by `ChemRelation.Witness.idealGas_Result` (for all positive parameters on `NPT.idealGas1D`), `ChemRelation.Witness.witness_Result` ($\\tau=1$, $C_p=5/2$, `L = Matrix.diagonal (fun _ : Fin 2 => 5/2)`), and `ChemRelation.Witness.witness_Result_of_dominated`."
+    },
+    {
+      "id": "BP2",
+      "statement_zh": "符号、单位与力配对约定：实数均为协调 SI 单位下的数值代表；左端 `C_p` 单位为 $\\mathrm{J\\,K^{-1}}$（`ChemLean.Kernel.Dimension.heatCapacity`），`Var(𝓗)` 单位为 $\\mathrm{J^2}$，`τ` 单位为秒（`ChemLean.Kernel.Dimension.time`），`C_p / τ` 与 `ONREC.entropyProductionDimension` 同为 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$；力–通量配对取 `ChemRelation.bridgedForcePairing ι`（即 `ONREC.dimensionlessForcePairing ι`，力无量纲，`coefficientDimension = entropyProductionDimension`）。左端 `C_p` 为固定 $N$ 单体系热容而非摩尔热容。该约定汇总为 `ChemRelation.relationConvention`（`ChemLean.Kernel.QuantityConvention`）。",
+      "statement_en": "Symbol, unit, and force-pairing convention: reals represent coherent-SI numerical values; Left's `C_p` has unit $\\mathrm{J\\,K^{-1}}$ (`ChemLean.Kernel.Dimension.heatCapacity`), `Var(𝓗)` has unit $\\mathrm{J^2}$, `τ` is in seconds (`ChemLean.Kernel.Dimension.time`), and `C_p / τ` shares `ONREC.entropyProductionDimension` ($\\mathrm{J\\,K^{-1}\\,s^{-1}}$). Force–flux pairing is `ChemRelation.bridgedForcePairing ι` (`ONREC.dimensionlessForcePairing ι`, dimensionless forces, `coefficientDimension = entropyProductionDimension`). Left's `C_p` is single-system at fixed $N$, not molar. Recorded in `ChemRelation.relationConvention` (`ChemLean.Kernel.QuantityConvention`).",
+      "source": "Unit and dimension conventions from Left `NPT.FiberedNPT.quantityConvention` (TH-000266 interface A1/units_conventions) and Right `ONREC.entropyProductionDimension`, `ONREC.dimensionlessForcePairing`, `ONREC.entropyProductionConvention` (TH-000271 interface A5/A7).",
+      "status": "convention",
+      "discharged_by": "Convention only (no physical law asserted). Its arithmetic dimensional identities are machine-checked in Lean: `ChemRelation.rateScaleDimension_eq` (`rateScaleDimension = ONREC.entropyProductionDimension` by `rfl`) and `ChemRelation.bridgedForcePairing_dimension` (via `ONREC.DimensionalPairing.coefficient_paired_dimension`); distinction of unscaled dimensions proved by `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension`."
+    },
+    {
+      "id": "BP3",
+      "statement_zh": "左端继承正则性与参数正性前提：主定理保留 `R : F.DominatedRegularity V₀ β p s`（打包左端参考体积正性 `V₀ > 0`、$\\beta$ 的开邻域、`Δ_N(b,p) > 0`、一阶二阶矩有限与内外层可积局部控制函数，从而保证积分号下求导合法）、`hkB : 0 < kB`、`hT : 0 < T`、`hβ : β = NPT.inverseTemperature kB T`。它们继承自 TH-000266 的 A2–A4 与 premise_gaps（积分收敛、矩有限、积分号下求导），在 `ChemRelation.Result` 中显式保留，不被右端任何假设消去。",
+      "statement_en": "Left inherited regularity and parameter positivity premises: `Result` retains `R : F.DominatedRegularity V₀ β p s` (bundling positivity `V₀ > 0`, open neighborhood of `β`, `Δ_N(b,p) > 0`, finite first and second moments, and integrable inner/outer local dominators discharging differentiation under the integral signs), together with `hkB : 0 < kB`, `hT : 0 < T`, `hβ : β = NPT.inverseTemperature kB T`. Inherited from TH-000266 A2–A4 and premise_gaps (integral convergence, finite moments, differentiation under integral signs), explicitly retained on `ChemRelation.Result` and never discharged by any Right hypothesis.",
+      "source": "Inherited from Left TH-000266 interface assumptions A2/A3/A4 (sub_8f7863ded28da7885ae59cac premise_gaps on neighborhood `Δ_N > 0` and domination/`HasDerivAt` regularity), bundled in the accepted structure `NPT.FiberedNPT.DominatedRegularity`.",
+      "status": "inherited",
+      "discharged_by": "Retained as explicit hypotheses `R`, `hkB`, `hT`, `hβ` of `ChemRelation.Result`; used to call Left's `NPT.npt_fluctuation_response` (via unpacking `R`, see `ChemRelation.result`) and `NPT.npt_fluctuation_response_of_dominated` (`ChemRelation.result_of_dominated`). Discharged on concrete witnesses by Left's own `NPT.idealGas1D_dominatedRegularity` and `NPT.idealGas1D_npt_response` (`ChemRelation.Witness.idealGas_Result`, `ChemRelation.Witness.witness_Result`)."
+    },
+    {
+      "id": "BP4",
+      "statement_zh": "桥接标量子类上右端两大前提的消去：`L.IsSymm`（`hreciprocity`）与 `∀ X, 0 ≤ ONREC.entropyProduction L X`（`hsecondLaw`）。在 `BP1` 限定的标量对角矩阵子类上，倒易性由对角矩阵对称性直接证出（不诉诸微观可逆性假设），熵产生非负性由左端 `0 ≤ Var(𝓗)` 与 `C_p = Var(𝓗)/(kB T²)`、`τ > 0` 证出。二者均不作为 `Result` 的额外假设保留，而是作为已证命题传给 `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`。注意：这只在桥接子类内部消去右端前提，并不证明一般矩阵的 `hreciprocity`（一般矩阵仍见继承缺口 `R_GAP1`）。",
+      "statement_en": "Discharge of Right's two main premises on the bridged scalar subclass: `L.IsSymm` (`hreciprocity`) and `∀ X, 0 ≤ ONREC.entropyProduction L X` (`hsecondLaw`). Inside `BP1`'s scalar diagonal subclass, reciprocity follows from diagonal symmetry (without invoking any microscopic-reversibility assumption) and entropy-production nonnegativity follows from Left's `0 ≤ Var(𝓗)` with `C_p = Var(𝓗)/(kB T²)` and `τ > 0`. Neither is retained as an extra hypothesis of `Result`; both are passed as proved terms to `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`. This discharges Right's premises ONLY inside the bridged subclass and does NOT prove `hreciprocity` for general matrices (still an inherited gap `R_GAP1` there).",
+      "source": "Derived within this relation artifact from Right TH-000271 `onsagerReciprocalSymmetryAndEntropyProduction_main` premises (Right `R_GAP1` and interface A3/A4) and Left TH-000266 variance nonnegativity; proof obligations discharged in Lean.",
+      "status": "discharged",
+      "discharged_by": "Discharged in Lean proofs inside `ChemRelation.result_of_six` (used by `ChemRelation.Result`): `hsymm` proved via `Matrix.isSymm_diagonal`, `hsecond` proved from `hvar0` via `entropyProduction_diagonal_nonneg_iff`, then applied to `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main L hsymm hsecond`; symmetric part identity also proved in `ChemRelation.symmetricPart_heatCapacityOnsagerMatrix` / `hsymPart`. Axiom audit of `ChemRelation.Result` shows only `[propext, Classical.choice, Quot.sound]`."
+    },
+    {
+      "id": "BP5",
+      "statement_zh": "被排除的候选桥：不引入动力学时间 `τ`、直接把热容当作唯象矩阵元的朴素等同 `L = Matrix.diagonal (fun _ => C_p)`（即令 `C_p / τ` 中的 `τ` 为无量纲 1）。检验后被排除、不作为任何定理假设使用：左端 `C_p` 量纲为 `Dimension.heatCapacity`（$\\mathrm{J\\,K^{-1}}$），而 `ONREC.entropyProductionDimension` 为 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$，两者相差时间量纲；在数值上强行令 `L = diag(C_p)` 只会使 `BP1` 退化为 `τ = 1`（暗中固定 `τ = 1 s`），不是无量纲的自然等同。",
+      "statement_en": "Excluded candidate bridge: naive direct identification `L = Matrix.diagonal (fun _ => C_p)` omitting any kinetic time scale `τ` (treating the `τ` in `C_p / τ` as dimensionless 1). Examined and excluded; never used as an assumption: Left's `C_p` has dimension `Dimension.heatCapacity` ($\\mathrm{J\\,K^{-1}}$) whereas `ONREC.entropyProductionDimension` is $\\mathrm{J\\,K^{-1}\\,s^{-1}}$, differing by a time factor; forcing `L = diag(C_p)` numerically merely collapses `BP1` to `τ = 1` (silently setting `τ = 1 s`), not a dimensionless identification.",
+      "source": "Candidate symbol mapping tested during exploration and rejected by dimensional analysis against Left `NPT.FiberedNPT.quantityConvention` and Right `ONREC.entropyProductionDimension` / `ONREC.entropyProductionUnit`.",
+      "status": "excluded",
+      "discharged_by": "Not used as an assumption anywhere. Formally excluded by Lean proofs `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` (`Dimension.heatCapacity ≠ ONREC.entropyProductionDimension`) and `ChemRelation.dropping_time_scale_forces_tau_eq_one` (for `c_p ≠ 0`, `[Nonempty ι]`, `0 < τ`, equality `diag(c_p) = heatCapacityOnsagerMatrix ι c_p τ` forces `τ = 1`)."
+    },
+    {
+      "id": "BP6",
+      "statement_zh": "被排除/反驳的候选无条件蕴含：在无 `BP1` 桥接的任意矩阵上，由左端平衡涨落/热容非负（$\\operatorname{Var}(\\mathcal H)\\ge 0$ 甚至 $>0$）推出右端熵产生非负 $\\forall X,\\sigma\\ge 0$ 或倒易对称 `L.IsSymm`；以及由熵产生非负推出倒易对称。检验后被具体反模型反驳，不作为假设使用。对一般 `L`，右端 `hreciprocity` 与 `hsecondLaw` 保持相互独立（右端 `R_GAP1` 继承保留）。",
+      "statement_en": "Excluded/refuted unconditional implication candidates: on arbitrary unbridged matrices `L`, deriving Right's entropy-production nonnegativity $\\forall X,\\sigma\\ge 0$ or reciprocity `L.IsSymm` from Left's equilibrium fluctuation/heat-capacity nonnegativity ($\\operatorname{Var}(\\mathcal H)\\ge 0$ or even $>0$); and deriving reciprocity from entropy-production nonnegativity. Examined and refuted by explicit countermodels in Lean; never used as assumptions. For general `L`, Right's `hreciprocity` and `hsecondLaw` remain mutually independent (`hreciprocity` stays an inherited premise under `R_GAP1`).",
+      "source": "Candidate implications tested in the candidate space and refuted using Right's accepted non-triviality witness `ONREC.positiveNonsymmetricMatrix` (TH-000271 `ONREC.positivity_alone_does_not_prove_reciprocity`) and constructed negative-diagonal symmetric matrices, together with Left's `NPT.idealGas1D_npt_response`.",
+      "status": "excluded",
+      "discharged_by": "Not used as an assumption. Refuted in Lean by `ChemRelation.bridgeFailure_nonreciprocal` (`0 < Var(𝓗)`, `0 < C_p`, `∀ X, 0 ≤ σ L X`, `PosSemidef`, yet `¬ L.IsSymm` and `¬ bridgePremise`), `ChemRelation.bridgeFailure_negativeDiagonal` (`0 < Var(𝓗)`, `0 < C_p`, `L.IsSymm`, yet `¬ ∀ X, 0 ≤ σ L X` and `¬ PosSemidef`), and `ChemRelation.positivity_alone_not_reciprocity_with_npt` (citing `ONREC.positivity_alone_does_not_prove_reciprocity`)."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "左 `A1`（`NPT.FiberedNPT` 经典相空间系综、`dΓ` 归一化测度、`E_N` 与 `𝓗 = E_N + pV`）与平衡静态权重",
+        "right": "右 `A1`、`A2`（近平衡局域平衡、有限时间反演偶变量、`J = L X` 线性响应与 $\\sigma = \\sum J_i X_i$ 熵共轭配对）",
+        "status": "independent",
+        "note_zh": "两者描述不同数学对象：左端是固定 $N,p,T$ 的静态 Gibbs 概率权重与积分，右端是力–通量线性映射与双线性熵产生率。它们可同时成立、互不蕴含也互不矛盾——由具体非空见证 `ChemRelation.Witness.idealGas_Result`（在 `NPT.idealGas1D` 上同时实例化左端正则性 `R` 与右端主定理前提并得出结论）正式证明。",
+        "note_en": "They concern different mathematical objects: Left is a static Gibbs weight and its integrals at fixed $N, p, T$, Right is a linear force–flux map and bilinear entropy-production rate. They hold simultaneously without implying or contradicting each other — formally witnessed by `ChemRelation.Witness.idealGas_Result` on `NPT.idealGas1D`, which instantiates Left's regularity `R` together with Right's main-theorem conclusions."
+      },
+      {
+        "left": "左 `A1`/`L_GAP1` 与 `A5`：协调 SI 实数表示，$C_p$ 为固定 $N$ 单体系热容（$\\mathrm{J\\,K^{-1}}$），非摩尔热容",
+        "right": "右 `A7` 与 `entropyProductionDimension`：$\\sigma$ 单位为 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$，`dimensionlessForcePairing` 下 `L_ij` 同量纲",
+        "status": "conditional",
+        "note_zh": "只有在引入正动力学时间 $\\tau$（以秒计）并限制 `BP1`/`BP2` 时才量纲相容：`C_p / τ` 的量纲才等于 `ONREC.entropyProductionDimension`。若不做时间换算而直接令 `L_ij = C_p`，则因 `Dimension.heatCapacity ≠ ONREC.entropyProductionDimension`（`BP5`，已被 Lean 证明排除）而不相容。因此该单位/量纲组合判为 `conditional`。",
+        "note_en": "Dimensionally compatible only after introducing a positive kinetic time $\\tau$ in seconds and restricting to `BP1`/`BP2`: `C_p / τ` then has dimension `ONREC.entropyProductionDimension`. Without this time conversion, setting `L_ij = C_p` directly is dimensionally inconsistent because `Dimension.heatCapacity ≠ ONREC.entropyProductionDimension` (`BP5`, proved in Lean). Hence status `conditional`."
+      },
+      {
+        "left": "左 `A2`、`A3`、`A4` 与 `L_GAP2`、`L_GAP3`：`V₀ > 0`、邻域内 `Δ_N > 0`、矩有限与积分号下求导（`R` / `BP3`）",
+        "right": "右 `A4`：`hsecondLaw`，对所有允许力向量 `X` 有 `0 ≤ entropyProduction L X`（任意 `L`）",
+        "status": "conditional",
+        "note_zh": "对任意未桥接矩阵 `L`，二者互不蕴含（逻辑独立）：`bridgeFailure_negativeDiagonal` 给出左端 `Var(𝓗) > 0` 而 `σ < 0` 的模型，`bridgeFailure_nonreciprocal` 给出左端 `Var(𝓗) > 0` 而 `σ ≥ 0`（但非对称）的模型。在显式桥前提 `BP1` 下才建立单向条件传递：左端 `0 ≤ Var(𝓗)` 推出桥接 `L` 的 `hsecondLaw`（并在非空指标集上建立等价 `σ ≥ 0 ↔ 0 ≤ Var(𝓗)`）。因此总体判为 `conditional`（依赖 `BP1` 的限制范围）。",
+        "note_en": "For arbitrary unbridged `L` the two are mutually non-implying (logically independent): `bridgeFailure_negativeDiagonal` realizes `Var(𝓗) > 0` with `σ < 0`, and `bridgeFailure_nonreciprocal` realizes `Var(𝓗) > 0` with `σ ≥ 0` (non-symmetric). Only under explicit bridge `BP1` does a one-way conditional transfer hold: Left's `0 ≤ Var(𝓗)` implies `hsecondLaw` for the bridged `L` (with equivalence `σ ≥ 0 ↔ 0 ≤ Var(𝓗)` on nonempty index types). Hence `conditional` on the restricted `BP1` scope."
+      },
+      {
+        "left": "左端时间反演/微观可逆性前提：无对应物（`NPT` 接口只含静态配分函数与矩，不含时间反演算子、细致平衡或回归动力学）",
+        "right": "右 `A3` 与 `R_GAP1`：`hreciprocity : L.IsSymm`（来自微观可逆性与平衡涨落按同一线性律回归，保留为显式前提）",
+        "status": "no_counterpart",
+        "note_zh": "左端 `NPT` 没有任何时间演化或微观可逆性前提可作为 `hreciprocity` 的对应物；其方差非负性纯由测度论给出（甚至 `NPT.variance_nonneg_of_integrable` 对任意非负权重成立）。因此本关系绝不声称由左端平衡系综推出微观可逆性；`BP1` 上的 `L.IsSymm` 只是人为选取对称对角矩阵的代数后果。对未桥接的一般 `L`，`hreciprocity` 仍按右端 `R_GAP1` 继承保留，并由 `bridgeFailure_nonreciprocal` 证明它独立于左端方差正性。",
+        "note_en": "Left's `NPT` has no time evolution or microscopic-reversibility premise that could serve as a counterpart to `hreciprocity`; its variance nonnegativity is purely measure-theoretic (even `NPT.variance_nonneg_of_integrable` holds for any nonnegative weight). The relation never claims to derive microscopic reversibility from an equilibrium NPT ensemble: `L.IsSymm` on `BP1` is merely an algebraic consequence of choosing symmetric diagonal matrices. For general unbridged `L`, `hreciprocity` stays inherited per `R_GAP1`, proved independent of Left's variance positivity by `bridgeFailure_nonreciprocal`."
+      },
+      {
+        "left": "左 `A3`/`L_GAP2`/`L_GAP3` 与 `BP3`：在固定 $N,p$ 下于 $\\beta$ 的开邻域 `s` 上满足可微性与控制收敛条件",
+        "right": "右 `A5` 与 `R_GAP2`：把允许力向量域取为整个实向量空间 `ι → ℝ` 以支持全局 `Matrix.PosSemidef`",
+        "status": "compatible",
+        "note_zh": "前者是热力学参数 $\\beta$ 空间中的微积分正则性条件，后者是力向量空间 $\\mathbb{R}^{\\iota}$ 上的二次型定义域约定，二者作用于完全不同的变量，不需要任何附加条件即可同时成立（`ChemRelation.Witness.idealGas_Result` 同时对 `R` 与全空间 `X` 验证成立）。主定理全程沿用全空间 `ι → ℝ`，未缩小右端允许域。",
+        "note_en": "The former is a calculus regularity condition on the thermodynamic parameter $\\beta$ neighborhood `s`, the latter a domain convention on force vectors $\\mathbb{R}^{\\iota}$ for quadratic forms; they act on entirely different variables and hold simultaneously with no extra conditions (verified simultaneously for `R` and all `X` in `ChemRelation.Witness.idealGas_Result`). `Result` keeps the full space `ι → ℝ` and never narrows Right's admissible domain."
+      },
+      {
+        "left": "左 `A6`（`L_GAP4`）与 `A4` 正则性结构：`DominatedRegularity` 要求内层（$d\\Gamma$）与外层（$dV$）局部可积控制函数及可测性（`R_GAP`/`A4` 接口项）",
+        "right": "右 `A2` 的有限代数定义与 `A6` 零磁场/无 Coriolis 限制（`L` 为给定实矩阵，无需积分号下求导）",
+        "status": "independent",
+        "note_zh": "左端的积分号下求导/控制函数假设只服务于左端 `⟨𝓗⟩` 与 `Var(𝓗)` 的解析恒等式；右端的矩阵代数（`entropyProduction`、`symmetricPart`）不依赖任何积分或控制函数。二者互不矛盾也互不蕴含（左端正则性失效不影响矩阵 `σ` 的代数定义，右端 `L` 的存在也不证明左端 `R`）。",
+        "note_en": "Left's differentiation-under-integral / domination assumptions serve only Left's analytic identities for `⟨𝓗⟩` and `Var(𝓗)`; Right's matrix algebra (`entropyProduction`, `symmetricPart`) uses no integrals or dominators. They neither contradict nor imply one another (failure of Left's regularity leaves Right's algebraic `σ` well-defined, and existence of Right's `L` proves nothing about Left's `R`)."
+      },
+      {
+        "left": "左 `reference` 缺口（`nptDelta_rescale_referenceVolume` 等，`L_GAP4` 在 premise_gaps 中的参考体积项）与 `A2`：$V_0$ 为不依赖于 $\\beta,p$ 的固定参考体积",
+        "right": "右端参考态约定：`entropyProductionConvention.reference`（全系统近平衡，无参考体积参数）",
+        "status": "no_counterpart",
+        "note_zh": "左端配分函数含人为参考体积 $V_0$（改变 $V_0$ 仅 rescale $\\Delta_N$），而右端 `L` 与 $\\sigma$ 接口不含 $V_0$。二者不冲突且可相容地组合：左端 `C_p` 对 $V_0 \\to c V_0$ 严格不变（`NPT.npt_heatCapacityP_rescale_referenceVolume`），因此桥接矩阵 `L` 同样 $V_0$ 不变（`ResultStatement` 最后一合取支及 `ChemRelation.heatCapacityOnsagerMatrix_referenceVolume_invariant` 证明）。",
+        "note_en": "Left's partition function carries a conventional reference volume $V_0$ (rescaling $V_0$ only rescales $\\Delta_N$), whereas Right's `L` and $\\sigma$ interface has no $V_0$. They do not conflict and compose compatibly: Left's `C_p` is strictly invariant under $V_0 \\to c V_0$ (`NPT.npt_heatCapacityP_rescale_referenceVolume`), so the bridged matrix `L` is also $V_0$-invariant (proved in the last conjunct of `ResultStatement` and `ChemRelation.heatCapacityOnsagerMatrix_referenceVolume_invariant`)."
+      },
+      {
+        "left": "左 `A5` 边界：不断言特定分子动力学恒压算法或热力学极限相变非解析性，$C_p$ 在固定 $N$ 下定义",
+        "right": "右 `A6` 边界：零磁场、无 Coriolis 耦合、无时间反演奇变量，不处理远离平衡非线性响应或非共轭参数化",
+        "status": "independent",
+        "note_zh": "两组适用范围排除条款分别限制各自模型的外延（一个排除 MD 算法细节与热力学极限非解析性，另一个排除磁/奇变量与远平衡非线性），内容互不重叠也互不矛盾，可在共同交集内同时遵守。本关系全程只在对称正定/熵共轭的非磁标量对角子类内讨论，未触碰任一方的排除区。",
+        "note_en": "The two scope-exclusion clauses bound their respective model domains (one excludes MD barostat details and thermodynamic-limit nonanalyticity, the other excludes magnetic/time-reversal-odd variables and far-from-equilibrium nonlinearity); they are disjoint, non-contradictory, and simultaneously respected. Our relation stays entirely inside the symmetric, positive-dissipation scalar diagonal subclass without touching either exclusion zone."
+      },
+      {
+        "left": "左端倒易/对称性结论缺失：左端只有标量方差非负 `0 ≤ Var(𝓗)`，无矩阵倒易定理",
+        "right": "右端 `positivity_alone_does_not_prove_reciprocity` 所体现的独立性：第二定律非负与倒易对称性彼此独立",
+        "status": "compatible",
+        "note_zh": "左端不声称倒易性，右端明确区分第二定律与倒易性，两者在概念上相容且相互支持这种区分。本关系的形式化结果与该立场完全一致：在 `BP1` 内 `L.IsSymm` 只是对称对角构造的副产品；离开 `BP1`，`bridgeFailure_negativeDiagonal`（对称但熵产生可负）与 `bridgeFailure_nonreciprocal`（熵产生非负但不对称）精确重演并印证了这种独立性。",
+        "note_en": "Left claims no reciprocity theorem, and Right explicitly separates the second law from reciprocity; they are conceptually compatible and mutually reinforce that distinction. Our formal results match this stance exactly: inside `BP1`, `L.IsSymm` is only a byproduct of symmetric diagonal construction; off `BP1`, `bridgeFailure_negativeDiagonal` (symmetric but negative `σ`) and `bridgeFailure_nonreciprocal` (`σ ≥ 0` but non-symmetric) reproduce and confirm this independence."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "conditionalComposition",
+    "secondary_relation_kinds": [
+      "mathematicalCoincidence",
+      "premiseDependency",
+      "distinguishability"
+    ],
+    "declaration": "ChemRelation.Result",
+    "supporting_declarations": [
+      "ChemRelation.ResultStatement",
+      "ChemRelation.Result_of_primary_hypotheses",
+      "ChemRelation.result_of_dominated",
+      "ChemRelation.general_ensemble_onsager_composition",
+      "ChemRelation.entropyProduction_diagonal_nonneg_iff",
+      "ChemRelation.rateScaleDimension_eq",
+      "ChemRelation.heatCapacityDimension_ne_entropyProductionDimension",
+      "ChemRelation.bridgedForcePairing_dimension",
+      "ChemRelation.heatCapacityOnsagerMatrix_referenceVolume_invariant",
+      "ChemRelation.heatCapacityOnsagerMatrix_eq_zero_of_var_zero",
+      "ChemRelation.bridgeFailure_negativeDiagonal",
+      "ChemRelation.bridgeFailure_nonreciprocal",
+      "ChemRelation.positivity_alone_not_reciprocity_with_npt",
+      "ChemRelation.dropping_time_scale_forces_tau_eq_one",
+      "ChemRelation.Witness.idealGas_Result",
+      "ChemRelation.Witness.witness_Result",
+      "ChemRelation.Witness.witness_Result_of_dominated"
+    ],
+    "assumptions_used": [
+      "`ChemRelation.bridgePremise` (BP1, explicit hypothesis `hbridge`: `L = ChemRelation.heatCapacityOnsagerMatrix ι (F.heatCapacityP kB V₀ p T) τ ∧ 0 < τ`)",
+      "`BP2` unit/dimensionless-force pairing convention (`ChemRelation.relationConvention`, `ChemRelation.bridgedForcePairing` = `ONREC.dimensionlessForcePairing`; `ChemRelation.rateScaleDimension_eq`)",
+      "Inherited Left hypotheses `R : NPT.FiberedNPT.DominatedRegularity V₀ β p s`, `hkB : 0 < kB`, `hT : 0 < T`, `hβ : β = NPT.inverseTemperature kB T` (BP3)",
+      "Typeclass hypotheses `[Fintype ι]`, `[DecidableEq ι]`, `[Nonempty ι]` and Right's global force domain `ONREC.ForceVector ι` (= `ι → ℝ`, Right A5)",
+      "`NPT.npt_fluctuation_response` (Left primary theorem), `NPT.npt_fluctuation_response_of_dominated`, `NPT.npt_heatCapacityP_rescale_referenceVolume`, `NPT.general_ensemble_response`, `NPT.idealGas1D_dominatedRegularity`, `NPT.idealGas1D_npt_response`",
+      "`ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main`, `ONREC.entropyProduction_nonneg_iff_symmetricPart_posSemidef`, `ONREC.DimensionalPairing.coefficient_paired_dimension`, `ONREC.positivity_alone_does_not_prove_reciprocity` and `ONREC.positiveNonsymmetricMatrix_*` non-triviality theorems",
+      "Discharged (proved, not assumed) in `ChemRelation.result_of_six`: `L.IsSymm` and `∀ X, 0 ≤ ONREC.entropyProduction L X` under `BP1`"
+    ],
+    "assumptions_zh": [
+      "显式桥前提 `BP1`：`hbridge : ChemRelation.bridgePremise L (F.heatCapacityP kB V₀ p T) τ`（即 `L = Matrix.diagonal (fun _ => C_p / τ)` 且 `0 < τ`），作为 `ChemRelation.Result` 参数 `hbridge` 保留。",
+      "单位与力配对约定 `BP2`：协调 SI 实数，`ONREC.dimensionlessForcePairing`（`ChemRelation.bridgedForcePairing`），`τ` 以秒为单位（`ChemRelation.rateScaleDimension_eq` 证明量纲等式）。",
+      "左端继承前提 `BP3`：`R : F.DominatedRegularity V₀ β p s`（含 `0 < V₀`、`Δ_N > 0`、矩有限与局部控制函数）及 `hkB : 0 < kB`、`hT : 0 < T`、`hβ : β = NPT.inverseTemperature kB T`。",
+      "右端允许域与类型约定（与 `R_GAP2` 一致）：全部实向量 `X : ONREC.ForceVector ι` 为允许力向量；`[Fintype ι]`、`[DecidableEq ι]`、`[Nonempty ι]`（后者用于 `σ ≥ 0 ↔ C_p ≥ 0` 的必要性方向）。",
+      "在 `BP1` 内由本工件证出而非假设的右端前提（`BP4`）：`L.IsSymm` 与 `∀ X, 0 ≤ ONREC.entropyProduction L X`，二者传给 `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main` 得出 `PosSemidef`。"
+    ],
+    "assumptions_en": [
+      "Explicit bridge premise `BP1`: `hbridge : ChemRelation.bridgePremise L (F.heatCapacityP kB V₀ p T) τ` (i.e., `L = Matrix.diagonal (fun _ => C_p / τ)` and `0 < τ`), retained as parameter `hbridge` of `ChemRelation.Result`.",
+      "Unit and force-pairing convention `BP2`: coherent-SI reals, `ONREC.dimensionlessForcePairing` (`ChemRelation.bridgedForcePairing`), `τ` in seconds (`ChemRelation.rateScaleDimension_eq` proves the dimension equality).",
+      "Left inherited premises `BP3`: `R : F.DominatedRegularity V₀ β p s` (bundling `0 < V₀`, `Δ_N > 0`, finite moments, and local integrable dominators) plus `hkB : 0 < kB`, `hT : 0 < T`, `hβ : β = NPT.inverseTemperature kB T`.",
+      "Right admissible-domain and type conventions (matching `R_GAP2`): all real vectors `X : ONREC.ForceVector ι` are admissible forces; `[Fintype ι]`, `[DecidableEq ι]`, `[Nonempty ι]` (the last used for the necessity direction of `σ ≥ 0 ↔ C_p ≥ 0`).",
+      "Right premises proved rather than assumed inside `BP1` (`BP4`): `L.IsSymm` and `∀ X, 0 ≤ ONREC.entropyProduction L X`, passed to `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main` to obtain `PosSemidef`."
+    ],
+    "witness": {
+      "declaration": "ChemRelation.Witness.witness_Result",
+      "secondary_declaration": "ChemRelation.Witness.idealGas_Result",
+      "values_zh": "第一组见证 `ChemRelation.Witness.witness_Result` 取 1D 经典理想气体 `NPT.idealGas1D 1 1`（$m=h=1$），$V_0=p=k_B=T=\\tau=1$，指标类型 `ι = Fin 2`（`Fintype`、`DecidableEq`、`Nonempty` 实例均为标准实例），桥接矩阵 $L=\\mathrm{heatCapacityOnsagerMatrix}(\\mathrm{Fin}\\,2)(C_p)(1)$。由左端已证 `NPT.idealGas1D_npt_response` 精确给出：$\\langle\\mathcal H\\rangle=5/2$、$\\operatorname{Var}(\\mathcal H)=5/2>0$、$C_p=5/2>0$（所有积分号下求导与正则性前提由左端工件内部证明，非空可满足）；同时 $L=\\mathrm{Matrix.diagonal}(\\mathrm{fun}\\ \\_ : \\mathrm{Fin}\\,2 \\Rightarrow 5/2)$，`bridgePremise L C_p 1` 成立，`ChemRelation.ResultStatement` 的全部 15 项结论成立，且 $X=(1,1)$（Lean 中 `fun _ => 1`）处的熵产生精确为 $\\sigma=5>0$（非零正耗散）。\n第二组参数化非空见证 `ChemRelation.Witness.idealGas_Result` 证明：对任意正参数 $m,h,V_0,p,k_B,T,\\tau>0$，取 $R=\\mathrm{NPT.idealGas1D\\_dominatedRegularity}(\\dots)$（左端接口定理，直接满足 `R : F.DominatedRegularity V₀ β p (Set.Ioi (β/2))` 与 `β = inverseTemperature kB T`），并将 `L` 取为桥接对角矩阵 `heatCapacityOnsagerMatrix (Fin 2) C_p τ`，则 `BP1` 由 `⟨rfl, hτ⟩` 满足且 `ChemRelation.Result` 的完整陈述成立——证明 `Result` 的前提交集在无限多个具体物理参数点非空，绝不空泛。另有 `ChemRelation.Witness.witness_Result_of_dominated` 使用 `result_of_dominated`（`NPT.npt_fluctuation_response_of_dominated`）给出 $\\operatorname{Var}(\\mathcal H)>0$ 且 $\\sigma((1,1))>0$ 的第二族见证。",
+      "values_en": "First witness `ChemRelation.Witness.witness_Result` takes the 1D classical ideal gas `NPT.idealGas1D 1 1` ($m=h=1$), $V_0=p=k_B=T=\\tau=1$, index type `ι = Fin 2` (with standard `Fintype`, `DecidableEq`, `Nonempty` instances), and bridged matrix $L=\\mathrm{heatCapacityOnsagerMatrix}(\\mathrm{Fin}\\,2)(C_p)(1)$. Left's proved `NPT.idealGas1D_npt_response` gives exactly $\\langle\\mathcal H\\rangle=5/2$, $\\operatorname{Var}(\\mathcal H)=5/2>0$, and $C_p=5/2>0$ (all differentiation-under-integral and regularity premises discharged inside Left's accepted artifact); simultaneously $L=\\mathrm{Matrix.diagonal}(\\mathrm{fun}\\ \\_ : \\mathrm{Fin}\\,2 \\Rightarrow 5/2)$, `bridgePremise L C_p 1` holds, all 15 conjuncts of `ChemRelation.ResultStatement` hold, and entropy production at $X=(1,1)$ (Lean `fun _ => 1`) equals exactly $\\sigma=5>0$ (strictly positive dissipation).\nSecond parametric non-vacuity witness `ChemRelation.Witness.idealGas_Result` proves that for arbitrary positive parameters $m,h,V_0,p,k_B,T,\\tau>0$, taking $R=\\mathrm{NPT.idealGas1D\\_dominatedRegularity}(\\dots)$ (Left's interface definition supplying `R : F.DominatedRegularity V₀ β p (Set.Ioi (β/2))` and `β = inverseTemperature kB T`) and `L = heatCapacityOnsagerMatrix (Fin 2) C_p τ` satisfies `BP1` via `⟨rfl, hτ⟩` and makes `ChemRelation.Result` itself hold — showing the premise intersection of `Result` is non-empty at infinitely many concrete physical parameter points, never vacuous. Additionally `ChemRelation.Witness.witness_Result_of_dominated` uses `result_of_dominated` (`NPT.npt_fluctuation_response_of_dominated`) to give a second family with $\\operatorname{Var}(\\mathcal H)>0$ and $\\sigma((1,1))>0$."
+    },
+    "boundary_zh": "边界/排除点由 `ChemRelation.bridgeFailure_negativeDiagonal`、`ChemRelation.bridgeFailure_nonreciprocal`、`ChemRelation.dropping_time_scale_forces_tau_eq_one` 与 `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` 严格给出：无 `BP1` 时 `L.IsSymm`、`σ ≥ 0` 与左端 `Var(𝓗) > 0` 三者中任意两者成立均不蕴含第三者；无 `τ` 的裸映射违反量纲。",
+    "boundary_en": "Boundaries/exclusion points are given formally by `ChemRelation.bridgeFailure_negativeDiagonal`, `ChemRelation.bridgeFailure_nonreciprocal`, `ChemRelation.dropping_time_scale_forces_tau_eq_one`, and `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension`: without `BP1`, any two of `L.IsSymm`, `σ ≥ 0`, and Left's `Var(𝓗) > 0` can hold without implying the third; and any unscaled `τ`-free map violates dimensions.",
+    "summary_zh": "在明确受限的共享候选空间 $\\mathcal{C}$（左端 `NPT.FiberedNPT` 平衡系综在固定 $N,p$、$V_0>0,k_B>0,T>0$、$\\beta=1/(k_BT)$ 与局部控制正则性 `R` 下，与右端有限非空指标集 `ι` 上的实矩阵 `L`、全空间力向量 `ONREC.ForceVector ι` 及正动力学时间参数 `τ` 的配对）内，`ChemRelation.Result` 证明了条件组合（`conditionalComposition`）。\n具体地，在显式桥前提 `BP1`（`hbridge : ChemRelation.bridgePremise L C_p τ`，即 $L=\\mathrm{diag}(C_p/\\tau)$ 且 $\\tau>0$）、单位/力配对约定 `BP2`（无量纲力 `dimensionlessForcePairing`）与左端继承前提 `BP3`（`R`、`hkB`、`hT`、`hβ`）下：\n(1) 左端 `NPT.npt_fluctuation_response` 的全部核心响应恒等式成立（$\\langle\\mathcal H\\rangle=-\\partial_\\beta\\ln\\Delta_N$、$\\operatorname{Var}(\\mathcal H)=\\partial_\\beta^2\\ln\\Delta_N$），且 $0\\le\\operatorname{Var}(\\mathcal H)$、$0\\le\\partial_\\beta^2\\ln\\Delta_N$、$C_p=\\operatorname{Var}(\\mathcal H)/(k_BT^2)$，进而推出左端接口未单独列出的结论 $0\\le C_p$（单体系定压热容非负）。\n(2) 右端主定理 `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main` 的两个前提在桥接子类上均被证出而非假设：`L.IsSymm` 由对角矩阵对称性给出，`∀ X, 0 ≤ entropyProduction L X` 由 $0\\le\\operatorname{Var}(\\mathcal H)$ 经 $\\tau>0$ 推出；因此得到 `L.IsSymm`、`ONREC.symmetricPart L = L`、`(ONREC.symmetricPart L).PosSemidef` 与 `∀ X, 0 ≤ σ`（`BP4`，status 为 `discharged`）。\n(3) 建立了结构性双条件等价（非仅由真值相等得出，而是经 `ChemRelation.entropyProduction_diagonal_nonneg_iff` 的标量代数链证明）：`（∀ X, 0 ≤ σ L X） ↔ 0 ≤ Var(𝓗)`、`（∀ X, 0 ≤ σ L X） ↔ 0 ≤ C_p`，以及定量换算恒等式 `(kB * T² * τ) * σ(X) = Var(𝓗) * ∑ i, (X i)²`（两侧量纲均为 $\\mathrm{J^2}$）和桥接矩阵对参考体积 `V₀` 的不变性（$V_0 \\to c V_0$，$c\\ne 0$）。\n次要关系性质（`secondary_relation_kinds`）与边界如下：\n• `mathematicalCoincidence` 与单位差异：左端 $C_p$ 的量纲是 $\\mathrm{J\\,K^{-1}}$（`Dimension.heatCapacity`），右端熵产生率 $\\sigma$ 的量纲是 $\\mathrm{J\\,K^{-1}\\,s^{-1}}$（`ONREC.entropyProductionDimension`），由 `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` 在 Lean 中严格证明二者不等。因此不含 $\\tau$ 的朴素等同 `L = diag(C_p)`（候选 `BP5`）被排除（`dropping_time_scale_forces_tau_eq_one` 证明省略 $\\tau$ 会强行固定 $\\tau=1\\,\\mathrm{s}$）；桥接后 `σ ≥ 0` 与 `C_p ≥ 0` 判据的重合只是标量二次型非负性的形式巧合，不是 Green–Kubo 输运系数公式（左端没有时间相关函数或动力学）。\n• `premiseDependency`：对一般未桥接矩阵，右端 `hreciprocity` 保持独立且必须继承（`R_GAP1`）。本关系证明左端平衡方差正性绝不能替代它：`ChemRelation.bridgeFailure_nonreciprocal` 证明在左端 $\\operatorname{Var}(\\mathcal H)>0$ 且 $C_p>0$ 时，`ONREC.positiveNonsymmetricMatrix` 满足全空间 $\\sigma\\ge0$ 与对称部分半正定，却满足 $\\neg L.\\mathrm{IsSymm}$ 且不满足 `BP1`；亦引用右端自身的 `ONREC.positivity_alone_does_not_prove_reciprocity`。\n• `distinguishability`（前提或桥失效时如何区分两侧）：本关系明确不是 `modelEquivalence` 也不是 `resultEquivalence`——两侧报告的不是同一个量（平衡焓方差/热容 vs 非平衡熵产生率与矩阵对称性）。当桥前提 `BP1` 失效或前提不再保留时，两侧严格可区分：`ChemRelation.bridgeFailure_negativeDiagonal` 给出对称矩阵 `diag(-1, -1)`，其 `L.IsSymm` 为真但 $\\sigma$ 在 `X = (1,1)` 处为 $-2<0$、`PosSemidef` 失效且 `BP1` 不成立，而同一模型中左端理想气体仍严格有 $\\operatorname{Var}(\\mathcal H)=\\frac52(k_BT)^2>0$、$C_p=\\frac52 k_B>0$；反向地，`bridgeFailure_nonreciprocal` 中右端 $\\sigma\\ge0$ 为真而倒易性为假。即去掉 `BP1` 后，`Var(𝓗)≥0` 与 `(L.IsSymm, σ≥0)` 之间两个方向的蕴含均被反模型否定。若左端正则性 `BP3`（`R`）失效，左端响应恒等式 `C_p = Var(𝓗)/(kB T²)` 不再由本定理保障，桥接关系随之不保证成立（但纯静态方差非负在矩可积时仍成立，与动力学无关，更显其不同于不可逆熵产生第二定律）。\n非空具体见证：由 `ChemRelation.Witness.idealGas_Result`（对任意 $m,h,V_0,p,k_B,T,\\tau>0$ 在 `NPT.idealGas1D` 上直接实例化 `ChemRelation.Result`，左端正则性由 `NPT.idealGas1D_dominatedRegularity` 消去）与数值见证 `ChemRelation.Witness.witness_Result`（$m=h=V_0=p=k_B=T=\\tau=1$，$\\langle\\mathcal H\\rangle=\\operatorname{Var}(\\mathcal H)=C_p=5/2$，桥接矩阵 $L=\\mathrm{diag}(5/2,5/2)$，在 $X=(1,1)$ 处熵产生 $\\sigma=5>0$，且 `bridgePremise` 成立）提供，前提非空非平凡。",
+    "summary_en": "Within an explicitly restricted shared candidate space $\\mathcal{C}$ (pairing a left `NPT.FiberedNPT` equilibrium ensemble at fixed $N, p$, with $V_0>0, k_B>0, T>0$, $\\beta=1/(k_B T)$ and local domination regularity `R`, with a right real matrix `L` on a finite nonempty index type `ι`, all force vectors `ONREC.ForceVector ι`, and a positive kinetic time parameter `τ`), `ChemRelation.Result` proves a **conditional composition** (`conditionalComposition`).\nSpecifically, under the explicit bridge premise `BP1` (`hbridge : ChemRelation.bridgePremise L C_p τ`, i.e., $L=\\mathrm{diag}(C_p/\\tau)$ and $\\tau>0$), the unit/force-pairing convention `BP2` (`dimensionlessForcePairing` for dimensionless forces), and Left's inherited premises `BP3` (`R`, `hkB`, `hT`, `hβ`):\n(1) All core response identities of Left's `NPT.npt_fluctuation_response` hold ($\\langle\\mathcal H\\rangle=-\\partial_\\beta\\ln\\Delta_N$, $\\operatorname{Var}(\\mathcal H)=\\partial_\\beta^2\\ln\\Delta_N$), together with $0\\le\\operatorname{Var}(\\mathcal H)$, $0\\le\\partial_\\beta^2\\ln\\Delta_N$, and $C_p=\\operatorname{Var}(\\mathcal H)/(k_B T^2)$, from which we further derive $0\\le C_p$ (nonnegativity of single-system $C_p$, not stated separately in Left's interface).\n(2) Both premises of Right's main theorem `ONREC.onsagerReciprocalSymmetryAndEntropyProduction_main` are **proved rather than assumed** on the bridged subclass: `L.IsSymm` by diagonal symmetry and `∀ X, 0 ≤ entropyProduction L X` from $0\\le\\operatorname{Var}(\\mathcal H)$ via $\\tau>0$; consequently `L.IsSymm`, `ONREC.symmetricPart L = L`, `(ONREC.symmetricPart L).PosSemidef`, and `∀ X, 0 ≤ σ` follow (`BP4`, status `discharged`).\n(3) Structural biconditional equivalences are established (via the genuine scalar algebraic chain `ChemRelation.entropyProduction_diagonal_nonneg_iff`, not `iff_of_true`): `（∀ X, 0 ≤ σ L X） ↔ 0 ≤ Var(𝓗)` and `（∀ X, 0 ≤ σ L X） ↔ 0 ≤ C_p`, together with the exact conversion identity `(kB * T² * τ) * σ(X) = Var(𝓗) * ∑ i, (X i)²` (both sides in $\\mathrm{J^2}$) and reference-volume invariance under $V_0 \\to c V_0$ ($c\\ne 0$).\nSecondary relation aspects (`secondary_relation_kinds`) and boundaries:\n• `mathematicalCoincidence` and unit separation: Left's $C_p$ has dimension $\\mathrm{J\\,K^{-1}}$ (`Dimension.heatCapacity`), whereas Right's entropy-production rate $\\sigma$ has dimension $\\mathrm{J\\,K^{-1}\\,s^{-1}}$ (`ONREC.entropyProductionDimension`); `ChemRelation.heatCapacityDimension_ne_entropyProductionDimension` proves them unequal in Lean. Hence the naive `τ`-free identification `L = diag(C_p)` (`BP5`) is excluded (`dropping_time_scale_forces_tau_eq_one` proves omitting $\\tau$ forces $\\tau=1\\,\\mathrm{s}$); the coincidence of `σ ≥ 0` with `C_p ≥ 0` inside the bridged scalar subclass is only a formal coincidence of quadratic-form nonnegativity, not a Green–Kubo transport formula (Left contains no time correlations or dynamics).\n• `premiseDependency`: for general unbridged `L`, Right's `hreciprocity` remains independent and must be inherited (`R_GAP1`). We prove Left's equilibrium variance positivity can never substitute for it: `ChemRelation.bridgeFailure_nonreciprocal` shows that with Left's $\\operatorname{Var}(\\mathcal H)>0$ and $C_p>0$, `ONREC.positiveNonsymmetricMatrix` satisfies $\\sigma\\ge0$ on all vectors and PSD symmetric part yet fails `L.IsSymm` and `BP1`; we also cite Right's own `ONREC.positivity_alone_does_not_prove_reciprocity`.\n• `distinguishability` (how the two sides are distinguished when premises or the bridge fail): this is explicitly NOT `modelEquivalence` and NOT `resultEquivalence` — the two sides report different physical quantities (equilibrium enthalpy variance/heat capacity vs irreversible entropy-production rate and matrix symmetry). When `BP1` fails, they are strictly distinguishable: `ChemRelation.bridgeFailure_negativeDiagonal` gives the symmetric matrix `diag(-1, -1)` with `L.IsSymm` true yet $\\sigma = -2 < 0$ at `X = (1,1)`, `PosSemidef` false, and `BP1` false, while in the very same parameter setting Left's ideal gas still has $\\operatorname{Var}(\\mathcal H)=\\frac52(k_B T)^2>0$ and $C_p=\\frac52 k_B>0$. Conversely, in `bridgeFailure_nonreciprocal`, Right's $\\sigma\\ge0$ holds while reciprocity fails. Thus off `BP1`, countermodels refute both directions of implication between `Var(𝓗)≥0` and `(L.IsSymm, σ≥0)`. If Left's regularity `BP3` (`R`) fails, the heat-capacity identity `C_p = Var(𝓗)/(kB T²)` is no longer guaranteed by this theorem and the bridged relation is not asserted (whereas static variance nonnegativity from integrable moments holds independently of any dynamics, underscoring its difference from irreversible entropy production).\nNon-empty concrete witnesses: `ChemRelation.Witness.idealGas_Result` (instantiates `ChemRelation.Result` itself on `NPT.idealGas1D` for arbitrary $m,h,V_0,p,k_B,T,\\tau>0$, with `BP3` discharged by `NPT.idealGas1D_dominatedRegularity`) and the numerical witness `ChemRelation.Witness.witness_Result` ($m=h=V_0=p=k_B=T=\\tau=1$, giving $\\langle\\mathcal H\\rangle=\\operatorname{Var}(\\mathcal H)=C_p=5/2$, bridged matrix $L=\\mathrm{diag}(5/2,5/2)$, entropy production $\\sigma=5>0$ at $X=(1,1)$, and `bridgePremise` satisfied), proving the premise intersection non-vacuous."
+  },
+  "limitations_zh": [
+    "桥前提 `BP1`（`L = diag(C_p/τ)`、`τ > 0`）是外部建模识别而非物理定律：真实 Onsager 系数 $L_{ij}$ 由 Green–Kubo 时间积分 $\\int_0^\\infty \\langle J_i(0)J_j(t)\\rangle\\,dt$（或等效回归动力学）决定，通常不等于静态热容除以单一时间常数；本关系不证明也不暗示这种物理等式。",
+    "正结论仅限于标量对角矩阵子类（非对角、含交叉耦合的矩阵被排除在 `Result` 的正向等价之外）；对任意未桥接 `L`，右端 `hreciprocity` 仍继承为显式前提（`R_GAP1`），本工件没有从微观可逆性推导 `L.IsSymm` 的随机动力学模型。",
+    "左端结论依赖其正则性前提（`R : DominatedRegularity` 或 `npt_fluctuation_response` 的显式积分/`HasDerivAt` 条件）；若缺少积分收敛或积分号下求导条件，`C_p = Var(𝓗)/(kB T²)` 与相应响应恒等式不在本关系保证范围内（左端 `L_GAP2`、`L_GAP3`）。",
+    "右端允许域按 `R_GAP2` 取整个实向量空间 `ι → ℝ`；若物理允许力域只是真子集（锥或子空间），全局 `Matrix.PosSemidef` 结论与子集上非负性之间不能无条件互换，需另加域桥前提（不在本候选空间内）。",
+    "左端 `C_p` 是固定 $N$ 的单体系热容（$\\mathrm{J\\,K^{-1}}$），不是 kernel `HeatCapacityCurve` 的摩尔热容；本关系不涉及热力学极限相变非解析性、MD 恒压算法、磁场/Coriolis/时间反演奇变量或远平衡非线性响应。"
+  ],
+  "limitations_en": [
+    "Bridge premise `BP1` (`L = diag(C_p/τ)`, `τ > 0`) is an external modeling identification, not a physical law: real Onsager coefficients $L_{ij}$ are determined by Green–Kubo time integrals $\\int_0^\\infty \\langle J_i(0)J_j(t)\\rangle\\,dt$ (or equivalent regression dynamics), generally not equal to static heat capacity divided by a single time constant; this relation neither proves nor suggests such a physical equality.",
+    "The positive conclusions are restricted to the scalar diagonal matrix subclass (non-diagonal, cross-coupled matrices lie outside `Result`'s positive equivalences); for arbitrary unbridged `L`, Right's `hreciprocity` remains inherited as an explicit premise (`R_GAP1`), as this artifact constructs no stochastic microscopic model deriving `L.IsSymm` from microscopic reversibility.",
+    "Left's conclusions depend on its regularity premises (`R : DominatedRegularity` or the explicit integral/`HasDerivAt` conditions of `npt_fluctuation_response`); without convergence and differentiation under the integral sign, `C_p = Var(𝓗)/(kB T²)` and the response identities are not guaranteed here (Left `L_GAP2`, `L_GAP3`).",
+    "Right's admissible domain follows `R_GAP2` as the whole real vector space `ι → ℝ`; if physical admissible forces form only a proper subset (cone or subspace), global `Matrix.PosSemidef` and nonnegativity on that subset are not unconditionally interchangeable without an additional domain bridge premise (outside this candidate space).",
+    "Left's `C_p` is single-system heat capacity at fixed $N$ ($\\mathrm{J\\,K^{-1}}$), not molar heat capacity in kernel `HeatCapacityCurve`; the relation addresses neither thermodynamic-limit nonanalytic phase transitions, MD barostats, magnetic/Coriolis/time-reversal-odd couplings, nor far-from-equilibrium nonlinear response."
+  ],
+  "review_notes_zh": "布局与纪律：严格遵循关系纪律 v2 §3 标准布局——`Proofs/LeftInterface.lean`（TH-000266, version 1, sub_8f7863ded28da7885ae59cac）与 `Proofs/RightInterface.lean`（TH-000271, version 1, sub_043adc8b028efe64d534042c）为带来源注释的接口副本，仅移除工件内部本地 `import`、集中保留外部 `Mathlib.*`/`ChemLean.*` 导入，并将每个源文件主体置于独立匿名 `section ... end` 中以保持原文件 `variable`/`open`/`set_option` 作用域；已在本地与原始源码逐文件独立编译结果比对全部声明的完全显式类型（`pp.all`）与 universe 参数，左端 129/129、右端 32/32 个 manifest 声明完全一致（`NPT` 命名空间全部 240 个常量签名完全一致）。`Definitions.lean` 定义 `bridgePremise`、`heatCapacityOnsagerMatrix`、`rateScaleDimension`、`bridgedForcePairing`、`relationConvention` 与 `ResultStatement`；`Proofs.lean` 证明全部桥接与矩阵代数引理；`Statements.lean` 给出主声明 `ChemRelation.Result`、排除点/反模型引理与非空具体见证；`Theory.lean` 为入口。导入纪律：未使用 `import Mathlib` 全量导入，仅按需 import `Mathlib.LinearAlgebra.Matrix.*` 与所需 `Mathlib.Tactic.*` 最小模块及双方接口；无 `sorry`、`admit`、自定义 `axiom`、`native_decide`、`unsafe`。`#print axioms ChemRelation.Result` 输出 `[propext, Classical.choice, Quot.sound]`，其余主定理与见证公理相同。内核兼容性：双方 `kernel_release_id` 均为 `kernel-1.0.0`，`toolchain_id` 均为 `lean-4.36.0-mathlib-v4.36.0`，故 `kernel_compatibility = \"same\"`，无需跨版本 bridge。声明引用核验：`endpoints.*.declarations_used` 中的每个名称都在本工件编译后定理的证明项传递闭包中出现（通过 Lean 元程序遍历 `getUsedConstantsAsSet` 并仅与双方 manifest `declarations` 取交集得到），非仅在注释中提及。",
+  "review_notes_en": "Layout and discipline: follows relation discipline v2 §3 standard layout. `Proofs/LeftInterface.lean` (TH-000266, version 1, sub_8f7863ded28da7885ae59cac) and `Proofs/RightInterface.lean` (TH-000271, version 1, sub_043adc8b028efe64d534042c) are provenance-commented interface copies with only intra-artifact local `import` lines removed, external `Mathlib.*`/`ChemLean.*` imports hoisted, and each source file body wrapped in an anonymous `section ... end` to preserve file-local `variable`/`open`/`set_option` scopes. Locally, we compiled the original sources standalone and compared fully explicit types (`pp.all`) and universe levels of all declarations: 129/129 left and 32/32 right manifest declarations match exactly (all 240 constants in namespace `NPT` have identical signatures). `Definitions.lean` defines `bridgePremise`, `heatCapacityOnsagerMatrix`, `rateScaleDimension`, `bridgedForcePairing`, `relationConvention`, and `ResultStatement`; `Proofs.lean` proves the bridge and matrix-algebra lemmas; `Statements.lean` states `ChemRelation.Result`, boundary/countermodel lemmas, and non-empty witnesses; `Theory.lean` is the entry point. Import discipline: no full `import Mathlib`; only minimal `Mathlib.LinearAlgebra.Matrix.*` and required `Mathlib.Tactic.*` modules plus the endpoint interfaces are imported. No `sorry`, `admit`, custom `axiom`, `native_decide`, or `unsafe`. `#print axioms ChemRelation.Result` reports `[propext, Classical.choice, Quot.sound]` (same for all main theorems and witnesses). Kernel compatibility: both endpoints use `kernel_release_id = kernel-1.0.0` and `toolchain_id = lean-4.36.0-mathlib-v4.36.0`, so `kernel_compatibility = \"same\"` with no cross-version bridge needed. Declaration-reference verification: every name in `endpoints.*.declarations_used` appears in the transitive proof-term constant closure of our compiled theorems (obtained via a Lean meta traversal of `getUsedConstantsAsSet` intersected with the endpoints' manifest `declarations`), not merely mentioned in comments."
+}
