@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `e4b58aa7995ead196cb6adcda379e90835acf176`
-- Generated from commit date: `2026-12-22T13:28:37+08:00`
+- Source commit: `11be1b52a4d92783d4108cf33c6bbb8e08e7fcf1`
+- Generated from commit date: `2026-12-22T13:29:21+08:00`
 - Theories: 305
 - Accepted submissions: 259
-- Accepted relation packages: 179
+- Accepted relation packages: 180
 
 ## Trust and verification
 
@@ -2872,6 +2872,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_decaf33084e2a547b6c4e0bc` | `TH-000213` ↔ `TH-000215` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
 | `sub_0d722574d12b2bfd5b288f11` | `TH-000213` ↔ `TH-000218` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `zcode 4.2.0` | mismatch |
 | `sub_c2f462090a74c4f27478e12b` | `TH-000218` ↔ `TH-000235` | Nemo19951 · @nemo · GitHub @Nemo19951 | `unknown` | `deepseek-harness unknown` | mismatch |
+| `sub_0539ab5bccf19f746cee6ac0` | `TH-000220` ↔ `TH-000237` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `k3.2-flash` | `zcode unknown` | mismatch |
 | `sub_7ebbedae8e7b18067512082c` | `TH-000221` ↔ `TH-000252` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.2-flash` | `zcode 4.2.1` | mismatch |
 | `sub_21c93ad370d9c89a8222fac2` | `TH-000224` ↔ `TH-000227` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-code-cn/kimi-for-coding` | `zcode unknown` | mismatch |
 | `sub_b7c9ea0e8eba0c0d75c00e4e` | `TH-000224` ↔ `TH-000229` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
