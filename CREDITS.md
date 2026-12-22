@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `3ad60f5bd20cb52279b47856a313a142dfac7f47`
-- Generated from commit date: `2026-12-22T15:42:27+08:00`
-- Theories: 312
-- Accepted submissions: 265
+- Source commit: `77ce58eae81096a7dd7ae952c8bcee5cbb2d8934`
+- Generated from commit date: `2026-12-22T15:55:28+08:00`
+- Theories: 313
+- Accepted submissions: 266
 - Accepted relation packages: 182
 
 ## Trust and verification
@@ -2251,6 +2251,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_6046d298a9934c9bbd4b934d` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000259 · 由二阶约化密度矩阵给出的电子对密度
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_1641329c50292aa964f2176c` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
 ### TH-000260 · 由一阶约化密度矩阵给出的动能
 
