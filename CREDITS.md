@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `11be1b52a4d92783d4108cf33c6bbb8e08e7fcf1`
-- Generated from commit date: `2026-12-22T13:29:21+08:00`
-- Theories: 305
-- Accepted submissions: 259
+- Source commit: `cdec0216c27f686a012369188f1a90a1b9cd646c`
+- Generated from commit date: `2026-12-22T13:59:43+08:00`
+- Theories: 309
+- Accepted submissions: 263
 - Accepted relation packages: 180
 
 ## Trust and verification
@@ -2243,6 +2243,24 @@ This file is generated automatically from committed theory cards, `solver.json`,
 |---|---|---|---|---|
 | `sub_146bead61eb2baa569f43604` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 
+### TH-000263 · 单Slater行列式的一阶约化密度矩阵
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_16b0d619f3f6d1535ba48b51` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.4` | mismatch |
+
+### TH-000264 · 单Slater行列式的二阶约化密度矩阵
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_104a4d551115921dc4dbab02` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
 ### TH-000265 · RRKM微正则单分子速率与阈值
 
 - Version: 1
@@ -2278,6 +2296,24 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_c5cdfc196026dd3530343df8` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `step-5` | `deepseek-harness unknown` | mismatch |
+
+### TH-000269 · Gamow α衰变Coulomb势垒指数
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_a3874e1506cc85ec5b694456` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-for-coding` | `zcode unknown` | mismatch |
+
+### TH-000270 · Wick费米子正规编序与真空配对定理
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_9ca4bcbb9ab1e51d6ef7fd07` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness unknown` | mismatch |
 
 ### TH-000271 · Onsager倒易对称性与熵产生非负性
 
