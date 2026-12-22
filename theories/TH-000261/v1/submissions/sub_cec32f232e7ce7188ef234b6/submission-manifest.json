@@ -1,0 +1,733 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.4",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_command": "#print axioms VNE.vne_main; #print axioms VNE.slater_main",
+    "audit_result": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "status": "passed"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "VNE.integrable_sum_finset",
+      "VNE.integral_sum_finset",
+      "VNE.integral_fintype_sum",
+      "VNE.star_mul_self_re",
+      "VNE.electronicEnergy_eq_components",
+      "VNE.totalEnergy_eq_components",
+      "VNE.witness_main_hypotheses",
+      "VNE.vne_zero"
+    ],
+    "definitions": [
+      "VNE.Space",
+      "VNE.Density",
+      "VNE.Kernel",
+      "VNE.PairKernel",
+      "VNE.distance",
+      "VNE.coulombKernel",
+      "VNE.Nucleus",
+      "VNE.vne",
+      "VNE.vneOfKernel",
+      "VNE.spinSummedKernel",
+      "VNE.spinSummedDensity",
+      "VNE.SlaterOrbitals",
+      "VNE.SlaterOrbitals.kernel",
+      "VNE.SlaterOrbitals.density",
+      "VNE.kineticEnergy",
+      "VNE.electronRepulsionEnergy",
+      "VNE.nuclearRepulsionEnergy",
+      "VNE.electronicEnergy",
+      "VNE.totalEnergy",
+      "VNE.quantityConvention"
+    ],
+    "main_theorems": [
+      "VNE.vne_main",
+      "VNE.slater_main",
+      "VNE.vne_spin",
+      "VNE.vne_spin_nonpos",
+      "VNE.vne_eq_of_same_diagonal",
+      "VNE.vne_add",
+      "VNE.vne_smul",
+      "VNE.slater_vne_eq_orbital_sum",
+      "VNE.vneOfSlater_eq_vneDensity",
+      "VNE.slater_kernel_diag_re"
+    ],
+    "nontriviality_checks": [
+      "VNE.vne_spin",
+      "VNE.vne_spin_nonpos",
+      "VNE.slater_main",
+      "VNE.witness_main_hypotheses"
+    ]
+  },
+  "discipline_hash": "d41d2c173daeba9ac3240bf485d4ca3e9c45f646c0a8daa113626a7fd6571568",
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "manifest.json",
+    "report.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "There are finitely many fixed point nuclei; nucleus `a` has position `R_a` and charge `Z_a` in units of the elementary charge.",
+        "statement_zh": "共有有限个固定点原子核；第 `a` 个核的位置为 `R_a`、电荷为 `Z_a`（以元电荷为单位）。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The electron-nuclear interaction is nonrelativistic Coulomb attraction with point-charge nuclei; energies are in hartree and lengths in bohr (atomic units).",
+        "statement_zh": "电子-核相互作用是非相对论 Coulomb 吸引，离子（核）视为点电荷；能量以 hartree、长度以 bohr（原子单位）计。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The first-order reduced density matrix is spin-summed; its diagonal `γ₁(r,r)` is the electron density.",
+        "statement_zh": "一阶约化密度矩阵是自旋求和的；其对角元 `γ₁(r,r)` 是电子密度。"
+      },
+      {
+        "id": "A4",
+        "source": "card",
+        "statement_en": "Nuclei are fixed; the statement includes no nuclear motion, finite nuclear size, or relativistic corrections.",
+        "statement_zh": "原子核固定；本陈述不包含核运动、有限核尺寸或相对论修正。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "To interchange and split Bochner integrals, the theorems explicitly assume integrability of each spin-nucleus Coulomb integral (used by `vne_spin`, `vne_spin_nonpos`, `vne_add`, `slater_main`).",
+        "statement_zh": "为对 Bochner 积分进行有限和交换与拆分，定理显式假设每个自旋-核对 Coulomb 积分可积（适用于 `vne_spin`、`vne_spin_nonpos`、`vne_add`、`slater_main`）。"
+      },
+      {
+        "id": "A6",
+        "source": "gap",
+        "statement_en": "The nonpositivity result explicitly assumes every nuclear charge `Z_a ≥ 0`; the card calls `Z_a` a nuclear charge but does not state the sign condition separately.",
+        "statement_zh": "非正性结论显式假设每个核电荷 `Z_a ≥ 0`；卡片称 `Z_a` 为核电荷但未单独写出符号条件。"
+      },
+      {
+        "id": "A7",
+        "source": "gap",
+        "statement_en": "The nonpositivity result explicitly assumes each spin diagonal has nonnegative real part, physically the nonnegativity of the electron density; the card does not state this mathematical condition separately.",
+        "statement_zh": "非正性结论显式假设每个自旋对角元实部非负，物理上对应电子密度的非负性；卡片未单独写出该数学条件。"
+      },
+      {
+        "id": "A8",
+        "source": "gap",
+        "statement_en": "`coulombKernel R x` uses Lean's total division and takes the value `0` at `x = R`; if the density is integrable, this single-point convention does not affect the integral.",
+        "statement_zh": "`coulombKernel R x` 采用 Lean 的总除法，在 `x = R` 处取 `0`；若密度可积，该单点约定不影响积分值。"
+      },
+      {
+        "id": "A9",
+        "source": "gap",
+        "statement_en": "The single-determinant 1-RDM kernel and density use the standard forms `γ₁(x,y) = ∑_i star(φ_i(y)) φ_i(x)` and `ρ(x) = ∑_i |φ_i(x)|²`; the artifact neither derives these from an N-electron Slater determinant wavefunction nor imports TH-000263 code, but reuses the same interface shape.",
+        "statement_zh": "单行列式 1-RDM 核与密度采用 `γ₁(x,y) = ∑_i star(φ_i(y)) φ_i(x)`、`ρ(x) = ∑_i |φ_i(x)|²` 的标准形式；本工件没有从 N 电子 Slater 行列式波函数推导该公式，也没有导入 TH-000263 的代码，只复用了同一接口形状。"
+      },
+      {
+        "id": "A10",
+        "source": "gap",
+        "statement_en": "The kinetic diagonal `[∇²γ₁]` and the second-order reduced density kernel `γ₂` in the supplementary total energy are supplied as external data; the artifact does not formalize the Laplacian, a wavefunction, or the partial trace from a wavefunction to the 1-RDM/2-RDM.",
+        "statement_zh": "补充总能量中的动能对角量 `[∇²γ₁]` 与二阶约化密度核 `γ₂` 作为外部数据供给；本工件没有形式化拉普拉斯算符、波函数或从波函数到 1-RDM/2-RDM 的偏迹。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "VNE.Space",
+        "role_en": "Three-dimensional position space `Fin 3 → ℝ`, with coordinates in atomic units (bohr).",
+        "role_zh": "三维位置空间 `Fin 3 → ℝ`，坐标以原子单位 bohr 计。",
+        "signature": "VNE.Space : Type",
+        "units_en": "Length: bohr.",
+        "units_zh": "长度：bohr。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A8"
+        ],
+        "name": "VNE.coulombKernel",
+        "role_en": "Point-nucleus Coulomb kernel `1/|x-R|`, totalized to take the value `0` at `x = R`.",
+        "role_zh": "点核 Coulomb 核 `1/|x-R|`；总函数化，在 `x = R` 处取 `0`。",
+        "signature": "(R x : VNE.Space) : ℝ",
+        "units_en": "Inverse length (bohr⁻¹ in atomic units).",
+        "units_zh": "长度⁻¹（原子单位下为 bohr⁻¹）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "VNE.Nucleus",
+        "role_en": "Fixed point-nucleus data: position `position` and charge `charge` in units of the elementary charge.",
+        "role_zh": "固定点原子核数据：位置 `position` 与以元电荷为单位的电荷 `charge`。",
+        "signature": "VNE.Nucleus : Type (fields position : VNE.Space, charge : ℝ)",
+        "units_en": "Position: bohr; charge: multiple of the elementary charge e, dimensionless.",
+        "units_zh": "位置：bohr；电荷：元电荷 e 的倍数，无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "VNE.vne",
+        "role_en": "Electron-nuclear attraction energy `V_ne = -∑_a Z_a ∫ ρ(x)/|R_a-x| dx`.",
+        "role_zh": "电子-核吸引能 `V_ne = -∑_a Z_a ∫ ρ(x)/|R_a-x| dx`。",
+        "signature": "{ι : Type*} [Fintype ι] (nuclei : ι → VNE.Nucleus) (ρ : VNE.Density) : ℝ",
+        "units_en": "Energy: hartree (atomic units); the card assigns no separate energy zero.",
+        "units_zh": "能量：hartree（原子单位）；卡片未另行指定能量零点。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "VNE.vneOfKernel",
+        "role_en": "The same attraction energy computed from the diagonal `(γ x x).re` of a first-order reduced density matrix kernel.",
+        "role_zh": "由一阶约化密度矩阵核的对角元 `(γ x x).re` 计算同一个吸引能。",
+        "signature": "{ι : Type*} [Fintype ι] (nuclei : ι → VNE.Nucleus) (γ : VNE.Kernel) : ℝ",
+        "units_en": "Energy: hartree.",
+        "units_zh": "能量：hartree。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "VNE.spinSummedKernel",
+        "role_en": "Spin-summed kernel `∑_σ γ_σ(x,y)` summed over a finite spin index.",
+        "role_zh": "对有限自旋指标求和的自旋求和核 `∑_σ γ_σ(x,y)`。",
+        "signature": "{Γ : Type*} [Fintype Γ] (γ : Γ → VNE.Kernel) : VNE.Kernel",
+        "units_en": "Same dimension as the individual spin kernels.",
+        "units_zh": "与单个自旋核同量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A9"
+        ],
+        "name": "VNE.SlaterOrbitals.kernel",
+        "role_en": "Single-determinant 1-RDM kernel `γ₁(x,y) = ∑_i star(φ_i(y)) φ_i(x)`.",
+        "role_zh": "单行列式 1-RDM 核 `γ₁(x,y) = ∑_i star(φ_i(y)) φ_i(x)`。",
+        "signature": "{n : ℕ} (D : VNE.SlaterOrbitals n) : VNE.Kernel",
+        "units_en": "Inverse coordinate volume (bohr⁻³).",
+        "units_zh": "坐标体积⁻¹（bohr⁻³）。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A9"
+        ],
+        "name": "VNE.SlaterOrbitals.density",
+        "role_en": "Single-determinant electron density `ρ(x) = ∑_i |φ_i(x)|²`.",
+        "role_zh": "单行列式电子密度 `ρ(x) = ∑_i |φ_i(x)|²`。",
+        "signature": "{n : ℕ} (D : VNE.SlaterOrbitals n) (x : VNE.Space) : ℝ",
+        "units_en": "Inverse coordinate volume (bohr⁻³).",
+        "units_zh": "坐标体积⁻¹（bohr⁻³）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A9",
+          "A10"
+        ],
+        "name": "VNE.electronicEnergy",
+        "role_en": "Electronic energy `E_elec = T + V_ne + V_ee` from the supplementary remark; the kinetic diagonal and pair kernel are supplied externally.",
+        "role_zh": "补充说明中的电子能 `E_elec = T + V_ne + V_ee`；动能对角量与电子对核由外部供给。",
+        "signature": "{ι : Type*} [Fintype ι] (nuclei : ι → VNE.Nucleus) (γ1 : VNE.Kernel) (γ2 : VNE.PairKernel) (kineticDiagonal : VNE.Density) : ℝ",
+        "units_en": "Energy: hartree.",
+        "units_zh": "能量：hartree。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A9",
+          "A10"
+        ],
+        "name": "VNE.totalEnergy",
+        "role_en": "Fixed-nucleus total energy `E = T + V_ne + V_ee + V_nn`.",
+        "role_zh": "固定核总能量 `E = T + V_ne + V_ee + V_nn`。",
+        "signature": "{ι : Type*} [Fintype ι] [LinearOrder ι] (nuclei : ι → VNE.Nucleus) (γ1 : VNE.Kernel) (γ2 : VNE.PairKernel) (kineticDiagonal : VNE.Density) : ℝ",
+        "units_en": "Energy: hartree.",
+        "units_zh": "能量：hartree。"
+      },
+      {
+        "assumption_ids": [
+          "A4"
+        ],
+        "name": "VNE.quantityConvention",
+        "role_en": "Reuses the shared kernel record for the symbolic unit and reference convention.",
+        "role_zh": "复用共享 kernel 的符号单位/参考约定记录。",
+        "signature": ": ChemLean.Kernel.QuantityConvention",
+        "units_en": "Text convention: hartree, bohr, elementary charge.",
+        "units_zh": "文本约定：hartree、bohr、元电荷。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3"
+        ],
+        "name": "VNE.Density",
+        "role_en": "Type of electron-density functions.",
+        "role_zh": "电子密度函数类型。",
+        "signature": "VNE.Density : Type (VNE.Space → ℝ)",
+        "units_en": "Inverse coordinate volume (bohr⁻³).",
+        "units_zh": "坐标体积⁻¹（bohr⁻³）。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "VNE.Kernel",
+        "role_en": "Type of first-order reduced density matrix kernels.",
+        "role_zh": "一阶约化密度矩阵核类型。",
+        "signature": "VNE.Kernel : Type (VNE.Space → VNE.Space → ℂ)",
+        "units_en": "Inverse coordinate volume (bohr⁻³).",
+        "units_zh": "坐标体积⁻¹（bohr⁻³）。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A10"
+        ],
+        "name": "VNE.PairKernel",
+        "role_en": "Type of second-order reduced density matrix kernels, used for `V_ee` in the supplementary total energy.",
+        "role_zh": "二阶约化密度矩阵核类型，用于补充总能量中的 `V_ee`。",
+        "signature": "VNE.PairKernel : Type (VNE.Space → VNE.Space → VNE.Space → VNE.Space → ℂ)",
+        "units_en": "Inverse squared coordinate volume (bohr⁻⁶).",
+        "units_zh": "坐标体积⁻²（bohr⁻⁶）。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "VNE.distance",
+        "role_en": "Three-dimensional Euclidean distance `sqrt(∑_i (x_i - R_i)²)`.",
+        "role_zh": "三维欧氏距离 `sqrt(∑_i (x_i - R_i)²)`。",
+        "signature": "(x R : VNE.Space) : ℝ",
+        "units_en": "Length: bohr.",
+        "units_zh": "长度：bohr。"
+      },
+      {
+        "assumption_ids": [
+          "A3"
+        ],
+        "name": "VNE.spinSummedDensity",
+        "role_en": "Real-diagonal electron density of the spin-summed kernel.",
+        "role_zh": "自旋求和核的实对角电子密度。",
+        "signature": "{Γ : Type*} [Fintype Γ] (γ : Γ → VNE.Kernel) (x : VNE.Space) : ℝ",
+        "units_en": "Inverse coordinate volume (bohr⁻³).",
+        "units_zh": "坐标体积⁻¹（bohr⁻³）。"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A9"
+        ],
+        "name": "VNE.SlaterOrbitals",
+        "role_en": "Single-determinant occupied spin-orbital data: finitely many orbital functions `φ_i`.",
+        "role_zh": "单行列式占据自旋轨道数据：有限个轨道函数 `φ_i`。",
+        "signature": "(n : ℕ) : Type (field orbital : Fin n → VNE.Space → ℂ)",
+        "units_en": "Orbital values use the coordinate representation with no separate unit; densities and kernels are bohr⁻³.",
+        "units_zh": "轨道函数的坐标表示无量纲约定；密度与核为 bohr⁻³。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A10"
+        ],
+        "name": "VNE.kineticEnergy",
+        "role_en": "Kinetic energy `T = -1/2 ∫ τ(x) dx` from the supplementary remark, where `τ` is the externally supplied diagonal Laplacian density.",
+        "role_zh": "补充说明中的动能 `T = -1/2 ∫ τ(x) dx`，其中 `τ` 是外部供给的对角拉普拉斯密度。",
+        "signature": "(kineticDiagonal : VNE.Density) : ℝ",
+        "units_en": "Energy: hartree.",
+        "units_zh": "能量：hartree。"
+      },
+      {
+        "assumption_ids": [
+          "A2",
+          "A10"
+        ],
+        "name": "VNE.electronRepulsionEnergy",
+        "role_en": "Electron-electron repulsion `V_ee = 1/2 ∬ γ₂(x,y,x,y)/|x-y| dx dy` from the supplementary remark.",
+        "role_zh": "补充说明中的电子-电子排斥 `V_ee = 1/2 ∬ γ₂(x,y,x,y)/|x-y| dx dy`。",
+        "signature": "(γ2 : VNE.PairKernel) : ℝ",
+        "units_en": "Energy: hartree.",
+        "units_zh": "能量：hartree。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "VNE.nuclearRepulsionEnergy",
+        "role_en": "Nuclear-nuclear repulsion `V_nn = ∑_{a<b} Z_a Z_b/|R_a-R_b|` from the supplementary remark.",
+        "role_zh": "补充说明中的核-核排斥 `V_nn = ∑_{a<b} Z_a Z_b/|R_a-R_b|`。",
+        "signature": "{ι : Type*} [Fintype ι] [LinearOrder ι] (nuclei : ι → VNE.Nucleus) : ℝ",
+        "units_en": "Energy: hartree.",
+        "units_zh": "能量：hartree。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "explicit_assumptions_en": [
+          "`ι` is a finite nuclear index set and `Γ` a finite spin index set; `nuclei a` are fixed point nuclei.",
+          "`γ : Γ → VNE.Kernel` is a spin-resolved family of 1-RDM kernels; spin summation is performed by `spinSummedKernel`.",
+          "`hZ`: every nuclear charge is nonnegative; `hρ`: the real part of every spin diagonal is nonnegative; `hI`: every spin-nucleus Coulomb integral is integrable.",
+          "Energy is in atomic units (hartree) and length in bohr."
+        ],
+        "explicit_assumptions_zh": [
+          "`ι` 是有限核指标集，`Γ` 是有限自旋指标集；`nuclei a` 为固定点核。",
+          "`γ : Γ → VNE.Kernel` 是自旋分辨的 1-RDM 核族，自旋求和由 `spinSummedKernel` 完成。",
+          "`hZ`：每个核电荷非负；`hρ`：每个自旋对角元的实部非负；`hI`：每个自旋-核对 Coulomb 积分可积。",
+          "能量单位取原子单位 hartree；长度取 bohr。"
+        ],
+        "name": "VNE.vne_main",
+        "proof_type_en": "Bundled theorem: `vne_spin` moves the finite spin sum inside the integral using `Complex.re_sum`, `Finset.sum_mul`, and finite-sum integral interchange; `vne_spin_nonpos` uses `integral_nonneg` and ordered algebra for nonpositivity; `vne_eq_of_same_diagonal` deduces equality of integrals from equality of diagonals.",
+        "proof_type_zh": "捆绑定理：`vne_spin` 用 `Complex.re_sum`、`Finset.sum_mul` 和有限和积分交换把自旋求和移入积分；`vne_spin_nonpos` 用 `integral_nonneg` 与有序代数得到非正性；`vne_eq_of_same_diagonal` 用对角相等推出积分相等。",
+        "relation_relevant": true,
+        "signature": "{ι Γ : Type*} [Fintype ι] [Fintype Γ] (nuclei : ι → VNE.Nucleus) (γ : Γ → VNE.Kernel) (hZ : ∀ a, 0 ≤ (nuclei a).charge) (hρ : ∀ σ x, 0 ≤ (γ σ x x).re) (hI : ∀ a σ, Integrable (fun x => (γ σ x x).re * VNE.coulombKernel (nuclei a).position x) volume) : (VNE.vneOfKernel nuclei (VNE.spinSummedKernel γ) = -∑ a, (nuclei a).charge * ∑ σ, ∫ x, (γ σ x x).re * VNE.coulombKernel (nuclei a).position x) ∧ VNE.vneOfKernel nuclei (VNE.spinSummedKernel γ) ≤ 0 ∧ (∀ γ', (∀ σ x, (γ' σ x x).re = (γ σ x x).re) → VNE.vneOfKernel nuclei (VNE.spinSummedKernel γ') = VNE.vneOfKernel nuclei (VNE.spinSummedKernel γ))"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A8",
+          "A9"
+        ],
+        "explicit_assumptions_en": [
+          "`D : VNE.SlaterOrbitals n` supplies `n` occupied spin-orbital functions.",
+          "Each nucleus-orbital Coulomb integral is integrable (`hI`).",
+          "The single-determinant kernel and density formulas are the standard single-determinant 1-RDM form; see premise gap G5."
+        ],
+        "explicit_assumptions_zh": [
+          "`D : VNE.SlaterOrbitals n` 给出 `n` 个占据自旋轨道函数。",
+          "每个核对每个占据轨道的 Coulomb 积分可积（`hI`）。",
+          "单行列式核与密度的公式取自单行列式 1-RDM 标准形式，见前提缺口 G5。"
+        ],
+        "name": "VNE.slater_main",
+        "proof_type_en": "First `slater_kernel_diag_re` identifies the kernel diagonal with the occupied-orbital density, then the finite-sum integral interchange lemma `integral_fintype_sum` moves the orbital sum inside the integral, yielding the sum of occupied-orbital Coulomb integrals.",
+        "proof_type_zh": "先用 `slater_kernel_diag_re` 把核的对角元化为占据轨道密度，再用有限和积分交换引理 `integral_fintype_sum` 把密度和移入积分，得到占据轨道 Coulomb 积分之和。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (nuclei : ι → VNE.Nucleus) {n : ℕ} (D : VNE.SlaterOrbitals n) (hI : ∀ a i, Integrable (fun x => ‖D.orbital i x‖ ^ 2 * VNE.coulombKernel (nuclei a).position x) volume) : VNE.vneOfKernel nuclei (VNE.SlaterOrbitals.kernel D) = -∑ a, (nuclei a).charge * ∑ i, ∫ x, ‖D.orbital i x‖ ^ 2 * VNE.coulombKernel (nuclei a).position x"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A8"
+        ],
+        "explicit_assumptions_en": [
+          "`Γ` is finite; each spin-nucleus Coulomb integral is integrable."
+        ],
+        "explicit_assumptions_zh": [
+          "`Γ` 有限；每个自旋-核对积分可积。"
+        ],
+        "name": "VNE.vne_spin",
+        "proof_type_en": "Rewrites the integrand with `Complex.re_sum` and `Finset.sum_mul`, then interchanges the integral and the spin sum using `integral_fintype_sum` (proved by induction on finite sets).",
+        "proof_type_zh": "用 `Complex.re_sum` 和 `Finset.sum_mul` 改写 integrand，再用 `integral_fintype_sum`（对有限集归纳证明）交换积分与自旋和。",
+        "relation_relevant": true,
+        "signature": "{ι Γ : Type*} [Fintype ι] [Fintype Γ] (nuclei : ι → VNE.Nucleus) (γ : Γ → VNE.Kernel) (hI : ∀ a σ, Integrable (fun x => (γ σ x x).re * VNE.coulombKernel (nuclei a).position x) volume) : VNE.vneOfKernel nuclei (VNE.spinSummedKernel γ) = -∑ a, (nuclei a).charge * ∑ σ, ∫ x, (γ σ x x).re * VNE.coulombKernel (nuclei a).position x"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "explicit_assumptions_en": [
+          "Nuclear charges are nonnegative (`hZ`); spin diagonal real parts are nonnegative (`hρ`); each spin-nucleus integral is integrable (`hI`)."
+        ],
+        "explicit_assumptions_zh": [
+          "核电荷非负（`hZ`）；自旋对角元实部非负（`hρ`）；每个自旋-核对积分可积（`hI`）。"
+        ],
+        "name": "VNE.vne_spin_nonpos",
+        "proof_type_en": "Rewrites with `vne_spin`, proves each Coulomb integral nonnegative with `integral_nonneg`, then uses `mul_nonneg` and `Finset.sum_nonneg` to show the total sum is nonnegative and concludes with `neg_nonpos`.",
+        "proof_type_zh": "用 `vne_spin` 重写，再用 `integral_nonneg` 证明每个 Coulomb 积分非负，随后用 `mul_nonneg` 与 `Finset.sum_nonneg` 得到总和非负，最后 `neg_nonpos`。",
+        "relation_relevant": true,
+        "signature": "{ι Γ : Type*} [Fintype ι] [Fintype Γ] (nuclei : ι → VNE.Nucleus) (γ : Γ → VNE.Kernel) (hZ : ∀ a, 0 ≤ (nuclei a).charge) (hρ : ∀ σ x, 0 ≤ (γ σ x x).re) (hI : ∀ a σ, Integrable (fun x => (γ σ x x).re * VNE.coulombKernel (nuclei a).position x) volume) : VNE.vneOfKernel nuclei (VNE.spinSummedKernel γ) ≤ 0"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "explicit_assumptions_en": [
+          "The two spin-resolved kernels have the same real diagonal for every spin and coordinate."
+        ],
+        "explicit_assumptions_zh": [
+          "两个自旋分辨核对每个自旋和每个坐标有相同的对角实部。"
+        ],
+        "name": "VNE.vne_eq_of_same_diagonal",
+        "proof_type_en": "Pointwise equality of real diagonals implies equality of the spin-summed diagonal, after which `simp_rw` rewrites the integral integrand.",
+        "proof_type_zh": "由逐点对角实部相等推出自旋求和核的对角相等，再用 `simp_rw` 改写积分 integrand。",
+        "relation_relevant": true,
+        "signature": "{ι Γ : Type*} [Fintype ι] [Fintype Γ] (nuclei : ι → VNE.Nucleus) (γ γ' : Γ → VNE.Kernel) (h : ∀ σ x, (γ' σ x x).re = (γ σ x x).re) : VNE.vneOfKernel nuclei (VNE.spinSummedKernel γ') = VNE.vneOfKernel nuclei (VNE.spinSummedKernel γ)"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A5"
+        ],
+        "explicit_assumptions_en": [
+          "Both densities have integrable Coulomb integrals for every nucleus."
+        ],
+        "explicit_assumptions_zh": [
+          "两个密度对每个核的 Coulomb 积分都可积。"
+        ],
+        "name": "VNE.vne_add",
+        "proof_type_en": "Splits each nuclear integral with `integral_add`, then distributes the finite sum and finishes with `ring`.",
+        "proof_type_zh": "用 `integral_add` 对每个核拆分积分，再用有限和分配律与 `ring` 整理。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (nuclei : ι → VNE.Nucleus) (ρ ρ' : VNE.Density) (hρ : ∀ a, Integrable (fun x => ρ x * VNE.coulombKernel (nuclei a).position x) volume) (hρ' : ∀ a, Integrable (fun x => ρ' x * VNE.coulombKernel (nuclei a).position x) volume) : VNE.vne nuclei (fun x => ρ x + ρ' x) = VNE.vne nuclei ρ + VNE.vne nuclei ρ'"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "explicit_assumptions_en": [
+          "No extra integrability hypothesis; the Bochner integral satisfies the constant-factor identity unconditionally."
+        ],
+        "explicit_assumptions_zh": [
+          "无额外可积性假设；Bochner 积分对常数倍恒等式无条件成立。"
+        ],
+        "name": "VNE.vne_smul",
+        "proof_type_en": "Uses `integral_const_mul` to pull out the constant factor unconditionally, then rearranges the finite sum.",
+        "proof_type_zh": "用 `integral_const_mul` 无条件把常数因子移出积分，再整理有限和。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (nuclei : ι → VNE.Nucleus) (c : ℝ) (ρ : VNE.Density) : VNE.vne nuclei (fun x => c * ρ x) = c * VNE.vne nuclei ρ"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A5",
+          "A8",
+          "A9"
+        ],
+        "explicit_assumptions_en": [
+          "`D : VNE.SlaterOrbitals n`; each nucleus-orbital Coulomb integral is integrable."
+        ],
+        "explicit_assumptions_zh": [
+          "`D : VNE.SlaterOrbitals n`；每个核对每个轨道的 Coulomb 积分可积。"
+        ],
+        "name": "VNE.slater_vne_eq_orbital_sum",
+        "proof_type_en": "Uses `integral_fintype_sum` to interchange the finite occupied-orbital sum and the integral, then rearranges the sum over nuclei.",
+        "proof_type_zh": "使用 `integral_fintype_sum` 交换占据轨道有限和与积分，再按核对求和整理。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (nuclei : ι → VNE.Nucleus) {n : ℕ} (D : VNE.SlaterOrbitals n) (hI : ∀ a i, Integrable (fun x => ‖D.orbital i x‖ ^ 2 * VNE.coulombKernel (nuclei a).position x) volume) : VNE.vne nuclei (VNE.SlaterOrbitals.density D) = -∑ a, (nuclei a).charge * ∑ i, ∫ x, ‖D.orbital i x‖ ^ 2 * VNE.coulombKernel (nuclei a).position x"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A3",
+          "A9"
+        ],
+        "explicit_assumptions_en": [
+          "`D : VNE.SlaterOrbitals n`."
+        ],
+        "explicit_assumptions_zh": [
+          "`D : VNE.SlaterOrbitals n`。"
+        ],
+        "name": "VNE.vneOfSlater_eq_vneDensity",
+        "proof_type_en": "Rewrites the real diagonal of the single-determinant kernel as the occupied-orbital density using `slater_kernel_diag_re`.",
+        "proof_type_zh": "用 `slater_kernel_diag_re` 把单行列式核的对角实部改写为占据轨道密度。",
+        "relation_relevant": true,
+        "signature": "{ι : Type*} [Fintype ι] (nuclei : ι → VNE.Nucleus) {n : ℕ} (D : VNE.SlaterOrbitals n) : VNE.vneOfKernel nuclei (VNE.SlaterOrbitals.kernel D) = VNE.vne nuclei (VNE.SlaterOrbitals.density D)"
+      },
+      {
+        "assumption_ids": [
+          "A3",
+          "A9"
+        ],
+        "explicit_assumptions_en": [
+          "`D : VNE.SlaterOrbitals n` and `x : VNE.Space`."
+        ],
+        "explicit_assumptions_zh": [
+          "`D : VNE.SlaterOrbitals n`，`x : VNE.Space`。"
+        ],
+        "name": "VNE.slater_kernel_diag_re",
+        "proof_type_en": "Simplifies the diagonal term by term using `Complex.re_sum` and `(star z * z).re = ‖z‖²`.",
+        "proof_type_zh": "使用 `Complex.re_sum` 与 `(star z * z).re = ‖z‖²` 逐项化简对角元。",
+        "relation_relevant": true,
+        "signature": "{n : ℕ} (D : VNE.SlaterOrbitals n) (x : VNE.Space) : (VNE.SlaterOrbitals.kernel D x x).re = VNE.SlaterOrbitals.density D x"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Finite nuclear index set; each index corresponds to one fixed point nucleus.",
+        "constraint_zh": "有限核指标集；每个指标对应一个固定点核。",
+        "name": "ι",
+        "type": "Type* with [Fintype ι]"
+      },
+      {
+        "constraint_en": "Finite spin index set; the main theorem sums over spin indices.",
+        "constraint_zh": "有限自旋指标集；主定理对自旋指标求和。",
+        "name": "Γ",
+        "type": "Type* with [Fintype Γ]"
+      },
+      {
+        "constraint_en": "Three-dimensional real position space; coordinates are in atomic units.",
+        "constraint_zh": "三维实位置空间；坐标取原子单位。",
+        "name": "Space",
+        "type": "VNE.Space = Fin 3 → ℝ"
+      },
+      {
+        "constraint_en": "Nuclear position is a fixed point; charge is a real number, and the nonpositivity theorem separately assumes `0 ≤ charge`.",
+        "constraint_zh": "核位置为固定点；电荷为实数，非正性定理另行假设 `0 ≤ charge`。",
+        "name": "Nucleus.position, Nucleus.charge",
+        "type": "VNE.Space and ℝ"
+      },
+      {
+        "constraint_en": "Spin-resolved family of 1-RDM kernels; the nonpositivity theorem assumes each diagonal has nonnegative real part.",
+        "constraint_zh": "自旋分辨的 1-RDM 核族；非正性定理假设每个对角元实部非负。",
+        "name": "γ",
+        "type": "Γ → VNE.Kernel (VNE.Kernel = VNE.Space → VNE.Space → ℂ)"
+      },
+      {
+        "constraint_en": "Electron density function; integrability is given explicitly by theorem hypotheses.",
+        "constraint_zh": "电子密度函数；可积性由定理假设显式给出。",
+        "name": "ρ",
+        "type": "VNE.Density (VNE.Space → ℝ)"
+      },
+      {
+        "constraint_en": "Finitely many occupied spin-orbital functions; orthonormality or normalization is not required because the density formula does not need them.",
+        "constraint_zh": "有限个占据自旋轨道函数；不要求正交归一或归一化，因为密度公式不需要它们。",
+        "name": "D",
+        "type": "VNE.SlaterOrbitals n"
+      },
+      {
+        "constraint_en": "External function representing the diagonal `[∇²γ₁]` in the supplementary total energy; the artifact does not derive it.",
+        "constraint_zh": "补充总能量中代表 `[∇²γ₁]` 对角线的外部函数；本工件不推导它。",
+        "name": "kineticDiagonal",
+        "type": "VNE.Density"
+      }
+    ],
+    "units_conventions_en": "Atomic units are used: length in bohr, energy in hartree, and nuclear charge in units of the elementary charge e. The numerical value of `coulombKernel` is `1/|x-R|`, with the value at `x=R` set to 0 by Lean's total division; `quantityConvention` only records this convention as text and assigns no additional numerical energy zero.",
+    "units_conventions_zh": "使用原子单位：长度 bohr、能量 hartree、核电荷以元电荷 e 为单位。`coulombKernel` 的数值为 `1/|x-R|`，在 `x=R` 处由 Lean 总除法取 0；`quantityConvention` 仅以文本记录该约定，不赋予额外数值能量零点。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "mathlib_revision": "v4.36.0",
+  "module": "Theory",
+  "primary_declaration": "VNE.vne_main",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "VNE.Space",
+    "VNE.Density",
+    "VNE.Kernel",
+    "VNE.PairKernel",
+    "VNE.distance",
+    "VNE.coulombKernel",
+    "VNE.Nucleus",
+    "VNE.vne",
+    "VNE.vneOfKernel",
+    "VNE.spinSummedKernel",
+    "VNE.spinSummedDensity",
+    "VNE.SlaterOrbitals",
+    "VNE.SlaterOrbitals.kernel",
+    "VNE.SlaterOrbitals.density",
+    "VNE.kineticEnergy",
+    "VNE.electronRepulsionEnergy",
+    "VNE.nuclearRepulsionEnergy",
+    "VNE.electronicEnergy",
+    "VNE.totalEnergy",
+    "VNE.quantityConvention"
+  ],
+  "relation_relevant_results": [
+    "VNE.vne_main",
+    "VNE.slater_main",
+    "VNE.vne_spin",
+    "VNE.vne_spin_nonpos",
+    "VNE.vne_eq_of_same_diagonal",
+    "VNE.vne_add",
+    "VNE.vne_smul",
+    "VNE.slater_vne_eq_orbital_sum",
+    "VNE.vneOfSlater_eq_vneDensity",
+    "VNE.slater_kernel_diag_re"
+  ],
+  "self_check": {
+    "commands": [
+      "LEAN_PATH=\".:$(cat ../leanpath2.txt)\" lean -o Definitions.olean Definitions.lean",
+      "LEAN_PATH=\".:$(cat ../leanpath2.txt)\" lean -o Proofs.olean Proofs.lean",
+      "LEAN_PATH=\".:$(cat ../leanpath2.txt)\" lean -o Statements.olean Statements.lean",
+      "LEAN_PATH=\".:$(cat ../leanpath2.txt)\" lean -o Theory.olean Theory.lean",
+      "LEAN_PATH=\".:$(cat ../leanpath2.txt)\" lean Audit.lean",
+      "grep -RInE '\\\\bsorry\\\\b|\\\\badmit\\\\b|^[[:space:]]*axiom\\\\b|native_decide|\\\\bunsafe\\\\b|^import Mathlib$' *.lean"
+    ],
+    "result": "passed"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "736fe33191b02c86595e961c6e5734e6cb0407d1eee742368d00c2ec560d9539",
+  "theory_no": "TH-000261",
+  "theory_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
