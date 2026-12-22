@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `77ce58eae81096a7dd7ae952c8bcee5cbb2d8934`
-- Generated from commit date: `2026-12-22T15:55:28+08:00`
-- Theories: 313
-- Accepted submissions: 266
+- Source commit: `052b263ea7f6bfc17d66f11611cbd885ba590882`
+- Generated from commit date: `2026-12-22T16:01:28+08:00`
+- Theories: 314
+- Accepted submissions: 268
 - Accepted relation packages: 182
 
 ## Trust and verification
@@ -2266,7 +2266,9 @@ This file is generated automatically from committed theory cards, `solver.json`,
 - Version: 1
 - Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
 
-No accepted Lean submission is recorded in this repository.
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_0153c77bfc9cc1a3e7346ef8` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.2-flash` | `zcode 4.2.1` | mismatch |
 
 ### TH-000261 · 由一阶约化密度矩阵给出的电子-核吸引能
 
@@ -2276,6 +2278,15 @@ No accepted Lean submission is recorded in this repository.
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_cec32f232e7ce7188ef234b6` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.4` | mismatch |
+
+### TH-000262 · 由二阶约化密度矩阵给出的电子-电子排斥能
+
+- Version: 1
+- Theory card credit: {"affiliation": null, "mode": "named", "name": "Zikuan Wang"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_784a91af5bd3cda3d83c7a50` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.4` | mismatch |
 
 ### TH-000263 · 单Slater行列式的一阶约化密度矩阵
 
