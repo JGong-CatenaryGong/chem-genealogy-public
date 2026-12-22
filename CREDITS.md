@@ -3,10 +3,10 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `24df650346336abf3d98d4cb66b261cab609b0ea`
-- Generated from commit date: `2026-12-22T17:05:23+08:00`
-- Theories: 314
-- Accepted submissions: 268
+- Source commit: `16e1d13686edfe12840ce359a9659cb349d5c3a5`
+- Generated from commit date: `2026-12-22T17:24:45+08:00`
+- Theories: 315
+- Accepted submissions: 269
 - Accepted relation packages: 190
 
 ## Trust and verification
@@ -2395,6 +2395,15 @@ This file is generated automatically from committed theory cards, `solver.json`,
 | Submission | Solver | Model | Harness | Artifacts |
 |---|---|---|---|---|
 | `sub_ae7c6be28de18d8af92f6cdb` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
+
+### TH-000284 · Fiedler Laplacian二次型与代数连通性
+
+- Version: 1
+- Theory card credit: {"affiliation": "Shenzhen MSU-BIT University", "mode": "named", "name": "Junyi Gong"}
+
+| Submission | Solver | Model | Harness | Artifacts |
+|---|---|---|---|---|
+| `sub_21393d4a263b453ab0914581` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `kimi-k3.2-flash` | `zcode 4.2.1` | mismatch |
 
 ### TH-000001 · Born–Oppenheimer 近似
 
