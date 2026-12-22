@@ -1,0 +1,659 @@
+{
+  "agent_disclosure": {
+    "harness": "deepseek-harness",
+    "harness_version": "0.3.0-rc.2",
+    "model_id": "deepseek-flash",
+    "model_provider": "deepseek"
+  },
+  "axioms_policy": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "forbidden_constructs": [
+      "sorry",
+      "admit",
+      "custom axiom",
+      "native_decide",
+      "unsafe"
+    ],
+    "policy_en": "Only the three standard Lean axioms are allowed. `#print axioms` over all 30 exported theorems has dependency union exactly `propext`, `Classical.choice`, and `Quot.sound`; the forbidden-construct scan excludes `sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`, and full `import Mathlib`.",
+    "policy_zh": "仅允许三项 Lean 标准公理。对 30 个导出定理执行 `#print axioms`，依赖并集恰为 `propext`、`Classical.choice`、`Quot.sound`；禁止构造扫描排除 `sorry`、`admit`、自定义 `axiom`、`native_decide`、`unsafe` 和全量 `import Mathlib`。"
+  },
+  "declarations": {
+    "auxiliary_theorems": [
+      "RDM2.gamma1_conj_swap",
+      "RDM2.gamma1_diagonal",
+      "RDM2.gamma2_eq_direct_sub_exchange",
+      "RDM2.gamma2Direct_eq",
+      "RDM2.gamma2Exchange_eq",
+      "RDM2.gamma2_eq_factor",
+      "RDM2.gamma2_antisymm",
+      "RDM2.gamma2_hermitian",
+      "RDM2.twoCumulant_eq_zero",
+      "RDM2.gamma2_diagTerm_zero",
+      "RDM2.gamma2_diag_terms_cancel",
+      "RDM2.gamma2_eq_offdiag_sum",
+      "RDM2.gamma2_diagonal",
+      "RDM2.norm_gamma1_le",
+      "RDM2.pairDensity_nonneg",
+      "RDM2.gamma1_complexOfReal",
+      "RDM2.gamma2_complexOfReal",
+      "RDM2.realGamma2_eq_factor",
+      "RDM2.realGamma2_antisymm",
+      "RDM2.realGamma2_hermitian",
+      "RDM2.density_complexOfReal",
+      "RDM2.pairDensity_complexOfReal",
+      "RDM2.realGamma2_diagonal",
+      "RDM2.realPairDensity_nonneg",
+      "RDM2.rdm2_main_complex",
+      "RDM2.rdm2_main_real"
+    ],
+    "definitions": [
+      "RDM2.complexOverlap",
+      "RDM2.Orthonormal",
+      "RDM2.OccupiedSpinOrbitals",
+      "RDM2.realOverlap",
+      "RDM2.OrthonormalReal",
+      "RDM2.RealOccupiedSpinOrbitals",
+      "RDM2.complexOfReal",
+      "RDM2.gamma1",
+      "RDM2.realGamma1",
+      "RDM2.density",
+      "RDM2.realDensity",
+      "RDM2.gamma2Direct",
+      "RDM2.gamma2Exchange",
+      "RDM2.gamma2",
+      "RDM2.gamma2Term",
+      "RDM2.realGamma2Direct",
+      "RDM2.realGamma2Exchange",
+      "RDM2.realGamma2",
+      "RDM2.pairDensity",
+      "RDM2.realPairDensity",
+      "RDM2.twoCumulant",
+      "RDM2.quantityConvention",
+      "RDM2.witnessOrbital",
+      "RDM2.witnessOrbitals",
+      "RDM2.realWitnessOrbital",
+      "RDM2.realWitnessOrbitals"
+    ],
+    "main_theorems": [
+      "RDM2.secondOrderReducedDensityMatrix_main",
+      "RDM2.secondOrderReducedDensityMatrix_real_main"
+    ],
+    "nontriviality_checks": [
+      "RDM2.witness_gamma2_nonzero",
+      "RDM2.witness_realGamma2_nonzero"
+    ]
+  },
+  "discipline_version": "v2",
+  "entry_file": "Theory.lean",
+  "files": [
+    "Definitions.lean",
+    "Proofs/Basic.lean",
+    "Proofs/Real.lean",
+    "Proofs/Main.lean",
+    "Proofs/Witness.lean",
+    "Proofs.lean",
+    "Statements.lean",
+    "Theory.lean",
+    "report.json",
+    "manifest.json"
+  ],
+  "formalization_kind": "substantive",
+  "interface": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "source": "card",
+        "statement_en": "The occupied spin orbitals are orthonormal in $L^2(μ)$: $∫\\overline{φ_i(x)}φ_j(x)dμ(x)=δ_{ij}$. The coordinate type and measure remain abstract.",
+        "statement_zh": "占据自旋轨道按给定测度 $μ$ 正交归一：$∫\\overline{φ_i(x)}φ_j(x)\\,dμ(x)=δ_{ij}$。坐标类型与测度保持抽象。"
+      },
+      {
+        "id": "A2",
+        "source": "card",
+        "statement_en": "The number of occupied spin orbitals equals the electron number, $N_{\\mathrm{occ}}=N$; the artifact encodes all occupied spin orbitals by the index type `Fin N`.",
+        "statement_zh": "占据自旋轨道数等于电子数，即 $N_{\\mathrm{occ}}=N$；本工件用索引类型 `Fin N` 编码全部占据自旋轨道。"
+      },
+      {
+        "id": "A3",
+        "source": "card",
+        "statement_en": "The single-determinant 2-RDM is the card's explicit finite sum of direct minus exchange products; no correlation term beyond exchange is added.",
+        "statement_zh": "单行列式的 2-RDM 是卡片给出的直接项减交换项的显式有限和；除交换项外不添加相关项。"
+      },
+      {
+        "id": "A4",
+        "source": "gap",
+        "statement_en": "The artifact does not construct the N-particle Slater determinant, its normalization, or the reduction integral over N−2 coordinates; the card's explicit sum is taken directly as the definition of the 2-RDM.",
+        "statement_zh": "本工件不构造 $N$ 粒子 Slater 行列式、其归一化或对 $N-2$ 个坐标的约化积分；卡片给出的显式求和被直接作为 2-RDM 的定义。"
+      },
+      {
+        "id": "A5",
+        "source": "gap",
+        "statement_en": "The card fixes neither units nor a reference state; the artifact records only the abstract-coordinate convention as text and assigns no numerical energy. If coordinates are in bohr, $γ_2$ has dimension $\\mathrm{bohr}^{-6}$.",
+        "statement_zh": "卡片未规定单位或参考态；本工件只以文本方式记录坐标抽象约定，不赋予任何能量数值。若坐标以 bohr 计，则 $γ_2$ 的量纲为 $\\mathrm{bohr}^{-6}$。"
+      }
+    ],
+    "definitions": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.complexOverlap",
+        "role_en": "Complex spin-orbital overlap integral $S_{ij}=∫\\overline{φ_i(x)}φ_j(x)dμ(x)$.",
+        "role_zh": "复自旋轨道的重叠积分 $S_{ij}=∫\\overline{φ_i(x)}φ_j(x)\\,dμ(x)$。",
+        "signature": "{X : Type*} [MeasurableSpace X] (μ : Measure X) {N : ℕ} (φ : Fin N → X → ℂ) (i j : Fin N) : ℂ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.Orthonormal",
+        "role_en": "Orthonormality predicate for complex occupied spin orbitals: $S_{ij}=δ_{ij}$.",
+        "role_zh": "复占据自旋轨道的正交归一谓词：$S_{ij}=δ_{ij}$。",
+        "signature": "{X : Type*} [MeasurableSpace X] (μ : Measure X) {N : ℕ} (φ : Fin N → X → ℂ) : Prop",
+        "units_en": "A proposition; dimensionless.",
+        "units_zh": "命题，无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "RDM2.OccupiedSpinOrbitals",
+        "role_en": "Structure carrying orthonormal occupied complex spin orbitals, corresponding to the occupied part of a single Slater determinant.",
+        "role_zh": "携带正交归一占据复自旋轨道的结构，对应单 Slater 行列式的占据部分。",
+        "signature": "{X : Type*} [MeasurableSpace X] (μ : Measure X) (N : ℕ) : Type",
+        "units_en": "The function interface carries no fixed numerical unit; coordinate units are not fixed.",
+        "units_zh": "函数接口无固定数值单位；坐标单位不固定。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.realOverlap",
+        "role_en": "Real spin-orbital overlap integral $S_{ij}=∫φ_i(x)φ_j(x)dμ(x)$.",
+        "role_zh": "实自旋轨道的重叠积分 $S_{ij}=∫φ_i(x)φ_j(x)\\,dμ(x)$。",
+        "signature": "{X : Type*} [MeasurableSpace X] (μ : Measure X) {N : ℕ} (φ : Fin N → X → ℝ) (i j : Fin N) : ℝ",
+        "units_en": "Dimensionless.",
+        "units_zh": "无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.OrthonormalReal",
+        "role_en": "Orthonormality predicate for real occupied spin orbitals: $S_{ij}=δ_{ij}$.",
+        "role_zh": "实占据自旋轨道的正交归一谓词：$S_{ij}=δ_{ij}$。",
+        "signature": "{X : Type*} [MeasurableSpace X] (μ : Measure X) {N : ℕ} (φ : Fin N → X → ℝ) : Prop",
+        "units_en": "A proposition; dimensionless.",
+        "units_zh": "命题，无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "RDM2.RealOccupiedSpinOrbitals",
+        "role_en": "Structure carrying orthonormal occupied real spin orbitals, corresponding to the real occupied part of a single Slater determinant.",
+        "role_zh": "携带正交归一占据实自旋轨道的结构，对应单 Slater 行列式的实占据部分。",
+        "signature": "{X : Type*} [MeasurableSpace X] (μ : Measure X) (N : ℕ) : Type",
+        "units_en": "The function interface carries no fixed numerical unit; coordinate units are not fixed.",
+        "units_zh": "函数接口无固定数值单位；坐标单位不固定。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A4"
+        ],
+        "name": "RDM2.complexOfReal",
+        "role_en": "Embeds real spin orbitals into complex spin orbitals pointwise.",
+        "role_zh": "把实自旋轨道逐点强制转换为复自旋轨道。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℝ) : Fin N → X → ℂ",
+        "units_en": "Preserves the numerical dimension of the orbital function.",
+        "units_zh": "保持轨道函数的数值量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.gamma1",
+        "role_en": "Complex first-order reduced density kernel $γ_1(r,r')=∑_i\\overline{φ_i(r)}φ_i(r')$.",
+        "role_zh": "复一阶约化密度核 $γ_1(r,r')=∑_i\\overline{φ_i(r)}φ_i(r')$。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℂ) (r r' : X) : ℂ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-3}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-3}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.realGamma1",
+        "role_en": "Real first-order reduced density kernel $γ_1(r,r')=∑_iφ_i(r)φ_i(r')$.",
+        "role_zh": "实一阶约化密度核 $γ_1(r,r')=∑_iφ_i(r)φ_i(r')$。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℝ) (r r' : X) : ℝ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-3}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-3}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.density",
+        "role_en": "Diagonal electron density $ρ(r)=∑_i|φ_i(r)|^2$.",
+        "role_zh": "对角电子密度 $ρ(r)=∑_i|φ_i(r)|^2$。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℂ) (r : X) : ℝ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-3}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-3}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.realDensity",
+        "role_en": "Real diagonal electron density $ρ(r)=∑_iφ_i(r)^2$.",
+        "role_zh": "实对角电子密度 $ρ(r)=∑_iφ_i(r)^2$。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℝ) (r : X) : ℝ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-3}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-3}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.gamma2Direct",
+        "role_en": "Direct (Hartree) part of the complex 2-RDM, the sum of direct products over pairs of occupied orbitals.",
+        "role_zh": "复 2-RDM 的直接（Hartree）部分，即占据轨道对的直接乘积之和。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℂ) (r1 r2 r1' r2' : X) : ℂ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.gamma2Exchange",
+        "role_en": "Exchange (Fock) part of the complex 2-RDM, the sum of crossed products over pairs of occupied orbitals.",
+        "role_zh": "复 2-RDM 的交换（Fock）部分，即占据轨道对的交叉乘积之和。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℂ) (r1 r2 r1' r2' : X) : ℂ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.gamma2",
+        "role_en": "The complex second-order reduced density matrix as defined by the card: the explicit double sum of direct minus exchange terms.",
+        "role_zh": "按卡片定义的复二阶约化密度矩阵：直接项减交换项的显式二重和。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℂ) (r1 r2 r1' r2' : X) : ℂ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.gamma2Term",
+        "role_en": "The $(i,j)$ summand of `gamma2`, a single direct product minus exchange product.",
+        "role_zh": "`gamma2` 的 $(i,j)$ 被加项，即单个直接乘积减交换乘积。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℂ) (r1 r2 r1' r2' : X) (i j : Fin N) : ℂ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.realGamma2Direct",
+        "role_en": "Direct (Hartree) part of the real 2-RDM.",
+        "role_zh": "实 2-RDM 的直接（Hartree）部分。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℝ) (r1 r2 r1' r2' : X) : ℝ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.realGamma2Exchange",
+        "role_en": "Exchange (Fock) part of the real 2-RDM.",
+        "role_zh": "实 2-RDM 的交换（Fock）部分。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℝ) (r1 r2 r1' r2' : X) : ℝ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.realGamma2",
+        "role_en": "The real second-order reduced density matrix as defined by the card: the explicit double sum of real direct minus real exchange terms.",
+        "role_zh": "按卡片定义的实二阶约化密度矩阵：实直接项减实交换项的显式二重和。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℝ) (r1 r2 r1' r2' : X) : ℝ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.pairDensity",
+        "role_en": "Diagonal pair density of the complex 2-RDM, $ρ(r_1)ρ(r_2)-|γ_1(r_1,r_2)|^2$.",
+        "role_zh": "复 2-RDM 的对角电子对密度 $ρ(r_1)ρ(r_2)-|γ_1(r_1,r_2)|^2$。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℂ) (r1 r2 : X) : ℝ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.realPairDensity",
+        "role_en": "Diagonal pair density of the real 2-RDM, $ρ(r_1)ρ(r_2)-γ_1(r_1,r_2)^2$.",
+        "role_zh": "实 2-RDM 的对角电子对密度 $ρ(r_1)ρ(r_2)-γ_1(r_1,r_2)^2$。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℝ) (r1 r2 : X) : ℝ",
+        "units_en": "If coordinates are in bohr, the dimension is $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "若坐标为 bohr，则量纲为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "name": "RDM2.twoCumulant",
+        "role_en": "Second-order cumulant $γ_2-(γ_1γ_1-γ_1γ_1)$; it vanishes for a single determinant, expressing the absence of correlation beyond exchange.",
+        "role_zh": "二阶累积量 $γ_2-(γ_1γ_1-γ_1γ_1)$；单行列式时恒为零，表示没有交换以外的相关。",
+        "signature": "{X : Type*} {N : ℕ} (φ : Fin N → X → ℂ) (r1 r2 r1' r2' : X) : ℂ",
+        "units_en": "Same as $γ_2$; if coordinates are in bohr, $\\mathrm{bohr}^{-6}$.",
+        "units_zh": "与 $γ_2$ 相同，若坐标为 bohr 则为 $\\mathrm{bohr}^{-6}$。"
+      },
+      {
+        "assumption_ids": [
+          "A5"
+        ],
+        "name": "RDM2.quantityConvention",
+        "role_en": "Reuses the shared kernel record type to record the abstract-coordinate convention and the optional bohr dimension note as text.",
+        "role_zh": "复用共享 kernel 的记录类型，以文本记录坐标抽象约定与可选的 bohr 量纲说明。",
+        "signature": ": ChemLean.Kernel.QuantityConvention",
+        "units_en": "Text convention; no numerical energy is assigned.",
+        "units_zh": "字符串约定；不赋予能量数值。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.witnessOrbital",
+        "role_en": "Complex indicator-function orbital on a two-point set, used for a concrete nontriviality witness.",
+        "role_zh": "两点集合上的复指示函数轨道，用于具体非平凡性见证。",
+        "signature": ": Fin 2 → Fin 2 → ℂ",
+        "units_en": "Dimensionless under counting measure on `Fin 2`.",
+        "units_zh": "在 `Fin 2` 计数测度下无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.witnessOrbitals",
+        "role_en": "Orthonormal occupied structure built from counting measure and two complex indicator orbitals.",
+        "role_zh": "以计数测度和两个复指示轨道构造的正交归一占据结构。",
+        "signature": ": RDM2.OccupiedSpinOrbitals MeasureTheory.Measure.count 2",
+        "units_en": "Dimensionless under counting measure on `Fin 2`.",
+        "units_zh": "在 `Fin 2` 计数测度下无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.realWitnessOrbital",
+        "role_en": "Real indicator-function orbital on a two-point set, used for a concrete nontriviality witness.",
+        "role_zh": "两点集合上的实指示函数轨道，用于具体非平凡性见证。",
+        "signature": ": Fin 2 → Fin 2 → ℝ",
+        "units_en": "Dimensionless under counting measure on `Fin 2`.",
+        "units_zh": "在 `Fin 2` 计数测度下无量纲。"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2"
+        ],
+        "name": "RDM2.realWitnessOrbitals",
+        "role_en": "Orthonormal real occupied structure built from counting measure and two real indicator orbitals.",
+        "role_zh": "以计数测度和两个实指示轨道构造的正交归一实占据结构。",
+        "signature": ": RDM2.RealOccupiedSpinOrbitals MeasureTheory.Measure.count 2",
+        "units_en": "Dimensionless under counting measure on `Fin 2`.",
+        "units_zh": "在 `Fin 2` 计数测度下无量纲。"
+      }
+    ],
+    "main_results": [
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`O : OccupiedSpinOrbitals μ N` provides occupied spin orbitals orthonormal under the measure `μ`.",
+          "The occupation index type is `Fin N`, matching the card's $N_{\\mathrm{occ}}=N$ condition.",
+          "The 2-RDM is the card's explicit direct-minus-exchange finite sum (see A4); the artifact does not separately construct the N-particle determinant.",
+          "No correlation term beyond exchange is added; `twoCumulant` gives the algebraic test of this assertion."
+        ],
+        "explicit_assumptions_zh": [
+          "`O : OccupiedSpinOrbitals μ N` 提供按测度 `μ` 正交归一的占据自旋轨道。",
+          "占据指标类型为 `Fin N`，对应卡片条件 $N_{\\mathrm{occ}}=N$。",
+          "2-RDM 采用卡片给出的直接项减交换项显式求和（见 A4）；本工件不另行构造 $N$ 粒子行列式。",
+          "交换项之外不添加相关项；`twoCumulant` 提供该断言的代数检验。"
+        ],
+        "name": "RDM2.secondOrderReducedDensityMatrix_main",
+        "proof_type_en": "Theorem: finite-sum reindexing, `ring` algebraic identities, complex-conjugation reversal, and the finite Cauchy–Schwarz inequality.",
+        "proof_type_zh": "定理：有限和重排、`ring` 代数恒等式、复共轭反演与有限 Cauchy–Schwarz 不等式。",
+        "relation_relevant": true,
+        "signature": "{X : Type*} [MeasurableSpace X] {μ : Measure X} {N : ℕ} (O : OccupiedSpinOrbitals μ N) (r1 r2 r1' r2' : X) : gamma2 O.orbital r1 r2 r1' r2' = gamma1 O.orbital r1' r1 * gamma1 O.orbital r2' r2 - gamma1 O.orbital r1' r2 * gamma1 O.orbital r2' r1 ∧ gamma2 O.orbital r1 r2 r1' r2' = - gamma2 O.orbital r2 r1 r1' r2' ∧ gamma2 O.orbital r1 r2 r1' r2' = conj (gamma2 O.orbital r1' r2' r1 r2) ∧ (gamma2 O.orbital r1 r2 r1' r2' = ∑ i, ∑ j with j ≠ i, gamma2Term O.orbital r1 r2 r1' r2' i j) ∧ twoCumulant O.orbital r1 r2 r1' r2' = 0 ∧ 0 ≤ pairDensity O.orbital r1 r2"
+      },
+      {
+        "assumption_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "explicit_assumptions_en": [
+          "`O : RealOccupiedSpinOrbitals μ N` provides real occupied spin orbitals orthonormal under the measure `μ`.",
+          "The occupation index type is `Fin N`, matching $N_{\\mathrm{occ}}=N$.",
+          "The real 2-RDM is the card's explicit real direct-minus-exchange sum (see A4).",
+          "The complex and real formulas agree through the pointwise coercion `complexOfReal`."
+        ],
+        "explicit_assumptions_zh": [
+          "`O : RealOccupiedSpinOrbitals μ N` 提供按测度 `μ` 正交归一的实占据自旋轨道。",
+          "占据指标类型为 `Fin N`，对应 $N_{\\mathrm{occ}}=N$。",
+          "实 2-RDM 采用卡片给出的实直接项减交换项显式求和（见 A4）。",
+          "复公式与实公式通过逐点强制转换 `complexOfReal` 一致。"
+        ],
+        "name": "RDM2.secondOrderReducedDensityMatrix_real_main",
+        "proof_type_en": "Theorem: real identities are derived from the complex main identities via the real-to-complex embedding `complexOfReal` and `Complex.ofReal_injective`.",
+        "proof_type_zh": "定理：通过实轨道到复轨道的嵌入 `complexOfReal`、`Complex.ofReal_injective` 与复主恒等式推出实恒等式。",
+        "relation_relevant": true,
+        "signature": "{X : Type*} [MeasurableSpace X] {μ : Measure X} {N : ℕ} (O : RealOccupiedSpinOrbitals μ N) (r1 r2 r1' r2' : X) : realGamma2 O.orbital r1 r2 r1' r2' = realGamma1 O.orbital r1' r1 * realGamma1 O.orbital r2' r2 - realGamma1 O.orbital r1' r2 * realGamma1 O.orbital r2' r1 ∧ realGamma2 O.orbital r1 r2 r1' r2' = - realGamma2 O.orbital r2 r1 r1' r2' ∧ realGamma2 O.orbital r1 r2 r1' r2' = realGamma2 O.orbital r1' r2' r1 r2 ∧ realGamma2 O.orbital r1 r2 r1 r2 = realPairDensity O.orbital r1 r2 ∧ (gamma2 (complexOfReal O.orbital) r1 r2 r1' r2' = (realGamma2 O.orbital r1 r2 r1' r2' : ℂ)) ∧ 0 ≤ realPairDensity O.orbital r1 r2"
+      }
+    ],
+    "model_parameters": [
+      {
+        "constraint_en": "Number of occupied spin orbitals; finite, equal to $N_{\\mathrm{occ}}$, encoded by `Fin N`.",
+        "constraint_zh": "占据自旋轨道数；有限，等于 $N_{\\mathrm{occ}}$，并以 `Fin N` 编码。",
+        "name": "N",
+        "type": "ℕ"
+      },
+      {
+        "constraint_en": "Space-spin coordinate type; spin may be included, and no geometry or three-dimensional continuum is fixed.",
+        "constraint_zh": "空间-自旋坐标类型；可把自旋并入坐标，未固定几何或连续三维空间。",
+        "name": "X",
+        "type": "Type*"
+      },
+      {
+        "constraint_en": "Measure defining orthonormality; the algebraic identities of the main theorem require neither normalization nor completeness of the measure.",
+        "constraint_zh": "定义正交归一的测度；主定理的代数恒等式不要求其归一化或完备性。",
+        "name": "μ",
+        "type": "Measure X"
+      },
+      {
+        "constraint_en": "Complex occupied spin orbitals; the main theorem requires orthonormality under `μ`, while the auxiliary identities hold for any finite orbital family.",
+        "constraint_zh": "复占据自旋轨道；主定理要求按 `μ` 正交归一，辅助恒等式对任意有限轨道族成立。",
+        "name": "φ",
+        "type": "Fin N → X → ℂ"
+      },
+      {
+        "constraint_en": "Real occupied spin orbitals; the main theorem requires orthonormality under `μ`, while the auxiliary identities hold for any finite real orbital family.",
+        "constraint_zh": "实占据自旋轨道；主定理要求按 `μ` 正交归一，辅助恒等式对任意有限实轨道族成立。",
+        "name": "φ_r",
+        "type": "Fin N → X → ℝ"
+      },
+      {
+        "constraint_en": "Two electronic coordinates and their primed partners; arbitrary points, with primed and unprimed roles as in the card.",
+        "constraint_zh": "两个电子坐标及其带撇坐标；任意点，带撇与不带撇的角色与卡片一致。",
+        "name": "r1, r2, r1', r2'",
+        "type": "X"
+      }
+    ],
+    "units_conventions_en": "The card fixes neither units nor a reference state. The coordinate type `X` and measure `μ` remain abstract; the artifact assigns no numerical energy. If coordinates are in bohr, $γ_2$ has dimension $\\mathrm{bohr}^{-6}$ while $γ_1$ and $ρ$ have dimension $\\mathrm{bohr}^{-3}$; overlap integrals are dimensionless. The shared `quantityConvention` records this convention as text.",
+    "units_conventions_zh": "卡片未规定单位或参考态。坐标类型 `X` 与测度 `μ` 保持抽象；本工件不赋予能量数值。若坐标以 bohr 计，则 $γ_2$ 的量纲为 $\\mathrm{bohr}^{-6}$，$γ_1$ 与 $ρ$ 为 $\\mathrm{bohr}^{-3}$；重叠积分为无量纲。共享 `quantityConvention` 以文本记录该约定。"
+  },
+  "kernel_imports": [
+    "ChemLean.Kernel.Units"
+  ],
+  "kernel_release_id": "kernel-1.0.0",
+  "module": "Theory",
+  "primary_declaration": "RDM2.secondOrderReducedDensityMatrix_main",
+  "protocol_version": 1,
+  "provisional_definitions": [
+    "RDM2.complexOverlap",
+    "RDM2.Orthonormal",
+    "RDM2.OccupiedSpinOrbitals",
+    "RDM2.realOverlap",
+    "RDM2.OrthonormalReal",
+    "RDM2.RealOccupiedSpinOrbitals",
+    "RDM2.complexOfReal",
+    "RDM2.gamma1",
+    "RDM2.realGamma1",
+    "RDM2.density",
+    "RDM2.realDensity",
+    "RDM2.gamma2Direct",
+    "RDM2.gamma2Exchange",
+    "RDM2.gamma2",
+    "RDM2.gamma2Term",
+    "RDM2.realGamma2Direct",
+    "RDM2.realGamma2Exchange",
+    "RDM2.realGamma2",
+    "RDM2.pairDensity",
+    "RDM2.realPairDensity",
+    "RDM2.twoCumulant",
+    "RDM2.quantityConvention",
+    "RDM2.witnessOrbital",
+    "RDM2.witnessOrbitals",
+    "RDM2.realWitnessOrbital",
+    "RDM2.realWitnessOrbitals"
+  ],
+  "relation_relevant_results": [
+    "RDM2.secondOrderReducedDensityMatrix_main",
+    "RDM2.secondOrderReducedDensityMatrix_real_main",
+    "RDM2.gamma2_eq_factor",
+    "RDM2.gamma2_eq_direct_sub_exchange",
+    "RDM2.gamma2Direct_eq",
+    "RDM2.gamma2Exchange_eq",
+    "RDM2.gamma2_antisymm",
+    "RDM2.gamma2_hermitian",
+    "RDM2.gamma2_eq_offdiag_sum",
+    "RDM2.twoCumulant_eq_zero",
+    "RDM2.gamma2_diagonal",
+    "RDM2.pairDensity_nonneg",
+    "RDM2.gamma2_complexOfReal",
+    "RDM2.realGamma2_eq_factor",
+    "RDM2.realPairDensity_nonneg"
+  ],
+  "self_check": {
+    "axiom_audit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "commands": [
+      "./build.sh",
+      "./lean.sh CheckAxioms.lean",
+      "./lean.sh CheckDecls.lean",
+      "./check_sources.sh",
+      "python -I validate_contract.py"
+    ],
+    "passed": true,
+    "status": "passed",
+    "summary_en": "All 8 Lean modules compiled locally in sequence; all 56 exported declarations resolved through `CheckDecls.lean`; axiom audits of 30 theorems contain only the three standard axioms; the forbidden-construct scan and bilingual JSON contract self-check passed.",
+    "summary_zh": "本地依次编译全部 8 个 Lean 模块通过；56 个导出声明均由 `CheckDecls.lean` 成功解析；30 个定理的公理审计仅含三项标准公理；禁用构造扫描和双语 JSON 契约自检通过。"
+  },
+  "solver": {
+    "affiliation": "Shenzhen MSU-BIT University",
+    "display_name": "Junyi Gong",
+    "github_login": "JGong-CatenaryGong",
+    "github_url": "https://github.com/JGong-CatenaryGong",
+    "orcid_id": "0000-0001-7592-7132",
+    "orcid_url": "https://orcid.org/0000-0001-7592-7132",
+    "username": "catenarygong",
+    "visibility": "public"
+  },
+  "statement_hash": "2b82668acf49f4d08373978ab3e8cc399a694c68553a2eae7201d36c2648af47",
+  "theory_no": "TH-000264",
+  "theory_version": 1,
+  "toolchain_id": "lean-4.36.0-mathlib-v4.36.0"
+}
