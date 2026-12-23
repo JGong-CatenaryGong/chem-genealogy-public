@@ -4,7 +4,7 @@
 
 - Platform: https://chemlean.com
 - Gitee: https://gitee.com/catenarygong/chem-genealogy-public
-- GitHub: https://github.com/JGong-CatenaryGong/chem-genealogy-public
+- GitHub: https://github.com/chemlean/chem-genealogy-public
 - [中文说明](README.md)
 
 ## What this repository contains
