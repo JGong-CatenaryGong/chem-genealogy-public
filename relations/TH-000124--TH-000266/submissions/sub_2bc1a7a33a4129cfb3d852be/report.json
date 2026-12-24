@@ -1,0 +1,213 @@
+{
+  "discipline_version": "v2",
+  "premise_gaps": [
+    {
+      "id": "B1",
+      "category": "convention",
+      "description_zh": "逆温约定一致：左侧 `CANON.betaOfTemperature kB T = 1/(k_B T)` 与右侧 `NPT.inverseTemperature kB T = 1/(k_B T)` 定义恒等，两侧以同一 `β = (k_B T)⁻¹` 参数化配分函数；`kB` 以 `J·K⁻¹`、`T` 以 `K`、`β` 以 `J⁻¹` 计。",
+      "description_en": "Inverse-temperature convention: the left `CANON.betaOfTemperature kB T = 1/(k_B T)` and right `NPT.inverseTemperature kB T = 1/(k_B T)` are definitionally identical, so both sides parametrize the partition function by the same `β = (k_B T)⁻¹`; `kB` is in `J·K⁻¹`, `T` in `K`, and `β` in `J⁻¹`.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridgePremise_betaConvention"
+      ],
+      "resolution": "resolved",
+      "source": "relation analysis"
+    },
+    {
+      "id": "B2",
+      "category": "definition",
+      "description_zh": "有限离散计数测度桥（已证出）：取 `Ω = ι`、离散可测空间 `⊤`、`μ = Measure.count`、压力 `p = 0`、体积观测 `V ≡ 0`，则右侧一般 Boltzmann 对象与左侧正则对象逐项重合：`NPT.nptZ = CANON.partitionAt`、`NPT.nptMeanH = CANON.meanEnergyAt`、`NPT.nptVarH = CANON.varianceAt`、`NPT.nptLogZ = log ∘ partitionAt`（且 `NPT.nptM1 = weightedEnergyAt`、`NPT.nptM2 = weightedEnergySqAt`）。这是 NPT 的一般配分积分在固定体积、零压力、有限离散谱下的退化实例。",
+      "description_en": "Finite discrete counting-measure bridge (discharged): with `Ω = ι`, discrete measurable space `⊤`, `μ = Measure.count`, pressure `p = 0`, and volume observable `V ≡ 0`, the right general Boltzmann objects coincide termwise with the left canonical ones: `NPT.nptZ = CANON.partitionAt`, `NPT.nptMeanH = CANON.meanEnergyAt`, `NPT.nptVarH = CANON.varianceAt`, `NPT.nptLogZ = log ∘ partitionAt` (and `NPT.nptM1 = weightedEnergyAt`, `NPT.nptM2 = weightedEnergySqAt`). This is the degenerate instance of the general NPT partition integral at fixed volume, zero pressure, and finite discrete spectrum.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridgePremise_discreteCountMeasure"
+      ],
+      "resolution": "resolved",
+      "source": "relation analysis"
+    },
+    {
+      "id": "B3",
+      "category": "model_assumption",
+      "description_zh": "积分号下求导正则性（已证出）：在离散桥上，`NPT.general_ensemble_response` 所需的 `∂_β nptZ = -nptM1` 与 `∂_β nptM1 = -nptM2` 由左侧解析定理 `CANON.Ensemble.hasDerivAt_partitionAt` 与 `hasDerivAt_weightedEnergyAt` 全局证出；`0 < nptZ` 由 `partitionAt_pos` 证出，可积性由有限计数测度证出。因此右侧一般响应定理在桥上无需额外正则性假设。",
+      "description_en": "Differentiation-under-the-integral-sign regularity (discharged): on the discrete bridge, the `∂_β nptZ = -nptM1` and `∂_β nptM1 = -nptM2` required by `NPT.general_ensemble_response` follow globally from the left analytic theorems `CANON.Ensemble.hasDerivAt_partitionAt` and `hasDerivAt_weightedEnergyAt`; `0 < nptZ` follows from `partitionAt_pos` and integrability from the finite counting measure. Hence the right general response theorem needs no extra regularity assumption on the bridge.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridgePremise_derivativeRegularity"
+      ],
+      "resolution": "resolved",
+      "source": "relation analysis"
+    },
+    {
+      "id": "B4",
+      "category": "applicability",
+      "description_zh": "候选桥（已排除）：压力/体积耦合对左侧固定体积正则系综不可见，即带 `p = 1` 与非恒等体积观测 `V : Bool → ℝ` 的 NPT 配分积分仍等于零压正则配分和 `2`。由显式反例 `Ω = Bool, E ≡ 0, V = (false ↦ 0, true ↦ 1), β = 1, p = 1` 排除：此时 `NPT.nptZ = exp(-1) + 1 ≠ 2`（由 `Real.exp_lt_one_iff` 证 `exp(-1) < 1`）。因此当桥 B2 的 `p = 0, V ≡ 0` 失效时，两侧可严格区分。",
+      "description_en": "Candidate bridge (excluded): the pressure/volume coupling is invisible to the left fixed-volume canonical ensemble, i.e. the NPT partition integral at `p = 1` with a non-constant volume observable `V : Bool → ℝ` still equals the zero-pressure canonical sum `2`. Refuted by the explicit finite witness `Ω = Bool, E ≡ 0, V = (false ↦ 0, true ↦ 1), β = 1, p = 1`: then `NPT.nptZ = exp(-1) + 1 ≠ 2` (from `Real.exp_lt_one_iff` giving `exp(-1) < 1`). Hence the two theories are strictly distinguishable once the bridge B2 conditions `p = 0, V ≡ 0` are dropped.",
+      "affected_results": [
+        "ChemRelation.Result",
+        "ChemRelation.bridgePremise_pressureVolumeIndependence"
+      ],
+      "resolution": "resolved",
+      "source": "relation analysis"
+    }
+  ],
+  "candidate_space": {
+    "description_zh": "候选空间由左侧有限非空正则系综 `CANON.Ensemble ι`（能量 `E_i`、`β>0`、有限和配分函数 `Z(β) = ∑_i exp(-(β E_i))`）与右侧一般 Boltzmann 测度空间响应接口 `NPT.nptZ/nptMeanH/nptVarH/nptLogZ/npt.general_ensemble_response`（微观焓 `𝓗 = E + pV`）组成。桥仅在有限离散计数测度、`p = 0`、`V ≡ 0` 的交集内建立，涵盖两侧共享的配分函数—涨落响应骨架；NPT 的体积积分与 `pV` 焓耦合、以及热力学极限非解析性不在左侧模型内。",
+    "description_en": "The candidate space consists of the left finite nonempty canonical ensemble `CANON.Ensemble ι` (energies `E_i`, `β>0`, finite-sum partition function `Z(β) = ∑_i exp(-(β E_i))`) and the right general Boltzmann measure-space response interface `NPT.nptZ/nptMeanH/nptVarH/nptLogZ/NPT.general_ensemble_response` (microscopic enthalpy `𝓗 = E + pV`). The bridge is built only on the intersection with finite discrete counting measure, `p = 0`, `V ≡ 0`, capturing the partition-function–fluctuation-response skeleton shared by both sides; the NPT volume integral and `pV` enthalpy coupling, as well as thermodynamic-limit nonanalyticity, lie outside the left model.",
+    "description": "Finite discrete canonical ensemble (TH-000124) intersected with the general Boltzmann measure-space response interface (TH-000266) at finite counting measure, p = 0, V ≡ 0.",
+    "assumptions_zh": [
+      "左侧：有限非空指标类型 `[Fintype ι]` 与 `Nonempty ι`，`C.beta > 0`；涉及温度/热容时 `0 < kB`。",
+      "右侧一般 Boltzmann 接口：有限一、二阶矩可积，开邻域上 `nptZ > 0` 与积分号下求导；在离散桥上这些由左侧解析性全部证出（B3）。",
+      "桥 B1/B2/B3：同一 `β = 1/(k_B T)`；`Ω = ι`、`μ = Measure.count`、`p = 0`、`V ≡ 0`。"
+    ],
+    "assumptions_en": [
+      "Left: finite nonempty index type `[Fintype ι]` and `Nonempty ι`, `C.beta > 0`; `0 < kB` where temperature/heat capacity appear.",
+      "Right general Boltzmann interface: integrable first/second moments, `nptZ > 0` and differentiation under the integral sign on an open neighborhood; on the discrete bridge these are all discharged by left analyticity (B3).",
+      "Bridge B1/B2/B3: same `β = 1/(k_B T)`; `Ω = ι`, `μ = Measure.count`, `p = 0`, `V ≡ 0`."
+    ],
+    "exclusions_zh": [
+      "不声称两侧完整物理模型等价：NPT 的 `𝓗 = E + pV`、体积积分 `∫₀^∞ ... dV` 与参考体积 `V₀` 缩放不变性在左侧固定体积有限正则系综中无对应物（B4 已排除）。",
+      "不处理无穷离散谱收敛、连续相空间积分的显式控制函数、热力学极限相变非解析性或任何具体恒压算法。",
+      "不声称本关系给出模型内等价或定义恒等：两侧端点对象不同，只有一般 Boltzmann 累积量骨架在桥上给出相同结果。"
+    ],
+    "exclusions_en": [
+      "No claim of full physical model equivalence: the NPT `𝓗 = E + pV`, volume integral `∫₀^∞ ... dV`, and reference-volume `V₀` rescaling invariance have no counterpart in the left fixed-volume finite canonical ensemble (B4 excluded).",
+      "No treatment of infinite discrete-spectrum convergence, explicit dominators for continuous phase-space integrals, thermodynamic-limit phase-transition nonanalyticity, or any specific barostat.",
+      "No claim of model equivalence or definitional identity: the endpoint objects differ; only the general Boltzmann cumulant skeleton yields the same results on the bridge."
+    ]
+  },
+  "symbol_mapping": [
+    {
+      "left": "CANON.betaOfTemperature kB T",
+      "right": "NPT.inverseTemperature kB T",
+      "mapping_zh": "两侧逆温定义恒等：`1/(k_B T) = 1/(k_B T)`（`ChemRelation.betaConvention_proved`）。",
+      "mapping_en": "The two inverse-temperature definitions are identical: `1/(k_B T) = 1/(k_B T)` (`ChemRelation.betaConvention_proved`)."
+    },
+    {
+      "left": "CANON.Ensemble.partitionAt C b = ∑ i, exp(-(b * C.energy i))",
+      "right": "NPT.nptZ Measure.count C.energy (fun _ => 0) b 0",
+      "mapping_zh": "有限和配分函数在 `p = 0, V ≡ 0` 下等于右侧计数测度配分积分（`ChemRelation.nptZ_eq_partitionAt`）。",
+      "mapping_en": "The finite-sum partition function equals the right counting-measure partition integral at `p = 0, V ≡ 0` (`ChemRelation.nptZ_eq_partitionAt`)."
+    },
+    {
+      "left": "CANON.Ensemble.meanEnergyAt C b",
+      "right": "NPT.nptMeanH Measure.count C.energy (fun _ => 0) b 0",
+      "mapping_zh": "左侧平均能量等于右侧归一化平均焓 `⟨𝓗⟩`（桥下 `𝓗 = E`），见 `ChemRelation.nptMeanH_eq_meanEnergyAt`。",
+      "mapping_en": "The left mean energy equals the right normalized mean enthalpy `⟨𝓗⟩` (with `𝓗 = E` on the bridge), see `ChemRelation.nptMeanH_eq_meanEnergyAt`."
+    },
+    {
+      "left": "CANON.Ensemble.varianceAt C b",
+      "right": "NPT.nptVarH Measure.count C.energy (fun _ => 0) b 0",
+      "mapping_zh": "左侧能量方差 `Var(E)` 等于右侧焓方差 `Var(𝓗)`（桥下 `𝓗 = E`），见 `ChemRelation.nptVarH_eq_varianceAt`。",
+      "mapping_en": "The left energy variance `Var(E)` equals the right enthalpy variance `Var(𝓗)` (with `𝓗 = E` on the bridge), see `ChemRelation.nptVarH_eq_varianceAt`."
+    },
+    {
+      "left": "Real.log (CANON.Ensemble.partitionAt C b)",
+      "right": "NPT.nptLogZ Measure.count C.energy (fun _ => 0) 0 b",
+      "mapping_zh": "左侧对数配分函数等于右侧一般对数配分函数（`ChemRelation.nptLogZ_fun_eq_log_partitionAt`）；故 `U = -∂_β ln Z` 与 `Var = ∂²_β ln Z` 在两侧为同一响应恒等式。",
+      "mapping_en": "The left log-partition function equals the right general log-partition function (`ChemRelation.nptLogZ_fun_eq_log_partitionAt`), so `U = -∂_β ln Z` and `Var = ∂²_β ln Z` are the same response identity on both sides."
+    }
+  ],
+  "bridge_premises": [
+    {
+      "id": "B1",
+      "lean_name": "ChemRelation.bridgePremise_betaConvention",
+      "status": "convention",
+      "statement_zh": "逆温约定一致：左侧 `CANON.betaOfTemperature kB T = 1/(k_B T)` 与右侧 `NPT.inverseTemperature kB T = 1/(k_B T)` 定义恒等，两侧以同一 `β = (k_B T)⁻¹` 参数化配分函数；`kB` 以 `J·K⁻¹`、`T` 以 `K`、`β` 以 `J⁻¹` 计。",
+      "statement_en": "Inverse-temperature convention: the left `CANON.betaOfTemperature kB T = 1/(k_B T)` and right `NPT.inverseTemperature kB T = 1/(k_B T)` are definitionally identical, so both sides parametrize the partition function by the same `β = (k_B T)⁻¹`; `kB` is in `J·K⁻¹`, `T` in `K`, and `β` in `J⁻¹`.",
+      "source": "Relation analysis of the two accepted cards and interfaces: both define beta as 1/(k_B T); this is a definitional/unit convention, not a new physical premise.",
+      "discharged_by": "`ChemRelation.betaConvention_proved` (rfl)."
+    },
+    {
+      "id": "B2",
+      "lean_name": "ChemRelation.bridgePremise_discreteCountMeasure",
+      "status": "discharged",
+      "statement_zh": "有限离散计数测度桥（已证出）：取 `Ω = ι`、离散可测空间 `⊤`、`μ = Measure.count`、压力 `p = 0`、体积观测 `V ≡ 0`，则右侧一般 Boltzmann 对象与左侧正则对象逐项重合：`NPT.nptZ = CANON.partitionAt`、`NPT.nptMeanH = CANON.meanEnergyAt`、`NPT.nptVarH = CANON.varianceAt`、`NPT.nptLogZ = log ∘ partitionAt`（且 `NPT.nptM1 = weightedEnergyAt`、`NPT.nptM2 = weightedEnergySqAt`）。这是 NPT 的一般配分积分在固定体积、零压力、有限离散谱下的退化实例。",
+      "statement_en": "Finite discrete counting-measure bridge (discharged): with `Ω = ι`, discrete measurable space `⊤`, `μ = Measure.count`, pressure `p = 0`, and volume observable `V ≡ 0`, the right general Boltzmann objects coincide termwise with the left canonical ones: `NPT.nptZ = CANON.partitionAt`, `NPT.nptMeanH = CANON.meanEnergyAt`, `NPT.nptVarH = CANON.varianceAt`, `NPT.nptLogZ = log ∘ partitionAt` (and `NPT.nptM1 = weightedEnergyAt`, `NPT.nptM2 = weightedEnergySqAt`). This is the degenerate instance of the general NPT partition integral at fixed volume, zero pressure, and finite discrete spectrum.",
+      "source": "Relation analysis: `Measure.count` on a finite type turns the general Bochner integral `NPT.nptZ` into the finite sum `CANON.partitionAt`; the enthalpy observable `E + pV` reduces to `E` when `p = 0`.",
+      "discharged_by": "`ChemRelation.discreteCountMeasure_proved`, built from `nptZ_eq_partitionAt`, `nptMeanH_eq_meanEnergyAt`, `nptVarH_eq_varianceAt`, `nptLogZ_eq_log_partitionAt` (using `MeasureTheory.integral_count`)."
+    },
+    {
+      "id": "B3",
+      "lean_name": "ChemRelation.bridgePremise_derivativeRegularity",
+      "status": "discharged",
+      "statement_zh": "积分号下求导正则性（已证出）：在离散桥上，`NPT.general_ensemble_response` 所需的 `∂_β nptZ = -nptM1` 与 `∂_β nptM1 = -nptM2` 由左侧解析定理 `CANON.Ensemble.hasDerivAt_partitionAt` 与 `hasDerivAt_weightedEnergyAt` 全局证出；`0 < nptZ` 由 `partitionAt_pos` 证出，可积性由有限计数测度证出。因此右侧一般响应定理在桥上无需额外正则性假设。",
+      "statement_en": "Differentiation-under-the-integral-sign regularity (discharged): on the discrete bridge, the `∂_β nptZ = -nptM1` and `∂_β nptM1 = -nptM2` required by `NPT.general_ensemble_response` follow globally from the left analytic theorems `CANON.Ensemble.hasDerivAt_partitionAt` and `hasDerivAt_weightedEnergyAt`; `0 < nptZ` follows from `partitionAt_pos` and integrability from the finite counting measure. Hence the right general response theorem needs no extra regularity assumption on the bridge.",
+      "source": "Relation analysis: finite sums of exponentials are smooth and positive, so the right theory's integral-sign differentiation hypotheses are discharged by the left finite-model derivative theorems.",
+      "discharged_by": "`ChemRelation.derivativeRegularity_proved`, built from `discrete_hasDerivAt_nptZ`, `discrete_hasDerivAt_nptM1`, `integrable_count_fintype`, and `CANON.Ensemble.partitionAt_pos`."
+    },
+    {
+      "id": "B4",
+      "lean_name": "ChemRelation.bridgePremise_pressureVolumeIndependence",
+      "status": "excluded",
+      "statement_zh": "候选桥（已排除）：压力/体积耦合对左侧固定体积正则系综不可见，即带 `p = 1` 与非恒等体积观测 `V : Bool → ℝ` 的 NPT 配分积分仍等于零压正则配分和 `2`。由显式反例 `Ω = Bool, E ≡ 0, V = (false ↦ 0, true ↦ 1), β = 1, p = 1` 排除：此时 `NPT.nptZ = exp(-1) + 1 ≠ 2`（由 `Real.exp_lt_one_iff` 证 `exp(-1) < 1`）。因此当桥 B2 的 `p = 0, V ≡ 0` 失效时，两侧可严格区分。",
+      "statement_en": "Candidate bridge (excluded): the pressure/volume coupling is invisible to the left fixed-volume canonical ensemble, i.e. the NPT partition integral at `p = 1` with a non-constant volume observable `V : Bool → ℝ` still equals the zero-pressure canonical sum `2`. Refuted by the explicit finite witness `Ω = Bool, E ≡ 0, V = (false ↦ 0, true ↦ 1), β = 1, p = 1`: then `NPT.nptZ = exp(-1) + 1 ≠ 2` (from `Real.exp_lt_one_iff` giving `exp(-1) < 1`). Hence the two theories are strictly distinguishable once the bridge B2 conditions `p = 0, V ≡ 0` are dropped.",
+      "source": "Relation analysis: the NPT microscopic enthalpy `𝓗 = E + pV` adds a `pV` term absent from the left canonical energy `E`; a two-point model detects it exactly.",
+      "discharged_by": "`ChemRelation.not_bridge_free_identification` and `ChemRelation.pressureVolumeIndependence_excluded`."
+    }
+  ],
+  "assumption_compatibility": {
+    "matrix": [
+      {
+        "left": "A1 C.beta > 0（逆温严格为正）",
+        "right": "A1 nptZ > 0（开邻域上配分积分正）",
+        "status": "compatible",
+        "note_zh": "在离散桥 B2 下 `nptZ = partitionAt`，而 `CANON.Ensemble.partitionAt_pos` 对一切 `b` 给出 `0 < partitionAt b`，故右侧正性假设自动成立。",
+        "note_en": "On the discrete bridge B2, `nptZ = partitionAt`, and `CANON.Ensemble.partitionAt_pos` gives `0 < partitionAt b` for all `b`, so the right positivity hypothesis holds automatically."
+      },
+      {
+        "left": "A2 0 < kB（热容/温度表达中的 Boltzmann 常数正性）",
+        "right": "A2 0 < kB（NPT 热容卡中的 Boltzmann 常数正性）",
+        "status": "compatible",
+        "note_zh": "两侧均以 `0 < kB` 保证 `T = 1/(k_B β) > 0` 与 `C = Var/(k_B T²)` 良定义非负，且 B1 使两侧 `β` 一致。",
+        "note_en": "Both sides require `0 < kB` to make `T = 1/(k_B β) > 0` and `C = Var/(k_B T²)` well defined and nonnegative, and B1 aligns the two `β` conventions."
+      },
+      {
+        "left": "A3 有限非空微观态集 `[Fintype ι], Nonempty ι`",
+        "right": "A3 一般测度空间 `[MeasurableSpace Ω]` 与积分号下求导正则性",
+        "status": "conditional",
+        "note_zh": "仅在桥 B2（取 `Ω = ι`、离散可测空间、`μ = Measure.count`）与 B3（左侧解析定理 discharged 积分号下求导）成立的交集内，右侧一般接口才能收窄到左侧有限模型。",
+        "note_en": "Only on the intersection of bridge B2 (`Ω = ι`, discrete measurable space, `μ = Measure.count`) and B3 (left analyticity discharging differentiation under the integral sign) does the right general interface specialize to the left finite model."
+      },
+      {
+        "left": "A4 固定能级、固定体积、正则系综（无体积自由度）",
+        "right": "A4 微观焓 `𝓗 = E + pV`、体积积分与参考体积 `V₀`",
+        "status": "no_counterpart",
+        "note_zh": "左侧不含体积变量与 `pV` 项；右侧的 `𝓗 = E + pV`、体积拉普拉斯变换与 `V₀` 不变性在左侧无对应物，仅在 `p = 0, V ≡ 0` 的退化下消失（B4 排除一般情形）。",
+        "note_en": "The left has no volume variable or `pV` term; the right `𝓗 = E + pV`, volume Laplace transform, and `V₀` invariance have no counterpart on the left and vanish only in the degenerate `p = 0, V ≡ 0` case (B4 excludes the general case)."
+      },
+      {
+        "left": "A5 `C_V = Var(E)/(k_B T²) = kB β² Var(E)`",
+        "right": "A5 `C_p = Var(𝓗)/(k_B T²)`（固定 N, p）",
+        "status": "conditional",
+        "note_zh": "在桥 B2 上 `𝓗 = E` 且 `β` 一致（B1），两侧热容形式同为 `Var/(k_B T²)`；桥外 `p ≠ 0` 时 `Var(𝓗) ≠ Var(E)`，二者可区分（B4）。",
+        "note_en": "On bridge B2, `𝓗 = E` and `β` agrees (B1), so both heat capacities have the form `Var/(k_B T²)`; off the bridge with `p ≠ 0`, `Var(𝓗) ≠ Var(E)` and the two are distinguishable (B4)."
+      }
+    ]
+  },
+  "kernel_compatibility": "same",
+  "result": {
+    "status": "proved",
+    "relation_kind": "resultEquivalence",
+    "declaration": "ChemRelation.Result",
+    "summary_zh": "已证明的结果等价关系（在显式桥 B1-B3 内）：左侧有限离散正则系综理论 TH-000124 (`CANON.*`) 与右侧一般 Boltzmann 系综响应理论 TH-000266 (`NPT.*`) 在配分函数—涨落响应骨架上给出同一结果。桥 B1 确认两侧逆温 `1/(k_B T)` 定义恒等；桥 B2 取有限计数测度 `Ω = ι, μ = Measure.count`、`p = 0`、`V ≡ 0`，证出 `NPT.nptZ = CANON.partitionAt`、`NPT.nptMeanH = CANON.meanEnergyAt`、`NPT.nptVarH = CANON.varianceAt`、`NPT.nptLogZ = log ∘ partitionAt`；桥 B3 由左侧解析定理 discharged 右侧积分号下求导假设。在此桥上，把右侧主工具 `NPT.general_ensemble_response` 作用于离散模型即得左侧 `U = -∂_β ln Z`、`Var(E) = ∂²_β ln Z ≥ 0`（`ChemRelation.discreteNPTResponse_proved`），且三条响应量由 `resultEquivalence_mean/variance/nonneg` 逐一等价。具体非空见证：左侧两能级系综 `E = (0,1), β = log 2` 在桥下给出平均 `1/3`、方差 `2/9`（`ChemRelation.bridge_witness_twoLevel`），与 `CANON.Examples.twoLevel_mean/twoLevel_variance` 一致。前提失效时是否可区分、如何区分：可区分。一旦放弃桥 B2 的 `p = 0, V ≡ 0`，右侧微观焓 `𝓗 = E + pV` 与体积积分使两侧分离；候选桥 B4 被显式有限反例排除——`Ω = Bool, E ≡ 0, V = (false ↦ 0, true ↦ 1), β = 1, p = 1` 给出 `NPT.nptZ = exp(-1) + 1 ≠ 2`（`ChemRelation.not_bridge_free_identification`），故 NPT 的配分积分不能由左侧固定体积正则配分和重现。因此本关系是桥上限定的结果等价，而非无条件模型等价。",
+    "summary_en": "Proved result-equivalence relation (within the explicit bridge B1-B3): the left finite discrete canonical ensemble theory TH-000124 (`CANON.*`) and the right general Boltzmann ensemble response theory TH-000266 (`NPT.*`) give the same results for the partition-function–fluctuation-response skeleton. Bridge B1 confirms the two inverse temperatures `1/(k_B T)` are definitionally identical; bridge B2 takes the finite counting measure `Ω = ι, μ = Measure.count`, `p = 0`, `V ≡ 0` and proves `NPT.nptZ = CANON.partitionAt`, `NPT.nptMeanH = CANON.meanEnergyAt`, `NPT.nptVarH = CANON.varianceAt`, `NPT.nptLogZ = log ∘ partitionAt`; bridge B3 discharges the right differentiation-under-the-integral-sign hypotheses by left analyticity. On this bridge, applying the right main tool `NPT.general_ensemble_response` to the discrete model yields the left `U = -∂_β ln Z` and `Var(E) = ∂²_β ln Z ≥ 0` (`ChemRelation.discreteNPTResponse_proved`), and the three response quantities are equivalent itemwise via `resultEquivalence_mean/variance/nonneg`. Concrete non-empty witness: the left two-level ensemble `E = (0, 1), β = log 2` gives mean `1/3` and variance `2/9` on both sides of the bridge (`ChemRelation.bridge_witness_twoLevel`), matching `CANON.Examples.twoLevel_mean/twoLevel_variance`. Distinguishability when the bridge fails: distinguishable. Once bridge B2's `p = 0, V ≡ 0` is dropped, the right microscopic enthalpy `𝓗 = E + pV` and volume integral separate the two theories; candidate bridge B4 is refuted by an explicit finite counterexample — `Ω = Bool, E ≡ 0, V = (false ↦ 0, true ↦ 1), β = 1, p = 1` gives `NPT.nptZ = exp(-1) + 1 ≠ 2` (`ChemRelation.not_bridge_free_identification`) — so the NPT partition integral cannot be reproduced by any left fixed-volume canonical partition sum. The relation is therefore a bridge-qualified result equivalence, not an unconditional model equivalence.",
+    "evidence_zh": "主声明 `ChemRelation.Result` 在 Lean 4.36.0 / Mathlib v4.36.0 / ChemLean kernel 1.0.0 下编译通过，仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`。关键引理：`ChemRelation.betaConvention_proved`（B1）、`discreteCountMeasure_proved`（B2，桥接 `nptZ/nptMeanH/nptVarH/nptLogZ`）、`derivativeRegularity_proved`（B3，桥接 `discrete_hasDerivAt_nptZ/nptM1`）、`discreteNPTResponse_proved`（把 `NPT.general_ensemble_response` 作用于离散桥并重写出左侧三项响应恒等式）、`resultEquivalence_mean/variance/nonneg`（三项响应量逐一等价）、`not_bridge_free_identification` 与 `pressureVolumeIndependence_excluded`（B4 排除）、`bridge_witness_twoLevel`（非空具体见证）。并引用两侧已接受主定理 `CANON.meanEnergy_eq_neg_deriv_logPartition`、`CANON.heatCapacity_nonneg`、`CANON.Examples.twoLevel_mean/twoLevel_variance` 与 `NPT.general_ensemble_response`。",
+    "evidence_en": "The main declaration `ChemRelation.Result` compiles under Lean 4.36.0 / Mathlib v4.36.0 / ChemLean kernel 1.0.0 using only the three standard axioms `[propext, Classical.choice, Quot.sound]`. Key lemmas: `ChemRelation.betaConvention_proved` (B1), `discreteCountMeasure_proved` (B2, bridging `nptZ/nptMeanH/nptVarH/nptLogZ`), `derivativeRegularity_proved` (B3, bridging `discrete_hasDerivAt_nptZ/nptM1`), `discreteNPTResponse_proved` (applying `NPT.general_ensemble_response` on the discrete bridge and recovering the three left response identities), `resultEquivalence_mean/variance/nonneg` (itemwise equivalence of the three response quantities), `not_bridge_free_identification` and `pressureVolumeIndependence_excluded` (B4 refutation), and `bridge_witness_twoLevel` (non-empty concrete witness). Accepted endpoint theorems cited: `CANON.meanEnergy_eq_neg_deriv_logPartition`, `CANON.heatCapacity_nonneg`, `CANON.Examples.twoLevel_mean/twoLevel_variance`, and `NPT.general_ensemble_response`.",
+    "assumptions_used": [
+      "bridgePremise_betaConvention (B1, convention/discharged)",
+      "bridgePremise_discreteCountMeasure (B2, discharged)",
+      "bridgePremise_derivativeRegularity (B3, discharged)",
+      "CANON: [Fintype ι], Nonempty ι, C.beta > 0, 0 < kB (where T/C_V appear)",
+      "NPT.general_ensemble_response: nptZ > 0, integrable moments, differentiation under the integral sign (all discharged on the bridge by B3)"
+    ],
+    "assumptions_zh": "B1 逆温约定；B2 有限离散计数测度桥（已证出）；B3 积分号下求导正则性（已证出）；左侧 `[Fintype ι]`、`Nonempty ι`、`C.beta > 0` 及涉及温度时 `0 < kB`；右侧一般响应定理的正则性假设在桥上由 B3 全部 discharged。B4 已排除，未用作假设。",
+    "assumptions_en": "B1 inverse-temperature convention; B2 finite discrete counting-measure bridge (discharged); B3 differentiation-under-the-integral-sign regularity (discharged); left `[Fintype ι]`, `Nonempty ι`, `C.beta > 0`, and `0 < kB` where temperature appears; the right general response regularity hypotheses are all discharged on the bridge by B3. B4 is excluded and not used as an assumption.",
+    "witness": "ChemRelation.bridge_witness_twoLevel",
+    "witness_zh": "非空具体见证：左侧两能级系综 `E = (0, 1)`、`β = log 2` 在离散桥下给出 `NPT.nptMeanH = 1/3` 与 `NPT.nptVarH = 2/9`，与 `CANON.Examples.twoLevel_mean`、`twoLevel_variance` 一致；另有区分见证 `Ω = Bool, p = 1, V ≠ const` 给出 `NPT.nptZ = exp(-1) + 1 ≠ 2`。",
+    "witness_en": "Non-empty concrete witness: the left two-level ensemble `E = (0, 1)`, `β = log 2` gives `NPT.nptMeanH = 1/3` and `NPT.nptVarH = 2/9` on the discrete bridge, matching `CANON.Examples.twoLevel_mean` and `twoLevel_variance`; a distinguishing witness `Ω = Bool, p = 1, V ≠ const` gives `NPT.nptZ = exp(-1) + 1 ≠ 2`.",
+    "summary": "已证明的结果等价关系（在显式桥 B1-B3 内）：左侧有限离散正则系综理论 TH-000124 (`CANON.*`) 与右侧一般 Boltzmann 系综响应理论 TH-000266 (`NPT.*`) 在配分函数—涨落响应骨架上给出同一结果。桥 B1 确认两侧逆温 `1/(k_B T)` 定义恒等；桥 B2 取有限计数测度 `Ω = ι, μ = Measure.count`、`p = 0`、`V ≡ 0`，证出 `NPT.nptZ = CANON.partitionAt`、`NPT.nptMeanH = CANON.meanEnergyAt`、`NPT.nptVarH = CANON.varianceAt`、`NPT.nptLogZ = log ∘ partitionAt`；桥 B3 由左侧解析定理 discharged 右侧积分号下求导假设。在此桥上，把右侧主工具 `NPT.general_ensemble_response` 作用于离散模型即得左侧 `U = -∂_β ln Z`、`Var(E) = ∂²_β ln Z ≥ 0`（`ChemRelation.discreteNPTResponse_proved`），且三条响应量由 `resultEquivalence_mean/variance/nonneg` 逐一等价。具体非空见证：左侧两能级系综 `E = (0,1), β = log 2` 在桥下给出平均 `1/3`、方差 `2/9`（`ChemRelation.bridge_witness_twoLevel`），与 `CANON.Examples.twoLevel_mean/twoLevel_variance` 一致。前提失效时是否可区分、如何区分：可区分。一旦放弃桥 B2 的 `p = 0, V ≡ 0`，右侧微观焓 `𝓗 = E + pV` 与体积积分使两侧分离；候选桥 B4 被显式有限反例排除——`Ω = Bool, E ≡ 0, V = (false ↦ 0, true ↦ 1), β = 1, p = 1` 给出 `NPT.nptZ = exp(-1) + 1 ≠ 2`（`ChemRelation.not_bridge_free_identification`），故 NPT 的配分积分不能由左侧固定体积正则配分和重现。因此本关系是桥上限定的结果等价，而非无条件模型等价。 Proved result-equivalence relation (within the explicit bridge B1-B3): the left finite discrete canonical ensemble theory TH-000124 (`CANON.*`) and the right general Boltzmann ensemble response theory TH-000266 (`NPT.*`) give the same results for the partition-function–fluctuation-response skeleton. Bridge B1 confirms the two inverse temperatures `1/(k_B T)` are definitionally identical; bridge B2 takes the finite counting measure `Ω = ι, μ = Measure.count`, `p = 0`, `V ≡ 0` and proves `NPT.nptZ = CANON.partitionAt`, `NPT.nptMeanH = CANON.meanEnergyAt`, `NPT.nptVarH = CANON.varianceAt`, `NPT.nptLogZ = log ∘ partitionAt`; bridge B3 discharges the right differentiation-under-the-integral-sign hypotheses by left analyticity. On this bridge, applying the right main tool `NPT.general_ensemble_response` to the discrete model yields the left `U = -∂_β ln Z` and `Var(E) = ∂²_β ln Z ≥ 0` (`ChemRelation.discreteNPTResponse_proved`), and the three response quantities are equivalent itemwise via `resultEquivalence_mean/variance/nonneg`. Concrete non-empty witness: the left two-level ensemble `E = (0, 1), β = log 2` gives mean `1/3` and variance `2/9` on both sides of the bridge (`ChemRelation.bridge_witness_twoLevel`), matching `CANON.Examples.twoLevel_mean/twoLevel_variance`. Distinguishability when the bridge fails: distinguishable. Once bridge B2's `p = 0, V ≡ 0` is dropped, the right microscopic enthalpy `𝓗 = E + pV` and volume integral separate the two theories; candidate bridge B4 is refuted by an explicit finite counterexample — `Ω = Bool, E ≡ 0, V = (false ↦ 0, true ↦ 1), β = 1, p = 1` gives `NPT.nptZ = exp(-1) + 1 ≠ 2` (`ChemRelation.not_bridge_free_identification`) — so the NPT partition integral cannot be reproduced by any left fixed-volume canonical partition sum. The relation is therefore a bridge-qualified result equivalence, not an unconditional model equivalence.",
+    "evidence": "主声明 `ChemRelation.Result` 在 Lean 4.36.0 / Mathlib v4.36.0 / ChemLean kernel 1.0.0 下编译通过，仅依赖标准三公理 `[propext, Classical.choice, Quot.sound]`。关键引理：`ChemRelation.betaConvention_proved`（B1）、`discreteCountMeasure_proved`（B2，桥接 `nptZ/nptMeanH/nptVarH/nptLogZ`）、`derivativeRegularity_proved`（B3，桥接 `discrete_hasDerivAt_nptZ/nptM1`）、`discreteNPTResponse_proved`（把 `NPT.general_ensemble_response` 作用于离散桥并重写出左侧三项响应恒等式）、`resultEquivalence_mean/variance/nonneg`（三项响应量逐一等价）、`not_bridge_free_identification` 与 `pressureVolumeIndependence_excluded`（B4 排除）、`bridge_witness_twoLevel`（非空具体见证）。并引用两侧已接受主定理 `CANON.meanEnergy_eq_neg_deriv_logPartition`、`CANON.heatCapacity_nonneg`、`CANON.Examples.twoLevel_mean/twoLevel_variance` 与 `NPT.general_ensemble_response`。 The main declaration `ChemRelation.Result` compiles under Lean 4.36.0 / Mathlib v4.36.0 / ChemLean kernel 1.0.0 using only the three standard axioms `[propext, Classical.choice, Quot.sound]`. Key lemmas: `ChemRelation.betaConvention_proved` (B1), `discreteCountMeasure_proved` (B2, bridging `nptZ/nptMeanH/nptVarH/nptLogZ`), `derivativeRegularity_proved` (B3, bridging `discrete_hasDerivAt_nptZ/nptM1`), `discreteNPTResponse_proved` (applying `NPT.general_ensemble_response` on the discrete bridge and recovering the three left response identities), `resultEquivalence_mean/variance/nonneg` (itemwise equivalence of the three response quantities), `not_bridge_free_identification` and `pressureVolumeIndependence_excluded` (B4 refutation), and `bridge_witness_twoLevel` (non-empty concrete witness). Accepted endpoint theorems cited: `CANON.meanEnergy_eq_neg_deriv_logPartition`, `CANON.heatCapacity_nonneg`, `CANON.Examples.twoLevel_mean/twoLevel_variance`, and `NPT.general_ensemble_response`."
+  },
+  "limitations_zh": "本关系限于有限非空离散正则系综与一般 Boltzmann 累积量骨架在 `p = 0, V ≡ 0` 退化下的交集；不覆盖 NPT 完整纤维化相空间模型的体积涨落、`pV` 焓耦合、参考体积不变性与热力学极限相变，也不覆盖无穷离散谱收敛问题。",
+  "limitations_en": "This relation is confined to the intersection of the finite nonempty discrete canonical ensemble with the general Boltzmann cumulant skeleton in the `p = 0, V ≡ 0` degeneration; it does not cover volume fluctuations, `pV` enthalpy coupling, reference-volume invariance, or thermodynamic-limit phase transitions of the full fibered NPT phase-space model, nor infinite discrete-spectrum convergence."
+}
