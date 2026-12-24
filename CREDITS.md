@@ -3,11 +3,11 @@
 This file is generated automatically from committed theory cards, `solver.json`, and `submission-manifest.json` files.
 
 - Schema: `chem-credits-v2`
-- Source commit: `199ffc4db727f92d365dcfd68152d7ebc3344841`
-- Generated from commit date: `2026-12-23T00:02:42+08:00`
+- Source commit: `a32f7fc49fdc77bbe166684d8a562e511d83369d`
+- Generated from commit date: `2026-12-24T19:33:21+08:00`
 - Theories: 318
 - Accepted submissions: 272
-- Accepted relation packages: 191
+- Accepted relation packages: 192
 
 ## Trust and verification
 
@@ -3007,6 +3007,7 @@ No accepted Lean submission is recorded in this repository.
 | `sub_b5f8a619ce2dbcaf12b55dd9` | `TH-000231` ↔ `TH-000232` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.2.2-rc.5` | mismatch |
 | `sub_45f43750a03dc6b14b5e4cc3` | `TH-000232` ↔ `TH-000035` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_ec8bb1f4ed769f4cba87c0ee` | `TH-000232` ↔ `TH-000242` | lovelytoady · @toady · GitHub @lovelytoady | `unknown` | `unknown unknown` | mismatch |
+| `sub_2bc4edba7a05f307f0330369` | `TH-000232` ↔ `TH-000255` | Nemo19951 · @nemo · GitHub @Nemo19951 | `hunyuan-hy` | `codebuddy unknown` | mismatch |
 | `sub_58c67906cebd56a6853eb0fc` | `TH-000233` ↔ `TH-000097` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_66e4ab318e04771ac77b7ed7` | `TH-000233` ↔ `TH-000239` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
 | `sub_b0972613410f562b9c1e20c5` | `TH-000234` ↔ `TH-000010` | Junyi Gong · @catenarygong · Shenzhen MSU-BIT University · ORCID 0000-0001-7592-7132 · GitHub @JGong-CatenaryGong | `deepseek-flash` | `deepseek-harness 0.3.0-rc.2` | mismatch |
